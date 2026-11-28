@@ -31,6 +31,11 @@
     "missing": [],
     "note": "刊出：快訊（修正，第9步以審稿＋事實修正，news不重寫）、訃聞 Lifschitz（重寫1／修正0，忠實度已核並改）；fm-watch、cosmere-watch 靜默已記；巴薩小幅更新（補馬競皇馬賽果，next 不變，非比賽夜）；快訊可用網域 aljazeera、france24、cna、focustaiwan，un.org／pts 放入清單不報錯但未實際用到；無缺稿"
   },
+  "5": {
+    "finished_at": "2026-11-29T06:28:12+08:00",
+    "missing": [],
+    "note": "全刊已齊、驗證通過，無缺稿無需補寫；觀測站 fm-watch／cosmere-watch 靜默、obituary 刊出（第 4 班已留紀錄，未重查）；巴薩晨報第 4 班 05:57 已更新，未動；備稿未補位"
+  },
   "column": {
     "finished_at": "2026-11-28T22:44:08+08:00",
     "missing": [
