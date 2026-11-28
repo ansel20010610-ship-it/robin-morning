@@ -1,0 +1,228 @@
+{
+ "column": "perio",
+ "date": "2026-11-29",
+ "title": "兩支植體之間的 3 毫米：Tarnow 2000 年的骨嵴研究",
+ "dek": "前牙連種兩支植體，中間要留多寬？「至少 3 毫米」出自 Tarnow 等人 36 名病人的 X 光片。這個數字怎麼來的、後來的證據又怎麼看它。",
+ "brief": "相鄰兩支植體靠得太近，中間的骨嵴會掉得比較多：Tarnow 等人量到肩部相距 3 毫米以下掉 1.04 毫米，超過的只掉 0.45 毫米。後來的研究方向一致，但 2018 年的回顧與共識都定不出精確門檻。",
+ "takeaway": "相鄰兩支植體，肩部之間盡量留超過 3 毫米：3 毫米以下中間骨嵴掉 1.04 毫米，超過 3 毫米只掉 0.45 毫米。但 2018 年的回顧與共識都定不出精確門檻；留超過 3 毫米，也不保證乳頭長滿。",
+ "chairside": "兩顆門牙都要種植牙的話，兩支之間我會盡量留超過 3 毫米的骨頭。靠得太近，中間的骨頭比較容易往下掉。不過距離留夠了，牙縫也不一定能完全長滿，這點先跟您說。",
+ "topic_key": "perio:doi:10.1902/jop.2000.71.4.546",
+ "form": "number",
+ "voice": "colleague",
+ "updated_at": "2026-11-28T22:44:00+08:00",
+ "spoiler": null,
+ "disclaimer": "醫學教學導讀，非個別診療建議。",
+ "hero": {
+  "id": "hero",
+  "kind": "photo",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Bridge_on_implants%2C_implants_and_healing_abutments_in_place.jpg/1280px-Bridge_on_implants%2C_implants_and_healing_abutments_in_place.jpg",
+  "width": 1280,
+  "height": 853,
+  "alt": "從下往上看張開的嘴裡的上顎牙床。牙肉上露出六個銀色圓柱形的癒合帽，前方中間兩個彼此靠得很近，牙肉上有血跡。畫面右下有一塊淡黃色的物件，左右兩側有手指撐開嘴唇。",
+  "caption": "上顎缺牙區種了多支植體、裝上癒合帽，前方兩支彼此相鄰；圖中的植體間距沒有經過測量。Jpfon10 拍攝並上傳 Wikimedia Commons（2011 年 2 月上傳）；與 Tarnow 等人的研究受試者無關。",
+  "credit": "Jpfon10，Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Bridge_on_implants,_implants_and_healing_abutments_in_place.jpg",
+  "made": "2011（上傳日期）"
+ },
+ "body": [
+  {
+   "type": "p",
+   "text": "前牙要連種兩支植體，例如兩顆正中門牙都沒了，兩支之間要留多寬？「至少保留 3 毫米的骨」這句話，是 **Dennis Tarnow** 和 Cho、Wallace 在 2000 年的 *Journal of Periodontology* 寫下的，這是美國牙周病學會的期刊。"
+  },
+  {
+   "type": "p",
+   "text": "Tarnow 這名字你可能有印象，1992 年「接觸點到骨嵴 5 毫米以內，乳頭幾乎都在」那篇也是他當第一作者。兩篇都出自紐約大學牙醫學院植牙科。"
+  },
+  {
+   "type": "p",
+   "text": "今天星期日，照例挑一篇公認的經典。兩支植體之間的牙肉常長不滿，留下黑三角；這篇把「兩支靠多近」和「中間的骨掉多少」放在一起量：靠得近的那組，中間的骨掉得比較多。3 毫米就從這裡來。"
+  },
+  {
+   "type": "svg",
+   "title": "兩支植體靠多近，中間的骨嵴掉多少（原創示意圖）",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 330\"><text class=\"ink\" x=\"155\" y=\"28\" font-size=\"15\" text-anchor=\"middle\">肩部相距超過 3 毫米</text><path class=\"gold\" opacity=\"0.45\" stroke-width=\"0\" d=\"M10,100 H45 Q62,102 70,125 L110,125 Q125,106 155,105 Q185,106 200,125 L240,125 Q248,102 265,100 H300 V265 H10 Z\"/><rect class=\"muted\" x=\"70\" y=\"100\" width=\"40\" height=\"150\" rx=\"4\"/><rect class=\"muted\" x=\"200\" y=\"100\" width=\"40\" height=\"150\" rx=\"4\"/><rect class=\"soft\" x=\"80\" y=\"70\" width=\"20\" height=\"30\"/><rect class=\"soft\" x=\"210\" y=\"70\" width=\"20\" height=\"30\"/><line class=\"muted line\" stroke-width=\"1\" stroke-dasharray=\"4 3\" x1=\"110\" y1=\"100\" x2=\"200\" y2=\"100\"/><line class=\"accent line\" stroke-width=\"2\" x1=\"155\" y1=\"100\" x2=\"155\" y2=\"105\"/><line class=\"ink line\" stroke-width=\"1\" x1=\"112\" y1=\"86\" x2=\"198\" y2=\"86\"/><text class=\"ink\" x=\"155\" y=\"80\" font-size=\"12\" text-anchor=\"middle\">超過 3 毫米</text><text class=\"accent\" x=\"155\" y=\"290\" font-size=\"13\" text-anchor=\"middle\">骨嵴下降 0.45 毫米</text><text class=\"ink\" x=\"485\" y=\"28\" font-size=\"15\" text-anchor=\"middle\">肩部相距 3 毫米以下</text><path class=\"gold\" opacity=\"0.45\" stroke-width=\"0\" d=\"M340,100 H375 Q392,102 400,125 L440,125 Q455,110 470,125 L510,125 Q518,102 535,100 H630 V265 H340 Z\"/><rect class=\"muted\" x=\"400\" y=\"100\" width=\"40\" height=\"150\" rx=\"4\"/><rect class=\"muted\" x=\"470\" y=\"100\" width=\"40\" height=\"150\" rx=\"4\"/><rect class=\"soft\" x=\"410\" y=\"70\" width=\"20\" height=\"30\"/><rect class=\"soft\" x=\"480\" y=\"70\" width=\"20\" height=\"30\"/><line class=\"muted line\" stroke-width=\"1\" stroke-dasharray=\"4 3\" x1=\"440\" y1=\"100\" x2=\"470\" y2=\"100\"/><line class=\"accent line\" stroke-width=\"2\" x1=\"455\" y1=\"100\" x2=\"455\" y2=\"117\"/><line class=\"ink line\" stroke-width=\"1\" x1=\"442\" y1=\"86\" x2=\"468\" y2=\"86\"/><text class=\"ink\" x=\"455\" y=\"80\" font-size=\"12\" text-anchor=\"middle\">3 毫米以下</text><text class=\"accent\" x=\"485\" y=\"290\" font-size=\"13\" text-anchor=\"middle\">骨嵴下降 1.04 毫米</text><line class=\"muted line\" stroke-width=\"1\" x1=\"320\" y1=\"40\" x2=\"320\" y2=\"270\"/><text class=\"muted\" x=\"320\" y=\"318\" font-size=\"11\" text-anchor=\"middle\">灰柱：植體　淺色：支台　黃底：骨　虛線：兩支植體頂端連線　紅線：骨嵴下降　示意，不按比例</text></svg>",
+   "caption": "示意，不按比例。依 Tarnow、Cho、Wallace（2000）的摘要數字繪製：36 名病人的 X 光片，依兩支植體肩部之間的距離分兩組；骨嵴下降是從兩支植體頂端的連線量到骨嵴。摘要另報告兩植體之間的側向骨流失：近心那支 1.34 毫米、遠心那支 1.40 毫米。",
+   "credit": "本報原創示意圖"
+  },
+  {
+   "type": "h",
+   "text": "3 毫米怎麼來的"
+  },
+  {
+   "type": "p",
+   "text": "作者先從一件早有很多文獻的事講起：植體一打開、接上支台，接合處下方會掉 1.5 到 2 毫米的骨。作者想知道骨頭是不是也往旁邊退，這段叫**側向骨流失**，從骨嵴量到植體表面。"
+  },
+  {
+   "type": "p",
+   "text": "他們用 X 光片量了 36 名病人，每人都有相鄰的兩支植體。除了側向骨流失，也量骨嵴掉了多少：從兩支植體頂端畫一條線，量到中間骨嵴。再依兩支植體肩部的間距分兩組。肩部就是植體最上緣、接支台的那一圈平台。"
+  },
+  {
+   "type": "p",
+   "text": "側向骨流失，近心那支 1.34 毫米，遠心那支 1.40 毫米。**肩部相距超過 3 毫米，中間骨嵴掉 0.45 毫米；3 毫米以下，掉 1.04 毫米。**"
+  },
+  {
+   "type": "p",
+   "text": "摘要沒說為什麼切在 3 毫米。我把兩邊加起來：1.34 加 1.40 是 2.74 毫米，跟 3 毫米差不多。這是我自己的算術，作者沒有這樣推。",
+   "tag": "推論"
+  },
+  {
+   "type": "p",
+   "text": "作者據此建議，美學區種多支植體時，選接合處直徑小一點的植體，讓兩支之間在接合處至少留 3 毫米的骨。他們也推想，骨嵴掉得多，接觸點到骨嵴就變遠，可能決定有沒有乳頭。但這篇沒量乳頭。"
+  },
+  {
+   "type": "h",
+   "text": "間距 2.5 毫米以下，乳頭全都不在"
+  },
+  {
+   "type": "p",
+   "text": "真正去看乳頭的，是巴西聖阿馬羅大學 Gastaldo 等人 2004 年的研究：48 名病人，植體之間 96 處、牙與植體之間 80 處。間距 3 到 4 毫米，乳頭多數時候都在；**2 或 2.5 毫米，乳頭 100% 不在**。他們認為理想間距是 3 到 4 毫米。"
+  },
+  {
+   "type": "p",
+   "text": "順便複習高度。兩顆真牙之間，接觸點到骨嵴 5 毫米以內乳頭幾乎都在。兩支植體之間呢？Tarnow 等人 2003 年量了 136 個植體間乳頭，骨嵴上方的軟組織平均只有 3.4 毫米，多半只能期待 2 到 4 毫米。"
+  },
+  {
+   "type": "table",
+   "title": "植體之間留多少距離，各研究看到什麼",
+   "head": [
+    "研究",
+    "植體間的水平距離",
+    "看到的結果"
+   ],
+   "rows": [
+    [
+     "Tarnow 等，2000（36 名病人，X 光測量）",
+     "超過 3 毫米",
+     "兩植體間骨嵴下降 0.45 毫米"
+    ],
+    [
+     "Tarnow 等，2000",
+     "3 毫米以下",
+     "骨嵴下降 1.04 毫米"
+    ],
+    [
+     "Gastaldo 等，2004（48 名病人；植體間 96 處、牙與植體間 80 處）",
+     "2 或 2.5 毫米",
+     "兩組乳頭都 100% 不在"
+    ],
+    [
+     "Gastaldo 等，2004",
+     "3、3.5 或 4 毫米",
+     "乳頭多數時候都在"
+    ],
+    [
+     "Ramanauskaite 等，2018 系統性回顧（納入 4 篇）",
+     "2.01 到 4.0 毫米",
+     "3 篇看到不到 3 毫米時牙肉傾向填不滿，只有 1 篇在統計上站得住；結論是定不出精確門檻"
+    ]
+   ],
+   "caption": "依各篇摘要整理。Tarnow 2000 只看骨嵴，沒有看牙肉；Gastaldo 2004 與 Ramanauskaite 2018 看的是牙肉（乳頭）填不填得滿。"
+  },
+  {
+   "type": "h",
+   "text": "2018 年的回顧：定不出精確門檻"
+  },
+  {
+   "type": "p",
+   "text": "2018 年 Ramanauskaite 等人為 Osteology 基金會的共識會議做了系統性回顧，只收上顎前牙區兩支相鄰植體、追蹤至少 12 個月的研究，最後只有 4 篇。間距從 2.01 到 4.0 毫米；3 篇都看到間距不到 3 毫米時牙肉比較常填不滿，但只有其中 1 篇的差別在統計上站得住。結論是**定不出兩支相鄰植體的精確最佳距離**。同年的共識報告也說，各研究的設計和量法差太多，沒辦法合併分析。"
+  },
+  {
+   "type": "h",
+   "text": "接合處往內縮"
+  },
+  {
+   "type": "p",
+   "text": "作者說的「接合處直徑小一點」，2006 年 Lazzara 與 Porter 提出一個相近的概念，叫**平台轉移**：接一根比植體平台細的支台，讓接合處往內縮。Atieh 等人 2010 年的統合分析收了 10 篇、1,239 支植體，平台轉移組植體周圍掉的骨，平均比支台跟植體一樣粗的那組少 0.37 毫米；植體失敗率則沒有統計上的差別。作者也寫到，這個保骨的說法起初主要來自意外發現，還要長期、設計好的隨機試驗確認。"
+  },
+  {
+   "type": "p",
+   "text": "明天排兩支相鄰植體，肩部之間我還是會留超過 3 毫米。根據是 36 名病人的 X 光和一篇 48 人的乳頭研究，方向一致，但 2018 年的回顧只收到 4 篇。所以我把它當底線，不會跟病人保證牙縫一定長滿。"
+  },
+  {
+   "type": "paper",
+   "citation": "Tarnow DP, Cho SC, Wallace SS. The effect of inter-implant distance on the height of inter-implant bone crest. *J Periodontol*. 2000;71(4):546–549.",
+   "doi": "10.1902/jop.2000.71.4.546",
+   "pmid": "10807116",
+   "link": "https://doi.org/10.1902/jop.2000.71.4.546",
+   "access": "依 PubMed 摘要，與後續系統性回顧、共識報告的摘要整理",
+   "evidence": "公認經典・X 光測量研究：36 名病人、各有相鄰兩支植體",
+   "design": "X 光測量，依兩支植體肩部之間的距離分成兩組（依摘要）",
+   "sample": "36 名病人，每人有相鄰的兩支植體",
+   "question": "兩支相鄰植體靠得多近，中間的骨嵴會掉得比較多？"
+  }
+ ],
+ "sources": [
+  {
+   "title": "The effect of inter-implant distance on the height of inter-implant bone crest（PubMed 10807116）",
+   "publisher": "Journal of Periodontology 2000;71(4):546–549；National Library of Medicine",
+   "date": "2000-04-01",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/10807116/",
+   "note": "Tarnow、Cho、Wallace；依摘要（E-utilities efetch 核對書目與標題，Crossref 核對卷期頁）"
+  },
+  {
+   "title": "The Effect of Inter-Implant Distance on the Height of Inter-Implant Bone Crest（期刊 DOI 頁）",
+   "publisher": "Journal of Periodontology（Wiley／美國牙周病學會）",
+   "date": "2000-04-01",
+   "url": "https://doi.org/10.1902/jop.2000.71.4.546",
+   "note": "主角論文"
+  },
+  {
+   "title": "The effect of the distance from the contact point to the crest of bone on the presence or absence of the interproximal dental papilla",
+   "publisher": "Journal of Periodontology 1992;63(12):995–996（PMID 1474471）",
+   "date": "1992-12-01",
+   "url": "https://doi.org/10.1902/jop.1992.63.12.995",
+   "note": "Tarnow、Magner、Fletcher；依摘要"
+  },
+  {
+   "title": "Vertical distance from the crest of bone to the height of the interproximal papilla between adjacent implants",
+   "publisher": "Journal of Periodontology 2003;74(12):1785–1788（PMID 14974820）",
+   "date": "2003-12-01",
+   "url": "https://doi.org/10.1902/jop.2003.74.12.1785",
+   "note": "Tarnow、Elian、Fletcher 等；依摘要"
+  },
+  {
+   "title": "Effect of the vertical and horizontal distances between adjacent implants and between a tooth and an implant on the incidence of interproximal papilla",
+   "publisher": "Journal of Periodontology 2004;75(9):1242–1246（PMID 15515340）",
+   "date": "2004-09-01",
+   "url": "https://doi.org/10.1902/jop.2004.75.9.1242",
+   "note": "Gastaldo、Cury、Sendyk；依摘要"
+  },
+  {
+   "title": "A systematic review on the influence of the horizontal distance between two adjacent implants inserted in the anterior maxilla on the inter-implant mucosa fill",
+   "publisher": "Clinical Oral Implants Research 2018;29 Suppl 15:62–70（PMID 29498128）",
+   "date": "2018-03-01",
+   "url": "https://doi.org/10.1111/clr.13103",
+   "note": "Ramanauskaite、Roccuzzo、Schwarz；依摘要"
+  },
+  {
+   "title": "Evidence-based knowledge on the aesthetics and maintenance of peri-implant soft tissues: Osteology Foundation Consensus Report Part 3—Aesthetics of peri-implant soft tissues",
+   "publisher": "Clinical Oral Implants Research 2018;29 Suppl 15:14–17（PMID 29498131）",
+   "date": "2018-03-01",
+   "url": "https://doi.org/10.1111/clr.13113",
+   "note": "Jung、Heitz-Mayfield、Schwarz；依摘要"
+  },
+  {
+   "title": "Platform switching: a new concept in implant dentistry for controlling postrestorative crestal bone levels",
+   "publisher": "International Journal of Periodontics & Restorative Dentistry 2006;26(1):9–17（PMID 16515092）",
+   "date": "2006-02-01",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16515092/",
+   "note": "Lazzara、Porter；依摘要"
+  },
+  {
+   "title": "Platform switching for marginal bone preservation around dental implants: a systematic review and meta-analysis",
+   "publisher": "Journal of Periodontology 2010;81(10):1350–1366（PMID 20575657）",
+   "date": "2010-10-01",
+   "url": "https://doi.org/10.1902/jop.2010.100232",
+   "note": "Atieh、Ibrahim、Atieh；依摘要"
+  },
+  {
+   "title": "File:Bridge on implants, implants and healing abutments in place.jpg",
+   "publisher": "Wikimedia Commons",
+   "date": "2011-02-24",
+   "url": "https://commons.wikimedia.org/wiki/File:Bridge_on_implants,_implants_and_healing_abutments_in_place.jpg",
+   "note": "頭圖；Jpfon10，CC BY-SA 3.0"
+  }
+ ]
+}
