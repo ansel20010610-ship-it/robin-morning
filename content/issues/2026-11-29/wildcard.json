@@ -1,0 +1,224 @@
+{
+  "column": "wildcard",
+  "date": "2026-11-29",
+  "title": "沒人知道太陽多遠的年代，各國派船去看金星",
+  "dek": "太陽離地球多遠，十八世紀的人只知道比例，不知道公里數。為了這一個數字，英法俄等國的人跑到世界各地，盯著金星走過太陽。",
+  "brief": "1716 年，天文學家對太陽離地球多遠說法不一，只知道各行星的距離比例，不知道公里數。Halley 提議等金星走過太陽前面，各國在 1761、1769 兩年派人去計時，Cook 也帶著望遠鏡到了大溪地。計時被一個沒料到的光學現象攪局，但這批資料換出的數字，和今天只差約 2%。",
+  "topic_key": "wildcard:astronomy-transit-of-venus-solar-distance",
+  "form": "walk",
+  "voice": "visitor",
+  "updated_at": "2026-11-29T02:53:33+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "hero",
+    "kind": "document",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/7/73/Venus_Drawing.jpg",
+    "width": 734,
+    "height": 899,
+    "alt": "黑白銅版插圖，上下兩半。上半題為「Appearances of Venus by Capt. Cook」，由下往上排著六個編號小圖，每一格都是一條彎曲的太陽邊緣線，線上貼著一個黑色圓盤，從只露出一小塊，到整個圓盤、周圍有一圈模糊灰暈，圓盤與邊緣之間有時連著一道黑色細頸。下半題為「Appearances of Mr. Charles Green」，是五個同樣畫法的編號小圖。",
+    "caption": "1769 年 6 月 3 日金星凌日，Cook 與 Charles Green 在大溪地各自畫下金星靠近太陽邊緣時的樣子，刊在《皇家學會哲學會刊》第 61 卷圖版 XIV，附於第 410 頁。兩人畫出來的不一樣。",
+    "credit": "James Cook、Charles Green，《Observations made, by appointment of the Royal Society, at King George's Island in the South Sea》，Philosophical Transactions 61: 397–421",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Venus_Drawing.jpg",
+    "made": "1771 年刊出",
+    "depicts": "1769 年 6 月 3 日"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "先講一件我沒想到的事：1716 年，沒有人確定太陽離地球有多遠。英國天文學家 **Edmond Halley** 那年寫道，各個天文學家對這個距離的說法不一樣。哈雷彗星就是以他命名的。"
+    },
+    {
+      "type": "p",
+      "text": "我原本以為，這種事拿儀器量就有了。不是這樣。Kepler 的行星運動定律只讓人算得出各行星到太陽的相對距離，也就是比例，公里數沒有。反過來說，只要有任何一個距離量到真實長度，整個太陽系的尺寸就跟著定下來。地球到太陽這一段，叫天文單位，是太陽系的那把尺。"
+    },
+    {
+      "type": "h",
+      "text": "難在那個角度"
+    },
+    {
+      "type": "p",
+      "text": "量遠近靠視差：同一個東西從兩個位置看，在背景上的位置會不一樣，知道這個角度和兩個位置相隔多遠，就能算出距離。但以地球半徑當兩個位置的距離（基線），太陽視差只有 8.8 角秒（今天的數字），一角秒是一度的 3,600 分之一。Halley 說，這個角度小到讓許多巧妙的嘗試都落了空。"
+    },
+    {
+      "type": "h",
+      "text": "Halley 的辦法"
+    },
+    {
+      "type": "p",
+      "text": "他想到等**金星凌日**：金星走到地球與太陽之間，從地球看，是太陽上一個小黑點，慢慢走過去，一次六、七小時。兩個相隔很遠的人看，看到的路徑長度和花的時間有一點差別，用兩地距離當基線，就能算出太陽多遠。從時間差怎麼算到公里數，我沒有跟著算。"
+    },
+    {
+      "type": "p",
+      "text": "關鍵在計時。他寫，金星黑盤碰到太陽邊緣的那幾個瞬間，憑他的經驗可以量到一秒以內；兩地的時間差準到 2 秒，太陽視差就能準到約 500 分之 1。這是因為兩地的時間差是太陽視差造成的，視差大一點，時間差就大一點；時間差量得準，視差就跟著準。他自己也說，這在有些人看來必定很驚人。他的結尾是：「再三再四，我向好奇的人強烈建議，把心力放到這項觀測上。」"
+    },
+    {
+      "type": "p",
+      "text": "可是下一次凌日要等到 1761 年。"
+    },
+    {
+      "type": "svg",
+      "title": "Halley 的辦法與它卡住的地方",
+      "svg": "<svg viewBox=\"0 0 780 380\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"左圖：太陽圓盤上有兩條金星走過的弦，站點甲的弦較短、站點乙的弦較長，所以兩地量到的凌日時間不同；右圖：Halley 要求的計時精度約 2 秒，實際因黑滴效應只到約 10 秒\">\n<text class=\"ink\" x=\"20\" y=\"28\" font-size=\"16\" font-weight=\"bold\">Halley 的辦法：兩地看到的金星，走的路不一樣</text>\n<circle class=\"soft\" cx=\"190\" cy=\"205\" r=\"125\"/>\n<line class=\"ink\" x1=\"86\" y1=\"150\" x2=\"294\" y2=\"150\" stroke-width=\"2\"/>\n<circle class=\"accent\" cx=\"150\" cy=\"150\" r=\"8\"/>\n<text class=\"ink\" x=\"20\" y=\"136\" font-size=\"13\">站點甲：弦較短</text>\n<line class=\"ink\" x1=\"92\" y1=\"275\" x2=\"288\" y2=\"275\" stroke-width=\"2\"/>\n<circle class=\"accent\" cx=\"230\" cy=\"275\" r=\"8\"/>\n<text class=\"ink\" x=\"20\" y=\"300\" font-size=\"13\">站點乙：弦較長</text>\n<text class=\"muted\" x=\"190\" y=\"355\" font-size=\"12\" text-anchor=\"middle\">圖中弦的差距刻意放大，示意，不按比例</text>\n<line class=\"muted\" x1=\"400\" y1=\"50\" x2=\"400\" y2=\"340\" stroke-width=\"1\" stroke-dasharray=\"6 5\"/>\n<text class=\"ink\" x=\"430\" y=\"80\" font-size=\"15\" font-weight=\"bold\">計時要準到幾秒</text>\n<text class=\"ink\" x=\"430\" y=\"125\" font-size=\"13\">Halley 1716 年的要求</text>\n<rect class=\"gold\" x=\"430\" y=\"135\" width=\"40\" height=\"24\"/>\n<text class=\"ink\" x=\"480\" y=\"153\" font-size=\"14\" font-weight=\"bold\">約 2 秒</text>\n<text class=\"ink\" x=\"430\" y=\"205\" font-size=\"13\">黑滴效應之後實際能到的</text>\n<rect class=\"accent\" x=\"430\" y=\"215\" width=\"200\" height=\"24\"/>\n<text class=\"ink\" x=\"640\" y=\"233\" font-size=\"14\" font-weight=\"bold\">約 10 秒</text>\n<text class=\"muted\" x=\"430\" y=\"290\" font-size=\"12\">一次凌日長達六小時以上（NASA）</text>\n<text class=\"muted\" x=\"430\" y=\"312\" font-size=\"12\">資料：Halley（1716）、Pogge 講義、NASA</text>\n</svg>",
+      "caption": "左：示意圖，兩個站點看到金星走過太陽的路徑不同，不按比例，弦的差距放大。右：Halley 要求的計時精度與黑滴效應之後的實際精度（Pogge 講義）。"
+    },
+    {
+      "type": "h",
+      "text": "1761 與 1769"
+    },
+    {
+      "type": "p",
+      "text": "1761 與 1769 兩年，各國派人到世界各地。當時英法正在交戰，有個法國天文學家特別倒楣，**Le Gentil**。他 1760 年 3 月離開巴黎，1761 年坐護衛艦去印度，逆風偏航，6 月 6 日凌日那天船還在海上，天是晴的，船卻在搖晃，沒辦法觀測。他不死心，為 1769 年那次在龐迪切里蓋了小觀測所，那天卻轉陰，什麼也沒看到。他 1771 年 10 月才回到巴黎。"
+    },
+    {
+      "type": "p",
+      "text": "1769 年，英國皇家學會（英國的科學學會）委託了一趟遠征。海軍部更在意凌日之後的「祕密」任務，去找南方大陸。**James Cook** 帶著 Endeavour 號到大溪地，在一處沙嘴建了觀測所，他把那裡命名為 Point Venus。他的日誌寫：「這天正如我們所願，整天看不到一片雲。」"
+    },
+    {
+      "type": "p",
+      "text": "天氣再好，結果還是不理想。日誌接著寫，金星黑盤周圍有一圈昏暗的影子，Cook 與天文學家 Charles Green、博物學家 Daniel Solander 各自觀測，記下的接觸時刻彼此差得比預期的多。這叫**黑滴效應**：金星貼著太陽邊緣時，黑盤和邊緣之間拉出一條黑色細頸。最上面那張圖，是 Cook 與 Green 各自畫的，兩人畫得不一樣。依 Pogge 講義，原因是地球大氣擾動把影像弄糊了，計時因此只準到約 10 秒，不是 Halley 要的 2 秒。"
+    },
+    {
+      "type": "h",
+      "text": "所以到底多遠"
+    },
+    {
+      "type": "p",
+      "text": "Lalande 把兩次的結果合起來，1771 年得到 1.53 億公里，上下差 100 萬公里，比今天的數字大約 2%。同一年，Hornsby 整理 1769 年的觀測，算出約 1.508 億公里，和今天相差約 0.8%。"
+    },
+    {
+      "type": "table",
+      "title": "地球到太陽有多遠：每一次新辦法，估出來的數字",
+      "head": [
+        "年份",
+        "誰、用什麼量",
+        "結果",
+        "今天回頭看"
+      ],
+      "rows": [
+        [
+          "1672",
+          "Cassini 與 Richer，分別在巴黎與卡宴量火星的視差",
+          "太陽視差 9.5 角秒，約 22,000 個地球半徑",
+          "約 1.4 億公里（本表換算），偏低"
+        ],
+        [
+          "1771",
+          "Lalande，合併 1761 與 1769 年的金星凌日",
+          "153 ± 1 百萬公里",
+          "比今天的數字大約 2%（本表算）"
+        ],
+        [
+          "1771",
+          "Hornsby，整理 1769 年金星凌日的觀測（Wikipedia 該頁稱為「後來算出的太陽距離」）",
+          "93,726,900 英里（約 1.508 億公里，本表換算）",
+          "與今天相差約 0.8%（Wikipedia 轉述）"
+        ],
+        [
+          "1820 年代起",
+          "Encke，重新整理同一批 1761、1769 年的資料",
+          "太陽視差 8.57 角秒（約 1.535 億公里，本表換算）",
+          "此後長期被當作標準值"
+        ],
+        [
+          "19 世紀末",
+          "Newcomb，合併最後四次金星凌日的資料",
+          "149.59 ± 0.31 百萬公里",
+          "已很接近"
+        ],
+        [
+          "2012",
+          "國際天文學聯合會直接定義",
+          "1 天文單位 = 149,597,870,700 公尺，不再是量出來的",
+          "定義值"
+        ]
+      ],
+      "caption": "換算：太陽視差換成距離用地球赤道半徑 6,378 km；英里換公里用 1.609344。Lalande、Hornsby、Newcomb 的數字依 Wikipedia「Transit of Venus」「1769 transit of Venus observed from Tahiti」；Cassini 與 Richer、2012 年定義依 Wikipedia「Astronomical unit」；Encke 依 Wikipedia「Johann Franz Encke」（轉引 Clerke 1911）。"
+    },
+    {
+      "type": "p",
+      "text": "2012 年，國際天文學聯合會乾脆把一個天文單位定成固定長度：149,597,870,700 公尺，不再靠量。凌日還會有，下一對是 2117 年 12 月 11 日與 2125 年 12 月 8 日。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "A New Method of Determining the Parallax of the Sun",
+      "publisher": "Edmond Halley，Philosophical Transactions 29（1716）No. 348，p. 454；NASA Eclipse 網站轉載 1809 年《Abridged Transactions》第 6 冊的英譯本",
+      "date": "1716-01-01",
+      "url": "https://eclipse.gsfc.nasa.gov/transit/HalleyParallax.html",
+      "note": "Halley 的提議、「five hundredth part」「single second of time」「2 seconds」「I recommend it to the curious」等原文與用水星的考慮出自這篇；讀的是英譯全文。"
+    },
+    {
+      "title": "Cook 日誌 1769 年 6 月 3 日",
+      "publisher": "James Cook 日誌（澳洲國家圖書館手稿 1 第 66 頁），Paul Turnbull 轉錄 2004",
+      "date": "2004-01-01",
+      "url": "https://paulturnbull.org/project/southseas/journals/cook/17690603.html",
+      "note": "「This day prov'd as favourable…」；整日無雲、Solander 的望遠鏡倍率較大。"
+    },
+    {
+      "title": "Cook 日誌 1769 年 6 月 4 日",
+      "publisher": "James Cook 日誌（同上），Paul Turnbull 轉錄 2004",
+      "date": "2004-01-01",
+      "url": "https://paulturnbull.org/project/southseas/journals/cook/17690604.html",
+      "note": "「differ'd from one another…」「dusky shade」兩句出自這份轉錄。"
+    },
+    {
+      "title": "1769 transit of Venus observed from Tahiti",
+      "publisher": "Wikipedia",
+      "date": "2026-11-28",
+      "url": "https://en.wikipedia.org/wiki/1769_transit_of_Venus_observed_from_Tahiti",
+      "note": "皇家學會與海軍部、Fort Venus、Cook／Green／Solander 各自觀測、皇家學會失望與 Hornsby 的距離值；本頁轉引 Beaglehole、MacLean、Herdendorf、Hornsby 1771。"
+    },
+    {
+      "title": "Chasing Venus: Observing the Transits of Venus 1631–2004，Measuring",
+      "publisher": "Smithsonian Libraries",
+      "date": "2026-11-28",
+      "url": "https://www.sil.si.edu/exhibitions/chasing-venus/measuring.htm",
+      "note": "1761 年逾 120 次、1769 年逾 150 次觀測；參與國家與地點；「94 與 96 百萬英里」。"
+    },
+    {
+      "title": "Venus and the Sun（Astronomy 161 講義）",
+      "publisher": "Richard Pogge，Ohio State University",
+      "date": "2026-11-28",
+      "url": "https://www.astronomy.ohio-state.edu/pogge.1/Ast161/Unit4/venussun.html",
+      "note": "Halley 的 2 秒與 1/500、黑滴使計時只到約 10 秒、Lalande 1771 年 153 ± 1 百萬公里、現代值、Mason 與 Dixon 的船遇襲。"
+    },
+    {
+      "title": "Transit of Venus",
+      "publisher": "Wikipedia",
+      "date": "2026-11-28",
+      "url": "https://en.wikipedia.org/wiki/Transit_of_Venus",
+      "note": "Halley 1691／1716 的提議、Lomonosov 與金星大氣、Lalande、Newcomb 的數值、2004 年那次的結果、1631 與 1639 年的紀錄。"
+    },
+    {
+      "title": "Astronomical unit",
+      "publisher": "Wikipedia",
+      "date": "2026-11-28",
+      "url": "https://en.wikipedia.org/wiki/Astronomical_unit",
+      "note": "Kepler 定律只給相對距離、Cassini 與 Richer 1672 年的 9.5 角秒、Lalande 8.6 角秒、2012 年 IAU 定義、8.794143 角秒。"
+    },
+    {
+      "title": "Johann Franz Encke",
+      "publisher": "Wikipedia（轉引 Clerke 1911，Encyclopaedia Britannica 第 11 版）",
+      "date": "2026-11-28",
+      "url": "https://en.wikipedia.org/wiki/Johann_Franz_Encke",
+      "note": "Encke 由 1761、1769 年資料得 8.57 角秒，「long accepted as authoritative」。"
+    },
+    {
+      "title": "Transits of Venus: 2004 June 8 and 2012 June 6",
+      "publisher": "NASA Eclipse 網站（Fred Espenak）",
+      "date": "2026-11-28",
+      "url": "https://eclipse.gsfc.nasa.gov/transit/venus0412.html",
+      "note": "凌日的間隔 8、121.5、8、105.5 年；2004、2012、2117、2125 年；一次超過六小時。"
+    },
+    {
+      "title": "Guillaume Le Gentil",
+      "publisher": "Wikipedia",
+      "date": "2026-11-28",
+      "url": "https://en.wikipedia.org/wiki/Guillaume_Le_Gentil",
+      "note": "1760 年 3 月離開巴黎、1761 年 6 月 6 日船仍在海上、1769 年龐迪切里陰天、1771 年 10 月回巴黎。「宣告死亡」一說該頁標為有爭議，不採。"
+    }
+  ]
+}
