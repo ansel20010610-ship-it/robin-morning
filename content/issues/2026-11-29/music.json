@@ -1,0 +1,236 @@
+{
+  "column": "music",
+  "date": "2026-11-29",
+  "title": "德弗札克《幽默曲》：不搞笑，卻有十三種改編",
+  "dek": "這首三分多鐘的鋼琴小曲，被改成小提琴、大提琴、豎琴，在美國還被填上火車廁所的歌詞。",
+  "brief": "今天聽德弗札克《幽默曲集》的第 7 首，原本是一首三分多鐘的鋼琴小曲，1894 年夏天在他波希米亞的鄉間住處寫成。名字叫幽默曲，卻不是搞笑，是輕快、優雅的心情。按下播放，聽一搖一晃的拍子、整齊的樂句，還有不趕的速度。",
+  "topic_key": "music:dvorak-op101-7",
+  "updated_at": "2026-11-29T00:47:27+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "form": "list",
+  "voice": "listener",
+  "hero": {
+    "type": "figure",
+    "id": "hero",
+    "kind": "document",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Humoresques_for_Piano%2C_Op._101%2C_by_Anton%C3%ADn_Dvo%C5%99%C3%A1k.pdf/page1-1280px-Humoresques_for_Piano%2C_Op._101%2C_by_Anton%C3%ADn_Dvo%C5%99%C3%A1k.pdf.jpg",
+    "width": 1280,
+    "height": 1767,
+    "alt": "黑白印刷的樂譜封面。上方是花俏的哥德式大字「Humoresken」，纏繞著葡萄藤與花朵，旁邊括號裡寫「Humoresky」；下方依序是「für Pianoforte」「von Ant. Dvořák」「Op. 101」，再往下是第一冊（第 1 到 4 首）、第二冊（第 5 到 8 首）的字樣，最底下是柏林 N. Simrock 出版社的版權文字。",
+    "caption": "德弗札克《幽默曲集》Op. 101 的 Simrock 版樂譜封面（德文書名 Humoresken，捷克文 Humoresky）。封面把八首分成兩冊，第 1–4 首一冊、第 5–8 首一冊，第 7 首在第二冊；底部印著 1894 年的版權。",
+    "credit": "德弗札克《幽默曲集》，N. Simrock（柏林），1894；掃描檔經 Wikimedia Commons，檔案頁標示來源為 IMSLP 的 Sibley 掃描檔",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Humoresques_for_Piano,_Op._101,_by_Anton%C3%ADn_Dvo%C5%99%C3%A1k.pdf",
+    "made": "1894"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "今天聽的是**德弗札克**（Antonín Dvořák）的《幽默曲》。德弗札克是捷克作曲家，1841 年生，1904 年過世。本欄 10 月 20 日介紹過他的《新世界交響曲》，這首是同一個人寫的，但小得多。"
+    },
+    {
+      "type": "p",
+      "text": "它不是一首獨立的曲子。德弗札克寫了一整套八首的鋼琴小曲，叫《幽默曲集》，作品編號是第 101 號（Op. 101）。今天這首是其中的第 7 首。全套約 23 分鐘，第 7 首只有三分多鐘。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "portrait",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Anton%C3%ADn_Dvo%C5%99%C3%A1k_%E2%80%93_Jan_Vil%C3%ADmek_%E2%80%93_%C4%8Cesk%C3%A9_album.jpg/1280px-Anton%C3%ADn_Dvo%C5%99%C3%A1k_%E2%80%93_Jan_Vil%C3%ADmek_%E2%80%93_%C4%8Cesk%C3%A9_album.jpg",
+      "width": 1280,
+      "height": 1666,
+      "alt": "黑白版畫肖像：一位蓄著濃密鬍鬚的中年男子，頭髮向後梳，穿深色外套，領口繫著寬寬的領結；畫面下方印著「Dr. Antonín Dvořák」與一行捷克文，意思是「生於 1841 年 9 月 8 日」。",
+      "caption": "德弗札克的肖像，Jan Vilímek 作，Commons 標示年代為 1890 到 1891 年，也就是他 1892 年去美國以前。畫面下方的捷克文印著他的生日：1841 年 9 月 8 日。",
+      "credit": "Jan Vilímek（1860–1938）；經 Wikimedia Commons，檔案頁標示來源為捷克國家圖書館（National Library of the Czech Republic）",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Anton%C3%ADn_Dvo%C5%99%C3%A1k_%E2%80%93_Jan_Vil%C3%ADmek_%E2%80%93_%C4%8Cesk%C3%A9_album.jpg",
+      "made": "1890–1891"
+    },
+    {
+      "type": "p",
+      "text": "先說一個容易搞錯的地方：幽默曲不是搞笑的曲子。維基百科說，這是浪漫派時期的一種曲子類型，講的是「情緒上的詼諧、輕快」，不是機智的笑話。德弗札克紀念網站也說，這個標題不該照字面理解，八首各有各的心情，有歡快、像舞曲的，也有夢幻、憂鬱的。"
+    },
+    {
+      "type": "h",
+      "text": "在鄉下寫的"
+    },
+    {
+      "type": "p",
+      "text": "這套曲子寫在他人在美國的那幾年。1892 年 9 月到 1895 年春天，他在紐約當國家音樂學院的院長。1894 年夏天，他中斷美國的工作，回波希米亞（今天捷克一帶）的老家度假，住在鄉間的夏季住處 Vysoká。曲子就是在那裡真正動手寫的。"
+    },
+    {
+      "type": "p",
+      "text": "8 月 25 日，他寫信給柏林的樂譜出版商 Simrock，說：「我最近會完成一套簡短、容易的鋼琴小曲，共 8 首。」這是 Henle 出版社樂譜後記引的信。後記說，他前兩個星期已經寫完七首，最後一首兩天後才補上。"
+    },
+    {
+      "type": "p",
+      "text": "一開始他想的也不是幽默曲。德弗札克紀念網站說，他本來打算接著 1877 年寫的鋼琴曲《蘇格蘭舞曲》往下寫，8 月初還寫了一份標題叫「新蘇格蘭舞曲」的草稿。蘇格蘭舞曲是十九世紀前後流行全歐洲的一種 2/4 拍小舞曲，貝多芬、舒伯特都寫過。但他寫出來的樂想太雜，跟舞曲只剩下 2/4 拍和規律的八小節樂句相同，所以他放棄原標題，改叫幽默曲。"
+    },
+    {
+      "type": "music",
+      "composer": "德弗札克（Antonín Dvořák）",
+      "work": "《幽默曲集》Op. 101 第 7 首，降 G 大調（小提琴與樂團版）",
+      "work_original": "Humoresque in G-flat major, Op. 101, No. 7",
+      "composed": "1894 年夏天（《幽默曲集》全套 1894 年 8 月完稿），原曲為鋼琴獨奏",
+      "performers": "弗里茨・克萊斯勒（Fritz Kreisler）小提琴，約瑟夫・帕斯特納克（Josef Pasternack）指揮樂團",
+      "recording": "Victor 唱片，目錄號 74180，1910 年 5 月 11 日錄音（Internet Archive 專輯頁的唱片資料）",
+      "duration": "約 3 分 24 秒（該錄音的轉檔長度）",
+      "movements": [
+        "Poco lento e grazioso"
+      ],
+      "spotify": {
+        "album": "",
+        "tracks": [],
+        "query": "Dvorak Humoresque Op. 101 No. 7 Fritz Kreisler",
+        "artist_hint": "Kreisler",
+        "track_filter": [
+          "Humoresque"
+        ]
+      }
+    },
+    {
+      "type": "h",
+      "text": "按下播放，聽三個地方"
+    },
+    {
+      "type": "p",
+      "text": "注意聽下面三件事。整首才三分多鐘，一路聽下去就會碰到。"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "**一搖一晃的拍子**。主旋律有一種搖擺、跳躍的節奏，像一邊走一邊輕輕晃。德弗札克紀念網站說，這個節奏是最後定稿才加上去的，現存的草稿顯示，他最初想到的只是旋律的輪廓。這個節奏他也不是第一次用，之前的一首降 E 大調弦樂五重奏就出現過。",
+        "**整齊的樂句**。每一句的長度都一樣，是八小節，一段一段排得很整齊，像可以跟著踏步。Henle 的部落格說，這帶著舞蹈般的氣質。",
+        "**不趕的速度**。樂譜上標的是 Poco lento e grazioso，意思是「稍慢、優雅地」。它不是快曲子，你聽的是它慢慢唱下去，不急著到哪裡。"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "這次放的錄音，是小提琴家**克萊斯勒**（Fritz Kreisler）灌的。他 1875 年生在維也納，1962 年在紐約過世。這張是 1910 年 5 月 11 日錄的，Josef Pasternack 指揮樂團，唱片公司是 Victor，離這首曲子寫成已經十六年。原曲是鋼琴獨奏，所以你聽到的是小提琴加樂團的版本。"
+    },
+    {
+      "type": "p",
+      "text": "音質是一百多年前的老唱片，跟現在的錄音很不一樣，先有個心理準備。Spotify 上搜到的，可能是克萊斯勒比較晚期錄的版本，App 會讓你自己確認要聽哪一個。"
+    },
+    {
+      "type": "h",
+      "text": "為什麼有名，你可能在哪裡碰過"
+    },
+    {
+      "type": "p",
+      "text": "先看別人怎麼說。樂評人 David Hurwitz 在他 2005 年的書裡寫，第七首幽默曲「大概是貝多芬〈給愛麗絲〉之後，寫成的最有名的鋼琴小品」。這句是維基百科轉引的，也只是他一個人的評價。〈給愛麗絲〉本欄 10 月 28 日寫過。德弗札克紀念網站的說法比較樸素：整套裡「最受歡迎的一首」。"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**被改成十三種版本**。Henle 的部落格說，這首紅到 Simrock 在 1905 年，也就是德弗札克過世後一年，把第 7 首單獨拿出來出版。那份單曲版的封面列了 13 種改編：另一個鋼琴版、鋼琴四手聯彈、四個小提琴與鋼琴版（其中一個就是克萊斯勒改的）、大提琴與鋼琴、中提琴與鋼琴、小型樂團、管風琴、弦樂四重奏、鋼琴三重奏、豎琴。Henle 特別註明，沒有一個是德弗札克自己改的。",
+        "**1946 年的美國電影《Humoresque》**。導演是 Jean Negulesco，主演是 Joan Crawford 和 John Garfield，講一位小提琴家和他的資助人。維基百科列出片中聽得到這首（那份清單出自一個影迷網頁）。片中的小提琴聲是 Isaac Stern 錄的。",
+        "**德國的〈Spring Melody〉**。Henle 的部落格猜，多數德國人是從 Comedian Harmonists 唱的〈Spring Melody〉認識這個旋律的。那是用這首曲子改成的歌，歌詞是 Hans Lengsfelder 寫的。",
+        "**美國的火車廁所歌**。維基百科說，在美國，這個曲調成了一系列略帶粗俗的幽默歌詞的曲子，歌詞講客運火車上的廁所，開頭是「旅客請勿在列車停站時沖馬桶……」。大法官 William O. Douglas 在 1974 年的自傳裡自稱，他和耶魯法學教授 Thurman Arnold 搭 New Haven 鐵路，看到廁所裡的告示，想把這些字配上音樂，Arnold 很快就想出了《幽默曲》的曲調。這是 Douglas 自己的說法。"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "另外有個傳說，說德弗札克是在火車上寫這首的，靈感來自車輪壓過鐵軌的節奏。德弗札克紀念網站的原話是：這只是個神話。"
+    },
+    {
+      "type": "facts",
+      "title": "作品資料",
+      "items": [
+        [
+          "作曲家",
+          "德弗札克（Antonín Dvořák，1841–1904），捷克"
+        ],
+        [
+          "作品",
+          "《幽默曲集》Op. 101（八首鋼琴小曲）的第 7 首"
+        ],
+        [
+          "寫成",
+          "1894 年夏天，在波希米亞鄉間的夏季住處 Vysoká"
+        ],
+        [
+          "調性與速度",
+          "降 G 大調；Poco lento e grazioso（稍慢、優雅地）；2/4 拍"
+        ],
+        [
+          "出版社",
+          "N. Simrock，柏林"
+        ],
+        [
+          "本篇錄音",
+          "克萊斯勒小提琴，1910 年（見上方音樂卡）"
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Humoresken op. 101 — Nachwort / Afterword（Henle Urtext 樂譜後記，Christian Schaper、Ullrich Scheideler）",
+      "publisher": "G. Henle Verlag",
+      "date": "2018",
+      "url": "https://www.henle.de/media/13/b2/63/1697725908/1086-1697725907-sync.pdf",
+      "note": "1894 年 8 月 25 日向 Simrock 預告八首與引文；Vysoká 度假期間動筆；第 7 首是德弗札克最有名的作品之一；單曲版顯然在他過世後才出、封面列 13 種改編；2026-11-28 查閱"
+    },
+    {
+      "title": "“A little spring melody” – finally in Urtext",
+      "publisher": "Henle Verlag 部落格",
+      "date": "2017-10-02",
+      "url": "https://blog.henle.de/en/2017/10/02/%e2%80%9ca-little-spring-melody%e2%80%9d%e2%80%93-finally-in-urtext/",
+      "note": "Humoresques 標題由來不明、Ecossaises、規律八小節；1905 年單曲版；改編沒有出自作曲家之手；Comedian Harmonists〈Spring Melody〉；2026-11-28 查閱"
+    },
+    {
+      "title": "Humoresques, Op. 101, B187",
+      "publisher": "antonin-dvorak.cz（德弗札克紀念網站）",
+      "date": "未註明",
+      "url": "https://www.antonin-dvorak.cz/en/work/humoresques-op101-b187/",
+      "note": "創作日期 1894 年 8 月 7–27 日、從〈新蘇格蘭舞曲〉改名、2/4 拍與八小節樂句、第 7 首最受歡迎、火車上寫成的傳說「只是個神話」、節奏在 E♭ 大調弦樂五重奏已出現、草稿顯示先有旋律輪廓；全套約 23 分鐘；2026-11-28 查閱"
+    },
+    {
+      "title": "Humoresques (Dvořák)",
+      "publisher": "維基百科（二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Humoresques_(Dvo%C5%99%C3%A1k)",
+      "note": "各首調性速度；Hurwitz 評語（轉引自其 2005 年著作）；美國火車廁所歌詞與 Douglas 的說法；1910 年伊爾曼與克萊斯勒的錄音；2026-11-28 查閱"
+    },
+    {
+      "title": "Humoresque",
+      "publisher": "維基百科（二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Humoresque",
+      "note": "幽默曲的類型定義；2026-11-28 查閱"
+    },
+    {
+      "title": "Humoresque (1946 film)",
+      "publisher": "維基百科（二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Humoresque_(1946_film)",
+      "note": "導演、主演、原著短篇小說；片中聽得到第 7 首的列表（維基百科註明列表出自一個影迷網頁）；Isaac Stern 錄製小提琴聲；2026-11-28 查閱"
+    },
+    {
+      "title": "FRITZ KREISLER (1875-1962), violin - Recordings 1910 - 1938",
+      "publisher": "Internet Archive（78rpm 轉檔專輯頁）",
+      "date": "未註明",
+      "url": "https://archive.org/details/FRITZKREISLER1875-1962Violin",
+      "note": "Victor 74180、1910 年 5 月 11 日、Josef Pasternack 指揮、錄音長度；1938 年與 Franz Rupp 的版本；2026-11-28 查閱"
+    },
+    {
+      "title": "File:Humoresques for Piano, Op. 101, by Antonín Dvořák.pdf",
+      "publisher": "Wikimedia Commons",
+      "date": "1894",
+      "url": "https://commons.wikimedia.org/wiki/File:Humoresques_for_Piano,_Op._101,_by_Anton%C3%ADn_Dvo%C5%99%C3%A1k.pdf",
+      "note": "頭圖：封面的公版標示、年代與來源；2026-11-28 查閱"
+    },
+    {
+      "title": "File:Antonín Dvořák – Jan Vilímek – České album.jpg",
+      "publisher": "Wikimedia Commons",
+      "date": "1890/1891",
+      "url": "https://commons.wikimedia.org/wiki/File:Anton%C3%ADn_Dvo%C5%99%C3%A1k_%E2%80%93_Jan_Vil%C3%ADmek_%E2%80%93_%C4%8Cesk%C3%A9_album.jpg",
+      "note": "肖像的作者、年代與公版標示；2026-11-28 查閱"
+    }
+  ]
+}
