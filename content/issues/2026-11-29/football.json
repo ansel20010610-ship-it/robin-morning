@@ -1,0 +1,353 @@
+{
+ "column": "football",
+ "date": "2026-11-29",
+ "title": "亞馬爾、羅德里趕上了，貝納爾和巴爾德沒趕上",
+ "dek": "三個人歸隊，三個人缺陣，週日晚上去里亞索。",
+ "brief": "弗利克週六說，亞馬爾、羅德里和克里斯滕森都能踢，跟隊去拉科魯尼亞。貝納爾和巴爾德缺席，貝納爾對馬競也可能趕不上；費爾明停賽兩場。週日台灣時間 23:15 開球。",
+ "topic_key": "football:2026-11-29",
+ "form": "qa",
+ "voice": "fan",
+ "updated_at": "2026-11-29T02:54:00+08:00",
+ "spoiler": null,
+ "disclaimer": null,
+ "next": {
+  "opponent": "拉科魯尼亞",
+  "competition": "西甲",
+  "kickoff": "2026-11-29T23:15+08:00",
+  "venue": "里亞索球場",
+  "home": false
+ },
+ "hero": {
+  "id": "hero",
+  "kind": "photo",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Lamine_Yamal_France_v_Spain_7.24.26-143.jpg/1280px-Lamine_Yamal_France_v_Spain_7.24.26-143.jpg",
+  "width": 1280,
+  "height": 853,
+  "alt": "亞馬爾（Lamine Yamal）身穿西班牙國家隊球衣，在 2026 年世界盃對法國的比賽中。",
+  "caption": "亞馬爾，2026 年 7 月世界盃西班牙對法國，Bryan Berlin 拍攝。資料照片，非當日比賽畫面。",
+  "credit": "Bryan Berlin／Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Lamine_Yamal_France_v_Spain_7.24.26-143.jpg",
+  "made": "2026"
+ },
+ "body": [
+  {
+   "type": "p",
+   "text": "**亞馬爾**這個球季只缺過一場，就是 11 月 25 日（週三晚上，台灣週四凌晨）去巴庫踢歐冠那場，右腳踝不舒服。週六弗利克在記者會上說，他週日會跟球隊去拉科魯尼亞，而且能踢。**羅德里**也一樣。"
+  },
+  {
+   "type": "p",
+   "text": "週日（11 月 29 日）西甲第 14 輪，巴薩作客拉科魯尼亞的里亞索球場，台灣晚上 11 點 15 分開球。對手是剛升上來的球隊，隔了 8 個球季才回到西甲，現在排第 12。巴薩 13 輪贏了 12 場，36 分排第 1。"
+  },
+  {
+   "type": "h",
+   "text": "亞馬爾和羅德里真的能上場嗎？"
+  },
+  {
+   "type": "p",
+   "text": "弗利克週六點了羅德里、克里斯滕森和亞馬爾的名字："
+  },
+  {
+   "type": "quote",
+   "text": "羅德里、安德烈亞斯，還有拉明，他們跟我們一起去，而且都能踢。",
+   "original": "Rodri, Andreas and also Lamine, they travel with us and they can play",
+   "cite": "弗利克，11 月 28 日記者會（ESPN）"
+  },
+  {
+   "type": "p",
+   "text": "亞馬爾這季西甲加歐冠打了 17 場，每場都先發，進 13 球、助攻 13 次。巴庫是他第一次缺陣。"
+  },
+  {
+   "type": "p",
+   "text": "羅德里缺得久一點。11 月 3 日對阿斯頓維拉（台灣 11 月 4 日凌晨），他大腿後側受傷，之後巴薩三場比賽都沒上，國家隊的兩場也沒踢。他傷前連續出賽 14 場。"
+  },
+  {
+   "type": "p",
+   "text": "克里斯滕森是小腿有傷，缺了兩場。他這個球季只替補上過一次，是這個月客場 2 比 1 贏馬競那場，踢了 30 分鐘。週六他回到訓練場，跟大家練了一部分，也跟隊出發。"
+  },
+  {
+   "type": "p",
+   "text": "能踢不等於先發。EFE 週六的預測陣容裡沒有羅德里：歐爾莫補費爾明的位置，德容搭佩德里。傷後近一個月沒踢球的人，我不預期週日他先發。"
+  },
+  {
+   "type": "h",
+   "text": "誰不在名單上？"
+  },
+  {
+   "type": "p",
+   "text": "貝納爾和巴爾德不去。巴爾德是腳踝扭傷，ESPN 說不會休太久。貝納爾，弗利克說不是大傷，**但拉科魯尼亞這場他確定缺，下一場對馬競也可能趕不上**。Espart 和 Bardghji 還在長期傷兵名單上。"
+  },
+  {
+   "type": "p",
+   "text": "費爾明停賽兩場，拉科魯尼亞和馬競兩場都沒他。他是上週末對比利亞雷亞爾吃了紅牌。弗利克說，費爾明衝到對方後衛身後的跑動對球隊很重要，歐爾莫也做得到。差別是歐爾莫比較會控球、送最後一傳，費爾明做的事比較讓人想不到。"
+  },
+  {
+   "type": "h",
+   "text": "弗利克叫了誰上來？"
+  },
+  {
+   "type": "p",
+   "text": "名單上有兩個二隊的孩子。坎波斯 11 月 25 日才在巴庫初登場，這次又在名單上。另一個是二隊中場 **Orian Goren**，第一次進一線隊名單。"
+  },
+  {
+   "type": "p",
+   "text": "還有一個孩子沒在名單上，卻被弗利克點了名。**圖恩卡拉**（Ebrima Tunkara）16 歲，踢進攻中場，7 歲從甘比亞搬到加泰隆尼亞，8 歲進拉瑪西亞。他這週在卡達打 U17 世界盃，西班牙小組賽三場全勝，週五 2 比 0 贏摩洛哥，第一球是他進的。週一西班牙在 32 強對烏茲別克。"
+  },
+  {
+   "type": "quote",
+   "text": "我覺得他有——我不想說太多——但我覺得他在這個俱樂部有很大的未來。",
+   "original": "I think he has -- and I don't want to say too much -- but I think he has a big future here in this club",
+   "cite": "弗利克，11 月 28 日記者會（ESPN）"
+  },
+  {
+   "type": "p",
+   "text": "他上個球季就被叫去一線隊練球，今年季前賽踢了三場友誼賽。西甲對馬競、阿拉維斯他都坐在板凳上，還沒有正式比賽的初登場。"
+  },
+  {
+   "type": "h",
+   "text": "對面有誰在等？"
+  },
+  {
+   "type": "p",
+   "text": "奧巴梅揚週四出車禍沒受傷，EFE 說他現在照常練球，這個前鋒我會多盯著。"
+  },
+  {
+   "type": "p",
+   "text": "卡薩多這場最有意思。他是巴薩青訓出身，現在租在拉科魯尼亞，租期到 2027 年 6 月 30 日，傷好回來。這是他第一次踢巴薩。弗利克說，提到卡薩多他只有好話，很高興他傷好了、又能踢球。"
+  },
+  {
+   "type": "h",
+   "text": "弗利克還說了什麼？"
+  },
+  {
+   "type": "p",
+   "text": "弗利克心情不錯。他說看了週六的訓練，比他預期的好；連著兩趟長途客場，巴庫和拉科魯尼亞，他也不覺得會拖垮球員。目標只有一個，三分。"
+  },
+  {
+   "type": "p",
+   "text": "還有一段小插曲。皇家社會教練馬塔拉佐前陣子說，弗利克得先喝兩杯啤酒，才肯在記者會上講西班牙語。弗利克的回答是，他不喝啤酒，這個選項不成立。這段是 Goal 報導的。"
+  },
+  {
+   "type": "h",
+   "text": "歐洲別的球場呢？"
+  },
+  {
+   "type": "news",
+   "title": "歐洲足壇速覽",
+   "items": [
+    {
+     "headline": "基米希吃紅牌，拜仁 0 比 0 打平漢堡",
+     "summary": "德甲週六，拜仁作客漢堡，基米希第 44 分鐘因為拉對手頭髮被罰下場，拉頭髮吃紅牌，不意外。拜仁缺了凱恩、奧利斯、穆西亞拉等一批人，19 歲的 Noah Codjo-Evora 第一次先發，最後 0 比 0。ESPN 說，多特蒙德週日主場踢勒沃庫森，贏了就領先拜仁 4 分。同一篇報導還提到，帕德博恩 8 比 1 贏沙爾克，是球隊在德甲最大的勝利。",
+     "source": "ESPN（美聯社）",
+     "url": "https://www.espn.com/soccer/report/_/gameId/401884722",
+     "when": "11 月 28 日（週六）",
+     "place": "DE"
+    },
+    {
+     "headline": "曼聯 0 比 4 輸布蘭特福，波切蒂諾的主場首戰",
+     "summary": "曼聯球迷在老特拉福德喝倒彩、提前離場。教練波切蒂諾上週輸利物浦是 0 比 4，這次主場首戰又是 0 比 4。曼聯 12 場輸了 6 場、只贏 1 場，排英超倒數第二；布蘭特福升到第 5。球迷的反應，我一點也不意外。",
+     "source": "ESPN",
+     "url": "https://www.espn.com/soccer/report/_/gameId/401879226",
+     "when": "11 月 28 日（週六）",
+     "place": "GB"
+    },
+    {
+     "headline": "切爾西 2 比 3 輸森林，英超三連敗",
+     "summary": "英國週五晚上的比賽，森林開賽第 5 分鐘由 Igor Jesus 先進球，吉布斯懷特下半場進了兩球，其中一個是罰球。切爾西靠 Emegha 的兩球追到 2 比 3，沒追平。切爾西 12 場 16 分排第 8，教練阿隆索的壓力更大了。",
+     "source": "ESPN（英國媒體協會）",
+     "url": "https://www.espn.com/soccer/report/_/gameId/401879225",
+     "when": "11 月 27 日（週五，英國晚上）",
+     "place": "GB"
+    },
+    {
+     "headline": "馬拉加 3 比 4 輸畢爾包競技",
+     "summary": "畢爾包競技上半場就 4 比 1 領先，馬拉加下半場追回兩球，還是差一球。12 月 12 日巴薩要去馬拉加的主場，台灣是 13 日凌晨 1 點 30 分。",
+     "source": "LaLiga",
+     "url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-14",
+     "when": "11 月 28 日（週六）",
+     "place": "ES"
+    }
+   ]
+  },
+  {
+   "type": "h",
+   "text": "追在後面的皇馬和馬競，現在是什麼狀況？"
+  },
+  {
+   "type": "p",
+   "text": "賽前積分：巴薩 36 分，皇馬 33 分，馬競 31 分，三隊都踢了 13 場。馬競週六客場踢埃爾切，截至台灣週日凌晨約 2 點 50 分（第 63 分鐘），馬競 3 比 2 領先，還沒踢完；皇馬主場對阿拉維斯，台灣週日凌晨 4 點開球。這兩場的最終比分，這篇寫的時候還沒有，以賽後的積分榜為準。"
+  },
+  {
+   "type": "table",
+   "title": "巴薩接下來五場（台灣時間）",
+   "head": [
+    "時間",
+    "賽事",
+    "對手",
+    "場地"
+   ],
+   "rows": [
+    [
+     "11 月 29 日（週日）23:15",
+     "西甲第 14 輪",
+     "拉科魯尼亞",
+     "客場 里亞索球場"
+    ],
+    [
+     "12 月 3 日（週四）04:30",
+     "西甲第 23 輪",
+     "馬競",
+     "主場。11 月 8 日才客場踢過馬競，這是主場那一場"
+    ],
+    [
+     "12 月 6 日（週日）04:00",
+     "西甲第 15 輪",
+     "塞爾塔",
+     "主場"
+    ],
+    [
+     "12 月 9 日（週三）04:00",
+     "歐冠聯賽階段第 6 輪",
+     "曼城",
+     "主場"
+    ],
+    [
+     "12 月 13 日（週日）01:30",
+     "西甲第 16 輪",
+     "馬拉加",
+     "客場"
+    ]
+   ],
+   "caption": "官網以西班牙時間公布，已換算成台灣時間；12 月 3 日這場官網標示為第 23 輪。"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Barcelona's Lamine Yamal and Rodri fit for LaLiga clash at Deportivo A Coruña",
+   "publisher": "ESPN",
+   "date": "2026-11-28",
+   "url": "https://www.espn.com/soccer/story/_/id/50620729/lamine-yamal-rodri-barcelona-laliga",
+   "note": "弗利克引言、亞馬爾與羅德里與克里斯滕森、巴爾德與貝納爾、費爾明停賽、長期傷兵、弗利克談旅途"
+  },
+  {
+   "title": "Ebrima Tunkara: Spain U17 World Cup star backed for big future by Barcelona boss",
+   "publisher": "ESPN",
+   "date": "2026-11-28",
+   "url": "https://www.espn.com/soccer/story/_/id/50620796/hansi-flick-spain-barcelona-ebrima-tunkara",
+   "note": "弗利克原話、圖恩卡拉背景與 U17 世界盃戰績"
+  },
+  {
+   "title": "New faces in squad for Deportivo v FC Barcelona",
+   "publisher": "FC Barcelona",
+   "date": "2026-11-28",
+   "url": "https://www.fcbarcelona.com/en/football/first-team/news/4615822/new-faces-in-squad-for-deportivo-v-fc-barcelona",
+   "note": "頁面只顯示相對時間；名單、缺陣者、Orian Goren、拉科魯尼亞隔 8 個球季回到最高級別"
+  },
+  {
+   "title": "Christensen back with group ahead of Depor trip",
+   "publisher": "FC Barcelona",
+   "date": "2026-11-28",
+   "url": "https://www.fcbarcelona.com/en/football/first-team/news/4615834/christensen-back-with-group-ahead-of-depor-trip",
+   "note": "頁面只顯示相對時間；克里斯滕森部分練習、貝納爾說法"
+  },
+  {
+   "title": "Hansi Flick: 'We have a quality team'",
+   "publisher": "FC Barcelona",
+   "date": "2026-11-28",
+   "url": "https://www.fcbarcelona.com/en/football/first-team/news/4615837/hansi-flick-we-have-a-quality-team",
+   "note": "頁面只顯示相對時間；弗利克談卡薩多"
+  },
+  {
+   "title": "Yamal's return steals the spotlight as Flick springs a surprise with a new name in the Barcelona squad",
+   "publisher": "Goal",
+   "date": "2026-11-28",
+   "url": "https://www.goal.com/en/news/yamal-s-return-steals-the-spotlight-as-flick-springs-a-surprise-with-a-new-name-in-the-barcelona-squad/blt722163a311388a6f",
+   "note": "頁面只顯示相對時間；Orian Goren；單一來源"
+  },
+  {
+   "title": "Flick: This pair will miss Deportivo La Coruna, and I reject the beer suggestion",
+   "publisher": "Goal",
+   "date": "2026-11-28",
+   "url": "https://www.goal.com/en/news/flick-this-pair-will-miss-deportivo-la-coruna-and-i-reject-the-beer-suggestion/bltdafc453ed11f62b5",
+   "note": "弗利克回應啤酒的說法；頁面最後更新 11 月 28 日 08:14（時區未標）；單一來源"
+  },
+  {
+   "title": "Previa del RC Deportivo - FC Barcelona",
+   "publisher": "Infobae（EFE）",
+   "date": "2026-11-28",
+   "url": "https://www.infobae.com/america/agencias/2026/11/28/previa-del-rc-deportivo-fc-barcelona/",
+   "note": "預測陣容、拉科魯尼亞傷停、主審"
+  },
+  {
+   "title": "El Barça recupera a su primera unidad ante la amenaza de Aubameyang",
+   "publisher": "Infobae（EFE）",
+   "date": "2026-11-28",
+   "url": "https://www.infobae.com/america/agencias/2026/11/28/el-barca-recupera-a-su-primera-unidad-ante-la-amenaza-de-aubameyang/",
+   "note": "亞馬爾右腳踝、卡薩多首度對老東家、預測陣容、主審"
+  },
+  {
+   "title": "Àlex Campos makes his Barça first team debut",
+   "publisher": "FC Barcelona",
+   "date": "2026-11-25",
+   "url": "https://www.fcbarcelona.com/en/football/first-team/news/4614680/alex-campos-makes-his-fc-barcelona-first-team-debut",
+   "note": "11 月 25 日巴庫，第 65 分鐘上場"
+  },
+  {
+   "title": "Marc Casadó loaned to Deportivo A Coruña",
+   "publisher": "FC Barcelona",
+   "date": "2026-09-01",
+   "url": "https://www.fcbarcelona.com/en/news/4570290/marc-casado-loaned-to-deportivo-a-coruna",
+   "note": "租借到 2027 年 6 月 30 日"
+  },
+  {
+   "title": "FC Barcelona first-team schedule",
+   "publisher": "FC Barcelona",
+   "date": "2026-11-28",
+   "url": "https://www.fcbarcelona.com/en/football/first-team/schedule",
+   "note": "西班牙時間換算台灣時間（加 7 小時）；12 月 3 日對馬競官網標第 23 輪"
+  },
+  {
+   "title": "Standing of LALIGA EA SPORTS 2026/27",
+   "publisher": "LaLiga",
+   "date": "2026-11-28",
+   "url": "https://www.laliga.com/en-GB/laliga-easports/standing",
+   "note": "巴薩 36 分、拉科魯尼亞 15 分；賽事進行中積分會變動"
+  },
+  {
+   "title": "Results of Matchday 14 of LALIGA EA SPORTS 2026/27",
+   "publisher": "LaLiga",
+   "date": "2026-11-28",
+   "url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-14",
+   "note": "撰稿時（台灣 11 月 29 日凌晨約 2 點 50 分）馬競對埃爾切進行中、ESPN 記第 63 分鐘 埃爾切 2 比 3 馬競，皇馬對阿拉維斯未開賽；馬拉加 3 比 4 畢爾包；頁面未標時區，ESPN 賽程為準：馬競 17:30 UTC、皇馬 20:00 UTC"
+  },
+  {
+   "title": "Joshua Kimmich sent off as Bayern Munich held to goalless draw by Hamburg",
+   "publisher": "ESPN（美聯社）",
+   "date": "2026-11-28",
+   "url": "https://www.espn.com/soccer/report/_/gameId/401884722",
+   "note": "基米希第 44 分鐘紅牌；ESPN 比賽紀錄核對"
+  },
+  {
+   "title": "Brentford pummel Manchester United to hand Mauricio Pochettino nightmare Old Trafford debut",
+   "publisher": "ESPN",
+   "date": "2026-11-28",
+   "url": "https://www.espn.com/soccer/report/_/gameId/401879226",
+   "note": "API 顯示發布時間 11 月 26 日（賽前預排），內文為賽後；ESPN 比賽紀錄核對比分"
+  },
+  {
+   "title": "Jesus stunner helps Forest dump Chelsea for another big home win",
+   "publisher": "ESPN（英國媒體協會）",
+   "date": "2026-11-27",
+   "url": "https://www.espn.com/soccer/report/_/gameId/401879225",
+   "note": "11 月 27 日英國時間晚間開球（台灣 11 月 28 日凌晨 04:00）"
+  },
+  {
+   "title": "File:Lamine Yamal France v Spain 7.24.26-143.jpg",
+   "publisher": "Wikimedia Commons",
+   "date": "2026-07-14",
+   "url": "https://commons.wikimedia.org/wiki/File:Lamine_Yamal_France_v_Spain_7.24.26-143.jpg",
+   "note": "Bryan Berlin，CC BY-SA 4.0"
+  }
+ ]
+}
