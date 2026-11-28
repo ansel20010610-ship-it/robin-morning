@@ -1,0 +1,429 @@
+{
+  "column": "mystery",
+  "date": "2026-11-29",
+  "title": "刻了地名，沒刻十字",
+  "dek": "1590 年，總督回到空村，柱子上只刻著一個地名。四百多年來，往南往西都挖出了東西，還沒有一處找到墓。",
+  "brief": "1590 年約翰・懷特回到北卡沿海的羅阿諾克島，他留下的一百一十多名英國移民全不見了，柱子上只刻著 CROATOAN，沒有約好的遇難十字。後來往南的哈特拉斯島挖出打鐵的鐵屑，往西的喬萬河口挖出英國陶片和德國布匹鉛封。兩邊都還沒找到一座墓、一具遺骸或一棟房子。",
+  "topic_key": "mystery:history-roanoke-lost-colony",
+  "form": "timeline",
+  "voice": "detective",
+  "updated_at": "2026-11-29T02:23:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "f0",
+    "kind": "map",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/John_White_-_La_Virginea_Pars%2C_map_of_the_E_coast_of_N_America_from_Chesapeake_bay_to_Cape_Lookout%2C_1906%2C0509.1.3.jpg/1280px-John_White_-_La_Virginea_Pars%2C_map_of_the_E_coast_of_N_America_from_Chesapeake_bay_to_Cape_Lookout%2C_1906%2C0509.1.3.jpg",
+    "src_large": "https://upload.wikimedia.org/wikipedia/commons/8/87/John_White_-_La_Virginea_Pars%2C_map_of_the_E_coast_of_N_America_from_Chesapeake_bay_to_Cape_Lookout%2C_1906%2C0509.1.3.jpg",
+    "width": 1280,
+    "height": 2363,
+    "alt": "一張直長的手繪彩色地圖：淺藍的海與海灣、米色的陸地，沿岸散布紅點與手寫地名。右側海上有大羅盤和數艘帆船，左側陸地上畫著三枚盾形紋章。中段偏右有一座塗成粉紅色的小島，下方一條細長沙洲標著 Croatoan；圖右緣有大英博物館的比例尺與色票。",
+    "caption": "約翰・懷特畫的〈La Virginea Pars〉，北方在上，從切薩皮克灣畫到盧考特角。中段那座粉紅色小島是羅阿諾克島（Roanoac），右下的長沙洲標著 Croatoan，就是今天的哈特拉斯島。圖左緣中段、Chawanoac 字樣下方的河口，有一塊懷特自己貼上的小補丁。",
+    "credit": "John White 繪；大英博物館藏，館藏號 1906,0509.1.3；影像經 Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:John_White_-_La_Virginea_Pars,_map_of_the_E_coast_of_N_America_from_Chesapeake_bay_to_Cape_Lookout,_1906,0509.1.3.jpg",
+    "made": "1585–1593 年間",
+    "depicts": "1585 年前後的北卡羅來納與維吉尼亞海岸"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "這份案卷的第一件物證是一根柱子。1590 年 8 月，英國人**約翰・懷特**走進一座空村，村口一根大柱子被剝了樹皮，離地一公尺半刻著一個字：**CROATOAN**。旁邊沒有十字。三年前他離開時約好：搬走，就刻下新地方的名字；要是遇了難，就在名字上面加刻一個十字。"
+    },
+    {
+      "type": "p",
+      "text": "村子在美國北卡羅來納州沿海的羅阿諾克島。1587 年，英國人在這裡留下一百一十多個男女老少，懷特是他們的總督。後人叫這批人「失落的殖民地」，比英國第一個撐下來的北美殖民地詹姆斯鎮還早二十年。"
+    },
+    {
+      "type": "p",
+      "text": "今年這個案子又被翻出來。在北卡挖了多年的**第一殖民地基金會**宣布「找到了」：往內陸大約 50 英里的喬萬河沿岸有兩處遺址，他們認為是移民散開後住的農莊。11 月初的報導說，島上又開了新的探坑。管這處遺址的美國國家公園管理局，這個月還是說：沒有人確切證明過這批人出了什麼事。"
+    },
+    {
+      "type": "h",
+      "text": "臨走前約好的暗號"
+    },
+    {
+      "type": "p",
+      "text": "1587 年，這批人本來要去北邊的切薩皮克灣，船長嫌季節太晚，不肯再往北開，把他們留在羅阿諾克。8 月底，大家推懷特回英國求救，暗號就是這時約好的。懷特還記下一句，說他們正「準備往大陸裡面搬 50 英里」。他沒寫往哪個方向。"
+    },
+    {
+      "type": "p",
+      "text": "這一走就是三年。西班牙無敵艦隊來襲，女王下令英國船留在本土。1590 年他總算搭上一支船隊，那支船隊主要是去搶西班牙船的，救人是順路。"
+    },
+    {
+      "type": "p",
+      "text": "登岸那天，房子全拆了，原地圍起一圈大樹幹豎成的高柵欄，像座堡壘。鐵條、鉛錠、四門小砲丟在草裡，埋起來的箱子早被挖開。國家公園管理局說，看不出打鬥，也看不出走得匆忙。"
+    },
+    {
+      "type": "p",
+      "text": "克羅埃坦是南邊一條長沙洲，就是今天的哈特拉斯島。那是曼特奧的家鄉，他是跟英國人合作的原住民，會說英語。懷特在紀錄裡寫，他很高興找到了他們平安在那裡的記號。可是起錨時纜繩斷了，天氣轉壞，糧食也不夠，船隊沒去成，最後回了英國。他再也沒弄清楚這批人去了哪裡。"
+    },
+    {
+      "type": "timeline",
+      "title": "從一根柱子到一堆鐵屑",
+      "items": [
+        {
+          "when": "1587.7",
+          "label": "一百一十多名移民被留在羅阿諾克島",
+          "note": "原本要去切薩皮克灣，船長說季節太晚不肯再往北"
+        },
+        {
+          "when": "1587.8.18",
+          "label": "維吉尼亞・戴爾出生",
+          "note": "總督約翰・懷特的外孫女"
+        },
+        {
+          "when": "1587.8",
+          "label": "懷特回英國求援",
+          "note": "臨走約好：搬走就刻地名，遇難就在上面刻十字"
+        },
+        {
+          "when": "1588",
+          "label": "西班牙無敵艦隊來襲，救援船出不了海",
+          "note": "懷特的兩艘小船 5 月被法國私掠船打回港"
+        },
+        {
+          "when": "1590.8.18",
+          "label": "懷特登岸：樹上刻 CRO，柱上刻 CROATOAN",
+          "note": "沒有十字；房子拆光。隨後幾天斷纜、丟錨、天候轉壞，船隊沒去成克羅埃坦"
+        },
+        {
+          "when": "1612",
+          "label": "斯特雷奇寫：移民被波瓦坦下令殺害",
+          "note": "同一本書又說有七人被留活口打銅；作者自己沒見過這些人"
+        },
+        {
+          "when": "1709",
+          "label": "勞森記下哈特拉斯人的「灰眼睛」",
+          "note": "他們說祖先裡有白人、會讀書"
+        },
+        {
+          "when": "1998",
+          "label": "哈特拉斯島挖出一枚獅子紋戒指",
+          "note": "當時以為是金的"
+        },
+        {
+          "when": "1998.4",
+          "label": "年輪顯示 1587–1589 是 800 年來最旱的三年",
+          "note": "Stahle 等，《科學》期刊"
+        },
+        {
+          "when": "2012.5",
+          "label": "大英博物館打光看見補丁下的堡壘符號",
+          "note": "位置在今天的伯蒂郡，喬萬河口"
+        },
+        {
+          "when": "2015",
+          "label": "伯蒂郡 Site X 出土英國陶片；哈特拉斯出土劍柄與石板",
+          "note": "霍頓說「沒有確鑿證據」證明移民活到 17 世紀"
+        },
+        {
+          "when": "2017",
+          "label": "那枚戒指驗出來是黃銅",
+          "note": "一起出土的東西是 1670–1720 年的"
+        },
+        {
+          "when": "2020（11 月報導）",
+          "label": "Site X 北邊約 2 英里的 Site Y 出土更多歐洲陶瓷",
+          "note": "反對者說他們在找證明，不是在找反證"
+        },
+        {
+          "when": "2025（報導）",
+          "label": "哈特拉斯島挖到兩堆打鐵迸出的鐵屑",
+          "note": "埋在定年為那個時期的土層下；尚未在同儕審查期刊發表"
+        },
+        {
+          "when": "2026",
+          "label": "第一殖民地基金會宣布「找到了」",
+          "note": "指喬萬河沿岸的分散農莊；仍沒有墓、遺骸或房子"
+        },
+        {
+          "when": "2026.11",
+          "label": "羅阿諾克島 Hariot 步道旁又開了探坑",
+          "note": "接續 2008–2010 年的發掘"
+        }
+      ],
+      "caption": "日期依懷特 1590 年記述（Hakluyt 1600 年版）、美國國家公園管理局、Stahle 等 1998、各發掘單位公告與報導。"
+    },
+    {
+      "type": "h",
+      "text": "往北的說法是一份二手筆錄"
+    },
+    {
+      "type": "p",
+      "text": "下一份「證詞」隔了二十多年。北邊詹姆斯鎮殖民地的秘書斯特雷奇 1612 年寫說，羅阿諾克的移民跟當地人和平混居了二十多年，後來被波瓦坦下令殺了。波瓦坦是當時那一帶原住民的大首領。同一本書另一處又說，有英國人逃過屠殺，還有個首領留了七個英國人活口替他打銅。"
+    },
+    {
+      "type": "p",
+      "text": "東卡羅來納大學的考古學家**查爾斯・尤恩**和一位文學學者合寫過一本書，指出斯特雷奇寫的是聽來的事，屠殺和倖存兩種說法也對不起來。切薩皮克那一帶也從沒挖到跟這批人有關的東西。"
+    },
+    {
+      "type": "h",
+      "text": "往南的線挖出了一堆鐵屑"
+    },
+    {
+      "type": "p",
+      "text": "往南最直接，柱子上刻的就是那裡。1998 年，哈特拉斯島一處原住民村落挖出一枚刻獅子的戒指，當時以為是金的。後來拿 X 光驗成分，尤恩說：「全是黃銅，一點金都沒有。」跟它一起出土的其他東西，比這批移民晚了大約一百年。"
+    },
+    {
+      "type": "p",
+      "text": "2025 年的報導說，英國考古學家霍頓和當地考古學會會長道森，在島上挖到兩堆鐵屑，就是鐵匠敲燒紅的鐵時迸出的碎片。鐵屑壓在一層厚厚的貝殼垃圾底下，那層土用碳十四測年，跟移民的時間對得上。道森說，當地原住民不打鐵，所以打鐵的是英國人。"
+    },
+    {
+      "type": "p",
+      "text": "這批鐵屑卡在幾處。北卡大學的歷史學者杜瓦爾說它支持「最有可能的那個說法」，也就是移民去了哈特拉斯島；但測的是土，要是直接測鐵屑，證據會更硬。羅阿諾克學院的里森問，真是打鐵的地方，木炭和爐渣在哪裡。尤恩說研究還沒在同儕審查的期刊發表，東西也可能是跟路過的船換來的；他要看的是歐洲人的房子或基督教墓地。他說：「我在等真貨。」"
+    },
+    {
+      "type": "h",
+      "text": "往西的線藏在一塊補丁底下"
+    },
+    {
+      "type": "p",
+      "text": "第三條線出自懷特畫的地圖，現藏大英博物館，上面有兩塊他親手貼的紙補丁。2012 年，基金會的一位董事問館方：「那兩塊補丁底下是什麼？」館方把地圖放上燈箱，從底下打光，小的那塊底下畫著一個紅藍色、可能代表堡壘的記號。"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.06,
+        0.42,
+        0.2,
+        0.1
+      ],
+      "position": "畫面左緣中段，Chawanoac 字樣下方、河流交會處，約佔寬度五分之一",
+      "caption": "喬萬河流進阿爾伯馬爾灣的河口。那塊顏色略淺、方形的地方是懷特貼上的紙補丁，正面看只是一片空地。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "document",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Drawing%2C_print_study%2C_map_%28BM_1906%2C0509.1.3%29.jpg/1280px-Drawing%2C_print_study%2C_map_%28BM_1906%2C0509.1.3%29.jpg",
+      "width": 1280,
+      "height": 944,
+      "alt": "地圖一角的特寫：泛黃的紙上，淡藍色河道交會，左上寫著 Chawanoac。河口左側有一塊不規則的深褐色方形紙片，紙片中央透出一個紅色與深色線條組成、四角尖起的星形輪廓；右邊河面上畫著一艘小帆船。",
+      "caption": "同一張地圖的同一處，看來是從紙背打光拍的。補丁變成深色，底下懷特原先畫的堡壘符號透了出來。大英博物館 2012 年用燈箱打光檢查兩塊補丁：大的一塊在改海岸線，小的這塊蓋住一個紅藍色、可能代表堡壘的記號。",
+      "credit": "John White 繪；大英博物館藏，館藏號 1906,0509.1.3；© The Trustees of the British Museum；影像經 Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Drawing,_print_study,_map_(BM_1906,0509.1.3).jpg",
+      "made": "1585–1593 年間"
+    },
+    {
+      "type": "p",
+      "text": "記號在今天北卡的伯蒂郡，喬萬河的河口附近，離羅阿諾克島大約 50 英里，正好對上懷特那句話。基金會在那一帶挖到英國陶器，估計可能有六到十個移民到過。他們宣布找到了，關鍵證據是一塊拇指大的鉛片，認出是 16 世紀末德國奧格斯堡的布匹鉛封，就是掛在整匹布上、壓著產地印記的小鉛牌。"
+    },
+    {
+      "type": "p",
+      "text": "他們的文章開頭先說：「這不是又一個騙局或不實宣稱。」一份報告先說自己不是騙局，這句話本身不算證據。國家公園管理局說，伯蒂郡沒有遺骸、墓、房子或村落，陶片也可能是更早的英國人交易給原住民的。尤恩 2020 年就說過：「他們是在找證明，不是在找反證。」"
+    },
+    {
+      "type": "table",
+      "title": "三條去路，各自最硬的證據與卡住的地方",
+      "head": [
+        "去路",
+        "最有力的證據",
+        "解釋不了的事",
+        "卡在哪裡"
+      ],
+      "rows": [
+        [
+          "往南到克羅埃坦（今哈特拉斯島），和曼特奧的族人同住",
+          "柱子上刻的就是 CROATOAN，沒有十字；2025 年報導，在定年為那個時期的土層下挖到打鐵鐵屑，而當地原住民不打鐵",
+          "島上沒有任何墓、遺骸或房子能確定是移民的；那枚「金戒指」驗出是黃銅，尤恩認為多半是交易品；一起出土的東西晚了約一百年",
+          "證據不足：出土的歐洲東西分不出是移民自己帶來的，還是跟船交易來的；鐵屑研究尚未經同儕審查"
+        ],
+        [
+          "往內陸 50 英里，到阿爾伯馬爾灣西端的喬萬河口（今伯蒂郡）",
+          "懷特寫過移民「準備往大陸裡面搬 50 英里」；地圖補丁下正好藏著一個堡壘符號；Site X、Site Y 出土 16 世紀英國陶器與德國奧格斯堡的布匹鉛封",
+          "沒有遺骸、墓、建築或村落；衛星影像也找不到堡壘",
+          "證據不足：懷特原文沒寫方向；陶片也可能是後來的英國人交易給原住民的；基金會未列出同儕審查發表"
+        ],
+        [
+          "往北到切薩皮克灣，後來被波瓦坦的人殺害",
+          "詹姆斯鎮的殖民者問當地人，聽說很多移民在他們到來前死於一場戰鬥；斯特雷奇 1612 年寫下屠殺",
+          "切薩皮克一帶完全沒有考古證據；移民裡沒有會走外海的水手",
+          "說法本身是轉述：斯特雷奇寫了屠殺，也寫了有人逃過、七人活著在打銅；尤恩等學者認為兩者對不起來"
+        ]
+      ],
+      "caption": "依美國國家公園管理局〈Major Theories of the Lost Colony〉（2026-11-02 更新）、懷特 1590 年記述、Ewen 與 Shields 2024 年的書（轉引書評）、各發掘報導整理。三條路都碰上同一場旱災：年輪顯示 1587–1589 年是 800 年來最旱的三年。"
+    },
+    {
+      "type": "h",
+      "text": "三條路上都還缺一座墓"
+    },
+    {
+      "type": "p",
+      "text": "1998 年《科學》期刊上一篇年輪研究發現，1587 到 1589 年是八百年來最旱的三年。這說得通他們為什麼在島上待不住，說不出他們去了哪裡；三條路碰上的都是同一場旱。",
+      "tag": "推論"
+    },
+    {
+      "type": "p",
+      "text": "1587 年的村子在羅阿諾克島的哪裡，到今天都沒找到。基金會認為，海岸侵蝕和沙丘把聚落大半毀掉或蓋住了。"
+    },
+    {
+      "type": "p",
+      "text": "**不少學者押的是：這批人散開了，住進了當地原住民的村子。** 要結案，缺的是一件分得出「自己帶來」還是「交易換來」的東西：一棟歐洲人的房子，或一座陪葬是歐洲東西的 16 世紀墓。要我押，我押往南。約好的暗號是刻下要去的地方，柱子上刻的就是克羅埃坦，而且沒有十字。"
+    },
+    {
+      "type": "p",
+      "text": "11 月 4 日北卡的公共廣播報導，基金會正在羅阿諾克島 Thomas Hariot 步道旁開挖。2008 到 2010 年他們在這條步道挖過三季，沒挖到任何 16 世紀的遺構。報導說接下來幾週，天氣許可的話，遊客可以站在旁邊看。報導沒說他們要找什麼。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "John White Returns to Roanoke; an excerpt from \"The fift voyage of Master John White into the West Indies and parts of America called Virginia, in the yeere 1590\" (1600)",
+      "publisher": "Encyclopedia Virginia（Virginia Humanities）",
+      "date": "2020-12-07",
+      "url": "https://encyclopediavirginia.org/primary-documents/john-white-returns-to-roanoke-an-excerpt-from-the-fift-voyage-of-master-john-white-into-the-west-indies-and-parts-of-america-called-virginia-in-the-yeere-1590-1600/",
+      "note": "Hakluyt, Principal Navigations（1600）3:292–293；部分拼寫已現代化；十字符號與背景說明（登岸日為維吉尼亞・戴爾三歲生日）"
+    },
+    {
+      "title": "Return to Roanoke（John White, 1590）",
+      "publisher": "Constitution Society 轉錄自 Hakluyt, Principal Navigations, III（1600）",
+      "date": "1600",
+      "url": "https://www.constitution.org/primarysources/ronoake.html",
+      "note": "英文引文以此舊拼寫全文為準：C R O、CROATOAN、50 miles into the maine、十字暗號、溺斃七人、斷纜丟錨、月光號"
+    },
+    {
+      "title": "Major Theories of the Lost Colony",
+      "publisher": "美國國家公園管理局 Fort Raleigh National Historic Site",
+      "date": "2026-11-02",
+      "url": "https://www.nps.gov/fora/learn/historyculture/major-theories-of-the-lost-colony.htm",
+      "note": "六種解釋各自的問題；頁面日期為最後更新日"
+    },
+    {
+      "title": "1587: The Lost Colony",
+      "publisher": "美國國家公園管理局 Fort Raleigh National Historic Site",
+      "date": "2026-11-02",
+      "url": "https://www.nps.gov/fora/learn/historyculture/1587-the-lost-colony.htm",
+      "note": "費南德斯拒絕北上、喬治・豪、維吉尼亞・戴爾出生、懷特 8 月 29 日離開；本頁寫 118 人，Major Theories 頁寫 117 人"
+    },
+    {
+      "title": "1590 Rescue Voyage",
+      "publisher": "美國國家公園管理局 Fort Raleigh National Historic Site",
+      "date": "2026-10-30",
+      "url": "https://www.nps.gov/fora/learn/historyculture/1590-rescue-voyage.htm",
+      "note": "無敵艦隊延誤救援、1590 年 8 月 18 日登岸"
+    },
+    {
+      "title": "The Lost Colony and Jamestown Droughts（Stahle, Cleaveland, Blanton, Therrell, Gay）",
+      "publisher": "Science 280(5363): 564–567；DOI 10.1126/science.280.5363.564",
+      "date": "1998-04-24",
+      "url": "https://doi.org/10.1126/science.280.5363.564",
+      "note": "依 PubMed 摘要（PMID 9554842）：1587–1589 為 800 年來最嚴重乾旱；1606–1612 為 770 年來最乾的七年"
+    },
+    {
+      "title": "Lost Not Found: An Analysis of the European Artifacts at the Cape Creek (31DR1) Site（Autumn J. Saski）",
+      "publisher": "East Carolina University 人類學系碩士論文",
+      "date": "2024-07",
+      "url": "https://thescholarship.ecu.edu/bitstreams/327a091e-e304-4556-9951-716b5a207f3f/download",
+      "note": "讀摘要、第三至四章（1587–1590 經過、羅阿諾克島與哈特拉斯島歷次發掘）、第七章戒指段；1587 年日期轉引 Quinn 1985，戒指結論轉引 Ewen & Farrell 2019（North Carolina Historical Review 96(4): 408–425），此文原文未讀到"
+    },
+    {
+      "title": "The Historie of Travaile into Virginia Britannia（William Strachey；R. H. Major 編）",
+      "publisher": "Hakluyt Society",
+      "date": "1849",
+      "url": "https://archive.org/details/historietravail00majogoog",
+      "note": "1612 年寫成；依 archive.org OCR 文字讀「preserved seven of the English alive」（約頁 26）與「miserably slaughtered」（約頁 85）兩段，OCR 錯字多"
+    },
+    {
+      "title": "Review of Becoming the Lost Colony（Charles R. Ewen & E. Thomson Shields Jr., McFarland 2024）",
+      "publisher": "North Carolina Literary Review Online（Donald Paul Haspel）",
+      "date": "2024",
+      "url": "https://nclr.ecu.edu/wp-content/pv-uploads/sites/460/Haspel-EwenShields-review.pdf",
+      "note": "書中對斯特雷奇是二手資料的評語（原書頁 50、52）轉引自書評；原書未讀"
+    },
+    {
+      "title": "\"La Virginea Pars\"（John White）",
+      "publisher": "Wikimedia Commons 轉載大英博物館館藏說明（館藏號 1906,0509.1.3）",
+      "date": "",
+      "url": "https://commons.wikimedia.org/wiki/File:Drawing,_print_study,_map_(BM_1906,0509.1.3).jpg",
+      "note": "材料、尺寸 478 × 235 mm、年代 1585–1593；2012 年以燈箱自下打光檢查兩塊補丁。大英博物館館藏頁 https://www.britishmuseum.org/collection/object/P_1906-0509-1-3 拒絕自動讀取"
+    },
+    {
+      "title": "Scientists report new clue to fate of Roanoke Lost Colony",
+      "publisher": "NBC News（Associated Press）",
+      "date": "2012-05-03",
+      "url": "https://www.nbcnews.com/id/wbna47288500",
+      "note": "Brent Lane 的提問與評語；第一殖民地基金會與大英博物館共同公布"
+    },
+    {
+      "title": "A New Voyage to Carolina（John Lawson, 1709）",
+      "publisher": "Project Gutenberg 電子書 1838（archive.org 鏡像）",
+      "date": "1709",
+      "url": "https://archive.org/details/anewvoyagetocaro01838gut",
+      "note": "「Hatteras Indians」段"
+    },
+    {
+      "title": "Lost colony of Roanoke",
+      "publisher": "University of Bristol News",
+      "date": "2015-08-12",
+      "url": "https://www.bristol.ac.uk/news/2015/august/lost-colony.html",
+      "note": "2009 年起在哈特拉斯島、70 多處挖掘；紐倫堡算籌、劍柄、石板；霍頓「no smoking-gun proof」"
+    },
+    {
+      "title": "The Mystery of Roanoke Endures Yet Another Cruel Twist（Andrew Lawler）",
+      "publisher": "Smithsonian Magazine",
+      "date": "2017-04-07",
+      "url": "https://www.smithsonianmag.com/history/mystery-roanoke-endures-yet-another-cruel-twist-180962837/",
+      "note": "戒指 XRF 驗出黃銅；Ewen、Farrell、Horton 引語；同出物件 1670–1720"
+    },
+    {
+      "title": "Newfound survivor camp may explain fate of the famed Lost Colony of Roanoke（Andrew Lawler）",
+      "publisher": "National Geographic",
+      "date": "2020-11-05",
+      "url": "https://www.nationalgeographic.com/history/article/newfound-survivor-camp-may-explain-lost-colony-roanoke",
+      "note": "Site X、Site Y；Luccketti、Ewen、Horton 引語；寫 115 人"
+    },
+    {
+      "title": "Did the Lost Colony of Roanoke Disappear or Just Assimilate?（Elana Spivack）",
+      "publisher": "HISTORY",
+      "date": "2025-06-23",
+      "url": "https://www.history.com/articles/lost-colony-roanoke-assimilation",
+      "note": "2025 年 5 月鍛鐵鱗片；DuVal、Leeson、Ewen 引語；尚未經同儕審查。2026-08-28 更新"
+    },
+    {
+      "title": "New artifacts on Hatteras point to the real fate of the Lost Colony（Lisa Godley）",
+      "publisher": "WHRO Public Media",
+      "date": "2025-01-20",
+      "url": "https://www.whro.org/arts-culture/2025-01-20/new-artifacts-on-hatteras-point-to-the-real-fate-of-the-lost-colony",
+      "note": "Scott Dawson 引語；報導時已說「recently」找到鍛鐵鱗片，故正文不寫 2025 年 5 月"
+    },
+    {
+      "title": "Lost Colony of Roanoke may have assimilated into Indigenous society, archaeologist claims — but not everyone is convinced（Kristina Killgrove）",
+      "publisher": "Live Science",
+      "date": "2025-06-10",
+      "url": "https://www.livescience.com/archaeology/lost-colony-of-roanoke-may-have-assimilated-into-indigenous-society-archaeologist-claims-but-not-everyone-is-convinced",
+      "note": "霍頓 2025 年的單位為英國皇家農業大學（Royal Agricultural University）；他說鍛鐵鱗片是「last summer」挖到的，壓在貝殼堆積層下；尚未在同儕審查期刊發表"
+    },
+    {
+      "title": "The Lost Colony is Found! How We Did It.",
+      "publisher": "First Colony Foundation",
+      "date": "2026",
+      "url": "https://www.firstcolonyfoundation.org/news/lost-colony-is-found/",
+      "note": "原頁未標發文日期，只見頁尾 © 2026。發掘單位自己的主張：Site X、Site Y、奧格斯堡布匹鉛封、衛星影像無所獲；文中未列期刊或同儕審查，基金會報告頁也沒有 Site X／Y 報告"
+    },
+    {
+      "title": "Archeology presentations offered by First Colony Foundation at Fort Raleigh National Historic Site",
+      "publisher": "美國國家公園管理局 Fort Raleigh National Historic Site",
+      "date": "2007-06-18",
+      "url": "https://www.nps.gov/fora/learn/news/archeology-presentations-offered-by-first-colony-foundation-at-fort-raleigh-national-historic-site.htm",
+      "note": "「evidence of the 117-person Lost Colony remain elusive」"
+    },
+    {
+      "title": "What Is Site X And What Does It Tell Us About The 'Lost Colony'?（Andrew Tie）",
+      "publisher": "WUNC",
+      "date": "2015-08-12",
+      "url": "https://www.wunc.org/arts-culture/2015-08-12/what-is-site-x-and-what-does-it-tell-us-about-the-lost-colony",
+      "note": "Salmon Creek 北岸；Luccketti 估六到十人"
+    },
+    {
+      "title": "Visitors to Fort Raleigh National Historic Site will have a chance to watch archaeologists at work（Annette Weston）",
+      "publisher": "Public Radio East",
+      "date": "2026-11-04",
+      "url": "https://www.publicradioeast.org/2026-11-04/visitors-to-fort-raleigh-national-historic-site-will-have-a-chance-to-watch-archaeologists-at-work",
+      "note": "第一殖民地基金會在 Thomas Hariot 步道旁開挖，接續 2008–2010 年；未給收工日期"
+    }
+  ]
+}
