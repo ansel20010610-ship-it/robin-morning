@@ -4,11 +4,11 @@
  "status": "update",
  "form": "argument",
  "voice": "eulogist",
- "title": "沒參加過比賽的鋼琴家 Lifschitz 過世，49 歲",
- "dek": "「他是你聽幾個音就認得出來的人。」同行 Igor Levit 這樣說 Konstantin Lifschitz。",
- "brief": "鋼琴家 Konstantin Lifschitz 11 月 26 日過世，49 歲，生於烏克蘭，在瑞士盧塞恩教書。他沒參加過任何鋼琴比賽，17 歲錄的巴哈《郭德堡變奏曲》拿到葛萊美獎提名，後來又錄了一次，兩張聽起來不一樣。經紀公司說他病了很久。",
+ "title": "決定不參加任何比賽的鋼琴家 Lifschitz 過世，49 歲",
+ "dek": "17 歲那年他錄了巴哈的《郭德堡變奏曲》，十八年後再錄一次，把當年唯一跳過的反覆補了回來。",
+ "brief": "鋼琴家 Konstantin Lifschitz 11 月 26 日過世，49 歲，經紀公司說他病了很久。他在莫斯科念完音樂學校就決定不參加任何鋼琴比賽，17 歲錄的巴哈《郭德堡變奏曲》被提名葛萊美獎。他後來住在瑞士，在盧塞恩的音樂學院教琴，學校說他影響了數不清的鋼琴家。",
  "topic_key": "obituary:lifschitz-2026",
- "updated_at": "2026-11-29T05:29:00+08:00",
+ "updated_at": "2026-11-29T05:41:00+08:00",
  "spoiler": null,
  "disclaimer": null,
  "hero": {
@@ -17,7 +17,7 @@
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Moscow_Conservatory_maluy_zal_01_by_shakko.jpg/1280px-Moscow_Conservatory_maluy_zal_01_by_shakko.jpg",
   "width": 1280,
   "height": 960,
-  "alt": "從樓座往下拍的音樂廳舞台：一架黑色平台鋼琴和一張琴凳擺在舞台前緣，後方是一整面銀色管子的管風琴和木頭牆板，舞台上方是白色的大拱門。",
+  "alt": "從樓座往下拍的音樂廳舞台：舞台中段擺著一架掀開琴蓋的黑色平台鋼琴和一張琴凳，左邊靠牆另有一架蓋著黑罩子的鋼琴，右邊立著一道白色的布屏風；後方是銀色管子的管風琴和木頭牆板，舞台上方是白色的大拱門。",
   "caption": "莫斯科音樂院的小廳，2011 年拍攝。Lifschitz 1994 年在這個廳錄了第一次的《郭德堡變奏曲》。照片裡不是他。",
   "credit": "shakko（Own work）",
   "license": "CC BY-SA 3.0",
@@ -28,19 +28,27 @@
  "body": [
   {
    "type": "p",
-   "text": "鋼琴家 **Konstantin Lifschitz** 11 月 26 日（週四）過世，49 歲，離 12 月 10 日的 50 歲生日只差兩個星期。他生在當時還屬蘇聯的烏克蘭哈爾科夫，在莫斯科學琴，後來住在瑞士，在盧塞恩的音樂學院教書。他的經紀公司 11 月 27 日對德國的 BR 古典台說，他病了很久；BR 與《法蘭克福匯報》都寫是黑色素瘤。《法蘭克福匯報》的樂評人 Jan Brachmann 在悼文裡寫，Lifschitz 最愛的，是不照大家都知道、大家都跟著講的說法去想事情。"
+   "text": "鋼琴家 **Konstantin Lifschitz** 過世了，49 歲。他的經紀公司說，他是 11 月 26 日（週四）走的，生前病了很久；再過兩個星期，他就滿 50 歲。他生在烏克蘭的哈爾科夫，當時還屬於蘇聯，5 歲進莫斯科的音樂學校學琴，後來住在瑞士，在盧塞恩的音樂學院教書。要我用一句話記他：大家都照著走的路，他會先停下來想一遍，想完常常就不走了。"
   },
   {
    "type": "p",
-   "text": "他的路本來就和別人不一樣。多數鋼琴家靠比賽出頭，他在莫斯科念完音樂學校，決定**一場鋼琴比賽都不參加**，國際上的演奏生涯還是建起來了。1994 年 6 月，他 17 歲，在莫斯科音樂院的小廳替日本的 Denon 唱片公司錄了巴哈的《郭德堡變奏曲》，一首要彈近 80 分鐘的曲子。這張錄音拿到葛萊美獎提名，隔年他又得了德國的 Echo Klassik 新人獎。"
+   "text": "最早的一次是比賽。Lifschitz 在莫斯科念完書，**決定不參加任何鋼琴比賽**。德國巴伐利亞廣播的古典台 BR Klassik 11 月 27 日報導死訊時說，這和一般人的做法正好相反；可是他的國際演奏生涯照樣走了出來。"
+  },
+  {
+   "type": "p",
+   "text": "讓他出名的是巴哈的**《郭德堡變奏曲》**。這首曲子 1741 年出版，一段主題，後面接 30 個變奏，最後主題再回來一次。1994 年他從音樂學校畢業，畢業音樂會就拿它開場；同年 6 月，他在莫斯科音樂院的小廳替 Denon 唱片錄下全曲，彈了 79 分鐘。那年他 17 歲。1995 年他在德國拿到 Echo Klassik 唱片獎的年度新人獎，1996 年唱片發行，又被提名葛萊美獎。BR 說，他生前特別受到肯定的，是成套彈巴哈、成套彈貝多芬。"
   },
   {
    "type": "h",
-   "text": "同一首曲子錄兩次"
+   "text": "十八年後，同一首再錄一次"
   },
   {
    "type": "p",
-   "text": "**同一首曲子，他錄了兩次，而且兩次不一樣。** 2012 年，他在德國維爾茨堡音樂學院的大廳現場又錄了一次，由 Orfeo 唱片發行。樂評人 Ralph Moore 把兩張並排聽，說第二張比較成熟，比較冷靜，也比較偏理智。最後他說兩張他不選：前一張勝在流動的浪漫熱情，後一張有貴族般的嫻熟。"
+   "text": "2012 年，他在德國維爾茨堡音樂學院的大廳又錄了一次《郭德堡》，這次是現場錄音，由 Orfeo 唱片發行。其中一個差別在第 25 變奏。譜上有些段落標著要彈兩遍，叫做反覆。1994 年那張，他所有的反覆都照彈，只有第 25 變奏沒彈；2012 年，他把這一個變奏的反覆也彈了，速度快了很多，整段反而變長。"
+  },
+  {
+   "type": "p",
+   "text": "樂評人 Ralph Moore 把兩張放在一起聽，說第二張比較成熟、比較沉思，整體更冷靜，也更偏理智。可是兩張他都留在架上：前一張有流動的浪漫熱情，後一張有貴族氣的純熟，要他二選一，他不願意。他 2015 年寫評論的時候，1994 年那張已經絕版。所以要認識 Lifschitz，就從 2012 年 Orfeo 那張開始。"
   },
   {
    "type": "table",
@@ -95,27 +103,43 @@
   },
   {
    "type": "h",
-   "text": "貝多芬的裝飾音，和停頓"
+   "text": "貝多芬，譜上沒寫的也加"
   },
   {
    "type": "p",
-   "text": "Brachmann 聽他彈貝多芬，印象最深的是早期的奏鳴曲：一個樂章開頭那一大段要重彈一遍的時候，Lifschitz 會自己加裝飾音。樂譜上沒寫的，他也敢加。Brachmann 寫，對 Lifschitz 來說，巴哈、莫札特、海頓那個年代演奏者即興加花的傳統，到了貝多芬並沒有斷。"
+   "text": "德國《法蘭克福匯報》11 月 27 日的悼文，是 Jan Brachmann 寫的，他和 Lifschitz 一起當過比賽評審。他寫到 Lifschitz 怎麼收《郭德堡》：30 個變奏彈完，主題最後回來的那一次，他讓張力、速度和音量一路往上推，推到最高點。Brachmann 說，Lifschitz 就是愛這類原創的想法，不跟著全世界都知道、都在學舌的那一套走。"
   },
   {
    "type": "p",
-   "text": "2017 到 2019 年，他在香港大學錄下貝多芬 32 首鋼琴奏鳴曲，一共十張 CD，由 Alpha Classics 發行。評價很兩極。MusicWeb 的樂評人 Philip Borg-Wheeler 寫，Lifschitz 在強拍前常常頓一下，這個習慣一路出現，變成一種讓人惱火的怪癖。同一篇評論也寫，他寧可被逼著重新想這些曲子，也不要聽一場客客氣氣的例行演出；但 Lifschitz 的怪異，太多時候讓他覺得和貝多芬的精神格格不入。"
+   "text": "他也寫，聽 Lifschitz 彈貝多芬的奏鳴曲是一種享受。早期的幾首奏鳴曲裡，樂章開頭那一大段照譜要再彈一遍，Lifschitz 彈第二遍時會自己加上裝飾音，就是譜上沒寫、多出來的小音符。照 Brachmann 的說法，他這樣打破了一條教條：彈貝多芬，只准彈譜上寫的。巴哈、莫札特、海頓那個年代，演奏的人即興、加花是理所當然；對 Lifschitz 來說，這個傳統到了貝多芬並沒有斷。"
+  },
+  {
+   "type": "p",
+   "text": "2017 到 2019 年，他在香港大學錄完貝多芬全部 32 首鋼琴奏鳴曲，一共十張 CD，由 Alpha 唱片發行。唱片評論網站 MusicWeb 上的一位樂評人就不太買帳。他說 Lifschitz 在強拍前老愛頓一下，這個習慣從頭到尾一再出現，變成惱人的怪癖。他也寫，比起客客氣氣、照表操課的演奏，他寧可被逼著重新想這些曲子；可是 Lifschitz 的怪，太常讓他覺得和貝多芬的精神不合。他的結論是，好的演出要多得多，這套才值得推薦。"
+  },
+  {
+   "type": "p",
+   "text": "我不打算替他辯護。Brachmann 聽得享受的，和這位樂評人聽得心煩的，是同一個不肯照慣例彈貝多芬的人。"
   },
   {
    "type": "h",
-   "text": "學生和評審席"
+   "text": "評審席上，臉藏不住"
   },
   {
    "type": "p",
-   "text": "2008 年起，Lifschitz 在盧塞恩音樂學院教了 18 年。學校給 BR 的聲明說，他讓無數鋼琴家受到影響與啟發。Brachmann 不到兩年前才和他一起坐在萊比錫巴赫大賽的鋼琴評審席，大家都叫他 Kostja。Brachmann 寫，技術完美打動不了他；他愛的是冒險、原創、機靈的出其不意，還有情感上的勇氣。"
+   "text": "德國萊比錫有一個以巴哈為名的比賽。一年半前，Brachmann 和他一起坐在這個比賽鋼琴組的評審席上，當年決定不去比賽的人，這回坐到了評審那一邊。同桌的評審都叫他的小名 Kostja。規定不准開口討論選手，可是 Kostja 聽選手彈琴時，身體和臉上的反應又衝又直，一看就知道他在想什麼。Brachmann 寫，**技術完美打動不了他**；他愛的是冒險、原創、機靈的出其不意、情感上的勇氣，還有一針見血的見解。"
   },
   {
    "type": "p",
-   "text": "同行的悼念很多。大鍵琴家 Mahan Esfahani 說，他認識的彈巴哈的人裡，Lifschitz 最好、最有意思，也最肯往深處挖。Igor Levit 說，聽幾個音就知道是他。鋼琴家 Gabriela Montero 在倫敦的皇家音樂院和他是同門，兩人都跟 Hamish Milne 學琴，她比他大幾歲。她記得有一次琴房裡只有她和老師兩個人，聽 Lifschitz 彈琴。她說老師很疼這個學生，他是老師特別的學生之一。"
+   "text": "2008 年 9 月起，他在盧塞恩音樂學院教鋼琴，一教 18 年。Brachmann 說他是極受歡迎的老師；學校給 BR 的聲明說，他影響、啟發了數不清的鋼琴家。"
+  },
+  {
+   "type": "p",
+   "text": "他走後，同行寫了很多話。大鍵琴家 Mahan Esfahani 說，他是唯一真心「相信」巴哈的音樂是拿來表達的鋼琴家。鋼琴家 Igor Levit 沒見過他，說他是聽幾個音就認得出來的人，又說真希望見過他一次，一次就好。"
+  },
+  {
+   "type": "p",
+   "text": "鋼琴家 Gabriela Montero 是他在英國皇家音樂院的同學，兩人都跟 Hamish Milne 學琴。她記得的是一間琴房：「琴房裡只有 Hamish 和我，聽 Kostya 施展他的魔法。」"
   }
  ],
  "sources": [
@@ -124,21 +148,21 @@
    "publisher": "BR-KLASSIK（Bayerischer Rundfunk）",
    "date": "2026-11-27",
    "url": "https://www.br-klassik.de/aktuell/news-kritik/pianist-konstantin-lifschitz-gestorben-luzern-100.html",
-   "note": "經紀公司 11-27 向 BR 確認過世、病了很久；朋友與同行悼念，寫黑色素瘤；不參加比賽、Echo Klassik 1995；盧塞恩音樂學院聲明（18 年、影響無數鋼琴家）。BR 寫 1996 年「erhielt」葛萊美獎，與其他來源的「提名」不一致，正文採提名。未寫過世地點。"
+   "note": "經紀公司 11-27 向 BR 確認過世、病了很久；不參加比賽（與一般做法相反）、Echo Klassik 1995；巴哈與貝多芬的系列最受肯定；盧塞恩音樂學院聲明（18 年、影響無數鋼琴家）。BR 編輯的敘述把黑色素瘤掛在朋友與同行的悼念上，不是官方聲明或家屬證實，正文不寫病名。BR 寫 1996 年「erhielt」葛萊美獎，與 Hyperion、bach-cantatas 的「提名」不一致，正文採提名。未寫過世日期與地點。"
   },
   {
    "title": "Zum Tod des Pianisten Konstantin Lifschitz",
    "publisher": "Frankfurter Allgemeine Zeitung（Jan Brachmann）",
    "date": "2026-11-27",
    "url": "https://www.faz.net/aktuell/feuilleton/musik-und-buehne/konzert/zum-tod-des-pianisten-konstantin-lifschitz-201724938.html",
-   "note": "全文：經紀公司通報 11 月 26 日過世、50 歲生日前兩週；貝多芬裝飾音；2008 年起在盧塞恩教書；萊比錫巴赫大賽評審；Brachmann 對他喜愛的特質的描寫。悼文寫「vor anderthalb Jahren」同席評審，正文改寫成不到兩年前。"
+   "note": "全文：經紀公司通報 11 月 26 日過世、50 歲生日前兩週（日期只見於此）；聽他彈貝多芬奏鳴曲是享受、早期奏鳴曲呈示部反覆時加裝飾音；《郭德堡》結尾推到頂點、愛這類原創想法；2008 年起在盧塞恩教書；「vor anderthalb Jahren」同坐萊比錫巴哈大賽鋼琴評審席（不准口頭討論，他的反應衝動、一看就懂）；Brachmann 對他喜愛的特質的描寫。悼文提到的病名正文不寫。"
   },
   {
    "title": "Tributes pour in for Bach genius, 49",
    "publisher": "Slippedisc（Norman Lebrecht）",
    "date": "2026-11-28",
    "url": "https://slippedisc.com/2026/11/tributes-pour-in-for-bach-genius-49/",
-   "note": "Esfahani、Levit、Montero 的悼念原文。Montero 寫她與 Lifschitz 都跟 Hamish Milne 學、他比她小幾歲。"
+   "note": "Esfahani、Levit、Montero 的悼念原文。Levit 寫「I wish I had met him, even once」。Montero 寫她與 Lifschitz 在 RAM 都跟 Hamish Milne 學。"
   },
   {
    "title": "Major pianist dies at 49",
@@ -188,6 +212,13 @@
    "date": "2026-11-28",
    "url": "https://www.hslu.ch/de-ch/musik/personen/person-detail-site?pid=802",
    "note": "頁面無發布日，日期為查閱日。「Seit September 2008 unterrichtet Konstantin Lifschitz an der Hochschule Luzern - Musik.」"
+  },
+  {
+   "title": "Konstantin Lifschitz (Piano) - Short Biography",
+   "publisher": "Bach Cantatas Website（Aryeh Oron）",
+   "date": "2006-10-01",
+   "url": "https://www.bach-cantatas.com/Bio/Lifschitz-Konstantin.htm",
+   "note": "頁面寫「Contributed by Aryeh Oron (October 2006)」，日期依此月份。「This recording, when released in 1996, was nominated for a Grammy Award」；「Also in 1995 he won the German Echo Classic Record Prize, as a \"New Young Artist\" of the year」。順序：1995 年 Echo Klassik 新人獎在先，1996 年 Denon 唱片發行、提名葛萊美在後。"
   }
  ]
 }
