@@ -1,0 +1,497 @@
+{
+  "column": "literature",
+  "date": "2026-11-29",
+  "title": "哈姆雷特那句獨白，最早印的是「關鍵在這裡」",
+  "dek": "1603 年最早的印本裡，哈姆雷特說的是 \"I there's the point\"，不是 \"that is the question\"。",
+  "brief": "莎士比亞《哈姆雷特》的 \"To be, or not to be\"，1603 年最早的印本後面接「對，關鍵在這裡」，1604 年才是「這就是問題」。1603 年那段話的死後有一位永恆的審判者，1604 年只說是沒人回來過的國度。讓人忍著活下去的，也從「希望」換成「恐懼」。",
+  "topic_key": "literature:shakespeare-hamlet-3-1-56",
+  "form": "compare",
+  "voice": "correspondent",
+  "updated_at": "2026-11-29T02:14:00+08:00",
+  "spoiler": "本文談到《哈姆雷特》第三幕第一場：國王與大臣躲起來偷聽，哈姆雷特說完獨白後見到奧菲莉亞",
+  "disclaimer": null,
+  "hero": {
+    "id": "hero",
+    "kind": "document",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Ham-1603-22275x-hun-c01-017.jpg/1280px-Ham-1603-22275x-hun-c01-017.jpg",
+    "src_large": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Ham-1603-22275x-hun-c01-017.jpg/3840px-Ham-1603-22275x-hun-c01-017.jpg",
+    "width": 1280,
+    "height": 821,
+    "alt": "一本攤開的舊書，左右兩頁都是鑲在淺色新紙框裡的泛黃書頁，印著密密的英文詩行。左頁上方書眉被裁去一半，右頁書眉印著 Prince of Denmarke。左頁下半有一行以 Ham. To be, or not to be 開頭。書的左邊放著一把直尺。",
+    "caption": "1603 年第一四開本《哈姆雷特》，亨廷頓圖書館藏本的 D4v–E1r 兩頁。左頁下半從 \"Ham. To be, or not to be, I there's the point,\" 開始，右頁接著印完這段獨白，再寫到奧菲莉亞退回信物。這個版本現存只有兩本，這一本 1823 年前後在英國薩福克郡一座莊園的藏書裡被發現。",
+    "credit": "William Shakespeare；亨廷頓圖書館藏本，Shakespeare Quartos Archive 掃描，經 Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ham-1603-22275x-hun-c01-017.jpg",
+    "made": "1603"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "我想抄一句英文台詞給你：\"To be, or not to be\"。它出自莎士比亞的劇本**《哈姆雷特》**。莎士比亞是英格蘭的劇作家，1564 年生，1616 年死。這齣戲大約寫在 1599 到 1601 年之間，是他寫過最長的一部。"
+    },
+    {
+      "type": "p",
+      "text": "故事是這樣起頭的：丹麥王子哈姆雷特的父王剛死，叔叔克勞狄斯當上國王，還娶了他的母親。父王的鬼魂出現，告訴他自己是被叔叔害死的，要他報仇。\"To be, or not to be\" 是哈姆雷特一個人說的一長段話。戲裡這種說法叫獨白，就是角色對著自己、也對著台下觀眾，把心裡的話說出來。"
+    },
+    {
+      "type": "p",
+      "text": "為什麼現在寫它？沒有紀念日，也沒有新聞。我想寫，是因為這是英語最有名的台詞之一，可是它第一次印成書的時候，長得不一樣。後來大家引用的是 \"To be, or not to be, that is the question\"，活著，還是不活著，這就是問題。最早那一本印在 1603 年，後半句寫的是 **\"I there's the point\"**。"
+    },
+    {
+      "type": "p",
+      "text": "《哈姆雷特》留下三個早期印本。一本印在 1603 年，一本印在 1604 年，還有一本是莎士比亞死後七年、1623 年出的劇作全集。研究的人把 1603 年那本叫 Q1，1604 年那本叫 Q2，1623 年的全集叫 F1。三本各有別本沒有的句子。我主要比 Q1 和 Q2，F1 只在幾個地方拿來對照。"
+    },
+    {
+      "type": "p",
+      "text": "Q1 有很長一段時間根本沒人知道。直到 1823 年，也可能更早一點，才有人在英國薩福克郡亨利・班伯里爵士的莊園藏書裡找到一本。到今天只剩兩本：一本在美國加州的亨廷頓圖書館，就是班伯里那一本；另一本在大英圖書館。最上面那張圖是亨廷頓那一本，這段獨白從左頁下半開始。"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.225,
+        0.585,
+        0.235,
+        0.195
+      ],
+      "position": "左頁下半，約佔寬度四分之一",
+      "caption": "Q1 的獨白開頭。第一行逗號後面沒空格，印成 \"To be,or not to be, I there's the point,\"；\"I\" 就是 \"Ay\"（對）。往下第五行是 \"And borne before an euerlasting Iudge,\"，Q2 沒有這位審判者。"
+    },
+    {
+      "type": "h",
+      "text": "兩張書名頁"
+    },
+    {
+      "type": "p",
+      "text": "兩本書的書名頁，各自說了一點自己的來歷。Q1 寫這齣戲 \"hath beene diuerse times acted\"，在倫敦演過好幾次，也在劍橋、牛津兩所大學演過。隔一年的 Q2 寫的是 \"Newly imprinted and enlarged to almost as much againe as it was, according to the true and perfect Coppie\"，重新印行，增補到幾乎是原來的兩倍，根據的是真實完整的稿本。"
+    },
+    {
+      "type": "p",
+      "text": "書名頁怎麼說是一回事，學者怎麼看是另一回事。替加拿大維多利亞大學的線上莎劇計畫寫版本導論的學者 David Bevington 說，Q1 是一個「看來未經授權」的版本，篇幅大約只有 Q2 和 F1 的一半。他也說，Q2「似乎主要根據莎士比亞自己的手稿」。照維基百科的統計，Q2 和 F1 比 Q1 長了一千六百多行。"
+    },
+    {
+      "type": "p",
+      "text": "Q1 到底怎麼來的，從 1823 年它被找到以後，學者就開始爭，到現在還沒爭完。1909 年，學者 Alfred W. Pollard 替這類版本取了一個名字，叫「壞四開本」，意思是被認為盜印、文字殘缺的本子。1915 年，學者 Henry David Gray 用「憑記憶重建」的想法分析 Q1：有些劇本，是受雇演小角色的演員憑記憶把台詞湊出來的。最常被點名的是演 Marcellus 這個角色的那位，因為這個角色在場時，印出來的字明顯比較準。也有人認為 Q1 是為了到外地巡演刪短的本子，或是這齣戲比較早的一個版本。不過 2008 年，學者 Jonathan Bate 說，相信 Q1 可能來自較早版本的人「極少數」。"
+    },
+    {
+      "type": "p",
+      "text": "Bevington 的說法是，Q1 是不是靠記憶重建出來的，到今天還在爭論和推測，所以他用比較中性的「未經授權」來稱呼它。這件事我沒資格裁判。我能做的，是把同一段話的兩頁擺在一起，一處一處看。"
+    },
+    {
+      "type": "spoiler",
+      "text": "下面談到第三幕第一場怎麼安排：國王與大臣躲起來偷聽，哈姆雷特說完獨白，接著見到奧菲莉亞。"
+    },
+    {
+      "type": "h",
+      "text": "他走進來的時候"
+    },
+    {
+      "type": "p",
+      "text": "先說這段話在戲裡的位置。Q2 把它放在第三幕第一場。大臣波洛涅斯認定王子是為了愛情發瘋，國王同意試一試。他們安排波洛涅斯的女兒**奧菲莉亞**拿著一本書，在走廊上「巧遇」王子，兩個大人躲起來偷聽。書頁上先印 \"Enter Hamlet.\"，哈姆雷特上場；波洛涅斯接一句 \"I heare him comming, with-draw my Lord.\"，我聽到他來了，陛下，我們退下吧。再下一行，就是 \"To be, or not to be\"。"
+    },
+    {
+      "type": "p",
+      "text": "劇本沒有交代哈姆雷特知不知道有人在聽。他說完這段話，才看見奧菲莉亞。在 Q2 裡，這一場之前，他已經見過來宮廷演戲的戲班，也說完另一段獨白，決定用一齣戲去 \"catch the conscience of the King\"，抓住國王的良心。"
+    },
+    {
+      "type": "p",
+      "text": "Q1 的順序不一樣。大臣在 Q1 裡不叫波洛涅斯，叫柯蘭比斯。他一說完偷聽的計畫，國王就說 \"see where hee comes poring vppon a booke\"，你看，他來了，埋頭在一本書裡。柯蘭比斯叫奧菲莉亞拿這本書讀，走遠一點，國王不會被看見。接著哈姆雷特就開口了。這時候戲班還沒來。Q1 要等到他跟奧菲莉亞說完話、又被柯蘭比斯問了幾句之後，戲班才出現，他才說另一段罵自己的獨白。"
+    },
+    {
+      "type": "figure",
+      "id": "f2",
+      "kind": "document",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Ham-1604-22276x-hun-c01-028.jpg/1280px-Ham-1604-22276x-hun-c01-028.jpg",
+      "src_large": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Ham-1604-22276x-hun-c01-028.jpg/3840px-Ham-1604-22276x-hun-c01-028.jpg",
+      "width": 1280,
+      "height": 818,
+      "alt": "攤開的舊書兩頁，泛黃書頁鑲在淺色紙框裡。左頁書眉 The Tragedie of Hamlet，右頁書眉 Prince of Denmarke；右頁中段有一行置中的 Enter Hamlet.，下面是一段詩行，頁底印著 G2。右邊放著一把直尺。",
+      "caption": "1604 年第二四開本，亨廷頓圖書館藏本的 G1v–G2r 兩頁。右頁上半先是波洛涅斯的話，再是國王的幾行，以 \"O heauy burthen.\" 收尾；接著 \"Enter Hamlet.\"、波洛涅斯一句 \"I heare him comming, with-draw my Lord.\"，然後才是 \"To be, or not to be, that is the question,\"。這一頁印到 \"The vndiscouer'd country, from whose borne\"，下一頁接 \"No trauiler returnes\"。",
+      "credit": "William Shakespeare；亨廷頓圖書館藏本，Shakespeare Quartos Archive 掃描，經 Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ham-1604-22276x-hun-c01-028.jpg",
+      "made": "1604–1605"
+    },
+    {
+      "type": "detail",
+      "of": "f2",
+      "region": [
+        0.535,
+        0.375,
+        0.22,
+        0.08
+      ],
+      "position": "右頁中段，Enter Hamlet. 下面兩行起",
+      "caption": "Q2 的開頭：\"Ham. To be, or not to be, that is the question, / Whether tis nobler in the minde to suffer / The slings and arrowes of outragious fortune,\"。Q1 沒有投石與箭，也沒有後面那片苦海。"
+    },
+    {
+      "type": "h",
+      "text": "第一句的後半"
+    },
+    {
+      "type": "quote",
+      "original": "Ham. To be, or not to be, I there's the point,\nTo Die, to sleepe, is that all? I all:\nNo, to sleepe, to dreame, I mary there it goes,\nFor in that dreame of death, when wee awake,\nAnd borne before an euerlasting Iudge,\nFrom whence no passenger euer retur'nd,\nThe vndiscouered country, at whose sight\nThe happy smile, and the accursed damn'd.",
+      "text": "哈姆雷特：活著，還是不活著，對，關鍵就在這裡。\n死了，睡了，就這樣嗎？對，就這樣。\n不，睡了，就會做夢，對，就是這麼回事；\n因為在那死亡的夢裡，我們醒來時，\n會被帶到一位永恆的審判者面前，\n那裡從沒有一個旅人回來過，\n那未被發現的國度，一見到它，\n得福的人微笑，受詛咒的人下地獄。",
+      "cite": "莎士比亞《哈姆雷特》第一四開本（1603），D4v 頁，獨白前 8 行（全段 23 行）；依亨廷頓圖書館藏本掃描，並對照 Internet Shakespeare Editions 舊拼法轉寫 QLN 836–843；長 s 改作 s，其餘照原書拼法；中文本文自譯"
+    },
+    {
+      "type": "quote",
+      "original": "Ham. To be, or not to be, that is the question,\nWhether tis nobler in the minde to suffer\nThe slings and arrowes of outragious fortune,\nOr to take Armes against a sea of troubles,\nAnd by opposing, end them, to die to sleepe\nNo more, and by a sleepe, to say we end\nThe hart-ake, and the thousand naturall shocks\nThat flesh is heire to; tis a consumation\nDeuoutly to be wisht to die to sleepe,\nTo sleepe, perchance to dreame, I there's the rub,",
+      "text": "哈姆雷特：活著，還是不活著，這就是問題：\n心裡默默忍受\n暴虐命運的投石與箭，\n還是拿起武器，對抗一片苦海，\n用反抗結束它們，哪一樣比較高貴？死了，睡了，\n不過如此；說一睡就了結了\n心痛，和肉身注定要承受的\n千百種衝擊，那是一種結局，\n虔誠地求之不得。死了，睡了，\n睡了，也許會做夢；對，麻煩就在這裡。",
+      "cite": "莎士比亞《哈姆雷特》第二四開本（1604），G2r 頁，獨白前 10 行（全段 35 行；現代版 3.1.56–65）；依亨廷頓圖書館藏本掃描，長 s 改作 s，其餘照原書拼法；中文本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "前半句 \"To be, or not to be,\" 兩本一字不差，1623 年的全集也一樣。分岔就在那個逗號後面。Q2 接的是 \"that is the question\"，這就是問題。Q1 接的是 \"I there's the point\"。那個 I 不是「我」。這段話裡寫成 I 的這幾處：I there's the point、I all、I mary、I that，還有 Q2 的 I there's the rub，意思都是 \"Ay\"，「對」。一個替莎劇作注解的網站 Shakespeare Navigators，在 Q1 這一段就注了一句：\"I: Aye.\"。所以 Q1 的意思是：活著，還是不活著，對，關鍵就在這裡。"
+    },
+    {
+      "type": "p",
+      "text": "這一段是我自己比著兩本讀出來的，書上沒寫，研究的人也沒這樣說。point 是一個點，是可以用手指出來的東西。說「關鍵就在這裡」，聽起來像他已經找到要害。question 是一個問題，問題就懸在那裡，等人回答。同樣六個英文字的開頭，Q1 接上去像是下結論，Q2 接上去像是剛開始問。",
+      "tag": "推論"
+    },
+    {
+      "type": "p",
+      "text": "第二句也是這樣。Q1 只用一行：\"To Die, to sleepe, is that all? I all:\"，死了，睡了，就這樣嗎？對，就這樣。Q2 用了四行，說死了就是睡了，一睡就能了結心痛，還有這副肉身注定要受的千百種衝擊。兩本接著都走到「做夢」。Q1 說 \"I mary there it goes\"，對，就是這麼回事。Q2 說 \"I there's the rub\"。rub 原本是滾球草地上的不平處，球滾著滾著被它絆住或帶偏，後來就拿來說障礙。"
+    },
+    {
+      "type": "h",
+      "text": "醒來以後要見誰"
+    },
+    {
+      "type": "p",
+      "text": "做了夢之後，兩本走的路就分開了。Q1 寫 \"For in that dreame of death, when wee awake, / And borne before an euerlasting Iudge\"，在死亡的夢裡，我們醒來，被帶到一位永恆的審判者面前。再過兩行是 \"The happy smile, and the accursed damn'd\"，得福的人微笑，受詛咒的人下地獄。"
+    },
+    {
+      "type": "p",
+      "text": "Q2 在同一個位置寫的是 \"For in that sleepe of death what dreames may come / When we haue shuffled off this mortall coyle / Must giue vs pause\"，等我們甩掉這一身塵世的糾纏，在死亡的睡眠裡會做什麼夢，光想這個就讓人停下來。Q2 這裡沒有審判者，也沒有天堂地獄。"
+    },
+    {
+      "type": "p",
+      "text": "兩本都有一個「未被發現的國度」，但擺的地方不一樣。Q1 先說 \"From whence no passenger euer retur'nd\"，從那裡沒有一個旅人回來過，再說 \"The vndiscouered country\"。Q2 把它挪到後面，次序也倒過來：\"The vndiscouer'd country, from whose borne / No trauiler returnes\"。這個 borne 跟前面 Q1 \"And borne before\" 的 borne 只是拼法一樣，意思不同。Q1 那個是「被帶到」，這是我照上下文的譯法；Q2 這個，注解寫作 bourn，是邊界：從那條邊界的另一邊，沒有旅人回來。Bevington 說 Q1 這段獨白的句子被「大幅重新排列」，這一處就是一例。"
+    },
+    {
+      "type": "p",
+      "text": "我讀到這裡的感覺是：Q1 說的是宗教的語言，死後有審判，有天堂，有地獄，那邊有什麼，它講得清清楚楚。Q2 只說那是一個沒人回來過的國度，那邊有什麼，一個字也不交代。",
+      "tag": "推論"
+    },
+    {
+      "type": "h",
+      "text": "同一個位置，希望換成恐懼"
+    },
+    {
+      "type": "p",
+      "text": "再往下，兩本都問同一件事：人世這麼苦，為什麼大家還是忍著不走？Q1 的答案是 \"But for a hope of something after death?\"，誰願意忍受這些，要不是對死後的什麼還抱著希望？Q2 的答案是 \"But that the dread of something after death\"，只因為對死後的什麼心懷恐懼。"
+    },
+    {
+      "type": "p",
+      "text": "這是整段話裡我最想劃線的地方。句子的骨架幾乎一樣，都是 something after death，死後的某種東西，只有前面那個字不同。**Q1 讓人忍下去的是希望，Q2 讓人停下來的是恐懼。**兩本最後落在同一行：Q1 是 \"Than flie to others that we know not of\"，Q2 是 \"Then flie to others that we know not of\"，寧可忍著手上這些苦，也不要飛向我們不知道的那些。"
+    },
+    {
+      "type": "p",
+      "text": "被困住的東西也不一樣。Q1 寫 \"Which pusles the braine, and doth confound the sence\"，讓腦子打結，讓感官錯亂。Q2 只寫 \"puzzels the will\"，困住的是意志。Shakespeare Navigators 把 Q2 這裡的 puzzles 注成「使癱瘓」，意志被癱瘓了。"
+    },
+    {
+      "type": "h",
+      "text": "兩張苦的清單"
+    },
+    {
+      "type": "p",
+      "text": "兩本都列了一串人活著要受的苦，我只挑幾樣。Q1 那一串裡有**富人與窮人互相嘲罵、寡婦、孤兒、飢餓和暴君**。Q2 那一串裡有**失戀、官司拖延和官員的氣焰**。"
+    },
+    {
+      "type": "p",
+      "text": "我自己的讀法是：Q1 的苦多半是窮和富、社會不公平；Q2 的苦多半是被人、被體制羞辱。",
+      "tag": "推論"
+    },
+    {
+      "type": "p",
+      "text": "也有幾行幾乎沒動。兩本都有 \"With a bare bodkin\"，都有 quietus make。注解說 quietus make 是把所有的債結清，bodkin 是短匕首，合起來是：只要一把短刀，就能把這輩子的帳結清。\"To grunt and sweat vnder\" 那一行也差不多，在重擔底下哼哼唧唧、流著汗。前面那派學者說 Q1 是演員憑記憶湊的；我看這一頁，看到的是有些句子幾乎原封不動，有些整句換了位置。這能說明什麼，學者還沒吵完，我也不替他們下結論。"
+    },
+    {
+      "type": "table",
+      "title": "同一段獨白，兩個版本逐處對照",
+      "head": [
+        "段落",
+        "Q1（1603）",
+        "Q2（1604）",
+        "差在哪"
+      ],
+      "rows": [
+        [
+          "第一句",
+          "To be, or not to be, I there's the point,",
+          "To be, or not to be, that is the question,",
+          "前半一字不差；Q1 說「對，關鍵在這裡」，Q2 說「這就是問題」"
+        ],
+        [
+          "死是不是睡",
+          "To Die, to sleepe, is that all? I all:",
+          "to die to sleepe / No more, and by a sleepe, to say we end / The hart-ake, and the thousand naturall shocks / That flesh is heire to",
+          "Q1 一行自問自答；Q2 用四行說一睡就能了結心痛"
+        ],
+        [
+          "夢",
+          "No, to sleepe, to dreame, I mary there it goes,",
+          "To sleepe, perchance to dreame, I there's the rub,",
+          "兩本都用 \"I\"（對）；Q2 的 rub 原指滾球草地上讓球偏掉的不平處"
+        ],
+        [
+          "死後",
+          "For in that dreame of death, when wee awake, / And borne before an euerlasting Iudge,",
+          "For in that sleepe of death what dreames may come / When we haue shuffled off this mortall coyle / Must giue vs pause,",
+          "Q1 醒來要面對永恆的審判者；Q2 只說不知道會做什麼夢"
+        ],
+        [
+          "沒人回來的國度",
+          "From whence no passenger euer retur'nd, / The vndiscouered country, at whose sight / The happy smile, and the accursed damn'd.",
+          "The vndiscouer'd country, from whose borne / No trauiler returnes, puzzels the will,",
+          "同一個意象，Q1 放在前段、接著寫得福的人與受詛咒的人；Q2 放在後段，接「困住意志」"
+        ],
+        [
+          "人世的苦",
+          "the scornes and flattery of the world, / Scorned by the right rich, the rich curssed of the poore? / The widow being oppressed, the orphan wrong'd, / The taste of hunger, or a tirants raigne,",
+          "the whips and scornes of time, / Th'oppressors wrong, the proude mans contumely, / The pangs of despiz'd loue, the lawes delay, / The insolence of office, and the spurnes / That patient merrit of th'vnworthy takes,",
+          "Q1 列窮富、寡婦孤兒、飢餓、暴君；Q2 列壓迫、傲慢、失戀、官司拖延、官員的氣焰"
+        ],
+        [
+          "一把匕首",
+          "When that he may his full Quietus make, / With a bare bodkin, who would this indure,",
+          "When he himselfe might his quietas make / With a bare bodkin; who would fardels beare,",
+          "幾乎相同；quietus make 是把債結清，bodkin 是短匕首"
+        ],
+        [
+          "攔住人的是什麼",
+          "But for a hope of something after death? / Which pusles the braine, and doth confound the sence,",
+          "But that the dread of something after death,",
+          "Q1 是對死後的「希望」，Q2 是「恐懼」"
+        ],
+        [
+          "良心",
+          "I that, O this conscience makes cowardes of vs all,",
+          "Thus conscience dooes make cowards,",
+          "Q2 這行沒有 \"of vs all\"；1623 年對開本作 \"Thus Conscience does make Cowards of vs all,\""
+        ],
+        [
+          "收尾五行",
+          "（沒有）",
+          "And thus the natiue hiew of resolution / Is sickled ore with the pale cast of thought, / And enterprises of great pitch and moment, / With this regard theyr currents turne awry, / And loose the name of action.",
+          "Q1 從良心直接跳到奧菲莉亞"
+        ],
+        [
+          "看見她",
+          "Lady in thy orizons, be all my sinnes remembred.",
+          "Soft you now, / The faire Ophelia, Nimph in thy orizons / Be all my sinnes remembred.",
+          "orizons 是禱告；Q1 叫她 Lady，Q2 叫她 Nimph"
+        ]
+      ],
+      "caption": "Q1 依亨廷頓藏本掃描 D4v–E1r，並對照 Internet Shakespeare Editions 舊拼法轉寫 QLN 836–858；Q2 依亨廷頓藏本掃描 G2r–G2v（QLN 1630–1664）；對開本依 ISE 舊拼法轉寫 TLN 1737。長 s 改作 s，其餘照原書。從 \"To be\" 到 \"be all my sinnes remembred\"，Q1 23 行，Q2 35 行。字詞白話依 Shakespeare Navigators 注解。"
+    },
+    {
+      "type": "h",
+      "text": "Q2 多出來的五行"
+    },
+    {
+      "type": "p",
+      "text": "兩本都說到良心。Q1 寫 \"I that, O this conscience makes cowardes of vs all,\"，對，就是這個，啊，這良心讓我們全都成了懦夫。說完這一行，Q1 就直接轉向奧菲莉亞了。Q2 寫 \"Thus conscience dooes make cowards,\"，到逗號就停，沒有 of vs all；1623 年的全集倒是有。Shakespeare Navigators 把這裡的 conscience 注成「意識、反覆思量」，跟平常說的良心不太一樣。"
+    },
+    {
+      "type": "figure",
+      "id": "f3",
+      "kind": "document",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Ham-1604-22276x-hun-c01-029.jpg/1280px-Ham-1604-22276x-hun-c01-029.jpg",
+      "src_large": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Ham-1604-22276x-hun-c01-029.jpg/3840px-Ham-1604-22276x-hun-c01-029.jpg",
+      "width": 1280,
+      "height": 818,
+      "alt": "攤開的舊書兩頁，泛黃書頁鑲在淺色紙框裡。左頁書眉 The Tragedie of Hamlet，上半是詩行，下半是兩人對話；右頁書眉 Prince of Denmarke，頁底印著 G3。右邊放著一把直尺。",
+      "caption": "第二四開本 G2v–G3r 兩頁。左頁開頭十一行是獨白的後半，第四行 \"Thus conscience dooes make cowards,\" 到逗號就停了；接著是 Q1 沒有的五行，從 \"And thus the natiue hiew of resolution\" 到 \"And loose the name of action.\"。",
+      "credit": "William Shakespeare；亨廷頓圖書館藏本，Shakespeare Quartos Archive 掃描，經 Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ham-1604-22276x-hun-c01-029.jpg",
+      "made": "1604–1605"
+    },
+    {
+      "type": "detail",
+      "of": "f3",
+      "region": [
+        0.135,
+        0.11,
+        0.21,
+        0.105
+      ],
+      "position": "左頁最上面四行",
+      "caption": "\"No trauiler returnes, puzzels the will, / And makes vs rather beare those ills we haue, / Then flie to others that we know not of. / Thus conscience dooes make cowards,\"。同一處 Q1 作 \"O this conscience makes cowardes of vs all,\"。"
+    },
+    {
+      "type": "p",
+      "text": "接下來是 Q1 完全沒有的五行：\"And thus the natiue hiew of resolution / Is sickled ore with the pale cast of thought, / And enterprises of great pitch and moment, / With this regard theyr currents turne awry, / And loose the name of action.\" 意思大概是：於是決心天生的氣色，被思慮的一層蒼白染得病懨懨；那些飛得極高、極要緊的大事，因為這一番顧慮，水流轉了彎，也就失去了「行動」這個名字。"
+    },
+    {
+      "type": "p",
+      "text": "pitch 是放鷹的說法，指鷹飛到最高、準備往下撲的那一點。1623 年的全集這裡印的是 pith，是精髓的意思，少了一個字母，放鷹的意思也就沒了。另外有一件事是我自己注意到的：在 Q2 裡，這一場之前，他已經說過要用戲抓住國王的 conscience；這一場，他說 conscience 讓我們都成了懦夫。照注解，這一場的 conscience 是反覆思量，跟國王那句不一定是同一個意思，我只是看到同一個字出現了兩次。在 Q1 的順序裡，這個對照不存在，因為演戲試探國王的念頭還沒出現。"
+    },
+    {
+      "type": "p",
+      "text": "最後他看見了奧菲莉亞。Q1 只叫她 \"Lady\"。Q2 是 \"Soft you now, / The faire Ophelia\"。Soft you now 是「等一下，那是什麼？」，接著他叫她仙女，\"Nimph in thy orizons / Be all my sinnes remembred\"，你禱告的時候，記得我所有的罪。orizons 就是禱告。兩本最後這半句幾乎一樣。在 Q1 裡，奧菲莉亞接著開口，說她一直在找機會，要把他送過的信物還給他。"
+    },
+    {
+      "type": "h",
+      "text": "抄給你的那一句"
+    },
+    {
+      "type": "p",
+      "text": "如果只記一句，就記 Q2 的 \"To be, or not to be, that is the question\"。說話的是一個被父親的鬼魂叫去報仇的王子，國王和大臣就躲在一旁聽。我覺得它好在後半句沒給答案，只把問題擺出來，接下來三十幾行，他都在跟這個問題周旋。下次再聽到有人念它，你可以想起 1603 年那一頁：同樣的開頭，接的是「對，關鍵就在這裡」，再往下幾行，就是一位永恆的審判者。"
+    },
+    {
+      "type": "facts",
+      "title": "作品與版本資料",
+      "items": [
+        [
+          "作者",
+          "威廉・莎士比亞（William Shakespeare，1564–1616），英格蘭劇作家"
+        ],
+        [
+          "作品",
+          "《哈姆雷特》（The Tragedy of Hamlet, Prince of Denmark），悲劇，一般認為寫於 1599–1601 年，是莎士比亞最長的劇本"
+        ],
+        [
+          "Q1",
+          "第一四開本，1603 年，書名頁題 The Tragicall Historie of HAMLET Prince of Denmarke，為出版商 Nicholas Ling 與 John Trundell 印行；現存兩本（亨廷頓圖書館、大英圖書館）"
+        ],
+        [
+          "Q2",
+          "第二四開本，1604 年（部分印本題 1605），書名頁稱 \"Newly imprinted and enlarged to almost as much againe as it was, according to the true and perfect Coppie\"，James Roberts 印、Nicholas Ling 發行"
+        ],
+        [
+          "F1",
+          "第一對開本，1623 年"
+        ],
+        [
+          "引句位置",
+          "Q1：D4v–E1r，ISE 行號 QLN 836–858（ISE 分作第 7 場）；Q2：G2r–G2v，QLN 1630–1664；現代版第三幕第一場 56–90 行；TLN 1710–1744"
+        ],
+        [
+          "本文依據的版本",
+          "Q1、Q2：亨廷頓圖書館藏本掃描（Wikimedia Commons，來自 Shakespeare Quartos Archive）；Q1 並對照 Internet Shakespeare Editions 舊拼法轉寫（Eric Rasmussen 編）；F1：ISE 舊拼法轉寫"
+        ],
+        [
+          "人名",
+          "Q2 的大臣 Polonius 在 Q1 叫 Corambis；王后 Q1 作 Gertred"
+        ],
+        [
+          "譯文",
+          "英文引文的中文皆本文自譯"
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hamlet (Quarto 1, 1603), old-spelling transcription, scene 7",
+      "publisher": "Internet Shakespeare Editions, University of Victoria",
+      "date": "2019-01-11",
+      "url": "https://internetshakespeare.uvic.ca/doc/Ham_Q1/scene/7/index.html",
+      "note": "Eric Rasmussen 編；讀 QLN 716–1163：柯蘭比斯的偷聽計畫、獨白全文 QLN 836–858、與奧菲莉亞的對話、之後的 fishmonger 一段、戲班與 \"dunghill idiote slaue\" 獨白；另讀第 1、2、25、26 頁定出 D4v–E1r；date 為頁面 Last Modified"
+    },
+    {
+      "title": "Hamlet (Quarto 2, 1604), 3.1",
+      "publisher": "Internet Shakespeare Editions, University of Victoria",
+      "date": "2019-01-11",
+      "url": "https://internetshakespeare.uvic.ca/doc/Ham_Q2/scene/3.1/index.html",
+      "note": "Eric Rasmussen 編；網址送出的是以 Q2 為底的現代拼法本，只取 QLN 1630–1664 與 3.1.56–90 行號；Q2 原拼法以亨廷頓藏本掃描為準"
+    },
+    {
+      "title": "Hamlet (Folio 1, 1623), 3.1, old-spelling transcription",
+      "publisher": "Internet Shakespeare Editions, University of Victoria",
+      "date": "2019-01-11",
+      "url": "https://internetshakespeare.uvic.ca/doc/Ham_F1/scene/3.1/index.html",
+      "note": "TLN 1710–1744，對照 Q2 的 of vs all、pith／pitch、away／awry 等處"
+    },
+    {
+      "title": "Hamlet: The Texts",
+      "publisher": "Internet Shakespeare Editions（David Bevington 撰）",
+      "date": "2019-01-11",
+      "url": "https://internetshakespeare.uvic.ca/doc/Ham_TextIntro/index.html",
+      "note": "第 1–4、11 段：Q1 於 1823 年前後在 Bunbury 藏書發現、兩本書名頁、篇幅約一半、獨白位置較早且句子大幅重排、Corambis 等人名、Pollard 盜印與演員記憶說、1602 年書業公會登記、Q2 據作者手稿、Q2 部分印本題 1605"
+    },
+    {
+      "title": "File:Ham-1603-22275x-hun-c01-017.jpg（Hamlet, First Quarto, 1603，亨廷頓藏本）",
+      "publisher": "Wikimedia Commons（Shakespeare Quartos Archive 掃描）",
+      "date": "",
+      "url": "https://commons.wikimedia.org/wiki/File:Ham-1603-22275x-hun-c01-017.jpg",
+      "note": "D4v–E1r，獨白全文依此掃描逐字讀出；Commons 未記上傳頁日期"
+    },
+    {
+      "title": "File:Ham-1604-22276x-hun-c01-028.jpg（Hamlet, Second Quarto, 1604，亨廷頓藏本）",
+      "publisher": "Wikimedia Commons（Shakespeare Quartos Archive 掃描）",
+      "date": "",
+      "url": "https://commons.wikimedia.org/wiki/File:Ham-1604-22276x-hun-c01-028.jpg",
+      "note": "G1v–G2r，獨白前 24 行依此逐字讀出"
+    },
+    {
+      "title": "File:Ham-1604-22276x-hun-c01-029.jpg（Hamlet, Second Quarto, 1604，亨廷頓藏本）",
+      "publisher": "Wikimedia Commons（Shakespeare Quartos Archive 掃描）",
+      "date": "",
+      "url": "https://commons.wikimedia.org/wiki/File:Ham-1604-22276x-hun-c01-029.jpg",
+      "note": "G2v–G3r，獨白後 11 行依此逐字讀出"
+    },
+    {
+      "title": "SC #29: Hamlet, 1st Edition (4°) 1603, Huntington 69304",
+      "publisher": "Shakespeare Census",
+      "date": "",
+      "url": "https://shakespearecensus.org/sc/29/",
+      "note": "亨廷頓藏本經手人（Bunbury、Payne & Foss、德文郡公爵家、Huntington）、缺最後一葉以大英圖書館本影本補、鑲嵌、頂端裁切"
+    },
+    {
+      "title": "SC #30: Hamlet, 2nd Edition (4°) 1604, Folger STC 22276",
+      "publisher": "Shakespeare Census",
+      "date": "",
+      "url": "https://shakespearecensus.org/sc/30/",
+      "note": "只取「此版有兩種題年，本冊題 1604」一句"
+    },
+    {
+      "title": "Hamlet, Quarto 1 (1603): Facsimile Info",
+      "publisher": "Internet Shakespeare Editions, University of Victoria",
+      "date": "2018-12-31",
+      "url": "https://internetshakespeare.uvic.ca/Library/facsimile/overview/book/Q1_Ham.html",
+      "note": "印刷者 Valentine Simmes；大英圖書館藏本館藏號 C.34.k.1"
+    },
+    {
+      "title": "Hamlet Q1",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Hamlet_Q1",
+      "note": "版本起源各說，轉引 Collier 1843、Pollard 1909、Gray 1915、Duthie 1943、Weiner 1962、Craig、Sams、Hibbard 1998、Bate 2008；現存兩本；Q2 與 F1 比 Q1 長 1,600 多行"
+    },
+    {
+      "title": "To be, or not to be",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/To_be,_or_not_to_be",
+      "note": "Q1 獨白緊接在偷聽計畫之後；轉引 Jenkins（Arden，1982，頁 18–20）與 Tronch Pérez（1996）"
+    },
+    {
+      "title": "Hamlet",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Hamlet",
+      "note": "人物關係、鬼魂的指控、波洛涅斯認定王子為愛發瘋與偷聽安排、寫作年代 1599–1601、莎士比亞最長的劇本；只讀前三分之一"
+    },
+    {
+      "title": "Hamlet, Act 3, Scene 1（含注 3.1.56、3.1.65、3.1.86）",
+      "publisher": "Shakespeare Navigators",
+      "date": "",
+      "url": "https://www.shakespeare-navigators.ewu.edu/hamlet/Hamlet_Act_3_Scene_1.html",
+      "note": "字詞白話：rub（轉引 Michael Quinion, World Wide Words，未註刊期）、quietus、bodkin、fardels、contumely、bourn、puzzles、pitch、orisons、Soft you now；注 3.1.56 錄 Q1 全文並注 \"I: Aye.\"；未署作者與日期"
+    },
+    {
+      "title": "Hamlet (Shakespeare)",
+      "publisher": "Wikisource",
+      "date": "",
+      "url": "https://en.wikisource.org/wiki/Hamlet_(Shakespeare)",
+      "note": "版本頁的一句劇情介紹與寫作年代；作者生卒年 1564–1616；各四開本轉寫清單"
+    }
+  ]
+}
