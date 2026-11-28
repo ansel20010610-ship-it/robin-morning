@@ -38,5 +38,12 @@
       "mystery"
     ],
     "note": "精簡：perio、number 文體"
+  },
+  "concerts": {
+    "finished_at": "2026-11-29T05:36:57+08:00",
+    "missing": [
+      "歷史上的今天 空白"
+    ],
+    "note": "新增 0、更新 0（移除過期 1）；補查沒做完（pbc、tanart 連線被拒、kham、udn、news 未查）；歷史上的今天 1947"
   }
 }
