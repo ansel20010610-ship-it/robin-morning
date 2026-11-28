@@ -26,6 +26,11 @@
     ],
     "note": "wildcard 精簡：天文金星凌日（walk）；football 初稿 qa，非比賽夜，審稿修正即可（第9步：修正1／重寫0，忠實度核對已做）；最後一段馬競／皇馬賽果待第4班更新；未接第1班缺稿"
   },
+  "4": {
+    "finished_at": "2026-11-29T05:57:33+08:00",
+    "missing": [],
+    "note": "刊出：快訊（修正，第9步以審稿＋事實修正，news不重寫）、訃聞 Lifschitz（重寫1／修正0，忠實度已核並改）；fm-watch、cosmere-watch 靜默已記；巴薩小幅更新（補馬競皇馬賽果，next 不變，非比賽夜）；快訊可用網域 aljazeera、france24、cna、focustaiwan，un.org／pts 放入清單不報錯但未實際用到；無缺稿"
+  },
   "column": {
     "finished_at": "2026-11-28T22:44:08+08:00",
     "missing": [
