@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "complete": true,
   "note": "",
   "incomplete_since": null,
@@ -174,8 +174,8 @@
     "opentix": {
       "ok": true,
       "note": "",
-      "new": 14,
-      "pages": 80,
+      "new": 1,
+      "pages": 67,
       "left": 0,
       "newest": "2026-11-26"
     },
@@ -185,17 +185,17 @@
       "read": {
         "ntch": {
           "ok": true,
-          "n": 133,
+          "n": 131,
           "note": ""
         },
         "wwy": {
           "ok": true,
-          "n": 154,
+          "n": 145,
           "note": ""
         },
         "ntt": {
           "ok": true,
-          "n": 47,
+          "n": 45,
           "note": ""
         },
         "bach": {
@@ -269,6 +269,12 @@
     },
     {
       "date": "2026-11-28",
+      "feed": true,
+      "opentix": true,
+      "venues": true
+    },
+    {
+      "date": "2026-11-29",
       "feed": true,
       "opentix": true,
       "venues": true

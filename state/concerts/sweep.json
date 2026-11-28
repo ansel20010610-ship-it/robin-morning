@@ -1,6 +1,6 @@
 {
   "last": "2026-11-09",
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "sources": {
     "mna": {
       "urls": [
@@ -14,7 +14,7 @@
           "id": "philharmonix-2026"
         },
         {
-          "title": "Lang Lang Piano Recital",
+          "title": "郎朗鋼琴獨奏會",
           "verdict": "已列入",
           "id": "lang-lang-recital-2026"
         },
@@ -24,7 +24,7 @@
           "why": "已演出（11/25）"
         },
         {
-          "title": "Yuja Wang and Mahler Chamber Orchestra",
+          "title": "王羽佳與Mahler Chamber Orchestra",
           "verdict": "不收",
           "why": "已演出（11/21）"
         },
@@ -34,19 +34,19 @@
           "why": "已演出（11/21）"
         },
         {
-          "title": "INTERSTELLAR LIVE",
-          "verdict": "不收",
-          "why": "2分：電影配樂"
-        },
-        {
-          "title": "Attack on Titan world tour",
-          "verdict": "不收",
-          "why": "2分：動漫"
-        },
-        {
           "title": "Diana Krall",
           "verdict": "不收",
-          "why": "爵士流行"
+          "why": "爵士歌手，且已演出（11/28）"
+        },
+        {
+          "title": "INTERSTELLAR LIVE",
+          "verdict": "不收",
+          "why": "電影配樂拼盤，已演出"
+        },
+        {
+          "title": "進擊的巨人世界巡演",
+          "verdict": "不收",
+          "why": "動漫配樂，不收"
         }
       ]
     },
@@ -68,20 +68,25 @@
         {
           "title": "2026皮亞佐拉五重奏",
           "verdict": "不收",
-          "why": "沒查到日期與場地，來不及判"
+          "why": "首頁沒有日期場地，搜尋也查不到，來不及判"
         },
         {
           "title": "2026蕭邦計畫",
           "verdict": "不收",
           "why": "沒查到演出者，來不及判"
+        },
+        {
+          "title": "2026窩噗瘋一下",
+          "verdict": "不收",
+          "why": "非古典主流演出"
         }
       ]
     },
+    "tanart": {
+      "error": "arsformosa.com.tw 連線被拒（ECONNREFUSED）"
+    },
     "pbc": {
       "error": "來不及查"
-    },
-    "tanart": {
-      "error": "來不及查（Crawl-delay 50 秒）"
     },
     "kham": {
       "error": "來不及查"
@@ -94,15 +99,15 @@
     },
     "ntch": {
       "auto": true,
-      "n": 133
+      "n": 131
     },
     "ntt": {
       "auto": true,
-      "n": 47
+      "n": 45
     },
     "wwy": {
       "auto": true,
-      "n": 154
+      "n": 145
     }
   }
 }
