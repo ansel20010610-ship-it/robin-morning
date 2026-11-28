@@ -7,7 +7,7 @@
  "topic_key": "football:2026-11-29",
  "form": "qa",
  "voice": "fan",
- "updated_at": "2026-11-29T02:54:00+08:00",
+ "updated_at": "2026-11-29T05:57:00+08:00",
  "spoiler": null,
  "disclaimer": null,
  "next": {
@@ -176,7 +176,11 @@
   },
   {
    "type": "p",
-   "text": "賽前積分：巴薩 36 分，皇馬 33 分，馬競 31 分，三隊都踢了 13 場。馬競週六客場踢埃爾切，截至台灣週日凌晨約 2 點 50 分（第 63 分鐘），馬競 3 比 2 領先，還沒踢完；皇馬主場對阿拉維斯，台灣週日凌晨 4 點開球。這兩場的最終比分，這篇寫的時候還沒有，以賽後的積分榜為準。"
+   "text": "馬競週六客場踢埃爾切，台灣週日凌晨 1 點半開球，最後 3 比 2 贏了。上半場第 5 分鐘格里馬爾多罰球先進，李康仁第 7 分鐘、阿爾瓦雷斯第 41 分鐘又各進一球，三球就把比賽定了一半。下半場埃爾切追回一球，馬競守到了終場。這是馬競近 10 場西甲的第 9 場勝利，現在 14 場 34 分。"
+  },
+  {
+   "type": "p",
+   "text": "皇馬主場對阿拉維斯，台灣凌晨 4 點開球，輸了，1 比 2。阿拉維斯第 22 分鐘靠反擊先進球，第 61 分鐘再進一球；姆巴佩第 69 分鐘接貝林厄姆的角球追回一球，沒能追平。貝林厄姆第 88 分鐘吃到第二張黃牌，被罰下場。皇馬 14 場 33 分，積分榜上落到馬競後面，排第 3。巴薩 13 場 36 分還是第 1，少踢一場，領先馬競 2 分、皇馬 3 分；週日晚上贏了拉科魯尼亞，就拉開到 5 分和 6 分。"
   },
   {
    "type": "table",
@@ -312,14 +316,28 @@
    "publisher": "LaLiga",
    "date": "2026-11-28",
    "url": "https://www.laliga.com/en-GB/laliga-easports/standing",
-   "note": "巴薩 36 分、拉科魯尼亞 15 分；賽事進行中積分會變動"
+   "note": "台灣 11 月 29 日清晨查閱（皇馬賽後）：巴薩 13 場 36 分、馬競 14 場 34 分、皇馬 14 場 33 分、拉科魯尼亞 15 分；ESPN 積分榜 API 當時皇馬仍記 13 場，以 LaLiga 為準，ESPN 球隊戰績 11 勝 0 和 3 負 33 分相符"
   },
   {
    "title": "Results of Matchday 14 of LALIGA EA SPORTS 2026/27",
    "publisher": "LaLiga",
    "date": "2026-11-28",
    "url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-14",
-   "note": "撰稿時（台灣 11 月 29 日凌晨約 2 點 50 分）馬競對埃爾切進行中、ESPN 記第 63 分鐘 埃爾切 2 比 3 馬競，皇馬對阿拉維斯未開賽；馬拉加 3 比 4 畢爾包；頁面未標時區，ESPN 賽程為準：馬競 17:30 UTC、皇馬 20:00 UTC"
+   "note": "台灣 11 月 29 日清晨查閱：埃爾切 2 比 3 馬競、皇馬 1 比 2 阿拉維斯皆已終場；馬拉加 3 比 4 畢爾包；頁面未標時區，ESPN 賽程為準：馬競 17:30 UTC、皇馬 20:00 UTC"
+  },
+  {
+   "title": "Atlético Madrid overcome Elche for ninth win in 10 La Liga games",
+   "publisher": "ESPN",
+   "date": "2026-11-28",
+   "url": "https://www.espn.com/soccer/report/_/gameId/401882793",
+   "note": "埃爾切 2 比 3 馬競終場；進球者與分鐘取自 ESPN 比賽紀錄（API）；Goal 賽後評分稿寫 31 分是賽前數字，積分以 LaLiga 與 ESPN 積分榜為準"
+  },
+  {
+   "title": "Alavés vs Real Madrid, match summary",
+   "publisher": "ESPN",
+   "date": "2026-11-28",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401882789/alaves-real-madrid",
+   "note": "皇馬 1 比 2 阿拉維斯終場；進球與貝林厄姆第 88 分鐘第二黃牌取自 ESPN 比賽紀錄（API），比分與 LaLiga 賽果頁相符"
   },
   {
    "title": "Joshua Kimmich sent off as Bayern Munich held to goalless draw by Hamburg",
