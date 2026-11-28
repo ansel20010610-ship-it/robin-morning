@@ -1,0 +1,207 @@
+{
+ "column": "news",
+ "date": "2026-11-29",
+ "title": "九合一國民黨 11 席、民進黨 10 席，核電公投過關",
+ "dek": "民進黨拿下台中等 6 處，雲林與花蓮票數太近，落選者要驗票；西班牙今天投票。",
+ "brief": "九合一選舉的縣市長，國民黨 11 席、民進黨 10 席；雲林與花蓮票差很小，落選者都說要聲請驗票。核電公投通過。以色列看守總理納坦雅胡提議讓對手艾森科特先當總理，兩人今天會面談組閣。",
+ "topic_key": "news:2026-11-29",
+ "voice": "wire",
+ "updated_at": "2026-11-29T05:23:00+08:00",
+ "spoiler": null,
+ "disclaimer": null,
+ "sources": [
+  {
+   "title": "九合一新版圖　藍11綠10無黨1、花蓮雲林將驗票",
+   "publisher": "中央社",
+   "date": "2026-11-29",
+   "url": "https://www.cna.com.tw/news/aipl/202611290011.aspx",
+   "note": "22 縣市長席次、轉換的縣市、花蓮與雲林的驗票門檻與規定"
+  },
+  {
+   "title": "雲林縣長選戰　劉建國險勝173票、張嘉郡喊驗票",
+   "publisher": "中央社",
+   "date": "2026-11-29",
+   "url": "https://www.cna.com.tw/news/aipl/202611290010.aspx",
+   "note": "雲林兩人得票與差距、張嘉郡的說法"
+  },
+  {
+   "title": "DPP flips Taichung, 5 other seats in local elections; KMT holds onto Taipei",
+   "publisher": "中央社英文網 Focus Taiwan",
+   "date": "2026-11-29",
+   "url": "https://focustaiwan.tw/politics/202611290003",
+   "note": "第二來源：縣市長席次、台中與澎湖、花蓮"
+  },
+  {
+   "title": "直轄市長投票率65.04%　廢除非核家園公投通過",
+   "publisher": "中央社",
+   "date": "2026-11-29",
+   "url": "https://www.cna.com.tw/news/aipl/202611290013.aspx",
+   "note": "中選會 12 月 4 日公告、12 月 25 日就職"
+  },
+  {
+   "title": "廢除非核家園公投通過　同意票743萬4677票",
+   "publisher": "中央社",
+   "date": "2026-11-29",
+   "url": "https://www.cna.com.tw/news/aipl/202611290009.aspx",
+   "note": "第 22 案題目、同意與不同意票數、投票率、門檻、公投法第 30 條"
+  },
+  {
+   "title": "Nuclear power referendum passes",
+   "publisher": "中央社英文網 Focus Taiwan",
+   "date": "2026-11-28",
+   "url": "https://focustaiwan.tw/politics/202611280030",
+   "note": "第二來源：公投的法律效力、內閣說法（票數為 28 日晚間初步數字，正文用中央社 29 日的最終數字）"
+  },
+  {
+   "title": "Netanyahu offers to rotate Israeli premiership with Gadi Eisenkot",
+   "publisher": "半島電視台",
+   "date": "2026-11-28",
+   "url": "https://www.aljazeera.com/news/2026/11/28/israels-eisenkot-offers-immediate-talks-with-netanyahu-to-test-seriousness",
+   "note": "提議內容、艾森科特的回應、10 月 27 日大選結果"
+  },
+  {
+   "title": "Israel's Netanyahu proposes rival Eisenkot serve as first PM in rotating premiership",
+   "publisher": "法國 24 電視台",
+   "date": "2026-11-28",
+   "url": "https://www.france24.com/en/middle-east/20261128-netanyahu-says-he-is-willing-to-let-eisenkot-be-israel-s-first-pm-under-rotation-proposal",
+   "note": "第二來源：會面時間（週日 10 時）、12 月 6 日期限、拉皮德的說法"
+  },
+  {
+   "title": "Russia and Ukraine strike energy infrastructure, as attacks kill 10",
+   "publisher": "半島電視台",
+   "date": "2026-11-28",
+   "url": "https://www.aljazeera.com/news/2026/11/28/russia-and-ukraine-strike-energy-infrastructure-as-attacks-kill-10",
+   "note": "烏方打擊的三處設施、1,246 架、涅仁、基輔"
+  },
+  {
+   "title": "Ukraine Live: Zelensky limits reporting on Russian strike damage to critical infrastructure",
+   "publisher": "法國 24 電視台",
+   "date": "2026-11-28",
+   "url": "https://www.france24.com/en/europe/20261128-live-ukraine-downs-russian-drone-with-laser-technology-as-moscow-intercepts-overnight-assault",
+   "note": "第二來源：1,246 架、莫斯科 462 與 123 架、平民死亡至少 9 人、澤倫斯基的命令"
+  },
+  {
+   "title": "Dozens reported killed in series of Myanmar air attacks",
+   "publisher": "半島電視台",
+   "date": "2026-11-28",
+   "url": "https://www.aljazeera.com/news/2026/11/28/dozens-reported-killed-in-series-of-myanmar-air-attacks",
+   "note": "婚禮場地與市場的死傷、軍方沒有說法"
+  },
+  {
+   "title": "Airstrike on Myanmar wedding venue kills around 20: witnesses",
+   "publisher": "法國 24 電視台（法新社）",
+   "date": "2026-11-28",
+   "url": "https://www.france24.com/en/live-news/20261128-airstrike-on-myanmar-wedding-venue-kills-around-20-witnesses",
+   "note": "第二來源：21 死含 5 童、40 多人傷、第二顆炸彈、妙烏 9 死、合計至少 30 死"
+  },
+  {
+   "title": "Two visions of Spain collide as voters weigh PM Sanchez's record",
+   "publisher": "半島電視台",
+   "date": "2026-11-28",
+   "url": "https://www.aljazeera.com/news/2026/11/28/two-visions-of-spain-collide-as-voters-weigh-sanchez-record",
+   "note": "投票時間、350 席與 176 席、民調走向、提前大選的起因"
+  },
+  {
+   "title": "What are the main issues driving Spain's national election?",
+   "publisher": "法國 24 電視台",
+   "date": "2026-11-28",
+   "url": "https://www.france24.com/en/what-are-the-main-issues-driving-spain-s-national-election",
+   "note": "第二來源：週日投票、桑切斯執政 8 年、住房是核心議題"
+  }
+ ],
+ "body": [
+  {
+   "type": "p",
+   "text": "九合一選舉的開票，在今天凌晨 0 時 10 分結束，核電公投同時有了結果。國外，西班牙今天投票，以色列今天開談組閣，緬甸與烏克蘭又有空襲死傷。"
+  },
+  {
+   "type": "news",
+   "title": "台灣",
+   "items": [
+    {
+     "headline": "縣市長藍 11、綠 10、無黨 1",
+     "place": "TW",
+     "summary": "28 日投票的 22 個縣市長，席次與轉換見下表。雲林縣劉建國（民進黨）以 173 票領先張嘉郡（國民黨）；花蓮縣游淑貞（國民黨）險勝張峻（無黨籍）。兩縣票差都在有效票千分之三內，落選的兩人都說要聲請驗票。中選會預定 12 月 4 日公告當選，12 月 25 日就職。",
+     "source": "中央社、中央社英文網 Focus Taiwan",
+     "url": "https://www.cna.com.tw/news/aipl/202611290011.aspx",
+     "when": "11 月 29 日，台灣時間"
+    },
+    {
+     "headline": "核電公投通過",
+     "place": "TW",
+     "summary": "第 22 案公投同意 743 萬 4677 票，不同意 455 萬 7768 票，投票率 62.79%。同意票占投票權人 37.17%，過了四分之一的門檻。行政院說尊重結果，核能會依核安、核廢料處理、社會共識三原則審慎處理。Focus Taiwan 報導，公投不會自動廢除現行法條，也不是授權任何核電廠立刻重啟。",
+     "source": "中央社、中央社英文網 Focus Taiwan",
+     "url": "https://www.cna.com.tw/news/aipl/202611290009.aspx",
+     "when": "11 月 29 日，台灣時間"
+    }
+   ]
+  },
+  {
+   "type": "news",
+   "title": "世界",
+   "items": [
+    {
+     "headline": "納坦雅胡提議與艾森科特輪流當總理",
+     "place": "IL",
+     "summary": "以色列看守總理納坦雅胡 28 日深夜在社群平台提議組聯合政府，由艾森科特先當總理，他自己先當輪替制的副手。艾森科特是中間派政黨領袖，10 月 27 日大選沒有陣營過半，總統請他組閣。他說，要用接下來 24 小時看利庫德集團有多認真。利庫德說兩人 29 日當地時間上午 10 時見面。",
+     "source": "半島電視台、法國 24 電視台",
+     "url": "https://www.aljazeera.com/news/2026/11/28/israels-eisenkot-offers-immediate-talks-with-netanyahu-to-test-seriousness",
+     "when": "11 月 28 日，以色列"
+    },
+    {
+     "headline": "西班牙今天提前大選",
+     "place": "ES",
+     "summary": "西班牙今天（29 日）投票，當地時間上午 9 時到晚上 8 時，台灣時間是下午 4 時到週一凌晨 3 時。眾議院 350 席，過半要 176 席。多數民調預測人民黨是最大黨，與極右的呼聲黨合計可過半。總理桑切斯執政 8 年，10 月議會否決他的兩項租客保護措施後，他宣布提前大選。",
+     "source": "半島電視台、法國 24 電視台",
+     "url": "https://www.aljazeera.com/news/2026/11/28/two-visions-of-spain-collide-as-voters-weigh-sanchez-record",
+     "when": "11 月 29 日，西班牙"
+    },
+    {
+     "headline": "緬甸空襲，婚禮場地與市場至少 30 死",
+     "place": "MM",
+     "summary": "緬甸東北部 Moe Bye 地區的婚禮場地 28 日遭空襲，當地援助團體負責人說 21 人死亡，其中 5 名兒童，40 多人受傷；目擊者說救援人員到場後又落下第二顆炸彈。西部若開邦妙烏鎮的市場也遭炸，當地喪葬團體負責人說 9 人死亡。數字來自目擊者與當地團體，沒有獨立查證，軍方在報導刊出時沒有說法。",
+     "source": "半島電視台、法國 24 電視台（法新社）",
+     "url": "https://www.aljazeera.com/news/2026/11/28/dozens-reported-killed-in-series-of-myanmar-air-attacks",
+     "when": "11 月 28 日，緬甸"
+    },
+    {
+     "headline": "俄烏互擊能源設施，平民死亡",
+     "place": [
+      "UA",
+      "RU"
+     ],
+     "summary": "烏克蘭國防部 28 日說，打了羅斯托夫州的煉油廠（5 天內第 2 次），以及薩馬拉州與巴什科爾托斯坦的兩處原油設施。俄國國防部說，一夜擊落 1,246 架烏克蘭無人機。烏克蘭涅仁一家企業遭俄軍攻擊，緊急服務局說 7 死 7 傷。烏克蘭全國平民死亡人數，半島電視台報至少 10 人，法國 24 報 9 人。",
+     "source": "半島電視台、法國 24 電視台",
+     "url": "https://www.aljazeera.com/news/2026/11/28/russia-and-ukraine-strike-energy-infrastructure-as-attacks-kill-10",
+     "when": "11 月 28 日，烏克蘭與俄羅斯"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "title": "縣市長席次（中央社、Focus Taiwan）",
+   "head": [
+    "黨籍",
+    "席次",
+    "轉換"
+   ],
+   "rows": [
+    [
+     "國民黨",
+     "11",
+     "6 處轉給民進黨；拿回澎湖"
+    ],
+    [
+     "民進黨",
+     "10",
+     "新增台中、新竹縣、彰化縣、雲林縣、嘉義市、宜蘭縣（雲林待驗票）；失去澎湖"
+    ],
+    [
+     "無黨籍",
+     "1",
+     "高虹安，新竹市連任"
+    ]
+   ]
+  }
+ ]
+}
