@@ -1,4 +1,15 @@
 {
+  "1": {
+    "finished_at": "2026-11-30T01:03:04+08:00",
+    "missing": [
+      "football",
+      "news",
+      "artwork",
+      "canon",
+      "concept"
+    ],
+    "note": "精簡：music；devotion 詩篇 37:5–7（music 文體 walk/listener）；perio 先發班已完成"
+  },
   "column": {
     "finished_at": "2026-11-29T22:42:01+08:00",
     "missing": [
