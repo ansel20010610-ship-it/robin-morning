@@ -92,16 +92,20 @@ function matchOf(e) {
   if (!me || !them || !e.date) return null;
   return { id: String(e.id), at: e.date, slug: e.league?.slug || "esp.1", comp: COMP[e.league?.slug] || "", home: me.homeAway === "home", name: zh(them.team.displayName || them.team.name || "") };
 }
+// The match on the card is the first one not yet over: from kick-off to full time it stays there, shut (「比賽踢著，結束後開獎」),
+// and only then the next one comes (2026-11-29); one the feed still calls under way 4 h after kick-off is dropped all the same.
+const OVER = 4 * 36e5;
+const notOver = (e) => e?.competitions?.[0]?.status?.type?.state !== "post" && Date.parse(e?.date) + OVER > Date.now();
 async function nextMatch() {
   const d = await getJ(`${ESPN}/all/teams/${BAR}/schedule?fixture=true`);
-  const list = (d?.events || []).map(matchOf).filter((m) => m && Date.parse(m.at) > Date.now()).sort((a, b) => a.at.localeCompare(b.at));
+  const list = (d?.events || []).filter(notOver).map(matchOf).filter(Boolean).sort((a, b) => a.at.localeCompare(b.at));
   if (list[0]) store.set("games.barca.next", list[0]);
   return list[0] || null;
 }
 async function settleBarca() { // each guess past its kick-off and not yet settled: its league's scoreboard on the day (UTC, then the day before)
   const picks = store.get("games.barca.picks", []); let changed = false;
   for (const p of picks) {
-    if (p.done || Date.parse(p.at) + 2 * 36e5 > Date.now()) continue;
+    if (p.done || Date.parse(p.at) + 105 * 6e4 > Date.now()) continue; // no match is over sooner than 90 minutes and the half-time, so the result is there when the card moves on
     for (const day of [p.at.slice(0, 10), new Date(Date.parse(p.at) - 864e5).toISOString().slice(0, 10)]) {
       const d = await getJ(`${ESPN}/${p.slug}/scoreboard?dates=${day.replace(/-/g, "")}`), e = (d?.events || []).find((x) => String(x.id) === p.id);
       if (!e) continue;
