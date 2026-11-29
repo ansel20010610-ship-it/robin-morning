@@ -102,24 +102,34 @@ async function nextMatch() {
   if (list[0]) store.set("games.barca.next", list[0]);
   return list[0] || null;
 }
-async function settleBarca() { // each guess past its kick-off and not yet settled: its league's scoreboard on the day (UTC, then the day before)
-  const picks = store.get("games.barca.picks", []); let changed = false;
+// Each guess past its kick-off and not yet settled: its league's scoreboard on the day (UTC, then the day before). A match put off keeps its id
+// and gets a new date, and its old day's scoreboard no longer lists it: then the match is asked for by its id, and the guess goes with it to the
+// new date (2026-11-30, 甲). Only a match called off is no guess; one put off, stopped or not yet given a new date is waited for.
+async function settleBarca() {
+  const picks = store.get("games.barca.picks", []), upd = {};
   for (const p of picks) {
     if (p.done || Date.parse(p.at) + 105 * 6e4 > Date.now()) continue; // no match is over sooner than 90 minutes and the half-time, so the result is there when the card moves on
+    let c = null;
     for (const day of [p.at.slice(0, 10), new Date(Date.parse(p.at) - 864e5).toISOString().slice(0, 10)]) {
       const d = await getJ(`${ESPN}/${p.slug}/scoreboard?dates=${day.replace(/-/g, "")}`), e = (d?.events || []).find((x) => String(x.id) === p.id);
-      if (!e) continue;
-      const c = e.competitions?.[0];
-      if (c?.status?.type?.completed) {
-        const t = c.competitors || [], me = t.find((x) => x.team?.id === BAR), them = t.find((x) => x.team?.id !== BAR);
-        const a = Number(me?.score), b = Number(them?.score);
-        if (Number.isFinite(a) && Number.isFinite(b)) { p.done = { bar: a, opp: b }; changed = true; }
-      } else if (/POSTPONED|CANCELED/.test(c?.status?.type?.name || "")) { p.done = { void: true }; changed = true; }
-      break;
+      if (e) { c = { ...e.competitions?.[0], date: e.competitions?.[0]?.date || e.date }; break; }
     }
+    if (!c) c = (await getJ(`${ESPN}/${p.slug}/summary?event=${p.id}`))?.header?.competitions?.[0] || null;
+    if (!c) continue;
+    const st = c.status?.type || {}, name = st.name || "";
+    if (/CANCELED/.test(name)) upd[p.id] = { done: { void: true } };
+    else if (/POSTPONED|SUSPENDED|ABANDONED|DELAYED/.test(name)) { if (c.date && c.date !== p.at) upd[p.id] = { at: c.date }; }
+    else if (st.completed) {
+      const t = c.competitors || [], me = t.find((x) => x.team?.id === BAR), them = t.find((x) => x.team?.id !== BAR);
+      const a = Number(me?.score), b = Number(them?.score);
+      if (Number.isFinite(a) && Number.isFinite(b)) upd[p.id] = { done: { bar: a, opp: b }, ...(c.date && c.date !== p.at ? { at: c.date } : {}) };
+    } else if (c.date && c.date !== p.at) upd[p.id] = { at: c.date }; // given a new date: wait for it
   }
-  if (changed) store.set("games.barca.picks", picks);
-  return changed;
+  if (!Object.keys(upd).length) return false;
+  // read again before writing, so a guess made while the scores were being fetched is kept
+  const now = store.get("games.barca.picks", []).map((p) => (upd[p.id] && !p.done ? { ...p, ...upd[p.id] } : p));
+  store.set("games.barca.picks", now.sort((a, b) => a.at.localeCompare(b.at)));
+  return true;
 }
 const sgn = (x) => Math.sign(x);
 function barcaHtml() {
