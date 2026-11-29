@@ -10,7 +10,7 @@ import { esc } from "./util.js";
 // Taichung, evening to midnight, the sights a naked eye reads at once (臺北天文館 2026/2027 重要天象表, the times and
 // heights of Taichung's own sky from NASA/JPL Horizons), by Taiwan date. The sentence follows the tag 「今晚」 that the
 // row sets in small gold, so it never says 今晚 itself; it stays short enough for one line of the box (402 pt wide).
-// The table runs to 2027-11-30. Early-morning sights are not listed (the owner: only the evenings).
+// The table runs to 2027-12-31 (2028's table not yet out on 2026-11-29). Early-morning sights are not listed (the owner: only the evenings).
 export const SKY = {
   "2026-12-14": "10 點後看東北方：雙子座流星雨極大",
   "2026-12-24": "5 點半後看東方偏北：今年最大的超級月亮",
@@ -23,6 +23,8 @@ export const SKY = {
   "2027-06-09": "7 點半後看西方：月牙旁的亮星是木星",
   "2027-10-18": "看東方：不閃、帶點黃的亮星是土星",
   "2027-11-30": "5 點半看西南：月牙旁是金星和火星，很快下山",
+  "2027-12-29": "5 點半看西南低空：細月牙旁的紅星是火星",
+  "2027-12-31": "天黑後看西南：月牙旁最亮的是金星",
 };
 // Raining tonight: the largest hourly chance between 18:00 and 23:59 (Open-Meteo hourly.precipitation_probability, the
 // forecast wetter.js keeps) at or over this, and there is no use looking up: the row is not printed.
