@@ -1,0 +1,343 @@
+{
+  "column": "canon",
+  "date": "2026-11-30",
+  "title": "人人都知道結局的戲，為什麼成了說故事的範本",
+  "dek": "一個國王發誓要抓到殺死前任國王的兇手，最後發現兇手是自己。觀眾早就知道答案，這齣戲卻被當成編故事的範本兩千多年。",
+  "brief": "《伊底帕斯王》是索福克里斯在雅典首演的悲劇，一般認為約在西元前 429 年，但年份很不確定。戲從壞事全都做完以後才開始，國王只做一件事：查一樁舊案，查到最後發現兇手是自己。亞里斯多德一再拿它舉例，後來的人也一改再改。",
+  "topic_key": "canon:oedipus-rex",
+  "updated_at": "2026-11-30T03:10:00+08:00",
+  "form": "flow",
+  "voice": "critic",
+  "spoiler": "本文談到《伊底帕斯王》的結局。",
+  "disclaimer": null,
+  "hero": {
+    "id": "hero",
+    "kind": "artwork",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Oedipus_being_questioned_by_the_Sphinx%2C_Attic_red-figured_kylix%2C_by_the_Oedipus_Painter%2C_470-460_BC%2C_inv._16541_-_Museo_Gregoriano_Etrusco_-_Vatican_Museums_-_DSC01041.jpg/1280px-thumbnail.jpg",
+    "width": 1280,
+    "height": 968,
+    "alt": "博物館展示櫃裡一只黑色的淺口雙耳陶杯，杯身有多道修補過的裂痕。杯心的圓框裡，用橘紅色畫著一個留鬍子的男人，戴寬邊帽、披斗篷，坐在石頭上，一手托著下巴；他對面一根柱子頂上蹲著一隻長翅膀、女人頭、獅子身體的怪物，低頭看著他。圓框外圍是回紋花邊。",
+    "caption": "雅典紅繪酒杯的杯心：伊底帕斯坐著，聽柱頂上的斯芬克斯出謎。這只杯子約做於西元前 470 年，比《伊底帕斯王》首演早了幾十年；雅典觀眾進劇場以前，早就知道伊底帕斯是誰。杯上有銘文寫出他的名字。",
+    "credit": "「伊底帕斯畫家」（Painter of Oedipus）繪；出土於義大利武爾奇（Vulci），直徑 26.3 公分，梵蒂岡博物館格列哥里伊特魯里亞博物館藏（Cat. 16541）；攝影 Daderot，2019，經 Wikimedia Commons",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Oedipus_being_questioned_by_the_Sphinx,_Attic_red-figured_kylix,_by_the_Oedipus_Painter,_470-460_BC,_inv._16541_-_Museo_Gregoriano_Etrusco_-_Vatican_Museums_-_DSC01041.jpg",
+    "made": "約西元前 470 年"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "**《伊底帕斯王》**是一齣古希臘的戲，它為什麼是經典，可以先用兩句話講完。第一，這齣戲從壞事全都做完了以後才開演，整齣戲只做一件事：把一樁舊的兇殺案一步一步查出來，而查案的國王查到最後，發現兇手就是自己。這裡說的壞事，是國王伊底帕斯多年前在路上殺了一個老人，那人其實是底比斯的前任國王、他的親生父親；他又娶了前任國王的遺孀柔卡絲妲，她其實是他的親生母親，兩人還生了孩子。第二，他查出真相的那一刻，剛好就是他整個人生翻過來的那一刻。古希臘的**亞里斯多德**寫了現存最早的希臘戲劇理論《詩學》，書裡一再拿這齣戲舉例，後來的人也跟著把它當範本。"
+    },
+    {
+      "type": "p",
+      "text": "作者**索福克里斯**是雅典的悲劇作家，寫了 120 多部劇，完整留下來的只有 7 部。悲劇是古希臘在酒神節上演的嚴肅戲劇，主角通常從好運跌到厄運。酒神節是祭酒神戴奧尼索斯的節慶，悲劇作家在這裡比賽。《伊底帕斯王》一般認為約西元前 429 年首演，年份很不確定，那次只拿了第二名。"
+    },
+    {
+      "type": "p",
+      "text": "你多半聽過它的名字：俗稱「戀母情結」的伊底帕斯情結，就是佛洛伊德借這齣戲的名字取的心理學名詞。不過戲本身講的不是戀母，是怎麼把故事講到讓人坐立難安。"
+    },
+    {
+      "type": "facts",
+      "title": "作品資料",
+      "items": [
+        [
+          "劇名",
+          "《伊底帕斯王》（希臘原名 Oidipous Tyrannos，拉丁名 Oedipus Rex）"
+        ],
+        [
+          "作者",
+          "索福克里斯（Sophocles，約前 497/496–前 406/405），雅典悲劇作家，寫過 120 多部劇，完整留下 7 部"
+        ],
+        [
+          "首演",
+          "一般認為約西元前 429 年，雅典酒神節（年份很不確定）"
+        ],
+        [
+          "成績",
+          "第二名；冠軍是埃斯庫羅斯的外甥菲羅克勒斯（Philocles）"
+        ],
+        [
+          "長度",
+          "約 1,530 行"
+        ],
+        [
+          "主要人物",
+          "伊底帕斯（底比斯國王）、柔卡絲妲（王后）、克瑞昂（王后的弟弟）、泰瑞西亞斯（盲眼先知）、歌隊（底比斯長老）"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "開演前的事台上不演，先講清楚。底比斯國王拉伊俄斯得到神諭，說兒子會殺他。神諭就是去阿波羅神廟問神得到的答覆。嬰兒被丟到山上，被救下來，在科林斯國王家長大，他就是伊底帕斯。他長大後也聽到神諭，說自己會殺父娶母，就離開科林斯，路上殺了一個起衝突的老人，那人就是拉伊俄斯。他到底比斯解開斯芬克斯的謎語，當上國王，娶了寡居的王后柔卡絲妲，生了四個孩子。"
+    },
+    {
+      "type": "p",
+      "text": "這些事，雅典觀眾進劇場前就知道。比索福克里斯早的荷馬在《奧德賽》裡講過；另一位悲劇作家埃斯庫羅斯，西元前 467 年就用這一家的三部曲拿過首獎；文章最上面那張圖裡的酒杯約做於西元前 470 年，畫的就是伊底帕斯聽斯芬克斯出謎。所以我說，這齣戲沒辦法靠「兇手是誰」吊胃口。它改的是另一件事：荷馬的版本是眾神讓世人知道真相，索福克里斯的版本是伊底帕斯**自己一步一步查出來的**。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "photo",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Theatre_of_Dionysus_Acropolis_Athens_Greece.jpg/1280px-Theatre_of_Dionysus_Acropolis_Athens_Greece.jpg",
+      "width": 1280,
+      "height": 852,
+      "alt": "從高處往下拍的古劇場遺址：一圈半圓形、逐層升高的石頭座位，圍著中間一片鋪石的圓形空地；空地後方是一排矮石牆和散落的石塊，再後面是松樹與柏樹。遊客三三兩兩坐在座位上或站在空地邊。",
+      "caption": "雅典衛城南坡的戴奧尼索斯劇場遺址，2015 年拍攝。雅典人在祭酒神的節慶上看悲劇，索福克里斯的戲也在這座劇場演過。今天看到的石頭看台，是西元前四世紀改建、羅馬時代又整修過的樣子，不是索福克里斯當年的劇場。",
+      "credit": "Jebulon 攝，2015 年 10 月，經 Wikimedia Commons",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Theatre_of_Dionysus_Acropolis_Athens_Greece.jpg",
+      "made": "2015"
+    },
+    {
+      "type": "p",
+      "text": "戲從底比斯鬧瘟疫開始，神諭說要找出殺拉伊俄斯的兇手。伊底帕斯接下案子：「那我就從頭來，再一次把暗處的事弄明白。」接著他當眾詛咒兇手，連自己也咒了進去：「如果他住進了我的家、和我同在一個爐灶旁，而我知情，就讓我承受我剛才給別人下的詛咒。」在我看來，他咒得越狠，知道故事的觀眾聽得越難受，因為他們聽得出他在咒自己。"
+    },
+    {
+      "type": "p",
+      "text": "亞里斯多德最看重的就是這種寫法。他說情節是悲劇的靈魂，人物排第二。他談好情節，用了兩個詞：「翻轉」是事情往反方向急轉，「發現」是從不知道變成知道。翻轉的例子他就舉這齣戲：報信人本來是來讓伊底帕斯放心的，結果說出了他是誰，效果正好相反。"
+    },
+    {
+      "type": "quote",
+      "text": "「發現」，顧名思義，是從不知道變成知道……最好的發現，是和情勢翻轉同時發生的，就像《伊底帕斯》那樣。",
+      "original": "Recognition, as the name indicates, is a change from ignorance to knowledge, ... The best form of recognition is coincident with a Reversal of the Situation, as in the Oedipus.",
+      "cite": "亞里斯多德《詩學》第 11 章，S. H. Butcher 英譯；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "他還說，光是聽人講伊底帕斯的故事，就該害怕發抖、心生憐憫。我的理解是，讓人發抖的不是不知道答案，而是看著一個人一步一步走向答案。"
+    },
+    {
+      "type": "p",
+      "text": "兩千多年後，佛洛伊德在 1900 年版的《夢的解析》裡也這樣寫："
+    },
+    {
+      "type": "quote",
+      "text": "這齣戲的情節，不是別的，就是一步步加強、又被巧妙拖延的揭露——可以拿來和精神分析的工作相比——揭露伊底帕斯自己就是殺死拉伊俄斯的兇手，而且是死者和柔卡絲妲的兒子。",
+      "original": "Die Handlung des Stückes besteht nun in nichts anderem als in der schrittweise gesteigerten und kunstvoll verzögerten Enthüllung, — der Arbeit einer Psychoanalyse vergleichbar — dass Oedipus selbst der Mörder des Laios, aber auch der Sohn des Ermordeten und der Jokaste ist.",
+      "cite": "佛洛伊德《夢的解析》（Die Traumdeutung），1900 年初版第 181 頁；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "他問的是，為什麼這齣戲震撼現代人的力量不輸給當時的希臘人？佛洛伊德認為，力量不在「人鬥不過命運」。他後來拿它撐自己的理論，那是他的詮釋；但我覺得他和亞里斯多德看到的是同一件事：好看的地方在「揭露」，而且是拖著慢慢揭露。"
+    },
+    {
+      "type": "p",
+      "text": "也有人嫌它不合理。**伏爾泰**十九歲寫成一部法文版《伊底帕斯》，1718 年連演 45 場。隔年劇本印行時附了幾封信，第三封專挑索福克里斯的毛病："
+    },
+    {
+      "type": "quote",
+      "text": "伊底帕斯在位這麼久，卻不知道前任國王是怎麼死的，這已經不合情理；他甚至不知道兇案發生在鄉下還是城裡，也不給自己的無知一點理由、一點藉口——我承認，我找不到詞來形容這樣的荒唐。",
+      "original": "Il est déjà contre la vraisemblance qu’Œdipe, qui règne depuis si longtemps, ignore comment son prédécesseur est mort ; mais qu’il ne sache pas même si c’est aux champs ou à la ville que ce meurtre a été commis, et qu’il ne donne pas la moindre raison ni la moindre excuse de son ignorance, j’avoue que je ne connais point de terme pour exprimer une pareille absurdité.",
+      "cite": "伏爾泰〈第三封信：評索福克里斯的《伊底帕斯》〉，隨他的劇本《伊底帕斯》於 1719 年印行；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "他還說，戲開演不久，盲眼先知泰瑞西亞斯就當面說出兇手是伊底帕斯；再加上伊底帕斯早年聽過的神諭，照伏爾泰的算法，這齣戲「在第二幕開頭就已經整個結束了」。"
+    },
+    {
+      "type": "p",
+      "text": "漏洞是真的，但亞里斯多德早就點名過。《詩學》第 24 章說，不合理的東西最好拿掉，拿不掉就放在戲外面，舉的例子正是伊底帕斯不知道拉伊俄斯怎麼死的。這件事在開演以前，台上只演查案這一段。至於「第二幕就結束了」，我的看法相反：先知把答案說出口，伊底帕斯卻還沒明白，這正是佛洛伊德說的「巧妙拖延」。答案早就擺在桌上，戲演的是他什麼時候、付出什麼代價才肯接受。"
+    },
+    {
+      "type": "p",
+      "text": "這個故事後來一再被重講。法國演員穆內－蘇利從 1881 年起在巴黎演伊底帕斯，這常被認為是他最有名的角色。1927 年史特拉汶斯基把它寫成歌劇神劇，1967 年導演帕索里尼拍成電影，2025 年還有改編版在倫敦西區和百老匯上演。"
+    },
+    {
+      "type": "figure",
+      "id": "f2",
+      "kind": "artwork",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Louis_Edouard_Paul_Fournier_-_Mounet-Sully_se_maquillant_dans_sa_loge_avant_une_repr%C3%A9sentation_d%27%22%C5%92dipe_roi%22_-_P1159_-_Mus%C3%A9e_Carnavalet.jpg/1280px-Louis_Edouard_Paul_Fournier_-_Mounet-Sully_se_maquillant_dans_sa_loge_avant_une_repr%C3%A9sentation_d%27%22%C5%92dipe_roi%22_-_P1159_-_Mus%C3%A9e_Carnavalet.jpg",
+      "width": 1280,
+      "height": 914,
+      "alt": "油畫。昏暗的房間裡，一個留鬍子的男人側身站著，頭上綁著紅色髮帶，身披白色流蘇長斗篷、內穿黃色長袍，一手拿著畫筆往臉上描，另一手向旁伸出。他左邊是點著燈、堆滿瓶罐的化妝桌和鏡子，身後有燒著火的壁爐、牆上掛著畫框，右邊椅子上搭著一塊紅布。",
+      "caption": "法國演員穆內－蘇利（Jean Mounet-Sully）在化妝間準備上台演伊底帕斯。他從 1881 年起在巴黎演這個角色，這常被認為是他最有名的角色。畫作於 1893 年，離索福克里斯首演已經兩千三百多年。",
+      "credit": "Louis Édouard Fournier（1857–1917），〈穆內－蘇利在化妝間準備演出《伊底帕斯王》〉，畫布油彩，46.2 × 65.1 公分（不含框），巴黎卡納瓦雷博物館藏（P1159）；影像 Paris Musées，經 Wikimedia Commons",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Louis_Edouard_Paul_Fournier_-_Mounet-Sully_se_maquillant_dans_sa_loge_avant_une_repr%C3%A9sentation_d%27%22%C5%92dipe_roi%22_-_P1159_-_Mus%C3%A9e_Carnavalet.jpg",
+      "made": "1893"
+    },
+    {
+      "type": "timeline",
+      "title": "一個早就知道結局的故事，被一再重講",
+      "items": [
+        {
+          "when": "前 467 年",
+          "label": "埃斯庫羅斯的拉伊俄斯家族三部曲",
+          "note": "在雅典酒神節得首獎，只留下《七將攻底比斯》"
+        },
+        {
+          "when": "約前 429 年",
+          "label": "索福克里斯《伊底帕斯王》首演",
+          "note": "只得第二名"
+        },
+        {
+          "when": "約前 335 年",
+          "label": "亞里斯多德《詩學》",
+          "note": "一再拿它當好情節的例子"
+        },
+        {
+          "when": "1718 年",
+          "label": "伏爾泰《伊底帕斯》",
+          "note": "他 19 歲寫的劇本，連演 45 場；隔年印行時附信批評索福克里斯"
+        },
+        {
+          "when": "1881 年",
+          "label": "穆內－蘇利在巴黎演伊底帕斯",
+          "note": "Jules Lacroix 的法文版，常被認為是他最有名的角色"
+        },
+        {
+          "when": "1900 年",
+          "label": "佛洛伊德《夢的解析》",
+          "note": "初版書名頁印 1900 年；1910 年他才正式用「伊底帕斯情結」這個詞"
+        },
+        {
+          "when": "1927 年",
+          "label": "史特拉汶斯基《伊底帕斯王》",
+          "note": "歌劇神劇，巴黎首演，考克多寫腳本"
+        },
+        {
+          "when": "1967 年",
+          "label": "帕索里尼電影《伊底帕斯王》",
+          "note": ""
+        },
+        {
+          "when": "2003 年",
+          "label": "朴贊郁電影《原罪犯》",
+          "note": "改編自日本漫畫；導演替主角取名，是要讓人聯想到伊底帕斯"
+        },
+        {
+          "when": "2025 年",
+          "label": "Robert Icke 改編的《Oedipus》",
+          "note": "倫敦西區與百老匯上演"
+        }
+      ],
+      "caption": "依 Wikipedia〈Oedipus Rex〉〈Poetics (Aristotle)〉〈Jean Mounet-Sully〉〈Oedipus complex〉、伏爾泰《伊底帕斯》編者說明與《夢的解析》初版書名頁整理"
+    },
+    {
+      "type": "spoiler",
+      "text": "以下談到《伊底帕斯王》的結局"
+    },
+    {
+      "type": "p",
+      "text": "到了第 1182 行，伊底帕斯終於明白：「唉，唉！全都應驗了，全都明明白白。」後面的事台上不演，由報信人說出來：柔卡絲妲上吊，伊底帕斯從她衣服上扯下金別針，刺了自己的眼睛。發現和翻轉在這裡疊在一起，就是亞里斯多德說最好的那一種。"
+    },
+    {
+      "type": "p",
+      "text": "最後由歌隊收尾。歌隊是一群一起唱、一起說話的演員，這齣戲裡代表底比斯的長老。他們說，人還沒無痛地走完一生以前，誰都不能說他幸福。"
+    },
+    {
+      "type": "p",
+      "text": "所以，人人都知道結局的戲，為什麼成了說故事的範本？我的答案是，它把懸念從「發生了什麼」換成「他什麼時候會知道」，又讓知道的那一刻剛好就是他垮掉的那一刻。觀眾早知道答案，伊底帕斯的每一句狠話、每一次追問，台下都聽得出另一層意思。亞里斯多德說光聽這個故事就該發抖、心生憐憫，我想他指的就是這種效果。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sophocles, Oedipus Tyrannus（希臘原文，F. Storr 校訂，Loeb 1912）",
+      "publisher": "Perseus Digital Library（PerseusDL canonical-greekLit, tlg0011.tlg004.perseus-grc2）",
+      "date": "1912",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0011/tlg004/tlg0011.tlg004.perseus-grc2.xml",
+      "note": "行號依此本；引第 8、132、246–251、362、1182–1185、1263–1275、1524–1530 行"
+    },
+    {
+      "title": "Sophocles, Oedipus Tyrannus（Richard Jebb 英譯，1887）",
+      "publisher": "Perseus Digital Library（PerseusDL canonical-greekLit, tlg0011.tlg004.perseus-eng2，Perseus 現代化版）",
+      "date": "1887",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0011/tlg004/tlg0011.tlg004.perseus-eng2.xml",
+      "note": "對照希臘原文自譯用；結局報信人的敘述、收尾歌隊"
+    },
+    {
+      "title": "Poetics（Aristotle，S. H. Butcher 英譯）",
+      "publisher": "The Internet Classics Archive（MIT）",
+      "date": "2000",
+      "url": "http://classics.mit.edu/Aristotle/poetics.mb.txt",
+      "note": "第 4（三個演員、布景）、6（情節是悲劇的靈魂）、11（翻轉與發現）、13、14、15、16、24、26 章；網站版權年 1994–2000"
+    },
+    {
+      "title": "Die Traumdeutung（Sigmund Freud，初版）",
+      "publisher": "Franz Deuticke（Leipzig und Wien），掃描本經 Internet Archive",
+      "date": "1900",
+      "url": "https://archive.org/details/Freud_1900_Die_Traumdeutung_k",
+      "note": "第五章〈Die infantile Wurzel der Oedipussage〉，第 180–182 頁（OCR 全文核對；明顯 OCR 錯字已依上下文校正）；書名頁印 1900 年"
+    },
+    {
+      "title": "Œdipe（Voltaire）/ Lettres / III：contenant la critique de l’Œdipe de Sophocle",
+      "publisher": "Wikisource（法文），據 Œuvres complètes de Voltaire, Garnier, 1877, Théâtre, tome 1",
+      "date": "1877",
+      "url": "https://fr.wikisource.org/wiki/%C5%92dipe_(Voltaire)/Lettres/III",
+      "note": "第三封信全文與 Beuchot 注 1（伏爾泰後來在《Oreste》獻詞裡評價較好）；談第一場、泰瑞西亞斯、第四幕與刪掉結局敘述"
+    },
+    {
+      "title": "Œdipe（Voltaire）/ Avertissement",
+      "publisher": "Wikisource（法文），據 Garnier 版全集 1877",
+      "date": "1877",
+      "url": "https://fr.wikisource.org/wiki/%C5%92dipe_(Voltaire)/Avertissement",
+      "note": "19 歲寫成、1718 年連演 45 場、1719 年首次印行；1719 年 Capperonnier《Apologie de Sophocle》反駁第三封信"
+    },
+    {
+      "title": "Homer, Odyssey, Book 11（希臘原文與 A. T. Murray 英譯，1919）",
+      "publisher": "Perseus Digital Library（PerseusDL canonical-greekLit, tlg0012.tlg002）",
+      "date": "1919",
+      "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0012/tlg002/tlg0012.tlg002.perseus-grc2.xml",
+      "note": "第 11 卷 271–280 行，伊底帕斯母親 Epicaste；英譯見同庫 perseus-eng3"
+    },
+    {
+      "title": "Oedipus Rex",
+      "publisher": "Wikipedia",
+      "date": "2026-11-14",
+      "url": "https://en.wikipedia.org/wiki/Oedipus_Rex",
+      "note": "日期為讀取時的最新修訂；導言（約前 429 年、很不確定、第二名）、Title、Context、Relationship with mythic tradition（荷馬版由眾神揭露、埃斯庫羅斯前 467 年三部曲）、Reception（Philocles 第一名）、Adaptations（史特拉汶斯基、帕索里尼、《原罪犯》、Rotimi、Icke）"
+    },
+    {
+      "title": "Sophocles",
+      "publisher": "Wikipedia",
+      "date": "2026-10-17",
+      "url": "https://en.wikipedia.org/wiki/Sophocles",
+      "note": "日期為讀取時的最新修訂；生卒、120 多部劇留下 7 部、30 次比賽贏 24 次"
+    },
+    {
+      "title": "Oedipus complex",
+      "publisher": "Wikipedia",
+      "date": "2026-11-29",
+      "url": "https://en.wikipedia.org/wiki/Oedipus_complex",
+      "note": "日期為讀取時的最新修訂；1910 年〈A Special Type of Choice of Object Made by Men〉首次用這個詞，概念見《夢的解析》"
+    },
+    {
+      "title": "Poetics (Aristotle)",
+      "publisher": "Wikipedia",
+      "date": "2026-11-16",
+      "url": "https://en.wikipedia.org/wiki/Poetics_(Aristotle)",
+      "note": "日期為讀取時的最新修訂；約前 335 年、現存最早的希臘戲劇理論"
+    },
+    {
+      "title": "Attic Kylix of the Painter of Oedipus",
+      "publisher": "Musei Vaticani（梵蒂岡博物館）",
+      "date": "",
+      "url": "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/museo-gregoriano-etrusco/sala-xix--emiciclo-inferiore--collezione-dei-vasi--ceramica-atti/kylix-attica-del-pittore-di-edipo.html",
+      "note": "館藏頁未標日期；約前 470 年、出土 Vulci、Cat. 16541、直徑 26.3 公分、銘文與畫面說明"
+    },
+    {
+      "title": "Theatre of Dionysus",
+      "publisher": "Wikipedia",
+      "date": "2026-10-13",
+      "url": "https://en.wikipedia.org/wiki/Theatre_of_Dionysus",
+      "note": "日期為讀取時的最新修訂；衛城南坡、酒神節、Lycurgus 時改建為石造、羅馬時代整修"
+    },
+    {
+      "title": "Jean Mounet-Sully",
+      "publisher": "Wikipedia",
+      "date": "2025-10-04",
+      "url": "https://en.wikipedia.org/wiki/Jean_Mounet-Sully",
+      "note": "日期為讀取時的最新修訂；1841–1916、法蘭西喜劇院、1881 年起演 Lacroix 法文版《Œdipe roi》（原文 Perhaps his most famous role）、1888 年奧朗日"
+    },
+    {
+      "title": "Oldboy (2003 film)",
+      "publisher": "Wikipedia",
+      "date": "2026-11-28",
+      "url": "https://en.wikipedia.org/wiki/Oldboy_(2003_film)",
+      "note": "日期為讀取時的最新修訂；改編自日本漫畫《Old Boy》（loose adaptation）、朴贊郁說主角取名 Oh Dae-su 是「to remind the viewer of Oedipus」；時間線 2003 年一條用"
+    }
+  ]
+}
