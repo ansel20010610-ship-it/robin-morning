@@ -1147,6 +1147,7 @@ function viewFront(dateParam) {
     <footer class="colophon">
       <div class="ornament" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="latin">${erst ? `Erstausgabe · Nummer 1 · ${Number(issue.date.slice(8))}. ${roman(Number(issue.date.slice(5, 7)))}. ${issue.date.slice(0, 4)}` : "Gegründet im Oktober 2026"}</div>
+      <blockquote class="vow"><p>你將走出院牆，在紅塵中你會像修士那樣做人。你會有許多敵人，但是連你的敵人也會愛你。生活將會帶給你許多不幸，但你將從這些不幸中得到幸福，你將為生活祝福，也促使別人如此。</p><cite>杜斯妥也夫斯基《卡拉馬佐夫兄弟》</cite></blockquote>
       每日台灣時間 ${esc(S.cfg.publish_time)} 出刊・稿件由排程編輯撰寫並逐篇核對來源<br>圖片皆為公版、開放授權或本報原創圖解，授權見各篇文末
     </footer>
   </div>`;
