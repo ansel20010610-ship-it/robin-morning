@@ -281,6 +281,11 @@
       "text": "你就是把秩序放進一堆亂掉的方塊裡，在遊戲裡做一件很有創造性的事，一行一行往上蓋，而不是去破壞什麼。這是不分國界的。",
       "original": "You kind of put the order into chaos of [the] falling blocks, and you are doing something really creative in the game, kind of building line by line rather than destroying anything. It's universal.",
       "cite": "帕基特諾夫回答「建造而不是破壞」的提問，Christopher Cruz〈Original 'Tetris' Creators Reveal the Game's Wild Espionage Origin Story〉，《Rolling Stone》2023 年 4 月 1 日；本文自譯"
+    },
+    {
+      "type": "callout",
+      "label": "更正（2026-11-29）",
+      "text": "兩處更正。一、談男女玩家那段說「《Wired》雜誌認為它在那個年代很少見，不分男女老少都吸引」，1994 年那篇《Wired》報導沒有這個說法；講它不分年齡、不分性別的，是羅傑斯 2023 年接受《滾石》訪問時說的。二、說 Willis Gibson 之前「沒有人在原版上做到過」，NPR 的原話有限定：他是「據信」第一個打穿紅白機原版的人，之前只有 AI 做到。依據：《滾石》2023 年帕基特諾夫與羅傑斯的訪談、NPR 2024 年 1 月 3 日的報導。"
     }
   ],
   "sources": [
@@ -361,5 +366,6 @@
       "url": "https://doi.org/10.1371/journal.pone.0004153",
       "note": "只讀摘要（Europe PMC，PMID 19127289）：創傷影片模擬、看完 30 分鐘後玩 10 分鐘、一週內閃回較少"
     }
-  ]
+  ],
+  "corrected_at": "2026-11-29T19:29:00+08:00"
 }

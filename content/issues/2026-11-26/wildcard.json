@@ -168,6 +168,11 @@
       "title": "投進田裡的氮，人實際吃到多少",
       "svg": "<svg viewBox=\"0 0 780 330\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"上圖：2005 年約 100 Tg 氮用在農業，人只吃進 17 Tg；下圖：穀物的氮使用效率從 1960 年約 80% 降到 2000 年約 30%\">\n<text class=\"ink\" x=\"20\" y=\"26\" font-size=\"15\" font-weight=\"bold\">投進田裡的氮，人實際吃到多少（2005 年，單位 Tg N）</text>\n<text class=\"ink\" x=\"20\" y=\"62\" font-size=\"13\">用在農業的哈伯–博施氮</text>\n<rect class=\"accent\" x=\"20\" y=\"72\" width=\"560\" height=\"26\"/>\n<text class=\"ink\" x=\"590\" y=\"91\" font-size=\"14\" font-weight=\"bold\">約 100</text>\n<text class=\"ink\" x=\"20\" y=\"130\" font-size=\"13\">人吃進的作物、乳品、肉品裡的氮</text>\n<rect class=\"gold\" x=\"20\" y=\"140\" width=\"95\" height=\"26\"/>\n<text class=\"ink\" x=\"125\" y=\"159\" font-size=\"14\" font-weight=\"bold\">17</text>\n<line class=\"muted\" x1=\"20\" y1=\"192\" x2=\"760\" y2=\"192\" stroke-width=\"1\" stroke-dasharray=\"6 5\"/>\n<text class=\"ink\" x=\"20\" y=\"222\" font-size=\"15\" font-weight=\"bold\">穀物的氮使用效率（收進食物的氮 ÷ 施下去的氮）</text>\n<text class=\"ink\" x=\"20\" y=\"256\" font-size=\"13\">1960 年</text>\n<rect class=\"soft\" x=\"100\" y=\"242\" width=\"480\" height=\"20\"/>\n<rect class=\"accent\" x=\"100\" y=\"242\" width=\"384\" height=\"20\"/>\n<text class=\"ink\" x=\"590\" y=\"258\" font-size=\"14\" font-weight=\"bold\">約 80%</text>\n<text class=\"ink\" x=\"20\" y=\"292\" font-size=\"13\">2000 年</text>\n<rect class=\"soft\" x=\"100\" y=\"278\" width=\"480\" height=\"20\"/>\n<rect class=\"accent\" x=\"100\" y=\"278\" width=\"144\" height=\"20\"/>\n<text class=\"ink\" x=\"590\" y=\"294\" font-size=\"14\" font-weight=\"bold\">約 30%</text>\n<text class=\"muted\" x=\"20\" y=\"322\" font-size=\"11\">長度依數字比例；上圖 100＝560 單位寬，下圖 100%＝480 單位寬。</text>\n</svg>",
       "caption": "資料：Erisman 等（2008，引用聯合國環境署等 2007 年報告與國際肥料協會）。100 Tg N 是 2005 年用在全球農業的哈伯–博施氮，17 Tg N 是同年人類吃進肚子的作物、乳品與肉品裡的氮；穀物效率指收進食物的氮占施下去的氮的比例。原創示意圖，依文獻數字作成，Tg 是百萬噸。"
+    },
+    {
+      "type": "callout",
+      "label": "更正（2026-11-29）",
+      "text": "摘要與第一段說「地球上約一半的人，飯裡的氮是工廠用空氣和氫合成的」。2008 年那篇估計說的是另一件事：靠哈伯–博施法合成的氮肥，養活了世界約 48% 的人口，也就是沒有它，約一半的人養不活；這是人口的估計，不是說這些人飯裡的氮都是工廠合成的。正文後段的說法是對的。依據：Erisman 等人 2008 年《自然地球科學》論文。"
     }
   ],
   "sources": [
@@ -199,5 +204,6 @@
       "url": "https://www.basf.com/global/en/who-we-are/history/chronology/1902-1924/1913",
       "note": "1913 年奧堡（Oppau）開工世界第一座氨合成廠；博施領導 BASF 團隊把哈伯的實驗室方法工業化。"
     }
-  ]
+  ],
+  "corrected_at": "2026-11-29T19:27:00+08:00"
 }

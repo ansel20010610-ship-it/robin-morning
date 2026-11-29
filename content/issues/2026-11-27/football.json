@@ -212,6 +212,11 @@
      "主場 Spotify Camp Nou"
     ]
    ]
+  },
+  {
+   "type": "callout",
+   "label": "更正（2026-11-29）",
+   "text": "第 3 則說戈登「去年」穿紐卡索球衣，在巴庫對卡拉巴赫進過 4 球。那場是 2026 年 2 月 18 日的歐冠淘汰賽附加賽，紐卡索 6 比 1 客勝，是今年，不是去年。依據：ESPN 比賽紀錄。"
   }
  ],
  "sources": [
@@ -384,6 +389,14 @@
    "date": "2026-07-14",
    "url": "https://commons.wikimedia.org/wiki/File:Rodri_France_v_Spain_7.24.26-096.jpg",
    "note": "Bryan Berlin，CC BY-SA 4.0"
+  },
+  {
+   "title": "Qarabag 1-6 Newcastle United — Match summary",
+   "publisher": "ESPN",
+   "date": "2026-02-18",
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401858736",
+   "note": "比賽日期與戈登第 3、32、33、45+1 分鐘的進球；稽核 2026-11-29 查閱"
   }
- ]
+ ],
+ "corrected_at": "2026-11-29T19:20:00+08:00"
 }

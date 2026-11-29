@@ -224,6 +224,11 @@
     ]
    ],
    "caption": "官網以西班牙時間公布，已換算成台灣時間；12 月 3 日這場官網標示為第 23 輪。"
+  },
+  {
+   "type": "callout",
+   "label": "更正（2026-11-29）",
+   "text": "談馬競那段寫「下半場埃爾切追回一球」，漏了上半場那一球：埃爾切第 26 分鐘由 Martim Neto 先追回一球，半場是 3 比 1；第 48 分鐘 Sangaré 再進一球，終場 3 比 2。依據：ESPN 比賽紀錄。"
   }
  ],
  "sources": [
@@ -366,6 +371,14 @@
    "date": "2026-07-14",
    "url": "https://commons.wikimedia.org/wiki/File:Lamine_Yamal_France_v_Spain_7.24.26-143.jpg",
    "note": "Bryan Berlin，CC BY-SA 4.0"
+  },
+  {
+   "title": "Elche 2-3 Atlético Madrid — Match summary",
+   "publisher": "ESPN",
+   "date": "2026-11-28",
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882793",
+   "note": "四個進球的時間與球員；稽核 2026-11-29 查閱"
   }
- ]
+ ],
+ "corrected_at": "2026-11-29T19:20:00+08:00"
 }

@@ -225,6 +225,11 @@
     {
       "type": "p",
       "text": "1869 年 1 月 2 日，他再寫信給 Simrock，說標題是「給鋼琴四手的匈牙利舞曲，J. B. 編寫」。1 月 19 日，他寫給另一位出版商 Rieter-Biedermann：「那些新的是匈牙利民族旋律，我只是『編』。」因為標明是「編」，這套舞曲出版時沒有編作品號。"
+    },
+    {
+      "type": "callout",
+      "label": "更正（2026-11-29）",
+      "text": "倒數第二段引布拉姆斯 1869 年 1 月 19 日給 Rieter-Biedermann 的信，只引了後半句。整句是在區分兩批曲子：克拉拉・舒曼先前公開彈過的那幾首匈牙利曲子「真的是我作的」，這次要出版的「新的」才是匈牙利民族旋律，他只是「編」，而且新的裡面沒有一個音取自克拉拉彈過的那幾首。依據：Henle 版前言（Camilla Cai）所引的這封信。"
     }
   ],
   "sources": [
@@ -340,5 +345,6 @@
       "url": "https://www.charliechaplin.com/en/films/7-The-Great-Dictator/articles/331-The-Score-of-The-Great-Dictator",
       "note": "轉述 Willson 回憶：刮鬍子那段新錄音「只花了兩次」就對上畫面；2026-11-28 查閱"
     }
-  ]
+  ],
+  "corrected_at": "2026-11-29T19:17:00+08:00"
 }

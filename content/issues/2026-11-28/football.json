@@ -278,6 +278,11 @@
     ]
    ],
    "caption": "官網以西班牙時間公布，已換算成台灣時間。"
+  },
+  {
+   "type": "callout",
+   "label": "更正（2026-11-29）",
+   "text": "談卡薩多那段說「內馬爾和梅西，以前也被這樣說過」。卡薩多原話是：批評的人一邊想要內馬爾那樣的球員，一邊又批評亞馬爾；「他們也批評過梅西」。被他舉作也被批評過的只有梅西，內馬爾是那些人嘴上想要的那種球員。依據：Goal 的報導。"
   }
  ],
  "sources": [
@@ -473,5 +478,6 @@
    "url": "https://commons.wikimedia.org/wiki/File:Estadio_de_Riazor_-_2.jpg",
    "note": "HausOf_Diegoo，CC BY 2.0"
   }
- ]
+ ],
+ "corrected_at": "2026-11-29T19:20:00+08:00"
 }
