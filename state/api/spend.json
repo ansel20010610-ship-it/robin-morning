@@ -450,6 +450,12 @@
    "shift": "serial",
    "usd": 0.992,
    "status": "success"
+  },
+  {
+   "at": "2026-11-29T17:30+08:00",
+   "shift": "reserve",
+   "usd": 0.045,
+   "status": "success"
   }
  ]
 }
