@@ -1340,12 +1340,16 @@ function sentLetters(open = false) {
 // 其餘 is the store's own total less those, so
 // 「約」, and is left off when it comes out negative or rounds to nothing. The index is already in hand, so the kept copy and
 // the fresh one draw the same line and nothing moves.
+// 足球 (the owner, 2026-11-29: 甲, in the same line by amount): football.py's running total is not in api_spend but in
+// content/football.json ("spend": {cycle, usd}), kept as rm.fb.spend; counted only when its cycle is this one and the
+// figure is sane (api_shift.py's FOOTBALL_SANE, 30). It runs to the minute, a few cents ahead of 「已用」; 其餘 takes that.
 const SPEND_NAMES = { column: "先發班", serial: "連載", concerts: "演出", reserve: "備稿" };
-function creditBy(c) {
+const fbPart = (c, fb) => fb && String(fb.cycle || "").slice(0, 10) === c.from && Number.isFinite(fb.usd) && fb.usd >= 0 && fb.usd <= 30 ? [["足球", fb.usd]] : [];
+function creditBy(c, fb) {
   const cyc = (S.index?.api_spend || []).find((x) => x.from <= c.from && c.from < x.until), settled = new Date(c.at).toISOString().slice(0, 10);
   const by = {};
   for (const [d, m] of Object.entries(cyc?.days || {})) if (d >= c.from && d < settled) for (const k in m) by[k] = (by[k] || 0) + (Number(m[k]) || 0);
-  const parts = Object.entries(SPEND_NAMES).map(([k, n]) => [n, by[k] || 0]).filter(([, v]) => v >= 0.05).sort((a, b) => b[1] - a[1]);
+  const parts = [...Object.entries(SPEND_NAMES).map(([k, n]) => [n, by[k] || 0]), ...fbPart(c, fb)].filter(([, v]) => v >= 0.05).sort((a, b) => b[1] - a[1]);
   if (!parts.length) return "";
   const rest = Math.round(c.used - parts.reduce((t, [, v]) => t + v, 0));
   const items = parts.map(([n, v]) => `${n} ${v.toFixed(1)}`);
@@ -1357,7 +1361,9 @@ async function creditBox(el) {
   const n = nest(), api = S.cfg.nest?.api;
   if (!el || !n || !api) return;
   const head = `<h2>API 額度<span class="de">Guthaben</span></h2>`;
+  let fb = store.get("fb.spend"), shown = null;
   const draw = (c) => {
+    shown = c;
     const pct = Math.max(0, Math.min(100, (c.used / c.budget) * 100)), days = (c.days || []).filter((x) => x.usd > 0).slice(-7).reverse();
     const ago = Math.round((Date.now() - c.at) / 60000), age = ago < 60 ? `${ago} 分鐘` : ago < 48 * 60 ? `${Math.round(ago / 60)} 小時` : `${Math.round(ago / 1440)} 天`;
     // The credits follow the plan's billing cycle, not the calendar month (Console → Billing, 2026-11-11: this grant
@@ -1372,7 +1378,7 @@ async function creditBox(el) {
     if (c.until) {
       if (c.until <= new Date().toISOString().slice(0, 10)) { el.innerHTML = `${head}<p class="small">手機裡存的是上一期（到 ${md(c.until)}）的數字，那一期用了 US$ ${c.used.toFixed(2)}；這一期的還沒讀到。</p>`; return; }
       el.innerHTML = `${head}<p class="credit-left"><b>US$ ${c.left.toFixed(2)}</b>剩下</p>
-      <span class="credit-bar"><i style="width:${pct.toFixed(1)}%"></i></span>${creditBy(c)}
+      <span class="credit-bar"><i style="width:${pct.toFixed(1)}%"></i></span>${creditBy(c, fb)}
       <p class="small">這一期（${md(c.from)}–${md(c.until)}）已用 US$ ${c.used.toFixed(2)}／${c.budget} 美元；${md(c.until)} 早上八點到期，用不完不累積，下一期在訂閱扣款後發放。Anthropic 每天早上八點結算前一天，當天花的隔天才算進來。${ago > 1 ? `這是 ${age}前的數字。` : ""}</p>
       ${dayList(days)}`;
       return;
@@ -1385,6 +1391,14 @@ async function creditBox(el) {
   };
   const kept = store.get("credits"), drawn = Boolean(kept?.month && typeof kept.used === "number" && typeof kept.left === "number");
   if (drawn) draw(kept);
+  getJSON("content/football.json", { fresh: true }).then((f) => {
+    const s = f?.spend;
+    if (typeof s?.usd !== "number" || !s.cycle) return;
+    const was = JSON.stringify(fb);
+    fb = { cycle: s.cycle, usd: s.usd };
+    store.set("fb.spend", fb);
+    if (shown && el.isConnected && JSON.stringify(fb) !== was) draw(shown);
+  }).catch(() => {});
   try {
     const r = await fetch(`${api}/${encodeURIComponent(n.code)}/credits`, { cache: "no-store", ...within(15000) });
     if (r.status === 403) { el.remove(); return; }
