@@ -20,7 +20,8 @@ It is not part of any issue; the 演出資訊 routine keeps it current (editoria
 
 Exit codes, for other programs: 0 done; 2 nothing recorded (fetch: neither the feed nor OPENTIX could be read; sweep-done:
 no evidence or a malformed one); 3 not finished (fetch: one of the two sources, a venue's list or 巴赫靈感's page could not
-be read, or the feed was incomplete; sweep-done: evidence kept but a source was not looked at; sweep-due: the sweep is overdue).
+be read, or the feed was incomplete; sweep-done: evidence kept but a source owed was not looked at in the last four days;
+sweep-due: the sweep is overdue).
 
 Seen UIDs live in state/concerts/seen.json: a listed or rejected candidate is not offered again, unless a rejected one
 gets a new date or city, or `reopen` puts it back. Stdlib only.
@@ -63,21 +64,38 @@ RULES = os.path.join(ROOT, "editorial", "columns", "concerts.md")
 # The sweep for productions the open data never carries (concerts.md step 8): every second day (the owner, 2026-11-08:
 # 每兩天跑一次; it was Mondays only, and a tour announced on a Tuesday waited six days). Kept by the date of the last
 # finished sweep rather than by the calendar's parity, so a day the 演出班 fails or runs out of time simply leaves the
-# sweep due the next morning.
+# sweep due the next morning. sweep.json: {"last": that date, "date": the last evidence's day, "sources": its evidence,
+# "looked": {source: the last day it was looked at}} (an older file has no looked: sweep_looked reads it all the same).
 SWEEP = os.path.join(ROOT, "state", "concerts", "sweep.json")
 SWEEP_EVERY = 2  # days
 # What a sweep must have looked at before sweep-done takes it as done (the owner, 2026-11-09: 為啥近期演出沒有 12/27 貝九).
 # The sweep of 2026-11-09 opened one presenter's page, saw Currentzis and Lang Lang there without listing them, never
 # looked at the others or at the three venues, and was recorded as finished all the same; the Ukrainian National Opera
 # orchestra's 貝九 (12/26 衛武營, 12/27 國家音樂廳, sold outside OPENTIX) was on none of the pages it opened.
+# Done: every source owed has been looked at within the last SWEEP_WITHIN days, today included, by this sweep or by an
+# earlier one (sweep.json's looked; the owner's pick, 2026-11-29: the same four days after which watch.yml says the
+# sweep is late).
+# An entry marked TryOnly is listed and opened at every sweep, and what is read there is rated and kept, but it is not
+# owed: a sweep is done without it (the owner's pick, 2026-11-29, for 寬宏 and 聯合數位文創, the two that answered the
+# paper with a 「禁止訪問」 or maintenance page on 2026-11-17, and for 鵬博 and 傳大, which no morning's sweep from
+# 2026-11-15 to 11-29 could read; the sweep by hand of 2026-11-17 did).
+SWEEP_WITHIN = 4  # days
+
+
+class TryOnly(str):
+    """A SWEEP_SOURCES entry that is tried, not owed (see above); prints as its plain text."""
+
+
 SWEEP_SOURCES = {
     "mna": "牛耳藝術（https://www.mna.com.tw/concerts.html，共 2 頁，逐一打開每一檔的詳情頁；日期沒有年份，看詳情頁）",
-    "pbc": "鵬博藝術（https://bloomingarts.com.tw 停在 2020 年、https://www.pbc.com.tw 憑證不符；打得開就看，打不開照實寫進證據檔）",
+    "pbc": TryOnly("鵬博藝術（節目都在 OPENTIX 賣：看主辦是「鵬博藝術股份有限公司」的節目頁，11-17 是從 2027 上半年套票頁 "
+                   "https://www.opentix.life/ticketpackage/2114997862611017729 找到 7 檔；官網 https://bloomingarts.com.tw 停在 "
+                   "2020 年，沒有近期節目；https://www.pbc.com.tw 憑證不符、打不開，不用再試）"),
     "newaspect": "新象（https://www.newaspect.org.tw 首頁的節目選單；沒有清單頁）",
-    "tanart": "傳大藝術（https://www.arsformosa.com.tw/h/News?key=895669656116；清單的日期是發文日，演出日在內頁；"
-              "robots.txt 寫 Crawl-delay: 50，兩次請求之間至少隔 50 秒）",
-    "kham": "寬宏藝術（kham.com.tw）",
-    "udn": "聯合數位文創（udnfunlife）與其他音樂劇、歌劇主辦（時藝多媒體等；售票在 KKTIX、年代、寬宏）",
+    "tanart": TryOnly("傳大藝術（https://www.arsformosa.com.tw/h/News?key=895669656116；清單的日期是發文日，演出日在內頁；"
+                      "robots.txt 寫 Crawl-delay: 50，兩次請求之間至少隔 50 秒）"),
+    "kham": TryOnly("寬宏藝術（kham.com.tw）"),
+    "udn": TryOnly("聯合數位文創（udnfunlife）與其他音樂劇、歌劇主辦（時藝多媒體等；售票在 KKTIX、年代、寬宏）"),
     "ntch": "國家兩廳院節目頁（npac-ntch.org，含 TIFA 與 NSO 樂季；場館自售的不一定進開放資料）",
     "ntt": "臺中國家歌劇院節目頁（npac-ntt.org）",
     "wwy": "衛武營節目頁（npac-weiwuying.org）",
@@ -1273,6 +1291,34 @@ def sweep_last():
         return None
 
 
+def sweep_looked():
+    """{source: the last day it was looked at} from sweep.json: its "looked", and the sources its evidence of "date" shows
+    looked at (all an older file has). A source on neither, or with an odd value, has never been looked at."""
+    try:
+        with open(SWEEP, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        data = {}
+    return looked_in(data)
+
+
+def looked_in(data):
+    """sweep_looked's reading of a sweep.json's data; never raises. Looked at: read by the program ("auto") or opened with
+    shows seen, as sweep-done takes it."""
+    def day(v):
+        try:
+            return dt.date.fromisoformat(v) if isinstance(v, str) and DATE_RE.match(v) else None
+        except ValueError:
+            return None
+    data = data if isinstance(data, dict) else {}
+    looked, src, on = data.get("looked"), data.get("sources"), day(data.get("date"))
+    got = {k: day(v) for k, v in (looked.items() if isinstance(looked, dict) else ()) if day(v)}
+    for k, s in (src.items() if isinstance(src, dict) and on else ()):
+        if isinstance(s, dict) and (s.get("auto") is True or (not s.get("error") and isinstance(s.get("seen"), list) and s["seen"])):
+            got[k] = max(got.get(k, on), on)
+    return got
+
+
 def venues_read():
     """{venue: programmes read} for the venues today's fetch read (fetch.json, in venues.NAMES order): those need no one
     to open their pages. A fetch.json of another day, one without venues (before 2026-11-20) or with venues not read
@@ -1289,7 +1335,11 @@ def venues_read():
 def sweep_due(a):
     """Prints 「補查：今天不用」, or 「補查：今天要做」 with the sources to open and the evidence sweep-done takes (the
     routine reads it here: the list in concerts.md was cut off mid-line on 2026-11-09). Exit 3 when the sweep is
-    overdue — a morning has already gone by without finishing it — so that another program can tell; else 0."""
+    overdue — a morning has already gone by without finishing it — so that another program can tell; else 0.
+    The sources the longest not looked at come first, those never looked at first of all (ties in SWEEP_SOURCES order):
+    the routine goes down the list until its time or budget runs out, and in the fixed order no sweep after the one of
+    2026-11-09 was finished up to 11-29, and udn was not looked at once. The TryOnly ones come after all the owed ones,
+    in try_order, and a line after the list names them."""
     today, last = tw_now().date(), sweep_last()
     late = None if last is None else (today - last).days - SWEEP_EVERY
     if late is not None and late < 0:
@@ -1297,26 +1347,49 @@ def sweep_due(a):
         return 0
     path = os.path.join(TMP, "sweep.json")
     print("補查：今天要做（上次 %s%s）" % (last or "沒有紀錄", "；已逾期 %d 天" % late if late else ""))
-    auto = venues_read()
+    auto, looked = venues_read(), sweep_looked()
     print("下面列的來源都要打開。看到的每一檔都評分，符合門檻的加進 concerts.json（uids 用空陣列），然後寫證據檔 %s：" % path)
-    for k, v in SWEEP_SOURCES.items():
-        if k not in auto:
-            print("  %s：%s" % (k, v))
+    owed = [k for k in sorted(SWEEP_SOURCES, key=lambda k: looked.get(k, dt.date.min))  # sorted() keeps the order of ties
+            if k not in auto and not isinstance(SWEEP_SOURCES[k], TryOnly)]
+    tried = try_order([k for k in SWEEP_SOURCES if k not in auto and isinstance(SWEEP_SOURCES[k], TryOnly)], looked, today)
+    for k in owed + tried:
+        print("  %s：%s" % (k, SWEEP_SOURCES[k]))
+    if tried:
+        print("%s 試一下就好：照樣打開，讀到的照樣評分、收進來；讀不到或來不及試，都照實寫進證據檔，不算沒做完" % "、".join(tried))
     if auto:
         print("%s 由程式每天讀（今天讀到 %s 檔）" % ("、".join(auto), "、".join(map(str, auto.values()))))
     print('格式：{"mna": {"urls": ["實際打開的網址", "…"], "seen": [{"title": "看到的演出", "verdict": "收", "id": "concerts.json 的 id"}, '
           '{"title": "…", "verdict": "已列入", "id": "…"}, {"title": "…", "verdict": "不收", "why": "分數與理由"}]}, '
           '"pbc": {"error": "連不上或來不及查的原因"}, …}')
-    print("寫好後：python3 scripts/concerts.py sweep-done --evidence %s（有來源沒查到也要跑：證據會存下來，算沒做完，明天再輪到）" % path)
+    print("寫好後：python3 scripts/concerts.py sweep-done --evidence %s（有來源沒查到也要跑：證據會存下來；要查的來源有一個"
+          "最近 %d 天都沒查到，就算沒做完，明天再輪到）" % (path, SWEEP_WITHIN))
     return 0 if late == 0 else 3
+
+
+def try_order(keys, looked, today):
+    """The TryOnly sources (keys, in SWEEP_SOURCES order) as sweep-due lists them: the longest not looked at first, as the
+    owed ones. Those tied — never looked at, or on the same day — take turns, one place on every SWEEP_EVERY days, so
+    that none is always the last one, left untried when the time runs out (the owner's pick, 2026-11-29). The sweep
+    comes every SWEEP_EVERY days once done and every morning while not: a turn a day would bring the same one first at
+    every sweep of a two-day round."""
+    out = []
+    for d in sorted({looked.get(k, dt.date.min) for k in keys}):
+        tie = [k for k in keys if looked.get(k, dt.date.min) == d]
+        r = today.toordinal() // SWEEP_EVERY % len(tie)
+        out += tie[r:] + tie[:r]
+    return out
 
 
 def sweep_done(a):
     """Takes the sweep's evidence — for every source the pages opened and each show seen there with its verdict — and
-    keeps it in state/concerts/sweep.json. Exit 0: every source was looked at; today is the last finished sweep.
-    Exit 3: kept, but a source was unreachable, not got to, or showed nothing: not finished, due again tomorrow (the
-    sweep of 2026-11-11, six sources unreachable, left its account in a run note only). Exit 2: no evidence or a
-    malformed one, nothing recorded (naming the sources used to do, and they can be typed without opening a page)."""
+    keeps it in state/concerts/sweep.json. Exit 0: every source owed has been looked at within the last SWEEP_WITHIN
+    days, today included (today, or by an earlier sweep: sweep.json's looked); today is the last finished sweep.
+    Exit 3: kept, but a source owed, unreachable, not got to or showing nothing today, was not looked at on those days
+    before either: not finished, due again tomorrow (the sweep of 2026-11-11, six sources unreachable, left its account
+    in a run note only). Exit 2: no evidence or a malformed one, nothing recorded (naming the sources used to do, and
+    they can be typed without opening a page). A TryOnly source not looked at today, and a source owed looked at on
+    one of those days before, are named on a line of their own and do not keep the sweep from being done; their
+    evidence is checked like any other's."""
     try:
         with open(a.evidence or "", encoding="utf-8") as f:
             ev = json.load(f)
@@ -1325,7 +1398,7 @@ def sweep_done(a):
         return 2
     data = load(FILE, None)
     ids = {e.get("id") for e in data.get("events", [])} if isinstance(data, dict) else set()
-    bad, undone, tally = [], [], []
+    bad, missed, tally = [], [], []  # missed: (source, why it was not looked at today)
     if not isinstance(ev, dict):
         bad, ev = ["證據檔要是 {來源代號: {...}}"], {}
     bad += ["不認得的來源 %s（可用：%s）" % (k, " ".join(SWEEP_SOURCES)) for k in ev if k not in SWEEP_SOURCES]
@@ -1337,7 +1410,7 @@ def sweep_done(a):
             tally.append("%s 程式讀到 %d 檔" % (k, auto[k]))
             continue
         if not isinstance(s, dict) or s.get("error"):
-            undone.append("%s（%s）" % (k, s["error"] if isinstance(s, dict) else "沒查"))
+            missed.append((k, s["error"] if isinstance(s, dict) else "沒查"))
             continue
         urls, items = s.get("urls"), s.get("seen")
         if not (isinstance(urls, list) and urls and all(isinstance(u, str) and re.match(r"^https?://", u) for u in urls)) or not isinstance(items, list):
@@ -1353,7 +1426,7 @@ def sweep_done(a):
             elif v != "不收" and x.get("id") not in ids:
                 bad.append("%s「%s」：%s的要填 id，而且 concerts.json 裡要有這一筆（現在找不到 %s）" % (k, title, v, x.get("id")))
         if not items:
-            undone.append("%s（打開了 %d 頁，一檔都沒看到）" % (k, len(urls)))  # an empty page is not a look
+            missed.append((k, "打開了 %d 頁，一檔都沒看到" % len(urls)))  # an empty page is not a look
         tally.append("%s %d 頁 %d 檔" % (k, len(urls), len(items)))
     if bad:
         print("補查：證據檔有問題，不記下：")
@@ -1365,11 +1438,25 @@ def sweep_done(a):
         if fixed:
             save(FILE, data)
             print("added 改成今天：%s" % "、".join(fixed))
-    day, last = tw_now().date().isoformat(), sweep_last()
-    save(SWEEP, {"last": (last.isoformat() if last else None) if undone else day, "date": day, "sources": kept})
+    on, last, looked = tw_now().date(), sweep_last(), sweep_looked()
+    day = on.isoformat()
+    looked.update(looked_in({"date": day, "sources": kept}))  # today's looks replace an older (or an odd later) day
+    tried = ["%s（%s）" % (k, why) for k, why in missed if isinstance(SWEEP_SOURCES[k], TryOnly)]
+    missed = [(k, why) for k, why in missed if not isinstance(SWEEP_SOURCES[k], TryOnly)]
+    ago = {k: (on - looked[k]).days for k, _ in missed if k in looked and looked[k] <= on}
+    recent = ["%s（%s；上次查到 %s）" % (k, why, looked[k]) for k, why in missed if ago.get(k, SWEEP_WITHIN) < SWEEP_WITHIN]
+    undone = ["%s（%s；%s）" % (k, why, "上次查到 %s" % looked[k] if k in ago else "沒有查到過的紀錄")
+              for k, why in missed if ago.get(k, SWEEP_WITHIN) >= SWEEP_WITHIN]
+    save(SWEEP, {"last": (last.isoformat() if last else None) if undone else day, "date": day, "sources": kept,
+                 "looked": {k: looked[k].isoformat() for k in SWEEP_SOURCES if k in looked}})
     print("補查證據已存（%s）：%s" % (day, "；".join(tally) or "沒有一個來源查到"))
+    if tried:
+        print("試一下就好、這次沒讀到的（不算沒做完）：%s" % "、".join(tried))
+    if recent:
+        print("要查的、這次沒查到但最近 %d 天內查到過的（不算沒做完）：%s" % (SWEEP_WITHIN, "、".join(recent)))
     if undone:
-        print("補查：沒做完，不記成做完（上次做完 %s）。沒查到的：%s" % (last or "沒有紀錄", "、".join(undone)))
+        print("補查：沒做完，不記成做完（上次做完 %s）。要查的來源最近 %d 天都沒查到的：%s" % (
+            last or "沒有紀錄", SWEEP_WITHIN, "、".join(undone)))
         return 3
     print("補查：已記下 %s" % day)
     return 0
@@ -1420,7 +1507,8 @@ def main():
     sub.add_parser("prune")
     sub.add_parser("check")
     sub.add_parser("sweep-due", help="補查（第 8 步）今天要不要做：每兩天一次；逾期時結束碼 3")
-    sd = sub.add_parser("sweep-done", help="交補查的證據檔；每個來源都查到（或當天由程式讀到）才記成做完")
+    sd = sub.add_parser("sweep-done", help="交補查的證據檔；每個要查的來源最近 %d 天內（含今天；當天由程式讀到的也算）"
+                        "都查到過才記成做完" % SWEEP_WITHIN)
     sd.add_argument("--evidence", help="證據檔（格式見 sweep-due 的輸出）")
     sd.add_argument("--checked", nargs="*", help=argparse.SUPPRESS)  # the old call: taken so that it gets the refusal above
     ot = sub.add_parser("ot-scan", help="把 OPENTIX 節目頁解析成 JSON 存下來；不動任何狀態檔")
