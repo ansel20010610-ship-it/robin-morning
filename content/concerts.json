@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-29",
+  "checked": "2026-11-30",
   "events": [
     {
       "id": "wispelwey-bach-suites-2026",
@@ -1112,45 +1112,6 @@
       ]
     },
     {
-      "id": "shrek-musical-tpac-2026",
-      "title": "倫敦製作音樂劇《史瑞克》",
-      "kind": "音樂劇",
-      "rating": 4,
-      "why": "倫敦製作的《史瑞克》全本版本首度在台演出，英文原文、中文字幕，在北藝中心大劇院連演十三場。題材適合全家一起看，卡司還沒公布。",
-      "who": "倫敦製作團隊（卡司未公布）；導演、編舞 Grant Murphy，音樂導演 Caroline Humphris",
-      "program": "音樂劇《史瑞克》全本（作曲 Jeanine Tesori，劇本與歌詞 David Lindsay-Abaire）；英文演出、中文字幕，約 140 分鐘含中場",
-      "price": "平日 NT$1,000–4,400；週六日 NT$1,200–4,600",
-      "note": "建議 6 歲以上；卡司尚未公布",
-      "shows": [
-        {
-          "date": "2026-11-29",
-          "time": "11:00",
-          "city": "台北",
-          "venue": "臺北表演藝術中心大劇院",
-          "tickets": "https://tickets.udnfunlife.com/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1AEBJG5"
-        },
-        {
-          "date": "2026-11-29",
-          "time": "16:00",
-          "city": "台北",
-          "venue": "臺北表演藝術中心大劇院",
-          "tickets": "https://tickets.udnfunlife.com/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1AEBJG5"
-        }
-      ],
-      "added": "2026-11-09",
-      "uids": [],
-      "sources": [
-        {
-          "title": "臺北表演藝術中心節目頁",
-          "url": "https://tpac.org.taipei/program/2051"
-        },
-        {
-          "title": "udn售票網節目頁",
-          "url": "https://tickets.udnfunlife.com/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1AEBJG5"
-        }
-      ]
-    },
-    {
       "id": "kashimoto-ntso-2026",
       "title": "簡文彬、樫本大進與國臺交",
       "kind": "協奏曲",
@@ -1359,41 +1320,6 @@
           "url": "https://www.npac-ntt.org/program/events/c-WlZRMgyXcGS"
         }
       ]
-    },
-    {
-      "id": "liao-chiao-han-bach-dance-2026",
-      "title": "廖皎含《至尊巴赫：舞韻》",
-      "kind": "獨奏",
-      "rating": 3,
-      "why": "鋼琴家廖皎含邊彈邊解說，一整場都是舞曲：巴赫第六號法國組曲、蕭邦《英雄》波蘭舞曲、拉威爾《悼念公主的帕望舞曲》，連布魯貝克的〈Take Five〉也排了進來。",
-      "who": "廖皎含（鋼琴）",
-      "program": "巴赫《E 大調第六號法國組曲》BWV 817、莫札特《小步舞曲》K.1、貝多芬《G 大調小步舞曲》、舒伯特《十二首蘭德勒舞曲》D.366、蕭邦兩首遺作圓舞曲（A 小調、E 小調）、《馬厝卡》Op.17、《英雄》波蘭舞曲 Op.53、德布西《貝加馬斯克組曲》的小步舞曲與巴瑟比舞曲、拉威爾《悼念公主的帕望舞曲》、巴爾托克《羅馬尼亞民間舞曲》、布魯貝克〈Take Five〉",
-      "price": "NT$500",
-      "note": "全長約 110 分鐘，含中場 15 分鐘",
-      "shows": [
-        {
-          "date": "2026-11-29",
-          "time": "15:00",
-          "city": "台中",
-          "venue": "臺中國家歌劇院小劇場",
-          "tickets": "https://www.opentix.life/event/2043639453032493057"
-        }
-      ],
-      "uids": [
-        "2043639453032493057",
-        "ntt:c-fcGmiq2D7pM"
-      ],
-      "sources": [
-        {
-          "title": "OPENTIX 節目頁",
-          "url": "https://www.opentix.life/event/2043639453032493057"
-        },
-        {
-          "title": "臺中國家歌劇院節目頁",
-          "url": "https://www.npac-ntt.org/program/events/c-fcGmiq2D7pM"
-        }
-      ],
-      "added": "2026-11-17"
     },
     {
       "id": "liebreich-josefowicz-tso-2026",
@@ -2498,6 +2424,36 @@
         {
           "title": "OPENTIX 節目頁",
           "url": "https://www.opentix.life/event/2106008774544355329"
+        }
+      ]
+    },
+    {
+      "id": "nso-lu-yen-emperor-2027",
+      "title": "呂紹嘉、嚴俊傑與NSO：皇帝與死與變容",
+      "kind": "協奏曲",
+      "rating": 4,
+      "why": "呂紹嘉回到NSO，一邊是貝多芬《皇帝》，一邊是史特勞斯《死與變容》；中間夾瓦斯克斯的弦樂《悲傷的音樂》，曲目編得有重量。",
+      "who": "呂紹嘉（指揮）、嚴俊傑（鋼琴）、國家交響樂團",
+      "program": "貝多芬《第五號鋼琴協奏曲「皇帝」》、瓦斯克斯《悲傷的音樂》、錢南章《第四號交響曲》第二樂章、理查．史特勞斯《死與變容》",
+      "price": "NT$500–4000",
+      "note": "2027 年 2 月 3 日 12:00 一般開賣",
+      "shows": [
+        {
+          "date": "2027-04-29",
+          "time": "19:30",
+          "city": "台北",
+          "venue": "國家音樂廳",
+          "tickets": "https://www.opentix.life/event/2104790804464218113"
+        }
+      ],
+      "added": "2026-11-30",
+      "uids": [
+        "2104790804464218113"
+      ],
+      "sources": [
+        {
+          "title": "OPENTIX 節目頁",
+          "url": "https://www.opentix.life/event/2104790804464218113"
         }
       ]
     }

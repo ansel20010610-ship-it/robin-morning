@@ -1,11 +1,12 @@
 {
   "last": "2026-11-09",
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "sources": {
     "mna": {
       "urls": [
         "https://www.mna.com.tw/concerts.html",
-        "https://www.mna.com.tw/concerts.html?page=2"
+        "https://www.mna.com.tw/concerts.html?page=2",
+        "https://www.mna.com.tw/concerts_detail.html?id=777"
       ],
       "seen": [
         {
@@ -14,39 +15,39 @@
           "id": "philharmonix-2026"
         },
         {
-          "title": "郎朗鋼琴獨奏會",
+          "title": "Lang Lang Piano Recital",
           "verdict": "已列入",
           "id": "lang-lang-recital-2026"
         },
         {
-          "title": "Currentzis and Utopia Orchestra",
+          "title": "Currentzis and Utopia Orchestra 11/25",
           "verdict": "不收",
-          "why": "已演出（11/25）"
+          "why": "已演完"
         },
         {
-          "title": "王羽佳與Mahler Chamber Orchestra",
+          "title": "Yuja Wang and Mahler Chamber Orchestra 11/21",
           "verdict": "不收",
-          "why": "已演出（11/21）"
+          "why": "已演完"
         },
         {
-          "title": "Thielemann and Staatskapelle Berlin",
+          "title": "Thielemann and Staatskapelle Berlin 11/21",
           "verdict": "不收",
-          "why": "已演出（11/21）"
-        },
-        {
-          "title": "Diana Krall",
-          "verdict": "不收",
-          "why": "爵士歌手，且已演出（11/28）"
+          "why": "已演完"
         },
         {
           "title": "INTERSTELLAR LIVE",
           "verdict": "不收",
-          "why": "電影配樂拼盤，已演出"
+          "why": "電影配樂，不在範圍"
         },
         {
-          "title": "進擊的巨人世界巡演",
+          "title": "Attack on Titan world tour",
           "verdict": "不收",
-          "why": "動漫配樂，不收"
+          "why": "動漫配樂，不在範圍"
+        },
+        {
+          "title": "Diana Krall",
+          "verdict": "不收",
+          "why": "爵士流行，不在範圍；已演完"
         }
       ]
     },
@@ -56,58 +57,70 @@
       ],
       "seen": [
         {
+          "title": "2026阿格麗希音樂節在台灣",
+          "verdict": "不收",
+          "why": "11月演出已過"
+        },
+        {
+          "title": "2026蕭邦計畫",
+          "verdict": "不收",
+          "why": "8月已演完"
+        },
+        {
           "title": "2027向貝多芬致敬-吉爾特伯格",
           "verdict": "已列入",
           "id": "giltburg-beethoven-tso-2027"
         },
         {
-          "title": "2026阿格麗希音樂節在台灣",
-          "verdict": "不收",
-          "why": "11月檔期，已演出"
-        },
-        {
           "title": "2026皮亞佐拉五重奏",
           "verdict": "不收",
-          "why": "首頁沒有日期場地，搜尋也查不到，來不及判"
-        },
-        {
-          "title": "2026蕭邦計畫",
-          "verdict": "不收",
-          "why": "沒查到演出者，來不及判"
-        },
-        {
-          "title": "2026窩噗瘋一下",
-          "verdict": "不收",
-          "why": "非古典主流演出"
+          "why": "日期與演出者未查到，來不及，明天補"
         }
       ]
     },
-    "tanart": {
-      "error": "arsformosa.com.tw 連線被拒（ECONNREFUSED）"
-    },
-    "pbc": {
-      "error": "來不及查"
-    },
     "kham": {
-      "error": "來不及查"
+      "urls": [
+        "https://www.kham.com.tw"
+      ],
+      "seen": [
+        {
+          "title": "WILD WILD 音樂劇",
+          "verdict": "不收",
+          "why": "頁面無日期與演出者，無法評分"
+        }
+      ]
+    },
+    "news": {
+      "error": "來不及逐一搜尋關鍵字，只搜了新象相關"
     },
     "udn": {
       "error": "來不及查"
     },
-    "news": {
+    "pbc": {
       "error": "來不及查"
+    },
+    "tanart": {
+      "error": "來不及查（Crawl-delay 50 秒）"
     },
     "ntch": {
       "auto": true,
-      "n": 131
+      "n": 128
     },
     "ntt": {
       "auto": true,
-      "n": 45
+      "n": 44
     },
     "wwy": {
       "auto": true,
-      "n": 145
+      "n": 135
     }
+  },
+  "looked": {
+    "mna": "2026-11-30",
+    "newaspect": "2026-11-30",
+    "kham": "2026-11-30",
+    "ntch": "2026-11-30",
+    "ntt": "2026-11-30",
+    "wwy": "2026-11-30"
   }
 }
