@@ -1,0 +1,254 @@
+{
+  "column": "music",
+  "date": "2026-11-30",
+  "title": "小提琴一上場就開口唱：孟德爾頌的 E 小調協奏曲",
+  "dek": "從 1838 年一封信裡的一個開頭，寫到 1844 年才完成；按下播放，有三個地方值得注意。",
+  "brief": "孟德爾頌的《E 小調小提琴協奏曲》是寫給好友大衛的，1838 年起意，1844 年寫完，1845 年在萊比錫首演。它的特別處是小提琴一開場就唱主旋律，不等樂團先奏。按下播放，可以聽開頭、第一樂章約第 7 分鐘前後的獨奏，和樂章結尾那個不肯收掉的低音管。",
+  "topic_key": "music:mendelssohn-op64",
+  "updated_at": "2026-11-30T00:58:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "form": "walk",
+  "voice": "listener",
+  "hero": {
+    "type": "figure",
+    "id": "hero",
+    "kind": "portrait",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Felix_Mendelssohn-Bartholdy_%28AMZ_1837%29.png/1280px-Felix_Mendelssohn-Bartholdy_%28AMZ_1837%29.png",
+    "width": 1280,
+    "height": 1435,
+    "alt": "黑白石版畫肖像：一位年輕男子的胸像，一頭濃密的捲髮，臉微微轉向側面、眼睛看著觀眾，穿深色外套，白襯衫領口繫著深色領結，襯衫上別著一枚小別針。畫面左下角印著畫家名字，右下角印著製版者名字。",
+    "caption": "孟德爾頌的肖像。Friedrich Jentzen 據 Theodor Hildebrandt 的畫作製成石版畫，刊在 1837 年的《音樂總報》（Allgemeine Musikalische Zeitung）卷首；這是協奏曲開始成形前一年的樣子。",
+    "credit": "Friedrich Jentzen（1815–1901）製版，據 Theodor Hildebrandt（1804–1874）的畫作；《Allgemeine Musikalische Zeitung》39（1837）卷首；經 Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Felix_Mendelssohn-Bartholdy_(AMZ_1837).png",
+    "made": "1837"
+  },
+  "sources": [
+    {
+      "title": "Violin Concerto (Mendelssohn)",
+      "publisher": "維基百科（英文版，二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Violin_Concerto_(Mendelssohn)",
+      "note": "1838-07-30 信的英譯、總譜日期 1844-09-16、首演 1845-03-13 與蓋德指揮、1845-10-23 孟德爾頌首次指揮、三樂章與長度、低音管連接、華彩位置與大衛版、約阿希姆 1906 年的話（轉引 Steinberg 1998）、第一張 LP；2026-11-29 查閱"
+    },
+    {
+      "title": "Briefe aus den Jahren 1830 bis 1847, 第 2 冊（1863）第 174–175 頁，1838 年 7 月 30 日致 Ferdinand David",
+      "publisher": "Internet Archive（掃描全文，OCR）",
+      "date": "1863",
+      "url": "https://archive.org/details/briefeausdenjahr02mend",
+      "note": "德文原信「eine in E moll steckt mir im Kopfe, dessen Anfang mir keine Ruhe läßt」；OCR 為 Fraktur 辨識，字句經還原，未對照原頁影像；2026-11-29 查閱"
+    },
+    {
+      "title": "Concerto for Violin and Orchestra, Op. 64（節目單）",
+      "publisher": "Wheeling Symphony Orchestra",
+      "date": "未註明",
+      "url": "https://www.wssymphony.org/program-notes/felix-mendelssohn-concerto-for-violin-and-orchestra-op-64/",
+      "note": "1838–1844、柏林職位、首演、主旋律在 E 弦照大衛建議、華彩與再現部、低音管、終曲比作《仲夏夜之夢》詼諧曲、編制；2026-11-29 查閱"
+    },
+    {
+      "title": "MENDELSSOHN: Violin Concerto in E minor, op. 64（節目單）",
+      "publisher": "Aspen Music Festival and School",
+      "date": "未註明",
+      "url": "https://www.aspenmusicfestival.com/program_notes/view/mendelssohn-violin-concerto-in-e-minor-op.-64",
+      "note": "1838-07-30 信的另一英譯、大衛的建議、開頭沒有長樂團前奏、華彩位置、低音管、各樂章描述；2026-11-29 查閱"
+    },
+    {
+      "title": "Mendelssohn Violin Concerto（節目單）",
+      "publisher": "波士頓交響樂團（BSO）",
+      "date": "未註明",
+      "url": "https://www.bso.org/works/mendelssohn-violin-concerto",
+      "note": "1839 年 7 月的承諾、大衛當首席、首演、低音管原句、「one of the most original…」、李斯特；2026-11-29 查閱"
+    },
+    {
+      "title": "Violin Concerto in E minor, Op. 64（節目單，Herbert Glass 署名）",
+      "publisher": "洛杉磯愛樂（LA Phil）",
+      "date": "未註明",
+      "url": "https://www.laphil.com/works/violin-concerto-in-e-minor-op-64",
+      "note": "華彩「just beyond the midpoint」、三樂章不停、全曲約 26 分鐘；2026-11-29 查閱"
+    },
+    {
+      "title": "Mendelssohn: Violin Concerto in E minor, Op. 64（節目單）",
+      "publisher": "MusicWeb International",
+      "date": "未註明",
+      "url": "https://musicweb-international.com/programme_notes/mendelssohn_vconc.htm",
+      "note": "獨奏先奏主題、華彩在發展部之後、低音管、第三樂章開頭的說法；頁面沒有時間碼；2026-11-29 查閱"
+    },
+    {
+      "title": "Mendelssohn: Violin Concerto in E minor",
+      "publisher": "Classic FM",
+      "date": "未註明",
+      "url": "https://www.classicfm.com/composers/mendelssohn/music/violin-concerto-e-minor/",
+      "note": "最常上演的協奏曲之一、年輕獨奏家首選、Ehnes 推薦錄音；首演年份寫 1844，與其他來源不同，不採用；2026-11-29 查閱"
+    },
+    {
+      "title": "The Art of the Album Part One",
+      "publisher": "Classic Album Sundays",
+      "date": "未註明",
+      "url": "https://classicalbumsundays.com/the-art-of-the-album-part-one/",
+      "note": "Columbia 1948 年的 33 轉 LP；第一張 12 吋 LP 是孟德爾頌 E 小調協奏曲與紐約愛樂；頁面沒寫獨奏、指揮與編號；2026-11-29 查閱"
+    },
+    {
+      "title": "Mendelssohn Violin Concerto (Nathan Milstein album)",
+      "publisher": "維基百科（英文版，二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Mendelssohn_Violin_Concerto_(Nathan_Milstein_album)",
+      "note": "米爾斯坦、華爾特、紐約愛樂；1945 年 78 轉 M-MM-577；1948 年 ML-4001；第一張 12 吋 LP；紙袋封套；頁面沒有錄音月日與樂章時間；2026-11-29 查閱"
+    },
+    {
+      "title": "Felix Mendelssohn",
+      "publisher": "維基百科（英文版，二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Felix_Mendelssohn",
+      "note": "生卒日期與地點、1835 年接下 Gewandhaus 樂團、1843 年創辦音樂院、大衛用瓜奈里首演（僅此一源，不採用）；2026-11-29 查閱"
+    },
+    {
+      "title": "Ferdinand David (musician)",
+      "publisher": "維基百科（英文版，二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Ferdinand_David_(musician)",
+      "note": "1810–1873、與孟德爾頌同屋出生於漢堡、1835 年起任 Gewandhaus 首席、協助協奏曲的籌備與首演；2026-11-29 查閱"
+    },
+    {
+      "title": "File:Felix Mendelssohn-Bartholdy (AMZ 1837).png",
+      "publisher": "Wikimedia Commons",
+      "date": "1837",
+      "url": "https://commons.wikimedia.org/wiki/File:Felix_Mendelssohn-Bartholdy_(AMZ_1837).png",
+      "note": "Friedrich Jentzen 石版畫（據 Theodor Hildebrandt 畫作），《Allgemeine Musikalische Zeitung》1837 年卷首，Public domain；2026-11-29 查閱"
+    },
+    {
+      "title": "File:Ferdinand David 1868 (IZ 50).JPG",
+      "publisher": "Wikimedia Commons",
+      "date": "1868",
+      "url": "https://commons.wikimedia.org/wiki/File:Ferdinand_David_1868_(IZ_50).JPG",
+      "note": "《Illustrirte Zeitung》第 50 卷（1868），來源 Bayerische Staatsbibliothek，Public domain；2026-11-29 查閱"
+    }
+  ],
+  "body": [
+    {
+      "type": "p",
+      "text": "今天這首是孟德爾頌（Felix Mendelssohn）的**《E 小調小提琴協奏曲》**，作品 64。孟德爾頌是德國作曲家，1809 年生，1847 年過世，只活了 38 歲。11 月 18 日這一欄講過他為《仲夏夜之夢》寫的〈結婚進行曲〉，是同一個人。"
+    },
+    {
+      "type": "p",
+      "text": "協奏曲，就是一件獨奏樂器和整個樂團一起演的曲子，獨奏是主角。這首的主角是小提琴。全曲約 26 分鐘，三個樂章，快、慢、快。"
+    },
+    {
+      "type": "p",
+      "text": "它到今天還是音樂廳常排的曲子。Classic FM 的介紹只有一句：想當音樂會小提琴家的人，這一首一定要會拉。"
+    },
+    {
+      "type": "h",
+      "text": "一封寫給好友的信"
+    },
+    {
+      "type": "p",
+      "text": "孟德爾頌 1835 年接下萊比錫 Gewandhaus 管弦樂團的指揮。Gewandhaus 是萊比錫那座音樂廳兼樂團的名字。樂團裡小提琴的領頭人叫首席，當時的首席是**費迪南・大衛**（Ferdinand David）。大衛比孟德爾頌小一歲，兩個人在漢堡同一棟房子出生，是好友。這首曲子就是為他寫的。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "portrait",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Ferdinand_David_1868_%28IZ_50%29.JPG",
+      "width": 625,
+      "height": 847,
+      "alt": "黑白木刻肖像：一位中年男子的胸像，頭髮往旁邊梳，兩側留著短鬢角，穿雙排扣深色外套，白襯衫配一個小領結，表情嚴肅，眼睛看著觀眾。畫面下方印著一行德文說明。",
+      "caption": "費迪南・大衛（Ferdinand David），孟德爾頌的朋友，也是這首協奏曲的首演獨奏。這張是 1868 年《Illustrirte Zeitung》刊出的木刻，比 1845 年首演晚了二十三年；圖下印著他是萊比錫 Gewandhaus 大型音樂會的首席（erster Concertmeister）。",
+      "credit": "不詳畫工；《Illustrirte Zeitung》第 50 卷（1868），來源 Bayerische Staatsbibliothek；經 Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ferdinand_David_1868_(IZ_50).JPG",
+      "made": "1868"
+    },
+    {
+      "type": "p",
+      "text": "1838 年 7 月 30 日，孟德爾頌人在柏林，寫信給大衛。信裡說，他想給大衛寫一首小提琴協奏曲，趕在下一個冬天。接著有一句，我用維基百科的英譯給你看：「One in E minor runs through my head, the beginning of which gives me no peace.」意思是，有一首 E 小調的在我腦子裡轉，開頭那一段讓我不得安寧。"
+    },
+    {
+      "type": "p",
+      "text": "結果沒有趕上那個冬天。波士頓交響樂團的節目單說，到了 1839 年 7 月，他還只答應「幾天心情好的時候」來寫。維基百科列了幾個研究者的推測：自我懷疑、手上還有第三號交響曲、還有普魯士國王要他去柏林之後那段不愉快的日子。這些都只是推測，沒有定論。"
+    },
+    {
+      "type": "p",
+      "text": "確定的是這一段：國王腓特烈・威廉四世 1840 年邀他主持柏林的皇家藝術學院，他 1841 年勉強接下，後來後悔了，1844 年才離開。協奏曲也是 1844 年完成，總譜上註明的日期是 9 月 16 日。"
+    },
+    {
+      "type": "p",
+      "text": "這幾年他一直向大衛請教，直到首演。大衛在拉琴的技術上給他意見，主旋律由獨奏在 E 弦上拉，就是照大衛的建議。E 弦是小提琴最高的那一根弦。Aspen 音樂節的節目單還說，大衛鼓勵他寫「可以拉的、不是只炫技的」風格，並認為這和曲子長久受歡迎有關。這是節目單的看法。"
+    },
+    {
+      "type": "p",
+      "text": "首演是 1845 年 3 月 13 日，在萊比錫，獨奏是大衛。孟德爾頌那天生病，不能指揮，由丹麥作曲家尼爾斯・蓋德（Niels Gade）接手。孟德爾頌自己第一次指揮這首，是同年 10 月 23 日，獨奏還是大衛。"
+    },
+    {
+      "type": "h",
+      "text": "按下播放"
+    },
+    {
+      "type": "p",
+      "text": "下面的時間點都只是大概。每個錄音的快慢不同，差個一兩分鐘很正常。"
+    },
+    {
+      "type": "music",
+      "composer": "孟德爾頌（Felix Mendelssohn）",
+      "work": "E 小調小提琴協奏曲，作品 64",
+      "work_original": "Violin Concerto in E minor, Op. 64",
+      "composed": "1838–1844（總譜註明 1844 年 9 月 16 日完成）",
+      "performers": "奈森・米爾斯坦（Nathan Milstein）小提琴，布魯諾・華爾特（Bruno Walter）指揮紐約愛樂（New York Philharmonic）",
+      "recording": "Columbia，1945 年已發行 78 轉版；1948 年以 ML-4001 發行，是據稱第一張 12 吋 LP",
+      "duration": "約 26 分鐘",
+      "movements": [
+        "I. Allegro molto appassionato",
+        "II. Andante",
+        "III. Allegretto non troppo – Allegro molto vivace"
+      ],
+      "spotify": {
+        "album": "",
+        "tracks": [],
+        "query": "Mendelssohn Violin Concerto E minor Op. 64 Milstein Walter New York Philharmonic",
+        "artist_hint": "Milstein",
+        "track_filter": [
+          "Violin Concerto",
+          "Mendelssohn"
+        ]
+      }
+    },
+    {
+      "type": "p",
+      "text": "第一個地方，一按下去。小提琴幾乎一開始就進來唱主旋律，不先讓樂團奏一大段前奏。當時的協奏曲習慣先讓樂團開場，孟德爾頌把這段拿掉了。你會聽到小提琴群起起伏伏的伴奏，定音鼓和低音的弦樂在底下一下一下地跳，獨奏就在最高的那根弦上唱出來。"
+    },
+    {
+      "type": "p",
+      "text": "第二個地方，第一樂章約第 7 分鐘前後。維基百科說第一樂章約 12 到 14 分鐘，這裡大約是過了一半。獨奏一個人拉很長一段，這叫**華彩**（cadenza），意思是獨奏自己表演技巧、樂團暫停的一大段。一般的做法是放在樂章最後，孟德爾頌把它放在中間偏後。他還自己把華彩寫成譜，不讓獨奏者即興。"
+    },
+    {
+      "type": "p",
+      "text": "聽到後面，獨奏會在四根弦上上下下一路拉過去，這時樂團回來了，奏的是一開頭那個主題。這一刻就是「回到開頭」。要補一句：第一版出版時用的是大衛精簡過的華彩，今天最常聽到的也還是大衛版；也有小提琴家拉孟德爾頌的原版。"
+    },
+    {
+      "type": "p",
+      "text": "第三個地方，第一樂章結束，約第 12 到 14 分鐘。樂團收掉了，**第一低音管**（bassoon，一種聲音很低沉的木管）不收，繼續拉住一個音。BSO 節目單的說法是「the first bassoon fails to cut off with the rest of the orchestra」。據維基百科，它拉的是 B，然後往上一個半音，到中央 C，第二樂章就從這裡開始。"
+    },
+    {
+      "type": "p",
+      "text": "這樣接是有用意的，是為了不讓觀眾在樂章之間鼓掌。三個樂章就這樣中間不停，連著演完。第二樂章是抒情的 C 大調慢板，中段小號、定音鼓和弦樂的顫音會讓氣氛暗下來。第三樂章開頭有一小段，Wheeling 交響樂團的節目單說像一段傷感的回憶；接著轉成輕快的快板。Wheeling 把這個終曲比作孟德爾頌《仲夏夜之夢》裡的詼諧曲，Aspen 的節目單則說它像「fairy music」，仙子的音樂。"
+    },
+    {
+      "type": "h",
+      "text": "後來的事"
+    },
+    {
+      "type": "p",
+      "text": "1906 年，約阿希姆（Joseph Joachim）在他 75 歲的壽宴上談到四首最重要的德國小提琴協奏曲。據維基百科轉引，他說貝多芬那首最偉大、最不妥協，布拉姆斯那首同樣嚴肅，布魯赫那首最豐富、最誘人，而孟德爾頌的是「the most inward, the heart's jewel」，最內在的，心頭的寶石。維基百科注明這句出自 Steinberg 1998。"
+    },
+    {
+      "type": "p",
+      "text": "把樂章連起來的做法，後來李斯特的第二號鋼琴協奏曲也用了。BSO 節目單的說法是，沒有孟德爾頌這個改變，我們很難想像李斯特的協奏曲和許多別的作品。同一份節目單把這首稱為「one of the most original and one of the most attractive concertos ever written」，最有原創性、也最有吸引力的協奏曲之一。"
+    },
+    {
+      "type": "p",
+      "text": "上面放的錄音，是小提琴家奈森・米爾斯坦（Nathan Milstein）與布魯諾・華爾特（Bruno Walter）指揮的紐約愛樂。Columbia 公司 1945 年就以 78 轉唱片集發行，1948 年再以 LP 發行，編號 ML-4001。據 Classic Album Sundays 和維基百科，Columbia 1948 年推出 33 轉唱片，**第一張 12 吋 LP** 放的就是孟德爾頌這首協奏曲和紐約愛樂。維基百科還轉引評論，說米爾斯坦的演奏廣受好評。"
+    }
+  ]
+}
