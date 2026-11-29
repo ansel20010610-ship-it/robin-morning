@@ -1,0 +1,337 @@
+{
+  "column": "concept",
+  "date": "2026-11-30",
+  "title": "同樣 6% 放 30 年，一邊 280 萬，一邊 574 萬",
+  "dek": "帕喬利 1494 年寫下：年利率 6%，本金 12 年翻倍。照直覺算卻要 16.7 年。差的那四年多，就是複利。",
+  "brief": "複利就是每結算一次，利息就併進本金，下一期連利息一起生利息。同樣 100 萬放在年利率 6%，只算本金的單利 30 年後是 280 萬，複利是 574 萬。這個差距頭幾年幾乎看不出來，越往後拉得越開。",
+  "topic_key": "concept:compound-interest",
+  "form": "compare",
+  "voice": "tutor",
+  "updated_at": "2026-11-30T01:55:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "f1",
+    "kind": "artwork",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Pacioli.jpg/1280px-Pacioli.jpg",
+    "width": 1280,
+    "height": 1067,
+    "alt": "黑色背景前，一位戴兜帽、穿灰色修士袍、腰繫白繩的男子站在綠色桌布的桌後，右手拿細棒指著石板上的幾何圖形，左手按在一本攤開的書上；桌上還有墨水瓶、圓規與一個放在一本紅色封面書上的十二面體，左上方用細線懸著一個半盛著水的透明多面體，右後方站著一位紅褐色捲髮、穿毛皮滾邊外衣的年輕男子。",
+    "caption": "帕喬利（Luca Pacioli）的肖像，傳為雅各布・德・巴爾巴里所繪，1495 年，油彩、木板，98 × 108 公分，那不勒斯卡波迪蒙特博物館藏。帕喬利前一年在威尼斯出版的《算術、幾何、比例與比例性概要》裡，寫下一條估算規則：拿 72 除以年利率的數字，得數就是本金大約幾年翻倍；例子正好是年利率 6%。",
+    "credit": "傳為 Jacopo de' Barbari 所繪；卡波迪蒙特博物館（Museo di Capodimonte）藏，inv. Q 58；影像取自 Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pacioli.jpg",
+    "made": "1495"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "今天講**複利**。銀行定存、房貸、退休金，背後都在算利息，算法分兩種，一種叫單利，一種叫複利。俗話說的「利滾利」，就是複利。這個詞大家都會講，可是很少人真的動手算過：同樣的利率，兩種算法放 30 年，複利拿到的錢是單利的兩倍多。今天我們就把這筆帳一年一年算給你看。"
+    },
+    {
+      "type": "p",
+      "text": "先講這件事最早怎麼被寫下來。1494 年，義大利數學家**帕喬利**在威尼斯出版了一本很厚的數學書，書名很長，簡稱《概要》。他是方濟會的修士，這本書用義大利文寫，裡面有算術、代數、各邦國的貨幣和度量衡對照表，還有一篇講複式簿記。書裡有一條規則：想知道錢放在某個年利率下，幾年會連本帶利變成兩倍，就把 72 記在心裡，拿它去除以年利率的那個數字，除出來是幾，就是幾年翻倍。他舉的例子是年利率 6%，72 除以 6 得 12，所以 12 年翻倍。"
+    },
+    {
+      "type": "p",
+      "text": "麻煩在於，他沒有說為什麼是 72。1915 年有位學者叫 Giovanni Vacca，他寫到，帕喬利之後的算術家都看不透這個 72。你可以先用直覺算一次：6% 就是 100 萬一年生 6 萬，要多生出 100 萬，得 100 除以 6，大約 16.7 年。帕喬利說的是 12 年。這中間差的四年多，就是今天要弄懂的東西。"
+    },
+    {
+      "type": "p",
+      "text": "我挑一個例子，從頭用到尾：100 萬元，年利率 6%，放 30 年。選 6%，是因為帕喬利書裡用的就是這個數字。"
+    },
+    {
+      "type": "h",
+      "text": "兩種算法，差在 6% 乘在誰身上"
+    },
+    {
+      "type": "p",
+      "text": "先把幾個詞講清楚。本金是一開始存進去的那筆錢，這裡就是 100 萬。利息是用錢的代價，借錢的人付，存錢的人收。年利率 6%，就是一年拿本金的 6%，也就是 6 萬。"
+    },
+    {
+      "type": "p",
+      "text": "單利只用最初的本金算利息，所以每年都是 6 萬，三十年都一樣。複利不同：銀行每結算一次，就把利息併進本金，下一期連這筆利息一起算。結算，就是銀行把利息算出來、加進你帳戶的那一刻，一年可以一次，也可以每月、每天。我們先假設一年結算一次。"
+    },
+    {
+      "type": "p",
+      "text": "**兩邊的利率都是 6%，差別只在這個 6% 乘在哪個數字上。**單利永遠乘最初那 100 萬，複利乘的是當時帳戶裡的總額。"
+    },
+    {
+      "type": "table",
+      "title": "同樣 100 萬元、同樣年利率 6%，兩種算法",
+      "head": [
+        "對照點",
+        "單利",
+        "複利"
+      ],
+      "rows": [
+        [
+          "利息算在哪個數字上",
+          "永遠只算最初的 100 萬",
+          "本金，加上之前已經滾進去的利息"
+        ],
+        [
+          "n 年後的金額",
+          "100 ×（1 + 0.06 × n）",
+          "100 × 1.06ⁿ"
+        ],
+        [
+          "每年怎麼變",
+          "加上同一個數：6 萬",
+          "乘上同一個數：1.06"
+        ],
+        [
+          "第 1 年底",
+          "106 萬",
+          "106 萬"
+        ],
+        [
+          "第 2 年底",
+          "112 萬",
+          "112.36 萬"
+        ],
+        [
+          "第 10 年底",
+          "160 萬",
+          "約 179.08 萬"
+        ],
+        [
+          "第 30 年底",
+          "280 萬",
+          "約 574.35 萬"
+        ],
+        [
+          "第 30 年那一年生出的利息",
+          "6 萬",
+          "約 32.51 萬"
+        ],
+        [
+          "本金翻倍要幾年",
+          "約 16.7 年",
+          "約 11.9 年（72 ÷ 6 = 12 是估算）"
+        ]
+      ],
+      "caption": "本文依教科書公式自算，金額四捨五入到小數點後兩位；複利為每年結算一次。公式見 OpenStax《Contemporary Mathematics》第 6.3、6.4 節。"
+    },
+    {
+      "type": "p",
+      "text": "寫成算式，單利 n 年後是 100 ×（1 + 0.06 × n）萬，複利是 100 × 1.06ⁿ 萬。算式看不慣沒關係，你只要記住一件事：單利每年「加」同一個數，就是 6 萬；複利每年「乘」同一個數，就是 1.06。數學課本把每次加同一個數的叫等差數列，每次乘同一個數的叫等比數列。教科書直接寫明，一年結算一次的複利，就是一個每次乘 1.06 的等比數列。"
+    },
+    {
+      "type": "p",
+      "text": "你可以把複利想成滾雪球，雪球越大，滾一圈沾上的雪就越多。這個比喻有個地方不準：雪球每圈沾多少雪，要看坡度和雪況，每圈都不一樣；複利每年乘的永遠是同一個 1.06，一點都不亂。"
+    },
+    {
+      "type": "h",
+      "text": "頭兩年，幾乎看不出差別"
+    },
+    {
+      "type": "p",
+      "text": "第 1 年底，兩邊都是 106 萬，一模一樣，因為第一年還沒有利息可以生利息。第 2 年底，單利是 112 萬，複利是 112.36 萬。多出來的 0.36 萬，是第一年那 6 萬利息自己又生了 6%。"
+    },
+    {
+      "type": "p",
+      "text": "這一步先停一下。如果我問你，第 3 年複利那邊的利息，是拿哪個數字去乘 6%？答案是第 2 年底的 112.36 萬，不是 100 萬。這題答得出來，我們再往下走。"
+    },
+    {
+      "type": "h",
+      "text": "第 10 年開始拉開，第 30 年差到兩倍"
+    },
+    {
+      "type": "p",
+      "text": "第 5 年底，單利 130 萬，複利約 133.82 萬。第 10 年底，單利 160 萬，複利約 179.08 萬，已經差了 19 萬多。第 20 年底，單利 220 萬，複利約 320.71 萬。到第 30 年底，單利是 280 萬，複利約 574.35 萬，大約是單利的 2.05 倍。"
+    },
+    {
+      "type": "svg",
+      "title": "30 年裡，兩條線怎麼分開",
+      "svg": "<svg viewBox=\"0 0 660 420\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"100 萬元、年利率 6%，30 年間單利與複利的金額\"><rect class=\"paper\" x=\"0\" y=\"0\" width=\"660\" height=\"420\"/><line class=\"soft\" x1=\"70\" y1=\"360.0\" x2=\"610\" y2=\"360.0\" stroke-width=\"1\" stroke=\"currentColor\"/><text class=\"muted\" x=\"62\" y=\"364.0\" font-size=\"12\" text-anchor=\"end\">0</text><line class=\"soft\" x1=\"70\" y1=\"310.0\" x2=\"610\" y2=\"310.0\" stroke-width=\"1\" stroke=\"currentColor\"/><text class=\"muted\" x=\"62\" y=\"314.0\" font-size=\"12\" text-anchor=\"end\">100</text><line class=\"soft\" x1=\"70\" y1=\"260.0\" x2=\"610\" y2=\"260.0\" stroke-width=\"1\" stroke=\"currentColor\"/><text class=\"muted\" x=\"62\" y=\"264.0\" font-size=\"12\" text-anchor=\"end\">200</text><line class=\"soft\" x1=\"70\" y1=\"210.0\" x2=\"610\" y2=\"210.0\" stroke-width=\"1\" stroke=\"currentColor\"/><text class=\"muted\" x=\"62\" y=\"214.0\" font-size=\"12\" text-anchor=\"end\">300</text><line class=\"soft\" x1=\"70\" y1=\"160.0\" x2=\"610\" y2=\"160.0\" stroke-width=\"1\" stroke=\"currentColor\"/><text class=\"muted\" x=\"62\" y=\"164.0\" font-size=\"12\" text-anchor=\"end\">400</text><line class=\"soft\" x1=\"70\" y1=\"110.0\" x2=\"610\" y2=\"110.0\" stroke-width=\"1\" stroke=\"currentColor\"/><text class=\"muted\" x=\"62\" y=\"114.0\" font-size=\"12\" text-anchor=\"end\">500</text><line class=\"soft\" x1=\"70\" y1=\"60.0\" x2=\"610\" y2=\"60.0\" stroke-width=\"1\" stroke=\"currentColor\"/><text class=\"muted\" x=\"62\" y=\"64.0\" font-size=\"12\" text-anchor=\"end\">600</text><text class=\"muted\" x=\"70.0\" y=\"380\" font-size=\"12\" text-anchor=\"middle\">0</text><text class=\"muted\" x=\"160.0\" y=\"380\" font-size=\"12\" text-anchor=\"middle\">5</text><text class=\"muted\" x=\"250.0\" y=\"380\" font-size=\"12\" text-anchor=\"middle\">10</text><text class=\"muted\" x=\"340.0\" y=\"380\" font-size=\"12\" text-anchor=\"middle\">15</text><text class=\"muted\" x=\"430.0\" y=\"380\" font-size=\"12\" text-anchor=\"middle\">20</text><text class=\"muted\" x=\"520.0\" y=\"380\" font-size=\"12\" text-anchor=\"middle\">25</text><text class=\"muted\" x=\"610.0\" y=\"380\" font-size=\"12\" text-anchor=\"middle\">30</text><line class=\"ink\" x1=\"70\" y1=\"360\" x2=\"616\" y2=\"360\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"70\" y1=\"360\" x2=\"70\" y2=\"52\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text class=\"muted\" x=\"340\" y=\"404\" font-size=\"13\" text-anchor=\"middle\">存放年數</text><text class=\"muted\" x=\"70\" y=\"40\" font-size=\"13\" text-anchor=\"start\">金額（萬元）</text><line class=\"gold\" x1=\"70\" y1=\"260.0\" x2=\"610\" y2=\"260.0\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><text class=\"gold\" x=\"76\" y=\"254.0\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\">翻倍：200 萬</text><line class=\"ink\" x1=\"70.0\" y1=\"310.0\" x2=\"610.0\" y2=\"220.0\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polyline class=\"accent\" points=\"70.0,310.0 88.0,307.0 106.0,303.8 124.0,300.4 142.0,296.9 160.0,293.1 178.0,289.1 196.0,284.8 214.0,280.3 232.0,275.5 250.0,270.5 268.0,265.1 286.0,259.4 304.0,253.4 322.0,247.0 340.0,240.2 358.0,233.0 376.0,225.4 394.0,217.3 412.0,208.7 430.0,199.6 448.0,190.0 466.0,179.8 484.0,169.0 502.0,157.6 520.0,145.4 538.0,132.5 556.0,118.9 574.0,104.4 592.0,89.1 610.0,72.8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle class=\"ink\" cx=\"370.1\" cy=\"260.0\" r=\"4\" fill=\"currentColor\"/><text class=\"ink\" x=\"370.1\" y=\"282.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">單利 16.7 年</text><circle class=\"accent\" cx=\"284.2\" cy=\"260.0\" r=\"4\" fill=\"currentColor\"/><text class=\"accent\" x=\"284.2\" y=\"248.0\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\">複利 11.9 年</text><circle class=\"ink\" cx=\"610.0\" cy=\"220.0\" r=\"4\" fill=\"currentColor\"/><text class=\"ink\" x=\"602.0\" y=\"210.0\" font-size=\"13\" text-anchor=\"end\" fill=\"currentColor\">單利：280 萬</text><circle class=\"accent\" cx=\"610.0\" cy=\"72.8\" r=\"4\" fill=\"currentColor\"/><text class=\"accent\" x=\"602.0\" y=\"76.8\" font-size=\"13\" text-anchor=\"end\" fill=\"currentColor\">複利：574.35 萬</text><text class=\"muted\" x=\"80.8\" y=\"332.0\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\">前幾年兩條線幾乎疊在一起</text></svg>",
+      "caption": "100 萬元、年利率 6%：黑色直線是單利（每年加 6 萬），酒紅曲線是複利（每年乘 1.06，每年結算一次）。虛線是本金翻倍的 200 萬。本文依教科書公式自算繪製。"
+    },
+    {
+      "type": "p",
+      "text": "畫成圖就看得出來。單利是一條直線，因為每年加的都是同一個 6 萬。複利是一條越走越陡的曲線，因為那個 1.06 每年都乘在一個更大的數上。前幾年兩條線幾乎疊在一起，很多人看到這裡就以為複利沒什麼。"
+    },
+    {
+      "type": "h",
+      "text": "最後一年，光利息就有 32 萬"
+    },
+    {
+      "type": "p",
+      "text": "再看每一年生出來的利息。單利每年都是 6 萬，到第 30 年還是 6 萬。複利第 1 年 6 萬，第 2 年 6.36 萬，第 10 年約 10.14 萬，第 30 年約 32.51 萬，是第一年的五倍多。"
+    },
+    {
+      "type": "p",
+      "text": "30 年下來，複利帳戶一共多了 474.35 萬。其中 180 萬是本金每年生的 6 萬乘上 30 年，這一塊單利也拿得到。剩下的約 294.35 萬，是利息生出來的利息，佔多出部分的六成以上。**單利和複利 30 年後的差距，就是這 294.35 萬。**"
+    },
+    {
+      "type": "h",
+      "text": "帕喬利的 12 年從哪裡來"
+    },
+    {
+      "type": "p",
+      "text": "現在可以回頭看帕喬利了。單利要多生出 100 萬，得 16.7 年左右，實際上第 16 年是 196 萬，第 17 年才過 200 萬。複利第 11 年是 189.83 萬，第 12 年是 201.22 萬，剛好跨過翻倍。精確地算，是 11.90 年。帕喬利的 12 年對得上複利，對不上單利。"
+    },
+    {
+      "type": "p",
+      "text": "Vacca 也是這樣解讀的：帕喬利講的，是本金用複利存放時翻倍要幾年。他還推算出，72 只是一個粗略的近似值。照算式算，該用的數約是 69.31。所以 72 法則是個方便記在心裡的估法，6% 時估 12 年，精確答案是 11.90 年。"
+    },
+    {
+      "type": "h",
+      "text": "結算再勤，也有天花板"
+    },
+    {
+      "type": "p",
+      "text": "剛才一直假設一年結算一次。改成每月、每天結算，會怎樣？1683 年，瑞士巴塞爾的數學家**白努利**研究複利時，就在想這件事：讓一年的結算次數一直增加，增加到無限多次，錢會變成多少。他算的那個式子，換成錢來講，相當於 1 元、年利率 100%、放一年。我只借他的問題，數字還是用我們那 100 萬。"
+    },
+    {
+      "type": "table",
+      "title": "一年結算越多次，會多出多少",
+      "head": [
+        "一年結算幾次",
+        "1 元、年利率 100%、放 1 年",
+        "100 萬、年利率 6%、放 30 年"
+      ],
+      "rows": [
+        [
+          "每年 1 次",
+          "2 元",
+          "約 574.35 萬"
+        ],
+        [
+          "每半年 1 次",
+          "2.25 元",
+          "約 589.16 萬"
+        ],
+        [
+          "每季 1 次",
+          "約 2.4414 元",
+          "約 596.93 萬"
+        ],
+        [
+          "每月 1 次",
+          "約 2.6130 元",
+          "約 602.26 萬"
+        ],
+        [
+          "每天 1 次",
+          "約 2.7146 元",
+          "約 604.88 萬"
+        ],
+        [
+          "無限多次（連續複利）",
+          "e ≈ 2.71828 元",
+          "約 604.96 萬"
+        ]
+      ],
+      "caption": "中欄相當於白努利研究的那一題，數值見 OpenStax《Algebra and Trigonometry 2e》第 6.1 節表 5；右欄為本文依公式 100 ×（1 + 0.06／n）^(30n) 與 100 × e^1.8 自算。"
+    },
+    {
+      "type": "p",
+      "text": "一年結算一次是 574.35 萬，每月一次約 602.26 萬，每天一次約 604.88 萬。就算結算無限多次，也就是連續複利，也只有約 604.96 萬。從一年一次換到無限多次，30 年只多了 30.6 萬左右，大約 5.3%。從單利換成一年一次的複利，卻多了 294.35 萬。結算次數的影響有上限，時間的影響沒有。"
+    },
+    {
+      "type": "p",
+      "text": "如果換算成一年實際拿到多少，每月結算的 6%，一年實得約 6.17%；連續複利，一年實得約 6.18%。"
+    },
+    {
+      "type": "p",
+      "text": "白努利證明了，結算次數一直加上去，那 1 元最後一定落在 2 元和 3 元之間。後來知道這個數約是 2.71828，小數點後永遠寫不完，也不會循環。替它取名 e 的是數學家歐拉，這個記號最早出現在他 1731 年寫給數學家哥德巴赫的信裡。聖安德魯斯大學的數學史網站 MacTutor 指出，e 最早被找到，靠的不是對數，而是複利。"
+    },
+    {
+      "type": "h",
+      "text": "三個常見的誤會"
+    },
+    {
+      "type": "list",
+      "items": [
+        "「複利的利率比較高」：錯在兩邊明明都是 6%，差的只是 6% 乘在最初的 100 萬，還是乘在當時的帳戶總額上。",
+        "「一年結算次數多到無限，錢就會無限多」：錯在它有上限，100 萬、6%、30 年，結算再勤也只到約 604.96 萬。",
+        "「愛因斯坦說過複利是人類最偉大的發明」：錯在查無實據，名言查證網站 Quote Investigator 認為他極不可能說過，找到最早把這句話算到他頭上的，是 1976 年 8 月《華爾街日報》的一篇文章。"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "最後給你教科書的正式說法：複利帳戶每隔一段時間付一次利息，每付一次，就把利息加進原來的本金。"
+    },
+    {
+      "type": "callout",
+      "label": "用一句話說",
+      "items": [
+        "複利就是利息也開始生利息：同樣 100 萬、同樣年利率 6%，只算本金的單利放 30 年是 280 萬，連利息一起算的複利是 574 萬。"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "6.3 Simple Interest",
+      "publisher": "OpenStax, Contemporary Mathematics（Donna Kirk 等）",
+      "date": "2023-03-22",
+      "url": "https://openstax.org/books/contemporary-mathematics/pages/6-3-simple-interest",
+      "note": "單利與本金的定義、I = P × r × t、FV = P + P × r × t"
+    },
+    {
+      "title": "6.4 Compound Interest",
+      "publisher": "OpenStax, Contemporary Mathematics（Donna Kirk 等）",
+      "date": "2023-03-22",
+      "url": "https://openstax.org/books/contemporary-mathematics/pages/6-4-compound-interest",
+      "note": "複利定義、A = P(1 + r/n)^(nt)、與單利對照的例 6.40"
+    },
+    {
+      "title": "3.11 Geometric Sequences",
+      "publisher": "OpenStax, Contemporary Mathematics（Donna Kirk 等）",
+      "date": "2023-03-22",
+      "url": "https://openstax.org/books/contemporary-mathematics/pages/3-11-geometric-sequences",
+      "note": "每年複利是公比 (1+r) 的等比數列；等差、等比數列的定義"
+    },
+    {
+      "title": "6.1 Exponential Functions",
+      "publisher": "OpenStax, Algebra and Trigonometry 2e（Jay Abramson 等）",
+      "date": "2021-12-21",
+      "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/6-1-exponential-functions",
+      "note": "1 元、100% 利率、不同結算頻率的表 5；e 的極限定義；連續成長公式"
+    },
+    {
+      "title": "The number e",
+      "publisher": "MacTutor History of Mathematics, University of St Andrews（J J O'Connor, E F Robertson）",
+      "date": "2001-09-01",
+      "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/e/",
+      "note": "白努利 1683 年從複利問題研究 (1 + 1/n)^n 的極限，證明介於 2 與 3 之間；e 的記號出自歐拉。頁面只標「2001 年 9 月」"
+    },
+    {
+      "title": "A Napierian logarithm before Napier",
+      "publisher": "MacTutor History of Mathematics, University of St Andrews（Giovanni Vacca 文，原載 Napier Memorial Volume, 1915）",
+      "date": "2006-03-01",
+      "url": "https://mathshistory.st-andrews.ac.uk/Extras/Pacioli_logarithm/",
+      "note": "帕喬利《概要》Fol. 181, n. 44 的 72 法則義大利文原文、英譯與 Vacca 的推導；頁面只標「2006 年 3 月」更新"
+    },
+    {
+      "title": "Jacob Bernoulli",
+      "publisher": "MacTutor History of Mathematics, University of St Andrews",
+      "date": "",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Bernoulli_Jacob/",
+      "note": "生卒年地、巴塞爾大學任教、研究複利引出的指數級數"
+    },
+    {
+      "title": "Luca Pacioli",
+      "publisher": "MacTutor History of Mathematics, University of St Andrews",
+      "date": "",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Pacioli/",
+      "note": "生卒年、方濟會修士、1494 年在威尼斯出版《概要》、書中含複式簿記"
+    },
+    {
+      "title": "Quote Origin: Compound Interest Is Man's Greatest Invention",
+      "publisher": "Quote Investigator（Garson O'Toole）",
+      "date": "2011-10-31",
+      "url": "https://quoteinvestigator.com/2011/10/31/compound-interest/",
+      "note": "查證「複利是人類最偉大的發明」是否出自愛因斯坦；頁面 2025-03-02 更新"
+    },
+    {
+      "title": "File:Pacioli.jpg",
+      "publisher": "Wikimedia Commons",
+      "date": "2019-08-05",
+      "url": "https://commons.wikimedia.org/wiki/File:Pacioli.jpg",
+      "note": "頭圖的作者歸屬、年代、材質、尺寸、收藏館與館藏號"
+    }
+  ]
+}
