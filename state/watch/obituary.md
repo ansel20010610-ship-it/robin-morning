@@ -27,6 +27,7 @@
 - Stanley Wells｜2026-11-23（週一；Telegraph 訃聞寫 died November 23，Stratford Herald 11-24 上午發稿寫「昨晚」；地點為 Stratford 醫院，只有 Herald 一家寫，正文以「地方報說」帶過；家屬未公布死因，Herald 寫的中風說法不採）｜2026-11-25｜content/issues/2026-11-25/obituary.json
 - Michael Giles｜2026-11-23（週一；DGM（Fripp 創辦的 Discipline Global Mobile）11-25 公告與樂團聲明，Louder、Stereogum、Ultimate Classic Rock、Consequence、The Strange Brew 同寫 11-23；出生地 DGM 與 Strange Brew 寫 Winton, Bournemouth，Louder 與 UCR 寫 Waterlooville，正文採官方；公告未寫過世地點與死因）｜2026-11-26｜content/issues/2026-11-26/obituary.json
 - Strobe Talbott｜2026-11-26（週四，美國感恩節，紐約州東漢普頓家中；AP 寫兒子 Devin 證實、長期生病，PAP 據 NYT 同寫週四、紐約州家中；未寫病名）｜2026-11-27｜content/issues/2026-11-27/obituary.json
+- Juary｜2026-11-26（巴西時間週四晚上，米納斯吉拉斯州 Poços de Caldas；桑托斯聲明，Caldense 同宣布；死因各報不一，官方聲明未寫）｜2026-11-28｜content/issues/2026-11-28/obituary.json（11-29 主線補登：11-29 第 4 班回報漏登）
 - Konstantin Lifschitz｜2026-11-26（週四；經紀公司通報，FAZ 寫 11-26，經紀公司 11-27 向 BR 古典台確認；TASS 經維基索引也寫 11-26；經紀公司只說「病了很久」，BR、FAZ 寫黑色素瘤；各來源未寫過世地點）｜2026-11-29｜content/issues/2026-11-29/obituary.json
 
 ## 查核紀錄
