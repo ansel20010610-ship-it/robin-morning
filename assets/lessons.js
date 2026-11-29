@@ -13,8 +13,8 @@
 // `motif` names the idea for 對局裡提醒 (games.js MOTIFS); HINT repeats [n, title, motif] for every lesson that has one, so the hint in a game reads no lesson file.
 export const STAGES = [["入門", 40], ["初級", 80], ["中級", 100], ["高級", 85], ["大師", 60]];
 export const TOTAL = STAGES.reduce((s, [, n]) => s + n, 0);
-export const WRITTEN = 10;
-export const HINT = [[1, "底線將死", "backrank"], [2, "親吻將死", "kiss"], [3, "馬的雙擊", "forkN"], [5, "后來將死", "mateQ"], [6, "車來將死", "mateR"], [7, "馬來將死", "mateN"], [8, "象來將死", "mateB"], [9, "兵的雙擊", "forkP"], [10, "后的雙擊", "forkQ"]];
+export const WRITTEN = 365;
+export const HINT = [[1, "底線將死", "backrank"], [2, "親吻將死", "kiss"], [3, "馬的雙擊", "forkN"], [5, "后來將死", "mateQ"], [6, "車來將死", "mateR"], [7, "馬來將死", "mateN"], [8, "象來將死", "mateB"], [9, "兵的雙擊", "forkP"], [10, "后的雙擊", "forkQ"], [11, "兵也能將死", "mateP"], [12, "象的雙擊", "forkB"], [13, "車的雙擊", "forkR"], [14, "王也能雙擊", "forkK"], [21, "悶殺：王被自己人堵死", "smother"]];
 export function stageOf(n) { let k = n; for (const [name, len] of STAGES) { if (k <= len) return [name, k, len]; k -= len; } return STAGES.at(-1); }
 export const chunkOf = (n) => Math.ceil(n / 10);
 const SHELF = new Map(); // lesson number → lesson, from the files fetched so far
