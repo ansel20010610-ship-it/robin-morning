@@ -4,11 +4,11 @@
  "status": "update",
  "form": "dialogue",
  "voice": "eulogist",
- "title": "Mike Love 走了，他和表哥合唱也吵架",
- "dek": "1964 年的一張唱片裡，他和表哥互損：一個說自己唱起來不像喉嚨痛的米老鼠，一個說至少自己的鼻子沒病危。",
- "brief": "海灘男孩的創團主唱之一 Mike Love，美國西岸時間 11 月 28 日（週六）晚上過世，85 歲，發言人說家人都在身邊。他是〈California Girls〉〈Good Vibrations〉的共同作者，也因為官司和脾氣，被歌迷當成樂團裡的反派。最後一場演出在 10 月 11 日的納許維爾，他坐著，只對台下說了一句「謝謝你們來」。",
+ "title": "海灘男孩創團主唱 Mike Love 過世，85 歲",
+ "dek": "「相信布萊恩能在水上走路的人，永遠會把我當成敵基督。」他在 2016 年的回憶錄裡這樣寫自己。",
+ "brief": "海灘男孩創團主唱 Mike Love 在美國西岸時間 11 月 28 日晚上過世，85 歲，發言人說家人都在身邊。依他的說法，〈California Girls〉〈Good Vibrations〉有些歌詞是他寫的，他也為了掛名打過官司，被不少歌迷當成團裡的反派。10 月 11 日在納許維爾，是他最後一次上台。",
  "topic_key": "obituary:love-2026",
- "updated_at": "2026-11-30T05:26:00+08:00",
+ "updated_at": "2026-11-30T05:38:00+08:00",
  "spoiler": null,
  "disclaimer": null,
  "hero": {
@@ -28,119 +28,19 @@
  "body": [
   {
    "type": "p",
-   "text": "美國西岸時間 11 月 28 日（週六）晚上，**Mike Love** 走了，台灣時間已是 29 日（週日）。他 85 歲。發言人 Katie Altman 發出聲明，說他走的時候家人都在身邊。聲明沒有寫地點；NBC 洛杉磯台報導，洛杉磯郡消防局當天下午 5 點左右到加州馬里布的一處住宅處理緊急醫療狀況，標題寫他死在馬里布。"
+   "text": "**海灘男孩**（The Beach Boys）的創團主唱 **Mike Love** 走了，85 歲。他在美國西岸時間 11 月 28 日（週六）晚上過世，台灣那時已經是 29 日。發言人的聲明說，他走的時候家人都在身邊。聲明沒有說死因，也沒有說他在哪裡過世。他在加州馬里布過世，這是 NBC 洛杉磯台的報導。電視台引用洛杉磯郡消防局的說法，那天下午 5 點左右，救護人員到馬里布一處住宅處理緊急醫療狀況。"
   },
   {
    "type": "p",
-   "text": "他是**海灘男孩**（The Beach Boys）的創團成員，也是主唱之一。這個團 1961 年在加州的霍索恩組成：威爾森（Wilson）家三兄弟，布萊恩（Brian Wilson）、卡爾、丹尼斯，加上他們的表哥 Mike Love，和朋友艾爾・賈汀（Al Jardine）。歌寫的是衝浪、汽車和女孩，〈Surfin' U.S.A.〉〈California Girls〉〈Good Vibrations〉都是；湯姆・克魯斯主演的電影《Cocktail》用的〈Kokomo〉，也是他們的歌。全世界賣出超過 1 億張，美國排行榜前 40 名的歌將近 40 首，是美國搖滾樂團裡最多的。"
+   "text": "海灘男孩是一家人組起來的團，成員是威爾森家的三兄弟**布萊恩・威爾森**（Brian Wilson）、卡爾、丹尼斯，加上他們的表兄弟 Love，再加上朋友艾爾・賈汀（Al Jardine）。他們在加州的霍索恩組團，1961 年錄了第一首單曲〈Surfin'〉。他們的歌，最多人聽過的大概是〈Surfin' U.S.A.〉、〈Good Vibrations〉，還有湯姆・克魯斯主演的電影《Cocktail》裡那首〈Kokomo〉。他們的唱片全世界賣了超過 1 億張，進過美國排行榜前 40 名的歌將近 40 首，美國的搖滾團體沒有誰比他們多。"
   },
   {
    "type": "p",
-   "text": "團裡的分工，大致是布萊恩寫曲、編曲、當製作人，唱〈Don't Worry Baby〉〈In My Room〉這種內心的慢歌；Mike Love 唱〈Surfin' U.S.A.〉〈Be True to Your School〉這種快歌，聲音偏鼻音。上了台，講話、帶氣氛的是他。"
-  },
-  {
-   "type": "h",
-   "text": "喉嚨痛的米老鼠"
+   "text": "團裡寫曲、編曲、當製作人的是布萊恩，內心的慢歌也多半是他唱。節奏快的歌，主唱常是 Love，他的聲音鼻音偏重。上了台，負責講話、帶場子的也是他。"
   },
   {
    "type": "p",
-   "text": "1964 年，兩個表兄弟錄了一段互損的小品，叫〈'Cassius' Love vs. 'Sonny' Wilson〉，學當時的拳擊賽：還叫 Cassius Clay 的拳王阿里，對上桑尼・李斯頓。Mike Love 當 Cassius，布萊恩當 Sonny。"
-  },
-  {
-   "type": "quote",
-   "text": "Mike：我唱歌的時候，聽起來可不像喉嚨痛的米老鼠。\n布萊恩：老兄，至少我聽起來不像鼻子上了病危名單。",
-   "original": "Mike: When I'm singing, it doesn't sound like Mickey Mouse with a sore throat.\nBrian: Man, at least I don't sound like my nose is on the critical list.",
-   "cite": "〈'Cassius' Love vs. 'Sonny' Wilson〉，1964 年；對白依 CBS News 訃聞引述"
-  },
-  {
-   "type": "p",
-   "text": "CBS 的訃聞把它當成兩人的緊張在 1964 年露了頭的例子。差不多同一時期，布萊恩開始有精神上的毛病，不再跟著團巡迴，把時間花在錄音室裡寫歌、做製作。台上的門面，就落到 Mike Love 身上。"
-  },
-  {
-   "type": "h",
-   "text": "詞是他填的"
-  },
-  {
-   "type": "p",
-   "text": "Mike Love 在 2016 年的回憶錄裡寫過他們怎麼合作：布萊恩先想好旋律和大概的主題，他再把詞填上去。〈I Get Around〉裡那個在同一條街上開來開去、嫌煩的少年，是他寫的。他還說，〈California Girls〉開頭「東岸的女孩很時髦」那幾句，和〈Good Vibrations〉裡「我接收到好振動」那幾句，也出自他手。"
-  },
-  {
-   "type": "music",
-   "composer": "Brian Wilson、Mike Love 合寫（依 Deadline、Rolling Stone 的說法）",
-   "work": "〈Good Vibrations〉",
-   "work_original": "Good Vibrations",
-   "composed": "1966",
-   "performers": "The Beach Boys",
-   "recording": "Capitol 唱片，1966 年發行的單曲",
-   "spotify": {
-    "album": "",
-    "tracks": [],
-    "query": "The Beach Boys Good Vibrations",
-    "artist_hint": "The Beach Boys",
-    "track_filter": [
-     "Good Vibrations"
-    ]
-   }
-  },
-  {
-   "type": "p",
-   "text": "問題是當年唱片的標籤上沒有他的名字。他 2016 年對 CBS 說，樂團早期的經理是威爾森兄弟的父親，也是他的叔叔，「從來沒把我的名字放在歌曲的標籤上，所以我沒拿到錢，也沒有因為〈Surfin' USA〉〈California Girls〉〈Help Me Rhonda〉〈I Get Around〉拿到功勞」。1990 年代他告上法院，贏了，幾十首歌補上了他的名字。"
-  },
-  {
-   "type": "h",
-   "text": "《Pet Sounds》和《Smile》"
-  },
-  {
-   "type": "p",
-   "text": "更大的指控跟兩張唱片有關。1966 年，布萊恩受披頭四和製作人菲爾・史貝克特的影響，一首歌可以磨上幾個星期甚至幾個月，做出**《Pet Sounds》**，當年賣得不如預期，後來被 Rolling Stone 排進史上最偉大專輯的第 2 名。接著他做《Smile》，1967 年放棄了，退出團好幾年。樂迷長期傳說，Mike Love 嫌這些新東西太怪，是原因之一。他 2016 年對 Rolling Stone 的回答是："
-  },
-  {
-   "type": "quote",
-   "text": "我承認，我想做的是賣得好的流行唱片，所以我可能抱怨過《Smile》的一些歌詞，說它們是「迷幻的押頭韻」，連寫那些詞的人，Van Dyke Parks，自己也解釋不了。",
-   "original": "I admit to wanting to make a commercially successful pop record, so I might have complained about some of the lyrics on Smile, calling them acid alliteration, which even the guy who wrote them, Van Dyke Parks, couldn't explain.",
-   "cite": "Mike Love，2016 年接受 Rolling Stone 訪問；經 Rolling Stone 訃聞引述"
-  },
-  {
-   "type": "p",
-   "text": "《Pet Sounds》裡的〈Sloop John B〉和〈Wouldn't It Be Nice〉，是他和布萊恩合唱主唱的。布萊恩差不多同一時間出版的回憶錄裡也寫到他：很友善、很好笑，「差不多是第四個兄弟」。"
-  },
-  {
-   "type": "h",
-   "text": "1988 年的兩件事"
-  },
-  {
-   "type": "p",
-   "text": "那一年，〈Kokomo〉登上排行榜第一名，是團在〈Good Vibrations〉之後 22 年的第一首冠軍，錄的時候布萊恩和丹尼斯都沒參加。同一年，海灘男孩入選搖滾名人堂，Mike Love 上台領獎，對米克・傑格、披頭四、史普林斯汀等人一路罵下去。後來上台的巴布・狄倫說：「我要謝謝 Mike Love 沒有提到我。」Love 事後開玩笑，說他那天忘了靜坐。"
-  },
-  {
-   "type": "h",
-   "text": "他說他開除不了他"
-  },
-  {
-   "type": "p",
-   "text": "2012 年，團為成立 50 週年重聚，布萊恩、賈汀都回來了，出了新專輯《That's Why God Made the Radio》，開了巡演。巡演才幾個星期就收了。Mike Love 宣布要回去和他自己那個版本的海灘男孩演出，不帶布萊恩和賈汀，外界說他把人踢出去。兩個人各說各的："
-  },
-  {
-   "type": "quote",
-   "text": "布萊恩：感覺上我們像是被開除了。\nMike Love：我不能把 Brian Wilson 從海灘男孩裡開除。我不是他的老闆，我沒有這個權力；就算有，我也絕不會開除他。我愛 Brian Wilson。我們是夥伴，他是我血緣上的表哥，也是我音樂上的兄弟。",
-   "original": "Brian: It sort of feels like we're being fired.\nMike Love: I cannot fire Brian Wilson from the Beach Boys. I am not his employer. I do not have such authority. And even if I did, I would never fire Brian Wilson from the Beach Boys. I love Brian Wilson. We are partners. He's my cousin by birth and my brother in music.",
-   "cite": "2012 年巡演結束時的說法；經 Rolling Stone 訃聞引述"
-  },
-  {
-   "type": "p",
-   "text": "他說的「沒有權力」有個背景：1998 年卡爾過世後，Love 拿到了「海灘男孩」這個名稱的獨家使用權，布萊恩要用這個名字演出，得先經過他同意。他也為了這個名字告過賈汀，最後和解，賈汀的巡演名稱不能用「Beach Boys」。"
-  },
-  {
-   "type": "h",
-   "text": "他自己的結論"
-  },
-  {
-   "type": "p",
-   "text": "2016 年，他的回憶錄《Good Vibrations: My Life as a Beach Boy》出版。書裡他寫：**「相信 Brian 能在水上走路的人，永遠會把我當成敵基督。」**Rolling Stone 說，他在書裡有一部分接受了自己的反派角色。2013 年他對英國《衛報》說的是另一句：「最要緊的是，Brian 和我一起做過一些了不起的事。其他的都是次要的。好處和祝福，遠遠超過壞處。」"
-  },
-  {
-   "type": "p",
-   "text": "2025 年布萊恩過世，82 歲。Love 發文：「今天，世界失去了一位天才，我失去了血緣上的表哥，和我音樂上的夥伴。」同一年，Love 入選美國詞曲作者名人堂，布萊恩早在 25 年前就入選了。他對美聯社說：「就創造力來說，他過了很精彩的一生。我和他一起創作，也很開心。」"
+   "text": "他也是這個團裡最受爭議的人。歌迷之間流行一個說法：布萊恩是天才，Love 只在乎錢，嫉妒布萊恩，還扯他後腿。臉書上甚至有個社團就叫「I Hate Mike Love」。他大半輩子都在反駁這個說法。"
   },
   {
    "type": "timeline",
@@ -148,8 +48,8 @@
    "items": [
     {
      "when": "1961 年",
-     "label": "海灘男孩在加州霍索恩成軍",
-     "note": "首支單曲〈Surfin'〉"
+     "label": "海灘男孩錄下首支單曲〈Surfin'〉",
+     "note": "在加州霍索恩組團"
     },
     {
      "when": "1964 年",
@@ -164,7 +64,7 @@
     {
      "when": "1988 年",
      "label": "〈Kokomo〉登上第一名、入選搖滾名人堂",
-     "note": "領獎感言罵人，狄倫事後揶揄"
+     "note": "領獎感言罵人，狄倫上台揶揄"
     },
     {
      "when": "1998 年",
@@ -174,12 +74,12 @@
     {
      "when": "2012 年",
      "label": "50 週年重聚巡演幾週就收場",
-     "note": "兩人互相說是對方的錯"
+     "note": "兩人對發生了什麼說法不同"
     },
     {
      "when": "2016 年",
      "label": "出版回憶錄",
-     "note": "「我永遠是敵基督」"
+     "note": "「永遠會把我當成敵基督」"
     },
     {
      "when": "2025 年",
@@ -196,11 +96,127 @@
   },
   {
    "type": "h",
-   "text": "最後一場"
+   "text": "米老鼠和病危的鼻子"
   },
   {
    "type": "p",
-   "text": "2026 年，他的身體撐不住了。夏天起樂團一再取消演出；他寫信給歌迷，說妹妹 Maureen 在布萊恩逝世週年那天走了，加上支氣管炎、接著染上 Covid，身心都垮了。10 月 10 日，他在辛辛那提復出，被人扶上台，整場坐著，主唱的部分都交給別人。第二天是 10 月 11 日，納許維爾的萊曼禮堂，一樣被扶上台、坐著，唱不了，跟著音樂拍手。那是他最後一場演出。他對台下說的話只有一句：「謝謝你們來。」"
+   "text": "1964 年，Love 和布萊恩錄了一段互損的搞笑小品，叫〈'Cassius' Love vs. 'Sonny' Wilson〉。學的是拳擊手 Cassius Clay，也就是後來的阿里，對上 Sonny Liston 的那場拳賽。Love 演 Cassius，布萊恩演 Sonny，你一句我一句。"
+  },
+  {
+   "type": "quote",
+   "text": "Mike：我唱歌的時候，聽起來可不像喉嚨痛的米老鼠。\n布萊恩：老兄，至少我聽起來不像鼻子上了病危名單。",
+   "original": "Mike: When I'm singing, it doesn't sound like Mickey Mouse with a sore throat.\nBrian: Man, at least I don't sound like my nose is on the critical list.",
+   "cite": "〈'Cassius' Love vs. 'Sonny' Wilson〉，1964 年；對白依 CBS News 訃聞引述"
+  },
+  {
+   "type": "p",
+   "text": "差不多就在那時候，布萊恩的精神開始出問題。他不再跟團巡迴，全心寫歌、做唱片。"
+  },
+  {
+   "type": "h",
+   "text": "唱片上沒有他的名字"
+  },
+  {
+   "type": "p",
+   "text": "照 Love 的說法，兩人通常是這樣合作的：布萊恩先想好旋律和基本構想，他再把詞填進去，〈I Get Around〉就是這樣寫的。這是他 2016 年出版的回憶錄《Good Vibrations: My Life as a Beach Boy》裡寫的。他也說，〈California Girls〉裡唱東岸女孩很時髦的那幾句，和〈Good Vibrations〉裡唱接收到美好振動的那幾句，都是他寫的。"
+  },
+  {
+   "type": "music",
+   "composer": "Brian Wilson；Mike Love 說其中幾句歌詞是他寫的",
+   "work": "〈Good Vibrations〉",
+   "work_original": "Good Vibrations",
+   "composed": "1966",
+   "performers": "The Beach Boys",
+   "recording": "1966 年的單曲",
+   "spotify": {
+    "album": "",
+    "tracks": [],
+    "query": "The Beach Boys Good Vibrations",
+    "artist_hint": "The Beach Boys",
+    "track_filter": [
+     "Good Vibrations"
+    ]
+   }
+  },
+  {
+   "type": "p",
+   "text": "可是當年的唱片上沒有他的名字。樂團早期的經理是布萊恩的父親。Love 2016 年對 CBS 說，這位長輩「從來沒把我的名字放在歌曲的標籤資料上，所以我沒拿到錢，我做的〈Surfin' USA〉〈California Girls〉〈Help Me Rhonda〉〈I Get Around〉這些歌，也沒拿到功勞」。1990 年代他告上法院，打贏了，幾十首歌補上了他的名字。"
+  },
+  {
+   "type": "h",
+   "text": "他承認抱怨過歌詞"
+  },
+  {
+   "type": "p",
+   "text": "1966 年，布萊恩做出了《Pet Sounds》。這張專輯當年賣得讓人失望，後來美國的 Rolling Stone 雜誌選 500 張最偉大的專輯，把它排在第 2 名。1967 年他接著做《Smile》，最後放棄了。"
+  },
+  {
+   "type": "p",
+   "text": "歌迷之間一直有個傳說：Love 反對布萊恩這些實驗。也有人說，替《Smile》寫詞的 Van Dyke Parks，是被他批評歌詞才離開的。Love 否認大部分算在他頭上的話。2016 年，他對 Rolling Stone 說的是："
+  },
+  {
+   "type": "quote",
+   "text": "我承認，我想做的是賣得好的流行唱片，所以我可能抱怨過《Smile》的一些歌詞，說它們是「迷幻的押頭韻」，連寫那些詞的人，Van Dyke Parks，自己也解釋不了。",
+   "original": "I admit to wanting to make a commercially successful pop record, so I might have complained about some of the lyrics on Smile, calling them acid alliteration, which even the guy who wrote them, Van Dyke Parks, couldn't explain.",
+   "cite": "Mike Love，2016 年接受 Rolling Stone 訪問；經 Rolling Stone 訃聞引述"
+  },
+  {
+   "type": "p",
+   "text": "可是《Pet Sounds》裡的〈Sloop John B〉和〈Wouldn't It Be Nice〉，就是他和布萊恩一起主唱的。我覺得，把他寫成那張專輯的局外人，對他不公道。"
+  },
+  {
+   "type": "h",
+   "text": "1988 年，他沒有靜坐"
+  },
+  {
+   "type": "p",
+   "text": "1988 年，〈Kokomo〉拿下美國排行榜冠軍。海灘男孩上一首冠軍是〈Good Vibrations〉，已經隔了 22 年。錄這首歌的時候，布萊恩沒有參加；丹尼斯則在 1983 年就溺水過世了，39 歲。"
+  },
+  {
+   "type": "p",
+   "text": "同一年，海灘男孩進了搖滾名人堂。Love 上台領獎，講了一大段，從披頭四、米克・傑格、史普林斯汀，一路罵到比利・喬和黛安娜・羅斯。後來上台的巴布・狄倫說：「我要謝謝 Mike Love 沒有提到我。」"
+  },
+  {
+   "type": "p",
+   "text": "Love 從 1967 年開始學超覺靜坐，1968 年還和披頭四一起去過印度。後來他拿那場感言開玩笑，說自己那天沒有靜坐。"
+  },
+  {
+   "type": "p",
+   "text": "1998 年，卡爾因癌症過世，51 歲。之後 Love 取得了「海灘男孩」這個團名的獨家使用權。他也為了團名告過賈汀，最後和解。"
+  },
+  {
+   "type": "h",
+   "text": "開除不了的表兄弟"
+  },
+  {
+   "type": "p",
+   "text": "2012 年，海灘男孩 50 週年，布萊恩和 Love 重聚，出了新專輯《That's Why God Made the Radio》，也一起巡演。巡演開始幾個星期就結束了。Love 宣布，他要回去和布魯斯・強斯頓演自己那個版本的海灘男孩；強斯頓是 1965 年加入、代替布萊恩巡迴的團員。兩人對發生了什麼，說法不同："
+  },
+  {
+   "type": "quote",
+   "text": "布萊恩：感覺上我們像是被開除了。\nMike Love：我不能把 Brian Wilson 從海灘男孩裡開除。我不是他的老闆，我沒有這個權力；就算有，我也絕不會開除他。我愛 Brian Wilson。我們是夥伴，他是我血緣上的表哥，也是我音樂上的兄弟。",
+   "original": "Brian: It sort of feels like we're being fired.\nMike Love: I cannot fire Brian Wilson from the Beach Boys. I am not his employer. I do not have such authority. And even if I did, I would never fire Brian Wilson from the Beach Boys. I love Brian Wilson. We are partners. He's my cousin by birth and my brother in music.",
+   "cite": "2012 年巡演結束時的說法；經 Rolling Stone 訃聞引述"
+  },
+  {
+   "type": "p",
+   "text": "隔年，Love 對英國《衛報》說：「最要緊的是，布萊恩和我一起做過一些了不起的事。其他的都是多餘的。好處和福分，遠遠大過壞處。」"
+  },
+  {
+   "type": "p",
+   "text": "2016 年的回憶錄裡，他寫：**「相信布萊恩能在水上走路的人，永遠會把我當成敵基督。」**布萊恩在自己的回憶錄《I Am Brian Wilson》裡寫到這個表兄弟，用的是另一種口氣：他「很友善，也很好笑」，「差不多是第四個兄弟」。"
+  },
+  {
+   "type": "h",
+   "text": "最後兩年"
+  },
+  {
+   "type": "p",
+   "text": "2025 年，布萊恩過世，82 歲。Love 發文說：「今天，世界失去了一位天才，我失去了一位血緣上的表親，和我音樂上的夥伴。」同一年，Love 進了美國的詞曲作者名人堂。他對美聯社說：「就創造力來說，他過了很精彩的一生……我跟他一起創作，也過得很開心。」"
+  },
+  {
+   "type": "p",
+   "text": "今年 7 月起，他的演出開始取消、延期。他寫信告訴歌迷，他的妹妹在布萊恩逝世週年那天過世；他自己先是支氣管炎，後來又染上 Covid，身心俱疲。10 月 10 日，他在辛辛那提回到台上，是被人扶上去的，整場坐著。隔天是 10 月 11 日，他到納許維爾的萊曼禮堂再演一場。那是他最後一次上台。"
   }
  ],
  "sources": [
@@ -209,56 +225,56 @@
    "publisher": "NBC Los Angeles",
    "date": "2026-11-28",
    "url": "https://www.nbclosangeles.com/news/local/beach-boys-mike-love-dies/3975957/",
-   "note": "發言人聲明全文；洛杉磯郡消防局下午 5 點左右到馬里布住宅處理醫療緊急狀況；成軍 1961、首張專輯 1962、唱片銷量、前 40 名首數、《Pet Sounds》排名、1988 入選名人堂；三位威爾森的過世年份"
+   "note": "發言人聲明全文；標題寫 dies in Malibu，內文引洛杉磯郡消防局：下午 5 點左右救護人員與警長到馬里布一處住宅處理醫療緊急狀況；成員名單、在霍索恩組團、1961 年錄首支單曲〈Surfin'〉、隔年首張專輯；唱片銷量、前 40 名首數、《Pet Sounds》排名、1988 年入選搖滾名人堂；卡爾、丹尼斯、布萊恩的過世年份與年齡"
   },
   {
    "title": "Mike Love, co-founder of the Beach Boys, dies at 85",
    "publisher": "CBS News",
    "date": "2026-11-28",
    "url": "https://www.cbsnews.com/news/mike-love-co-founder-beach-boys-dies-age-85/",
-   "note": "長篇訃聞：1964 年的對話小品、詞與曲的分工、「label copy」的話、官司（年份與首數各家不同，正文只寫 1990 年代與幾十首）、布萊恩回憶錄對他的形容、2025 年 AP 訪談；發言人聲明稱 Saturday night"
+   "note": "長篇訃聞（含 AP 稿）：Saturday night、未有死因；兩人唱快歌與慢歌的分工、台上當司儀；歌迷的流行說法與臉書社團；1964 年的對話小品；布萊恩約 1964 年起精神出問題、不再巡迴；回憶錄寫的詞曲分工與 Love 主張的歌詞；2016 年對 CBS 談 label copy；官司（該文寫 1994 年、幾十首，正文只寫 1990 年代）；團名（該文只寫 1990 年代取得，正文依 Rolling Stone 寫 1998 年卡爾過世後、獨家使用權）；告賈汀後和解；《Pet Sounds》《Smile》；〈Kokomo〉用於電影《Cocktail》；回憶錄 Antichrist 那句；布萊恩回憶錄對他的形容；2025 年對 AP 的話"
   },
   {
    "title": "Mike Love Dies: Beach Boys Co-Founder Who Sang & Wrote Era-Defining Hits Was 85",
    "publisher": "Deadline",
    "date": "2026-11-29",
    "url": "https://deadline.com/2026/11/mike-love-dead-beach-boys-1237234796/",
-   "note": "生日 1941 年 3 月 15 日；〈Kokomo〉錄音沒有布萊恩與丹尼斯；名人堂感言與狄倫的話。該文寫死於 November 27，與其他來源和發言人的 this evening 發稿日不符，不採"
+   "note": "生日 1941 年 3 月 15 日；〈Kokomo〉冠軍、距上一首冠軍〈Good Vibrations〉22 年、錄音沒有布萊恩與丹尼斯；名人堂感言與狄倫的話。該文寫死於 November 27，與其他來源和發言人的 this evening 發稿日不符，不採"
   },
   {
    "title": "The Beach Boys' Mike Love Dies at 85",
    "publisher": "Pitchfork",
    "date": "2026-11-29",
    "url": "https://pitchfork.com/story/the-beach-boys-mike-love-dies-at-85/",
-   "note": "發言人聲明；未提供死因；2013 年對《衛報》的話；Love 否認被歸給他的說法"
+   "note": "發言人聲明；未提供死因；《Smile》的傳聞與 Love 否認被歸給他的說法；2013 年對《衛報》的話"
   },
   {
    "title": "Mike Love, Beach Boys Co-Founder Who Kept Band Alive for 65 Years, Dead at 85",
    "publisher": "Rolling Stone",
    "date": "2026-11-29",
    "url": "https://www.rollingstone.com/music/music-news/mike-love-beach-boys-dead-obituary-203476/",
-   "note": "馬里布住宅（轉述 NBC 洛杉磯台）；2016 年 Smile 歌詞那段話；2012 年巡演結束時兩人的說法；1998 年獨家使用權；10 月 10、11 日兩場演出與「Thank you for showing up」；給歌迷的信。報導引用派遣錄音的說法不採"
+   "note": "馬里布住宅（轉述 NBC 洛杉磯台）；2016 年《Smile》歌詞那段話；《Pet Sounds》兩首共同主唱；Bruce Johnston 1965 年起代替布萊恩巡迴；名人堂感言、沒靜坐的玩笑、1967 年學超覺靜坐與 1968 年同披頭四去印度；1998 年獨家使用權；2012 年巡演結束時兩人的說法；7 月起取消與延期演出、給歌迷的信；10 月 10、11 日兩場演出。報導引用派遣錄音的說法不採"
   },
   {
    "title": "R.I.P. Mike Love, the Beach Boy Who Sometimes Brought Bad Vibrations",
    "publisher": "Rolling Stone",
    "date": "2026-11-29",
    "url": "https://www.rollingstone.com/music/music-features/mike-love-beach-boys-tribute-1235665723/",
-   "note": "悼文；回憶錄「Antichrist」那句；他在樂團裡的位置"
+   "note": "悼文；10 月 10 日辛辛那提復出，被人扶上台、整場坐著"
   },
   {
    "title": "Beach Boys co-founder and lead singer on 'Surfin USA' and other hits, Mike Love dies at 85",
    "publisher": "Euronews",
    "date": "2026-11-29",
    "url": "https://www.euronews.com/2026/11/29/beach-boys-co-founder-and-lead-singer-on-surfin-usa-mike-love-dies-at-85",
-   "note": "發言人未寫死因與地點；Love 悼念布萊恩的貼文。該文寫 Carl Wilson 1988 年過世，與 NBC 的 1998 年不符，採 NBC"
+   "note": "發言人未寫死因與地點；1961 年在加州創團；Love 悼念布萊恩的貼文。該文寫 Carl Wilson 1988 年過世，與 NBC 的 1998 年不符，採 NBC"
   },
   {
    "title": "Mike Love made final public appearances performing with Beach Boys weeks before his death",
    "publisher": "Page Six",
    "date": "2026-11-29",
    "url": "https://pagesix.com/2026/11/29/celebrity-news/mike-love-made-final-public-appearances-performing-with-beach-boys-weeks-before-his-death/",
-   "note": "10 月 11 日萊曼禮堂最後一次公開演出；被扶上台、坐著"
+   "note": "10 月 11 日萊曼禮堂是最後一次公開演出。該文寫過世地點是 home in Los Angeles，不採"
   }
  ]
 }
