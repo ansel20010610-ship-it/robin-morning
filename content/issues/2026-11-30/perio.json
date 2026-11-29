@@ -1,0 +1,188 @@
+{
+  "column": "perio",
+  "date": "2026-11-30",
+  "title": "新工具一大堆，歐洲共識還是押手動探針",
+  "dek": "唾液快篩、AI 看片、電子探針都有人在推。歐洲牙周病學會召集 70 位與會者把證據整理一次，結論是：診間那支手動探針還不能退休。",
+  "brief": "歐洲牙周病學會 2025 年刊出的研討會共識報告，專門談牙周診斷，結論是**手動探針**仍是標準，**根尖片**是最理想的輔助 X 光。電子探針沒有證據比較好，漱口水 aMMP-8 快篩敏感度太低。AI 看片還沒有一種被驗證可以拿來診斷，CBCT 也不建議例行拍。",
+  "takeaway": "歐洲共識：手動探針輕力、每牙六點量 PD、CAL、BOP，仍是牙周診斷的標準；X 光以根尖片最好，用來補臨床。電子探針沒有證據比較好；aMMP-8 漱口水快篩敏感度太低，不建議用來偵測牙周炎。",
+  "chairside": "我會用這支有刻度的小探針，量您每顆牙周圍六個點，看牙肉溝有多深、會不會流血。歐洲牙周病學會召集各國專家整理證據後，還是認為這是檢查牙周病的標準方法，X 光是拿來補充的。",
+  "topic_key": "perio:doi:10.1111/jcpe.14152",
+  "form": "argument",
+  "voice": "colleague",
+  "updated_at": "2026-11-29T22:41:40+08:00",
+  "spoiler": null,
+  "disclaimer": "醫學教學導讀，非個別診療建議。",
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/8/80/Periodontal_probe_01.jpg",
+    "width": 1024,
+    "height": 768,
+    "alt": "淺灰色背景上直放著一支金屬牙周探針。上端是細長的工作端，在頂部彎折；中段握柄有菱格紋，下段是光滑的圓桿。",
+    "caption": "一支手動牙周探針。2025 年刊出的歐洲牙周病研討會共識報告，仍把這種手動探針定為牙周臨床診斷的標準工具。照片與報告無關，僅示意器械外觀。",
+    "credit": "AfroBrazilian／Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Periodontal_probe_01.jpg"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "先講結論：診間那支**手動牙周探針**，到 2025 年還是牙周診斷的標準。新工具一直有人在推，但目前沒有一樣有證據可以取代它。"
+    },
+    {
+      "type": "p",
+      "text": "這個結論出自**第 20 屆歐洲牙周病研討會**的共識報告，主辦的是歐洲牙周病學會，簡稱 EFP。研討會 2024 年 11 月在西班牙開，70 人與會，來自 21 個國家。報告 2025 年 5 月刊出，第一作者是 Herrera。"
+    },
+    {
+      "type": "p",
+      "text": "為什麼值得看？前 19 屆歐洲研討會都沒把診斷當專題談過，這屆是第一次專門談。2018 年牙周病改用分期分級後，又多了唾液檢測、CBCT、AI 這些新工具，需要有人把證據整理一次，說清楚哪些能用、哪些還不行。"
+    },
+    {
+      "type": "table",
+      "title": "2025 年歐洲共識：診斷工具逐一怎麼評",
+      "head": [
+        "工具",
+        "共識怎麼說",
+        "根據"
+      ],
+      "rows": [
+        [
+          "手動探針（PD、CAL、BOP）",
+          "臨床診斷的標準工具；日常看診與流行病學調查都建議用它",
+          "共識報告第一工作小組整理的探診準確度與重現性研究"
+        ],
+        [
+          "電子／壓力感應探針",
+          "看不出比手動探針好；深囊袋處量得比較淺；兩次量的方法可考慮用在臨床研究",
+          "系統性回顧納入 26 篇研究"
+        ],
+        [
+          "2D X 光（根尖片、咬翼片、環口片）",
+          "輔助臨床、不取代臨床；根尖片最理想",
+          "3 篇研究、983 名病人：敏感度 0.77、特異度 0.76"
+        ],
+        [
+          "CBCT",
+          "不建議例行使用；骨內缺損與根分岔等特定情況可補 2D 片的不足",
+          "上顎大臼齒根分岔 3 篇、168 顆牙：敏感度與特異度都是 0.98"
+        ],
+        [
+          "唾液／漱口水 aMMP-8 快篩",
+          "敏感度太低，目前不建議用來偵測牙周炎",
+          "證據可信度評為中等；MMP-8 敏感度 0.49–0.84"
+        ],
+        [
+          "AI 判讀環口片",
+          "偵測骨流失準確，但輕度病例表現差；還沒有一種被科學驗證可以用來診斷",
+          "8 篇研究、15,890 張環口片：整體準度（AUC，1 是滿分）0.8 以上，或敏感度八成以上，兩者至少一項"
+        ]
+      ],
+      "caption": "依 Herrera 等 2025 年共識報告全文整理；探針一列另參考 Stødle 等 2025 年系統性回顧摘要。數字是各工具和參考標準比對的結果，不是彼此直接比較。"
+    },
+    {
+      "type": "h",
+      "text": "判斷一：手動探針仍是標準"
+    },
+    {
+      "type": "p",
+      "text": "共識說，手動探針是牙周臨床診斷的標準工具，用來量 BOP、PD、CAL 三樣。PD 是探測深度，從牙齦邊緣量到袋底。CAL 是臨床附著喪失，從牙釉質牙骨質交界，也就是 CEJ，量到袋底。2018 分類就是用 CAL 定義牙周炎。量法是全口每顆牙六點，由校準過的人量，BOP 用輕力，約 0.2 到 0.25 N。"
+    },
+    {
+      "type": "h",
+      "text": "複習：探針停在哪裡，看發炎"
+    },
+    {
+      "type": "p",
+      "text": "輕力探診時，探針尖停在哪裡，主要看組織發炎多嚴重。中重度發炎的地方，探針常會穿過接合上皮的最根尖端，最多約 0.5 毫米。沒發炎的地方，探針會停在接合上皮根尖端的冠側。同一個位點，發炎多寡會讓探到的深度跟著變，不全是附著真正掉了多少，所以 **PD 不一定等於附著喪失**。另外，治療後組織收緊，力太小可能高估治療效果；力超過 0.25 N，又可能戳出假的 BOP。"
+    },
+    {
+      "type": "h",
+      "text": "判斷二：電子探針沒有比較好"
+    },
+    {
+      "type": "p",
+      "text": "Stødle 等人的系統性回顧納入 26 篇研究，結論是壓力感應或電子探針**看不出比手動好**。深囊袋的地方，電子探針量出來一貫比較淺。共識建議日常看診還是用手動探針。"
+    },
+    {
+      "type": "h",
+      "text": "判斷三：X 光補臨床，根尖片最好"
+    },
+    {
+      "type": "p",
+      "text": "以病人為單位偵測牙周炎，2D X 光的敏感度 0.77、特異度 0.76。敏感度是有病的人抓得到幾成，特異度是沒病的人被判成沒病的有幾成。共識說，這表示臨床和 X 光是互補的。幾種片子裡，根尖片特異度最高，被認為最理想。"
+    },
+    {
+      "type": "p",
+      "text": "根分岔是臨床診斷，用彎的 Nabers 探針水平探。CBCT 看上顎大臼齒根分岔，敏感度、特異度都是 0.98，但考慮輻射和成本，不建議例行拍。"
+    },
+    {
+      "type": "h",
+      "text": "判斷四：唾液快篩、AI 還不能拿來診斷"
+    },
+    {
+      "type": "p",
+      "text": "**aMMP-8** 是唾液或漱口水裡一種跟發炎有關的酵素，市面上有用它做的牙周快篩。證據可信度中等，顯示它敏感度低，共識因此不建議拿來偵測牙周炎。"
+    },
+    {
+      "type": "p",
+      "text": "AI 看環口片抓骨流失很準，但對牙齦炎和輕度牙周炎都表現差。共識的原話是：「據我們所知，還沒有一種方法被科學驗證可以用來診斷。」市售 AI 是輔助醫師的工具，不是核准的診斷工具。"
+    },
+    {
+      "type": "paper",
+      "citation": "Herrera D, Tonetti MS, Chapple I, et al. Consensus Report of the 20th European Workshop on Periodontology: Contemporary and Emerging Technologies in Periodontal Diagnosis. *J Clin Periodontol*. 2025;52(Suppl 29):4–33.",
+      "doi": "10.1111/jcpe.14152",
+      "pmid": "40320757",
+      "link": "https://doi.org/10.1111/jcpe.14152",
+      "access": "依全文（開放取用，CC BY-NC-ND 4.0）；另讀 3 篇同期系統性回顧的摘要",
+      "evidence": "EFP 研討會共識報告：依 8 篇系統性回顧，70 位與會者、21 國",
+      "design": "共識報告：歐洲研討會委員會委託 8 篇系統性回顧，分 3 個工作小組討論後定稿",
+      "sample": "70 位與會者，來自 21 個國家；2024 年 11 月 10–13 日於西班牙拉格蘭哈開會",
+      "question": "診斷牙周病，哪些工具是標準、哪些新技術已經可以用？"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Consensus Report of the 20th European Workshop on Periodontology: Contemporary and Emerging Technologies in Periodontal Diagnosis（PubMed 40320757）",
+      "publisher": "Journal of Clinical Periodontology 2025;52(Suppl 29):4–33；National Library of Medicine",
+      "date": "2025-05-04",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40320757/",
+      "note": "Herrera、Tonetti、Chapple 等；E-utilities efetch 核對書目與標題，Crossref 核對卷期頁"
+    },
+    {
+      "title": "Consensus Report of the 20th European Workshop on Periodontology（全文，PMC12286652）",
+      "publisher": "Europe PMC",
+      "date": "2025-05-04",
+      "url": "https://europepmc.org/article/PMC/PMC12286652",
+      "note": "讀全文：第 4 節參考標準、第 5 節探診與影像、第 6 節生物標記、第 7 節 AI；CC BY-NC-ND 4.0，不轉載圖表"
+    },
+    {
+      "title": "Methods for Clinical Assessment in Periodontal Diagnostics: A Systematic Review（PubMed 40091569）",
+      "publisher": "Journal of Clinical Periodontology 2025;52(Suppl 29):58–73；National Library of Medicine",
+      "date": "2025-03-17",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40091569/",
+      "note": "Stødle、Imber、Shanbhag、Salvi、Verket、Stähli；依摘要"
+    },
+    {
+      "title": "Accuracy of Ionizing-Radiation-Based and Non-Ionizing Imaging Assessments for the Diagnosis of Periodontitis: Systematic Review and Meta-Analysis（PubMed 39939533）",
+      "publisher": "Journal of Clinical Periodontology 2025;52(Suppl 29):74–124；National Library of Medicine",
+      "date": "2025-02-12",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39939533/",
+      "note": "Discepoli、De Rubertis、Wasielewski、Troiano、Carra；依摘要"
+    },
+    {
+      "title": "Host Markers of Periodontal Diseases: Meta-Analysis of Diagnostic Accuracy Studies（PubMed 40251882）",
+      "publisher": "Journal of Clinical Periodontology 2025;52(Suppl 29):155–181；National Library of Medicine",
+      "date": "2025-04-19",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40251882/",
+      "note": "Rakic、Calciolari、Grant、Radovanovic、Bostanci、Preshaw；依摘要"
+    },
+    {
+      "title": "File:Periodontal probe 01.jpg",
+      "publisher": "Wikimedia Commons",
+      "date": "",
+      "url": "https://commons.wikimedia.org/wiki/File:Periodontal_probe_01.jpg",
+      "note": "頭圖；AfroBrazilian，CC BY-SA 3.0；Commons 未標拍攝日期"
+    }
+  ]
+}
