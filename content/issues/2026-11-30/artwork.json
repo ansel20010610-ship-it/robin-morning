@@ -1,0 +1,330 @@
+{
+  "column": "artwork",
+  "date": "2026-11-30",
+  "title": "蒙娜麗莎估了 1 億美元，金氏紀錄說保險沒簽",
+  "dek": "1962 年它借去美國展覽，估了 1 億美元的保險價值，至今是繪畫最高的一筆。金氏紀錄說保險最後沒買：最嚴密的保全措施比保費便宜。",
+  "brief": "1962 年《蒙娜麗莎》借去美國展覽，估了一個保險價值：1 億美元，金氏世界紀錄說這是繪畫最高的一筆。金氏也說保險最後沒簽，因為最嚴密的保全比保費便宜。看這幅畫，先找頂端一道木板裂縫、沒有線的嘴角，和本來是藍色的天空。",
+  "topic_key": "artwork:leonardo-mona-lisa",
+  "name_zh": "蒙娜麗莎",
+  "form": "number",
+  "voice": "appraiser",
+  "updated_at": "2026-11-30T02:04:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "hero",
+    "kind": "artwork",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF.jpg/1280px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF.jpg",
+    "src_large": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF.jpg/3840px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF.jpg",
+    "width": 1280,
+    "height": 1874,
+    "alt": "一幅直立的半身肖像。一名黑色長髮、頭上罩著透明薄紗的女子坐著，身體側向畫面左方，臉轉回正面看著觀者，嘴角微微上揚。她穿深色衣服，領口有一圈繡花，左手搭在椅子扶手上，右手疊在左手上。她身後是一道矮欄杆，再後面是一大片山、水和彎曲的小路，天空是灰綠色。整幅畫偏黃褐，畫面布滿細小的裂紋，四邊露出一圈沒有上色的窄邊。",
+    "caption": "李奧納多・達文西，《蒙娜麗莎》（La Joconde），約 1503 年開畫，到 1519 年他去世時仍未完成。油彩、白楊木板，79.4 × 53.4 公分，巴黎羅浮宮藏（INV 779）。這張是法國博物館研究與修復中心（C2RMF）的高解析掃描，連木板四邊沒上色的窄邊都拍進去了。",
+    "credit": "Leonardo da Vinci；C2RMF 高解析掃描（Wikimedia Commons）",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF.jpg",
+    "made": "約 1503–1519"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "《蒙娜麗莎》估過一個保險價值：**1 億美元**。金氏世界紀錄說，已知的畫裡它估得最高。"
+    },
+    {
+      "type": "p",
+      "text": "這筆是替一趟行程估的：1962 年 12 月 14 日到隔年 3 月 12 日，從巴黎借到美國展覽。保險估值，是萬一路上毀了要賠多少。估了，不等於買了。金氏紀錄說保險最後沒簽：最嚴密的保全，花費比保費還低。"
+    },
+    {
+      "type": "p",
+      "text": "先講是哪一幅。畫的人是**李奧納多・達文西**，義大利文藝復興時期的畫家，也是工程師。畫裡的人叫麗莎・格拉迪尼，她嫁給佛羅倫斯一個做絲綢生意的商人，姓喬孔多。「Monna」是義大利文「夫人」的縮寫，所以叫蒙娜麗莎。馬克杯、海報上那張臉，就是她。它現在在巴黎的羅浮宮。"
+    },
+    {
+      "type": "p",
+      "text": "它不是畫在畫布上，是畫在一塊白楊木板上，高 79.4 公分、寬 53.4 公分。羅浮宮說，挑這麼大的板子，是要把她畫成真人大小。1503 年 10 月以前達文西就開畫了，一直帶在身邊，到 1519 年去世還沒畫完。"
+    },
+    {
+      "type": "h",
+      "text": "那 1 億美元，估的是一趟路"
+    },
+    {
+      "type": "p",
+      "text": "這趟路先到華盛頓國家藝廊，展到 1963 年 2 月 3 日，再到紐約大都會博物館，3 月 4 日閉幕。1 月 8 日晚上，甘迺迪總統替它開幕。法國文化部長馬勒侯也在場。甘迺迪一開口，先轉述馬勒侯的話。"
+    },
+    {
+      "type": "quote",
+      "text": "大家談了很多這幅畫離開羅浮宮要冒的風險。風險是真的，只是被說得誇大了。",
+      "original": "There has been talk of the risks this painting took by leaving the Louvre. They are real, though exaggerated.",
+      "cite": "法國文化部長馬勒侯的話，甘迺迪 1963 年 1 月 8 日在華盛頓國家藝廊開幕式致詞時轉述（The American Presidency Project），本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "它為什麼沒有賣價？法國文化部的規定是，法國博物館的收藏不能賣、不能送、不能換，但在條件下可以出借。羅浮宮資料上，它的所有者是法國國家。金氏 2026 年的文章說，它今天沒有保險，因為無可取代，沒辦法定價。"
+    },
+    {
+      "type": "timeline",
+      "title": "這幅畫的幾筆紀錄",
+      "items": [
+        {
+          "when": "1503.10",
+          "label": "已經開畫",
+          "note": "佛羅倫斯市政廳的 Agostino Vespucci 在書頁邊寫下「麗莎・德爾・喬孔多的頭像」。"
+        },
+        {
+          "when": "1518 年",
+          "label": "2,604 里弗",
+          "note": "法王法蘭索瓦一世付給達文西的學生沙萊，里弗是法國舊時的錢。買的是「幾幅」畫，羅浮宮認為《蒙娜麗莎》很可能在其中。"
+        },
+        {
+          "when": "1911.8.21",
+          "label": "被偷",
+          "note": "在羅浮宮做玻璃工的佩魯賈把它帶走，28 個月後在佛羅倫斯想賣給畫商時落網。"
+        },
+        {
+          "when": "1962.12",
+          "label": "1 億美元",
+          "note": "為 12 月 14 日起的赴美行程估的保險價值；金氏紀錄說保全比保費便宜，沒簽。"
+        },
+        {
+          "when": "1963.1.8",
+          "label": "華盛頓開幕",
+          "note": "甘迺迪在國家藝廊致詞，馬勒侯陪同；2 月轉往紐約大都會博物館，3 月 4 日閉幕。"
+        },
+        {
+          "when": "2017.11.15",
+          "label": "對照：4.5 億美元",
+          "note": "達文西的另一幅畫《救世主》在紐約佳士得賣出，至今是史上賣出價最高的畫。"
+        }
+      ],
+      "caption": "法國博物館的收藏依法不能賣、不能送、不能換，所以《蒙娜麗莎》不會有成交價；1962 年那 1 億美元是保險估值，金氏紀錄裡繪畫最高的一筆。"
+    },
+    {
+      "type": "h",
+      "text": "第一處：頂端那條線"
+    },
+    {
+      "type": "p",
+      "text": "這張照片是法國博物館研究與修復中心的高解析掃描，連木板四邊都拍進去了。"
+    },
+    {
+      "type": "p",
+      "text": "從上緣往下找，中間偏左有一條細細的淺色直線。它穿過天空和頭髮，停在她額頭的高度。這是木板的裂縫，羅浮宮量過，**11 公分**。木板怕濕氣，年頭久了微微拱起，也裂了。背面很早就有人用兩個蝴蝶形木榫和幾塊布把它穩住。木板被框著還是一直在動，畫面就裂出一層層細紋，叫龜裂，她臉上那一格一格的就是。"
+    },
+    {
+      "type": "p",
+      "text": "再看最上緣那條灰白、粗糙的窄邊。那裡沒上色，是裸木。作畫時木板外面套著一個工作框，顏料塗到框邊會堆起一道脊，法文叫 barbe，毛邊。羅浮宮拿裸木邊和毛邊證明，這塊板子從沒被裁過。你看到的大小，就是當年的大小。"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.32,
+        0.0,
+        0.18,
+        0.17
+      ],
+      "position": "畫面頂端，中間偏左，從上緣到她的額頭",
+      "caption": "一條細細的淺色直線從木板頂端往下，穿過天空和頭髮，停在額頭的高度：羅浮宮說這是一道 11 公分的木板裂縫。最上緣那條灰白、粗糙的窄邊沒有上色，是裸木邊和作畫時顏料抵著工作框堆出的毛邊——館方拿它證明這塊木板從沒被裁過。"
+    },
+    {
+      "type": "h",
+      "text": "第二處：嘴角和眉毛"
+    },
+    {
+      "type": "p",
+      "text": "看她的嘴。嘴角沒有一條收邊的線，顏色往兩頰的陰影慢慢淡掉。眉毛的位置也只有一片柔和的陰影，看不到一根根的毛。"
+    },
+    {
+      "type": "p",
+      "text": "畫家用很多層幾乎不含顏料的薄油，一層蓋一層，讓亮和暗之間找不到界線。這種畫法叫 **sfumato**，義大利文是「像煙一樣散開」。"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.37,
+        0.19,
+        0.25,
+        0.15
+      ],
+      "position": "畫面上半中央，她的眉眼到嘴",
+      "caption": "嘴角沒有一條收邊的線，往兩頰的陰影慢慢淡掉，這是 sfumato。眉毛的位置只有柔和的陰影，看不到一根根的毛。整張臉布滿一格一格的龜裂。"
+    },
+    {
+      "type": "p",
+      "text": "這裡有一筆對不上的紀錄。瓦薩里是 16 世紀替義大利藝術家寫傳記的人，他 1550 年寫達文西，把她的眉毛寫得一根根分明。"
+    },
+    {
+      "type": "quote",
+      "text": "眉毛畫出了毛從皮肉裡長出來的樣子，有的地方密、有的地方疏，順著毛孔轉彎，自然得不能再自然。",
+      "original": "Le ciglia per avervi fatto il modo del nascere i peli nella carne, dove piú folti e dove piú radi, e girare secondo i pori della carne, non potevano essere piú naturali.",
+      "cite": "瓦薩里，《藝苑名人傳》1550 年初版〈李奧納多傳〉（Bellosi、Rossi 編，Einaudi 1986），本文自譯。羅浮宮指出瓦薩里從沒見過這幅畫"
+    },
+    {
+      "type": "p",
+      "text": "可是羅浮宮說，瓦薩里從沒見過這幅畫。畫 1516 年就跟著達文西到了法國，他寫的是聽去過法國楓丹白露宮的義大利人轉述的。"
+    },
+    {
+      "type": "h",
+      "text": "第三處：綠色的天空"
+    },
+    {
+      "type": "p",
+      "text": "這張圖上的天空是灰綠色，整幅偏黃褐。羅浮宮說，原本的天空是藍的。"
+    },
+    {
+      "type": "p",
+      "text": "問題出在最上面那層透明的保護油，叫凡尼斯，時間久了會氧化變黃。達文西死後，每次修復都再加一層，加到又厚又不均，像一片黃色濾鏡蓋在畫上。藍天變成綠的，下半部也暗了。"
+    },
+    {
+      "type": "p",
+      "text": "羅浮宮說，要看懂她的衣服，可以對照馬德里普拉多博物館那件摹本。它是達文西工作室裡畫的，學者認為和原作是並排畫的。這件叫**普拉多摹本**。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "artwork",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/La_Gioconda_%28copia_del_Museo_del_Prado%29_%28restaurada%29.jpg/1280px-La_Gioconda_%28copia_del_Museo_del_Prado%29_%28restaurada%29.jpg",
+      "width": 1280,
+      "height": 1699,
+      "alt": "和頭圖同一個構圖的女子半身像，但顏色鮮亮得多：天空是藍的，遠山是灰藍色的尖峰，她的袖子是紅橙色，臉和胸口是淡粉色。畫面左右兩邊、欄杆上方各立著一根柱子的下半截。畫面沒有明顯的裂紋，左下角有一行小小的數字。",
+      "caption": "馬德里普拉多博物館的摹本，達文西工作室的學生畫的（推測是沙萊或梅爾齊），學者認為它和羅浮宮那件是並排同時畫成的。它原本蓋著一層後來加上的黑色背景，2012 年初公布的修復已把它清掉大半，露出底下的風景。油彩、胡桃木板，76 × 57 公分。這裡的天空是藍的，左右兩根柱子也看得很清楚。",
+      "credit": "達文西工作室；普拉多博物館影像（Wikimedia Commons）",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:La_Gioconda_(copia_del_Museo_del_Prado)_(restaurada).jpg",
+      "made": "約 1503–1516"
+    },
+    {
+      "type": "p",
+      "text": "摹本的天空是藍的，遠山灰藍，袖子是紅橙色。畫面左右、欄杆上方各立著一根柱子。原作左邊緣、欄杆上方只有一團深色的圓形。拿摹本一對，那是左邊那根柱子的柱腳。羅浮宮說原作欄杆兩端也「看得出兩根小柱子」，框住後面的山水。"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.0,
+        0.5,
+        0.12,
+        0.11
+      ],
+      "position": "畫面左緣中段，欄杆上方",
+      "caption": "左邊緣那團深色的圓形，位置正好是普拉多摹本左邊那根柱子的柱腳。羅浮宮說欄杆兩端「看得出兩根小柱子」，框住後面的山水。"
+    },
+    {
+      "type": "h",
+      "text": "它怎麼變成最有名的畫"
+    },
+    {
+      "type": "p",
+      "text": "1911 年 8 月 21 日早上，它被偷了，26 小時後才有人發現。小偷佩魯賈是在羅浮宮做玻璃的工人，把畫藏在寄宿房間一只木箱的假底裡。28 個月後，他帶著箱子到佛羅倫斯想賣給畫商，畫商馬上報警。畫不在的那段時間，成千上萬的人跑去看那面空牆和牆上四個鐵鉤，作家卡夫卡也去了。羅浮宮說，這次竊案讓它在全世界出了名。"
+    },
+    {
+      "type": "p",
+      "text": "在那之前，已經有畫家照著它學。羅浮宮說，年輕的畫家拉斐爾在佛羅倫斯看過它，拿它當自己畫肖像的範本；16 世紀就有人臨摹，今天知道的摹本超過一百件。當時的肖像很少有人笑。她笑了，可是畫沒告訴你為什麼。館方的說法是，達文西只讓人感到她的情緒，不說原因。"
+    },
+    {
+      "type": "p",
+      "text": "我的判斷是：1 億美元是替那三個月的路估的風險，不是這幅畫的價錢。這幅畫沒有價錢，只有一份狀況紀錄：白楊木板，從沒被裁過，蓋著一層變黃的凡尼斯，頂上裂了 11 公分。"
+    },
+    {
+      "type": "p",
+      "text": "下次看到這張臉，先往上看。那條淺色的線從木板上緣下來，停在她的額頭上。"
+    },
+    {
+      "type": "facts",
+      "title": "作品資料",
+      "items": [
+        [
+          "作品",
+          "《蒙娜麗莎》（La Joconde／Monna Lisa），羅浮宮正式題名《麗莎・格拉迪尼像，法蘭切斯科・德爾・喬孔多之妻》"
+        ],
+        [
+          "作者",
+          "李奧納多・達文西（Leonardo da Vinci，1452–1519），義大利畫家"
+        ],
+        [
+          "年代",
+          "約 1503 年開畫，到 1519 年作者去世時仍未完成"
+        ],
+        [
+          "媒材與尺寸",
+          "油彩、白楊木板，79.4 × 53.4 公分"
+        ],
+        [
+          "保險估值",
+          "1962–63 年為赴美展出估的保險價值 1 億美元，金氏紀錄裡繪畫最高的一筆；金氏紀錄說最後沒有投保"
+        ],
+        [
+          "在哪裡",
+          "巴黎羅浮宮德農館一樓 711 室（國家廳），館藏號 INV 779"
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Portrait de Lisa Gherardini, épouse de Francesco del Giocondo, dit La Joconde ou Monna Lisa（INV 779）",
+      "publisher": "Musée du Louvre, Collections（作品說明 Vincent Delieuvin）",
+      "date": "2021-07",
+      "url": "https://collections.louvre.fr/ark:/53355/cl010062370",
+      "note": "說明文字 2021 年 7 月，紀錄更新 2026-08-11。讀了全部欄位：尺寸 79.4 × 53.4 公分、白楊木、1503–1519、Vespucci 1503 年眉批、1518 年付沙萊 2,604 里弗、11 公分裂縫與背面蝴蝶榫、未裁邊與 barbe、1956 年丟石頭、氧化凡尼斯使藍天變綠、右下風景未完成、兩根小柱子、地平線並無高低差、sfumato、超過一百件摹本、1911 年竊案、1963 與 1974 年出借、展覽日期。"
+    },
+    {
+      "title": "Highest insurance valuation for a painting",
+      "publisher": "Guinness World Records",
+      "date": "2026-11-29",
+      "url": "https://www.guinnessworldrecords.com/world-records/highest-insurance-valuation-for-a-painting",
+      "note": "查閱日期（紀錄頁未標發布日）。1 億美元、1962 年 12 月 14 日、保險未簽因保全比保費便宜。頁上另寫 77 × 53 公分與 1517 年 4,000 金弗羅林，與羅浮宮不同，不採。"
+    },
+    {
+      "title": "Record-breaking works of art that have shaped our world: from da Vinci to Banksy",
+      "publisher": "Guinness World Records（Robert Dimery）",
+      "date": "2026-04-15",
+      "url": "https://www.guinnessworldrecords.com/news/2026/4/record-breaking-works-of-art-that-have-shaped-our-world-from-da-vinci-to-banksy",
+      "note": "1 億美元至今仍是繪畫最高保險估值、今天未投保；《救世主》2017 年 11 月 15 日佳士得 450,312,500 美元。稿中「insured for」與紀錄頁「保險未簽」不一致，採紀錄頁。"
+    },
+    {
+      "title": "National Gallery of Art Past Exhibitions",
+      "publisher": "National Gallery of Art Archives",
+      "date": "2025-03",
+      "url": "https://www.nga.gov/sites/default/files/2025-03/nga-archives-pastexhibitionslist.pdf",
+      "note": "Mona Lisa by Leonardo da Vinci, January 9–February 3, 1963。羅浮宮紀錄寫 1 月 10 日起。"
+    },
+    {
+      "title": "Remarks at the National Gallery of Art Upon Opening the Mona Lisa Exhibition",
+      "publisher": "The American Presidency Project（UC Santa Barbara）",
+      "date": "1963-01-08",
+      "url": "https://www.presidency.ucsb.edu/documents/remarks-the-national-gallery-art-upon-opening-the-mona-lisa-exhibition",
+      "note": "甘迺迪致詞全文；開頭轉述馬勒侯談風險的話、「法國送來的第二位女士」。"
+    },
+    {
+      "title": "Stolen: How the Mona Lisa Became the World's Most Famous Painting",
+      "publisher": "Smithsonian Magazine（James Zug）",
+      "date": "2011-06-15",
+      "url": "https://www.smithsonianmag.com/arts-culture/stolen-how-the-mona-lisa-became-the-worlds-most-famous-painting-16406234/",
+      "note": "1911 年 8 月 21 日星期一失竊、26 小時後才發現、空牆上四個鐵鉤、木箱假底、28 個月後在佛羅倫斯落網。"
+    },
+    {
+      "title": "Earliest copy of Mona Lisa found in Prado",
+      "publisher": "The Art Newspaper（Martin Bailey）",
+      "date": "2012-02-01",
+      "url": "https://www.theartnewspaper.com/2012/02/01/earliest-copy-of-mona-lisa-found-in-prado",
+      "note": "普拉多摹本：工作室同時代版本、可能是沙萊或梅爾齊、黑色背景約 18 世紀中加上、胡桃木、76 × 57 公分。"
+    },
+    {
+      "title": "Le vite de' più eccellenti architetti, pittori, et scultori italiani（1550 年 Torrentino 版，Bellosi、Rossi 編）",
+      "publisher": "Giorgio Vasari；Einaudi 1986／Liber Liber 電子本",
+      "date": "1550",
+      "url": "https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/v/vasari/le_vite_de_piu_eccellenti_architetti_pittori_et_scultori_etc/pdf/le_vit_p.pdf",
+      "note": "〈李奧納多傳〉第 571 頁：畫了四年未完成、眉毛與嘴的描寫、請人奏樂逗她。"
+    },
+    {
+      "title": "Dico des musées（inaliénabilité）",
+      "publisher": "Ministère de la Culture",
+      "date": "2026-11-29",
+      "url": "https://www.culture.gouv.fr/thematiques/musees/Les-musees-en-France/les-musees-de-france/dico-des-musees",
+      "note": "查閱日期。法國博物館收藏不可轉讓：不能賣、不能送、不能換，可在條件下出借。"
+    }
+  ]
+}
