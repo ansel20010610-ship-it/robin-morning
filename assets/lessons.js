@@ -1,40 +1,38 @@
 // 每日一課 (the owner 2026-11-28 「我想在遊戲桌加入每日西洋棋教學從入門到大師」; his picks the same day: 乙 讀一段＋走一題, 照自己的進度, 一年 365 課 —
 // 入門 40、初級 80、中級 100、高級 85、大師 60). Each lesson: a short reading, a position (FEN), and the move(s) to find, judged on the phone by games.js.
-// `mate: 1` takes any move that mates; `line` is the moves to find with the other side's replies between them (UCI). Every lesson is checked by
-// scripts/check_lessons.js (legal, the answer works, nothing else does).
+// `mate: 1` takes any move that mates; `line` is the moves to find with the other side's replies between them (UCI), and on your move any move that
+// mates at once is taken too (Lichess takes another mate as well). scripts/check_lessons.js checks every lesson (legal, the answer works, the words are
+// there); that a line's moves are the only good ones it does not check — that comes from the Lichess puzzle database the real games are taken from.
 // Written like a teacher talking to you (the owner's pick 2026-11-28: 甲 老師口吻).
+// The lessons themselves are in assets/lessons-01.js … lessons-37.js, ten to a file (1–10, 11–20, …, 361–365), each `export default [lesson, …]` with
+// n, title, motif?, id? (the lesson's own puzzle, when it is a Lichess one), fen, mate or line, goal, practice: [2], review: [4] (複習舊招),
+// exam: [2–4] (段考 only, none of them a practice or a review one — the owner's pick 2026-11-29 「甲 段考另挑題」), say: { text, hint, tip, done }
+// (text: paragraphs, the first about the idea, the rest about the lesson's own position — only the first is shown under the other puzzles).
+// Half a megabyte in all, so they are not loaded with the app (this file and games.js are): a file is fetched when the sheet first needs one of its
+// lessons. Only lessons 1…WRITTEN are opened, so lessons can go out as they are written.
+// `motif` names the idea for 對局裡提醒 (games.js MOTIFS); HINT repeats [n, title, motif] for every lesson that has one, so the hint in a game reads no lesson file.
 export const STAGES = [["入門", 40], ["初級", 80], ["中級", 100], ["高級", 85], ["大師", 60]];
-export const LESSONS = [
-  {
-    n: 1, title: "底線將死", fen: "7k/8/6K1/8/8/8/8/R7 w - - 0 1", mate: 1, goal: "一步將死",
-    practice: [{ id: "trvyY", fen: "2b3k1/p1b2ppp/8/8/2N3P1/7K/PP6/3rR3 w - - 0 1", mate: 1 }, { id: "Ya6cB", fen: "6k1/R3b1pp/2Q1p3/2p2p2/2P2P2/3P4/P5PP/1r3N1K b - - 0 1", mate: 1 }],
-    say: {
-      text: ["車（也叫城堡）只走直線，可是一走就能走到底。今天先看它最拿手的一招。", "你看黑王縮在角落，g7、h7 兩格都被你的王看住了。這時只要把車送上最後一排，從旁邊照過去，它就沒地方躲。"],
-      hint: "車要上最後一排，從哪一格上去？",
-      tip: "讓車走上對方王的那一排，再看它還有沒有格子逃。",
-      done: "對！這就是底線將死。反過來，你自己的王也要留一格透氣的地方，免得被人這樣將死。",
-    },
-  },
-  {
-    n: 2, title: "親吻將死", fen: "r6k/2Q5/6K1/8/8/8/8/8 w - - 0 1", mate: 1, goal: "一步將死",
-    practice: [{ id: "ITaBk", fen: "r3r1k1/5pp1/4b2p/1qb2N2/p1p1PpP1/P1QpP2P/1P4B1/1R2R1K1 w - - 0 1", mate: 1 }, { id: "560NY", fen: "1r2r1k1/Q1pbqppp/1n6/3N4/8/1PB3P1/P1P1PPBP/3RK2R b K - 0 1", mate: 1 }],
-    say: {
-      text: ["后是最強的子，可是它一個人將不死王，得有人撐腰。", "這次黑車守著最後一排，上一課那招行不通了。試試讓后直接走到黑王身邊、貼著它。黑王想吃后？后旁邊站著你的王，吃了就是自己走進被將的格子。"],
-      hint: "找一格緊貼黑王、又有你的王保護的格子。",
-      tip: "找一格貼著對方的王、又有自己人保護的格子，讓后走過去。",
-      done: "對！后有人撐腰，就能貼上去將死，這叫親吻將死。",
-    },
-  },
-  {
-    n: 3, title: "馬的雙擊", fen: "r3k3/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1", line: ["d5c7", "e8e7", "c7a8"], goal: "用馬一跳打兩個，再把車吃掉",
-    practice: [{ id: "0fIB2", fen: "2r3k1/p5p1/2p3N1/2Pp4/1n4Pp/5P1P/1PP2B2/5K2 w - - 0 1", line: ["g6e7", "g8f7", "e7c8"] }, { id: "NrKRf", fen: "5rk1/p5pp/2R5/8/5n2/1Pp5/P5PP/2R3K1 b - - 0 1", line: ["f4e2", "g1h1", "e2c1"] }],
-    say: {
-      text: ["馬走「日」字，還能跳過中間的子。它最可怕的地方，是一跳能同時打到兩個目標。", "這一課找一步：馬跳過去將軍，同時瞄準黑車。黑王只能先逃，車就保不住了。"],
-      hint: "哪一格離 e8 和 a8 都剛好是一個「日」字？",
-      tip: "找一格，讓馬同時打到對方的王和車。",
-      done: "對！一跳兩得，這就是雙擊。將軍的雙擊最狠，因為對方一定得先顧王。",
-    },
-  },
-];
 export const TOTAL = STAGES.reduce((s, [, n]) => s + n, 0);
+export const WRITTEN = 10;
+export const HINT = [[1, "底線將死", "backrank"], [2, "親吻將死", "kiss"], [3, "馬的雙擊", "forkN"], [5, "后來將死", "mateQ"], [6, "車來將死", "mateR"], [7, "馬來將死", "mateN"], [8, "象來將死", "mateB"], [9, "兵的雙擊", "forkP"], [10, "后的雙擊", "forkQ"]];
 export function stageOf(n) { let k = n; for (const [name, len] of STAGES) { if (k <= len) return [name, k, len]; k -= len; } return STAGES.at(-1); }
+export const chunkOf = (n) => Math.ceil(n / 10);
+const SHELF = new Map(); // lesson number → lesson, from the files fetched so far
+const ASKED = new Map(); // file number → its fetch; dropped when it fails, so the next open asks again
+let fails = 0; // a browser keeps a failed module fetch for that URL: a new try asks with ?r=
+export const lessonOf = (n) => SHELF.get(n) || null;
+// The files holding lessons ns (those written); resolves once all are in, rejects if one could not be fetched.
+export function loadLessons(ns) {
+  const files = [...new Set(ns.filter((n) => Number.isInteger(n) && n >= 1 && n <= WRITTEN).map(chunkOf))];
+  return Promise.all(files.map((c) => {
+    if (!ASKED.has(c)) {
+      // next to this file and with its ?v= (scripts/version_shell.py), so a deploy that changes a lesson file is fetched anew
+      const u = new URL(`./lessons-${String(c).padStart(2, "0")}.js`, import.meta.url);
+      u.search = new URL(import.meta.url).search; if (fails) u.searchParams.set("r", fails);
+      const got = import(u.href).then((m) => { if (!Array.isArray(m.default)) throw new Error(`lessons-${c}: no list`); for (const k of m.default) SHELF.set(k.n, k); });
+      got.catch(() => { ASKED.delete(c); fails++; });
+      ASKED.set(c, got);
+    }
+    return ASKED.get(c);
+  })).then(() => {});
+}

@@ -3795,6 +3795,7 @@ html.room-in, html.room-in body { overflow-x: clip; } /* both: with the root's o
 .gm-word { margin: 12px 0 10px; color: #f1e4c4; font: 15px "Noto Serif TC", serif; display: flex; justify-content: space-between; }
 .gm-rec { opacity: .75; font-size: 13px; }
 .gm-acts { display: flex; gap: 10px; justify-content: center; }
+.gm-hint { margin: -4px 0 10px; padding: 6px 10px; border-left: 3px solid #bf9a52; background: rgba(191,154,82,.16); color: #f1e4c4; font: 14px/1.6 "Noto Serif TC", serif; } /* 對局裡提醒 */
 .gm-barca { transform: rotate(.8deg); }
 .gm-score { display: flex; align-items: flex-end; justify-content: center; gap: 10px; margin-bottom: 12px; }
 .gm-side { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 104px; }

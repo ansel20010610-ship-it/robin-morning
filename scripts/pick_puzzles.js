@@ -50,11 +50,11 @@ for (const line of lines(file)) {
       const mv = moves.split(" "); let P = E.fromFen(fen);
       const first = E.legal(P).find((x) => E.uci(x) === mv[0].slice(0, 4)); if (!first) continue;
       P = E.play(P, first); const sol = mv.slice(1).map((u) => u.slice(0, 4));
-      // the line must replay legally with this engine (no en passant, promotion only to a queen)
+      // the line must replay legally with this engine (promotion only to a queen)
       let Q = P, ok = true; for (const u of mv.slice(1)) { if (u.length > 4 && u[4] !== "q") { ok = false; break; } const m = E.legal(Q).find((x) => E.uci(x) === u.slice(0, 4)); if (!m) { ok = false; break; } Q = E.play(Q, m); }
       if (!ok || !w.test(P, sol)) continue;
       const rows8 = []; for (let y = 0; y < 8; y++) { let s = "", e = 0; for (let x = 0; x < 8; x++) { const p = P.b[y * 8 + x]; if (p === ".") e++; else { if (e) s += e; e = 0; s += p; } } if (e) s += e; rows8.push(s); }
-      found[n].push({ id, rating: r, pop: Number(pop), plays: Number(plays), fen: `${rows8.join("/")} ${P.turn} ${P.castle || "-"} - 0 1`, sol, url });
+      found[n].push({ id, rating: r, pop: Number(pop), plays: Number(plays), fen: `${rows8.join("/")} ${P.turn} ${P.castle || "-"} ${P.ep >= 0 ? E.sqName(P.ep) : "-"} 0 1`, sol, url });
     } catch { /* a row this engine cannot read is skipped */ }
   }
   if (want.every((n) => found[n].length >= 3000)) break;

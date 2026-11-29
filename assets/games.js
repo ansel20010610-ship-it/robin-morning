@@ -4,7 +4,7 @@
 // three levels, worked out here on the phone (no API, no Worker). Everything is kept on this phone (localStorage).
 import { store, twNow } from "./util.js";
 import { fetchMarket } from "./market.js";
-import { LESSONS, TOTAL, stageOf } from "./lessons.js";
+import { TOTAL, WRITTEN, HINT, stageOf, chunkOf, lessonOf, loadLessons } from "./lessons.js";
 
 const DAY = 864e5;
 const iso = (t) => new Date(t).toISOString().slice(0, 10);
@@ -411,14 +411,66 @@ function standHtml() {
   const who = (v) => (Math.abs(v) < 30 ? "均勢" : v > 0 ? "你優" : "電腦優");
   return `<div class="ge-vbar" role="img" aria-label="勢力 ${pawns(mineV)}，${who(mineV)}"><i class="ge-fill ${G.you}" style="height:${part(mineV).toFixed(1)}%"></i><b class="ge-num ${mineV >= 0 ? "lo" : "hi"}">${pawns(mineV).replace(/[+−]/, "")}</b></div>`;
 }
+// 對局裡提醒 (the owner 2026-11-28 「對局裡提醒（可開關）」, his pick 2026-11-29: 甲 走之前提醒): on your move, when the position holds a move that a
+// lesson you have learned teaches (lessons.js HINT), one line under the board names the lesson — never the move. The 提醒 button turns it off and on
+// (rm.games.hint, on at first). Each motif tells, for a legal move m from P to n, whether m is that idea (scripts/check_lessons.js runs them on the lessons).
+const mates = (n) => (n.mate ??= inCheck(n) && !legal(n).length); // kept on the position: several motifs ask about the same one
+const WORTH = { p: 1, n: 3, b: 3, r: 5, q: 9 };
+function hits(b, s) { // the squares the man on s attacks, each line up to the first man on it
+  const p = b[s], t = p.toLowerCase(), [f, r] = fr(s), on = (x, y) => x >= 0 && y >= 0 && x < 8 && y < 8, out = [];
+  if (t === "p") { const y = r + (white(p) ? -1 : 1); for (const x of [f - 1, f + 1]) if (on(x, y)) out.push(y * 8 + x); }
+  else if (t === "n" || t === "k") { for (const [dx, dy] of t === "n" ? KN : KG) if (on(f + dx, r + dy)) out.push((r + dy) * 8 + f + dx); }
+  else for (const [dx, dy] of t === "r" ? ROOK : t === "b" ? BISHOP : KG) for (let k = 1; on(f + dx * k, r + dy * k); k++) { const q = (r + dy * k) * 8 + f + dx * k; out.push(q); if (b[q] !== ".") break; }
+  return out;
+}
+// 雙擊: the man moved to m[1] hits two targets there — the other king (a check) or a man worth more than itself — and stands where it is not simply
+// taken: unattacked, or for a pawn guarded by its own side. The king, the queen and the rook also count a man left unguarded: the king can take
+// nothing else, nothing outworths the queen, and the one man that outworths a rook, the queen, would hit it back. That man must be worth 3 or more —
+// an unguarded pawn is no target (with pawns counted, forkQ was found in one position in seven of the phone playing itself, 2026-11-29). For the
+// knight a check it uncovers counts as the king, as the first forkN had it.
+const fork = (t) => (P, m, n) => {
+  if (P.b[m[0]].toLowerCase() !== t || n.b[m[1]].toLowerCase() !== t) return false;
+  if (attacked(n.b, m[1], n.turn) && !(t === "p" && attacked(n.b, m[1], P.turn))) return false;
+  const hs = hits(n.b, m[1]);
+  let k = t === "n" && !hs.includes(kingAt(n.b, n.turn)) && inCheck(n) ? 1 : 0;
+  for (const s of hs) {
+    const q = n.b[s], u = q.toLowerCase();
+    if (sideOf(q) === n.turn && (u === "k" || WORTH[u] > WORTH[t] || ("rqk".includes(t) && WORTH[u] >= 3 && !attacked(n.b, s, n.turn))) && ++k >= 2) return true;
+  }
+  return false;
+};
+const mateBy = (t) => (P, m, n) => P.b[m[0]].toLowerCase() === t && mates(n);
+const MOTIFS = {
+  backrank: (P, m, n) => "rq".includes(P.b[m[0]].toLowerCase()) && [0, 7].includes(m[1] >> 3) && (m[1] >> 3) === (kingAt(n.b, n.turn) >> 3) && mates(n),
+  kiss: (P, m, n) => { const k = kingAt(n.b, n.turn); return P.b[m[0]].toLowerCase() === "q" && Math.max(Math.abs((m[1] & 7) - (k & 7)), Math.abs((m[1] >> 3) - (k >> 3))) === 1 && mates(n); },
+  mateQ: mateBy("q"), mateR: mateBy("r"), mateN: mateBy("n"), mateB: mateBy("b"), mateP: mateBy("p"),
+  smother: (P, m, n) => { // 悶殺: a knight mates a king boxed in by its own men
+    if (P.b[m[0]].toLowerCase() !== "n" || !mates(n)) return false;
+    const [f, r] = fr(kingAt(n.b, n.turn));
+    return KG.every(([dx, dy]) => { const x = f + dx, y = r + dy; return x < 0 || y < 0 || x > 7 || y > 7 || sideOf(n.b[y * 8 + x]) === n.turn; });
+  },
+  forkP: fork("p"), forkN: fork("n"), forkB: fork("b"), forkR: fork("r"), forkQ: fork("q"), forkK: fork("k"),
+};
+function hintOf() {
+  if (!store.get("games.hint", true) || G.over || G.busy || compTurn()) return "";
+  const done = lessonRecord().done, tried = new Set();
+  let P, ms, ns;
+  for (const [n, title, motif] of [...HINT].sort((a, b) => a[0] - b[0])) { // each idea looked for once, named by the first lesson of it you learned
+    const f = done[n] && !tried.has(motif) && MOTIFS[motif]; if (!f) continue;
+    tried.add(motif);
+    if (!P) { P = replay(G.moves); ms = legal(P); ns = ms.map((m) => play(P, m)); }
+    if (ms.some((m, j) => f(P, m, ns[j]))) return `這裡用得上第 ${n} 課「${title}」。`;
+  }
+  return "";
+}
 function goHtml() {
-  const op = openingOf(G.moves);
+  const op = openingOf(G.moves), hint = hintOf(), on = store.get("games.hint", true);
   return `<div class="gm-go gc">
     <div class="gm-levels" role="group" aria-label="難度">${LEVELS.map(([k, n]) => `<button type="button" data-level="${k}" aria-pressed="${G.level === k}">${n}</button>`).join("")}</div>
     <p class="ge-open">${op ? `<span>開局</span>${op}` : `<span>開局</span>—`}</p>
     ${takenHtml(G.you === "w" ? "b" : "w")}<div class="ge-row">${standHtml()}<div class="gm-bwrap">${boardSvg()}</div></div>${takenHtml(G.you)}
-    <p class="gm-word">${wordOf()}</p>
-    <div class="gm-acts"><button type="button" data-act="undo"${!mine() || G.busy ? " disabled" : ""}>悔棋</button><button type="button" data-act="new">新的一局</button></div>
+    <p class="gm-word">${wordOf()}</p>${hint ? `<p class="gm-hint">${hint}</p>` : ""}
+    <div class="gm-acts"><button type="button" data-act="undo"${!mine() || G.busy ? " disabled" : ""}>悔棋</button><button type="button" data-act="new">新的一局</button><button type="button" data-act="hint" aria-pressed="${on}">提醒${on ? "開" : "關"}</button></div>
   </div>`;
 }
 const save = () => store.set("games.chess", { level: G.level, moves: G.moves, over: G.over, you: G.you });
@@ -445,6 +497,7 @@ function wireGo(root) {
   };
   box.querySelector(".gm-acts").onclick = (ev) => {
     const a = ev.target.closest("[data-act]")?.dataset.act; if (!a || G.busy) return;
+    if (a === "hint") { store.set("games.hint", !store.get("games.hint", true)); redraw(); return; }
     if (a === "new") G = fresh(G.level);
     else if (a === "undo") { const n = mine() - 1; while (G.moves.length && (mine() > n || compTurn())) G.moves.pop(); G.over = null; } // back to just before your last move
     SEL = -1; save(); redraw(); compMove(root);
@@ -473,85 +526,242 @@ function wireGo(root) {
 const sqName = (s) => "abcdefgh"[s & 7] + (8 - (s >> 3));
 const uci = (m) => sqName(m[0]) + sqName(m[1]);
 function fromFen(fen) {
-  const [rows, turn, castle] = fen.split(" "), b = [];
+  const [rows, turn, castle, ep] = fen.split(" "), b = [];
   for (const ch of rows.replace(/\//g, "")) /\d/.test(ch) ? b.push(...".".repeat(Number(ch))) : b.push(ch);
-  const P = { b, turn, castle: castle === "-" ? "" : castle, ep: -1, half: 0 }; P.seen = [keyOf(P)];
+  const P = { b, turn, castle: castle === "-" ? "" : castle, ep: ep && ep !== "-" ? uciSq(ep) : -1, half: 0 }; P.seen = [keyOf(P)];
   return P;
 }
-export const LESSON_ENGINE = { fromFen, legal, play, inCheck, uci, sqName }; // for scripts/check_lessons.js and scripts/pick_puzzles.js
-// Not open yet (the owner 2026-11-28 15:3x 「明天做完再放第一課」, then 「分頁留著、只把內容換成『明天開課』」): the tab stays and says only that.
-// When it opens it starts from lesson 1 — what was done on the phone before that does not count.
-const LESSON_OPEN = false;
-const lessonOf = (n) => LESSONS.find((x) => x.n === n);
+export const LESSON_ENGINE = { fromFen, legal, play, inCheck, uci, sqName, MOTIFS }; // for scripts/check_lessons.js and scripts/pick_puzzles.js
+// Open since the owner said 「上線」 (while closed, from 2026-11-28 15:3x 「明天做完再放第一課」, the tab said only 「明天開課」).
+// When it opens it starts from lesson 1 — what was done on the phone before that does not count: the record is kept under a new name (the old
+// rm.games.lesson is neither read nor removed; the owner 11-28: 開課從第 1 課重來).
+const LESSON_OPEN = true;
+const LKEY = "games.lessons";
 const puzzleOf = (n, i) => { const k = lessonOf(n); return i ? k.practice[i - 1] : k; }; // 0 = the lesson's own, 1–2 = from real games
 const PER = 3;
 // Kept on the phone: { n: today's lesson, got: { n: [i found by yourself] }, peek: { n: [i looked at] }, done: { n: { on: date } }, again: [[n, i, day looked]] }.
 // A puzzle in `again` comes back on any day after the day it was looked at, before that day's lesson; looked at once more, it moves on a day.
-function lessonState() {
-  const st = { n: 1, got: {}, peek: {}, done: {}, again: [], ...store.get("games.lesson", {}) }, d = st.done[st.n];
-  if (d && d.on < twNow().date && st.n < TOTAL && lessonOf(st.n + 1)) { st.n++; store.set("games.lesson", st); }
+// The record is read through lessonRecord, which puts it back in that shape (a field of the wrong kind emptied, an entry that does not fit dropped),
+// so a record gone wrong cannot stop the sheet, nor the hint in a game that reads it.
+const isDay = (v) => typeof v === "string" && /^\d{4}-\d\d-\d\d$/.test(v);
+const objOf = (x) => (x && typeof x === "object" && !Array.isArray(x) ? x : {});
+const keyed = (o, ok) => Object.fromEntries(Object.entries(objOf(o)).filter(([k, v]) => /^\d+$/.test(k) && ok(v)));
+function lessonRecord() {
+  const st = { ...objOf(store.get(LKEY, {})) }, idx = (v) => Array.isArray(v) && v.every((i) => Number.isInteger(i) && i >= 0 && i < PER);
+  st.got = keyed(st.got, idx); st.peek = keyed(st.peek, idx); st.done = keyed(st.done, (v) => isDay(v?.on)); st.passed = keyed(st.passed, isDay);
+  st.rev = keyed(st.rev, (v) => Number.isInteger(v?.step) && v.step >= 0 && isDay(v.due) && Number.isInteger(v.seen ?? 0));
+  st.again = (Array.isArray(st.again) ? st.again : []).filter((a) => Array.isArray(a) && Number.isInteger(a[0]) && a[0] >= 1 && a[0] <= WRITTEN && Number.isInteger(a[1]) && a[1] >= 0 && a[1] < PER && isDay(a[2])); // a lesson not opened has no puzzle to bring back
+  const ex = st.exam;
+  if (ex !== undefined && !(Number.isInteger(ex?.seg) && Array.isArray(ex.q) && ex.q.length && ex.q.every((x) => Array.isArray(x) && Number.isInteger(x[0]) && Number.isInteger(x[1]))
+    && isDay(ex.on) && [ex.tries, ex.at, ex.ok].every((v) => Number.isInteger(v) && v >= 0) && ex.at <= ex.q.length && Array.isArray(ex.miss))) delete st.exam;
+  if (!(Number.isInteger(st.n) && st.n >= 1 && st.n <= WRITTEN)) { // the first lesson not yet learned
+    let n = 1; while (n < WRITTEN && st.done[n]) n++;
+    st.n = n;
+  }
   return st;
 }
+function lessonState() {
+  const st = lessonRecord(), d = st.done[st.n];
+  if (d && d.on < twNow().date && st.n < TOTAL && st.n + 1 <= WRITTEN && (!examAt(st.n) || st.passed?.[segOf(st.n)] < twNow().date)) { st.n++; store.set(LKEY, st); }
+  return st;
+}
+// 段考 (the owner 2026-11-28 「段考」; his picks 2026-11-29: every 10 lessons, 9 of 10 to pass): the day after the tenth lesson of a stretch is
+// learned, ten real games mixed from that stretch's lessons (lessons.js exam: each lesson's own games for it, none of them a practice or a 複習 one —
+// the owner's pick 2026-11-29 「甲 段考另挑題」), one after another, no hints. Nine found by yourself, with no wrong move on the way, and the next lesson
+// opens the day after; fewer, and the next day brings ten more. The last stretch is 361–365, examined after lesson 365. Kept in the same record:
+// exam: { seg, on (the day set; once the ten are done, the day they were finished — a 段考 done over two days is set again the day after the second),
+// tries, q: [[n, ei]] (ei: the place in that lesson's exam), at, ok, miss: [k] }, passed: { seg: date }.
+const SEG = 10, PASS = 9, EXAM_N = 10;
+const examAt = (n) => n % SEG === 0 || n === TOTAL, segOf = (n) => Math.ceil(n / SEG);
+const segLessons = (n) => Array.from({ length: n - (segOf(n) - 1) * SEG }, (_, j) => (segOf(n) - 1) * SEG + 1 + j); // the stretch up to lesson n
+function examOf(st) {
+  const today = twNow().date, seg = segOf(st.n), d = st.done[st.n];
+  if (!examAt(st.n) || !d || d.on >= today || (st.passed?.[seg] && st.passed[seg] < today)) return null; // passed today: the result stays on the sheet
+  let ex = st.exam?.seg === seg && st.exam.q.every(([n, i]) => lessonOf(n)?.exam?.[i]) ? st.exam : null; // a set naming a game no lesson has is set again
+  if (!ex || (ex.at >= ex.q.length && ex.ok < PASS && ex.on < today)) { // a fresh ten: the first try, or the day after the one that fell short was finished
+    const tries = ex ? ex.tries + 1 : 0, ks = segLessons(st.n).map(lessonOf).filter((k) => k?.exam?.length);
+    if (!ks.length) return null; // a stretch with no games to set: no exam
+    const per = Math.ceil(EXAM_N / ks.length); // games set from each lesson: try t takes exam[t·per + j], so a try further on moves past the last (five lessons: two each)
+    const q = Array.from({ length: EXAM_N }, (_, j) => { const k = ks[j % ks.length]; return [k.n, (tries * per + Math.floor(j / ks.length)) % k.exam.length]; });
+    let h = [...today].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7); // mixed the same way all day
+    for (let i = q.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = h % (i + 1); [q[i], q[j]] = [q[j], q[i]]; }
+    ex = st.exam = { seg, on: today, tries, q, at: 0, ok: 0, miss: [] }; store.set(LKEY, st);
+  }
+  return ex;
+}
 const dueAgain = (st) => st.again.find(([, , on]) => on < twNow().date);
-let L = null; // the puzzle on the sheet: { n, i, again, moves, sel, last, say, kind, busy }
+// 複習舊招 (the owner the same day): a learned lesson comes back 3, 7, 21 and 60 days after the day it was learned (his pick 2026-11-29: 「甲 從學會那天算」;
+// a day already gone, for a reader who came late, is tomorrow), each time in a real game not seen before while there are some (lessons.js review). All
+// that are due come after the day's lesson, one after another, the longest due first (his pick the same day: 「甲 到期的全出」). A wrong move or a look
+// at the answer brings it back the next day and one step back. Kept in the same record: rev: { n: { step, due, seen } }.
+const GAPS = [3, 7, 21, 60];
+const addDays = (d, k) => iso(Date.parse(`${d}T00:00:00Z`) + k * DAY);
+const daysTo = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / DAY);
+function dueReview(st) {
+  const today = twNow().date;
+  const due = Object.entries(st.rev).filter(([n, r]) => r.due <= today && lessonOf(Number(n))?.review?.length).sort((a, b) => a[1].due.localeCompare(b[1].due))[0];
+  return due ? Number(due[0]) : null;
+}
+let SCORED = ""; // the day the 段考 result was read and 複習 asked for after it: till then the result comes before any 複習 due
+let L = null; // the puzzle on the sheet: { n, i, again, moves, sel, last, say, kind, busy, on: the day it was picked }
+// The day's order: 再考 → 段考 → the new lesson → every 複習 due → the end of the day (the lesson learned, or the 段考 result).
 function pickTask(st) {
   const a = dueAgain(st); if (a) return { n: a[0], i: a[1], again: true, kind: "" };
-  if (st.done[st.n]) return { n: st.n, i: 0, again: false, kind: "learned" };
-  const got = [...(st.got[st.n] || []), ...(st.peek[st.n] || [])];
-  return { n: st.n, i: [0, 1, 2].find((i) => !got.includes(i)), again: false, kind: "" };
+  const ex = examOf(st); if (ex && ex.at < ex.q.length) return { n: ex.q[ex.at][0], ri: ex.q[ex.at][1], ex: true, again: false, kind: "" };
+  if (!st.done[st.n] && lessonOf(st.n)) { const got = [...(st.got[st.n] || []), ...(st.peek[st.n] || [])]; return { n: st.n, i: [0, 1, 2].find((i) => !got.includes(i)) ?? 0, again: false, kind: "" }; } // all three marked but not learned (a record gone wrong): the first again, which learns it
+  const r = dueReview(st);
+  if (ex && (!r || SCORED !== twNow().date)) return { n: st.n, ex: true, kind: "examdone" }; // the result first (passed or not); its button leads on to the 複習 due
+  if (r) { const k = lessonOf(r), seen = st.rev[r].seen || 0; return { n: r, i: 0, rev: true, ri: seen % k.review.length, unseen: seen < k.review.length, again: false, kind: "" }; }
+  return { n: st.n, i: 0, again: false, kind: st.n === TOTAL && st.done[TOTAL] && st.passed?.[segOf(TOTAL)] ? "alldone" : "learned" }; // after the last 段考 only 複習 is left
 }
-const lessonPos = () => { const k = puzzleOf(L.n, L.i); let P = fromFen(k.fen); for (const u of L.moves) P = play(P, legal(P).find((m) => uci(m) === u)); return P; };
-const moveWord = (P, m) => `${NAME[P.b[m[0]].toLowerCase()]}走到 ${sqName(m[1])}`;
+// The lessons the sheet may show today: today's, those to be tried again, the 複習 due, the stretch a 段考 is set from. Their files are fetched
+// (lessons.js loadLessons) before the sheet is drawn. SHELVED holds the files fetched, so a file lacking a lesson is not fetched on and on.
+const SHELVED = new Set();
+function neededOf(st) {
+  const today = twNow().date, ns = [st.n, ...st.again.map(([n]) => n)];
+  for (const [n, r] of Object.entries(st.rev || {})) if (r?.due <= today) ns.push(Number(n));
+  if (examAt(st.n)) { ns.push(...segLessons(st.n)); if (st.exam?.seg === segOf(st.n)) ns.push(...st.exam.q.map(([n]) => n)); }
+  return [...new Set(ns)].filter((n) => Number.isInteger(n) && n >= 1 && n <= WRITTEN);
+}
+let FETCH = null; // the fetch under way; it resolves false when it failed, and is dropped either way, so the next open tries again
+const FIN = `${TOTAL} 課全部學完了。往後每一盤棋，都是你自己的課。`;
+const sheetOf = (word, wait) => `<div class="gm-slip gl-lesson" role="group" aria-label="今日一課"${wait ? ' data-wait="1"' : ""}><p class="gm-head">今日一課</p><p class="gl-wait">${word}</p></div>`;
+const curQ = () => (L.ex ? lessonOf(L.n).exam[L.ri] : L.rev ? lessonOf(L.n).review[L.ri] : puzzleOf(L.n, L.i));
+const lessonPos = () => { const k = curQ(); let P = fromFen(k.fen); for (const u of L.moves) P = play(P, legal(P).find((m) => uci(m) === u)); return P; };
+function moveWord(P, m) { // a move in words: 車走到 e5, 車吃掉 e5 的兵, 兵吃過路兵，落在 e6, 王車易位, and ，升變成后 after a pawn reaching the last row
+  const t = P.b[m[0]].toLowerCase(), q = P.b[m[1]], to = sqName(m[1]);
+  if (t === "k" && Math.abs(m[1] - m[0]) === 2) return "王車易位";
+  const w = t === "p" && m[1] === P.ep && q === "." ? `兵吃過路兵，落在 ${to}` : q !== "." ? `${NAME[t]}吃掉 ${to} 的${NAME[q.toLowerCase()]}` : `${NAME[t]}走到 ${to}`;
+  return t === "p" && (m[1] < 8 || m[1] > 55) ? `${w}，升變成${NAME[(m[2] || "q").toLowerCase()]}` : w;
+}
 const goalOf = (q) => q.goal || (q.mate ? "一步將死" : "找出那一招");
-function dots(st, n) { const got = st.got[n] || [], peek = st.peek[n] || []; return [0, 1, 2].map((i) => `<i class="${got.includes(i) ? "on" : peek.includes(i) ? "peek" : ""}${!L.again && L.n === n && L.i === i && !["solved", "learned"].includes(L.kind) ? " now" : ""}"></i>`).join(""); }
+function dots(st, n) { const got = st.got[n] || [], peek = st.peek[n] || []; return [0, 1, 2].map((i) => `<i class="${got.includes(i) ? "on" : peek.includes(i) ? "peek" : ""}${!L.again && !L.rev && L.n === n && L.i === i && !["solved", "learned"].includes(L.kind) ? " now" : ""}"></i>`).join(""); }
 function lessonHtml() {
-  if (!LESSON_OPEN) return `<div class="gm-slip gl-lesson" role="group" aria-label="今日一課"><p class="gm-head">今日一課</p><p class="gl-wait">明天開課</p></div>`;
-  const st = lessonState(), k = lessonOf(st.n);
+  if (!LESSON_OPEN) return sheetOf("明天開課");
+  const st = lessonState(), need = neededOf(st);
+  if (!need.every((n) => SHELVED.has(chunkOf(n)))) { // the lesson book is opened first (wireLesson draws the sheet once it is in, or could not be)
+    FETCH ||= loadLessons(need).then(() => { need.forEach((n) => SHELVED.add(chunkOf(n))); FETCH = null; return true; }, () => { FETCH = null; return false; });
+    return sheetOf("翻開課本……", true);
+  }
+  const k = lessonOf(st.n);
   if (!k) return `<div class="gm-slip gl-lesson"><p class="gm-head">今日一課</p><p class="gl-wait">第 ${st.n} 課還在寫，明天見。</p></div>`;
-  if (!L || (!L.again && L.n !== st.n)) L = { ...pickTask(st), moves: [], sel: -1, say: "" };
-  const K = lessonOf(L.n), q = puzzleOf(L.n, L.i), T = K.say, P = lessonPos(), side = fromFen(q.fen).turn, [stage, si, len] = stageOf(K.n);
+  // a sheet with nothing left to do today is picked again each time, so a 複習 due since it was drawn shows up; a sheet picked on another day (the
+  // page left open overnight) is put away and today's picked
+  const today = twNow().date;
+  if (L && L.on !== today) L = null;
+  if (!L || ["learned", "alldone", "examdone"].includes(L.kind) || (!L.again && !L.rev && !L.ex && L.n !== st.n)) L = { ...pickTask(st), moves: [], sel: -1, say: "", on: today };
+  if (L.kind === "alldone") return sheetOf(`${TOTAL} 課全部學完了`);
+  if (L.ex) return examHtml(st);
+  const K = lessonOf(L.n), q = curQ(), T = K.say, P = lessonPos(), side = fromFen(q.fen).turn, [stage, si, len] = stageOf(K.n);
   const solved = L.kind === "solved" || L.kind === "learned", lastOne = !L.again && !!st.done[st.n];
-  const head = L.again ? `<p class="gl-no">再考一次　<span>第 ${K.n} 課 ${K.title}　第 ${L.i + 1} 題</span></p><p class="gl-text gl-again">昨天這一題看了答案，今天自己走走看。</p>`
-    : `<p class="gl-no">第 ${K.n} 課　<span>${stage} ${si}／${len}</span></p><h3 class="gl-title">${K.title}</h3>${T.text.map((t) => `<p class="gl-text">${t}</p>`).join("")}
+  // the reading's later paragraphs are about the lesson's own position: under the two real games only the first (the owner's pick 2026-11-29: 「甲 只留第一段」)
+  const head = L.rev ? `<p class="gl-no">複習舊招　<span>第 ${K.n} 課 ${K.title}</span></p><p class="gl-text gl-again">${L.unseen ? "學過的招，換一個沒看過的真實對局。" : "學過的招，再練一盤。"}</p>`
+    : L.again ? `<p class="gl-no">再考一次　<span>第 ${K.n} 課 ${K.title}　第 ${L.i + 1} 題</span></p><p class="gl-text gl-again">上次這一題看了答案，今天自己走走看。</p>` // not 「昨天」: it comes back any later day (the owner's pick 2026-11-29: 甲)
+    : `<p class="gl-no">第 ${K.n} 課　<span>${stage} ${si}／${len}</span></p><h3 class="gl-title">${K.title}</h3>${(L.i ? T.text.slice(0, 1) : T.text).map((t) => `<p class="gl-text">${t}</p>`).join("")}
       <p class="gl-step"><b>${L.kind === "learned" ? "三題都做完了" : `第 ${L.i + 1} 題／${PER}`}</b><span class="gl-dots" aria-hidden="true">${dots(st, K.n)}</span>${L.i && L.kind !== "learned" ? `<em>真實對局</em>` : ""}</p>`;
   let says = L.say ? `<p class="gl-say ${L.kind === "learned" ? "solved" : L.kind}">${L.say}</p>` : "";
   if (L.kind === "learned") {
-    const pk = (st.peek[st.n] || []).filter((i) => !(st.got[st.n] || []).includes(i));
-    says = `<p class="gl-say solved">${T.done}</p><p class="gl-next">${pk.length ? `第 ${pk.map((i) => i + 1).join("、")} 題看了答案，明天先再考一次。<br>` : ""}${st.n < TOTAL ? `明天開第 ${st.n + 1} 課` : ""}</p>`;
+    const pk = [...new Set(st.again.filter(([a]) => a === st.n).map(([, i]) => i))].sort((x, y) => x - y); // those still to be tried again: one found since is not named
+    says = `<p class="gl-say solved">${T.done}</p><p class="gl-next">${pk.length ? `第 ${pk.map((i) => i + 1).join("、")} 題看了答案，明天先再考一次。<br>` : ""}${examAt(st.n) && !st.passed[segOf(st.n)] ? (st.n >= TOTAL ? `明天考最後一段（第 ${(segOf(st.n) - 1) * SEG + 1}–${st.n} 課）` : `明天段考：第 ${(segOf(st.n) - 1) * SEG + 1}–${st.n} 課混在一起考`) : st.n + 1 <= WRITTEN ? `明天開第 ${st.n + 1} 課` : `第 ${st.n + 1} 課還在寫`}</p>`; // the stretch's last lesson: tomorrow is its 段考 (the owner's pick 2026-11-29: 甲), unless it is passed — then the next lesson, as any other
   }
-  const acts = solved ? (L.kind === "learned" ? "" : `<div class="gm-acts gl-acts"><button type="button" data-l="next">${L.again ? (dueAgain(st) ? "下一題" : "開始今天的課") : lastOne ? "這一課學完了" : "下一題"}</button></div>`)
+  const acts = solved ? (L.kind === "learned" ? "" : `<div class="gm-acts gl-acts"><button type="button" data-l="next">${L.rev ? "好" : L.again ? (dueAgain(st) ? "下一題" : "開始今天的課") : lastOne ? "這一課學完了" : "下一題"}</button></div>`)
     : `<div class="gm-acts gl-acts"><button type="button" data-l="hint">提示</button><button type="button" data-l="show">看答案</button></div>`;
   return `<div class="gm-slip gl-lesson" role="group" aria-label="今日一課">
     <p class="gm-head">今日一課</p>${head}
-    <div class="gm-bwrap gl-bwrap">${drawBoard(P, L.last, L.sel, side === "b", `${K.title}，第 ${L.i + 1} 題的棋盤`)}</div>
+    <div class="gm-bwrap gl-bwrap">${drawBoard(P, L.last, L.sel, side === "b", `${K.title}，${L.rev ? "複習" : `第 ${L.i + 1} 題`}的棋盤`)}</div>
     ${solved ? "" : `<p class="gl-goal"><i class="gc-turn ${side}" aria-hidden="true"></i>${L.busy ? `${ZHC(side === "w" ? "b" : "w")}方想一下……` : `輪到你（${ZHC(side)}）：${goalOf(q)}`}</p>`}
     ${says}${acts}
   </div>`;
 }
+// A sheet drawn on another day — the page left open overnight — is drawn again for today: when the app comes back to the front (app.js draws
+// #/games anew only on a new visit), or at a tap on it.
+let DRAWN = "", ROOT = null;
+const staleSheet = () => DRAWN !== twNow().date;
+function wakeLesson(root) {
+  if (!ROOT) document.addEventListener("visibilitychange", () => {
+    const b = !document.hidden && staleSheet() && ROOT.isConnected && ROOT.querySelector(".gl-lesson");
+    if (b && !b.dataset.wait) { L = null; b.outerHTML = lessonSheet(); try { wireLesson(ROOT); } catch { /* the sheet stays as drawn */ } }
+  });
+  ROOT = root;
+}
+// 今日一課 drawn so that whatever goes wrong in it (a record or a lesson file of a shape it does not expect) stays in its own box: 對局 and 開獎・巴薩 are drawn as ever.
+function lessonSheet() {
+  DRAWN = twNow().date;
+  try { return lessonHtml(); } catch { L = null; return sheetOf("今日一課暫時打不開"); }
+}
+function examHtml(st) {
+  const ex = st.exam, a = (ex.seg - 1) * SEG + 1, b = Math.min(ex.seg * SEG, TOTAL), done = L.kind === "examdone";
+  const dotsE = ex.q.map((_, k) => `<i class="${k < ex.at ? (ex.miss.includes(k) ? "peek" : "on") : ""}${!done && k === ex.at && L.kind !== "solved" ? " now" : ""}"></i>`).join("");
+  const head = `<p class="gl-no">段考　<span>第 ${ex.seg} 段・第 ${a}–${b} 課</span></p>
+    <p class="gl-text gl-again">${ex.tries ? "上次沒過，今天換十題再考。" : "這一段的招混在一起考，都是沒看過的真實對局。"}自己走對 ${PASS} 題就過，這一關不給提示。</p>
+    <p class="gl-step"><b>${done ? `${ex.ok}／${EXAM_N}` : `第 ${Math.min(ex.at + (L.kind === "solved" ? 0 : 1), EXAM_N)} 題／${EXAM_N}`}</b><span class="gl-dots" aria-hidden="true">${dotsE}</span></p>`;
+  if (done) {
+    const pass = ex.ok >= PASS;
+    return `<div class="gm-slip gl-lesson" role="group" aria-label="今日一課・段考"><p class="gm-head">今日一課</p>${head}
+      <p class="gl-say ${pass ? "solved" : "wrong"}">${pass ? `過了！十題走對 ${ex.ok} 題。` : `走對 ${ex.ok} 題，差 ${PASS - ex.ok} 題。`}</p>
+      <p class="gl-next">${pass ? (b >= TOTAL ? FIN : b + 1 <= WRITTEN ? `明天開第 ${b + 1} 課` : `第 ${b + 1} 課還在寫`) : "明天換十題再考"}</p>
+      ${dueReview(st) ? `<div class="gm-acts gl-acts"><button type="button" data-l="next">複習舊招</button></div>` : ""}</div>`; // the 複習 due today come after the result
+  }
+  const q = curQ(), P = lessonPos(), side = fromFen(q.fen).turn, solved = L.kind === "solved";
+  const says = L.say ? `<p class="gl-say ${L.kind}">${L.say}</p>` : "";
+  const acts = solved ? `<div class="gm-acts gl-acts"><button type="button" data-l="next">${ex.at >= EXAM_N ? "看成績" : "下一題"}</button></div>`
+    : `<div class="gm-acts gl-acts"><button type="button" data-l="show">看答案</button></div>`;
+  return `<div class="gm-slip gl-lesson" role="group" aria-label="今日一課・段考"><p class="gm-head">今日一課</p>${head}
+    <div class="gm-bwrap gl-bwrap">${drawBoard(P, L.last, L.sel, side === "b", "段考的棋盤")}</div>
+    ${solved ? "" : `<p class="gl-goal"><i class="gc-turn ${side}" aria-hidden="true"></i>${L.busy ? `${ZHC(side === "w" ? "b" : "w")}方想一下……` : `輪到你（${ZHC(side)}）：${goalOf(q)}`}</p>`}
+    ${says}${acts}</div>`;
+}
 function settle(peeked) { // the puzzle on the sheet is finished: by yourself, or by looking
   const st = lessonState(), { n, i } = L, today = twNow().date, add = (o) => { o[n] = [...new Set([...(o[n] || []), i])]; };
+  if (L.ex) { // 段考: found by yourself with no wrong move counts; anything else does not
+    const ex = st.exam, clean = !peeked && !L.miss;
+    if (clean) ex.ok++; else ex.miss.push(ex.at);
+    ex.at++; if (ex.at >= ex.q.length) { ex.on = today; if (ex.ok >= PASS) st.passed = { ...(st.passed || {}), [ex.seg]: today }; } // fell short: ten more the day after this one
+    store.set(LKEY, st); L.kind = "solved"; return;
+  }
+  if (L.rev) { // 複習: clean moves it to the next gap from the day it was learned (a day gone by: tomorrow), a slip brings it back tomorrow a step back
+    const r = st.rev[n] ||= { step: 0, seen: 0 }, clean = !peeked && !L.miss, tomorrow = addDays(today, 1);
+    r.seen = (r.seen || 0) + 1; r.step = clean ? r.step + 1 : Math.max(0, r.step - 1);
+    const at = r.step < GAPS.length ? addDays(st.done[n]?.on || today, GAPS[r.step]) : "9999-12-31"; // the k-th 複習 (from 0): the day learned + GAPS[k]
+    r.due = !clean ? tomorrow : at > today ? at : tomorrow;
+    store.set(LKEY, st); L.kind = "solved"; L.next = clean ? (r.step < GAPS.length ? `${daysTo(today, r.due)} 天後再見這一招。` : "這一招複習完了。") : peeked ? "這一招明天再練一題。" : "不過剛才走錯過一步，這一招明天再練一題。";
+    return;
+  }
   st.again = st.again.filter(([a, b]) => !(a === n && b === i));
   if (peeked) st.again.push([n, i, today]); // comes back tomorrow
-  if (!L.again) { add(peeked ? st.peek : st.got); if ([0, 1, 2].every((j) => [...(st.got[n] || []), ...(st.peek[n] || [])].includes(j))) st.done[n] = { on: today }; }
-  store.set("games.lesson", st); L.kind = "solved";
+  if (!L.again) { add(peeked ? st.peek : st.got); if ([0, 1, 2].every((j) => [...(st.got[n] || []), ...(st.peek[n] || [])].includes(j))) { st.done[n] = { on: today }; st.rev = { ...(st.rev || {}), [n]: { step: 0, due: addDays(today, GAPS[0]), seen: 0 } }; } }
+  store.set(LKEY, st); L.kind = "solved";
 }
 function wireLesson(root) {
-  const box = root.querySelector(".gl-lesson"); if (!box || !L || !lessonOf(L.n)) return;
-  const K = lessonOf(L.n), q = puzzleOf(L.n, L.i), T = K.say, redraw = () => { box.outerHTML = lessonHtml(); wireLesson(root); };
+  const box = root.querySelector(".gl-lesson"); if (!box) return;
+  if (box.dataset.wait) { // the lesson book being fetched: this sheet only, once it is in (or could not be), while the page and the sheet are still there
+    FETCH?.then((ok) => { const b = root.isConnected && root.querySelector(".gl-lesson"); if (b) { b.outerHTML = ok === false ? sheetOf("課本要連上網才翻得開") : lessonSheet(); wireLesson(root); } });
+    return;
+  }
+  const redraw = () => { box.outerHTML = lessonSheet(); wireLesson(root); };
+  if (!L || !lessonOf(L.n) || !box.querySelector(".gc-board")) { // a sheet with no board (the 段考 result, the last word, a word for a lesson not there)
+    box.addEventListener("click", (ev) => {
+      if (L?.kind === "examdone" && ev.target.closest('.gl-acts [data-l="next"]')) { SCORED = twNow().date; L = null; redraw(); } // the result's button (when 複習 is due) leads on to them
+      else if (staleSheet()) { L = null; redraw(); }
+    });
+    return;
+  }
+  const K = lessonOf(L.n), q = curQ(), T = K.say, stale = staleSheet; // a sheet left open past midnight: a tap brings today's
   box.querySelector(".gl-acts")?.addEventListener("click", (ev) => {
     const a = ev.target.closest("[data-l]")?.dataset.l; if (!a || L.busy) return;
-    if (a === "next") { L = null; redraw(); return; }
+    if (a === "next" || stale()) { L = null; redraw(); return; }
     if (L.kind === "solved") return;
-    if (a === "hint") { L.kind = "hint"; L.say = `提示：${L.i || L.again ? T.tip : T.hint}`; }
+    if (a === "hint") { L.kind = "hint"; L.say = `提示：${L.i || L.again || L.rev ? T.tip : T.hint}`; }
     else { // 看答案: play out what is left
       let P = lessonPos(); const words = [];
       if (q.mate) { const m = legal(P).find((x) => { const n = play(P, x); return inCheck(n) && !legal(n).length; }); words.push(moveWord(P, m)); L.moves.push(uci(m)); L.last = m; }
       else for (let j = L.moves.length; j < q.line.length; j++) { const m = legal(P).find((x) => uci(x) === q.line[j]); if (j % 2 === 0) words.push(moveWord(P, m)); P = play(P, m); L.moves.push(q.line[j]); L.last = m; }
-      L.sel = -1; settle(true); L.say = `答案：${words.join("，再")}。這題明天再考一次。`;
+      L.sel = -1; settle(true); L.say = `答案：${words.join("，再")}。${L.ex ? "這題不算。" : L.rev ? L.next : "這題明天再考一次。"}`;
     }
     redraw();
   });
   box.querySelector(".gc-board").onclick = (ev) => {
+    if (stale()) { L = null; redraw(); return; } // the end of the day too: the morning after, a tap on its board brings the new lesson
     if (L.kind === "solved" || L.kind === "learned" || L.busy) return;
     const P = lessonPos(), flip = fromFen(q.fen).turn === "b", r = ev.currentTarget.getBoundingClientRect(), z = SIZE / r.width;
     const f = Math.floor(((ev.clientX - r.left) * z - PAD) / SQ), rk = Math.floor(((ev.clientY - r.top) * z - PAD) / SQ);
@@ -559,21 +769,24 @@ function wireLesson(root) {
     const s = flip ? 63 - (rk * 8 + f) : rk * 8 + f, m = L.sel >= 0 && legal(P).find((x) => x[0] === L.sel && x[1] === s);
     if (!m) { L.sel = sideOf(P.b[s]) === P.turn && s !== L.sel ? s : -1; redraw(); return; }
     L.sel = -1;
-    const n = play(P, m), foe = n.turn === "w" ? "白王" : "黑王", good = () => (L.i === 0 && !L.again ? T.done : L.again ? "對！這次自己找到了。" : L.i === 2 ? "對！三題都走完了。" : "對！同一招，換了局面也找得到。");
+    const n = play(P, m), foe = n.turn === "w" ? "白王" : "黑王", good = () => (L.ex ? (L.miss ? "走完了，不過剛才錯過一步，這題不算。" : "對！") : L.rev ? `對！${L.next}` : L.i === 0 && !L.again ? T.done : L.again ? "對！這次自己找到了。" : L.i === 2 ? "對！三題都走完了。" : "對！同一招，換了局面也找得到。");
     if (q.mate) {
       if (inCheck(n) && !legal(n).length) { L.moves.push(uci(m)); L.last = m; settle(false); L.say = good(); }
-      else { L.kind = "wrong"; const run = legal(n).filter((x) => x[0] === kingAt(n.b, n.turn)).map((x) => sqName(x[1]));
+      else { L.kind = "wrong"; L.miss = true; const run = legal(n).filter((x) => x[0] === kingAt(n.b, n.turn)).map((x) => sqName(x[1]));
         L.say = inCheck(n) ? `將軍了，可是${foe}還能${run.length ? `逃到 ${run.join("、")}` : "擋住或吃掉這一子"}。再想想。` : `${moveWord(P, m)}，還沒有將軍，${foe}很安全。再想想。`; }
       redraw(); return;
     }
-    if (uci(m) !== q.line[L.moves.length]) { L.kind = "wrong"; L.say = `不是這一步。再想想，或按「提示」。`; redraw(); return; }
+    const mated = inCheck(n) && !legal(n).length; // a move that mates at once is found, whatever the line has there (Lichess takes another mate too)
+    if (!mated && uci(m) !== q.line[L.moves.length]) { L.kind = "wrong"; L.miss = true; L.say = L.ex ? "不是這一步。再想想。" : "不是這一步。再想想，或按「提示」。"; redraw(); return; }
     L.moves.push(uci(m)); L.last = m; L.say = "";
-    if (L.moves.length >= q.line.length) { settle(false); L.say = good(); redraw(); return; }
+    if (mated || L.moves.length >= q.line.length) { settle(false); L.say = good(); redraw(); return; }
     L.kind = ""; L.busy = true; redraw(); // the other side answers, then it is your move again
+    const was = L;
     setTimeout(() => {
+      if (L !== was) return; // the sheet was picked again meanwhile
       const Q = lessonPos(), r2 = legal(Q).find((x) => uci(x) === q.line[L.moves.length]);
-      L.moves.push(q.line[L.moves.length]); L.last = r2; L.busy = false; L.kind = "go"; L.say = `${ZHC(Q.turn)}${moveWord(Q, r2)}。好，換你。`;
-      if (root.isConnected && root.querySelector(".gl-lesson")) { root.querySelector(".gl-lesson").outerHTML = lessonHtml(); wireLesson(root); }
+      L.moves.push(q.line[L.moves.length]); L.last = r2; L.busy = false; L.kind = "go"; L.say = `${ZHC(Q.turn)}${moveWord(Q, r2).startsWith("王車易位") ? "方" : ""}${moveWord(Q, r2)}。好，換你。`; // 「黑方王車易位」, not 「黑王車易位」 (the owner's pick 2026-11-29: 甲)
+      if (root.isConnected && root.querySelector(".gl-lesson")) { root.querySelector(".gl-lesson").outerHTML = lessonSheet(); wireLesson(root); }
     }, 600);
   };
 }
@@ -599,12 +812,14 @@ export function gamesHtml() {
   const sec = (k, html) => `<section class="gp-sec" id="gp-${k}" data-sec="${k}" role="tabpanel">${html}</section>`;
   const tabs = [["go", "對局"], ["lesson", "今日一課"], ["bet", "開獎・巴薩"]], kept = store.get("games.tab", "go"), tab = tabs.some(([k]) => k === kept) ? kept : "go";
   return `${defs}<nav class="gp-tabs" role="tablist">${tabs.map(([k, n]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${tab === k}">${n}</button>`).join("")}</nav>
-    <div class="gm-table gp-b" data-tab="${tab}">${sec("go", goHtml())}${sec("lesson", lessonHtml())}${sec("bet", slipHtml() + barcaHtml())}</div>`;
+    <div class="gm-table gp-b" data-tab="${tab}">${sec("go", goHtml())}${sec("lesson", lessonSheet())}${sec("bet", slipHtml() + barcaHtml())}</div>`;
 }
 export function wireGames(root) {
   if (!root) return;
   noteTaiex(store.get("market.last", null)?.items);
-  wireSlip(root); wireBarca(root); wireGo(root); wireLesson(root);
+  wireSlip(root); wireBarca(root); wireGo(root);
+  try { wireLesson(root); } catch { /* the sheet stays as drawn; the tabs and the other boxes are wired below */ }
+  wakeLesson(root);
   const scene = root.parentElement;
   scene.querySelector(".gp-tabs")?.addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-tab]"); if (!b) return; store.set("games.tab", b.dataset.tab);

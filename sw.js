@@ -39,9 +39,12 @@ async function cacheFirst(req) {
   const c = await caches.open(CACHE);
   // A page answered in place of a script or a picture (a captive portal's 200 text/html) is not kept: it would stand
   // for that file until the next deploy (the postcard drawings and the month pictures, assets/yueling/, are fetched here
-  // on first use, not precached).
+  // on first use, not precached; so are 每日一課's lesson files, assets/lessons-NN.js, half a megabyte in all).
   const page = (r) => /text\/html/.test(r.headers.get("content-type") || "") && !/\.html(\?|$)/.test(req.url);
-  return (await c.match(req, { ignoreSearch: true })) || fetch(req).then((r) => { if (r.ok && !page(r)) c.put(req, r.clone()); return r; });
+  // A lesson file is kept under its whole URL (its ?v=, and the ?r= of a try after a failed one) and asked past the HTTP cache, so a copy from
+  // another deploy never stands for it; the other shell files are matched without their query, as precached.
+  const book = /^assets\/lessons-\d\d\.js$/.test(new URL(req.url).pathname.slice(ROOT.length));
+  return (await c.match(req, { ignoreSearch: !book })) || fetch(book ? new Request(req, { cache: "no-cache" }) : req).then((r) => { if (r.ok && !page(r)) c.put(req, r.clone()); return r; });
 }
 // On a stalled connection, answer from the cache after TIMEOUT; a late network copy is still stored.
 // With nothing cached, wait for the network; JSON never falls back to index.html. Only a good answer is stored or
