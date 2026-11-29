@@ -5,11 +5,12 @@
 // The bag is a fixed layer over the page and under the tab bar (style.css .rbag): the page under it keeps its height and
 // its place, so neither putting the bag on nor taking it off moves the front page (the iPhone has no scroll anchoring).
 // Everything that moves moves by transform; the film and the drops are painted once.
-// When (an editorial rule, drizzle counting): app.js viewFront asks on the first opening of today's paper (the
-// Druckfrisch draw), and the bag comes between 07:30 and 11:59 when the hour now is rain in the forecast wetter.js
+// When (an editorial rule, drizzle counting): app.js viewFront asks on each draw of today's front page until the day is
+// decided (rm.rainbag, below), and the bag comes between 07:30 and 11:59 when the hour now is rain in the forecast wetter.js
 // already has (no request of its own). With no forecast kept yet, the one on its way is waited for as long as the press
-// run's rise (0.9 s), no longer; later, there is no bag that day. At most once a day: a later opening, a redraw, rain
-// that comes later, none bring it back. Left unopened — the app put away, another page — it is taken down for good.
+// run's rise (0.9 s), no longer. At most once a day: once it is off, or a seen front page found the hour dry, nothing
+// brings it back; a redraw while it is on keeps the one bag (rehome). Left unopened — the app put away, another page —
+// it is taken down for good.
 // Under the bag the masthead stands as printed: the press roller's line is gone and the masthead's entrance plays at
 // once, while the Druckfrisch stamp waits and comes down once the bag is off (.bagged / .unbag, style.css); the 出門前
 // card (outdoor-card.js) waits for the bag too (bagGone).
@@ -170,6 +171,7 @@ function markDone(date) {
   if (!list.includes(date)) store.set(DONE, [...list, date].slice(-60));
 }
 let takeDown = null; // takes the bag on now off at once
+let rehome = null; // the front page drawn again in place while the bag is on: the stamp held on the masthead now shown
 let gone = Promise.resolve(); // settles once no bag is on or still to be decided
 
 // What the 出門前 card waits for before it may come up: no bag on, none still to be decided, and the stamp's landing
@@ -190,6 +192,7 @@ export function dropBag() {
 export function rainBag({ head, weather, no }) {
   try {
     const now = twNow();
+    if (head && takeDown) { rehome?.(head); return; } // one bag on already: a redraw does not put on a second
     if (!head || doneFor(now.date) || waiting === now.date || now.minutes < 450 || now.minutes >= 720) return;
     waiting = now.date;
     const my = ++token, t0 = performance.now();
@@ -231,12 +234,20 @@ function put(head, no, settle, date) {
     if (!leaving) markDone(date); // taken off — pulled open, or the page or the app put away: not again today
     cancelAnimationFrame(anim);
     el.remove();
-    takeDown = null;
+    takeDown = null; rehome = null;
     head.classList.remove("bagged");
     head.classList.add("unbag");
     settle();
   };
   takeDown = end;
+  rehome = (h) => {
+    if (off || h === head || !h.isConnected) return;
+    head.classList.remove("bagged");
+    head = h;
+    head.querySelector(".roller")?.remove();
+    head.classList.add("bagged");
+    if (head.classList.contains("fresh")) { head.classList.remove("fresh"); mastheadShow(head); }
+  };
   document.body.append(el);
   try {
     drawRain(el.querySelector(".rb-drops"), { w, h, seed: 47, keep: dryOf(el.querySelector(".rb-sticker")), dark: /dark/.test(getComputedStyle(document.documentElement).colorScheme) });
