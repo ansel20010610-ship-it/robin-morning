@@ -54,6 +54,11 @@
     "missing": [],
     "note": "新增 0、更新 0（移除過期 1）；補查沒做完（pbc、tanart 連線被拒、kham、udn、news 未查）；歷史上的今天 1947"
   },
+  "reserve": {
+    "finished_at": "2026-11-29T17:30:23+08:00",
+    "missing": [],
+    "note": "都達標，沒寫；週日快訊歸週日補刊"
+  },
   "serial": {
     "finished_at": "2026-11-29T16:03:13+08:00",
     "missing": [],
