@@ -1,0 +1,179 @@
+{
+ "column": "news",
+ "date": "2026-11-30",
+ "title": "西班牙開票六成五，人民黨領先；雲林花蓮驗票展開",
+ "dek": "西班牙右派兩黨可能過半；以色列兩黨談了兩小時沒有結論；緬甸三天空襲至少 70 名平民死亡。",
+ "brief": "西班牙大選今天凌晨開出六成五，人民黨領先，社會黨追不上，人民黨要與極右的呼聲黨合作才能組政府。以色列的納坦雅胡與艾森科特談了兩小時，艾森科特的發言人說不再約下次。雲林與花蓮的縣長落選人聲請驗票，雲林的票匭已全數查封。",
+ "topic_key": "news:2026-11-30",
+ "form": "list",
+ "voice": "wire",
+ "updated_at": "2026-11-30T05:21:00+08:00",
+ "spoiler": null,
+ "disclaimer": null,
+ "sources": [
+  {
+   "title": "Vote counting underway after polls close across Spain",
+   "publisher": "半島電視台",
+   "date": "2026-11-29",
+   "url": "https://www.aljazeera.com/news/2026/11/29/exit-poll-puts-spains-conservatives-and-far-right-within-reach-of-majority",
+   "note": "350 席與 176 席、Sigma Dos 調查席次預測、新國會 12 月召開"
+  },
+  {
+   "title": "Spain election live: Right-wing parties on course for majority with half of votes counted",
+   "publisher": "法國 24 電視台",
+   "date": "2026-11-29",
+   "url": "https://www.france24.com/en/europe/20261129-live-results-spain-snap-election-mass-turnout-far-right-sight-power-sanchez",
+   "note": "投票率逾 78%、開票 36%、50%、65% 的時間點與說法（頁面時間未標時區，照 CET 換算）"
+  },
+  {
+   "title": "Eisenkot plays down prospect of forming unity government with Netanyahu",
+   "publisher": "半島電視台",
+   "date": "2026-11-29",
+   "url": "https://www.aljazeera.com/news/2026/11/29/eisenkot-plays-down-prospect-of-forming-unity-government-with-netanyahu",
+   "note": "會面約 2 小時、聯合聲明、發言人說不再會面、12 月 6 日期限、19 席"
+  },
+  {
+   "title": "Myanmar air raids kill at least 70 civilians, including children",
+   "publisher": "半島電視台（美聯社）",
+   "date": "2026-11-29",
+   "url": "https://www.aljazeera.com/news/2026/11/29/myanmar-air-raids-kill-at-least-70-civilians-including-children",
+   "note": "三處空襲的死亡數、數字來源、軍方沒有回應；與 11 月 29 日快訊的 21 死、9 死不同，今天採美聯社合計"
+  },
+  {
+   "title": "Gunmen kill 11 coal miners in southwestern Pakistan",
+   "publisher": "半島電視台",
+   "date": "2026-11-29",
+   "url": "https://www.aljazeera.com/news/2026/11/29/gunmen-kill-11-coal-miners-in-southwestern-pakistan",
+   "note": "闊魯縣煤礦、警察局長說法、無組織宣稱犯案"
+  },
+  {
+   "title": "張嘉郡聲請全面驗票　法院查封638票匭最快本週開驗",
+   "publisher": "中央社",
+   "date": "2026-11-29",
+   "url": "https://www.cna.com.tw/news/aloc/202611290104.aspx",
+   "note": "雲林的票數、保證金、票匭數、時程"
+  },
+  {
+   "title": "張峻聲請驗票花蓮地院將查封344個票匭　游淑貞：尊重民主機制",
+   "publisher": "中央社",
+   "date": "2026-11-29",
+   "url": "https://www.cna.com.tw/news/aloc/202611290159.aspx",
+   "note": "花蓮 357 票、千分之 2.1、查封時間、法官人數"
+  },
+  {
+   "title": "國民黨30日開輔選檢討會議　李乾龍：需面對現實與全黨團結",
+   "publisher": "中央社",
+   "date": "2026-11-29",
+   "url": "https://www.cna.com.tw/news/aipl/202611290157.aspx",
+   "note": "請辭、檢討會議、李乾龍與鍾東錦的說法"
+  },
+  {
+   "title": "輻射冷卻影響台南以北30日防低溫　竹苗下探10度",
+   "publisher": "中央社",
+   "date": "2026-11-29",
+   "url": "https://www.cna.com.tw/news/ahel/202611290137.aspx",
+   "note": "30 日清晨預報、未來一週氣溫與霧"
+  }
+ ],
+ "body": [
+  {
+   "type": "p",
+   "text": "西班牙大選 29 日投完票，到 30 日清晨 5 時仍在開票。以色列兩位領袖談了兩小時，沒有談出聯合政府。台灣的雲林與花蓮，縣長選舉的驗票準備在今天繼續。"
+  },
+  {
+   "type": "news",
+   "title": "世界",
+   "items": [
+    {
+     "headline": "西班牙大選開票六成五",
+     "place": "ES",
+     "summary": "西班牙提前大選 29 日投票，台灣時間 30 日凌晨 3 時截止，投票率超過 78%，是 1982 年以來最高。法國 24 報導，台灣時間 5 時 09 分**開出 65%**，人民黨領先，社會黨追不上，人民黨要與極右的呼聲黨合作才能組政府。國會共 350 席，過半是 176 席，新國會 12 月召開，選出總理。",
+     "source": "半島電視台、法國 24 電視台",
+     "url": "https://www.france24.com/en/europe/20261129-live-results-spain-snap-election-mass-turnout-far-right-sight-power-sanchez",
+     "when": "11 月 29 日，西班牙；台灣時間 30 日凌晨"
+    },
+    {
+     "headline": "納坦雅胡與艾森科特會談無結論",
+     "place": "IL",
+     "summary": "以色列看守總理納坦雅胡與艾森科特 29 日在特拉維夫會面約 2 小時，這是本月第二次。兩人的聯合聲明說，會談務實，雙方設法縮小重大歧見。艾森科特的發言人說，不再安排下次會面；以色列電視台報導，他對納坦雅胡說，自己對反對派陣營的夥伴有承諾。艾森科特要在 **12 月 6 日**前湊足國會 120 席中的過半。",
+     "source": "半島電視台",
+     "url": "https://www.aljazeera.com/news/2026/11/29/eisenkot-plays-down-prospect-of-forming-unity-government-with-netanyahu",
+     "when": "11 月 29 日，以色列"
+    },
+    {
+     "headline": "緬甸三天空襲，至少 70 名平民死亡",
+     "place": "MM",
+     "summary": "美聯社統計，緬甸軍方 3 天的空襲造成**至少 70 名平民**死亡，含孩童。26 日，馬圭省一處學校與佛寺院區的法會遭攻擊，20 名平民死亡。28 日，撣邦的婚禮場地遭炸，地方官員說 21 人死亡；若開邦妙烏鎮的住宅區至少 24 人死亡，救援人員說數字可能增加。軍方沒有立即回應。",
+     "source": "半島電視台（美聯社）",
+     "url": "https://www.aljazeera.com/news/2026/11/29/myanmar-air-raids-kill-at-least-70-civilians-including-children",
+     "when": "11 月 26 至 28 日，緬甸"
+    },
+    {
+     "headline": "巴基斯坦煤礦 11 名礦工遭槍殺",
+     "place": "PK",
+     "summary": "巴基斯坦西南部俾路支省闊魯縣的煤礦，29 日有槍手殺死 11 名礦工。警察局長說，遺體送到縣醫院，當時只確認了 2 人身分。目前沒有組織宣稱犯案，警方展開搜捕。俾路支省多年有分離武裝與政府對抗。",
+     "source": "半島電視台",
+     "url": "https://www.aljazeera.com/news/2026/11/29/gunmen-kill-11-coal-miners-in-southwestern-pakistan",
+     "when": "11 月 29 日，巴基斯坦"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "title": "投票截止後公布的調查預測（席次）",
+   "head": [
+    "政黨",
+    "預測席次"
+   ],
+   "rows": [
+    [
+     "人民黨",
+     "131–136"
+    ],
+    [
+     "呼聲黨（極右）",
+     "44–48"
+    ],
+    [
+     "兩黨合計",
+     "175–184"
+    ],
+    [
+     "社會黨",
+     "119–124"
+    ]
+   ],
+   "caption": "西班牙公共電視台委託 Sigma Dos，11 月 13 至 28 日訪問 19,500 人，是投票前的調查，不是開票結果。過半為 176 席。"
+  },
+  {
+   "type": "news",
+   "title": "台灣",
+   "items": [
+    {
+     "headline": "雲林、花蓮縣長選舉驗票",
+     "place": "TW",
+     "summary": "雲林縣長選舉，國民黨的張嘉郡以 **173 票**之差輸給民進黨的劉建國，29 日凌晨在地方法院繳保證金聲請驗票，638 個票匭已全數查封。最快本週開驗，須在 20 日內完成。花蓮縣長選舉，無黨籍的張峻與國民黨的游淑貞差 357 票，花蓮地方法院預計 30 日下午查封 344 個票匭。",
+     "source": "中央社",
+     "url": "https://www.cna.com.tw/news/aloc/202611290104.aspx",
+     "when": "11 月 29 日，台灣時間"
+    },
+    {
+     "headline": "國民黨今天檢討輔選",
+     "place": "TW",
+     "summary": "國民黨 30 日開輔選檢討會議。副主席李乾龍與組發會主委李哲華，已向黨主席鄭麗文請辭，為敗選負責。李乾龍說，黨要面對現實、全黨團結，首要是找 2028 年總統選舉的人選。連任的苗栗縣長鍾東錦則批評中央的輔選安排。",
+     "source": "中央社",
+     "url": "https://www.cna.com.tw/news/aipl/202611290157.aspx",
+     "when": "11 月 29 日，台灣時間"
+    },
+    {
+     "headline": "今早竹苗低溫 10 至 12 度",
+     "place": "TW",
+     "summary": "30 日清晨，台南以北與宜蘭、花蓮的平地約 14 至 17 度，竹苗 10 至 12 度。29 日清晨新竹關西測到 8.1 度。東北季風漸弱，白天氣溫逐日回升，西半部 27 至 31 度。",
+     "source": "中央社",
+     "url": "https://www.cna.com.tw/news/ahel/202611290137.aspx",
+     "when": "11 月 29 日，台灣時間"
+    }
+   ]
+  }
+ ]
+}
