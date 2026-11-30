@@ -1,0 +1,297 @@
+{
+ "column": "music",
+ "date": "2026-12-01",
+ "title": "《皇帝》協奏曲：維也納挨砲轟那年寫的鋼琴曲",
+ "dek": "名字不是貝多芬取的，開頭的做法又和他三年前的第四號正好相反。",
+ "brief": "今天聽貝多芬的《第五號鋼琴協奏曲》，外號「皇帝」，但這名字不是他取的，也和皇帝無關。曲子寫在法軍砲轟維也納的 1809 年，開頭和他三年前的第四號幾乎每一項都反著來。按下播放，先聽開頭三個響亮的和弦，再聽第二樂章怎麼不停頓接進終樂章。",
+ "topic_key": "music:beethoven-op73",
+ "updated_at": "2026-11-30T16:50:00+08:00",
+ "spoiler": null,
+ "disclaimer": null,
+ "form": "compare",
+ "voice": "listener",
+ "hero": {
+  "type": "figure",
+  "id": "hero",
+  "kind": "document",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Sketches_for_the_first_movement_of_the_Fifth_Piano_Concerto%2C_op._73%2C_%28%27Emperor%27%29%2C_Beethoven%2C_from_the_Grasnick_3_Sketchbook%2C_1808-1809%2C_musical_autograph_-_Morgan_Library_%26_Museum_-_New_York_City_-_DSC06698.jpg/1280px-thumbnail.jpg",
+  "width": 1280,
+  "height": 922,
+  "alt": "一張泛黃的手稿紙橫放在灰色桌面上，紙左上角黏著一小塊紅色封蠟。紙上畫滿五線譜，用墨水潦草寫著音符與記號，有些地方塗改、擠在行與行之間。",
+  "caption": "貝多芬為這首協奏曲第一樂章寫下的草稿，出自他 1808–1809 年用的 Grasnick 3 號草稿本，藏於紐約摩根圖書館暨博物館（Morgan Library & Museum）。這是 Daderot 在館內展出時拍的照片，不是正式出版的樂譜。",
+  "credit": "Daderot（攝影，2020 年 2 月 4 日）；貝多芬手稿，摩根圖書館暨博物館",
+  "license": "Public domain",
+  "license_url": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Sketches_for_the_first_movement_of_the_Fifth_Piano_Concerto,_op._73,_(%27Emperor%27),_Beethoven,_from_the_Grasnick_3_Sketchbook,_1808-1809,_musical_autograph_-_Morgan_Library_%26_Museum_-_New_York_City_-_DSC06698.jpg",
+  "made": "1808–1809"
+ },
+ "body": [
+  {
+   "type": "p",
+   "text": "今天古典欄從必聽名曲裡挑一首：貝多芬（Ludwig van Beethoven，長年住在維也納的德語區作曲家）的**降 E 大調第五號鋼琴協奏曲**，作品編號 73。協奏曲就是一位獨奏者和整個樂團對話的曲子，這一首的獨奏樂器是鋼琴，全曲約四十分鐘，分三個樂章。英語世界叫它**「皇帝」**。"
+  },
+  {
+   "type": "p",
+   "text": "先破一個誤會：這個外號跟皇帝無關。貝多芬的手稿、信件、可查證的談話裡，都找不到「皇帝」兩個字，德語世界只叫它「第五號鋼琴協奏曲」。名字從哪來，沒人說得準。一說是英國出版商克拉默（Johann Baptist Cramer）取的；另一說是維也納首演時，有法國軍官喊了一句「C'est l'Empereur!」，不過維基百科說這個說法不可信，沒有證據。樂評家 Tovey 和 Schwarm 都認為，貝多芬會討厭這個綽號。"
+  },
+  {
+   "type": "p",
+   "text": "這首曲子是獻給**魯道夫大公**（Archduke Rudolf）的。他是奧地利皇帝利奧波德二世的幼子，從 1803 或 1804 年起跟貝多芬學鋼琴和作曲，是貝多芬的學生、贊助人，也是朋友。他自己也是出色的鋼琴家。"
+  },
+  {
+   "type": "figure",
+   "id": "f1",
+   "kind": "portrait",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Rudolf-habsburg-olmuetz.jpg/1280px-Rudolf-habsburg-olmuetz.jpg",
+   "width": 1280,
+   "height": 1699,
+   "alt": "油畫肖像：一位年輕男子的半身像，剃得很短的頭髮上戴一頂小紅帽，穿紅色披肩與白色蕾絲袖，脖子上掛著金十字架，胸前別著兩枚勳章，雙手交疊、一隻手拿著紅色帽子，背景是深綠色布幔與一根石柱。",
+   "caption": "魯道夫大公（Archduke Rudolf，1788–1831），貝多芬的鋼琴與作曲學生，也是第四、第五號協奏曲的獻詞對象。這幅油畫是老 Lampi（Johann Baptist von Lampi the Elder）畫的，Commons 標為 19 世紀上半葉、約 1820 年，畫的是他 1819 年當上奧洛穆茨大主教與樞機之後的樣子，比 1809 年晚了約十年。",
+   "credit": "Johann Baptist von Lampi the Elder；Commons 標示館藏為 Wien Museum",
+   "license": "Public domain",
+   "license_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Rudolf-habsburg-olmuetz.jpg",
+   "made": "19 世紀上半葉（約 1820）",
+   "depicts": "1819 年之後的魯道夫大公"
+  },
+  {
+   "type": "h",
+   "text": "寫在砲聲裡"
+  },
+  {
+   "type": "p",
+   "text": "曲子寫於 1809 年。那年 5 月 11 日夜裡，法軍開始砲擊維也納，貝多芬躲進弟弟家的地窖，用枕頭壓住耳朵。魯道夫大公則隨皇室逃出了城。貝多芬 7 月寫信，說身邊只有鼓聲、砲聲和各種人間慘況。"
+  },
+  {
+   "type": "p",
+   "text": "1808 年，威斯特伐利亞王傑羅姆・波拿巴（Jérôme Bonaparte）請貝多芬去當宮廷樂長。魯道夫大公和金斯基親王、洛布科維茨親王三個人，保證每年給他 4000 弗羅林的年金，把他留在維也納。"
+  },
+  {
+   "type": "h",
+   "text": "和第四號比，哪裡不一樣"
+  },
+  {
+   "type": "p",
+   "text": "貝多芬在這之前三年寫過第四號鋼琴協奏曲，也是獻給魯道夫大公。把兩首並排看，第五號幾乎每一項都和第四號做了相反的選擇。下面這張表先看個大概。"
+  },
+  {
+   "type": "table",
+   "title": "同一個人，相隔三年的兩首鋼琴協奏曲",
+   "head": [
+    "",
+    "第四號 G 大調 Op. 58",
+    "第五號 降 E 大調 Op. 73（「皇帝」）"
+   ],
+   "rows": [
+    [
+     "寫成",
+     "1805–1806 年",
+     "1809 年，拿破崙的軍隊正在圍攻維也納"
+    ],
+    [
+     "誰先開口",
+     "鋼琴獨奏先彈，沒有樂團前奏",
+     "樂團先奏三個響亮的和弦，每個和弦後面，鋼琴立刻奔流而下"
+    ],
+    [
+     "開頭之後",
+     "樂團接著用同一個主題進場，卻落在 B 大調，不是原來的 G 大調",
+     "鋼琴安靜近一百小節，由樂團先把兩個主要主題完整奏出"
+    ],
+    [
+     "華彩（獨奏者的炫技段）",
+     "1809 年前後，貝多芬另寫了好幾組華彩供演奏者選用，多數在魯道夫大公的藏書裡找到",
+     "總譜上直接寫「Non si fa una Cadenza, ma s’attacca subito il seguente」（不要彈華彩，直接接下去），貝多芬自己寫了一小段"
+    ],
+    [
+     "慢樂章接終樂章",
+     "慢樂章結束在 E 小調，不停頓接進終樂章開頭的 C 大調和弦",
+     "慢樂章的 B 大調結尾，一個音降了半音，不停頓接進終樂章"
+    ],
+    [
+     "首演獨奏",
+     "1808 年 12 月 22 日，維也納 Theater an der Wien，貝多芬自己彈",
+     "1811 年 11 月 28 日，萊比錫 Gewandhaus，Friedrich Schneider 彈；貝多芬因為聽力沒有上台"
+    ],
+    [
+     "外號",
+     "沒有",
+     "「皇帝」，不是貝多芬取的，來源不明"
+    ],
+    [
+     "獻給",
+     "魯道夫大公",
+     "魯道夫大公"
+    ]
+   ],
+   "caption": "依維基百科、Aspen 音樂節與波士頓交響樂團的樂曲解說、Henle 出版社部落格整理；樂譜原件未逐頁核對。"
+  },
+  {
+   "type": "p",
+   "text": "開頭最明顯。第四號由鋼琴獨奏先開口，沒有樂團前奏。波士頓交響樂團節目解說的作者 Jan Swafford，形容那句旋律有「內向而迴響的樸素」。樂團接著用同一個旋律進場，音高卻整個偏到別處，落在 B 大調，不是原來的 G 大調，解說稱那是「錯的調」。一般協奏曲都是樂團先把主題交代完，獨奏者才進來，所以早期的評論家覺得鋼琴先開口很不尋常。"
+  },
+  {
+   "type": "p",
+   "text": "第五號正好反過來。樂團先奏三個響亮的和弦（一起響的幾個音），每個和弦後面，鋼琴立刻接一串奔流而下的快速音符。維基百科說，這種開法在古典時期的協奏曲裡是新的。之後鋼琴安靜了近一百個小節，由樂團把兩個主要主題完整奏出。第一樂章也比貝多芬先前任何一首鋼琴協奏曲的第一樂章都長。"
+  },
+  {
+   "type": "p",
+   "text": "**華彩**是第二個差別。樂章快結束時，樂團停下來，獨奏者獨自彈一小段炫技，這叫華彩，傳統上由演奏者臨場發揮。第四號沒有規定，貝多芬 1809 年前後另外寫了好幾組華彩，讓演奏者選用，多數是在魯道夫大公的藏書裡找到的，Henle 出版社推測是為他寫的。第五號的總譜上，貝多芬直接寫下：「Non si fa una Cadenza, ma s'attacca subito il seguente」，意思是不要彈華彩，直接接下一段。他自己寫了一段短的，用到兩個主題，取代演奏者的即興。Aspen 音樂節的解說說，這對貝多芬是不尋常的做法。"
+  },
+  {
+   "type": "p",
+   "text": "第三個差別在樂章之間。第四號的慢樂章結束在 E 小調，不停頓就接進終樂章開頭的 C 大調和弦。第五號的第二樂章是夜曲式的慢板，只有鋼琴、輕輕的弦樂和木管，短而朦朧，調性離原來很遠，在 B 大調。結尾有一個音降了半音，不停頓，直接接進終樂章的主題。終樂章到了尾聲，鋼琴和定音鼓輕聲對答，幾乎停在安靜裡，然後樂團全體一起收尾。"
+  },
+  {
+   "type": "h",
+   "text": "沒有貝多芬的首演"
+  },
+  {
+   "type": "p",
+   "text": "第四號是貝多芬自己在 1808 年 12 月 22 日彈首演的。那場音樂會是他最後一次以獨奏者的身分和樂團同台。第五號的公開首演在 1811 年 11 月 28 日，萊比錫的布商大廈（Gewandhaus），獨奏是 Friedrich Schneider。貝多芬因為聽力，沒有上台。"
+  },
+  {
+   "type": "figure",
+   "id": "f2",
+   "kind": "photo",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/5/51/Altes_Gewandhaus.jpg",
+   "width": 1000,
+   "height": 709,
+   "alt": "黑白照片：一間沒有人的長形音樂廳，兩側牆上有拱門和樓上的廊座，天花板掛著幾盞燈，地上排滿一排排深色長椅，遠處是舞台。",
+   "caption": "萊比錫舊 Gewandhaus 的音樂廳內部，Hermann Walter 拍攝，1885 年以前，Stadtgeschichtliches Museum Leipzig 藏。1811 年《第五號鋼琴協奏曲》就在這一座廳首演；這張照片比首演晚了至少七十年，廳內陳設不一定和 1811 年相同。",
+   "credit": "Hermann Walter（1838–1909）攝；Stadtgeschichtliches Museum Leipzig, Inv.Nr. F/11/2009",
+   "license": "Public domain",
+   "license_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Altes_Gewandhaus.jpg",
+   "made": "1885 年以前",
+   "depicts": "舊 Gewandhaus 音樂廳（1811 年首演第五號的地方）"
+  },
+  {
+   "type": "p",
+   "text": "維也納首演在 1812 年 2 月 12 日，獨奏是貝多芬的學生徹爾尼（Carl Czerny）；英國首演在 1820 年 5 月 8 日。貝多芬此後沒有再寫鋼琴協奏曲。同時代的評論稱讚它的獨創和美，批評的是長。"
+  },
+  {
+   "type": "p",
+   "text": "後來的人評價很高。鋼琴家 Alfred Brendel 稱它是「高貴的自由之景」；Alfred Einstein 稱它是「軍事概念的神化」。李斯特一生都在演這首。"
+  },
+  {
+   "type": "h",
+   "text": "按下播放，聽哪三個地方"
+  },
+  {
+   "type": "p",
+   "text": "下面這版是 **Wilhelm Kempff** 彈鋼琴、Ferdinand Leitner 指揮柏林愛樂，1961 年錄於柏林，Deutsche Grammophon 發行。Spotify 上若找不到這一版，換別的錄音也行，三個地方都在。"
+  },
+  {
+   "type": "list",
+   "items": [
+    "第一樂章最開頭：三個響亮的和弦，每一個後面都跟著鋼琴的一串奔流。聽它怎麼一開口就把整個舞台占滿。",
+    "第一樂章快結束時：樂團停下來之後，鋼琴彈的那一小段。那是貝多芬自己寫的，不是演奏者的即興。",
+    "第二樂章最後：一個音降了半音，樂章沒有停，直接接進終樂章。再往後聽到尾聲，鋼琴和定音鼓輕聲對答。"
+   ]
+  },
+  {
+   "type": "music",
+   "composer": "貝多芬（Ludwig van Beethoven）",
+   "work": "降 E 大調第五號鋼琴協奏曲「皇帝」，作品 73",
+   "work_original": "Piano Concerto No. 5 in E-flat major, Op. 73 \"Emperor\"",
+   "composed": "1809",
+   "performers": "威廉・肯普夫（Wilhelm Kempff）鋼琴，費迪南・萊特納（Ferdinand Leitner）指揮柏林愛樂（Berliner Philharmoniker）",
+   "recording": "Deutsche Grammophon，1961 年 7 月 3–5 日錄於柏林 UFA-Tonstudio",
+   "duration": "約 40 分鐘",
+   "movements": [
+    "I. Allegro",
+    "II. Adagio un poco mosso",
+    "III. Rondo: Allegro ma non troppo"
+   ],
+   "spotify": {
+    "album": "",
+    "tracks": [],
+    "query": "Beethoven Piano Concerto No. 5 Emperor Kempff Leitner Berliner Philharmoniker",
+    "artist_hint": "Kempff",
+    "track_filter": [
+     "Piano Concerto No. 5"
+    ]
+   }
+  }
+ ],
+ "sources": [
+  {
+   "title": "Piano Concerto No. 5 (Beethoven)",
+   "publisher": "維基百科（英文版，二手）",
+   "date": "未註明",
+   "url": "https://en.wikipedia.org/wiki/Piano_Concerto_No._5_(Beethoven)",
+   "note": "1809 年寫成、首演（1811-11-28 萊比錫、1812-02-12 維也納）與獨奏者、三樂章與編制、開頭的三個和弦、華彩禁令、慢樂章接終樂章、「皇帝」名稱的來歷、年金協議；該頁說 4 月完成與砲擊時間互相矛盾，不採；2026-11-30 查閱"
+  },
+  {
+   "title": "Piano Concerto No. 4 (Beethoven)",
+   "publisher": "維基百科（英文版，二手）",
+   "date": "未註明",
+   "url": "https://en.wikipedia.org/wiki/Piano_Concerto_No._4_(Beethoven)",
+   "note": "第四號的寫作年代、1808-12-22 首演由貝多芬獨奏、開頭與 B 大調、慢樂章接終樂章；2026-11-30 查閱"
+  },
+  {
+   "title": "Piano Concerto No. 5 in E flat, op. 73, “Emperor”（節目解說，署名 © S. L.）",
+   "publisher": "Aspen Music Festival",
+   "date": "未註明",
+   "url": "https://www.aspenmusicfestival.com/program_notes/view/beethoven-piano-concerto-no.-5-in-e-flat-op.-73-emperor",
+   "note": "開頭的三個和弦與鋼琴靜默近百小節、「Non si fa una Cadenza」註記、尾聲鋼琴與定音鼓對答、與第四號的比較；2026-11-30 查閱"
+  },
+  {
+   "title": "Beethoven's 'Emperor' Concerto, Op. 73: What the Name Hides",
+   "publisher": "The Classic Note（網站，無署名，二手）",
+   "date": "未註明",
+   "url": "https://theclassicnote.com/beethoven-piano-concerto-5-emperor-op73/",
+   "note": "1809 年維也納被圍、貝多芬躲地窖、「皇帝」不見於貝多芬任何手稿書信、華彩註記原文；2026-11-30 查閱"
+  },
+  {
+   "title": "The Story Behind: Beethoven's Piano Concerto No.5 (“Emperor”)",
+   "publisher": "Rhode Island Philharmonic（Michael Fink 撰）",
+   "date": "2021-06-09",
+   "url": "https://www.riphil.org/blog/the-story-behind-beethovens-piano-concerto-emperor",
+   "note": "華彩註記的第三個出處、貝多芬聽力不能再彈、此後沒有再寫鋼琴協奏曲的說法；該頁把首演寫成 1812 年，與其他來源不符，不採；2026-11-30 查閱"
+  },
+  {
+   "title": "Piano Concerto No. 4（樂曲解說，Jan Swafford 撰）",
+   "publisher": "Boston Symphony Orchestra",
+   "date": "未註明",
+   "url": "https://www.bso.org/works/piano-concerto-no-4",
+   "note": "第四號由鋼琴先開口、樂團在「錯的調」B 大調進場、1808-12-22 首演同場節目；2026-11-30 查閱"
+  },
+  {
+   "title": "Beethoven performing Beethoven? The composer writing his own cadenzas",
+   "publisher": "Henle Verlag 部落格（Norbert Müllemann 撰）",
+   "date": "2019-12-09",
+   "url": "https://www.henle.de/blog/en/2019/12/09/beethoven-performing-beethoven-the-composer-writing-his-own-cadenzas/",
+   "note": "貝多芬為第四號寫的多組華彩約 1809 年前後出現、多數在魯道夫大公藏書中；寫給大公是 Henle 的推論；2026-11-30 查閱"
+  },
+  {
+   "title": "Archduke Rudolf of Austria",
+   "publisher": "維基百科（英文版，二手）",
+   "date": "未註明",
+   "url": "https://en.wikipedia.org/wiki/Archduke_Rudolf_of_Austria",
+   "note": "生卒、1803 或 1804 年起向貝多芬學琴、獻給他的作品、1819 年任奧洛穆茨大主教與樞機；2026-11-30 查閱"
+  },
+  {
+   "title": "Gewandhaus",
+   "publisher": "維基百科（英文版，二手）",
+   "date": "未註明",
+   "url": "https://en.wikipedia.org/wiki/Gewandhaus",
+   "note": "舊 Gewandhaus 的位置與 1884 年換新廳、第五號 1811 年在此首演；2026-11-30 查閱"
+  },
+  {
+   "title": "Piano Concerto No.5, Op.73 (Beethoven, Ludwig van)",
+   "publisher": "IMSLP",
+   "date": "未註明",
+   "url": "https://imslp.org/wiki/Piano_Concerto_No.5,_Op.73_(Beethoven,_Ludwig_van)",
+   "note": "1809 年手稿（柏林國家圖書館）、1811 年 Breitkopf & Härtel 初版；只讀頁面資料，未逐頁核對掃描樂譜；2026-11-30 查閱"
+  },
+  {
+   "title": "Beethoven – Piano Concerto No. 5, Kempff / Leitner, Deutsche Grammophon 138 777 SLPM",
+   "publisher": "pianistdiscography.com",
+   "date": "未註明",
+   "url": "https://pianistdiscography.com/discography/pianistLabel.php?cdnum=4895",
+   "note": "演出者、廠牌、1961 年 7 月 3–5 日於 UFA-Tonstudio 錄音；2026-11-30 查閱"
+  }
+ ]
+}
