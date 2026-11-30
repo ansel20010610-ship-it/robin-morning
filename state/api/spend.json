@@ -486,6 +486,12 @@
    "shift": "column",
    "usd": 4.132,
    "status": "success"
+  },
+  {
+   "at": "2026-12-01T05:39+08:00",
+   "shift": "concerts",
+   "usd": 0.551,
+   "status": "success"
   }
  ]
 }
