@@ -1,4 +1,15 @@
 {
+  "1": {
+    "finished_at": "2026-12-01T00:54:34+08:00",
+    "missing": [
+      "football",
+      "news",
+      "architecture",
+      "philosophy",
+      "poem"
+    ],
+    "note": "精簡：music（《皇帝》協奏曲，compare/listener）；devotion 以弗所書 3:16–19"
+  },
   "column": {
     "finished_at": "2026-11-30T22:53:38+08:00",
     "missing": [
