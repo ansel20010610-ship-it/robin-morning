@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-30",
+  "checked": "2026-12-01",
   "events": [
     {
       "id": "wispelwey-bach-suites-2026",
@@ -694,42 +694,6 @@
         {
           "title": "牛耳售票頁",
           "url": "https://ticket.mna.com.tw/UTK0201_?PRODUCT_ID=P1EUV5H4"
-        }
-      ]
-    },
-    {
-      "id": "lozakovich-bach-recital-2026",
-      "title": "洛薩科維契小提琴獨奏會",
-      "kind": "獨奏",
-      "rating": 4,
-      "why": "2001年生、15歲就簽下DG的小提琴家洛薩科維契，一晚獨拉三首巴赫無伴奏，最後是收著〈夏康〉的第二號組曲。不設中場，一把琴拉到底。",
-      "who": "丹尼爾．洛薩科維契（小提琴）",
-      "program": "巴赫：E大調第三號無伴奏小提琴組曲（BWV 1006）、g小調第一號無伴奏小提琴奏鳴曲（BWV 1001）、d小調第二號無伴奏小提琴組曲（BWV 1004，含〈夏康〉）",
-      "price": "NT$800–2,400",
-      "note": "19:00 一樓大廳導聆；無中場，不開放遲進",
-      "shows": [
-        {
-          "date": "2026-11-30",
-          "time": "19:30",
-          "city": "台北",
-          "venue": "國家音樂廳",
-          "tickets": "https://www.opentix.life/event/2066352308351729665"
-        }
-      ],
-      "added": "2026-11-09",
-      "uids": [
-        "6a3424d226b3243414ccd438",
-        "ntch:28883",
-        "bach:6aeb06f5de1564606436c170"
-      ],
-      "sources": [
-        {
-          "title": "巴哈靈感音樂文化協會活動頁",
-          "url": "https://bachinspiration.org/events"
-        },
-        {
-          "title": "OPENTIX 節目頁",
-          "url": "https://www.opentix.life/event/2066352308351729665"
         }
       ]
     },
@@ -2068,10 +2032,13 @@
           "date": "2027-03-17",
           "time": "19:00",
           "city": "台北",
-          "venue": "國家音樂廳"
+          "venue": "國家音樂廳",
+          "tickets": "https://www.opentix.life/event/2124784896723058688"
         }
       ],
-      "uids": [],
+      "uids": [
+        "2124784896723058688"
+      ],
       "sources": [
         {
           "title": "國家交響樂團節目頁",
