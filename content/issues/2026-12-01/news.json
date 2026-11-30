@@ -1,0 +1,230 @@
+{
+ "column": "news",
+ "date": "2026-12-01",
+ "title": "西班牙桑傑士辭黨魁，右派加極右席次過半",
+ "dek": "法國前總統薩科齊上訴失敗，愛沙尼亞關了對俄口岸；台灣的新莊工地旁，磚牆倒塌造成三名工人死亡。",
+ "brief": "西班牙代理總理桑傑士辭去社會黨秘書長，人民黨加呼聲黨合計 184 席，過了 176 席的門檻。法國前總統薩科齊在巴黎上訴法院維持共謀罪有罪，律師說會上訴最高法院。以色列批准國際穩定部隊的初期試行部隊進入加薩，沒說何時進入。",
+ "topic_key": "news:2026-12-01",
+ "voice": "wire",
+ "status": "update",
+ "updated_at": "2026-12-01T05:24:21+08:00",
+ "spoiler": null,
+ "disclaimer": null,
+ "sources": [
+  {
+   "title": "Former French president Sarkozy loses appeal against conspiracy conviction, will go to top court",
+   "publisher": "法國 24 電視台",
+   "date": "2026-11-30",
+   "url": "https://www.france24.com/en/france/20261130-former-french-president-sarkozy-loses-appeal-against-conspiracy-conviction-will-go-to-top-court",
+   "note": "5 年刑期、罰款 10 萬歐元、5 年公職禁令、不立即收押、上訴最高法院、案情背景"
+  },
+  {
+   "title": "Spain's right hails 'sweeping change' as Sanchez's eight-year rule ends",
+   "publisher": "法國 24 電視台",
+   "date": "2026-11-30",
+   "url": "https://www.france24.com/en/europe/20261130-spain-snap-election-right-wing-win-pedro-sanchez",
+   "note": "席次 132／116／52、合計 184、投票率逾 79%、費霍與阿巴斯卡說法；幾乎全部開完的數字，搜尋摘要另有略不同的席次"
+  },
+  {
+   "title": "Spain's Sanchez resigns as Socialist Party leader after election loss",
+   "publisher": "法國 24 電視台",
+   "date": "2026-11-30",
+   "url": "https://www.france24.com/en/video/20261130-spain-s-sanchez-resigns-as-socialist-party-leader-after-election-loss",
+   "note": "辭社會黨秘書長與議員、電視談話引句；頁面無席次"
+  },
+  {
+   "title": "Trump hails Sanchez's defeat as world reacts to Spain's shift to the right",
+   "publisher": "半島電視台",
+   "date": "2026-11-30",
+   "url": "https://www.aljazeera.com/news/2026/11/30/trump-hails-sanchezs-defeat-as-world-reacts-to-spains-shift-to-the-right",
+   "note": "各國反應；沒有席次明細"
+  },
+  {
+   "title": "Board of Peace officials brief Trump as Israel approves international stabilisation force in Gaza",
+   "publisher": "法國 24 電視台",
+   "date": "2026-11-30",
+   "url": "https://www.france24.com/en/middle-east/20261130-board-of-peace-officials-brief-trump-as-israel-approves-international-stabilisation-force-in-gaza",
+   "note": "以色列外交部 11 月 29 日宣布初期試行部隊；華府簡報（匿名官員）；停火卡關三項；沒有部隊規模與時程"
+  },
+  {
+   "title": "Kosovo, Albania and Morocco sign onto Board of Peace Gaza force",
+   "publisher": "半島電視台",
+   "date": "2026-11-30",
+   "url": "https://www.aljazeera.com/news/2026/11/30/kosovo-albania-and-morocco-sign-onto-board-of-peace-gaza-force",
+   "note": "姆拉德諾夫對安理會說法、三國參加、哈瑪斯立場、加薩衛生部 1,727 與 7.4 萬、占領約 60%"
+  },
+  {
+   "title": "Estonia prepares to close Russian border crossings, deepening rift",
+   "publisher": "半島電視台",
+   "date": "2026-11-30",
+   "url": "https://www.aljazeera.com/news/2026/11/30/estonia-prepares-to-close-russian-border-crossings-deepening-rift",
+   "note": "週一晚間 7 時（格林威治 17 時）關閉、至少六個月、76 萬次過境等數字、米歇爾與塔羅說法、俄方說法；內文另寫「from December 1」"
+  },
+  {
+   "title": "Estonia to shut border with Russia over alleged sabotage plot",
+   "publisher": "法國 24 電視台",
+   "date": "2026-11-30",
+   "url": "https://www.france24.com/en/europe/20261130-estonia-border-russia-alleged-sabotage-plot",
+   "note": "時間寫法同半島、另寫 as of December 1；未提鐵路"
+  },
+  {
+   "title": "Ex-Philippine leader Duterte pleads not guilty at ICC trial",
+   "publisher": "半島電視台",
+   "date": "2026-11-30",
+   "url": "https://www.aljazeera.com/news/2026/11/30/ex-philippine-leader-duterte-pleads-not-guilty-at-icc-trial",
+   "note": "三項謀殺或謀殺未遂、80 多起、81 歲、2025 年 3 月送海牙、判決不早於 2028；沒有本人引句"
+  },
+  {
+   "title": "Ex-Philippines leader Duterte pleads not guilty at start of ICC trial",
+   "publisher": "法國 24 電視台",
+   "date": "2026-11-30",
+   "url": "https://www.france24.com/en/video/20261130-ex-philippines-leader-duterte-pleads-not-guilty-at-start-of-icc-trial",
+   "note": "影音頁：反人類罪、答辯無罪、11 月 30 日開庭"
+  },
+  {
+   "title": "雲林疑遺失2名冊、3袋用餘票　選委會稱恐放錯袋12/7驗票釐清",
+   "publisher": "公視新聞網",
+   "date": "2026-11-30",
+   "url": "https://news.pts.org.tw/article/837931",
+   "note": "2 本名冊、3 袋用餘票、陳良駿說法、12 月 7 日驗票、劉建國回應"
+  },
+  {
+   "title": "Three workers killed in wall collapse at New Taipei construction site (update)",
+   "publisher": "中央社焦點台灣",
+   "date": "2026-11-30",
+   "url": "https://focustaiwan.tw/society/202611300021",
+   "note": "時間、三人身分與找到時間、初步原因、朱惕之與侯友宜說法、罰則"
+  },
+  {
+   "title": "防網銀盜轉金管會擬停用OTP驗證　銀行公會研議改採生物辨識",
+   "publisher": "公視新聞網",
+   "date": "2026-11-30",
+   "url": "https://news.pts.org.tw/article/837964",
+   "note": "彭金隆在財委會說法、案件破百件與逾 20 家機構（與另一篇不同）、2027 年第一季"
+  },
+  {
+   "title": "OTP遭攔截金管會要求檢討　銀行公會研議改生物辨識認證",
+   "publisher": "公視新聞網",
+   "date": "2026-11-30",
+   "url": "https://news.pts.org.tw/article/838017",
+   "note": "惡意 APP 攔截簡訊、只寫「多起」；與 837964 件數與時程說法不一致，稿中保守"
+  }
+ ],
+ "body": [
+  {
+   "type": "p",
+   "text": "西班牙大選幾乎開完票，右派的人民黨加極右的呼聲黨合計 **184 席**，過了半數門檻；執政八年的代理總理**桑傑士**昨天宣布辭去社會黨秘書長。"
+  },
+  {
+   "type": "table",
+   "title": "西班牙國會席次（共 350 席）",
+   "head": [
+    "政黨",
+    "席次",
+    "比 2023 年"
+   ],
+   "rows": [
+    [
+     "人民黨（PP）",
+     "132",
+     "少 5"
+    ],
+    [
+     "社會黨（PSOE）",
+     "116",
+     "少 5"
+    ],
+    [
+     "呼聲黨（Vox）",
+     "52",
+     "多 19"
+    ],
+    [
+     "人民黨加呼聲黨",
+     "184",
+     "過半門檻 176"
+    ]
+   ],
+   "caption": "法國 24 在幾乎開完票後的數字；投票率逾 79%，為 1982 年以來最高。"
+  },
+  {
+   "type": "news",
+   "title": "世界",
+   "items": [
+    {
+     "headline": "桑傑士辭黨魁，右派席次過半",
+     "summary": "人民黨 132 席加呼聲黨 52 席，合計 184 席，過了 176 席的門檻。桑傑士說辭去黨魁，是讓社會黨「再站起來」的第一步。人民黨黨魁費霍稱呼聲黨是「特別」夥伴，但沒提聯合政府；若共組政府，會是獨裁者佛朗哥 1975 年過世後，極右首度進入全國政府。",
+     "source": "法國 24 電視台、半島電視台",
+     "url": "https://www.france24.com/en/europe/20261130-spain-snap-election-right-wing-win-pedro-sanchez",
+     "when": "11 月 29 至 30 日，西班牙",
+     "place": "ES"
+    },
+    {
+     "headline": "薩科齊上訴失敗，暫不收押",
+     "summary": "法國前總統薩科齊昨天在巴黎上訴法院輸了，「犯罪共謀」有罪維持，刑期 5 年、罰款 10 萬歐元。檢方說他陣營在 2005 年提議協助撤銷利比亞情報首長的通緝令，換取競選資金。法院沒有立即收押；他否認不法，律師說將上訴最高法院。",
+     "source": "法國 24 電視台",
+     "url": "https://www.france24.com/en/france/20261130-former-french-president-sarkozy-loses-appeal-against-conspiracy-conviction-will-go-to-top-court",
+     "when": "11 月 30 日，法國；台灣時間同日",
+     "place": "FR"
+    },
+    {
+     "headline": "以色列准國際部隊進加薩",
+     "summary": "以色列外交部 11 月 29 日說，允許國際穩定部隊的初期試行部隊進入加薩，沒說何時。和平委員會負責人姆拉德諾夫 30 日對聯合國安理會說部隊「已動員」。哈瑪斯拒絕解除武裝，以色列說哈瑪斯必須被拆解，停火計畫仍卡關。",
+     "source": "法國 24 電視台、半島電視台",
+     "url": "https://www.france24.com/en/middle-east/20261130-board-of-peace-officials-brief-trump-as-israel-approves-international-stabilisation-force-in-gaza",
+     "when": "11 月 29 至 30 日，以色列、美國",
+     "place": [
+      "IL",
+      "PS"
+     ]
+    },
+    {
+     "headline": "愛沙尼亞關閉對俄口岸",
+     "summary": "愛沙尼亞是歐盟與北約成員。當地 11 月 30 日晚間 7 時（台灣時間 12 月 1 日凌晨 1 時）起，關閉對俄羅斯的公路與步行口岸，至少六個月。愛沙尼亞說 11 月稍早的無人機工廠縱火未遂是莫斯科策動，俄方否認，稱此舉是「新鐵幕」。",
+     "source": "半島電視台、法國 24 電視台",
+     "url": "https://www.aljazeera.com/news/2026/11/30/estonia-prepares-to-close-russian-border-crossings-deepening-rift",
+     "when": "11 月 30 日，愛沙尼亞",
+     "place": "EE"
+    },
+    {
+     "headline": "杜特蒂在海牙受審答辯無罪",
+     "summary": "前菲律賓總統杜特蒂（81 歲）昨天在海牙的國際刑事法院開庭，對三項謀殺或謀殺未遂罪名答辯無罪。檢方預計提出 80 多起反毒戰爭的謀殺指控。判決不太可能早於 2028 年。",
+     "source": "半島電視台、法國 24 電視台",
+     "url": "https://www.aljazeera.com/news/2026/11/30/ex-philippine-leader-duterte-pleads-not-guilty-at-icc-trial",
+     "when": "11 月 30 日，荷蘭海牙",
+     "place": "PH"
+    }
+   ]
+  },
+  {
+   "type": "news",
+   "title": "台灣",
+   "items": [
+    {
+     "headline": "雲林驗票封存時少了名冊",
+     "summary": "雲林縣長選舉，張嘉郡以 173 票差輸給劉建國，聲請驗票。封存時發現少了 2 本選舉名冊與 3 袋用餘票；縣選委會說是人員忙中有錯，放進同一個袋子。法院表示驗票預計 12 月 7 日開始。",
+     "source": "公視新聞網",
+     "url": "https://news.pts.org.tw/article/837931",
+     "when": "11 月 30 日，台灣時間",
+     "place": "TW"
+    },
+    {
+     "headline": "新莊工地旁磚牆倒塌三人死",
+     "summary": "新北市新莊區工地旁的老舊磚牆昨天下午約 3 時倒塌，三名工人被埋，送醫後宣告不治。初步調查，連續壁開挖可能損及磚牆，原因尚未確認。工地已勒令停工，案件將以過失致死移送檢方。",
+     "source": "中央社焦點台灣",
+     "url": "https://focustaiwan.tw/society/202611300021",
+     "when": "11 月 30 日下午，台灣時間",
+     "place": "TW"
+    },
+    {
+     "headline": "金管會擬全面停用簡訊 OTP",
+     "summary": "金管會主委彭金隆昨天在立法院說，將朝全面停用簡訊 OTP（一次性密碼）推進。近期多起網銀被盜轉案，手機被植入惡意程式攔截簡訊。銀行公會研議改用生物辨識。",
+     "source": "公視新聞網",
+     "url": "https://news.pts.org.tw/article/837964",
+     "when": "11 月 30 日，台灣時間",
+     "place": "TW"
+    }
+   ]
+  }
+ ]
+}
