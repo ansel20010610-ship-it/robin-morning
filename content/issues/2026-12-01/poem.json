@@ -1,0 +1,207 @@
+{
+  "column": "poem",
+  "date": "2026-12-01",
+  "title": "19 世紀斷氣那幾天，一隻老鳥在唱歌",
+  "dek": "全詩 32 行，寫到第 10 行，眼前的土地成了一具屍首：剛走到盡頭的 19 世紀。",
+  "brief": "1900 年 12 月，19 世紀的最後一個月，六十歲的哈代寫了一隻又老又瘦的鶇鳥，在寒風裡放聲唱歌。他在四周找不到值得高興的理由，只好說那歌聲裡大概有某種盼望，「牠知道，而我不知道」。",
+  "topic_key": "poem:hardy-the-darkling-thrush",
+  "form": "reverse",
+  "voice": "reader",
+  "updated_at": "2026-12-01T01:45:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Mistle_Thrush_%2838921470402%29.jpg/1280px-Mistle_Thrush_%2838921470402%29.jpg",
+    "width": 1280,
+    "height": 853,
+    "alt": "一隻胸前布滿深色斑點的褐色小鳥，站在積了雪的樹枝上，頭朝右。四周是交錯的光禿枝條，枝上都蓋著雪，背景是灰白的天空，空中有細細的落雪。",
+    "caption": "槲鶇，鶇鳥的一種，2017 年 12 月 10 日在雪裡拍的。哈代詩裡沒說是哪一種鶇，只說牠又老又瘦、羽毛被風吹亂，站在頭頂光禿的細枝上唱歌。",
+    "credit": "gailhampshire（Flickr），經 Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mistle_Thrush_(38921470402).jpg",
+    "made": "2017"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "詩寫到結尾，一個人站在冬天傍晚的樹林邊，剛聽完一隻鳥唱歌。他猜那隻鳥懂得某種盼望，而他自己不懂。他沒有跟著高興起來，也沒有說那隻鳥傻，就停在這裡。寫這首詩的是**哈代**（Thomas Hardy），寫《黛絲姑娘》的那位英國小說家，那年六十歲，住在英格蘭西南部的小城多徹斯特。詩末他自己記了日期：**1900 年 12 月**。照嚴格的算法，19 世紀要到 1900 年 12 月 31 日才結束，所以這是那個世紀的最後一個月。"
+    },
+    {
+      "type": "p",
+      "text": "哈代一直覺得自己首先是詩人，可是他先靠小說出名，第一本詩集到 1898 年才出；進了 20 世紀，他就只出詩了。這首詩的手稿上，題目原本叫**〈在世紀的臨終床邊〉**，1900 年 12 月 29 日登在倫敦一份畫報週刊上，後來收進詩集時改名〈暮色中的鶇鳥〉（The Darkling Thrush）。鶇是一類鳴禽，頭圖那隻是其中的槲鶇。要明白他怎麼走到「而我不知道」，得回到開頭那道柵門。"
+    },
+    {
+      "type": "quote",
+      "text": "我倚在一道矮樹林的柵門上，\n那時霜灰得像鬼影，\n冬天剩下的殘渣，讓白晝\n那隻越來越弱的眼睛一片荒涼。\n糾結的藤蔓在天上劃出刻痕，\n像斷了的琴上脫落的弦，\n附近走動的人們\n都已回到自家的爐火旁。\n\n這片土地瘦削尖利的五官，看來就像\n這個世紀伸直了的遺體，\n陰雲的頂篷是他的墓室，\n風是他的輓歌。\n萌芽與出生那古老的脈搏\n已經縮得又硬又乾，\n地上每一個魂靈\n都好像和我一樣，沒了熱度。\n\n忽然一個聲音迸出來，在\n頭頂荒涼的細枝之間，\n唱著全心全意的晚禱，\n歡喜沒有邊際；\n一隻老鶇鳥，衰弱、乾瘦、小小的，\n羽毛被狂風吹得翻亂，\n牠就這樣選了，把自己的靈魂\n拋向越來越濃的昏暗。\n\n要唱這樣的頌歌，\n唱得這樣狂喜，\n地上萬物寫著的理由\n遠遠近近，卻少得可憐，\n少到我不禁想，有什麼在\n牠快樂的晚安曲裡顫動：\n某種有福的盼望，牠知道，\n而我不知道。",
+      "original": "I leant upon a coppice gate\nWhen Frost was spectre-gray,\nAnd Winter's dregs made desolate\nThe weakening eye of day.\nThe tangled bine-stems scored the sky\nLike strings from broken lyres,\nAnd all mankind that haunted nigh\nHad sought their household fires.\n\nThe land's sharp features seemed to be\nThe Century's corpse outleant,\nHis crypt the cloudy canopy,\nThe wind his death-lament.\nThe ancient pulse of germ and birth\nWas shrunken hard and dry,\nAnd every spirit upon earth\nSeemed fervourless as I.\n\nAt once a voice outburst among\nThe bleak twigs overhead\nIn a full-hearted evensong\nOf joy illimited;\nAn aged thrush, frail, gaunt, and small,\nIn blast-beruffled plume,\nHad chosen thus to fling his soul\nUpon the growing gloom.\n\nSo little cause for carollings\nOf such ecstatic sound\nWas written on terrestrial things\nAfar or nigh around,\nThat I could think there trembled through\nHis happy good-night air\nSome blessed Hope, whereof he knew\nAnd I was unaware.",
+      "cite": "哈代（Thomas Hardy），〈暮色中的鶇鳥〉（The Darkling Thrush），詩末署 1900 年 12 月；原文依《過去與現在的詩》（Poems of the Past and the Present）第二版，紐約與倫敦 Harper & Brothers，1902 年。本文自譯"
+    },
+    {
+      "type": "facts",
+      "title": "這首詩",
+      "items": [
+        [
+          "作者",
+          "湯瑪斯・哈代（Thomas Hardy，1840–1928），英國小說家、詩人，住在多塞特郡的多徹斯特"
+        ],
+        [
+          "詩題",
+          "〈暮色中的鶇鳥〉（The Darkling Thrush）；手稿題目 By the Century's Deathbed"
+        ],
+        [
+          "寫作",
+          "詩末署 1900 年 12 月；手稿署多徹斯特，1899–1900"
+        ],
+        [
+          "首次刊出",
+          "1900 年 12 月 29 日，倫敦週刊 The Graphic"
+        ],
+        [
+          "收入",
+          "詩集《過去與現在的詩》，1901 年"
+        ],
+        [
+          "形式",
+          "抒情詩，四節，每節八行"
+        ],
+        [
+          "本文依據",
+          "《過去與現在的詩》第二版第 169–171 頁，Harper & Brothers，1902 年（Internet Archive 掃描）"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "大家都回家烤火了"
+    },
+    {
+      "type": "p",
+      "text": "第一節是一個天快黑的冬日。他倚著一道矮樹林的柵門，霜灰得像鬼影，白晝被他寫成一隻「越來越弱的眼睛」，像一個睜不開眼的病人。天上糾結的藤蔓「像斷了的琴上脫落的弦」，這時還沒有任何聲音，琴已經先斷了。這一節的最後兩行把人全送走了：附近走動的人「都已回到自家的爐火旁」。接下來發生的事，只有他一個人在場。"
+    },
+    {
+      "type": "h",
+      "text": "一個世紀斷了氣"
+    },
+    {
+      "type": "p",
+      "text": "第二節他把整片地景看成一具屍首。土地瘦削尖利的輪廓是「這個世紀伸直了的遺體」，雲是墓室的頂，風是輓歌。手稿上那個題目說的就是這裡：他站在世紀的病床邊，病人已經走了。冬天裡沒有東西在長，萌芽與出生的老脈搏「已經縮得又硬又乾」。"
+    },
+    {
+      "type": "p",
+      "tag": "詮釋",
+      "text": "這一節的最後一行要多看一眼：地上每一個魂靈「都好像和我一樣，沒了熱度」。他沒說自己冷，他說全世界都跟他一樣冷，量尺是他自己。「和我一樣」這四個字很容易滑過去，可是下一節出場的，正好是唯一不像他的東西。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "document",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/a/af/A_draft_of_Thomas_Hardy's_%22The_Darkling_Thrush,%22_here_entitled_%22By_the_Century's_Deathbed%22.jpg",
+      "width": 720,
+      "height": 571,
+      "alt": "一張攤開的米色紙，左右兩頁都是褐色墨水的英文手寫詩句，每兩行縮排一次。左頁最上方有一行加了底線的標題，右頁末尾是一個斜斜的簽名。",
+      "caption": "哈代親筆簽名的手稿。左頁最上方是這首詩最初的題目〈在世紀的臨終床邊〉，右頁最後是「而我不知道」那一行和他的簽名。影像出自紐約摩根圖書館與博物館網站。",
+      "credit": "湯瑪斯・哈代手稿；影像經 Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_draft_of_Thomas_Hardy%27s_%22The_Darkling_Thrush,%22_here_entitled_%22By_the_Century%27s_Deathbed%22.jpg",
+      "made": "1899–1900"
+    },
+    {
+      "type": "h",
+      "text": "一隻又老又瘦的鳥"
+    },
+    {
+      "type": "p",
+      "text": "第三節第一個詞是「忽然」，頭頂荒涼的細枝之間迸出一個聲音，唱的是「全心全意的晚禱」。晚禱是教會在黃昏做的禮拜，大半時間在唱詩篇，英國國教會天天傍晚都有。他讓一隻鳥在沒有人的野地裡，把這場禮拜唱完。然後才讓我們看見唱歌的是誰：「一隻老鶇鳥，衰弱、乾瘦、小小的」，羽毛還被狂風吹得翻亂。"
+    },
+    {
+      "type": "p",
+      "tag": "詮釋",
+      "text": "一個六十歲的人，碰上一隻老鳥。牠的處境不比他好，一樣老，一樣站在冷風裡。差別在一個動詞：牠「選了」，把靈魂拋出去。歌是牠自己選的，天氣沒給牠任何理由。而且牠拋向的是「越來越濃的昏暗」，天並沒有因為牠開口就亮一點。"
+    },
+    {
+      "type": "h",
+      "text": "地上寫著的理由"
+    },
+    {
+      "type": "p",
+      "text": "第四節他開始找原因。他說地上萬物「寫著的理由」少得可憐，好像大地是一頁紙，遠遠近近他都讀過了，上面就是沒寫這隻鳥為什麼這麼高興。找不到，他沒有說鳥錯了，只說「我不禁想」，往後退了一步。他想到的是「某種有福的盼望」。這個說法，上教會的人聽來耳熟：提多書 2 章 13 節說信徒「等候所盼望的福」，在英國人讀的欽定本聖經裡，這一句和哈代用的是同一個說法。"
+    },
+    {
+      "type": "p",
+      "text": "有人把這首詩讀成希望戰勝了絕望，我不這樣讀。**盼望在詩裡是真的，可是它在鳥那一邊。**第二節，地上每個魂靈都「和我一樣」；到了這裡，終於有一個魂靈跟他不一樣，而他老老實實站在另一邊，沒有假裝自己聽懂了。世紀斷了氣，鳥還在唱，他照實寫下那兩行：「某種有福的盼望，牠知道，／而我不知道。」"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Poems of the Past and the Present, second edition",
+      "publisher": "Harper & Brothers（Internet Archive 掃描）",
+      "date": "1902",
+      "url": "https://archive.org/details/poemsofpastprese00hardrich",
+      "note": "原文依據：第 169–171 頁〈The Darkling Thrush〉，詩末署 December 1900。中譯為本報自譯。與 Wikisource 轉錄本（未註明底本）的異文：第 6 行 from／of、第 17 行 outburst／arose、第 16 行 fervourless／fervorless、第 25 行 carollings／carolings；1903 年 Macmillan 倫敦版（archive.org poemsofpastandpr00harduoft）與 1902 年版相同。2026-11-30 查閱。"
+    },
+    {
+      "title": "The Darkling Thrush",
+      "publisher": "Wikisource（英文）",
+      "url": "https://en.wikisource.org/wiki/The_Darkling_Thrush",
+      "note": "對照用轉錄本，未註明底本；本文不依此本。2026-11-30 查閱。"
+    },
+    {
+      "title": "The Darkling Thrush",
+      "publisher": "Wikipedia（英文）",
+      "url": "https://en.wikipedia.org/wiki/The_Darkling_Thrush",
+      "note": "原題 By the Century's Deathbed；1900 年 12 月 29 日首刊於 The Graphic（引摩根圖書館部落格）；收入 Poems of the Past and the Present（1901）。2026-11-30 查閱。"
+    },
+    {
+      "title": "The Darkling Thrush（Poetry for Students）",
+      "publisher": "Gale／Encyclopedia.com",
+      "url": "https://www.encyclopedia.com/arts/educational-magazines/darkling-thrush",
+      "note": "寫於新世紀前夕，首刊 The Graphic，副題 By the Century's Deathbed；哈代寫這首詩時六十歲。2026-11-30 查閱。"
+    },
+    {
+      "title": "Thomas Hardy",
+      "publisher": "Wikipedia（英文）",
+      "url": "https://en.wikipedia.org/wiki/Thomas_Hardy",
+      "note": "生卒 1840-06-02 至 1928-01-11；自認首先是詩人，第一本詩集 1898 年；《黛絲姑娘》1891；1885 年起住多徹斯特 Max Gate；20 世紀只出詩。卒年 1928，至 2026 年已 98 年，可整首刊。2026-11-30 查閱。"
+    },
+    {
+      "title": "File:A draft of Thomas Hardy's \"The Darkling Thrush,\" here entitled \"By the Century's Deathbed\".jpg",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:A_draft_of_Thomas_Hardy%27s_%22The_Darkling_Thrush,%22_here_entitled_%22By_the_Century%27s_Deathbed%22.jpg",
+      "note": "描述：The darkling thrush [here entitled \"By the century's deathbed\"], Dorchester, 1899-1900 : autograph manuscript signed；影像來源為摩根圖書館與博物館部落格（themorgan.org，本報抓取時被擋，未直接讀到）；授權 PD-old-70。"
+    },
+    {
+      "title": "19th century",
+      "publisher": "Wikipedia（英文）",
+      "url": "https://en.wikipedia.org/wiki/19th_century",
+      "note": "19 世紀起於 1801 年 1 月 1 日，止於 1900 年 12 月 31 日。2026-11-30 查閱。"
+    },
+    {
+      "title": "Evensong",
+      "publisher": "Wikipedia（英文）",
+      "url": "https://en.wikipedia.org/wiki/Evensong",
+      "note": "黃昏時分的教會禮拜，以唱詩篇與聖經頌歌為主，通常指英國國教會每日晚禱。2026-11-30 查閱。"
+    },
+    {
+      "title": "Bible (King James)/Titus",
+      "publisher": "Wikisource（英文）",
+      "url": "https://en.wikisource.org/wiki/Bible_(King_James)/Titus",
+      "note": "2:13 Looking for that blessed hope, and the glorious appearing of the great God and our Saviour Jesus Christ。"
+    },
+    {
+      "title": "提多書 2 章 13 節（和合本）",
+      "publisher": "信望愛聖經工具 FHL",
+      "url": "https://bible.fhl.net/new/read.php?chineses=%E5%A4%9A&chap=2&sec=13",
+      "note": "「等候所盼望的福，並等候至大的神和我們救主耶穌基督的榮耀顯現。」2026-11-30 以 scripts/bible.py 核對。"
+    },
+    {
+      "title": "File:Mistle Thrush (38921470402).jpg",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Mistle_Thrush_(38921470402).jpg",
+      "note": "頭圖：gailhampshire 攝，2017-12-10，CC BY 2.0。"
+    }
+  ]
+}
