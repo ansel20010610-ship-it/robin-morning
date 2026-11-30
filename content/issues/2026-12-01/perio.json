@@ -1,0 +1,181 @@
+{
+  "column": "perio",
+  "date": "2026-12-01",
+  "title": "刮完要不要再加點藥？歐洲指引七種都說不",
+  "dek": "低劑量多西環素、他汀類凝膠、益生菌、魚油……刮治時拿來壓發炎的七種藥，2020 年的歐洲牙周炎治療指引一條一條看過，全部不建議。",
+  "brief": "刮治時另外加藥來壓發炎，這類「宿主調節藥」有七種，2020 年的歐洲牙周炎治療指引全部不建議。依據是 Donos 等人整理 58 篇安慰劑對照試驗的系統性回顧。數字最好看的三種凝膠，每一種的試驗都只出自單一團隊，也沒有核准的劑型。",
+  "takeaway": "刮治時加宿主調節藥，2020 年歐洲牙周炎治療指引七種全不建議：低劑量多西環素在深口袋只多減 0.68 毫米，三種凝膠每一種的試驗都只出自單一團隊。把齦下清創做好才是正事。",
+  "chairside": "牙周病治療的重點，是把牙根上的牙結石和細菌清乾淨。歐洲的治療指引不建議另外吃或在牙齦縫裡放那些調整發炎反應的藥，也不建議靠魚油、益生菌來幫忙，因為目前的研究還不夠可靠。",
+  "topic_key": "perio:doi:10.1111/jcpe.13232",
+  "form": "list",
+  "voice": "colleague",
+  "updated_at": "2026-11-30T22:53:00+08:00",
+  "spoiler": null,
+  "disclaimer": "醫學教學導讀，非個別診療建議。",
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Bottle_of_Doxycycline_%2837280175550%29.jpg/1280px-Bottle_of_Doxycycline_%2837280175550%29.jpg",
+    "width": 1280,
+    "height": 960,
+    "alt": "一個橘色塑膠藥瓶橫倒在白色桌面上，瓶口朝前，十來顆咖啡色與白色兩截的膠囊從瓶裡滾出來。",
+    "caption": "多西環素膠囊。這是一般抗生素用途的膠囊，劑量未標示；本文談的低劑量多西環素每天最多 40 毫克，用的是它抑制膠原酶的作用，不是殺菌。照片與研究受試者無關。",
+    "credit": "NIAID（美國國家過敏與傳染病研究所）",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bottle_of_Doxycycline_(37280175550).jpg",
+    "made": "2017"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "刮治做完，常有病人想再吃點什麼、塗點什麼幫忙。這類藥統稱**宿主調節藥**，像低劑量多西環素、魚油，不殺細菌，而是調整身體自己的發炎反應。牙周炎本來就是發炎毀掉骨頭的病，這想法聽來合理。"
+    },
+    {
+      "type": "p",
+      "text": "**歐洲牙周病學會** 2020 年的治療指引，講這類藥的七條建議都只引一篇：倫敦 **Donos** 團隊的系統性回顧，也就是把同題目的試驗找齊一起看，共收 58 篇安慰劑對照、追蹤至少 6 個月的隨機試驗。"
+    },
+    {
+      "type": "p",
+      "text": "指引**七條全部不建議**。回顧和指引是 2020 年的，今天講，是因為病人常這樣問。"
+    },
+    {
+      "type": "table",
+      "title": "刮治時加宿主調節藥：七種藥，指引全說不",
+      "head": [
+        "藥（怎麼給）",
+        "安慰劑對照試驗",
+        "比安慰劑多減的探測深度",
+        "2020 年歐洲 S3 指引"
+      ],
+      "rows": [
+        [
+          "低劑量多西環素（口服，每天最多 40 毫克）",
+          "8 個、610 人；統合 5 個、484 人",
+          "中度口袋（4–6 毫米）6 個月 0.22 毫米；深口袋（7 毫米以上）6 個月 0.68、9 個月 0.62 毫米",
+          "B 級：建議不要（↓）"
+        ],
+        [
+          "他汀類凝膠 1.2%（局部，多用在骨內缺損）",
+          "12 個、753 人，全出自同一研究團隊；統合 9 個、607 人",
+          "骨內缺損 6 個月 1.83 毫米，9 個月 2.25 毫米",
+          "A 級：強建議不要（↓↓）"
+        ],
+        [
+          "雙磷酸鹽（局部凝膠，或口服）",
+          "局部 7 個、348 人，全出自同一研究團隊；口服 2 個、90 人",
+          "局部用在骨內缺損，統合 5 個：6 個月 2.15 毫米；口服未統合",
+          "A 級：強建議不要（↓↓）"
+        ],
+        [
+          "二甲雙胍凝膠 1%（局部）",
+          "6 個、313 人，全出自同一研究團隊",
+          "6 個月 2.07 毫米",
+          "A 級：強建議不要（↓↓）"
+        ],
+        [
+          "益生菌",
+          "5 個、176 人",
+          "6 個月 0.38 毫米，看不出差別",
+          "B 級：建議不要（↓）"
+        ],
+        [
+          "非類固醇消炎止痛藥（局部或口服）",
+          "局部 2 個、88 人；口服 2 個、133 人",
+          "未統合；局部沒有加分，口服好處有限",
+          "A 級：強建議不要（↓↓）"
+        ],
+        [
+          "Omega-3 脂肪酸（魚油，口服）",
+          "3 個、160 人",
+          "未統合；劑量配方各不相同，下不了結論",
+          "A 級：強建議不要（↓↓）"
+        ]
+      ],
+      "caption": "數字是加藥組比「刮治加安慰劑」多減的探測深度。他汀類、雙磷酸鹽、二甲雙胍三種凝膠都是仿單外配方，沒有核准的劑型。等級依德國科學醫學會（AWMF）的分法：A 是強建議，B 是建議，箭頭朝下表示「不要」。依 Sanz 等 2020 年 EFP S3 指引全文第 6.3 節（建議 2.6–2.12，依據皆為 Donos 等的回顧）整理，非原表轉載。"
+    },
+    {
+      "type": "p",
+      "text": "1. 低劑量多西環素取的是抑制膠原酶的作用，不是殺菌。它主要對深口袋有用，吃下去卻是作用到全身，一吃 6 到 9 個月，也要顧慮抗藥性，有一個試驗出現肝指數升高。"
+    },
+    {
+      "type": "quote",
+      "text": "深口袋的臨床意義（6 個月 0.68 毫米、9 個月 0.62 毫米）很小，因為再做一次非手術的牙根清創，可能就會讓探測深度再減少；局部給藥系統也可能有差不多的效果。",
+      "original": "The clinical significance in deep sites (0.68 mm at 6 months and 0.62 mm at 9 months) is small, given that re‐treatment with non‐surgical root debridement might yield additional PPD reductions, and local drug delivery systems may yield similar effect sizes.",
+      "cite": "Sanz 等 2020，EFP S3 指引 R2.8（低劑量多西環素）一節；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "2. 他汀類凝膠的數字很好看，但 12 個試驗**全出自同一個研究團隊**。指引估計換一群病人再做，6 個月的效果從 −0.08 到 3.74 毫米都有可能。凝膠是仿單外配方，沒有核准過的劑型。"
+    },
+    {
+      "type": "p",
+      "text": "3. 雙磷酸鹽凝膠的試驗也全出自單一團隊。統合時把每人只算一個缺損和算好幾個的試驗混著算，指引說要留意。口服的則有顎骨壞死的風險，共識是不該拿來處理牙周骨流失。"
+    },
+    {
+      "type": "p",
+      "text": "4. 二甲雙胍是糖尿病藥，做成凝膠的試驗也出自單一團隊，同樣混算位置，同樣是仿單外配方。"
+    },
+    {
+      "type": "p",
+      "text": "5. 益生菌的信賴區間跨過 0，看不出差別。這條不包括維護期吃益生菌。"
+    },
+    {
+      "type": "p",
+      "text": "6. 消炎止痛藥只有 4 個試驗，用藥和給法各不相同，合不起來，全部有藥廠資助。"
+    },
+    {
+      "type": "p",
+      "text": "7. 魚油的 3 個試驗劑量各不相同，合不起來，資料不夠下結論。"
+    },
+    {
+      "type": "p",
+      "text": "Donos 他們自己的結論，對其中兩種留了餘地："
+    },
+    {
+      "type": "quote",
+      "text": "在骨內缺損局部放他汀類，以及在深口袋口服低劑量多西環素，可能為非手術牙周治療帶來額外的臨床好處。它們的長期效果與安全性，需要獨立的多中心研究確認。",
+      "original": "Local delivery of statins in infrabony defects and systemic SDD for deep pockets may confer additional clinical benefits to NSPT. Their long-term effectiveness and safety need to be confirmed in independent multi-centred studies.",
+      "cite": "Donos 等 2020，摘要的結論；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "指引投票後，這兩種還是不建議；三種凝膠，指引都要求更大的多中心試驗確認，他汀類還指明要獨立團隊做。回到診間，主角仍是**齦下清創**；病人問要不要加藥，照指引就是不用。"
+    },
+    {
+      "type": "paper",
+      "citation": "Donos N, Calciolari E, Brusselaers N, Goldoni M, Bostanci N, Belibasakis GN. The adjunctive use of host modulators in non-surgical periodontal therapy. A systematic review of randomized, placebo-controlled clinical studies. *J Clin Periodontol*. 2020;47 Suppl 22:199–238.",
+      "doi": "10.1111/jcpe.13232",
+      "pmid": "31834951",
+      "link": "https://doi.org/10.1111/jcpe.13232",
+      "evidence": "系統性回顧與統合分析：58 篇安慰劑對照隨機試驗；EFP S3 指引據此七種全不建議",
+      "design": "系統性回顧：只收安慰劑對照、追蹤至少 6 個月的隨機試驗；同一種藥有 5 篇以上才做統合分析。第十六屆歐洲牙周病研討會為 EFP S3 指引委託的回顧之一",
+      "sample": "58 篇研究；主要指標為探測深度減少量",
+      "question": "牙周炎病人在非手術治療之外加宿主調節藥（相對於安慰劑），探測深度多減多少？",
+      "access": "依摘要與後續文獻整理：主角論文只讀到 PubMed 摘要（出版社全文無法取得）；各藥的試驗數、人數、效果量與信賴區間依 Sanz 等 2020 年 EFP S3 指引全文（PMC 開放取用）引用本回顧的數據"
+    }
+  ],
+  "sources": [
+    {
+      "title": "The adjunctive use of host modulators in non-surgical periodontal therapy. A systematic review of randomized, placebo-controlled clinical studies",
+      "publisher": "Journal of Clinical Periodontology（Donos N、Calciolari E、Brusselaers N、Goldoni M、Bostanci N、Belibasakis GN）",
+      "date": "2019-12-13",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31834951/",
+      "note": "主角論文。讀 PubMed 摘要（E-utilities efetch）；卷期頁以 Crossref 核對（2020;47 Suppl 22:199–238）；date 為線上先行日（Crossref 建檔日）。出版社全文對抓取程式回 403，未讀到全文。"
+    },
+    {
+      "title": "Treatment of stage I–III periodontitis—The EFP S3 level clinical practice guideline",
+      "publisher": "Journal of Clinical Periodontology（Sanz M、Herrera D、Kebschull M、Chapple I、Jepsen S、Berglundh T、Sculean A、Tonetti MS 等）",
+      "date": "2020-05-08",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7891343/",
+      "note": "讀 PMC 全文：治療第二步的定義、建議等級與共識強度的定義表、第 6.3 節宿主調節藥 R2.6–R2.12（依據皆為 Donos 等的回顧）。DOI 10.1111/jcpe.13290，PMID 32383274。"
+    },
+    {
+      "title": "File:Bottle of Doxycycline (37280175550).jpg",
+      "publisher": "Wikimedia Commons（NIAID，CC BY 2.0）",
+      "date": "2017-05-18",
+      "url": "https://commons.wikimedia.org/wiki/File:Bottle_of_Doxycycline_(37280175550).jpg",
+      "note": "頭圖。"
+    }
+  ]
+}
