@@ -11,7 +11,7 @@
 1. 讀 `state/watch/cosmere.md`：兩部作品各自的已知階段、已確認事實（附日期與來源）、已報過的事件。
 2. 查核來源：brandonsanderson.com、Dragonsteel 官方公告、Sanderson 的 YouTube／Reddit（r/Stormlight_Archive 上他本人的帳號）與年度「State of the Sanderson」、片商／平台新聞稿、Deadline、Variety、The Hollywood Reporter。粉絲網站只當線索。
 3. 每則消息都要找到原始說法與公布日期，判斷屬於：作者說法／官宣／可信報導／未證實傳聞；以及階段：權利／洽談／開發／greenlight／開拍／後期／發行。
-4. 只有「最近一天（前一刊之後）新公布」的重要進展才成稿。三種結果與 fm-watch 相同（update／靜默並記錄／undetermined 短稿）。
+4. 只有「最近一天（前一刊之後）新公布」的重要進展才成稿。三種結果與 fm-watch 相同（update／靜默並記錄／undetermined 短稿）；成稿與 undetermined 短稿都照手冊精簡流程，查核就是備料。
 5. 文章分兩節：《迷霧之子》、《颶光典籍》；沒有新消息的那一部寫一句「本期無新增」即可或省略。每節：新增了什麼 → 已確認階段 → 仍未知 → 接下來可觀察的節點。
 - 圖：兩部作品的階段 `table` 或 `timeline`；作者本人 Commons 照片。不用書封、劇照。
 - 劇透：談到原作情節時先放 `spoiler`。
