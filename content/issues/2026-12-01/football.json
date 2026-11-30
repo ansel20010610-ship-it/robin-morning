@@ -1,0 +1,421 @@
+{
+  "column": "football",
+  "date": "2026-12-01",
+  "title": "德容小腿又出事，週三對馬競中場剩誰",
+  "dek": "費爾明停賽，貝納爾可能缺，現在德容又被報導要缺五週。弗利克週三拿誰踢中場？",
+  "brief": "巴薩週一沒有比賽，頭條是德容：他週日小腿出狀況被換下，週一回巴塞隆納檢查，西班牙媒體報導他約缺五週，官網還沒有公告。週三晚上 21:30（西班牙時間），台灣週四凌晨 04:30，巴薩主場對馬競，費爾明停賽，貝納爾也可能缺。",
+  "topic_key": "football:2026-12-01",
+  "form": "flow",
+  "voice": "fan",
+  "updated_at": "2026-12-01T02:51:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "next": {
+    "opponent": "馬德里競技",
+    "competition": "西甲",
+    "kickoff": "2026-12-03T04:30+08:00",
+    "venue": "諾坎普",
+    "home": true
+  },
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/FC_Red_Bull_Salzburg_gegen_CF_Barcelona_%28Testspiel_4._August_2021%29_66.jpg/1280px-FC_Red_Bull_Salzburg_gegen_CF_Barcelona_%28Testspiel_4._August_2021%29_66.jpg",
+    "width": 1280,
+    "height": 1114,
+    "alt": "草地上，一名穿淺紫色球衣的巴薩球員張開右手、腳邊是球，左邊一名紅衣球員伸腳想攔他。",
+    "caption": "資料照片，非當日比賽畫面：2021 年 8 月 4 日巴薩在薩爾斯堡的熱身賽，Commons 將淺紫色球衣的球員歸在德容名下。Werner100359 攝。",
+    "credit": "Werner100359／Wikimedia Commons",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:FC_Red_Bull_Salzburg_gegen_CF_Barcelona_(Testspiel_4._August_2021)_66.jpg",
+    "made": "2021"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "今天巴薩沒有比賽，最要緊的是 **德容**。他週日在拉科魯尼亞踢到第 65 分鐘就被換下，換上來的是 克里斯滕森。弗利克賽後說，傷在小腿。他的原話是：「傷在小腿。看起來是傷，他很失望，我們也一樣。」ESPN 寫，德容週一回巴塞隆納做檢查，要看嚴重到什麼程度。"
+    },
+    {
+      "type": "p",
+      "text": "檢查結果，俱樂部官網到今天凌晨還沒公告。先出來的是西班牙媒體的報導：《每日體育報》和《世界體育報》說，德容大約要缺 **五週**，今年不會再為巴薩出賽，馬競 這場和歐冠對 曼城 都趕不上。這是 Goal 轉述的，巴薩自己還沒說話。另有一篇報導把傷處寫成腳踝，跟弗利克說的小腿不一樣，這裡照教練的說法。"
+    },
+    {
+      "type": "p",
+      "text": "德容這個球季才剛回來。Goal 轉述的背景是，他世界盃之後撕裂了膝蓋的內側副韌帶，前後缺了三個多月，巴薩和荷蘭隊加起來錯過 14 場。上一次國家隊比賽期間，他的髖部又有輕微的傷，沒踢荷蘭 0 比 5 輸德國那場。現在是小腿。"
+    },
+    {
+      "type": "table",
+      "title": "對馬競前的傷停與停賽",
+      "head": [
+        "球員",
+        "狀況",
+        "依據"
+      ],
+      "rows": [
+        [
+          "德容",
+          "週日第 65 分鐘小腿出狀況被換下，週一回巴塞隆納檢查；官網尚無醫療公告。Sport、Mundo Deportivo 報導約缺五週（Goal 轉述）",
+          "ESPN、Goal"
+        ],
+        [
+          "費爾明",
+          "對比利亞雷亞爾被罰下，停賽兩場，對馬競是第二場",
+          "ESPN 11 月 28 日"
+        ],
+        [
+          "貝納爾",
+          "因疼痛仍在隊外單獨練，已缺最近兩場；弗利克 11 月 28 日說對馬競「也許」也缺",
+          "ESPN、Goal 轉述 Mundo Deportivo"
+        ],
+        [
+          "巴爾德",
+          "腳踝扭傷；官網寫週一部分時段與全隊練，Goal 轉述 Mundo Deportivo 說正常練球、可入選",
+          "官網、Goal"
+        ],
+        [
+          "克里斯滕森",
+          "手肘疼痛，但週一正常練球，可入選",
+          "Goal 轉述 Mundo Deportivo"
+        ],
+        [
+          "羅德里",
+          "11 月 3 日傷後首度出場，週日第 57 分鐘上場",
+          "ESPN"
+        ]
+      ],
+      "caption": "12 月 1 日台灣時間凌晨整理；官方醫療公告以巴薩官網為準。"
+    },
+    {
+      "type": "p",
+      "text": "表裡這幾個名字放在一起，對馬競的中場就很薄了。**費爾明** 是 11 月 22 日對比利亞雷亞爾被罰下的，停賽兩場，週日對拉科魯尼亞是第一場，週三是第二場。貝納爾 還在隊外單獨練，已經缺了最近兩場。弗利克 11 月 28 日說：「馬克有些問題，傷不大，要再看。對拉科魯尼亞他不行，對馬競也許也不行。」"
+    },
+    {
+      "type": "p",
+      "text": "週日先發的中場是德容、佩德里 和 歐爾莫。德容走了，佩德里和歐爾莫目前沒有傷停的報導。羅德里 是 11 月 3 日對阿斯頓維拉大腿後側受傷的，週日第 57 分鐘上場換下歐爾莫，那是他傷後第一次出場。"
+    },
+    {
+      "type": "p",
+      "text": "後防那邊，巴爾德 11 月 25 日在巴庫對 Sabah 扭傷腳踝，沒去拉科魯尼亞。官網寫他週一練球有部分時段跟全隊一起，Goal 轉述《世界體育報》說他正常練球，可以入選對馬競。克里斯滕森手肘疼，但週一也正常練球。長期傷的還是埃斯帕特和羅尼・巴爾甘吉。"
+    },
+    {
+      "type": "p",
+      "text": "再看馬競。榜上巴薩 14 場 13 勝 1 敗，39 分；馬競 34 分，第二，落後 5 分；皇馬 33 分，第三。馬競 11 月 28 日客場贏埃爾切，ESPN 寫那是他們西甲最近 10 場的第 9 勝，皇馬同一天 1 比 2 輸給阿拉維斯，馬競因此升到第二。兩隊 11 月 8 日才在馬競主場打過，巴薩 2 比 1 贏，馬競的 朱利亞諾・西蒙尼 第 10 分鐘先進球，費爾明在第 45 和 66 分鐘各進一球逆轉。這次他不能上。"
+    },
+    {
+      "type": "p",
+      "text": "馬競那邊有個舊消息可以放著看。Goal 11 月 18 日報導，馬競的洛克曼膝蓋嚴重扭傷，俱樂部證實了，但沒有給復出時間；Goal 引用《每日體育報》說，他可能整個 2026 年都不能踢。那是十幾天前的消息。"
+    },
+    {
+      "type": "p",
+      "text": "這場本來排在二月，官網寫是從二月提前的。Goal 說原因是二月要在伊斯坦堡辦西班牙超級盃。西班牙超級盃是西班牙每年一月或二月的短賽制盃賽。"
+    },
+    {
+      "type": "p",
+      "text": "也有一件好事。**拉菲尼亞** 對拉科魯尼亞進了三球之後，為巴薩累積 97 球，離 100 球還差 3 個。官網說他排進巴薩歷來進球榜第 24，超過了隆納迪諾的 94 球。巴西籍球員裡，只有埃瓦里斯托和內馬爾（各 105 球）、李華度（130 球）比他多。他西甲 18 球，追平 2024-25 球季的最佳紀錄，那個球季他踢了 36 場；各項賽事本季 22 球，已經比去年全季的 21 球多。他是本季開始才被改成 9 號中鋒的。"
+    },
+    {
+      "type": "p",
+      "text": "義大利《體育報》報導，尤文圖斯和 AC 米蘭考慮一月接觸 巴爾德，這是 Goal 11 月 30 日轉述的。Goal 另外說，好幾則報導都提到米蘭可能提出租借加買斷。再另一篇 Goal 轉引 Sport、《體育報》和 Milan News 24，寫巴薩估價約 5,000 萬歐元。這些都是報導，巴薩沒有任何官方說法。巴爾德 23 歲，本季出場時間不多，11 月 25 日在巴庫先發還助攻了一球。",
+      "tag": "傳聞"
+    },
+    {
+      "type": "news",
+      "title": "歐洲足壇速覽",
+      "items": [
+        {
+          "headline": "科洛・穆瓦尼第 5 分鐘紅牌，尤文 0 比 3 輸科莫",
+          "summary": "尤文圖斯週日作客科莫，0 比 3 輸掉。法國前鋒 **科洛・穆瓦尼** 第 5 分鐘因為搧科莫後衛瓦列耳光吃紅牌，科莫的杜維卡斯進兩球，科莫排第 4，尤文第 7。他週一在 Instagram 道歉，說那是「一個我絕對不該做的動作，尤其是穿著這件球衣的時候」；尤文教練斯帕萊蒂說：「這讓我們的處境非常艱難。」",
+          "source": "ESPN（美聯社）",
+          "url": "https://www.espn.com/soccer/story/_/id/50645165/randal-kolo-muani-striking-alex-valle-juventus-serie-a",
+          "when": "11 月 30 日（週一）",
+          "place": "IT"
+        },
+        {
+          "headline": "曼城寫信給 Pro Ref，要完整解釋",
+          "summary": "阿森納 2 比 2 曼城之後，曼城發聲明，說週一會正式去信英超的裁判組織 Pro Ref，要求完整解釋。教練馬雷斯卡說：「我們要等那個道歉。」曼城球員安德森因為說阿森納「一直被保護」，可能被英格蘭足總指控。曼城已經 5 場聯賽沒贏，比榜首阿森納少 6 分；ESPN 稿裡沒有 Pro Ref 的回應。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50635950/man-city-apology-var-gyokeres-handball",
+          "when": "11 月 30 日（週一）",
+          "place": "GB"
+        },
+        {
+          "headline": "拜仁德國盃打赫塔，奧利塞、迪亞斯等消息",
+          "summary": "拜仁的德國盃十六強，德國時間 12 月 1 日（週二）20:45 在主場對柏林赫塔，赫塔是德乙榜首，領先 11 分，台灣是 12 月 2 日 03:45。教練孔帕尼週一說，希望奧利塞（腳傷）和路易斯・迪亞斯（大腿後側）能上場：「如果奧利塞今天能練，我就有好消息了。」缺陣的有凱恩、納布里、戴維斯、諾伊爾和萊默；基米希上週六吃紅牌，德甲預計缺三場，但德國盃可以踢。",
+          "source": "ESPN（英國媒體協會）",
+          "url": "https://www.espn.com/soccer/story/_/id/50644406/bayern-munich-michael-olise-luis-diaz-vincent-kompany",
+          "when": "11 月 30 日（週一）",
+          "place": "DE"
+        },
+        {
+          "headline": "皇馬要為貝林厄姆的第二張黃牌上訴",
+          "summary": "皇馬 11 月 28 日 1 比 2 輸阿拉維斯，貝林厄姆第 88 分鐘吃第二張黃牌被罰下。Goal 轉述西班牙 COPE 電台，說皇馬決定上訴那張黃牌，不爭被取消的點球，只爭裁判判他假摔；理由是新的多角度畫面顯示他和 Valentini 有接觸。上訴結果還沒出，皇馬希望他能踢週三對皇家社會；Goal 另一篇賽前預告則說他停賽，沒提上訴，兩篇說法不同。",
+          "source": "Goal（轉述 COPE）",
+          "url": "https://www.goal.com/en/news/one-last-card-on-real-madrid-s-table-urgent-move-over-bellingham/blt8d9a461d88e9d731",
+          "when": "11 月 30 日（週一）",
+          "place": "ES"
+        },
+        {
+          "headline": "歐洲女足冠軍聯賽：巴薩女足已晉級八強",
+          "summary": "歐洲女足冠軍聯賽的聯賽階段，最後一輪 12 月 16 日九場同時開踢，台灣時間 12 月 17 日 04:00（換算）。前兩名直接進八強，巴薩女足 和里昂女足已經鎖定，最後一輪巴薩女足作客拜仁慕尼黑。八強抽籤在 12 月 17 日（週四）。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50540247/womens-champions-league-permutations-qualified",
+          "when": "11 月 30 日（週一）",
+          "place": [
+            "ES",
+            "DE"
+          ]
+        },
+        {
+          "headline": "波切蒂諾：一月轉會要有參與，不能放棄",
+          "summary": "曼聯新教練 波切蒂諾 上任後兩場聯賽都 0 比 4 輸，最近一場是對布倫特福。曼聯排第 19，聯賽 10 場沒贏，週三（12 月 2 日）作客紐卡索。他說一月轉會他要參與，也說：「我們不能放棄。」",
+          "source": "ESPN（英國媒體協會）",
+          "url": "https://www.espn.com/soccer/story/_/id/50645000/mauricio-pochettino-manchester-united-january-transfer-window",
+          "when": "11 月 30 日（週一）",
+          "place": "GB"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "接下來就是週三。巴薩對馬競，西甲第 23 輪，西班牙時間 12 月 2 日（週三）21:30，台灣是 12 月 3 日（週四）凌晨 04:30，在諾坎普主場。同一個晚上，皇馬先踢，作客皇家社會，台灣時間 12 月 3 日凌晨 02:00 開球，比巴薩早兩個半小時。官網說弗利克有一場賽前記者會，西班牙時間 13:00，稿子裡沒寫是哪一天，德容的事要等他開口，或等官網的醫療公告。"
+    },
+    {
+      "type": "p",
+      "text": "再往後：12 月 5 日（週六）21:00 西班牙時間主場對塞爾塔，台灣 12 月 6 日凌晨 04:00；12 月 8 日（週二）21:00 歐冠第 6 輪主場對曼城，台灣 12 月 9 日凌晨 04:00；12 月 12 日 18:30 作客馬拉加，台灣 12 月 13 日凌晨 01:30。德容被報導今年不會再出賽，這幾場都在裡面。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Flick in awe of Raphinha's 'hunger' after third hat trick of season for Barça",
+      "publisher": "ESPN",
+      "date": "2026-11-29",
+      "url": "https://www.espn.com/soccer/story/_/id/50634597/flick-awe-raphinha-third-hat-trick-barcelona",
+      "note": "弗利克賽後說德容傷在小腿、週一回巴塞隆納檢查；拉菲尼亞 18 球；下一場與賽程談話（以 now.core.api.espn.com 稿 50634597 讀原文）"
+    },
+    {
+      "title": "Deportivo vs Barcelona 比賽紀錄（keyEvents、陣容）",
+      "publisher": "ESPN",
+      "date": "2026-11-29",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882794",
+      "note": "65' 克里斯滕森換下德容、57' 羅德里換歐爾莫；先發與替補名單"
+    },
+    {
+      "title": "FC Barcelona first team 新聞列表",
+      "publisher": "FC Barcelona",
+      "date": "2026-11-30",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news",
+      "note": "備料時最新三則為週一的轉播資訊、練球、Raphinha 稿；頁面沒有德容醫療公告（最近醫療公告是 11 月 26 日巴爾德）；頁面只標相對時間"
+    },
+    {
+      "title": "Recovery and focus on Atlético",
+      "publisher": "FC Barcelona",
+      "date": "2026-11-30",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4616697/recovery-and-focus-on-atletico",
+      "note": "週一練球：出賽多者健身房恢復、巴爾德部分練球、坎波斯與戈倫加入、馬競賽事從二月提前、弗利克賽前記者會 13:00 CET；頁面只標 6 hrs ago，日期依新聞列表"
+    },
+    {
+      "title": "When and where to watch Barça v Atlético",
+      "publisher": "FC Barcelona",
+      "date": "2026-11-30",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4616677/when-and-where-to-watch-fc-barcelona-v-atletico-madrid",
+      "note": "12 月 2 日（週三）9:30pm CET；頁面只標 3 hrs ago，日期依新聞列表"
+    },
+    {
+      "title": "FC Barcelona 賽程",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-01",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/schedule",
+      "note": "頁面註明「All times in peninsular Spain time」：12 月 2 日 21:30 西甲對馬競（Spotify Camp Nou）、12 月 5 日 21:00 塞爾塔、12 月 8 日 21:00 歐冠曼城；台灣時間為換算；12 月 1 日台灣凌晨讀取"
+    },
+    {
+      "title": "ESPN scoreboard（esp.1，2026-12-02）",
+      "publisher": "ESPN",
+      "date": "2026-12-01",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261202",
+      "note": "巴薩對馬競開球 2026-12-02T20:30Z、皇家社會對皇馬 18:00Z；場地 Spotify Camp Nou；12 月 1 日台灣凌晨讀取"
+    },
+    {
+      "title": "LaLiga EA Sports 第 23 輪賽程",
+      "publisher": "LaLiga",
+      "date": "2026-12-01",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-23",
+      "note": "巴薩對馬競 12 月 2 日 20:30、皇家社會對皇馬 18:00（頁面未標時區，與官網換算相符）；本輪其餘比賽排在 2027 年 2 月 7 日"
+    },
+    {
+      "title": "ESPN scoreboard（esp.1，2026-11-30）",
+      "publisher": "ESPN",
+      "date": "2026-12-01",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261130",
+      "note": "11 月 30 日西甲只有 Espanyol 對 Getafe（20:00Z，台灣 12 月 1 日 04:00）；巴薩當晚沒有比賽"
+    },
+    {
+      "title": "Raphinha closing in on 100",
+      "publisher": "FC Barcelona",
+      "date": "2026-11-30",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4616660/raphinha-on-the-verge-of-100-goals-for-fc-barcelona",
+      "note": "為巴薩 97 球、歷來第 24、超過隆納迪諾 94 球；西甲 14 場 18 球、各項賽事 22 球；頁面只標 8 hrs ago，日期依新聞列表"
+    },
+    {
+      "title": "FC Barcelona hit by more bad news over Frenkie de Jong",
+      "publisher": "Goal",
+      "date": "2026-11-30",
+      "url": "https://www.goal.com/en/news/fc-barcelona-hit-by-more-bad-news-over-frenkie-de-jong/bltc34c5bee222f0624",
+      "note": "轉述 Sport 與 Mundo Deportivo：德容約缺五週、今年不再出賽；頁面只顯示 1 hour ago，備料時為 11 月 30 日（週一）晚間；稿中把馬競寫成 next weekend 與官方賽程不符；不是俱樂部公告"
+    },
+    {
+      "title": "Ahead of Atletico showdown: Barcelona training brings good news for Flick",
+      "publisher": "Goal",
+      "date": "2026-11-30",
+      "url": "https://www.goal.com/en/news/ahead-of-atletico-showdown-barcelona-training-brings-good-news-for-flick/blt719ca84e85a23b2a",
+      "note": "轉述 Mundo Deportivo（Mohamed Mansi）：巴爾德正常練球、克里斯滕森手肘痛但正常練、貝納爾仍在隊外練；頁面只顯示 6 hours ago；此稿寫德容是腳踝，與弗利克說的小腿不一致，本報採小腿"
+    },
+    {
+      "title": "Barcelona's Lamine Yamal and Rodri fit for LaLiga clash at Deportivo A Coruña",
+      "publisher": "ESPN",
+      "date": "2026-11-28",
+      "url": "https://www.espn.com/soccer/story/_/id/50620729/lamine-yamal-rodri-barcelona-laliga",
+      "note": "費爾明停賽兩場、貝納爾「也許」趕不上馬競（弗利克原話）、羅德里 11 月 3 日後首度回歸、埃斯帕特與羅尼長期傷（以 now.core.api.espn.com 稿 50620729 讀原文）"
+    },
+    {
+      "title": "Won't make the Barcelona clash: Atletico Madrid lose their star until the end of the year!",
+      "publisher": "Goal",
+      "date": "2026-11-18",
+      "url": "https://www.goal.com/en/news/won-t-make-the-barcelona-clash-atletico-madrid-lose-their-star-until-the-end-of-the-year/blt7bead26440440e7f",
+      "note": "洛克曼膝蓋嚴重扭傷、俱樂部證實、Sport 說可能整個 2026 年缺陣；馬競賽事因二月西班牙超級盃提前；11 月 18 日舊聞，現況未查"
+    },
+    {
+      "title": "LaLiga EA Sports 積分榜",
+      "publisher": "LaLiga",
+      "date": "2026-11-30",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/standing",
+      "note": "第 14 輪後前八名；頁面無日期，12 月 1 日台灣凌晨讀取"
+    },
+    {
+      "title": "ESPN 西甲積分榜（API）",
+      "publisher": "ESPN",
+      "date": "2026-12-01",
+      "url": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
+      "note": "與拉利加官網一致：巴薩 39、馬競 34、皇馬 33；12 月 1 日台灣凌晨讀取"
+    },
+    {
+      "title": "Atlético Madrid vs Barcelona 比賽紀錄（第 12 輪）",
+      "publisher": "ESPN",
+      "date": "2026-11-08",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882816",
+      "note": "11 月 8 日 Atlético 1 比 2 Barcelona（45'、66' 費爾明）；背景，11-09 已報過"
+    },
+    {
+      "title": "Atlético Madrid overcome Elche for ninth win in 10 La Liga games",
+      "publisher": "ESPN",
+      "date": "2026-11-28",
+      "url": "https://www.espn.com/soccer/report/_/gameId/401882793",
+      "note": "馬競近況；11 月 28 日；備料只讀標題與賽果列表"
+    },
+    {
+      "title": "Juventus and Milan eye January move for Balde",
+      "publisher": "Goal",
+      "date": "2026-11-30",
+      "url": "https://www.goal.com/en-us/news/alejandro-balde-barcelona-transfer-juventus-ac-milan-january-loan/blt88d623195acebf30",
+      "note": "傳聞：義大利《體育報》說尤文與米蘭考慮一月接觸巴爾德、米蘭可能租借加買斷；頁面只顯示 5 hours ago；巴薩沒有官方說法"
+    },
+    {
+      "title": "New Italian twist in Barcelona star's exit saga",
+      "publisher": "Goal",
+      "date": "2026-11-30",
+      "url": "https://goal.com/en/news/new-italian-twist-in-barcelona-star-s-exit-saga/blta18d79d7a94fc162",
+      "note": "傳聞：轉引 Sport、Corriere dello Sport、Milan News 24，巴薩估價約 5,000 萬歐元；頁面只顯示 11 hours ago；巴薩沒有官方說法"
+    },
+    {
+      "title": "Juventus vs Como 比賽紀錄（ita.1）",
+      "publisher": "ESPN",
+      "date": "2026-11-29",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401874994",
+      "note": "Como 3 比 0；5' Kolo Muani 紅牌、63' Douvikas 進球"
+    },
+    {
+      "title": "Randal Kolo Muani apologizes for striking Como player after 'disastrous night'",
+      "publisher": "ESPN（美聯社）",
+      "date": "2026-11-30",
+      "url": "https://www.espn.com/soccer/story/_/id/50645165/randal-kolo-muani-striking-alex-valle-juventus-serie-a",
+      "note": "Kolo Muani Instagram 道歉原話、斯帕萊蒂說法、科莫第 4 尤文第 7（以 now.core.api.espn.com 稿 50645165 讀原文）"
+    },
+    {
+      "title": "義甲積分榜",
+      "publisher": "ESPN",
+      "date": "2026-12-01",
+      "url": "https://site.api.espn.com/apis/v2/sports/soccer/ita.1/standings",
+      "note": "拉齊奧 35、羅馬 33、國際米蘭 32、科莫 29、AC 米蘭 27（12 場）、弗洛西諾內 23、尤文 21；12 月 1 日台灣凌晨讀取"
+    },
+    {
+      "title": "Man City demand answers from Pro Ref over Arsenal VAR controversy",
+      "publisher": "ESPN",
+      "date": "2026-11-30",
+      "url": "https://www.espn.com/soccer/story/_/id/50635950/man-city-apology-var-gyokeres-handball",
+      "note": "曼城聲明週一去信 Pro Ref、馬雷斯卡「waiting for an apology」、安德森可能被足總指控、曼城 5 場未勝（以 now.core.api.espn.com 稿 50635950 讀原文）"
+    },
+    {
+      "title": "Bayern hope Michael Olise, Luis Díaz can ease injury crisis - Vincent Kompany",
+      "publisher": "ESPN（英國媒體協會）",
+      "date": "2026-11-30",
+      "url": "https://www.espn.com/soccer/story/_/id/50644406/bayern-munich-michael-olise-luis-diaz-vincent-kompany",
+      "note": "孔帕尼週一談德國盃對赫塔、傷兵名單、基米希可出賽（以 now.core.api.espn.com 稿 50644406 讀原文）"
+    },
+    {
+      "title": "DFB-Pokal scoreboard（2026-12-01）",
+      "publisher": "ESPN",
+      "date": "2026-12-01",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.dfb_pokal/scoreboard?dates=20261201",
+      "note": "Hertha Berlin at Bayern Munich 2026-12-01T19:45Z（台灣 12 月 2 日 03:45）"
+    },
+    {
+      "title": "\"One last card on Real Madrid's table\": urgent move over Bellingham",
+      "publisher": "Goal",
+      "date": "2026-11-30",
+      "url": "https://www.goal.com/en/news/one-last-card-on-real-madrid-s-table-urgent-move-over-bellingham/blt8d9a461d88e9d731",
+      "note": "轉述西班牙 COPE：皇馬上訴貝林厄姆第二張黃牌、仍待裁決；頁面「Last updated 30 Nov 2026, 09:11」"
+    },
+    {
+      "title": "Real Sociedad vs Real Madrid LaLiga preview: Mourinho's Los Blancos target league bounce-back",
+      "publisher": "Goal",
+      "date": "2026-11-30",
+      "url": "https://www.goal.com/en/news/real-sociedad-real-madrid-laliga-preview/blt975b81b9da904ba0",
+      "note": "賽前預告寫貝林厄姆停賽、沒提上訴；與 COPE 轉述口徑不同；頁面日期 11 月 30 日"
+    },
+    {
+      "title": "Women's Champions League permutations: Who has qualified ahead of final round?",
+      "publisher": "ESPN",
+      "date": "2026-11-30",
+      "url": "https://www.espn.com/soccer/story/_/id/50540247/womens-champions-league-permutations-qualified",
+      "note": "最後一輪 12 月 16 日、巴薩女足與里昂女足直接晉級八強、最後一輪巴薩女足作客拜仁、八強抽籤 12 月 17 日（以 now.core.api.espn.com 稿 50540247 讀原文）"
+    },
+    {
+      "title": "Mauricio Pochettino: Man United cannot spend their way out of trouble",
+      "publisher": "ESPN（英國媒體協會）",
+      "date": "2026-11-30",
+      "url": "https://www.espn.com/soccer/story/_/id/50645000/mauricio-pochettino-manchester-united-january-transfer-window",
+      "note": "波切蒂諾談 1 月轉會與連續 0 比 4、曼聯第 19、週三作客紐卡索（以 now.core.api.espn.com 稿 50645000 讀原文）"
+    },
+    {
+      "title": "義甲 2026-11-30 賽程（Lecce 對 Atalanta、Cagliari 對 AC Milan）",
+      "publisher": "ESPN",
+      "date": "2026-12-01",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20261130",
+      "note": "備料時 Lecce 1 比 2 Atalanta（顯示下半場，API 可能延遲）；Cagliari 對 AC Milan 台灣 12 月 1 日 03:45 開球、備料時未開賽；更新班需重查"
+    },
+    {
+      "title": "Real Madrid vs Alavés 比賽紀錄",
+      "publisher": "ESPN",
+      "date": "2026-11-28",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882789",
+      "note": "74' 貝林厄姆黃牌、88' 第二張黃牌紅牌；1 比 2"
+    },
+    {
+      "title": "File:FC Red Bull Salzburg gegen CF Barcelona (Testspiel 4. August 2021) 66.jpg",
+      "publisher": "Wikimedia Commons",
+      "date": "2021-08-04",
+      "url": "https://commons.wikimedia.org/wiki/File:FC_Red_Bull_Salzburg_gegen_CF_Barcelona_(Testspiel_4._August_2021)_66.jpg",
+      "note": "頭圖；Werner100359 拍攝，CC0；Commons 分類為 Frenkie de Jong"
+    }
+  ]
+}
