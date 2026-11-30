@@ -1,0 +1,269 @@
+{
+  "column": "philosophy",
+  "date": "2026-12-01",
+  "title": "先付你一百萬，你今晚能真心打算喝它嗎",
+  "dek": "錢只付給今晚午夜的那個打算，明天下午喝不喝都不影響。聽起來像白拿，偏偏越講理的人越拿不到。",
+  "brief": "一位客人說，只要你今晚午夜真心打算明天下午喝下一杯會難受一天的特調，明天早上就匯你一百萬美元，錢入帳後可以反悔。這是哲學家卡夫卡 1983 年〈毒藥謎題〉的咖啡館版。問題只有一個：明知道可以反悔，你今晚還打得了這個算嗎？",
+  "topic_key": "philosophy:kavka-toxin-puzzle",
+  "form": "scene",
+  "voice": "socratic",
+  "updated_at": "2026-12-01T02:54:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "type": "svg",
+    "title": "錢付給哪一刻",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 330\"><path class=\"muted line\" stroke-width=\"2\" d=\"M34,46 V284\"/><circle class=\"ink\" cx=\"34\" cy=\"46\" r=\"8\"/><text x=\"56\" y=\"44\" font-size=\"15\" font-weight=\"700\">今晚</text><text class=\"muted\" x=\"56\" y=\"64\" font-size=\"12\">眼前一小瓶毒藥：喝了痛苦地病一天，</text><text class=\"muted\" x=\"56\" y=\"80\" font-size=\"12\">不危及生命，沒有後遺症</text><circle class=\"accent\" cx=\"34\" cy=\"124\" r=\"8\"/><text class=\"accent\" x=\"56\" y=\"122\" font-size=\"15\" font-weight=\"700\">午夜 12 點</text><text class=\"muted\" x=\"56\" y=\"142\" font-size=\"12\">只看這一刻：你打不打算明天下午喝？</text><text class=\"accent\" x=\"56\" y=\"158\" font-size=\"12\">一百萬美元只付給這個「打算」</text><circle class=\"ink\" cx=\"34\" cy=\"202\" r=\"8\"/><text x=\"56\" y=\"200\" font-size=\"15\" font-weight=\"700\">明天早上</text><text class=\"muted\" x=\"56\" y=\"220\" font-size=\"12\">打算成了，錢已經在你的銀行帳戶裡</text><circle class=\"paper\" cx=\"34\" cy=\"284\" r=\"8\" stroke-width=\"2\"/><text x=\"56\" y=\"282\" font-size=\"15\" font-weight=\"700\">明天下午</text><text class=\"muted\" x=\"56\" y=\"302\" font-size=\"12\">該喝的時間到了。可以改變主意，</text><text class=\"muted\" x=\"56\" y=\"318\" font-size=\"12\">喝或不喝，帳戶裡的錢都不會變</text></svg>",
+    "caption": "示意：卡夫卡 1983 年〈毒藥謎題〉原題的四個時刻。富翁的錢只看今晚午夜你打不打算喝，不看明天下午有沒有真的喝下去；錢到手以後，你可以改變主意。",
+    "credit": "本報原創圖解，依 Kavka〈The Toxin Puzzle〉（1983）的設定"
+  },
+  "body": [
+    {
+      "type": "p",
+      "tag": "原創假設",
+      "text": "社長，假設今晚打烊前，有個怪客人走到吧台，把一小杯特調推到你面前。這杯是我照題目改的：喝下去會苦得你難受一整天，但不傷身，過了就沒事。他說，今晚午夜十二點，只要你真心打算明天下午三點把它喝掉，明天早上他就匯一百萬美元到你的帳戶。他還帶了一台機器，讀得出你心裡打不打算，騙不過它。這台機器也是我加的假設。他接著說：你不必真的喝。錢明天早上就入帳，入帳以後你可以反悔，杯子放著不動也行。"
+    },
+    {
+      "type": "p",
+      "text": "我們把時間排一下。今晚十二點，機器量一次，只量這一次。明天早上，量到了，你的手機會跳出入帳通知。明天下午三點，杯子還在吧台上，喝不喝隨你，帳戶裡的數字都不會動。他也先講好兩件事不准做：不准找人跟你打賭，逼明天的你非喝不可；也不准請催眠師把這個念頭種進你腦袋。"
+    },
+    {
+      "type": "p",
+      "text": "這裡說的打算，不是希望。「我希望明天七點起床」和「我打算明天七點起床」不一樣，後一句是心裡已經決定了，準備要去做。所以我只問你一件事：**明知道錢入帳以後可以反悔，你今晚還能真心「打算」明天下午把它喝下去嗎？**"
+    },
+    {
+      "type": "p",
+      "text": "等一下再答。一百萬換難受一天，大部分人都願意，你多半也是。可是這題問的不是你肯不肯喝，是你今晚打不打得了這個算。"
+    },
+    {
+      "type": "h",
+      "text": "這題是誰出的"
+    },
+    {
+      "type": "p",
+      "text": "這題不是我想出來的。原型是美國哲學家**卡夫卡（Gregory S. Kavka）**1983 年登在哲學期刊《Analysis》上的一篇短文，叫〈毒藥謎題〉，只有四頁。他和寫《變形記》的那位小說家不是同一個人，英文拼法也不一樣。他平常研究戰爭和核武政策的倫理，也研究人怎麼做理性的選擇。這題就是從他研究美蘇核對峙長出來的，那種「你敢動手，我就還手」的放話。"
+    },
+    {
+      "type": "p",
+      "text": "原題裡沒有咖啡館，是一位古怪的億萬富翁和一小瓶毒藥。我改了兩樣：毒藥換成特調，再加一台讀心的機器。其他都照原題，我只把「明天下午」定在三點。"
+    },
+    {
+      "type": "quote",
+      "text": "一位古怪的億萬富翁在你面前放了一小瓶毒藥。喝下去，你會痛苦地病上一天，但不會有生命危險，也不會留下任何後遺症。如果今晚午夜，你*打算*明天下午喝下這瓶毒藥，他明天早上就付你一百萬美元。他特別強調，你不必真的喝下去才拿得到錢；事實上，只要你辦到了，在該喝的時間到來之前好幾個小時，錢就已經在你的銀行帳戶裡。你要做的只是……今晚午夜打算明天下午喝下那東西。拿到錢以後，你完全可以改變主意，不喝。",
+      "original": "An eccentric billionaire places before you a vial of toxin that, if you drink it, will make you painfully ill for a day, but will not threaten your life or have any lasting effects. The billionaire will pay you one million dollars tomorrow morning if, at midnight tonight, you *intend* to drink the toxin tomorrow afternoon. He emphasizes that you need not drink the toxin to receive the money; in fact, the money will already be in your bank account hours before the time for drinking it arrives, if you succeed. All you have to do is ... intend at midnight tonight to drink the stuff tomorrow afternoon. You are perfectly free to change your mind after receiving the money and not drink the toxin.",
+      "cite": "卡夫卡（Gregory S. Kavka），〈毒藥謎題〉，《Analysis》，1983，頁 33–34（本文自譯）"
+    },
+    {
+      "type": "p",
+      "text": "你看最後兩句。錢付給的是午夜那一刻的打算，不是下午喝的那個動作。到了下午，錢不是已經在帳戶裡，就是沒有。喝下去，你不會多拿到一毛錢，只多了一天難受。"
+    },
+    {
+      "type": "h",
+      "text": "先換一個條件：喝了才付"
+    },
+    {
+      "type": "p",
+      "text": "我們先把一個條件換掉，看你的直覺會不會跟著變。假如那位客人改口：明天下午你喝了，我才付錢。那你今晚會打算喝嗎？我猜你會，明天也真的會喝。難受一天換一百萬，誰都換。"
+    },
+    {
+      "type": "p",
+      "text": "這一步是我自己推的，不是卡夫卡寫的。可是推到這裡，你就看得出這題的力氣全在哪裡：錢付給打算，不付給動作。錢一改成喝了才付，它就只是一筆划算的買賣，沒什麼好想的。"
+    },
+    {
+      "type": "h",
+      "text": "為什麼「能」說不出口"
+    },
+    {
+      "type": "p",
+      "text": "回到原題。卡夫卡自己覺得很難，甚至辦不到。他的理由是這樣：不管錢有沒有拿到，下午喝那杯東西對你都沒有好處。一個講理的人，今晚就知道自己明天不會喝。既然知道自己不會喝，就沒辦法真心打算去喝。"
+    },
+    {
+      "type": "p",
+      "text": "你可以試試看。今晚十一點五十九分，你坐在吧台前，對自己說「我明天一定喝」。可是你心裡很清楚，明天早上錢一入帳，喝下去就是白白難受一天，沒有人會這樣跟自己過不去。那句「一定喝」，聽起來是不是有點像「我希望」？"
+    },
+    {
+      "type": "p",
+      "text": "謎題就卡在這裡。照第一條理由，你今晚應該打算喝，因為打算了就有一百萬。可是想清楚以後，照第二條理由，明天真的喝下去又說不過去。有人把這個處境講得很白：要是信得過明天的自己，你今晚就打得了算，錢也拿到了，今天的你和明天的你都高興。可惜到了那個時候，明天的你好像就是沒有理由喝。"
+    },
+    {
+      "type": "p",
+      "text": "店裡要是坐著一個怕報應的客人，他反而容易得多。他會想，拿了人家的錢不喝，會倒楣。心裡有這種怕的人，比較打得了這個算。只是你沒辦法今晚臨時決定，從現在開始迷信。"
+    },
+    {
+      "type": "h",
+      "text": "再換一個條件：把明天的自己綁起來"
+    },
+    {
+      "type": "p",
+      "text": "好，現在我替你鬆一條規矩。假如那位客人准你找人打賭：今晚你跟隔壁桌的朋友說好，明天下午沒喝，就賠他兩百萬美元。兩百萬是我隨口編的數字。這樣你今晚打得了算嗎？"
+    },
+    {
+      "type": "p",
+      "text": "多半打得了。不喝要賠兩百萬，喝了只難受一天，明天的你就有理由喝了。你今晚知道自己會喝，這個打算就成立。這種做法有個名字，叫預先承諾：先替未來的自己把路堵住，或擺一個懲罰在那裡。日常的例子是公司的退休金自動提撥，提早領要被罰錢，想停辦還得提前一個月講。"
+    },
+    {
+      "type": "p",
+      "text": "最有名的例子比這個老得多。《奧德賽》裡，奧德修斯想聽海妖唱歌，又怕被歌聲引去，陷進危險。他把蠟揉軟，塞住所有同伴的耳朵，再叫同伴把他手腳綁在桅杆上，同伴自己繼續划船。綁之前，他先交代了一段話。"
+    },
+    {
+      "type": "quote",
+      "text": "所以把我綁在桅杆半腰的橫木上，讓我直直站著，綁得牢牢的，讓我怎麼也掙不開，再把繩頭繫在桅杆上。要是我求你們、央你們放開我，就把我綁得更緊。",
+      "original": "Therefore, take me and bind me to the cross-piece half way up the mast; bind me as I stand upright, with a bond so fast that I cannot possibly break away, and lash the rope's ends to the mast itself. If I beg and pray you to set me free, then bind me more tightly still.",
+      "cite": "荷馬《奧德賽》第十二卷，奧德修斯對同伴說；Samuel Butler 英譯（本文自譯）"
+    },
+    {
+      "type": "p",
+      "text": "最後那句最要緊：要是我求你們放開我，就綁得更緊。他不靠到時候的自己守信，而是讓到時候的自己根本沒辦法反悔。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "artwork",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/John_William_Waterhouse_-_Ulysses_and_the_Sirens_-_Google_Art_Project.jpg/1280px-John_William_Waterhouse_-_Ulysses_and_the_Sirens_-_Google_Art_Project.jpg",
+      "width": 1280,
+      "height": 628,
+      "alt": "一艘古代帆船駛過兩側都是峭壁的海峽，船帆是暗紅色。船中央一個穿白色短袍的男人被繩子綁在桅杆上，轉頭望向一隻飛近的大鳥。好幾隻長著女人頭、張開深色翅膀的大鳥圍著船飛，有一隻停在船上。船員赤著上身、包著頭巾，低頭划槳。",
+      "caption": "奧德修斯想聽海妖唱歌，又怕自己被歌聲引去送死，就先叫同伴把他綁在桅杆上、用蠟塞住他們自己的耳朵。這是替明天的自己先把路堵死；卡夫卡的毒藥題，偏偏不准這種安排。Waterhouse 把海妖畫成鳥身女人頭，造型借自大英博物館的一只古希臘瓶。",
+      "credit": "約翰・威廉・沃特豪斯（John William Waterhouse），〈尤利西斯與海妖〉，1891，油彩畫布，100.6 × 202.0 公分，墨爾本維多利亞國立美術館（館藏號 p.396.3-1）；影像 Google Art Project／Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_-_Ulysses_and_the_Sirens_-_Google_Art_Project.jpg",
+      "made": "1891",
+      "depicts": "荷馬《奧德賽》第十二卷的情節"
+    },
+    {
+      "type": "p",
+      "text": "可是卡夫卡的原題，明文不准這一套。外在的誘因不行，請催眠師也不行。你再想一下：一旦有了賭金、有了繩子，明天的你喝下去，是為了不賠錢，或是因為掙不開，不是因為那個打算。錢等於付給了一個事先安排好的動作。這些安排也不便宜，要花時間、力氣，或是花錢。"
+    },
+    {
+      "type": "h",
+      "text": "最後一個條件：什麼都不准安排"
+    },
+    {
+      "type": "p",
+      "text": "那就把規矩收回來，什麼都不准安排。沒有賭金，沒有繩子，只剩你這個人。我換個問法：你是不是一個說到做到的人？"
+    },
+    {
+      "type": "p",
+      "text": "另一派就從這裡講起。代表的兩個人是**高蒂耶（David Gauthier）**和**麥克萊倫（Edward McClennen）**，一個 1994 年、一個 1990 年都寫過這件事。他們看重的是堅決：就算到了那一刻，改做別的看起來更划算，也照先前訂好的計畫做。好比你答應朋友「明天一定到」，隔天下大雨，你還是出門。"
+    },
+    {
+      "type": "p",
+      "text": "他們的理由，我盡量講到最強。他們說，講理不是每一步都挑最划算的那個動作，而是照最划算的那套想事情的方式去做。每一步都挑最划算動作的人，碰到這種題目，反而過得比較差，一百萬拿不到。願意守住當初訂對的計畫的人，今晚打得了算，錢入帳，明天照喝。所以在他們看來，照計畫把那杯喝下去是講理的，而且是講理的人該做的。"
+    },
+    {
+      "type": "p",
+      "text": "這一派的代價也很清楚。到了下午三點，錢已經在帳戶裡，你明知道喝了只有壞處，還是要喝，而且要說這樣才講理。很多人覺得這完全說不通，學界也沒有普遍同意。覺得說不通的人，會把這一點當成他們理論的毛病。換成存退休金這類抵抗誘惑的事，大家倒是大致同意該守住計畫。只有毒藥這題，沒有這種共識。"
+    },
+    {
+      "type": "table",
+      "title": "今晚打不打得了算，明天下午該不該喝",
+      "head": [
+        "",
+        "照每一刻的理由走",
+        "照當初訂對的計畫走",
+        "先把明天的自己綁住"
+      ],
+      "rows": [
+        [
+          "代表",
+          "卡夫卡（1983）",
+          "高蒂耶（1994）、麥克萊倫（1990、1997）",
+          "奧德修斯的辦法；卡夫卡的原題明文不准"
+        ],
+        [
+          "今晚午夜，能真心打算喝嗎",
+          "很難，甚至不可能：你知道到了下午沒有理由喝",
+          "能：願意照計畫做的人，知道自己會喝",
+          "能：明天不喝的下場更糟，所以你會喝"
+        ],
+        [
+          "明天下午，該喝嗎",
+          "不該：錢已經定了，喝下去只換來一天病痛",
+          "該，而且是理性要求的：當初訂這個計畫是對的",
+          "會喝，但喝的理由是事先安排好的懲罰或繩子，不是那個打算"
+        ],
+        [
+          "要付的代價",
+          "最講理的人，反而拿不到人人都想要的一百萬",
+          "得承認「明知喝了只有壞處，還照喝」是理性的；很多人覺得說不通",
+          "要花時間、精力或錢去安排；題目也變了，錢不再只付給一個打算"
+        ]
+      ],
+      "caption": "依卡夫卡 1983 年〈毒藥謎題〉的設定，以及《史丹佛哲學百科》〈Dynamic Choice〉（Chrisoula Andreou 撰，2025 年修訂）第 1.5、2.2、2.4 節對各方的整理；「要付的代價」一列是百科的整理，不是各家自己的話。"
+    },
+    {
+      "type": "h",
+      "text": "下午三點"
+    },
+    {
+      "type": "p",
+      "text": "所以這題最後卡在一個地方：**講理，是看每一個當下的理由，還是看整個計畫？**你要是覺得看當下，今晚多半打不了算，那一百萬就拿不到。你要是覺得看計畫，就得準備好，明天下午喝一杯你明知道白喝的東西。我自己也還沒想通。"
+    },
+    {
+      "type": "p",
+      "text": "我們回到吧台。假設你今晚過關了，明天早上手機跳出那則入帳通知。下午三點，店裡很安靜。錢已經在帳戶裡，沒有人跟你打賭，你身上也沒有繩子。那杯特調還擺在吧台上，離你的手一個巴掌遠。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Toxin Puzzle",
+      "publisher": "Gregory S. Kavka；Analysis 43, no. 1, pp. 33–36",
+      "date": "1983-01",
+      "url": "https://doi.org/10.1093/analys/43.1.33",
+      "note": "原文沒有讀到（出版社頁擋自動抓取，賓州大學法學院存檔連線失敗）。設定段落（pp. 33–34）照維基百科的引文，並與《史丹佛哲學百科》〈Dynamic Choice〉§1.5 的刪節引文逐句對照；「不准外在誘因與催眠師」一句依 SEP 引文。Kavka 的結論（理性的人知道自己不會喝，所以無法打算）依維基百科與 SEP 的轉述。卷期頁碼依 Crossref。怎麼確認『真的打算』的原句未讀到，正文不寫成原話。"
+    },
+    {
+      "title": "Dynamic Choice",
+      "publisher": "Chrisoula Andreou；Stanford Encyclopedia of Philosophy",
+      "date": "2025-05-12",
+      "url": "https://plato.stanford.edu/entries/dynamic-choice/",
+      "note": "2007 年首刊，2025-05-12 實質修訂。讀 §1.5 Autonomous Benefit Cases（毒藥謎題引文與分析）、§2.1（迷信讓人比較容易打算）、§2.2（外在誘因、退休金自動提撥、向朋友承諾、奧德修斯綁在桅杆上）、§2.4 Plans and Resoluteness（高蒂耶與麥克萊倫：照做得對的計畫喝下毒藥是理性的；學界對此沒有普遍共識；安排要花時間精力金錢）與書目。2026-11-30 查閱。"
+    },
+    {
+      "title": "Kavka's toxin puzzle",
+      "publisher": "Wikipedia（英文）",
+      "url": "https://en.wikipedia.org/wiki/Kavka%27s_toxin_puzzle",
+      "note": "用到：Kavka 1983 設定段落的完整引文；這題從他對嚇阻與相互保證毀滅的研究長出來；Kavka 結論的轉述；謎題兩半的整理；高蒂耶「一旦打算就不能再考慮不喝」的轉述。頁面另引的高蒂耶原文段落未與原刊核對，不用。2026-11-30 查閱。"
+    },
+    {
+      "title": "Assure and Threaten",
+      "publisher": "David Gauthier；Ethics 104, no. 4, pp. 690–721",
+      "date": "1994-07",
+      "url": "https://doi.org/10.1086/293651",
+      "note": "原文未讀；立場依 SEP〈Dynamic Choice〉§2.4 與維基百科轉述。卷期頁碼依 Crossref。"
+    },
+    {
+      "title": "Rationality and Dynamic Choice: Foundational Explorations",
+      "publisher": "Edward F. McClennen；Cambridge University Press",
+      "date": "1990-05-25",
+      "url": "https://doi.org/10.1017/CBO9780511983979",
+      "note": "原書未讀；立場依 SEP〈Dynamic Choice〉§2.4（同處另引麥克萊倫 1997 年〈Pragmatic Rationality and Rules〉，Philosophy and Public Affairs 26(3)）。出版日期依 Crossref。"
+    },
+    {
+      "title": "Introduction: The Moral and Political Philosophy of Gregory Kavka",
+      "publisher": "Jules L. Coleman、Christopher W. Morris 編，Rational Commitment and Social Justice: Essays for Gregory Kavka，Cambridge University Press，pp. 1–8",
+      "date": "1998-11-13",
+      "url": "https://www.cambridge.org/core/books/abs/rational-commitment-and-social-justice/introduction-the-moral-and-political-philosophy-of-gregory-kavka/1B48FFC2950072B9680404487FCABF91",
+      "note": "只讀到 Cambridge Core 的摘要頁：卡夫卡 1994 年 2 月 16 日過世，享年 46 歲；研究領域（戰爭與核政策倫理、理性選擇理論、霍布斯研究、道德理論與應用倫理）。頁面沒寫任教學校。"
+    },
+    {
+      "title": "The Odyssey, Book XII（Samuel Butler 英譯）",
+      "publisher": "Homer；Wikisource",
+      "url": "https://en.wikisource.org/wiki/The_Odyssey_(Butler)/Book_XII",
+      "note": "用到：喀耳刻教奧德修斯用蠟塞住同伴耳朵、把他綁在桅杆上、他求放就綁得更緊；奧德修斯對同伴複述的那段（本文 quote）；揉軟蠟、塞住同伴耳朵、手腳綁在桅杆橫木上、同伴繼續划船。2026-11-30 查閱。"
+    },
+    {
+      "title": "Ulysses and the Sirens",
+      "publisher": "National Gallery of Victoria（墨爾本）館藏頁",
+      "url": "https://www.ngv.vic.gov.au/explore/collection/work/4457/",
+      "note": "作者、年代 1891、油彩畫布、100.6 × 202.0 cm、館藏號 p.396.3-1、1891 年購入、公版；作品說明（尤利西斯命船員綁他在桅杆上、塞住他們的耳朵；海妖鳥身女人頭，造型借自大英博物館的古希臘瓶）。2026-11-30 查閱。"
+    },
+    {
+      "title": "File:John William Waterhouse - Ulysses and the Sirens - Google Art Project.jpg",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_-_Ulysses_and_the_Sirens_-_Google_Art_Project.jpg",
+      "note": "影像授權 Public domain；原檔 11009×5400，用 1280 寬縮圖。"
+    }
+  ]
+}
