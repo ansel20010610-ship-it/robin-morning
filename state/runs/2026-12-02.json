@@ -31,6 +31,11 @@
     "missing": [],
     "note": "精簡：fm-watch（刊出，手機版 27.1.1）、obituary（Michael Caine）、news；cosmere-watch 靜默；巴薩小檢查無新消息未動、next 核對無誤。快訊網域實測：可用 aljazeera、france24（RSS／WebFetch）、cna、focustaiwan、pts、un.org、rti（WebFetch／WebSearch 皆可）；cwa 只讀到殼；bbc、dw、nhk 的 WebFetch／WebSearch 不可用（bbc 放 allowed_domains 回 400）；guardian、reuters、apnews 被擋。"
   },
+  "5": {
+    "finished_at": "2026-12-02T06:28:20+08:00",
+    "missing": [],
+    "note": "全刊已齊、無缺稿；fm-watch 已刊出、cosmere-watch 靜默（第 4 班已查）、obituary 已刊出，皆有紀錄；巴薩晨報第 4 班已回報，02:59 後查無新消息未動；備稿無須補位"
+  },
   "column": {
     "finished_at": "2026-12-01T22:51:34+08:00",
     "missing": [
