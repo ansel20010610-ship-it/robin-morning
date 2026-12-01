@@ -1,0 +1,158 @@
+{
+  "column": "fm-watch",
+  "date": "2026-12-02",
+  "status": "update",
+  "form": "flow",
+  "voice": "watchman",
+  "title": "FM27 手機版冒出 27.1.1，內容沒人說",
+  "dek": "App Store 和 Google Play 都顯示新版本號，但官方沒公告，更新說明也只有一句通用話。",
+  "brief": "Netflix 版《足球經理 27》手機版，iOS 的商店紀錄在 12 月 2 日清晨變成 27.1.1，Google Play 頁面也標 27.1.1。這只是商店的版本號，不是官方公告，更新說明只有一句通用話，實際改了什麼目前不知道。",
+  "topic_key": "fm-watch:2026-12-02-mobile-27-1-1",
+  "updated_at": "2026-12-02T05:20:40+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "type": "table",
+    "title": "FM27 各版本目前的商店版本號",
+    "head": [
+      "版本",
+      "商店顯示",
+      "時間（台灣時間）"
+    ],
+    "rows": [
+      [
+        "電腦版（Steam、Epic、Microsoft Store）",
+        "27.1.1（Steam 公告）",
+        "11 月 24 日 22:22"
+      ],
+      [
+        "Touch（Apple Arcade）",
+        "27.1.0（台、英、美區）",
+        "11 月 18 日 23:58"
+      ],
+      [
+        "Mobile（Netflix）iOS",
+        "27.1.1（台、日、澳、法、加、新區）；美、英、德、港、韓區查詢時仍 27.1.0",
+        "12 月 2 日 00:29"
+      ],
+      [
+        "Mobile（Netflix）Android",
+        "27.1.1（Google Play 頁面）",
+        "頁面標 11 月 30 日更新"
+      ],
+      [
+        "主機版（PS5、Xbox Series）",
+        "無法核對",
+        "—"
+      ]
+    ],
+    "caption": "取自 Apple iTunes 查詢資料、Google Play 頁面與 Steam 公告；台灣時間 12 月 2 日清晨核對。"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "《足球經理 27》（FM27）的手機版有新版本號了。這個版本由 Netflix 上架，要有 Netflix 會員才能下載。台灣時間 12 月 2 日清晨，Apple 的查詢資料顯示它從 27.1.0 變成 **27.1.1**。"
+    },
+    {
+      "type": "p",
+      "text": "先講清楚：這是商店上的版本紀錄，**不是官方公告**。開發這系列的 Sports Interactive、SEGA、Netflix，都沒有為這個版本發說明。Steam、官網、YouTube、SEGA 新聞稿都沒有對應內容，我們也找不到任何媒體提到。"
+    },
+    {
+      "type": "h",
+      "text": "商店上看得到的"
+    },
+    {
+      "type": "p",
+      "text": "**iOS 版**：Apple 的資料標的更新時間是 UTC 12 月 1 日 16:29，換成台灣時間是 12 月 2 日 00:29。台灣、日本、澳洲、法國、加拿大、新加坡這幾區都讀到 27.1.1，檔案約 2.35 GB，最低系統需求仍是 iOS 17.0。"
+    },
+    {
+      "type": "p",
+      "text": "同一時間，美國、英國、德國、香港、韓國區還讀到 27.1.0（11 月 18 日上架的那版）。我們推測是各區資料更新有先後，不是不同版本。這只是推論，Apple 和 Netflix 都沒有說明。"
+    },
+    {
+      "type": "p",
+      "text": "**Android 版**：Google Play 頁面也顯示 27.1.1，標的是「Updated on Nov 30, 2026」，也就是 11 月 30 日更新，比 iOS 的紀錄早。這一頁我們沒有讀到更新說明的文字。"
+    },
+    {
+      "type": "timeline",
+      "title": "Mobile 版 27.1.1 前後",
+      "items": [
+        {
+          "when": "11.18",
+          "label": "Mobile iOS 27.1.0 上架",
+          "note": "UTC 16:31，台灣 11 月 19 日 00:31"
+        },
+        {
+          "when": "11.24",
+          "label": "電腦版 27.1.1",
+          "note": "Steam 公告，台灣 22:22；沒提 Mobile"
+        },
+        {
+          "when": "11.30",
+          "label": "Google Play 顯示 27.1.1",
+          "note": "頁面標 Updated on Nov 30, 2026"
+        },
+        {
+          "when": "12.02",
+          "label": "Mobile iOS 27.1.1",
+          "note": "UTC 12 月 1 日 16:29，台灣 00:29；更新說明是通用句"
+        }
+      ],
+      "caption": "整理自 Apple iTunes 查詢資料、Google Play 頁面與 Steam 公告。"
+    },
+    {
+      "type": "h",
+      "text": "改了什麼，不知道"
+    },
+    {
+      "type": "p",
+      "text": "iOS 的更新說明是 Netflix 的通用句，台灣區原文是「我們不只修復錯誤，也做了許多改進，要為 Netflix 會員帶來最棒的遊戲體驗。」美國區是同一句的英文版。裡面沒有任何具體項目。"
+    },
+    {
+      "type": "p",
+      "text": "電腦版的 27.1.1 在 11 月 24 日由 Sports Interactive 的 Jimmy Wong 在 Steam 公告，列了四項：Steam 工坊後台問題、減少黃牌、即時積分榜在進球畫面出現前不先更新名次、微軟商店的罕見技術問題。公告只提 Steam、Epic、Microsoft Store 三個平台，沒有提手機版。手機版的 27.1.1 是不是對應這四項，沒有任何資料，**不能當成一樣**。"
+    },
+    {
+      "type": "h",
+      "text": "還要等的"
+    },
+    {
+      "type": "p",
+      "text": "我們沒有玩過手機版 27.1.1，也沒看到實測。**改動內容**和**各區時間為什麼不同**，商店紀錄都沒寫。主機版（PS5、Xbox Series）有沒有 27.1.1，商店頁讀不到，無法核對。Touch（Apple Arcade 版）在台灣、英國、美國區仍是 27.1.0。"
+    },
+    {
+      "type": "p",
+      "text": "另外，Sports Interactive 說電腦版十二月還會再更新一次，打算加上員工能力值的「數字／文字」顯示選項，要看品質測試結果，不保證。日期沒有公布。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Football Manager 27 Mobile（iTunes 查詢資料）",
+      "publisher": "Apple（Netflix, Inc.）",
+      "date": "2026-12-01",
+      "url": "https://itunes.apple.com/lookup?id=6446123740&country=tw",
+      "note": "tw、jp、au、fr、ca、sg 區 version 27.1.1，currentVersionReleaseDate 2026-12-01T16:29:48Z；us、gb、de、hk、kr 區查詢時仍 27.1.0；更新說明為通用句。"
+    },
+    {
+      "title": "Football Manager 27 Mobile",
+      "publisher": "Google Play（Netflix）",
+      "date": "2026-11-30",
+      "url": "https://play.google.com/store/apps/details?id=com.netflix.NGP.FootballManagerMobile",
+      "note": "頁面版本 27.1.1，Updated on Nov 30, 2026；台灣時間 12 月 2 日清晨讀取。"
+    },
+    {
+      "title": "Football Manager 27 Touch（iTunes 查詢資料）",
+      "publisher": "Apple",
+      "date": "2026-11-18",
+      "url": "https://itunes.apple.com/lookup?id=1626267810&country=tw",
+      "note": "tw、gb、us 區仍 27.1.0（2026-11-18T15:58:53Z），對照用。"
+    },
+    {
+      "title": "FM27 Update 27.1.1 Out Now",
+      "publisher": "Steam 公告（Sports Interactive，Jimmy Wong）",
+      "date": "2026-11-24",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110446366",
+      "note": "電腦版 27.1.1，公告只提 Steam、Epic、Microsoft Store；對照用。"
+    }
+  ]
+}
