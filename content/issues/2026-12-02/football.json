@@ -1,0 +1,475 @@
+{
+  "column": "football",
+  "date": "2026-12-02",
+  "title": "德容缺陣，巴薩 56 球 16 失球迎馬競",
+  "dek": "德容傷了左小腿，弗利克說不是下週，可能更久。巴薩 14 場進 56 球也丟 16 球，馬競只丟 12 球。",
+  "brief": "德容傷的是左小腿，官網只說了這一件事，弗利克說他不是下週，可能更久。巴薩台灣時間週四 04:30 在諾坎普接馬競，西甲 14 場 13 勝、進 56 球丟 16 球，贏了就領先馬競 8 分。費爾明停賽，貝納爾說是肌肉過度負荷，巴爾德官網和 ESPN 說法不一樣。",
+  "topic_key": "football:2026-12-02",
+  "form": "number",
+  "voice": "fan",
+  "updated_at": "2026-12-02T02:49:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "next": {
+    "opponent": "馬德里競技",
+    "competition": "西甲",
+    "kickoff": "2026-12-03T04:30+08:00",
+    "venue": "諾坎普",
+    "home": true
+  },
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Rodri_France_v_Spain_7.24.26-274.jpg/1280px-Rodri_France_v_Spain_7.24.26-274.jpg",
+    "width": 1280,
+    "height": 853,
+    "alt": "球場草地上，一名穿白色球衣、背號 16、左臂戴隊長臂章的球員高舉右拳、雙腳離地，周圍有穿同款白衣與藍衣的隊友，後方看台坐滿觀眾。",
+    "caption": "羅德里（16 號），Bryan Berlin 攝於 2026 年 7 月世界盃法國對西班牙。他 11 月 3 日受傷，週日下半場才回到球場。資料照片，非當日比賽畫面。",
+    "credit": "Bryan Berlin／Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rodri_France_v_Spain_7.24.26-274.jpg",
+    "made": "2026"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "先講最要緊的一件事：**德容**傷了。巴薩官網週二（12 月 1 日）發了公告，說他左小腿有傷，全文只有兩句，意思是他的恢復狀況，會決定多久能回來。官網沒給復出時間。"
+    },
+    {
+      "type": "p",
+      "text": "ESPN 說，傷是週日在拉科魯尼亞那場（巴薩 5 比 1 贏）受的。他今年 29 歲，世界盃之後撕裂過膝蓋內側副韌帶，缺了三個多月才回來，這次換成左小腿。這個傷來得真不是時候。"
+    },
+    {
+      "type": "p",
+      "text": "弗利克週二賽前記者會，話講得不拐彎：「德容的傷，是一顆很苦的藥，得吞下去。他回來了，狀態也正好，可是這就是足球，我們得接受，好好處理。」又說：「我們得一週一週看他怎麼樣。我說不準他會缺多久。不是下週，可能更久。」官網版的同一場記者會，他的原話是：「德容的傷是個打擊，因為他一直踢得很好，幫了我們很多。」"
+    },
+    {
+      "type": "p",
+      "text": "弗利克不肯給時間表，不過 ESPN 寫，他確認德容週三對馬競、之後對塞爾塔、對曼城都不會上。消息人士對 ESPN 說，德容一月之前不太可能再出賽，這是消息人士的說法，不是官方。上一期寫的「約缺五週、今年不再出賽」，是西班牙媒體的說法（Goal 轉述 Sport 和 Mundo Deportivo），官方也沒確認。官方公開的，只有「左小腿傷」這一件。"
+    },
+    {
+      "type": "table",
+      "title": "巴薩週三的人員狀況",
+      "head": [
+        "球員",
+        "狀況",
+        "依據"
+      ],
+      "rows": [
+        [
+          "德容",
+          "左小腿傷，官網 12 月 1 日公告、沒給復出時間。弗利克說缺馬競，ESPN 寫他也缺塞爾塔與曼城；消息人士對 ESPN 說，一月之前不太可能再出賽",
+          "官網、ESPN"
+        ],
+        [
+          "費爾明",
+          "停賽兩場，週三是第二場",
+          "ESPN"
+        ],
+        [
+          "貝納爾",
+          "弗利克說是肌肉過度負荷，不嚴重；週四或週五可能回隊練球，「下週末」應可出賽",
+          "官網"
+        ],
+        [
+          "巴爾德",
+          "ESPN 寫他是個疑問；官網寫最後一次練球，弗利克手上所有可用的一線球員都練了，點名含他",
+          "ESPN、官網"
+        ],
+        [
+          "羅德里",
+          "傷後第一次出場是週日下半場；ESPN 寫弗利克說他已可先發",
+          "ESPN"
+        ],
+        [
+          "埃斯帕特、羅尼・巴爾甘吉",
+          "長期傷",
+          "ESPN"
+        ]
+      ],
+      "caption": "12 月 2 日台灣凌晨整理；醫療狀況以巴薩官網為準。"
+    },
+    {
+      "type": "h",
+      "text": "週三少三個中場"
+    },
+    {
+      "type": "p",
+      "text": "德容之外，費爾明停賽。他 11 月 22 日對比利亞雷亞爾被罰下，停賽兩場，週三是第二場。**貝納爾**也不能上，ESPN 12 月 1 日的稿子，把他和停賽的費爾明並列為這週缺陣的人。"
+    },
+    {
+      "type": "p",
+      "text": "貝納爾的狀況，官網記下弗利克的原話：「貝納爾的話，我們認為他下週末可以出賽，週四或週五可以回到訓練。」「不嚴重，比較像是肌肉過度負荷。」"
+    },
+    {
+      "type": "p",
+      "text": "**巴爾德**兩邊說法不一樣。ESPN 12 月 1 日的稿子寫他是個疑問（a doubt）。官網寫最後一次練球，弗利克手上所有可用的一線球員都練了，點名包括巴爾德，另外還有巴薩 B 隊的三名球員。"
+    },
+    {
+      "type": "p",
+      "text": "好消息是**羅德里**。他 11 月 3 日大腿後側受傷，週日下半場上場，是傷後第一次出場。ESPN 寫弗利克說他準備好先發了，並預期中場是羅德里、佩德里、奧爾莫三個人，這是 ESPN 的預期，不是官方名單。長期缺陣的，還是埃斯帕特和羅尼・巴爾甘吉。"
+    },
+    {
+      "type": "h",
+      "text": "56 球、16 球，弗利克怎麼答"
+    },
+    {
+      "type": "p",
+      "text": "巴薩西甲 14 場，13 勝 1 負，進 56 球、失 16 球，平均每場剛好 4 球。弗利克被問到失球太多，他說：「我想批評的人應該去問克魯伊夫，也許會得到正確的答案。」ESPN 補了一句背景：克魯伊夫說過，他寧可 5 比 4 贏，也不要 1 比 0。"
+    },
+    {
+      "type": "p",
+      "text": "他接著說：「我不是說那一定比 1 比 0 贏好，可是我們進很多球，14 場 56 個。我們丟 16 個，也許有點多，但你要找壞處，就只能從防守找。」「你看，我們踢了 14 場聯賽，贏 13 場，這不正常，但你要找負面的東西，就請便。」這段我覺得答得漂亮，13 勝直接擺在桌上。官網版的同一段是：「我們進 56 球，丟 16 球。」「我們全員進攻，全員防守。我對這支球隊很驕傲。」"
+    },
+    {
+      "type": "p",
+      "text": "Goal 的賽前稿算得更細：巴薩西甲 14 場，進球加失球共 72 個，平均每場 5.14 個；各項賽事則是六連勝。"
+    },
+    {
+      "type": "table",
+      "title": "對馬競前，西甲前三名的數字",
+      "head": [
+        "",
+        "巴薩",
+        "馬競",
+        "皇馬"
+      ],
+      "rows": [
+        [
+          "已踢場數",
+          "14",
+          "14",
+          "14"
+        ],
+        [
+          "勝／和／負",
+          "13／0／1",
+          "11／1／2",
+          "11／0／3"
+        ],
+        [
+          "進球",
+          "56",
+          "29",
+          "34"
+        ],
+        [
+          "失球",
+          "16",
+          "12",
+          "13"
+        ],
+        [
+          "積分",
+          "39",
+          "34",
+          "33"
+        ]
+      ],
+      "caption": "西甲積分榜，ESPN 與拉利加官網一致，12 月 2 日台灣凌晨讀取。巴薩贏馬競會是 42 分、領先馬競 8 分；皇馬同夜先踢作客皇家社會。"
+    },
+    {
+      "type": "h",
+      "text": "馬競：失球比巴薩少 4 個"
+    },
+    {
+      "type": "p",
+      "text": "要比失球，馬競 14 場只丟 12 球，比巴薩少 4 個。進球倒是只有 29 個，巴薩多出 27 個。馬競 11 勝 1 和 2 負，34 分；巴薩 39 分，差 5 分。巴薩贏的話是 42 分，領先 8 分，ESPN 寫的也是 8 分。"
+    },
+    {
+      "type": "p",
+      "text": "皇馬 33 分，目前落後巴薩 6 分。他們同一天先踢，作客皇家社會，台灣時間週四 02:00，比巴薩早兩個半小時。皇馬贏是 36 分，巴薩贏馬競之後領先 6 分；皇馬平是 34 分，巴薩領先 8 分。"
+    },
+    {
+      "type": "p",
+      "text": "兩隊上一次交手是 11 月 8 日，在馬競主場大都會球場，巴薩 2 比 1 贏，費爾明進了兩球。官網 12 月 1 日宣布他獲選拉利加 11 月最佳 U-23 球員，理由就是他對馬競的兩球，加上對比利亞雷亞爾那場追平比分的第二球。拿獎的人，週三停賽。"
+    },
+    {
+      "type": "h",
+      "text": "阿爾瓦雷斯回諾坎普"
+    },
+    {
+      "type": "p",
+      "text": "馬競這邊，**阿爾瓦雷斯**可以出賽。ESPN 寫，這是他去年夏天想加盟巴薩沒成之後，第一次回諾坎普踢球；他最近三次出賽進 2 球、助攻 2 球。弗利克被問到他會受到什麼歡迎，答：「我不想多談這些，因為已經結束了，那是過去。現在我們要想我們的處境，朱利安也會想他的處境，就這樣。這是我們工作的一部分。」"
+    },
+    {
+      "type": "p",
+      "text": "西蒙尼談阿爾瓦雷斯：「他踢得很自由，很開心，表現很好，希望他能保持下去。」談巴薩：「毫無疑問，不管是品質還是踢法，他們是歐洲最好的球隊之一。對上這樣的球隊，1 比 0 領先不夠。」「他們願意冒險，因為他們知道自己的潛力……但他們在主場也丟了不少球。」"
+    },
+    {
+      "type": "p",
+      "text": "弗利克談西蒙尼：「我很尊敬他做的事。帶一支球隊、跟一支球隊工作這麼久，很了不起。」「壓力一直都在，但他現在做的事很了不起。」談馬競：「他們的站位非常靈活。」馬競缺陣的是羅梅羅、洛克曼、索洛特，三人有傷；普比爾停賽。"
+    },
+    {
+      "type": "h",
+      "text": "為什麼是十二月"
+    },
+    {
+      "type": "p",
+      "text": "這場原本排在西甲第 23 輪，也就是二月。官網寫，兩隊二月都要去伊斯坦堡踢西班牙超級盃，所以提前到現在。"
+    },
+    {
+      "type": "h",
+      "text": "週日留下的小插曲"
+    },
+    {
+      "type": "p",
+      "text": "拉科魯尼亞的奧邦梅揚，37 歲，加彭前鋒，週日第 9 分鐘進球後跳舞慶祝。他 2022 年離開巴薩，在巴薩 24 場進 13 球，那是他第一次對老東家，也是他本季西甲第 6 球。週二有人問他為什麼慶祝，他在 Snapchat 回答：「我的看法是，如果你為進球道歉，那還不如乾脆別踢。」「大家都知道，對老東家踢球，你只想進球，所以別來這套虛偽。這不代表我不尊重他們。」"
+    },
+    {
+      "type": "news",
+      "title": "歐洲足壇速覽",
+      "items": [
+        {
+          "headline": "科洛・穆瓦尼打對手耳光，禁賽 2 場",
+          "summary": "尤文的法國前鋒科洛・穆瓦尼，週日作客科莫，第 5 分鐘打對手瓦列一巴掌吃紅牌，週二被義甲禁賽 2 場、罰款 1 萬歐元。他會缺對烏迪內斯和蒙札兩場，12 月 19 日作客羅馬可以回來。他本季義甲 13 場進 2 球，歐霸 5 場進 3 球。",
+          "source": "ESPN（美聯社）",
+          "url": "https://www.espn.com/soccer/story/_/id/50653611/juventus-kolo-muani-gets-2-game-ban-slapping-rival",
+          "when": "12 月 1 日（週二）",
+          "place": "IT"
+        },
+        {
+          "headline": "基米希拉對手頭髮，德甲禁賽 3 場",
+          "summary": "拜仁隊長基米希，週六對漢堡 0 比 0 的比賽第 44 分鐘拉對手頭髮吃紅牌，週二被德國足協運動法庭禁賽德甲 3 場。德國足協聲明說這是對對手的暴力行為，起因是對手先對他做了不運動家精神的行為；基米希說：「我得向球隊道歉，但我真的解釋不了，總之真的、真的很蠢。」禁賽只算德甲，12 月 8 日歐冠對布拉格斯拉維亞他仍可出賽；沒人上訴的話，德甲復出日是 1 月 9 日作客門興。",
+          "source": "ESPN（美聯社）",
+          "url": "https://www.espn.com/soccer/story/_/id/50654968/bayern-munich-kimmich-3-game-bundesliga-ban-hair-pull",
+          "when": "12 月 1 日（週二）",
+          "place": "DE"
+        },
+        {
+          "headline": "曼聯體育總監威爾科克斯離任",
+          "summary": "曼聯週二宣布，管球員招募的體育總監威爾科克斯（55 歲）「雙方同意」離任；ESPN 消息人士說，最後決定的是持少數股權的拉特克里夫。曼聯目前英超第 19，12 場只贏 1 場，最近三場聯賽每場都失 4 球，週三作客紐卡索。威爾科克斯的聲明說，本季成績令人失望，尤其是上季拿了第三名、進了歐冠之後。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50653029/jason-wilcox-man-united-director-football",
+          "when": "12 月 1 日（週二）",
+          "place": "GB"
+        },
+        {
+          "headline": "米蘭請來克羅謝當足球執行長",
+          "summary": "AC 米蘭週二宣布，前萊比錫、法蘭克福的運動總監克羅謝出任足球執行長。他在法蘭克福以買進前鋒、再高價賣出聞名，經手過埃基蒂克、科洛・穆瓦尼和馬穆什；米蘭目前義甲第 4，歐霸聯賽階段第 20 名。老闆卡迪納爾說，只要每個人做好自己的事、整合成一個團隊，就能在義大利和歐洲打到最高水準，少於這個，就沒達到我們定的目標。",
+          "source": "ESPN（美聯社）",
+          "url": "https://www.espn.com/soccer/story/_/id/50652790/ac-milan-former-frankfurt-chief-krosche-ceo-football",
+          "when": "12 月 1 日（週二）",
+          "place": "IT"
+        },
+        {
+          "headline": "拉比奧第 8 分鐘一球，米蘭 1 比 0 贏卡利亞里",
+          "summary": "11 月 30 日（週一）義甲，米蘭作客卡利亞里 1 比 0 贏，唯一的進球是拉比奧第 8 分鐘：卡利亞里門將卡普里萊從後場出球，沒有壓力就直接傳到拉比奧腳下，拉比奧吊過門將。米蘭連四場聯賽勝，升到第 4、30 分，落後第 3 名國米 2 分；拉齊奧 35 分居首。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/report/_/gameId/401875019",
+          "when": "11 月 30 日（週一）",
+          "place": "IT"
+        },
+        {
+          "headline": "貝林厄姆的紅牌，穆里尼奧要「正義」",
+          "summary": "皇馬的英格蘭中場貝林厄姆，11 月 28 日對阿拉維斯 1 比 2 輸球，第 88 分鐘吃第二張黃牌（被判假摔）被罰下。穆里尼奧週二說他在週三作客皇家社會的名單裡：「大家都知道一件事，這不是假摔。既然不是假摔，我希望正義能伸張，不要不公義兩次。」Goal 轉述 Marca 說，足協紀律委員會已駁回皇馬的申訴，貝林厄姆週三仍停賽，皇馬會再向上訴委員會申訴；這是轉述，不是足協公告，ESPN 那篇寫的時候申訴結果還沒定。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50654284/real-madrid-justice-bellingham-second-yellow-mourinho",
+          "when": "12 月 1 日（週二）",
+          "place": "ES"
+        },
+        {
+          "headline": "曼城去信裁判組織，列了五個判罰",
+          "summary": "阿森納 2 比 2 曼城（週日）之後，ESPN 消息人士說，曼城已去信英格蘭裁判組織 Pro Ref，要求解釋五個判罰，包括 Gyökeres 末段手球沒判點球，以及阿森納進第二球之前，加百列碰到曼城門將多納魯馬。曼城不解的是沒有公開說明：9 月曼徹斯特打吡之後，Pro Ref 幾小時內就公開向曼聯道歉，曼城教練馬雷斯卡說：「我們得等道歉。你記得曼聯那場，他們道歉了，我們等著看他們會不會也向我們道歉。」阿森納教練阿爾特塔週二則說，裁判偏袒阿森納「根本不是真的，就這麼簡單」；英超積分阿森納 12 場 29 分，曼城 12 場 23 分。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50647456/man-city-pro-ref-arsenal-var",
+          "when": "12 月 1 日（週二）",
+          "place": "GB"
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "下一場"
+    },
+    {
+      "type": "p",
+      "text": "巴薩對馬競，西甲，諾坎普主場。西班牙時間 12 月 2 日（週三）21:30 開球，台灣時間 12 月 3 日（週四）04:30。拉利加官網列的裁判是 José Luis Munuera Montero；皇馬那場的裁判是 José María Sánchez Martínez。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Frenkie de Jong injury news",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-01",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4617215/frenkie-de-jong-injury-news",
+      "note": "左小腿傷、官網沒給復出時間；頁面只標 7 hrs ago，日期依新聞列表（12 月 1 日）"
+    },
+    {
+      "title": "'We're focused on winning games'",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-01",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4617272/hansi-flick-were-focused-on-winning-games",
+      "note": "弗利克賽前記者會（12 月 1 日，13:00 CET）：德容、貝納爾、56 球 16 失球、13 勝；頁面只標相對時間，日期依新聞列表"
+    },
+    {
+      "title": "Final session before visit of Atlético Madrid",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-01",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4617221/final-session-before-visit-of-atletico-madrid",
+      "note": "最後一練、馬競賽事從二月提前；頁面只標相對時間，日期依新聞列表"
+    },
+    {
+      "title": "December with three competitions in play",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-01",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4615401/december-with-three-competitions-in-play",
+      "note": "十二月賽程與馬競賽事從二月提前的原因；頁面只標相對時間，日期依新聞列表"
+    },
+    {
+      "title": "Fermín, best LaLiga U-23 player of the month",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-01",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4617344/fermin-best-laliga-u-23-player-in-november",
+      "note": "費爾明獲選 11 月拉利加最佳 U-23 球員；頁面只標相對時間，日期依新聞列表"
+    },
+    {
+      "title": "FC Barcelona 賽程",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-02",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/schedule",
+      "note": "頁面註明「All times in peninsular Spain time」：12 月 2 日 21:30 西甲對馬競（Spotify Camp Nou）；台灣時間為換算；12 月 2 日台灣凌晨讀取"
+    },
+    {
+      "title": "When and where to watch Barça v Atlético",
+      "publisher": "FC Barcelona",
+      "date": "2026-11-30",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4616677/when-and-where-to-watch-fc-barcelona-v-atletico-madrid",
+      "note": "開球 12 月 2 日 9.30pm CET；頁面只標相對時間，日期依新聞列表"
+    },
+    {
+      "title": "LaLiga EA Sports 第 23 輪賽程",
+      "publisher": "LaLiga",
+      "date": "2026-12-02",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-23",
+      "note": "巴薩對馬競 12 月 2 日 20:30（頁面未標時區，與官網 CET 21:30 換算相符）、裁判 Munuera Montero；皇家社會對皇馬 18:00；12 月 2 日台灣凌晨讀取"
+    },
+    {
+      "title": "LaLiga EA Sports 積分榜",
+      "publisher": "LaLiga",
+      "date": "2026-12-02",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/standing",
+      "note": "巴薩 39、馬競 34、皇馬 33 及各隊勝負、進失球；頁面無日期，12 月 2 日台灣凌晨讀取"
+    },
+    {
+      "title": "ESPN 西甲積分榜（API）",
+      "publisher": "ESPN",
+      "date": "2026-12-02",
+      "url": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
+      "note": "與拉利加官網一致；12 月 2 日台灣凌晨讀取"
+    },
+    {
+      "title": "ESPN scoreboard（esp.1，2026-12-02）",
+      "publisher": "ESPN",
+      "date": "2026-12-02",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261202",
+      "note": "巴薩對馬競開球 2026-12-02T20:30Z、皇家社會對皇馬 18:00Z；12 月 2 日台灣凌晨讀取"
+    },
+    {
+      "title": "Frenkie de Jong injury a 'bitter pill to swallow' for Barcelona - Hansi Flick",
+      "publisher": "ESPN",
+      "date": "2026-12-01",
+      "url": "https://www.espn.com/soccer/story/_/id/50653722/frenkie-de-jong-injury-barcelona-team-news-updates",
+      "note": "弗利克與西蒙尼記者會引文、缺陣名單、阿爾瓦雷斯（以 now.core.api.espn.com 稿 50653722 讀原文）"
+    },
+    {
+      "title": "Pierre-Emerick Aubameyang won't apologise for celebrating against Barcelona",
+      "publisher": "ESPN",
+      "date": "2026-12-01",
+      "url": "https://www.espn.com/soccer/story/_/id/50652416/aubameyang-barcelona-deportivo-goal-celebration-la-liga",
+      "note": "奧邦梅揚 Snapchat 回應（以 now.core.api.espn.com 稿 50652416 讀原文）"
+    },
+    {
+      "title": "Barcelona vs Atletico Madrid LaLiga preview: Winner takes a small, early step towards the title?",
+      "publisher": "Goal",
+      "date": "2026-12-01",
+      "url": "https://www.goal.com/en/news/barcelona-atletico-madrid-laliga-preview/blt3a672255fa444e9f",
+      "note": "巴薩各項賽事六連勝、西甲 14 場 72 球；單一來源；頁面標 1 Dec 2026 04:10、時區未標"
+    },
+    {
+      "title": "Randal Kolo Muani gets 2-game ban for slapping Como player in face",
+      "publisher": "ESPN（美聯社）",
+      "date": "2026-12-01",
+      "url": "https://www.espn.com/soccer/story/_/id/50653611/juventus-kolo-muani-gets-2-game-ban-slapping-rival",
+      "note": "禁賽 2 場、罰 1 萬歐元（以 now.core.api.espn.com 稿 50653611 讀原文）"
+    },
+    {
+      "title": "Bayern's Kimmich gets three-game Bundesliga ban for pulling rival's hair",
+      "publisher": "ESPN（美聯社）",
+      "date": "2026-12-01",
+      "url": "https://www.espn.com/soccer/story/_/id/50654968/bayern-munich-kimmich-3-game-bundesliga-ban-hair-pull",
+      "note": "德國足協運動法庭禁賽 3 場、聲明與基米希原話（以 now.core.api.espn.com 稿 50654968 讀原文）"
+    },
+    {
+      "title": "Jason Wilcox leaves Man United director of football role",
+      "publisher": "ESPN",
+      "date": "2026-12-01",
+      "url": "https://www.espn.com/soccer/story/_/id/50653029/jason-wilcox-man-united-director-football",
+      "note": "俱樂部聲明、威爾科克斯聲明、消息人士說法（以 now.core.api.espn.com 稿 50653029 讀原文）"
+    },
+    {
+      "title": "AC Milan name ex-Frankfurt chief Markus Krosche as CEO of football",
+      "publisher": "ESPN（美聯社）",
+      "date": "2026-12-01",
+      "url": "https://www.espn.com/soccer/story/_/id/50652790/ac-milan-former-frankfurt-chief-krosche-ceo-football",
+      "note": "克羅謝出任足球執行長、卡迪納爾原話（以 now.core.api.espn.com 稿 50652790 讀原文）"
+    },
+    {
+      "title": "Cagliari 0-1 Milan (Nov 30, 2026) Game Analysis",
+      "publisher": "ESPN",
+      "date": "2026-11-30",
+      "url": "https://www.espn.com/soccer/report/_/gameId/401875019",
+      "note": "拉比奧第 8 分鐘進球、卡普里萊失誤、米蘭升第 4；與 ESPN 比賽紀錄 API（ita.1 summary 401875019）一致"
+    },
+    {
+      "title": "'It's wide open!' - Match-winner Adrien Rabiot sends Serie A title warning as AC Milan climb to fourth with gritty Cagliari victory",
+      "publisher": "Goal",
+      "date": "2026-11-30",
+      "url": "https://www.goal.com/en/news/adrien-rabiot-serie-a-title-warning-ac-milan-cagliari/blt791816cf99ffe835",
+      "note": "米蘭 1 比 0 卡利亞里的第二來源；頁面只標相對時間"
+    },
+    {
+      "title": "Mourinho: Madrid want 'justice' for Bellingham over second yellow",
+      "publisher": "ESPN",
+      "date": "2026-12-01",
+      "url": "https://www.espn.com/soccer/story/_/id/50654284/real-madrid-justice-bellingham-second-yellow-mourinho",
+      "note": "穆里尼奧賽前記者會引文（以 now.core.api.espn.com 稿 50654284 讀原文）"
+    },
+    {
+      "title": "Breaking: official decision on Real Madrid's appeal against Bellingham red card",
+      "publisher": "Goal",
+      "date": "2026-12-01",
+      "url": "https://www.goal.com/en/news/breaking-official-decision-on-real-madrid-s-appeal-against-bellingham-red-card/blt212cd7c81d894582",
+      "note": "Goal 轉述 Marca：足協紀律委員會駁回申訴、皇馬將再向上訴委員會申訴；單一二手來源，頁面 13:29 更新、時區未標；寫的話寫成轉述"
+    },
+    {
+      "title": "Man City unhappy with lack of Pro Ref apology, outline grievances in Arsenal game - sources",
+      "publisher": "ESPN",
+      "date": "2026-12-01",
+      "url": "https://www.espn.com/soccer/story/_/id/50647456/man-city-pro-ref-arsenal-var",
+      "note": "曼城去信 Pro Ref、五個判罰（以 now.core.api.espn.com 稿 50647456 讀原文）"
+    },
+    {
+      "title": "Mikel Arteta: 'Not true' that referees favour Arsenal after Man City VAR row",
+      "publisher": "ESPN",
+      "date": "2026-12-01",
+      "url": "https://www.espn.com/soccer/story/_/id/50653872/arsenal-mikel-arteta-var-man-city",
+      "note": "阿爾特塔賽前記者會引文、KMI 小組統計（以 now.core.api.espn.com 稿 50653872 讀原文）"
+    },
+    {
+      "title": "ESPN 英超積分榜（API）",
+      "publisher": "ESPN",
+      "date": "2026-12-02",
+      "url": "https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings",
+      "note": "阿森納 29、曼城 23（各 12 場）；12 月 2 日台灣凌晨讀取"
+    },
+    {
+      "title": "File:Rodri France v Spain 7.24.26-274.jpg",
+      "publisher": "Wikimedia Commons",
+      "date": "2026-07-14",
+      "url": "https://commons.wikimedia.org/wiki/File:Rodri_France_v_Spain_7.24.26-274.jpg",
+      "note": "頭圖；Bryan Berlin 拍攝，CC BY-SA 4.0；Commons 拍攝時間 2026-07-14"
+    }
+  ]
+}
