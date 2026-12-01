@@ -26,6 +26,11 @@
     ],
     "note": "精簡：football、literature；football 非比賽夜，完整鏈（查事實、試讀、自己改）；literature 同；無接第 1 班缺稿"
   },
+  "4": {
+    "finished_at": "2026-12-02T05:34:05+08:00",
+    "missing": [],
+    "note": "精簡：fm-watch（刊出，手機版 27.1.1）、obituary（Michael Caine）、news；cosmere-watch 靜默；巴薩小檢查無新消息未動、next 核對無誤。快訊網域實測：可用 aljazeera、france24（RSS／WebFetch）、cna、focustaiwan、pts、un.org、rti（WebFetch／WebSearch 皆可）；cwa 只讀到殼；bbc、dw、nhk 的 WebFetch／WebSearch 不可用（bbc 放 allowed_domains 回 400）；guardian、reuters、apnews 被擋。"
+  },
   "column": {
     "finished_at": "2026-12-01T22:51:34+08:00",
     "missing": [
