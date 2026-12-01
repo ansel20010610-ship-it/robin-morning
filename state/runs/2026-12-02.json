@@ -1,4 +1,15 @@
 {
+  "1": {
+    "finished_at": "2026-12-02T00:53:42+08:00",
+    "missing": [
+      "football",
+      "news",
+      "civilization",
+      "literature",
+      "mystery"
+    ],
+    "note": "精簡：music；devotion 自寫；perio 先發班已完成"
+  },
   "column": {
     "finished_at": "2026-12-01T22:51:34+08:00",
     "missing": [
