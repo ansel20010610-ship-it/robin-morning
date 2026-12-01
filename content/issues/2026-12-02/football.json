@@ -7,7 +7,7 @@
   "topic_key": "football:2026-12-02",
   "form": "number",
   "voice": "fan",
-  "updated_at": "2026-12-02T02:49:00+08:00",
+  "updated_at": "2026-12-02T02:59:23+08:00",
   "spoiler": null,
   "disclaimer": null,
   "next": {
@@ -25,7 +25,7 @@
     "height": 853,
     "alt": "球場草地上，一名穿白色球衣、背號 16、左臂戴隊長臂章的球員高舉右拳、雙腳離地，周圍有穿同款白衣與藍衣的隊友，後方看台坐滿觀眾。",
     "caption": "羅德里（16 號），Bryan Berlin 攝於 2026 年 7 月世界盃法國對西班牙。他 11 月 3 日受傷，週日下半場才回到球場。資料照片，非當日比賽畫面。",
-    "credit": "Bryan Berlin／Wikimedia Commons",
+    "credit": "Bryan Berlin／WikiPortraits／Wikimedia Commons",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source_url": "https://commons.wikimedia.org/wiki/File:Rodri_France_v_Spain_7.24.26-274.jpg",
@@ -34,11 +34,11 @@
   "body": [
     {
       "type": "p",
-      "text": "先講最要緊的一件事：**德容**傷了。巴薩官網週二（12 月 1 日）發了公告，說他左小腿有傷，全文只有兩句，意思是他的恢復狀況，會決定多久能回來。官網沒給復出時間。"
+      "text": "先講最要緊的一件事：**德容**傷了。巴薩官網週二（12 月 1 日）發了公告，說他左小腿有傷，全文只有兩句，意思是他的恢復狀況，會決定多久能回來。官網沒給復出時間。巴薩主場對馬競，是西班牙時間週三晚上，台灣 12 月 3 日（週四）04:30，他確定缺這一場。"
     },
     {
       "type": "p",
-      "text": "ESPN 說，傷是週日在拉科魯尼亞那場（巴薩 5 比 1 贏）受的。他今年 29 歲，世界盃之後撕裂過膝蓋內側副韌帶，缺了三個多月才回來，這次換成左小腿。這個傷來得真不是時候。"
+      "text": "ESPN 說，傷是週日在拉科魯尼亞那場（巴薩 5 比 1 贏）受的。他今年 29 歲，Goal 先前報導，他世界盃之後撕裂過膝蓋內側副韌帶，缺了三個多月才回來，這次換成左小腿。這個傷來得真不是時候。"
     },
     {
       "type": "p",
@@ -46,11 +46,11 @@
     },
     {
       "type": "p",
-      "text": "弗利克不肯給時間表，不過 ESPN 寫，他確認德容週三對馬競、之後對塞爾塔、對曼城都不會上。消息人士對 ESPN 說，德容一月之前不太可能再出賽，這是消息人士的說法，不是官方。上一期寫的「約缺五週、今年不再出賽」，是西班牙媒體的說法（Goal 轉述 Sport 和 Mundo Deportivo），官方也沒確認。官方公開的，只有「左小腿傷」這一件。"
+      "text": "弗利克不肯給時間表，不過 ESPN 寫，他確認德容這場對馬競、之後對塞爾塔、對曼城都不會上。消息人士對 ESPN 說，德容一月之前不太可能再出賽，這是消息人士的說法，不是官方。11 月 30 日（週一），Goal 轉述西班牙媒體 Sport 和 Mundo Deportivo，說他約缺五週、今年不再出賽，官方也沒確認。官方公開的，只有「左小腿傷」這一件。"
     },
     {
       "type": "table",
-      "title": "巴薩週三的人員狀況",
+      "title": "巴薩對馬競前的人員狀況",
       "head": [
         "球員",
         "狀況",
@@ -64,7 +64,7 @@
         ],
         [
           "費爾明",
-          "停賽兩場，週三是第二場",
+          "停賽兩場，對馬競是第二場",
           "ESPN"
         ],
         [
@@ -92,11 +92,11 @@
     },
     {
       "type": "h",
-      "text": "週三少三個中場"
+      "text": "對馬競少三個中場"
     },
     {
       "type": "p",
-      "text": "德容之外，費爾明停賽。他 11 月 22 日對比利亞雷亞爾被罰下，停賽兩場，週三是第二場。**貝納爾**也不能上，ESPN 12 月 1 日的稿子，把他和停賽的費爾明並列為這週缺陣的人。"
+      "text": "德容之外，費爾明停賽。他 11 月 22 日對比利亞雷亞爾被罰下，停賽兩場，對馬競是第二場。**貝納爾**也不能上，ESPN 12 月 1 日的稿子，把他和停賽的費爾明並列為這週缺陣的人。"
     },
     {
       "type": "p",
@@ -183,7 +183,7 @@
     },
     {
       "type": "p",
-      "text": "兩隊上一次交手是 11 月 8 日，在馬競主場大都會球場，巴薩 2 比 1 贏，費爾明進了兩球。官網 12 月 1 日宣布他獲選拉利加 11 月最佳 U-23 球員，理由就是他對馬競的兩球，加上對比利亞雷亞爾那場追平比分的第二球。拿獎的人，週三停賽。"
+      "text": "兩隊上一次交手是 11 月 8 日，在馬競主場大都會球場，巴薩 2 比 1 贏，費爾明進了兩球。官網 12 月 1 日宣布他獲選拉利加 11 月最佳 U-23 球員，理由就是他對馬競的兩球，加上對比利亞雷亞爾那場追平比分的第二球。拿獎的人，這場停賽。"
     },
     {
       "type": "h",
@@ -239,7 +239,7 @@
         },
         {
           "headline": "曼聯體育總監威爾科克斯離任",
-          "summary": "曼聯週二宣布，管球員招募的體育總監威爾科克斯（55 歲）「雙方同意」離任；ESPN 消息人士說，最後決定的是持少數股權的拉特克里夫。曼聯目前英超第 19，12 場只贏 1 場，最近三場聯賽每場都失 4 球，週三作客紐卡索。威爾科克斯的聲明說，本季成績令人失望，尤其是上季拿了第三名、進了歐冠之後。",
+          "summary": "曼聯週二宣布，管球員招募的體育總監威爾科克斯（55 歲）「雙方同意」離任；ESPN 消息人士說，最後決定的是持少數股權的拉特克里夫。曼聯目前英超第 19，12 場只贏 1 場，最近三場聯賽每場都失 4 球，12 月 2 日作客紐卡索。威爾科克斯的聲明說，本季成績令人失望，尤其是上季拿了第三名、進了歐冠之後。",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/story/_/id/50653029/jason-wilcox-man-united-director-football",
           "when": "12 月 1 日（週二）",
@@ -247,7 +247,7 @@
         },
         {
           "headline": "米蘭請來克羅謝當足球執行長",
-          "summary": "AC 米蘭週二宣布，前萊比錫、法蘭克福的運動總監克羅謝出任足球執行長。他在法蘭克福以買進前鋒、再高價賣出聞名，經手過埃基蒂克、科洛・穆瓦尼和馬穆什；米蘭目前義甲第 4，歐霸聯賽階段第 20 名。老闆卡迪納爾說，只要每個人做好自己的事、整合成一個團隊，就能在義大利和歐洲打到最高水準，少於這個，就沒達到我們定的目標。",
+          "summary": "AC 米蘭週二宣布，前萊比錫、法蘭克福的運動總監克羅謝出任足球執行長。他在法蘭克福以買進、賣出前鋒、把價值做出來聞名，經手過埃基蒂克、科洛・穆瓦尼和馬穆什；米蘭目前義甲第 4，歐霸聯賽階段第 20 名。老闆卡迪納爾說，只要每個人做好自己的事、整合成一個團隊，就能在義大利和歐洲打到最高水準，少於這個，就沒達到我們定的目標。",
           "source": "ESPN（美聯社）",
           "url": "https://www.espn.com/soccer/story/_/id/50652790/ac-milan-former-frankfurt-chief-krosche-ceo-football",
           "when": "12 月 1 日（週二）",
@@ -263,7 +263,7 @@
         },
         {
           "headline": "貝林厄姆的紅牌，穆里尼奧要「正義」",
-          "summary": "皇馬的英格蘭中場貝林厄姆，11 月 28 日對阿拉維斯 1 比 2 輸球，第 88 分鐘吃第二張黃牌（被判假摔）被罰下。穆里尼奧週二說他在週三作客皇家社會的名單裡：「大家都知道一件事，這不是假摔。既然不是假摔，我希望正義能伸張，不要不公義兩次。」Goal 轉述 Marca 說，足協紀律委員會已駁回皇馬的申訴，貝林厄姆週三仍停賽，皇馬會再向上訴委員會申訴；這是轉述，不是足協公告，ESPN 那篇寫的時候申訴結果還沒定。",
+          "summary": "皇馬的英格蘭中場貝林厄姆，11 月 28 日對阿拉維斯 1 比 2 輸球，第 88 分鐘吃第二張黃牌（被判假摔）被罰下。穆里尼奧週二說他在 12 月 2 日作客皇家社會的名單裡：「大家都知道一件事，這不是假摔。既然不是假摔，我希望正義能伸張，不要不公義兩次。」Goal 轉述 Marca 說，足協紀律委員會已駁回皇馬的申訴，貝林厄姆 12 月 2 日仍停賽，皇馬會再向上訴委員會申訴；這是轉述，不是足協公告，ESPN 那篇寫的時候申訴結果還沒定。",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/story/_/id/50654284/real-madrid-justice-bellingham-second-yellow-mourinho",
           "when": "12 月 1 日（週二）",
@@ -272,7 +272,7 @@
         {
           "headline": "曼城去信裁判組織，列了五個判罰",
           "summary": "阿森納 2 比 2 曼城（週日）之後，ESPN 消息人士說，曼城已去信英格蘭裁判組織 Pro Ref，要求解釋五個判罰，包括 Gyökeres 末段手球沒判點球，以及阿森納進第二球之前，加百列碰到曼城門將多納魯馬。曼城不解的是沒有公開說明：9 月曼徹斯特打吡之後，Pro Ref 幾小時內就公開向曼聯道歉，曼城教練馬雷斯卡說：「我們得等道歉。你記得曼聯那場，他們道歉了，我們等著看他們會不會也向我們道歉。」阿森納教練阿爾特塔週二則說，裁判偏袒阿森納「根本不是真的，就這麼簡單」；英超積分阿森納 12 場 29 分，曼城 12 場 23 分。",
-          "source": "ESPN",
+          "source": "ESPN（含阿爾特塔稿、英超積分榜 API）",
           "url": "https://www.espn.com/soccer/story/_/id/50647456/man-city-pro-ref-arsenal-var",
           "when": "12 月 1 日（週二）",
           "place": "GB"
@@ -381,11 +381,32 @@
       "note": "奧邦梅揚 Snapchat 回應（以 now.core.api.espn.com 稿 50652416 讀原文）"
     },
     {
+      "title": "FC Barcelona hit by more bad news over Frenkie de Jong",
+      "publisher": "Goal",
+      "date": "2026-11-30",
+      "url": "https://www.goal.com/en/news/fc-barcelona-hit-by-more-bad-news-over-frenkie-de-jong/bltc34c5bee222f0624",
+      "note": "轉述 Sport 與 Mundo Deportivo：德容約缺五週、今年不再出賽（非官方）；也是德容世界盃後撕裂膝蓋內側副韌帶、缺三個多月的出處；頁面只標相對時間"
+    },
+    {
+      "title": "Barcelona's Lamine Yamal and Rodri fit for LaLiga clash at Deportivo A Coruña",
+      "publisher": "ESPN",
+      "date": "2026-11-28",
+      "url": "https://www.espn.com/soccer/story/_/id/50620729/lamine-yamal-rodri-barcelona-laliga",
+      "note": "費爾明因對比利亞雷亞爾被罰下停賽兩場（two-game suspension）（以 now.core.api.espn.com 稿 50620729 讀原文）"
+    },
+    {
       "title": "Barcelona vs Atletico Madrid LaLiga preview: Winner takes a small, early step towards the title?",
       "publisher": "Goal",
       "date": "2026-12-01",
       "url": "https://www.goal.com/en/news/barcelona-atletico-madrid-laliga-preview/blt3a672255fa444e9f",
       "note": "巴薩各項賽事六連勝、西甲 14 場 72 球；單一來源；頁面標 1 Dec 2026 04:10、時區未標"
+    },
+    {
+      "title": "Randal Kolo Muani sent off for striking player as Juventus lose 3-0 at Como",
+      "publisher": "ESPN",
+      "date": "2026-11-29",
+      "url": "https://www.espn.com/soccer/story/_/id/50638068/randal-kolo-muani-juventus-como",
+      "note": "尤文週日作客科莫 0 比 3，科洛・穆瓦尼第 5 分鐘打瓦列耳光吃紅牌（以 now.core.api.espn.com 稿 50638068 讀原文）"
     },
     {
       "title": "Randal Kolo Muani gets 2-game ban for slapping Como player in face",
