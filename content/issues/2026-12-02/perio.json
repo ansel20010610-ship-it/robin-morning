@@ -1,0 +1,252 @@
+{
+  "column": "perio",
+  "date": "2026-12-02",
+  "title": "第 II 度根分岔開完刀：多半降一度，閉合別打包票",
+  "dek": "下顎臼齒第 II 度根分岔，指引強建議做再生手術。開完一年能期待什麼？材料又該怎麼挑？",
+  "brief": "Jepsen 等人 2020 年整理 20 個隨機試驗，根分岔做再生手術一年後，多數降成第 I 度或閉合，單純翻瓣清創幾乎改善不了。完全閉合不能預期，也找不出公認最好的材料。歐洲牙周病學會指引據此強建議下顎第 II 度做再生手術。",
+  "takeaway": "下顎臼齒第 II 度根分岔，非手術治療後還有殘留囊袋，指引強建議做再生手術：一年後多數會降成第 I 度或閉合，但完全閉合不能預期，術前要跟病人講清楚。",
+  "chairside": "這顆大臼齒兩根之間的骨頭被吃掉一塊。做再生手術，一年後多數這樣的缺口會變淺，但要完全長滿，沒有人能打包票。",
+  "topic_key": "perio:doi:10.1111/jcpe.13238",
+  "form": "reverse",
+  "voice": "colleague",
+  "updated_at": "2026-12-01T22:51:00+08:00",
+  "spoiler": null,
+  "disclaimer": "醫學教學導讀，非個別診療建議。",
+  "hero": {
+    "type": "svg",
+    "title": "同一個根分岔，手術前與一年後",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 450\">\n<rect class=\"paper\" x=\"0\" y=\"0\" width=\"680\" height=\"450\"/>\n<text class=\"ink\" x=\"20\" y=\"30\" font-size=\"17\" font-weight=\"bold\">下顎臼齒的根分岔，從咬合面往下看</text>\n<text class=\"muted\" x=\"20\" y=\"52\" font-size=\"12\">示意，不按比例；灰金色是齒槽骨，紅線是彎的 Nabers 探針從頰側水平探入</text>\n<text class=\"ink\" x=\"170\" y=\"86\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\">手術前：第 II 度</text>\n<text class=\"muted\" x=\"170\" y=\"112\" font-size=\"12\" text-anchor=\"middle\">舌側</text>\n<rect class=\"gold\" fill-opacity=\"0.25\" stroke-width=\"1\" x=\"30\" y=\"120\" width=\"280\" height=\"230\" rx=\"10\"/>\n<path class=\"paper\" stroke-width=\"1.5\" d=\"M140 350 L140 226 Q170 206 200 226 L200 350 Z\"/>\n<ellipse class=\"soft\" stroke-width=\"2\" cx=\"108\" cy=\"232\" rx=\"40\" ry=\"72\"/>\n<ellipse class=\"soft\" stroke-width=\"2\" cx=\"232\" cy=\"232\" rx=\"36\" ry=\"66\"/>\n<text class=\"muted\" x=\"108\" y=\"282\" font-size=\"12\" text-anchor=\"middle\">近心根</text>\n<text class=\"muted\" x=\"232\" y=\"282\" font-size=\"12\" text-anchor=\"middle\">遠心根</text>\n<path class=\"accent line\" fill=\"none\" stroke-width=\"3\" d=\"M250 398 Q178 392 170 362 L170 224\"/>\n<circle class=\"accent\" cx=\"170\" cy=\"224\" r=\"3.5\"/>\n<line class=\"accent\" stroke-width=\"1.5\" x1=\"52\" y1=\"224\" x2=\"52\" y2=\"350\"/>\n<line class=\"accent\" stroke-width=\"1.5\" x1=\"46\" y1=\"224\" x2=\"58\" y2=\"224\"/>\n<line class=\"accent\" stroke-width=\"1.5\" x1=\"46\" y1=\"350\" x2=\"58\" y2=\"350\"/>\n<line class=\"muted\" stroke-width=\"1\" stroke-dasharray=\"3 3\" x1=\"58\" y1=\"224\" x2=\"166\" y2=\"224\"/>\n<text class=\"muted\" x=\"170\" y=\"370\" font-size=\"12\" text-anchor=\"middle\" dx=\"-60\">頰側</text>\n<text class=\"accent\" x=\"170\" y=\"418\" font-size=\"13\" text-anchor=\"middle\">水平探入 3 毫米以上，沒有穿透</text>\n<text class=\"muted\" x=\"170\" y=\"436\" font-size=\"11\" text-anchor=\"middle\">白色：骨頭被吃掉的根分岔缺損</text>\n<text class=\"ink\" x=\"510\" y=\"86\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\">一年後：降成第 I 度</text>\n<text class=\"muted\" x=\"510\" y=\"112\" font-size=\"12\" text-anchor=\"middle\">舌側</text>\n<rect class=\"gold\" fill-opacity=\"0.25\" stroke-width=\"1\" x=\"370\" y=\"120\" width=\"280\" height=\"230\" rx=\"10\"/>\n<path class=\"paper\" stroke-width=\"1.5\" d=\"M480 350 L480 314 Q510 294 540 314 L540 350 Z\"/>\n<circle class=\"gold\" cx=\"496\" cy=\"222\" r=\"4\"/>\n<circle class=\"gold\" cx=\"516\" cy=\"218\" r=\"4\"/>\n<circle class=\"gold\" cx=\"506\" cy=\"236\" r=\"4\"/>\n<circle class=\"gold\" cx=\"524\" cy=\"240\" r=\"4\"/>\n<circle class=\"gold\" cx=\"494\" cy=\"254\" r=\"4\"/>\n<circle class=\"gold\" cx=\"512\" cy=\"258\" r=\"4\"/>\n<circle class=\"gold\" cx=\"528\" cy=\"262\" r=\"4\"/>\n<circle class=\"gold\" cx=\"500\" cy=\"276\" r=\"4\"/>\n<circle class=\"gold\" cx=\"520\" cy=\"282\" r=\"4\"/>\n<circle class=\"gold\" cx=\"508\" cy=\"296\" r=\"4\"/>\n<circle class=\"gold\" cx=\"492\" cy=\"236\" r=\"4\"/>\n<circle class=\"gold\" cx=\"530\" cy=\"226\" r=\"4\"/>\n<ellipse class=\"soft\" stroke-width=\"2\" cx=\"448\" cy=\"232\" rx=\"40\" ry=\"72\"/>\n<ellipse class=\"soft\" stroke-width=\"2\" cx=\"572\" cy=\"232\" rx=\"36\" ry=\"66\"/>\n<text class=\"muted\" x=\"448\" y=\"282\" font-size=\"12\" text-anchor=\"middle\">近心根</text>\n<text class=\"muted\" x=\"572\" y=\"282\" font-size=\"12\" text-anchor=\"middle\">遠心根</text>\n<path class=\"accent line\" fill=\"none\" stroke-width=\"3\" d=\"M590 398 Q518 392 510 362 L510 320\"/>\n<circle class=\"accent\" cx=\"510\" cy=\"320\" r=\"3.5\"/>\n<line class=\"accent\" stroke-width=\"1.5\" x1=\"392\" y1=\"320\" x2=\"392\" y2=\"350\"/>\n<line class=\"accent\" stroke-width=\"1.5\" x1=\"386\" y1=\"320\" x2=\"398\" y2=\"320\"/>\n<line class=\"accent\" stroke-width=\"1.5\" x1=\"386\" y1=\"350\" x2=\"398\" y2=\"350\"/>\n<line class=\"muted\" stroke-width=\"1\" stroke-dasharray=\"3 3\" x1=\"398\" y1=\"320\" x2=\"506\" y2=\"320\"/>\n<text class=\"muted\" x=\"510\" y=\"370\" font-size=\"12\" text-anchor=\"middle\" dx=\"-60\">頰側</text>\n<text class=\"accent\" x=\"510\" y=\"418\" font-size=\"13\" text-anchor=\"middle\">水平探入不到 3 毫米</text>\n<text class=\"muted\" x=\"510\" y=\"436\" font-size=\"11\" text-anchor=\"middle\">圓點：手術後長回、填回的部分</text>\n<line class=\"muted\" stroke-width=\"1\" x1=\"340\" y1=\"76\" x2=\"340\" y2=\"440\"/>\n</svg>",
+    "caption": "下顎大臼齒在根分岔高度的橫切面示意（從咬合面往下看），不按比例。左：第 II 度，探針從頰側水平探入 3 毫米以上、沒有穿到舌側（分度依 Hamp 等 1975 年的分法，門檻採 Chatzopoulos 等 2026 年試驗的收案定義）。右：再生手術後根分岔「改善」的一種結果，降成第 I 度；Jepsen 等 2020 年的統合分析把完全閉合與降成第 I 度合稱改善，完全閉合在各試驗是 0% 到 60%。",
+    "credit": "本報原創圖解"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "先講結果。一顆下顎大臼齒，頰側根分岔是第 II 度，**做完再生手術一年後，多半降成第 I 度**，少數真的閉起來。真正閉合的比例，各試驗從 0% 到 60% 都有。"
+    },
+    {
+      "type": "quote",
+      "text": "依現有資料，再生治療之後根分岔完全閉合，不能視為可預期的結果。",
+      "original": "Based on the available data, furcation closure following regenerative therapy cannot be considered to be a predictable outcome.",
+      "cite": "Jepsen 等 2020，討論一節；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "這是 **Jepsen 等人 2020 年**的系統性回顧，用網絡統合分析：把「甲對乙」「乙對丙」的試驗串起來，間接比較沒正面對決過的做法。**歐洲牙周病學會（EFP）2020 年的治療指引**，根分岔再生手術那幾條建議就是靠它。論文不新，但開這一刀能換到什麼，指引的答案出自它。"
+    },
+    {
+      "type": "h",
+      "text": "證據站在哪裡"
+    },
+    {
+      "type": "p",
+      "text": "它只收追蹤至少 12 個月的隨機試驗，最後收進 20 個試驗、575 人，15 個只收下顎。對照是單純翻瓣清創，就是翻開、清乾淨、縫回去，不放材料。把病例直接相加，翻瓣清創 55 個缺損只改善了 3 個。"
+    },
+    {
+      "type": "table",
+      "title": "再生手術比單純翻瓣清創多得到什麼（追蹤至少 12 個月）",
+      "head": [
+        "結果",
+        "再生手術比翻瓣清創",
+        "90% 可信區間",
+        "試驗數"
+      ],
+      "rows": [
+        [
+          "根分岔改善（完全閉合或降成第 I 度）",
+          "勝算比 20.91",
+          "5.81–69.41",
+          "3"
+        ],
+        [
+          "水平附著增加",
+          "多 1.6 毫米",
+          "0.79–2.39 毫米",
+          "3"
+        ],
+        [
+          "垂直附著增加",
+          "多 1.34 毫米",
+          "0.58–2.08 毫米",
+          "4"
+        ],
+        [
+          "探測深度減少",
+          "多 1.29 毫米",
+          "0.3–2.26 毫米",
+          "4"
+        ],
+        [
+          "掉牙",
+          "沒有試驗報告",
+          "—",
+          "0"
+        ]
+      ],
+      "caption": "「再生手術」是各種再生做法合起來算（再生膜、骨替代材料、釉基質衍生物與它們的組合）。貝氏統合分析，可信區間用 90%；三項毫米數的試驗間異質性都在 90% 以上。依 Jepsen 等 2020 年全文第 3.3.2 節數據整理，非原表轉載。"
+    },
+    {
+      "type": "p",
+      "text": "指引看了這些，對下顎第 II 度給了 A 級強建議，證據品質評為高，也講明根分岔不是拔牙的理由。"
+    },
+    {
+      "type": "quote",
+      "text": "下顎臼齒有殘留囊袋並合併第 II 度根分岔病變，我們建議以牙周再生手術治療。",
+      "original": "We recommend treating mandibular molars with residual pockets associated with Class II furcation involvement with periodontal regenerative surgery.",
+      "cite": "Sanz 等 2020，EFP S3 指引建議 R3.11（A 級，強建議）；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "不過別看得太滿。勝算比 20.91 是說，改善對沒改善的比，再生手術約是翻瓣清創的 21 倍。但只來自 3 個試驗，90% 可信區間從 5.81 拉到 69.41：好處有，多大說不準。可信區間是貝氏的講法，讀法近似信賴區間。多數試驗偏誤風險「不清楚」，病人多半不抽菸，追一年也太短，沒有一個試驗報告掉牙。"
+    },
+    {
+      "type": "h",
+      "text": "材料怎麼挑"
+    },
+    {
+      "type": "p",
+      "text": "作者講得很乾脆：**找不出公認最好的做法**。有放骨替代材料的組合排名比較前面。不可吸收和可吸收的膜效果差不多，可吸收膜再加骨粉，水平骨會比只放膜多長一些。"
+    },
+    {
+      "type": "table",
+      "title": "各種做法，改善了幾個根分岔",
+      "head": [
+        "做法",
+        "改善／治療的缺損",
+        "比例"
+      ],
+      "rows": [
+        [
+          "只放骨替代材料",
+          "19／30",
+          "63%"
+        ],
+        [
+          "只放釉基質衍生物（EMD）",
+          "48／58",
+          "83%"
+        ],
+        [
+          "骨替代材料＋EMD",
+          "12／14",
+          "86%"
+        ],
+        [
+          "不可吸收再生膜",
+          "68／114",
+          "60%"
+        ],
+        [
+          "不可吸收再生膜＋骨替代材料",
+          "23／45",
+          "51%"
+        ],
+        [
+          "可吸收再生膜",
+          "113／173",
+          "65%"
+        ],
+        [
+          "可吸收再生膜＋骨替代材料",
+          "22／37",
+          "59%"
+        ],
+        [
+          "可吸收再生膜＋骨替代材料＋EMD",
+          "10／10",
+          "100%"
+        ],
+        [
+          "單純翻瓣清創（對照）",
+          "3／55",
+          "6%"
+        ]
+      ],
+      "caption": "「改善」是完全閉合或從第 II 度降成第 I 度。數字是把各試驗的病例直接相加的原始比例，各做法來自不同的試驗與病人，不是統合分析的估計值；哪種做法較好，以網絡統合分析的排名為準。依 Jepsen 等 2020 年全文第 3.3.1 節整理，非原表轉載。"
+    },
+    {
+      "type": "p",
+      "text": "病人感受只有一個試驗問過：用**釉基質衍生物（EMD）**，術後腫和痛比可吸收膜少。EMD 是凝膠，塗在清乾淨的根面上。化膿這類不良事件多半跟膜有關。指引最後建議 EMD 單用，或骨來源的植骨材料加或不加可吸收膜，但這一條的共識只到「簡單多數」。"
+    },
+    {
+      "type": "h",
+      "text": "刀怎麼開"
+    },
+    {
+      "type": "p",
+      "text": "拿一個 2026 年、每組分析 20 人的小試驗當步驟示範，看翻瓣加 EMD 怎麼做。做保守的齦溝內切口，只在頰側或舌側翻一個最小的瓣，剛好看到根分岔入口，能保留牙間乳頭就保留。用超音波尖和迷你 Gracey 清掉肉芽組織和牙結石，24% EDTA 凝膠處理根面 2 分鐘，再放 EMD。瓣復位，用 4-0 聚乙醇酸縫線固定，14 天拆線。另一組不翻瓣，9 個月後探測深度減得差不多，但翻瓣組術後兩週牙根明顯較敏感。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "photo",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Alloplastic_particulate_graft.jpg/1280px-Alloplastic_particulate_graft.jpg",
+      "width": 1280,
+      "height": 1029,
+      "alt": "口內特寫：牙齦已經翻開，上方有金屬拉鉤撐住；左右兩顆牙之間的凹陷裡塞滿白色、碎片狀的顆粒，周圍沾著血。",
+      "caption": "翻瓣之後把顆粒狀的骨替代材料填進缺損，大致是這個樣子。這張是上顎犬齒的拔牙窩，上傳者說明用的是屍體來源的骨顆粒，不是根分岔，也與研究受試者無關。",
+      "credit": "Coronation Dental Specialty Group",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Alloplastic_particulate_graft.jpg",
+      "made": "2012"
+    },
+    {
+      "type": "h",
+      "text": "順手複習：第 II 度怎麼量"
+    },
+    {
+      "type": "p",
+      "text": "照 Hamp、Nyman、Lindhe 1975 年的分法，用彎的 Nabers 探針水平探進去 3 毫米以上、還沒穿透，就是第 II 度；穿到對側是第 III 度。降到第 I 度為什麼值得拚：有固定做牙周維護的病人，第 I 度臼齒的長期掉牙風險，和沒有根分岔的臼齒沒有顯著差別。"
+    },
+    {
+      "type": "paper",
+      "citation": "Jepsen S, Gennai S, Hirschfeld J, Kalemaj Z, Buti J, Graziani F. Regenerative surgical treatment of furcation defects: A systematic review and Bayesian network meta-analysis of randomized clinical trials. *J Clin Periodontol*. 2020;47 Suppl 22:352–374.",
+      "doi": "10.1111/jcpe.13238",
+      "pmid": "31860125",
+      "link": "https://doi.org/10.1111/jcpe.13238",
+      "evidence": "系統性回顧與網絡統合分析：20 個隨機試驗、575 人；下顎第 II 度證據品質高",
+      "design": "系統性回顧與貝氏網絡統合分析：只收追蹤至少 12 個月的隨機試驗；EFP 2020 年 S3 治療指引根分岔建議的依據",
+      "sample": "20 個試驗（19 個第 II 度、1 個第 III 度）、575 人、787 顆臼齒；15 個試驗只收下顎",
+      "question": "牙周炎造成的根分岔病變做再生手術，和單純翻瓣清創比，追蹤至少一年差多少？哪一種再生做法最可能最好？",
+      "access": "依全文：倫敦大學學院（UCL Discovery）典藏的出版社 PDF；建議等級與證據品質依 Sanz 等 2020 年 EFP S3 指引 PMC 全文"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Regenerative surgical treatment of furcation defects: A systematic review and Bayesian network meta-analysis of randomized clinical trials",
+      "publisher": "Journal of Clinical Periodontology（Jepsen S、Gennai S、Hirschfeld J、Kalemaj Z、Buti J、Graziani F）",
+      "date": "2019-12-20",
+      "url": "https://discovery.ucl.ac.uk/id/eprint/10088642/",
+      "note": "主角論文。讀 UCL Discovery 典藏的出版社 PDF 全文（CC BY-NC-ND；出版社網站對抓取程式回 403）；書目以 PubMed（PMID 31860125）與 Crossref 核對（2020;47 Suppl 22:352–374）；date 為線上先行日（Crossref 建檔日）。"
+    },
+    {
+      "title": "Treatment of stage I–III periodontitis—The EFP S3 level clinical practice guideline",
+      "publisher": "Journal of Clinical Periodontology（Sanz M、Herrera D、Kebschull M、Chapple I、Jepsen S、Berglundh T、Sculean A、Tonetti MS 等）",
+      "date": "2020-05-08",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7891343/",
+      "note": "讀 PMC 全文：建議等級與共識強度的定義表、治療第三步的定義、R3.4（進階手術由專科執行）、R3.10–R3.13（根分岔）。DOI 10.1111/jcpe.13290，PMID 32383274。"
+    },
+    {
+      "title": "Clinical, Radiographic and Patient-Centred Outcomes of MINST Versus MIST With Enamel Matrix Derivative in Class II Mandibular Furcation Defects: A Randomised Controlled Trial",
+      "publisher": "Journal of Clinical Periodontology（Chatzopoulos GS、Kaklamanos EG、Vouros I、Mikrogeorgis G、Doufexi AE、Tsalikis L）",
+      "date": "2026-07-11",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13477844/",
+      "note": "讀 PMC 全文：收案定義、第 2.4 節手術步驟（切口、翻瓣、根面處理、材料、縫線、術後用藥）、9 個月結果與術後兩週的病人自述結果。2026;53(9):1413–1422，DOI 10.1111/jcpe.70167，PMID 42433105。只用來說明手術怎麼做。"
+    },
+    {
+      "title": "Periodontal treatment of multirooted teeth. Results after 5 years",
+      "publisher": "Journal of Clinical Periodontology（Hamp SE、Nyman S、Lindhe J）",
+      "date": "1975-08-01",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1058213/",
+      "note": "根分岔分度的出處。只讀 PubMed 摘要；分度門檻依 Chatzopoulos 等 2026 年收案定義所引。"
+    },
+    {
+      "title": "File:Alloplastic particulate graft.jpg",
+      "publisher": "Wikimedia Commons（Coronation Dental Specialty Group，CC BY-SA 3.0）",
+      "date": "2012-04-03",
+      "url": "https://commons.wikimedia.org/wiki/File:Alloplastic_particulate_graft.jpg",
+      "note": "正文圖。"
+    }
+  ]
+}
