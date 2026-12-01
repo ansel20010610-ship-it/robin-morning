@@ -1,0 +1,205 @@
+{
+  "column": "music",
+  "date": "2026-12-02",
+  "title": "藏了 43 年的兩個樂章：舒伯特《未完成》",
+  "dek": "舒伯特只寫了兩個樂章，手稿在朋友的抽屜裡躺了四十多年。這首曲子為什麼還是成了名曲？",
+  "brief": "舒伯特 1822 年寫了兩個樂章就停筆，手稿被朋友收進抽屜，到 1865 年才第一次演給觀眾聽。這首《未完成》有名，一半是因為好聽，一半是因為這段被藏起來的故事。播放時先聽開頭低音弦樂的輕聲旋律，再聽第一樂章中途全樂團突然停下，最後聽第二樂章的單簧管獨奏。",
+  "topic_key": "music:schubert-d759",
+  "updated_at": "2026-12-02T00:47:48+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "form": "flow",
+  "voice": "listener",
+  "hero": {
+    "type": "figure",
+    "id": "hero",
+    "kind": "portrait",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Jenger%2C_H%C3%BCttenbrenner_and_Franz_Schubert%2C_drawing_by_Joseph_Teltscher%2C_1827.jpg/1280px-Jenger%2C_H%C3%BCttenbrenner_and_Franz_Schubert%2C_drawing_by_Joseph_Teltscher%2C_1827.jpg",
+    "width": 1280,
+    "height": 988,
+    "alt": "淺灰紙上的粉筆素描：三個男人的頭像並排，都捲髮，臉朝向右前方。中間那位頭髮最黑最蓬，右側那位戴圓框眼鏡、留著鬢角，一隻手搭在他肩上。衣領與身體只用細線輕輕帶過。",
+    "caption": "約瑟夫・特爾切爾（Josef Eduard Teltscher）1827 年畫的三位朋友：Johann Baptist Jenger、安塞姆・許滕布倫納（Anselm Hüttenbrenner）與舒伯特，Commons 標題照這個順序，右側戴眼鏡的是舒伯特。畫在舒伯特過世前一年，比《未完成》寫成晚了五年。藏於奧地利國家圖書館。",
+    "credit": "Josef Eduard Teltscher（1827）；Österreichische Nationalbibliothek, bildarchivaustria.at #10DCE858",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Jenger,_H%C3%BCttenbrenner_and_Franz_Schubert,_drawing_by_Joseph_Teltscher,_1827.jpg",
+    "made": "1827"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "這首曲子有名，一半是因為好聽，另一半是因為它被藏了 43 年。**舒伯特**在 1822 年寫了兩個樂章，之後沒有再寫下去；手稿被朋友收進抽屜，到 1865 年才第一次演給觀眾聽。它是《B 小調交響曲》，大家叫它《未完成》。有人稱它是第一首浪漫派交響曲；只有兩個樂章，卻成了完整的經典。"
+    },
+    {
+      "type": "p",
+      "text": "先把幾個詞說清楚。舒伯特是奧地利作曲家，1797 年生，1828 年在維也納過世，只活了 31 歲。他完整寫完的交響曲有七首。交響曲是給管弦樂團演奏的大曲子，通常分成四個「樂章」，像一本書的四章，章與章之間會停一下。這首只有前兩章。"
+    },
+    {
+      "type": "p",
+      "text": "手稿是舒伯特親筆寫的，標題頁的日期是「1822 年 10 月 30 日，維也納」，那年他 25 歲。兩個樂章都寫完整了。第三樂章只開了頭：通常排第三、輕快的三拍子樂章叫「詼諧曲」，這首只有開頭幾小節配了管弦樂，其餘是鋼琴草稿，寫到中段的一段旋律就斷了。沒有找到第四樂章。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "document",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Symphony_No._8_in_B_minor.jpg/1280px-Symphony_No._8_in_B_minor.jpg",
+      "width": 1280,
+      "height": 905,
+      "alt": "一頁泛黃的總譜：頁首手寫「Allo」，下面疊著十幾行五線譜，每一行對應一種樂器，左邊用手寫字標出樂器名稱，譜上是黑色的音符與休止符。",
+      "caption": "《未完成》第三樂章（詼諧曲）開頭的總譜，頁首寫「Allo」（Allegro 的縮寫）。這是 1885 年出版的赫貝克傳記裡的影印複製圖（Commons 說明），不是舒伯特的原稿；Commons 上傳於 2011 年。",
+      "credit": "舒伯特（作曲）；1885 年赫貝克傳記中的影印複製圖，經 Wikimedia Commons 上傳",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Symphony_No._8_in_B_minor.jpg",
+      "made": "1822（原稿）；1885（複製圖）"
+    },
+    {
+      "type": "p",
+      "text": "它怎麼被藏起來的？1823 年，奧地利南部城市格拉茨的一個音樂社團，施泰爾馬克樂友協會，頒了榮譽證書給舒伯特。依英文維基百科，他回禮的方式，是把這兩個樂章加上第三樂章的前兩頁，寄到格拉茨給朋友**安塞姆・許滕布倫納**。安塞姆也是作曲家，是這個協會的重要人物。"
+    },
+    {
+      "type": "p",
+      "text": "安塞姆把稿子留在自己手上，沒讓協會知道，也沒讓人演奏。為什麼，學者說不清楚。舒伯特自己也沒向朋友提過這首，1828 年他就過世了。"
+    },
+    {
+      "type": "p",
+      "text": "1860 年 3 月，安塞姆的哥哥約瑟夫寫信給維也納的指揮**赫貝克**（Johann Herbeck），說弟弟「擁有一件寶貝」。1865 年，赫貝克到格拉茨附近安塞姆的家，拿到手稿，帶回維也納。從寫成到被找出來，隔了 43 年，那時舒伯特已經過世 37 年。"
+    },
+    {
+      "type": "p",
+      "text": "首演是 1865 年 12 月 17 日，在維也納，由赫貝克指揮。問題是只有兩個樂章，怎麼收尾？赫貝克的辦法，是接上舒伯特 18 歲時寫的《第三號交響曲》的終樂章。首演後，十九世紀維也納最有名的音樂評論家漢斯力克寫了讚美的評論。1866 年第二次演出，就只演兩個樂章。1867 年樂譜出版，「未完成」這個名字也跟著流傳開來。"
+    },
+    {
+      "type": "p",
+      "text": "至於為什麼沒寫完，沒有人知道，只有幾種推測。依英文維基百科，有人認為跟舒伯特早年染上的病有關，或是他被另一首曲子《流浪者幻想曲》分了心，或是三個樂章都是三拍子。芝加哥交響樂團的節目文章另外提到他 1822 年底生病與憂鬱，還有他對貝多芬的交響曲心裡不安，也提到他本來就常把器樂曲寫一半就擱下。這些都沒有定論。",
+      "tag": "推論"
+    },
+    {
+      "type": "p",
+      "text": "你可能在哪裡聽過它？依英文維基百科，2002 年史蒂芬・史匹柏的電影《**關鍵報告**》，配樂用了這首。另外 1934 年有一部英德合拍的電影，片名就叫《Unfinished Symphony》，拍的是舒伯特為什麼沒寫完，劇情是虛構的，不能當史實。還有一個小麻煩：有的版本叫它第八號，新版舒伯特全集依寫作年代排，它是第七號，兩個說的是同一首。"
+    },
+    {
+      "type": "p",
+      "text": "好，燈暗下來了。全曲約 25 分鐘，第一樂章約 13、14 分鐘，第二樂章約 10、11 分鐘。我建議你注意三個地方。"
+    },
+    {
+      "type": "p",
+      "text": "第一個是最開頭。大提琴和低音大提琴，是弦樂器裡最低沉的兩種，一起拉出一條很輕、很低的旋律。接著雙簧管和單簧管這兩種木管樂器同音唱出一條旋律，底下墊著輕輕的小提琴。漢斯力克形容這個開頭，大意是「他才剛走進來，你聽腳步聲就認得他了」（轉引芝加哥交響樂團的文章，中文是我自己翻的）。"
+    },
+    {
+      "type": "p",
+      "text": "第二個在第一樂章裡。大提琴先唱出第二條旋律，帶著民謠味。再往後有一個地方，全樂團同時停下來，接著是三下突然的重音。聽到那一停，你就知道是這裡。"
+    },
+    {
+      "type": "p",
+      "text": "第三個是第二樂章。這一章抒情、平靜，和第一樂章對比。依芝加哥交響樂團的文章，裡面有一段高高的單簧管獨奏，一個靜止的時刻被圓號的呼喚打破，然後回到開頭。"
+    },
+    {
+      "type": "p",
+      "text": "錄音我挑**克萊伯**（Carlos Kleiber）指揮維也納愛樂的版本，1978 年 9 月錄在維也納，1979 年發行。同一張唱片的另一首是《第三號交響曲》，就是 1865 年首演時拿來當結尾的那一首。"
+    },
+    {
+      "type": "music",
+      "composer": "舒伯特（Franz Schubert）",
+      "work": "B 小調第八號交響曲「未完成」，D. 759",
+      "work_original": "Symphony No. 8 in B minor, D. 759 \"Unfinished\"",
+      "composed": "1822",
+      "performers": "卡洛斯・克萊伯（Carlos Kleiber）指揮維也納愛樂（Wiener Philharmoniker）",
+      "recording": "Deutsche Grammophon，1978 年 9 月錄於維也納，1979 年發行",
+      "duration": "約 25 分鐘",
+      "movements": [
+        "I. Allegro moderato",
+        "II. Andante con moto"
+      ],
+      "spotify": {
+        "album": "",
+        "tracks": [],
+        "query": "Schubert Symphony No. 8 Unfinished Kleiber Wiener Philharmoniker",
+        "artist_hint": "Kleiber",
+        "track_filter": [
+          "Symphony No. 8",
+          "Unfinished"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Symphony No. 8 (Schubert)",
+      "publisher": "維基百科（英文版，二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Symphony_No._8_(Schubert)",
+      "note": "兩個樂章與詼諧曲殘稿、1823 年格拉茨協會與許滕布倫納、赫貝克 1865 年、首演 1865-12-17 與第三號終樂章、編號 7／8、推測的原因、編制、漢斯力克評語；2026-12-01 查閱"
+    },
+    {
+      "title": "Sinfonie in h-Moll (Schubert)",
+      "publisher": "維基百科（德文版，二手）",
+      "date": "未註明",
+      "url": "https://de.wikipedia.org/wiki/Sinfonie_in_h-Moll_(Schubert)",
+      "note": "手稿標題頁與日期 1822-10-30、小節數、1967 年補到的一頁、赫貝克 1865-05-01、第二次演出、1867 年出版、倫敦 1881、第 62 小節休止與三個強和弦；與英文版場地、小節數不同處正文不採；2026-12-01 查閱"
+    },
+    {
+      "title": "Anselm Hüttenbrenner",
+      "publisher": "維基百科（英文版，二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Anselm_H%C3%BCttenbrenner",
+      "note": "生卒、主持格拉茨協會、手稿經約瑟夫轉到他手上、保管到 1865；2026-12-01 查閱"
+    },
+    {
+      "title": "Revisiting the mystery of Schubert's 'Unfinished' Symphony",
+      "publisher": "芝加哥交響樂團（Chicago Symphony Orchestra）",
+      "date": "未註明",
+      "url": "https://chicagosymphony.org/inside-the-music/article/7349/the-mystery-of-schuberts-unfinished-symphony",
+      "note": "手稿、1860 年約瑟夫致赫貝克的信、首演、第一樂章開頭與第二樂章的聽感描述、漢斯力克評語；2026-12-01 查閱"
+    },
+    {
+      "title": "Johann von Herbeck",
+      "publisher": "維基百科（英文版，二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Johann_von_Herbeck",
+      "note": "生卒年、指揮維也納樂友協會音樂會的年份；2026-12-01 查閱"
+    },
+    {
+      "title": "Franz Schubert",
+      "publisher": "維基百科（英文版，二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Franz_Schubert",
+      "note": "生卒日期與完整交響曲七首；2026-12-01 查閱"
+    },
+    {
+      "title": "Symphony No. 3 (Schubert)",
+      "publisher": "維基百科（英文版，二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Symphony_No._3_(Schubert)",
+      "note": "1815 年寫成、終樂章 Presto vivace；2026-12-01 查閱"
+    },
+    {
+      "title": "1928 International Columbia Graphophone Competition",
+      "publisher": "維基百科（英文版，二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/1928_International_Columbia_Graphophone_Competition",
+      "note": "比賽緣起與參賽件數；該頁自述來源不清、得獎決定有爭議，只採不爭議的部分；2026-12-01 查閱"
+    },
+    {
+      "title": "Unfinished Symphony (film)",
+      "publisher": "維基百科（英文版，二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Unfinished_Symphony_(film)",
+      "note": "1934 年英德合拍的舒伯特傳記片；虛構劇情；2026-12-01 查閱"
+    },
+    {
+      "title": "Minority Report (film)",
+      "publisher": "維基百科（英文版，二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Minority_Report_(film)",
+      "note": "配樂段落列出舒伯特第八號交響曲；無場景細節；2026-12-01 查閱"
+    },
+    {
+      "title": "Carlos Kleiber discography",
+      "publisher": "維基百科（英文版，二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Carlos_Kleiber_discography",
+      "note": "Schubert 第三、八號錄音日期 1978-09-11 至 15、Deutsche Grammophon、1979 年 LP；2026-12-01 查閱"
+    }
+  ]
+}
