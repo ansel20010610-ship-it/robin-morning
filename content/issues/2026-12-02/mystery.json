@@ -2,7 +2,7 @@
   "column": "mystery",
   "date": "2026-12-02",
   "title": "紅筆圈住的 72 秒，再也沒出現第二次",
-  "dek": "1977 年，一台沒人顧的電波望遠鏡印出 6EQUJ5，發現者在旁邊寫了「Wow!」。快五十年了，干擾、彗星、氫雲、外星人都被點過名，沒有一個結得了案。",
+  "dek": "1977 年，一台沒人顧的電波望遠鏡印出 6EQUJ5，發現者在旁邊寫了「Wow!」。快五十年了，干擾、彗星、氫雲、外星人都被點過名，彗星已被排除，其餘沒有一個結得了案。",
   "brief": "1977 年 8 月，美國俄亥俄州的大耳朵電波望遠鏡收到一段約 72 秒的窄頻訊號，發現者 Ehman 在印表紙旁寫下「Wow!」。它只出現過一次，之後各地望遠鏡回去找，都沒再抓到。人造干擾、彗星、被閃焰點亮的氫雲、外星文明都有人提，彗星已被排除，其餘三種都還缺關鍵證據。",
   "topic_key": "mystery:cosmos-wow-signal",
   "form": "document",
@@ -17,26 +17,26 @@
     "src_large": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Wow_signal_%28large%29.jpg",
     "width": 1024,
     "height": 846,
-    "alt": "一整頁黑白電腦印表紙的影本。左半邊是密密麻麻、零散排列的打字數字，偶爾夾著字母；右半邊是整齊的幾欄數字。頁首印著欄位名稱，右上角有手寫的「Aug 15, 1977」。左下方偏中段，一串直排的字元被筆圈成細長的橢圓，左邊空白處手寫一個大大的「Wow!」，右邊不遠處另有兩個單獨被圈起的數字。",
+    "alt": "一整頁黑白電腦印表紙的影本。左半邊是密密麻麻、零散排列的打字數字，偶爾夾著字母；右半邊是整齊的幾欄數字。頁首印著欄位名稱，右上角有手寫的「Aug 15, 1977」。左下方偏中段，一串直排的字元被筆圈成細長的橢圓，左邊空白處手寫一個大大的「Wow!」，右邊不遠處另有兩個單獨被圈起的數字，更下方另有一個被圈起的 5。",
     "caption": "大耳朵電波望遠鏡 1977 年 8 月 15 日那一晚的印表紙。左半邊每一行是 50 個頻道，各用一個字元印出「訊號比雜訊強幾倍」，空白代表 0；右半邊依序是赤經、赤緯、第二本地振盪器頻率（2ND LO FREQ）、銀緯、銀經和美東標準時間。左下那串被圈起的直排字元，就是第 2 頻道的 6EQUJ5。",
-    "credit": "Ohio State University Radio Observatory 大耳朵電波望遠鏡與 North American AstroPhysical Observatory（NAAPO）；原件影本的掃描，影像經 Wikimedia Commons",
+    "credit": "Big Ear Radio Observatory（大耳朵電波天文台）與 North American AstroPhysical Observatory（NAAPO）",
     "license": "Public domain",
     "license_url": "",
     "source_url": "https://commons.wikimedia.org/wiki/File:Wow_signal_(large).jpg",
-    "made": "1977 年 8 月（印表）；掃描於訊號後數年"
+    "made": "1977 年 8 月（印表）；影本製於訊號後數年，後經掃描"
   },
   "body": [
     {
       "type": "p",
-      "text": "社長，桌上這張紙是證物。1977 年 8 月 15 日晚上 11 點 16 分左右，美國俄亥俄州立大學的電波望遠鏡**大耳朵**收到一段訊號。電波望遠鏡不是用眼睛看的，它像一支超大的收音機天線，專收天上來的無線電波。那晚望遠鏡旁邊沒有人，電腦自己把結果一行一行印在印表紙上。"
+      "text": "社長，上面那張印表紙就是這案子的證物。1977 年 8 月 15 日晚上 11 點 16 分左右，美國俄亥俄州立大學的電波望遠鏡**大耳朵**收到一段訊號。電波望遠鏡不是用眼睛看的，它像一支超大的收音機天線，專收天上來的無線電波。那晚望遠鏡旁邊沒有人，電腦自己把結果一行一行印在印表紙上。"
     },
     {
       "type": "p",
-      "text": "幾天後，大概是 8 月 19 日，團隊裡的 **Jerry Ehman** 照例翻這疊紙。他在第 2 頻道看到一串直排的字：6EQUJ5。他一眼認出，這是天上一個很小的電波源該有的樣子。他用手上的紅筆把六個字圈起來，在旁邊寫了「Wow!」。"
+      "text": "幾天後，大概是 8 月 19 日，團隊裡的 **Jerry Ehman** 照例翻這疊紙。他在第 2 頻道看到一串直排的字：6EQUJ5，記的是訊號強度。他一眼認出，這是天上一個很小的電波源該有的樣子。他用手上的紅筆把六個字圈起來，在旁邊寫了「Wow!」。"
     },
     {
       "type": "p",
-      "text": "為什麼現在講：2027 年它就滿 50 年。這幾年，波多黎各一組研究人員把舊資料翻出來重算，還提了新說法。可是到 2026 年 6 月，他們自己的網頁還寫著：沒有任何解釋被確認。"
+      "text": "為什麼現在講：2027 年它就滿 50 年。這幾年，波多黎各一組研究人員把舊資料翻出來重算，還提了新說法：一團冷氫氣被強烈輻射瞬間點亮。可是到 2026 年 6 月，他們自己的網頁還寫著：沒有任何解釋被確認。"
     },
     {
       "type": "figure",
@@ -47,11 +47,11 @@
       "height": 578,
       "alt": "印表紙局部的彩色影本：泛黃的紙上有淺色橫格線，散落著打字的數字「1」「2」「3」。中間偏左一串直排的 6、E、Q、U、J、5 被紅筆圈成細長橢圓，左邊用紅筆草寫「Wow!」。右邊同一高度，一個「6」被黑筆圈起，更右邊一個「7」被紅筆圈起。",
       "caption": "同一頁的彩色影本局部，看得出紅筆的痕跡。被圈起的直排字元從上到下是 6、E、Q、U、J、5：訊號比雜訊強約 6 倍、14 倍、26 倍、30 倍、19 倍、5 倍，一行約 12 秒。右邊另外被圈起的「6」和「7」在第 7 與第 16 頻道，和訊號同一時刻出現；Ehman 指出它們不在第 2 頻道，不是訊號的旁瓣。",
-      "credit": "Ohio State University Radio Observatory 大耳朵電波望遠鏡與 North American AstroPhysical Observatory（NAAPO）；原件彩色影本的掃描，影像經 Wikimedia Commons",
+      "credit": "Big Ear Radio Observatory（大耳朵電波天文台）與 North American AstroPhysical Observatory（NAAPO）",
       "license": "Public domain",
       "license_url": "",
       "source_url": "https://commons.wikimedia.org/wiki/File:Wow_signal.jpg",
-      "made": "1977 年 8 月（印表）；掃描於訊號後數年"
+      "made": "1977 年 8 月（印表）；影本製於訊號後數年，後經掃描"
     },
     {
       "type": "h",
@@ -71,7 +71,7 @@
     },
     {
       "type": "p",
-      "text": "頻率在 1420 MHz 附近。宇宙裡最多的是氫，氫原子天然會在這個頻率發出微弱電波，像全宇宙共用的一個電台。團隊當年就猜，想被注意的文明可能在這附近廣播。這個數字後來改過兩次，2025 年那次，是發現接收機裡頻道的順序當年排反了。"
+      "text": "頻率在 1420 MHz 附近。宇宙裡最多的是氫，氫原子天然會在這個頻率發出微弱電波，像全宇宙共用的一個電台。團隊當年就猜，想被注意的文明可能在這附近廣播。"
     },
     {
       "type": "detail",
@@ -83,7 +83,7 @@
         0.1
       ],
       "position": "畫面右半邊中段偏下，赤經、赤緯與 2ND LO FREQ 三欄，和左邊被圈起那幾行同高，約佔寬度四分之一",
-      "caption": "和 6EQUJ5 同一高度的那幾行，右邊印著赤經 19 時 17 分多、赤緯 −27 度 03 分、第二本地振盪器頻率 120.18 MHz 左右。訊號的頻率就是從這一欄算出來的：1997 年 Ehman 算成 1420.4556 MHz，2025 年 Méndez 團隊用同一個 120.185 重算成 1420.726 MHz。印出來的赤經是錯的，要另加 5 分 10 秒修正。"
+      "caption": "和 6EQUJ5 同一高度的那幾行，右邊前兩欄是望遠鏡當時對著天上的位置，赤經、赤緯就是天上的經緯度：赤經 19 時 17 分多、赤緯 −27 度 03 分。印出來的赤經有錯，要另加 5 分 10 秒修正。第三欄約 120.18 MHz，是接收機裡一個零件的設定，訊號頻率從它換算：Ehman 1997 年算成 1420.4556 MHz；Méndez 團隊 2025 年發現頻道順序當年排反了，重算成 1420.726 MHz。"
     },
     {
       "type": "h",
@@ -91,7 +91,7 @@
     },
     {
       "type": "p",
-      "text": "大耳朵收訊的地方是兩個並排的喇叭，看同一片天相隔大約三分鐘。天上一個一直存在的東西，應該被兩個喇叭各看到一次。**這張紙上只有一次。**"
+      "text": "大耳朵收訊的地方並排裝了兩個喇叭。地球轉動時，天上同一個點會先掃過其中一個，大約三分鐘後再掃過另一個。一直存在的東西，該被看到兩次。**這張紙上只有一次。**"
     },
     {
       "type": "p",
@@ -104,7 +104,7 @@
     {
       "type": "svg",
       "title": "印出來的一個峰，和沒印出來的另一個",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 320\" role=\"img\" aria-label=\"印表紙第 2 頻道的六個數值 6、E、Q、U、J、5 畫成六根柱子，高度依序約為雜訊的 6.5、14.5、26.5、30.5、19.5、5.5 倍，前後共約 72 秒。左右約 172 秒處各畫一個虛線輪廓，標示另一個喇叭應該看到、卻沒有出現的峰。\"><text class=\"muted\" x=\"20\" y=\"24\" font-size=\"13\">縱軸：訊號比背景雜訊強幾倍（印表紙上的字元）</text><line class=\"muted\" x1=\"40\" y1=\"230\" x2=\"620\" y2=\"230\" stroke-width=\"1\"/><line class=\"muted\" x1=\"40\" y1=\"180\" x2=\"620\" y2=\"180\" stroke-width=\"0.5\" stroke-dasharray=\"2 4\"/><text class=\"muted\" x=\"34\" y=\"184\" font-size=\"11\" text-anchor=\"end\">10</text><line class=\"muted\" x1=\"40\" y1=\"130\" x2=\"620\" y2=\"130\" stroke-width=\"0.5\" stroke-dasharray=\"2 4\"/><text class=\"muted\" x=\"34\" y=\"134\" font-size=\"11\" text-anchor=\"end\">20</text><line class=\"muted\" x1=\"40\" y1=\"80\" x2=\"620\" y2=\"80\" stroke-width=\"0.5\" stroke-dasharray=\"2 4\"/><text class=\"muted\" x=\"34\" y=\"84\" font-size=\"11\" text-anchor=\"end\">30</text><line class=\"gold\" x1=\"40\" y1=\"210\" x2=\"620\" y2=\"210\" stroke-width=\"1\" stroke-dasharray=\"6 3\"/><text class=\"gold\" x=\"616\" y=\"206\" font-size=\"11\" text-anchor=\"end\">4 以下算雜訊</text><polyline class=\"muted line\" points=\"142,230 152,197.5 162,157.5 172,97.5 182,77.5 192,132.5 202,202.5 212,230\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><text class=\"muted\" x=\"177\" y=\"190\" font-size=\"22\" text-anchor=\"middle\">?</text><text class=\"muted\" x=\"177\" y=\"246\" font-size=\"11\" text-anchor=\"middle\">訊號若進的是東喇叭，</text><text class=\"muted\" x=\"177\" y=\"261\" font-size=\"11\" text-anchor=\"middle\">這裡該先有一個峰</text><polyline class=\"muted line\" points=\"428,230 438,197.5 448,157.5 458,97.5 468,77.5 478,132.5 488,202.5 498,230\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><text class=\"muted\" x=\"463\" y=\"190\" font-size=\"22\" text-anchor=\"middle\">?</text><text class=\"muted\" x=\"463\" y=\"246\" font-size=\"11\" text-anchor=\"middle\">訊號若進的是西喇叭，</text><text class=\"muted\" x=\"463\" y=\"261\" font-size=\"11\" text-anchor=\"middle\">這裡該再有一個峰</text><rect class=\"accent\" x=\"291\" y=\"197.5\" width=\"8\" height=\"32.5\"/><text class=\"ink\" x=\"295\" y=\"246\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">6</text><rect class=\"accent\" x=\"301\" y=\"157.5\" width=\"8\" height=\"72.5\"/><text class=\"ink\" x=\"305\" y=\"246\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">E</text><rect class=\"accent\" x=\"311\" y=\"97.5\" width=\"8\" height=\"132.5\"/><text class=\"ink\" x=\"315\" y=\"246\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">Q</text><rect class=\"accent\" x=\"321\" y=\"77.5\" width=\"8\" height=\"152.5\"/><text class=\"ink\" x=\"325\" y=\"246\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">U</text><rect class=\"accent\" x=\"331\" y=\"132.5\" width=\"8\" height=\"97.5\"/><text class=\"ink\" x=\"335\" y=\"246\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">J</text><rect class=\"accent\" x=\"341\" y=\"202.5\" width=\"8\" height=\"27.5\"/><text class=\"ink\" x=\"345\" y=\"246\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">5</text><line class=\"ink\" x1=\"290\" y1=\"62\" x2=\"350\" y2=\"62\" stroke-width=\"1\"/><line class=\"ink\" x1=\"290\" y1=\"58\" x2=\"290\" y2=\"66\" stroke-width=\"1\"/><line class=\"ink\" x1=\"350\" y1=\"58\" x2=\"350\" y2=\"66\" stroke-width=\"1\"/><text class=\"ink\" x=\"320\" y=\"52\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">實際印出的：約 72 秒</text><text class=\"muted\" x=\"320\" y=\"268\" font-size=\"11\" text-anchor=\"middle\">每根柱子＝印表紙一列，約 12 秒</text><line class=\"muted\" x1=\"177\" y1=\"282\" x2=\"286\" y2=\"282\" stroke-width=\"1\"/><line class=\"muted\" x1=\"177\" y1=\"277\" x2=\"177\" y2=\"287\" stroke-width=\"1\"/><line class=\"muted\" x1=\"286\" y1=\"277\" x2=\"286\" y2=\"287\" stroke-width=\"1\"/><line class=\"muted\" x1=\"354\" y1=\"282\" x2=\"463\" y2=\"282\" stroke-width=\"1\"/><line class=\"muted\" x1=\"354\" y1=\"277\" x2=\"354\" y2=\"287\" stroke-width=\"1\"/><line class=\"muted\" x1=\"463\" y1=\"277\" x2=\"463\" y2=\"287\" stroke-width=\"1\"/><text class=\"muted\" x=\"231\" y=\"304\" font-size=\"11\" text-anchor=\"middle\">約 172 秒（2 分 52 秒）</text><text class=\"muted\" x=\"408\" y=\"304\" font-size=\"11\" text-anchor=\"middle\">約 172 秒（2 分 52 秒）</text></svg>",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 320\" role=\"img\" aria-label=\"印表紙第 2 頻道的六個數值 6、E、Q、U、J、5 畫成六根柱子，高度依序約為雜訊的 6.5、14.5、26.5、30.5、19.5、5.5 倍，前後共約 72 秒。左右約 172 秒處各畫一個虛線輪廓，標示另一個喇叭應該看到、卻沒有出現的峰。\"><text class=\"muted\" x=\"20\" y=\"24\" font-size=\"13\">縱軸：訊號比背景雜訊強幾倍（印表紙上的字元）</text><line class=\"muted\" x1=\"40\" y1=\"230\" x2=\"620\" y2=\"230\" stroke-width=\"1\"/><line class=\"muted\" x1=\"40\" y1=\"180\" x2=\"620\" y2=\"180\" stroke-width=\"0.5\" stroke-dasharray=\"2 4\"/><text class=\"muted\" x=\"34\" y=\"184\" font-size=\"11\" text-anchor=\"end\">10</text><line class=\"muted\" x1=\"40\" y1=\"130\" x2=\"620\" y2=\"130\" stroke-width=\"0.5\" stroke-dasharray=\"2 4\"/><text class=\"muted\" x=\"34\" y=\"134\" font-size=\"11\" text-anchor=\"end\">20</text><line class=\"muted\" x1=\"40\" y1=\"80\" x2=\"620\" y2=\"80\" stroke-width=\"0.5\" stroke-dasharray=\"2 4\"/><text class=\"muted\" x=\"34\" y=\"84\" font-size=\"11\" text-anchor=\"end\">30</text><line class=\"gold\" x1=\"40\" y1=\"210\" x2=\"620\" y2=\"210\" stroke-width=\"1\" stroke-dasharray=\"6 3\"/><text class=\"gold\" x=\"616\" y=\"206\" font-size=\"11\" text-anchor=\"end\">低於 4 算雜訊</text><polyline class=\"muted line\" points=\"142,230 152,197.5 162,157.5 172,97.5 182,77.5 192,132.5 202,202.5 212,230\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><text class=\"muted\" x=\"177\" y=\"190\" font-size=\"22\" text-anchor=\"middle\">?</text><text class=\"muted\" x=\"177\" y=\"246\" font-size=\"11\" text-anchor=\"middle\">訊號若進的是東喇叭，</text><text class=\"muted\" x=\"177\" y=\"261\" font-size=\"11\" text-anchor=\"middle\">這裡該先有一個峰</text><polyline class=\"muted line\" points=\"428,230 438,197.5 448,157.5 458,97.5 468,77.5 478,132.5 488,202.5 498,230\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><text class=\"muted\" x=\"463\" y=\"190\" font-size=\"22\" text-anchor=\"middle\">?</text><text class=\"muted\" x=\"463\" y=\"246\" font-size=\"11\" text-anchor=\"middle\">訊號若進的是西喇叭，</text><text class=\"muted\" x=\"463\" y=\"261\" font-size=\"11\" text-anchor=\"middle\">這裡該再有一個峰</text><rect class=\"accent\" x=\"291\" y=\"197.5\" width=\"8\" height=\"32.5\"/><text class=\"ink\" x=\"295\" y=\"246\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">6</text><rect class=\"accent\" x=\"301\" y=\"157.5\" width=\"8\" height=\"72.5\"/><text class=\"ink\" x=\"305\" y=\"246\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">E</text><rect class=\"accent\" x=\"311\" y=\"97.5\" width=\"8\" height=\"132.5\"/><text class=\"ink\" x=\"315\" y=\"246\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">Q</text><rect class=\"accent\" x=\"321\" y=\"77.5\" width=\"8\" height=\"152.5\"/><text class=\"ink\" x=\"325\" y=\"246\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">U</text><rect class=\"accent\" x=\"331\" y=\"132.5\" width=\"8\" height=\"97.5\"/><text class=\"ink\" x=\"335\" y=\"246\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">J</text><rect class=\"accent\" x=\"341\" y=\"202.5\" width=\"8\" height=\"27.5\"/><text class=\"ink\" x=\"345\" y=\"246\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">5</text><line class=\"ink\" x1=\"290\" y1=\"62\" x2=\"350\" y2=\"62\" stroke-width=\"1\"/><line class=\"ink\" x1=\"290\" y1=\"58\" x2=\"290\" y2=\"66\" stroke-width=\"1\"/><line class=\"ink\" x1=\"350\" y1=\"58\" x2=\"350\" y2=\"66\" stroke-width=\"1\"/><text class=\"ink\" x=\"320\" y=\"52\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"600\">實際印出的：約 72 秒</text><text class=\"muted\" x=\"320\" y=\"268\" font-size=\"11\" text-anchor=\"middle\">每根柱子＝印表紙一列，約 12 秒</text><line class=\"muted\" x1=\"177\" y1=\"282\" x2=\"286\" y2=\"282\" stroke-width=\"1\"/><line class=\"muted\" x1=\"177\" y1=\"277\" x2=\"177\" y2=\"287\" stroke-width=\"1\"/><line class=\"muted\" x1=\"286\" y1=\"277\" x2=\"286\" y2=\"287\" stroke-width=\"1\"/><line class=\"muted\" x1=\"354\" y1=\"282\" x2=\"463\" y2=\"282\" stroke-width=\"1\"/><line class=\"muted\" x1=\"354\" y1=\"277\" x2=\"354\" y2=\"287\" stroke-width=\"1\"/><line class=\"muted\" x1=\"463\" y1=\"277\" x2=\"463\" y2=\"287\" stroke-width=\"1\"/><text class=\"muted\" x=\"231\" y=\"304\" font-size=\"11\" text-anchor=\"middle\">約 172 秒（2 分 52 秒）</text><text class=\"muted\" x=\"408\" y=\"304\" font-size=\"11\" text-anchor=\"middle\">約 172 秒（2 分 52 秒）</text></svg>",
       "caption": "原創示意，依 Ehman 1998 年報告的數值繪製：六根柱子是 6EQUJ5 換成數字後各加 0.5（他做擬合時的取值），每根約 12 秒。大耳朵兩個收訊喇叭看同一片天相隔約 172 秒，天上一個持續存在的源應該留下兩個峰；印表紙上只有一個。不知道訊號進的是哪個喇叭，所以缺的那個峰可能在前，也可能在後。虛線輪廓只是標出位置，形狀照實際的峰複製。",
       "credit": "原創示意圖；數據來源 Jerry R. Ehman〈The Big Ear Wow! Signal〉（1998）"
     },
@@ -118,7 +118,7 @@
     },
     {
       "type": "p",
-      "text": "Ehman 逐項查過。他先講明，科學上說「排除」，是給它很低的機率，不是零。"
+      "text": "當年是團隊裡的 John Kraus 和 Bob Dixon 逐項查的。Ehman 的報告先講明，科學上說「排除」，是給它很低的機率，不是零。"
     },
     {
       "type": "list",
@@ -194,7 +194,7 @@
         },
         {
           "when": "2017 年",
-          "label": "彗星假說發表，隨即被大耳朵前成員反駁",
+          "label": "Paris 發表彗星觀測、宣稱證實假說，Dixon 隨即反駁",
           "note": "兩顆彗星當時都不在那個位置"
         },
         {
@@ -237,7 +237,7 @@
         [
           "地球上的人造電波干擾",
           "窄頻是人造發射的典型特徵；Shostak、Cendes 等人認為這是最可能的解釋；一次性、無法完全解釋的訊號在 SETI 很常見",
-          "訊號的起落和天上一個固定點源掃過波束的曲線相符超過 99%；Ehman 與 Méndez 團隊逐項查過衛星、飛機、太空船、電視台諧波與月亮反射，都對不上",
+          "訊號的起落和天上一個固定點源掃過波束的曲線相符超過 99%；1977 年的團隊與 Méndez 團隊逐項查過衛星、飛機、太空船、電視台諧波與月亮反射，都對不上",
           "證據不足：始終找不到是哪一個發射源；印表紙每 12 秒才一個點，沒有更細的資料可以比對"
         ],
         [
@@ -256,7 +256,7 @@
           "外星文明的發射",
           "發現者 Ehman 的推論：地面來源都被排除或不太可能，外星來源排除不了；只在一個喇叭出現，可以是對方轉了方向",
           "從未重複；訊號裡看不出任何調變或刻意的圖樣；2022 年對誤差區裡一顆類太陽恆星的定向搜尋什麼都沒找到",
-          "觀測不到：只有一次、72 秒、12 秒一點的資料，Ehman 自己也說資料太少，不能下結論"
+          "觀測不到：只有一次、72 秒、12 秒一點的資料，Ehman 自己也說資料太少，下不了太多結論"
         ]
       ],
       "caption": "依 Ehman 1998 與 2010 年報告、Dixon 2017 年反駁、Paris 2017、Méndez 等 2024 與 2025 年預印本、Perez 等 2022、PHL 常見問答（2026 年 6 月）、《科學人》2024 年 8 月與國家地理 2026 年 6 月報導整理。"
@@ -271,7 +271,7 @@
     },
     {
       "type": "p",
-      "text": "第三種，冷氫雲被閃焰點亮。帶頭的是波多黎各大學阿雷西博分校一個實驗室的 **Abel Méndez**。他自己多年來都把 Wow! 當成儀器故障。阿雷西博天文台是波多黎各的巨型電波望遠鏡，2020 年塌了，留下大量資料。他們在 2020 年的資料裡找到八個形狀像 Wow! 的訊號，但弱了 50 到 100 倍，來源都是銀河系裡的小團冷氫氣。他們推測，有一顆磁星放出強烈閃焰。磁星是恆星死後留下的核心，磁場極強。閃焰照到一團冷氫雲，讓它突然變亮，像雷射那樣放大成一束，剛好被大耳朵收到。"
+      "text": "第三種，冷氫雲被閃焰點亮。帶頭的是波多黎各大學阿雷西博分校一個實驗室的 **Abel Méndez**。他自己多年來都把 Wow! 當成儀器故障。阿雷西博天文台是波多黎各的巨型電波望遠鏡，2020 年塌了，留下大量資料。他們在 2020 年的資料裡找到八個形狀像 Wow! 的訊號，但弱了 50 到 100 倍，來源都是銀河系裡的小團冷氫氣。他們推測有一個強烈的瞬間光源，例如磁星的閃焰。磁星是恆星死後留下的核心，磁場極強。閃焰照到一團冷氫雲，讓它突然變亮，像雷射那樣放大成一束，剛好被大耳朵收到。"
     },
     {
       "type": "p",
