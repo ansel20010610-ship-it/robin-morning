@@ -1,0 +1,589 @@
+{
+  "column": "literature",
+  "date": "2026-12-02",
+  "title": "馬絆了一下，貢納爾就不走了",
+  "dek": "他被判出國三個冬天才能保命。騎到河邊，馬絆了一下，他抬頭看見自家山坡，說了一句話，就掉頭回家。這句話裡，連「美」都像是落到他身上的。",
+  "brief": "《尼雅爾薩迦》第 75 章，貢納爾被判出國，騎到河邊時馬絆了一下，他抬頭看見自家山坡，說「山坡真美……我要騎馬回家，哪裡也不去」。原文裡，他跳下馬、目光碰巧往上、美是「對我顯得」，到最後一個子句「我」才當上主詞。後來的英譯、辭典和冰島詩人，都各自重寫過這一句。",
+  "topic_key": "literature:anonymous-brennu-njals-saga-75",
+  "form": "walk",
+  "voice": "correspondent",
+  "updated_at": "2026-12-02T03:05:00+08:00",
+  "spoiler": "本文談到《尼雅爾薩迦》裡貢納爾留下來以後的結局",
+  "disclaimer": null,
+  "hero": {
+    "id": "hero",
+    "kind": "illustration",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Njal_saga_-_Fager_er_lien.jpg/1280px-Njal_saga_-_Fager_er_lien.jpg",
+    "src_large": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Njal_saga_-_Fager_er_lien.jpg",
+    "width": 1280,
+    "height": 2101,
+    "alt": "黑白插畫。一名留長髮和鬍子、戴圓頂頭盔、穿鎖子甲和披風的男子站在平坦的地上，右手扶著一支比人還高的長柄兵器，刃朝上斜指天空；他身後是一匹淺色的馬。畫面右側另一名男子騎在馬上。遠方是一排山。圖下印著 Fager er lien.，右下角有 AB 兩個字母的花押。",
+    "caption": "挪威插畫家安德烈亞斯・布洛赫畫的這一幕，圖題 \"Fager er lien.\" 是挪威文的「山坡真美」。貢納爾已經下了馬，手上是他的長戟；右邊馬上的是弟弟科爾斯凱格。刊於 1898 年在克里斯蒂安尼亞（今奧斯陸）出版的薩迦選集《Vore fædres liv》。",
+    "credit": "Andreas Bloch 繪；《Vore fædres liv》（Nordahl Rolfsen 編，Gerhard Gran 譯，Kristiania: Stenersen，1898），經 Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Njal_saga_-_Fager_er_lien.jpg",
+    "made": "1898",
+    "depicts": "薩迦故事的時代（約 960–1020 年間）"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，這次想抄給你的一句話，出自**《尼雅爾薩迦》**。薩迦是中世紀冰島人用散文寫的故事，有時夾幾首詩。這一部大約在 1270 到 1290 年間寫成，作者沒有留下名字。它講的是 960 到 1020 年前後，冰島南部幾個大家族的恩怨。在冰島的家族薩迦裡，它是最長的一部。"
+    },
+    {
+      "type": "p",
+      "text": "說這句話的人叫**貢納爾**（Gunnar Hámundarson）。他是個農場主，住在一座叫赫利扎倫迪（Hlíðarendi）的農莊。薩迦介紹他的時候說，他高大強壯，雙手都能砍能射，穿著全副盔甲還能跳得比自己的身高更高。他最好的朋友叫尼雅爾，是個懂法律、能預見未來的人。書名講的就是他：「被燒死的尼雅爾的故事」。"
+    },
+    {
+      "type": "p",
+      "text": "這一句在第 75 章。那時貢納爾已經被判要離開冰島三個冬天。他和弟弟騎馬去搭船，走到馬卡爾河（Markarfljót）邊，馬絆了一下。他跳下馬，抬頭看見自家的山坡，說了下面這句話。說完，他沒有去搭船。我讀到這裡就停住了。"
+    },
+    {
+      "type": "quote",
+      "original": "„Fǫgr er hlíðin, svá at mér hefir hon aldri jafnfǫgr sýnz, bleikir akrar, en slegin tún, ok mun ek ríða heim aptr ok fara hvergi.“",
+      "text": "「山坡真美，我從來沒覺得它這麼美過：田裡的穀子黃白了，家門前的草地割好了。我要騎馬回家，哪裡也不去。」",
+      "cite": "貢納爾，《尼雅爾薩迦》第 75 章；原文據 Finnur Jónsson 1908 年版第 165 頁，本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "上面的原文抄自 Finnur Jónsson 編的版本，1908 年在德國 Halle 出版，在第 165 頁。中文是我自己翻的。原文裡的 ǫ、œ 是編者用的古字母，現代拼法把 Fǫgr 寫成 Fögur。"
+    },
+    {
+      "type": "facts",
+      "title": "作品與版本資料",
+      "items": [
+        [
+          "作者",
+          "佚名（冰島家族薩迦都沒有留下作者名字）"
+        ],
+        [
+          "作品",
+          "《尼雅爾薩迦》，原名 Brennu-Njáls saga（「被燒死的尼雅爾的故事」），又稱 Njála；冰島家族薩迦裡最長的一部"
+        ],
+        [
+          "寫成",
+          "約 1270–1290 年，冰島；講約 960–1020 年間冰島南部的事；最早的抄本約 1300 年，現存抄本與殘片約 60 種"
+        ],
+        [
+          "首次印行",
+          "1772 年，哥本哈根"
+        ],
+        [
+          "本文依據的版本",
+          "Finnur Jónsson 編，Brennu-Njálssaga (Njála)，Altnordische Saga-Bibliothek 13，Halle a. S.: Max Niemeyer，1908（archive.org 掃描 archive.org/details/brennunjlssaganj00finn）"
+        ],
+        [
+          "引句位置",
+          "第 75 章（Nj. LXXV）§9–12，第 165 頁第 7–18 行；頁眉 \"Gunnarr will nicht sein land verlassen.\""
+        ],
+        [
+          "對照本",
+          "現代冰島語拼寫本，Icelandic Saga Database，第 75 章；Dasent 英譯 The Story of Burnt Njal（Edinburgh: Edmonston and Douglas，1861）第一冊第 74 章，第 236 頁（章號比冰島文版少一）"
+        ],
+        [
+          "譯文",
+          "古諾斯語與冰島語引文的中文皆本文自譯；英譯引 Dasent 1861 年譯本"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "他為什麼非走不可"
+    },
+    {
+      "type": "p",
+      "text": "要知道這句話有多重，得先知道他為什麼非走不可。第 73 章裡，貢納爾在同一個家族裡接連殺了人。尼雅爾警告他：「你已經在同一棵家族樹上殺了兩次。」尼雅爾還說，他以後要是不守和解，就會送命。"
+    },
+    {
+      "type": "p",
+      "text": "這裡的「和解」，是雙方都同意的仲裁結果。毀了和解，對方就可以合法殺他。"
+    },
+    {
+      "type": "p",
+      "text": "這件事拿到全島大會上解決。全島大會是全冰島的人每年夏天聚在一起開庭、立法的大會。十二個人出來仲裁，結果是這樣：賠款當場付清；貢納爾和科爾斯凱格要出國三個冬天；貢納爾如果有船可搭卻不走，被他殺死的那些人的親屬就可以殺他。"
+    },
+    {
+      "type": "p",
+      "text": "尼雅爾把話講得更清楚。他對貢納爾說，你出國，就會風光回來，活到老；你不出國、毀了和解，就會死在這片土地上。貢納爾回答，他不打算毀約。"
+    },
+    {
+      "type": "h",
+      "text": "出門的那個早上"
+    },
+    {
+      "type": "p",
+      "text": "第 75 章一開頭，貨物已經運上了船。貢納爾騎馬去尼雅爾家，也去了別幾家，一一道謝。隔天一早，他告訴全家，他要永遠離開了。家裡的人都很難過，但還是盼著他有一天能回來。"
+    },
+    {
+      "type": "p",
+      "text": "他跟家裡每個人告別。Finnur Jónsson 在註解裡說，這裡的告別是吻別。大家跟著他走到屋外。他把長戟往地上一插，撐著跳上了馬鞍。長戟是他的招牌兵器，長柄，頭上有刃。頭圖是挪威插畫家布洛赫畫的這一幕，畫裡的貢納爾，手上扶著的就是它。"
+    },
+    {
+      "type": "p",
+      "text": "到這裡，一切都照判決在走。他道了謝，吻了別，上了馬。然後兄弟兩個騎到了河邊。"
+    },
+    {
+      "type": "h",
+      "text": "馬絆了一下，他跳下來"
+    },
+    {
+      "type": "table",
+      "title": "從馬絆一下到「哪裡也不去」，一個子句一個子句",
+      "head": [
+        "原文（1908 年版）",
+        "本文逐字直譯",
+        "Dasent 1861 年英譯",
+        "辭典怎麼說"
+      ],
+      "rows": [
+        [
+          "þá drap hestr Gunnars fœti",
+          "這時貢納爾的馬絆了一下",
+          "just then Gunnar's horse tripped",
+          "drepa fœti：腳撞到東西、絆倒（Zoëga）"
+        ],
+        [
+          "ok stǫkk hann af baki",
+          "他從馬背上跳下來",
+          "and threw him off",
+          "stǫkkva：跳、躍（Cleasby–Vigfússon）"
+        ],
+        [
+          "honum varð litit upp til hlíðarinnar ok bœjarins at Hlíðarenda",
+          "對他來說，目光碰巧往上落到山坡和赫利扎倫迪的農莊",
+          "He turned with his face up towards the Lithe and the homestead at Lithend",
+          "辭典在 verða 條直接舉這一句；同類例句譯 they happened to look（碰巧看了一眼）"
+        ],
+        [
+          "Fǫgr er hlíðin",
+          "美，這山坡",
+          "Fair is the Lithe",
+          "fagr 用於地方，第一個例句就是這一句"
+        ],
+        [
+          "svá at mér hefir hon aldri jafnfǫgr sýnz",
+          "美到對我來說，它從來沒顯得這麼美過",
+          "so fair that it has never seemed to me so fair",
+          "sýnast：看起來、顯得；e-m sýnist：某人覺得（Zoëga）"
+        ],
+        [
+          "bleikir akrar",
+          "田是淡黃白的",
+          "the corn fields are white to harvest",
+          "bleikr：淡、蒼白，用於熟了的大麥田；《新約》約翰福音 4:35 用它譯希臘文的「白」"
+        ],
+        [
+          "en slegin tún",
+          "而家田割過了",
+          "and the home mead is mown",
+          "tún：房舍四周圍起來、施過肥的綠色內田"
+        ],
+        [
+          "ok mun ek ríða heim aptr",
+          "我要騎馬回家",
+          "and now I will ride back home",
+          ""
+        ],
+        [
+          "ok fara hvergi",
+          "哪裡也不去",
+          "and not fare abroad at all",
+          "fara hvergi：哪裡都不去、留在家（Cleasby–Vigfússon）"
+        ]
+      ],
+      "caption": "原文照 Finnur Jónsson 1908 年版第 165 頁第 7–12 行抄錄；ǫ、œ 是編者用的古諾斯語字母。辭典欄摘自 Cleasby–Vigfússon《冰英辭典》（1874）與 Zoëga《古冰島語簡明辭典》，中文為本文自譯。"
+    },
+    {
+      "type": "p",
+      "text": "這張表把那一段拆成九小塊，從馬絆一下開始。第一欄是原文，第二欄是我盡量照字面翻的中文。第三欄是 1861 年的英譯，譯者是英國學者達森特（George Webbe Dasent）。最後一欄是兩部老辭典的說法：一部是 1874 年出版的 Cleasby 和 Vigfússon《冰英辭典》，一部是 Zoëga 的《古冰島語簡明辭典》。"
+    },
+    {
+      "type": "p",
+      "text": "第一塊是「drap hestr Gunnars fœti」，馬絆了一下。Zoëga 說，drepa fœti 就是腳撞到東西、絆倒。達森特譯成 tripped，意思一樣。"
+    },
+    {
+      "type": "p",
+      "text": "第二塊是「stǫkk hann af baki」。動詞 stǫkkva 的意思是跳、躍，主詞是「他」。Dick Ringler 把冰島詩人約納斯的詩譯成英文，也加了註解，他在註解裡摘要這一章，寫的是 he leaped from the saddle，從馬鞍上跳下來。達森特卻譯成 and threw him off，變成馬把他摔下來。"
+    },
+    {
+      "type": "p",
+      "text": "第三塊是「honum varð litit upp」，這幾個字很難直接翻。honum 是「他」，但用的是與格，意思接近「對他來說」。verða 後面接過去分詞的用法，Cleasby–Vigfússon 在辭典裡講到它時，直接拿這一句當例子。同一條的前一個例子「þeim varð litið til hafs」，辭典譯成 they happened to look，碰巧看了一眼。Zoëga 把那個例子譯成「他們碰巧往海那邊看了一眼」。"
+    },
+    {
+      "type": "p",
+      "text": "照辭典的說法，他的目光是碰巧往上一抬，落在山坡和自家的農莊上。達森特這裡譯成 He turned with his face up towards the Lithe，他轉過臉朝著山坡。Ringler 的摘要寫 Glancing up toward the slope，往山坡瞥了一眼。"
+    },
+    {
+      "type": "figure",
+      "id": "f2",
+      "kind": "document",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/The_Story_of_Burnt_Njal%3B_or%2C_Life_in_Iceland_at_the_End_of_the_Tenth_Century%2C_from_the_Icelandic_of_the_Njals_Saga%2C_in_Two_Volumes%2C_Vol._I_%28IA_dli.granth.75231%29.pdf/page485-500px-thumbnail.pdf.jpg",
+      "src_large": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/The_Story_of_Burnt_Njal%3B_or%2C_Life_in_Iceland_at_the_End_of_the_Tenth_Century%2C_from_the_Icelandic_of_the_Njals_Saga%2C_in_Two_Volumes%2C_Vol._I_%28IA_dli.granth.75231%29.pdf/page485-500px-thumbnail.pdf.jpg",
+      "width": 500,
+      "height": 786,
+      "alt": "一頁舊書的掃描，白底黑字的英文排版。頁眉左邊是頁碼 236，中間是 THE STORY OF BURNT NJAL.。頁面下半有一段以 They ride down along Markfleet 開頭，接著一段引號裡的話以 Fair is the Lithe 開頭。",
+      "caption": "英國學者達森特 1861 年的英譯本《燒死尼雅爾的故事》第一冊第 236 頁，這是《尼雅爾薩迦》的第一部完整英譯。他把冰島文的山坡 hlíð 譯成 Lithe，把貢納爾的農莊譯成 Lithend。",
+      "credit": "George Webbe Dasent 譯，The Story of Burnt Njal, vol. I（Edinburgh: Edmonston and Douglas，1861）；Granth Sanjeevani／Internet Archive 掃描，經 Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_Story_of_Burnt_Njal;_or,_Life_in_Iceland_at_the_End_of_the_Tenth_Century,_from_the_Icelandic_of_the_Njals_Saga,_in_Two_Volumes,_Vol._I_(IA_dli.granth.75231).pdf?page=485",
+      "made": "1861"
+    },
+    {
+      "type": "detail",
+      "of": "f2",
+      "region": [
+        0.08,
+        0.62,
+        0.86,
+        0.27
+      ],
+      "position": "頁面下半，從 They ride down along Markfleet 到 not fare abroad at all 共七行",
+      "caption": "\"Gunnar's horse tripped and threw him off. He turned with his face up towards the Lithe\"：達森特讓馬把貢納爾摔下來，讓他自己轉過臉去看。冰島文是他跳下馬，目光碰巧往上。"
+    },
+    {
+      "type": "p",
+      "text": "把這兩處放在一起，我覺得達森特把「碰巧」的味道改掉了。冰島文裡，是他跳下馬，目光碰巧往上。到了英文，是馬把他摔下來，他自己轉過臉去看。主動和被動，剛好對調了。達森特為什麼這樣譯，我不知道。",
+      "tag": "推論"
+    },
+    {
+      "type": "h",
+      "text": "美，這山坡"
+    },
+    {
+      "type": "p",
+      "text": "然後他開口了。第一個詞是 Fǫgr，「美」。接著才是 er hlíðin，「是這山坡」。照字面排，就是「美，這山坡」。Cleasby–Vigfússon 在 fagr 這個詞底下，有一個意思是「用來形容地方」，那個意思的第一個例句，就是這一句。"
+    },
+    {
+      "type": "p",
+      "text": "hlíð 是山坡。達森特把它譯成 Lithe，貢納爾的農莊 Hlíðarendi 譯成 Lithend。"
+    },
+    {
+      "type": "p",
+      "text": "下半句「svá at mér hefir hon aldri jafnfǫgr sýnz」，美到對我來說，它從來沒顯得這麼美過。jafnfǫgr 是「同樣美」。sýnast 是「看起來、顯得」。前面那個 mér 又是與格，「對我」。Zoëga 說，這種句型的意思是某人覺得某件事怎麼樣。達森特譯成 so fair that it has never seemed to me so fair，fair 用了兩次，原文的 fǫgr 也是兩次。"
+    },
+    {
+      "type": "p",
+      "text": "我會在這裡停下來，是因為這一段的動作，都不像是貢納爾自己決定的。馬絆了，他跳下來，目光碰巧往上。連「美」都是「對我顯得美」。「他」和「我」在句子裡都用與格，事情是落到他身上的。**一直到最後一個子句「mun ek ríða」，「我」才當上主詞**，他才自己決定了一件事。",
+      "tag": "推論"
+    },
+    {
+      "type": "h",
+      "text": "黃白的田，割好的草地"
+    },
+    {
+      "type": "p",
+      "text": "他接著說了兩樣東西：bleikir akrar，en slegin tún。"
+    },
+    {
+      "type": "p",
+      "text": "bleikr 這個詞，Cleasby–Vigfússon 的解釋是淡、蒼白，也可以是金色。它用在熟了的大麥田上，例句就是這裡的 bleikir akrar。akr 是可以耕種的田。所以這兩個字說的，是熟到發白的田。"
+    },
+    {
+      "type": "p",
+      "text": "辭典還提到一件事：冰島文的《新約》在約翰福音 4:35，也用 bleikr 這個字去譯希臘文的「白」。那一節的英文欽定本寫 for they are white already to harvest。和合本寫「莊稼已經熟了」，括號裡註明原文是「發白」。達森特譯這一句，用的是 the corn fields are white to harvest，和欽定本的字一樣。我不知道他是不是有意用聖經的話，只能說字是一樣的。"
+    },
+    {
+      "type": "p",
+      "text": "tún 是另一種地。辭典說，tún 在冰島專指房舍四周圍起來、施過肥的綠色內田，是拿來割乾草的。slegin 是割過了。辭典也說，akr 和 tún 是相對的：一個是耕地，一個是家門口圍起來的草地。"
+    },
+    {
+      "type": "p",
+      "text": "這兩樣東西，也把季節寫出來了：田裡的穀子黃白了，內田的草割完了。1871 年 7 月，英國作家莫里斯（William Morris）到了赫利扎倫迪。他在日記裡寫，內田的乾草正攤在地上，外圍的草場還沒開割。"
+    },
+    {
+      "type": "p",
+      "text": "我還注意到一件事。他沒有說「我不想走」。他說的是山坡、穀子、草地。他給的理由，全是眼前看得到的東西。"
+    },
+    {
+      "type": "h",
+      "text": "「哪裡也不去」說了兩次"
+    },
+    {
+      "type": "p",
+      "text": "最後一個子句是「ok mun ek ríða heim aptr ok fara hvergi」：我要騎馬回家，**哪裡也不去**。Cleasby–Vigfússon 說，fara hvergi 就是哪裡都不去、留在家裡。達森特譯成 and not fare abroad at all，直接寫出「不出國」。"
+    },
+    {
+      "type": "p",
+      "text": "和他同行的是**科爾斯凱格**，貢納爾的弟弟。薩迦說他也高大強壯，勇敢可靠。他是這樣回的："
+    },
+    {
+      "type": "quote",
+      "original": "„Ger þú eigi þann óvina fagnað,“ segir Kolskeggr, „at þú rjúfir sætt þína, því at þér myndi engi maðr þat ætla, ok munt þú þat ætla mega, at svá mun allt fara, sem Njáll hefir sagt.“\n„Hvergi mun ek fara,“ segir Gunnarr, „ok svá vilda ek at þú gerðir.“",
+      "text": "「別做這種讓仇人高興的事，」科爾斯凱格說，「別毀了你的和解。沒有人會料到你做得出這種事。你也料得到：一切都會照尼雅爾說的那樣發生。」\n「我哪裡也不去，」貢納爾說，「我也希望你這樣。」",
+      "cite": "《尼雅爾薩迦》第 75 章 §11–12；原文據 Finnur Jónsson 1908 年版第 165 頁，本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "科爾斯凱格先勸他，別做讓仇人高興的事。他最後那句，提的是尼雅爾的預言：不出國，就會死在這裡。"
+    },
+    {
+      "type": "p",
+      "text": "貢納爾回他的時候，又說了一次 hvergi。第一次放在句尾，「fara hvergi」。第二次搬到句首，「Hvergi mun ek fara」，哪裡我也不去。同一個詞，從句子最後挪到了最前面。"
+    },
+    {
+      "type": "p",
+      "text": "科爾斯凱格不肯。他說「Eigi skal þat」，不會這樣的。他不肯在這件事上，也不肯在任何託付給他的事上，做一個背信的人。他請貢納爾轉告母親和親屬，他不打算再見到冰島了。他說：「因為我會聽到你的死訊，兄弟。」"
+    },
+    {
+      "type": "p",
+      "text": "兩個人就在那裡分手。貢納爾騎回赫利扎倫迪，科爾斯凱格騎到船上，出國去了。貢納爾回到家，他的妻子哈爾格德很高興，他母親沒說什麼。那年秋天和冬天，他都待在家裡，身邊的人不多。"
+    },
+    {
+      "type": "p",
+      "text": "Finnur Jónsson 在第 165 頁的頁尾，替這一句加了一條德文註。翻成中文是：這段有名的文字，是古代斯堪地那維亞人美感少數幾個直接的證據之一。他還請讀者去看 1891 年一本講古北歐文學自然描寫的書。"
+    },
+    {
+      "type": "spoiler",
+      "text": "下面談到貢納爾留下來以後的結局：第二年他被宣布為法外之人，敵人攻進他家。"
+    },
+    {
+      "type": "h",
+      "text": "第二年夏天"
+    },
+    {
+      "type": "p",
+      "text": "第二年夏天的全島大會上，吉祖爾（Gissurr hvíti）等人宣布貢納爾為法外之人。法外之人，就是任何人都可以殺、誰也不准收留的人。大會結束前，他們約好要去殺他，一共四十個人結盟。"
+    },
+    {
+      "type": "p",
+      "text": "第 77 章，敵人攻打赫利扎倫迪。貢納爾在屋裡用弓箭守住。後來他的弓弦被砍斷了。他向哈爾格德要兩綹頭髮，要她和他母親一起搓成弓弦。哈爾格德拒絕了。她說，她要記起他打她的那一巴掌。那一巴掌在第 48 章，貢納爾是因為她偷來的食物打了她。"
+    },
+    {
+      "type": "p",
+      "text": "貢納爾最後被殺。吉祖爾說，只要這片土地還有人住，他的防守就會一直被人傳講。"
+    },
+    {
+      "type": "p",
+      "text": "第 78 章，有牧人說，看見貢納爾在墳丘裡快活地吟詩。後來尼雅爾的兒子斯卡佩金，和貢納爾的兒子赫格尼，在月光下看見墳丘打開了。貢納爾在裡面吟了一首詩，說他寧死也不屈服。達森特把其中一句譯成 Sooner die than yield an inch。"
+    },
+    {
+      "type": "p",
+      "text": "Ringler 的註解說，貢納爾是冰島薩迦英雄裡最討人喜歡、最被毫無保留欽佩的一位。他也寫道：貢納爾突然改變計畫，讓他在第二年送了命。"
+    },
+    {
+      "type": "h",
+      "text": "一塊沒被河水沖掉的綠地"
+    },
+    {
+      "type": "timeline",
+      "title": "這句話後來的路",
+      "items": [
+        {
+          "when": "約 1280 年",
+          "label": "《尼雅爾薩迦》寫成",
+          "note": "學界認為約在 1270–1290 年間，作者不詳"
+        },
+        {
+          "when": "約 1300 年",
+          "label": "最早的抄本",
+          "note": "現存抄本與殘片約 60 種"
+        },
+        {
+          "when": "1772 年",
+          "label": "哥本哈根首次印行",
+          "note": ""
+        },
+        {
+          "when": "1837 年",
+          "label": "約納斯寫〈貢納爾小島〉",
+          "note": "冰島詩人 Jónas Hallgrímsson 夏天寫成，刊於《Fjölnir》第 4 期（期上印 1838 年，實際 1839 年出版）"
+        },
+        {
+          "when": "1861 年",
+          "label": "達森特英譯本出版",
+          "note": "Fair is the Lithe；corn fields are white to harvest"
+        },
+        {
+          "when": "1871.7",
+          "label": "莫里斯在赫利扎倫迪紮營",
+          "note": "日記記下內田的乾草攤在地上，外圍草場還沒開割"
+        },
+        {
+          "when": "1874 年",
+          "label": "《冰英辭典》出版",
+          "note": "fagr、bleikr、akr、tún、verða 五條都引了這一段"
+        },
+        {
+          "when": "1898 年",
+          "label": "布洛赫插圖 Fager er lien.",
+          "note": "挪威文薩迦選集《Vore fædres liv》"
+        },
+        {
+          "when": "1908 年",
+          "label": "Finnur Jónsson 校訂本",
+          "note": "註中稱這段是有名的段落，古代斯堪地那維亞人美感少數的直接證據之一"
+        }
+      ],
+      "caption": "依維基百科 Njáls saga 條、Ringler 的 Jónas 詩集註解、Dasent 1861 年書名頁、Morris 1871 年冰島日記、Cleasby–Vigfússon 辭典、Commons 插圖說明與 Finnur Jónsson 1908 年版整理。"
+    },
+    {
+      "type": "p",
+      "text": "這句話在冰島有多出名，有兩個旁證。一個是 Finnur 那條註，說它是有名的段落。另一個是冰島詩人約納斯・哈爾格里姆森（Jónas Hallgrímsson）。他在一首詩前面寫了說明，說貢納爾掉頭這件事，「從《尼雅爾薩迦》人人都知道」。"
+    },
+    {
+      "type": "p",
+      "text": "那首詩叫〈貢納爾小島〉（Gunnarshólmi），1837 年夏天寫成。Ringler 註明，那年 6 月底到 7 月初，約納斯在河坡住了三個星期。河坡是冰島地名 Fljótshlíð，Ringler 譯成 River Slope。詩刊在冰島文刊物《Fjölnir》第 4 期，期上印的是 1838 年，其實 1839 年才出版。全詩 82 行。"
+    },
+    {
+      "type": "p",
+      "text": "約納斯在詩前的說明大意是：在 Þverá 河東邊的沙地上，留著一塊沒被沖掉的綠地，叫貢納爾小島。人們至今相傳，貢納爾兄弟騎去搭船時，他就是在那裡掉頭的。"
+    },
+    {
+      "type": "p",
+      "text": "那塊綠地會變成「島」，是因為河。Ringler 說，18 世紀後期，馬卡爾河改道流進 Þverá 河的河道，沿著河坡的農田被沖蝕，19 世紀初最嚴重。四周的田被沙石淹掉了，那一塊留了下來。一直到 1934 到 1946 年築了堤，河水才被控制住。"
+    },
+    {
+      "type": "p",
+      "text": "詩裡，約納斯讓貢納爾說了這三行："
+    },
+    {
+      "type": "quote",
+      "original": "„Sá ég ei fyrr svo fagran jarðargróða,\nfénaður dreifir sér um græna haga,\nvið bleikan akur rósin blikar rjóða.“",
+      "text": "「我從沒見過大地長得這麼美，\n牲口散在綠色的草場上，\n淡黃的田邊，玫瑰紅得發亮。」",
+      "cite": "約納斯・哈爾格里姆森〈貢納爾小島〉（Gunnarshólmi，1837 年寫），據冰島語維基文庫所收 Ljóðmæli（1913）；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "薩迦原句裡的 bleikir akrar，約納斯保留了，寫成 bleikan akur，淡黃的田。牲口、綠草場和紅玫瑰，是他加的。接下來，詩裡的貢納爾說：「我要在這裡過完神給我的每一天。保重，兄弟，朋友！」詩人再接一句：貢納爾的故事就是這樣。神和這聲道別，薩迦原句裡也都沒有。"
+    },
+    {
+      "type": "p",
+      "text": "Ringler 說，約納斯把貢納爾寫成一個對出生之地忠誠不移、又愛它壓倒性美景的人。我讀這首詩，還看到一處改動：約納斯讓科爾斯凱格望著海，貢納爾望著山坡。薩迦原文並沒有寫科爾斯凱格往哪裡看。",
+      "tag": "推論"
+    },
+    {
+      "type": "p",
+      "text": "詩的最後一行是「hólmanum, þar sem Gunnar snéri aftur」：那座小島，貢納爾在那裡掉頭。"
+    },
+    {
+      "type": "h",
+      "text": "後來到那片山坡的人"
+    },
+    {
+      "type": "p",
+      "text": "1871 年 7 月，莫里斯在赫利扎倫迪的內田紮營，日記那天的標題就叫「In camp in the home-mead of Lithend」。他也去看了「貢納爾的墳丘」。他說，那座墳丘讓人想起 Njala 裡貢納爾在墳中吟詩的那一段，說那段文字很美。"
+    },
+    {
+      "type": "figure",
+      "id": "f3",
+      "kind": "photo",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Hl%C3%AD%C3%B0arendi_2024.jpg/1280px-Hl%C3%AD%C3%B0arendi_2024.jpg",
+      "src_large": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Hl%C3%AD%C3%B0arendi_2024.jpg/3840px-Hl%C3%AD%C3%B0arendi_2024.jpg",
+      "width": 1280,
+      "height": 853,
+      "alt": "從高處往下拍的鄉間：起伏的坡地長滿枯黃的草，散著幾棟農舍和一叢叢樹，左下有綠色屋頂的大倉庫和一捆捆白色草料包，一條溪流彎過畫面中央，右邊一條公路往上通到坡地，右上方一座白牆紅頂的小教堂。天空晴朗無雲。",
+      "caption": "赫利扎倫迪一帶，2024 年 10 月 7 日從高處拍攝，右上方是赫利扎倫迪的小教堂。這是今天的樣子，不是貢納爾從河邊往上看的角度。",
+      "credit": "Steinninn 攝，經 Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hl%C3%AD%C3%B0arendi_2024.jpg",
+      "made": "2024"
+    },
+    {
+      "type": "p",
+      "text": "1874 年的《冰英辭典》，在 fagr、bleikr、akr、tún、verða 這五個詞底下，都引了這一段。1898 年，布洛赫替挪威文的薩迦選集《Vore fædres liv》畫了這一幕，就是這篇的頭圖。圖下印的「Fager er lien.」，是挪威文的「山坡真美」。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Brennu-Njálssaga (Njála), hrsg. von Finnur Jónsson (Altnordische Saga-Bibliothek 13)",
+      "publisher": "Halle a. S.: Max Niemeyer；Internet Archive 掃描（University of Toronto, PIMS 藏本）",
+      "date": "1908",
+      "url": "https://archive.org/details/brennunjlssaganj00finn",
+      "note": "第 75 章 §6–17、第 164–166 頁；引句與科爾斯凱格的回答依第 165 頁頁面影像（leaf 214）逐字核對；頁尾註 4（hverfr til）、10（Fǫgr er hlíðin, berühmte stelle, Hjelmquist 1891）、19–20（níðaz）"
+    },
+    {
+      "title": "Brennu-Njáls saga",
+      "publisher": "Icelandic Saga Database（sagadb.org，現代冰島語拼寫）",
+      "date": "",
+      "url": "https://sagadb.org/brennu-njals_saga",
+      "note": "第 19 章（貢納爾、科爾斯凱格出場）、第 48 章（一巴掌）、第 73–75 章（仲裁、尼雅爾預言、出發與掉頭）、第 77–78 章（貢納爾之死、墳丘吟詩）；網站未註明頁面日期"
+    },
+    {
+      "title": "The Story of Burnt Njal, vol. I, translated by George Webbe Dasent",
+      "publisher": "Edinburgh: Edmonston and Douglas；Wikimedia Commons PDF（IA dli.granth.75231）",
+      "date": "1861",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Story_of_Burnt_Njal;_or,_Life_in_Iceland_at_the_End_of_the_Tenth_Century,_from_the_Icelandic_of_the_Njals_Saga,_in_Two_Volumes,_Vol._I_(IA_dli.granth.75231).pdf?page=485",
+      "note": "PDF 第 485 頁＝第 236 頁（引句英譯）；第 6 頁書名頁；第 8 頁序言首頁（What is a Saga?）；第 11 頁序言 viii（Njal's weird foresight）；第 500 頁＝第 251 頁（墳丘詩）"
+    },
+    {
+      "title": "The Story of Burnt Njal (1861 translation by George W. DaSent)",
+      "publisher": "Icelandic Saga Database（sagadb.org）",
+      "date": "",
+      "url": "https://sagadb.org/brennu-njals_saga.en",
+      "note": "第 19 章（Gunnar comes into the story）、第 73–74 章章號與上下文；網站未註明頁面日期"
+    },
+    {
+      "title": "Cleasby & Vigfusson Old Norse Dictionary：bleikr",
+      "publisher": "cleasby-vigfusson-dictionary.vercel.app（據 Cleasby & Vigfússon, An Icelandic-English Dictionary, 1874）",
+      "date": "",
+      "url": "https://cleasby-vigfusson-dictionary.vercel.app/word/bleikr",
+      "note": "同站另讀 fagr、akr、tun、hvergi、verda-2、stokkva-2 各條：fagr 2（of places）引本句；akr β、tún 2 引 bleikir akrar (en) slegin tún；verða 引 honum varð litið upp til hlíðarinnar；stökkva＝to leap；fara hvergi＝to stay at home"
+    },
+    {
+      "title": "Cleasby & Vigfusson Old Norse Dictionary：verða",
+      "publisher": "cleasby-vigfusson-dictionary.vercel.app",
+      "date": "",
+      "url": "https://cleasby-vigfusson-dictionary.vercel.app/word/verda-2",
+      "note": "「þeim varð litið til hafs, they happened to look, 125; honum varð litið upp til hlíðarinnar, 112」"
+    },
+    {
+      "title": "Geir Zoëga, A Concise Dictionary of Old Icelandic：verða",
+      "publisher": "old-icelandic.vercel.app",
+      "date": "",
+      "url": "https://old-icelandic.vercel.app/word/verda",
+      "note": "「þeim varð litit til hafs, they happened to look seaward」；同站另讀 syna（sýnast, to appear, seem）、drepa（drepa fœti, stumble over）"
+    },
+    {
+      "title": "Gunnar's Holm (Gunnarshólmi)",
+      "publisher": "Dick Ringler, Jónas Hallgrímsson: Selected Poetry and Prose（University of Wisconsin Digital Collections）",
+      "date": "1998",
+      "url": "https://digicoll.library.wisc.edu/Jonas/Gunnar/Gunnar.html",
+      "note": "Jónas 詩前說明（冰島文與英譯）、Date: Summer 1837、Form: 82 five-stress lines、First published: 1838 [actually 1839]（Fjölnir 4, I/31–4）、註解：馬卡爾河沖積與 1934–46 築堤、holm 的意思、對貢納爾與第 75 章的摘要（he leaped from the saddle）、Jónas 1837 年 6–7 月在河坡；date 依頁面 Copyright © 1996-8"
+    },
+    {
+      "title": "Gunnarshólmi",
+      "publisher": "Wikiheimild（冰島語維基文庫），據 Ljóðmæli 1913",
+      "date": "",
+      "url": "https://is.wikisource.org/wiki/Gunnarsh%C3%B3lmi",
+      "note": "全詩；引第 64–66 行（Sá ég ei fyrr …）與末行（hólmanum, þar sem Gunnar snéri aftur）"
+    },
+    {
+      "title": "Njáls saga",
+      "publisher": "Wikipedia（英文）",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Nj%C3%A1ls_saga",
+      "note": "成書 1270–1290、作者不詳、事件 960–1020、約 60 種抄本、最早抄本年代、1772 年哥本哈根首印、最長且最成熟的家族薩迦、Gunnarshólmi (1838) 列為受其啟發的詩"
+    },
+    {
+      "title": "The Collected Works of William Morris, vol. VIII: Journals of Travel in Iceland 1871, 1873",
+      "publisher": "London: Longmans, Green and Company；Internet Archive（Digital Library of India 掃描）",
+      "date": "1911",
+      "url": "https://archive.org/details/in.ernet.dli.2015.183981",
+      "note": "第 2 章 From Reykjavik to Bergthorsknoll and Lithend：第 44–48 頁，Friday, July 21st. In camp in the home-mead of Lithend；內田乾草、外圍草場未割；Gunnar's Howe"
+    },
+    {
+      "title": "約翰福音 4:35（KJV、和合本）",
+      "publisher": "信望愛聖經工具 FHL（bible.fhl.net）",
+      "date": "",
+      "url": "https://bible.fhl.net/new/read.php?chineses=%E7%B4%84&chap=4",
+      "note": "KJV：for they are white already to harvest；和合本：莊稼已經熟了（原文是發白）；以 FHL JSON 介面 2026-12-02 核對"
+    },
+    {
+      "title": "File:Njal saga - Fager er lien.jpg",
+      "publisher": "Wikimedia Commons",
+      "date": "",
+      "url": "https://commons.wikimedia.org/wiki/File:Njal_saga_-_Fager_er_lien.jpg",
+      "note": "Andreas Bloch 繪，Vore fædres liv（Nordahl Rolfsen 編，Gerhard Gran 譯，Kristiania: Stenersen, 1898），公版"
+    },
+    {
+      "title": "File:Hlíðarendi 2024.jpg",
+      "publisher": "Wikimedia Commons（Steinninn 攝）",
+      "date": "2024-10-07",
+      "url": "https://commons.wikimedia.org/wiki/File:Hl%C3%AD%C3%B0arendi_2024.jpg",
+      "note": "拍攝於 2024 年 10 月 7 日，CC BY 4.0"
+    }
+  ]
+}
