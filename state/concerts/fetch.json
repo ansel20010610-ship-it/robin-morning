@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "complete": true,
   "note": "",
   "incomplete_since": null,
@@ -71,13 +71,6 @@
       "shows": [
         "2027-04-17 台北",
         "2027-04-18 台北"
-      ],
-      "why": "戲劇類，標題沒有「音樂劇」或「歌劇」"
-    },
-    "wwy:6aed326291fe510007c89e14": {
-      "title": "新舞季-【跨】",
-      "shows": [
-        "2026-12-01 高雄"
       ],
       "why": "戲劇類，標題沒有「音樂劇」或「歌劇」"
     },
@@ -174,10 +167,10 @@
     "opentix": {
       "ok": true,
       "note": "",
-      "new": 17,
+      "new": 20,
       "pages": 80,
-      "left": 1,
-      "newest": "2026-11-26"
+      "left": 5,
+      "newest": "2026-11-30"
     },
     "venues": {
       "ok": true,
@@ -185,17 +178,17 @@
       "read": {
         "ntch": {
           "ok": true,
-          "n": 127,
+          "n": 128,
           "note": ""
         },
         "wwy": {
           "ok": true,
-          "n": 136,
+          "n": 135,
           "note": ""
         },
         "ntt": {
           "ok": true,
-          "n": 44,
+          "n": 45,
           "note": ""
         },
         "bach": {
@@ -207,11 +200,6 @@
     }
   },
   "log": [
-    {
-      "date": "2026-11-18",
-      "feed": true,
-      "opentix": true
-    },
     {
       "date": "2026-11-19",
       "feed": true,
@@ -282,6 +270,12 @@
     },
     {
       "date": "2026-12-01",
+      "feed": true,
+      "opentix": true,
+      "venues": true
+    },
+    {
+      "date": "2026-12-02",
       "feed": true,
       "opentix": true,
       "venues": true
