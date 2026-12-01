@@ -1,0 +1,216 @@
+{
+ "column": "news",
+ "date": "2026-12-02",
+ "title": "俄軍轟炸基輔，英國大使官邸被碎片擊中",
+ "dek": "金正恩抵達北京，黎巴嫩把真主黨炸藥案送司法；台灣花蓮縣長選舉 12 月 4 日驗票。",
+ "brief": "俄軍昨天轟炸基輔，基輔州至少 6 人死亡，英國駐基輔大使官邸被無人機碎片擊中。北韓領導人金正恩昨天抵達北京，這是 44 年來北韓領導人首次到中國做國是訪問。黎巴嫩內閣昨天把真主黨的炸藥走私案送交司法委員會，貝魯特街頭有抗議，一名軍人被車撞死。",
+ "topic_key": "news:2026-12-02",
+ "form": "list",
+ "voice": "wire",
+ "status": "update",
+ "updated_at": "2026-12-02T05:28:00+08:00",
+ "spoiler": null,
+ "disclaimer": null,
+ "sources": [
+  {
+   "title": "Russian attacks kill six in Ukraine’s Kyiv region, one in Zaporizhia",
+   "publisher": "半島電視台",
+   "date": "2026-12-01",
+   "url": "https://www.aljazeera.com/news/2026/12/1/russian-daytime-attacks-kill-four-people-in-ukraines-capital-kyiv",
+   "note": "基輔攻擊的飛彈與無人機數量、死傷、停電、英國官邸、澤倫斯基說法"
+  },
+  {
+   "title": "俄攻擊基輔波及英國大使官邸　首相：支持烏克蘭決心不變",
+   "publisher": "中央社",
+   "date": "2026-12-01",
+   "url": "https://www.cna.com.tw/news/aopl/202612010360.aspx",
+   "note": "英國首相聲明、官邸受損有限、過去被波及的外國館舍"
+  },
+  {
+   "title": "Houthi rebels kill 60 Yemeni soldiers in missile attack near Saudi border",
+   "publisher": "法國 24 電視台",
+   "date": "2026-12-01",
+   "url": "https://www.france24.com/en/middle-east/20261201-houthi-rebels-kill-60-yemeni-soldiers-in-missile-attack-near-saudi-border",
+   "note": "法新社稿：三名葉門軍方人士說的死傷數字，無獨立證實"
+  },
+  {
+   "title": "Lebanese soldier killed during pro-Hezbollah rally in Beirut",
+   "publisher": "半島電視台",
+   "date": "2026-12-01",
+   "url": "https://www.aljazeera.com/news/2026/12/1/protests-erupt-as-lebanon-refers-hezbollah-case-to-judicial-council",
+   "note": "內閣移送、13 人 780 公斤炸藥、抗議、軍人死亡"
+  },
+  {
+   "title": "China’s Xi hosts North Korea’s Kim for talks in first state visit",
+   "publisher": "半島電視台",
+   "date": "2026-12-01",
+   "url": "https://www.aljazeera.com/news/2026/12/1/north-korean-leader-kim-travels-to-china-for-first-state-visit",
+   "note": "習金會談、44 年來首次國是訪問、貿易占比、分析師說法"
+  },
+  {
+   "title": "金正恩抵中展開睽違44年國是訪問 北京定調中朝關係邁入新時期",
+   "publisher": "公視新聞網",
+   "date": "2026-12-01",
+   "url": "https://news.pts.org.tw/article/838186",
+   "note": "抵達時間、隨行人員、預計週四返回平壤"
+  },
+  {
+   "title": "花蓮縣長選舉驗票　地院完成查封程序12/4起重新計票",
+   "publisher": "中央社",
+   "date": "2026-12-01",
+   "url": "https://www.cna.com.tw/news/aipl/202612010015.aspx",
+   "note": "查封經過、12 月 4 日起重新計票"
+  },
+  {
+   "title": "花蓮縣長選票封袋被開封過？　張峻陣營盼檢調調查",
+   "publisher": "中央社",
+   "date": "2026-12-01",
+   "url": "https://www.cna.com.tw/news/aipl/202612010082.aspx",
+   "note": "張峻陣營說 11 個投開票所封袋被開封、爭議票 1,532 張；選委會回應"
+  },
+  {
+   "title": "花蓮選後驗票4彌封票袋遭拆封 雲林選舉人名冊遺失",
+   "publisher": "公視新聞網",
+   "date": "2026-12-01",
+   "url": "https://news.pts.org.tw/article/838175",
+   "note": "同一場記者會的另一報導（寫 4 個票袋）、游盈隆說法、雲林 12 月 7 日驗票"
+  },
+  {
+   "title": "Recounts ordered in close local election races in Hualien, Yunlin",
+   "publisher": "中央社焦點台灣",
+   "date": "2026-12-01",
+   "url": "https://focustaiwan.tw/politics/202612010009",
+   "note": "兩縣驗票日期、20 日期限、驗票資格"
+  },
+  {
+   "title": "Gov't reaffirms sovereignty as China conducts new patrols east of Taiwan",
+   "publisher": "中央社焦點台灣",
+   "date": "2026-11-30",
+   "url": "https://focustaiwan.tw/politics/202611300017",
+   "note": "中國海警巡查說法、海洋委員會回應、6 月起的背景"
+  },
+  {
+   "title": "中國海警侵擾台灣東部海域　美國務院批蓄意脅迫、破壞穩定",
+   "publisher": "中央社",
+   "date": "2026-12-02",
+   "url": "https://www.cna.com.tw/news/aipl/202612020010.aspx",
+   "note": "海巡署艦艇位置、美國務院發言人回應"
+  },
+  {
+   "title": "Taiwan military sees no immediate sign of PLA planning major drills",
+   "publisher": "中央社焦點台灣",
+   "date": "2026-12-01",
+   "url": "https://focustaiwan.tw/politics/202612010012",
+   "note": "國防部說無大規模演習跡象；選後第一個工作日"
+  },
+  {
+   "title": "國民黨黃尤美27票險勝斗六市長 民進黨尹令瑛聲請驗票",
+   "publisher": "公視新聞網",
+   "date": "2026-11-30",
+   "url": "https://news.pts.org.tw/article/838025",
+   "note": "斗六市長 27 票差與聲請驗票（備給驗票時程表）"
+  }
+ ],
+ "body": [
+  {
+   "type": "p",
+   "text": "昨天俄軍空襲基輔，英國大使官邸被碎片擊中。金正恩抵達北京，黎巴嫩把真主黨炸藥案送交司法。花蓮縣長選舉 12 月 4 日驗票。"
+  },
+  {
+   "type": "news",
+   "title": "世界",
+   "items": [
+    {
+     "headline": "俄軍空襲基輔　英國官邸受損",
+     "summary": "澤倫斯基說，俄軍昨天（12 月 1 日）對基輔動用 4 枚彈道飛彈、36 枚巡弋飛彈和近 100 架無人機。基輔市長說，基輔州至少 6 人死亡、至少 58 人受傷。英國駐基輔大使官邸被無人機碎片擊中，英國首相說受損有限，英國也召見俄國駐英代辦。",
+     "source": "半島電視台、中央社",
+     "url": "https://www.aljazeera.com/news/2026/12/1/russian-daytime-attacks-kill-four-people-in-ukraines-capital-kyiv",
+     "when": "12 月 1 日，烏克蘭",
+     "place": [
+      "UA",
+      "GB"
+     ]
+    },
+    {
+     "headline": "金正恩國是訪問北京",
+     "summary": "北韓領導人金正恩昨天抵達北京，與中國國家主席習近平會談。這是北韓領導人 44 年來第一次對中國做國是訪問。中國官媒說，習近平表示中國重視與北韓的傳統友誼，這個立場不會變。分析人士告訴中央社，金正恩要爭取中國的經濟支援。",
+     "source": "半島電視台、中央社",
+     "url": "https://www.aljazeera.com/news/2026/12/1/north-korean-leader-kim-travels-to-china-for-first-state-visit",
+     "when": "12 月 1 日，中國北京",
+     "place": [
+      "KP",
+      "CN"
+     ]
+    },
+    {
+     "headline": "黎巴嫩移送真主黨炸藥案",
+     "summary": "黎巴嫩內閣昨天決定，把 13 人涉嫌走私 780 公斤炸藥給真主黨的案子，送交司法委員會審理。真主黨是黎巴嫩的武裝組織，承認炸藥是它的，說原本要對付以色列。內閣開會時，數百名支持者在貝魯特抗議，一名軍人被車撞死，駕駛已被拘留。",
+     "source": "半島電視台",
+     "url": "https://www.aljazeera.com/news/2026/12/1/protests-erupt-as-lebanon-refers-hezbollah-case-to-judicial-council",
+     "when": "12 月 1 日，黎巴嫩",
+     "place": "LB"
+    },
+    {
+     "headline": "胡塞飛彈襲葉門部隊",
+     "summary": "三名葉門軍方人士告訴法新社，葉門的胡塞武裝昨天在沙烏地阿拉伯南部邊界附近發射飛彈，打死至少 60 名葉門士兵，另有 150 多人受傷。這些數字只有三名匿名人士的說法，沒有獨立證實，沙烏地與胡塞怎麼說，來源沒寫。",
+     "source": "法國 24 電視台",
+     "url": "https://www.france24.com/en/middle-east/20261201-houthi-rebels-kill-60-yemeni-soldiers-in-missile-attack-near-saudi-border",
+     "when": "12 月 1 日，葉門與沙烏地阿拉伯邊界",
+     "place": [
+      "YE",
+      "SA"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "news",
+   "title": "台灣",
+   "items": [
+    {
+     "headline": "花蓮驗票 12/4 開始",
+     "summary": "國民黨的游淑貞在花蓮縣長選舉以 357 票勝過無黨籍的張峻，張峻聲請驗票，法院 12 月 4 日起重新計票。張峻陣營昨天說，查封時發現 11 個投開票所的封袋被開封過。縣選委會說，選票封裝都依規定辦理。",
+     "source": "中央社",
+     "url": "https://www.cna.com.tw/news/aipl/202612010015.aspx",
+     "when": "12 月 1 日，台灣時間",
+     "place": "TW"
+    },
+    {
+     "headline": "中國海警巡台灣東部海域",
+     "summary": "中國海警局 11 月 30 日宣布在台灣以東海域「執法巡查」。台灣的海洋委員會說，中國無權在這片海域執法。美國國務院發言人對中央社說，中國的行動是蓄意脅迫並破壞穩定。台灣國防部說，目前沒偵測到解放軍籌備大規模演習的跡象。",
+     "source": "中央社焦點台灣、中央社",
+     "url": "https://focustaiwan.tw/politics/202611300017",
+     "when": "11 月 30 日至 12 月 2 日，台灣時間",
+     "place": "TW"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "title": "驗票時程",
+   "head": [
+    "選舉",
+    "票差",
+    "驗票開始"
+   ],
+   "rows": [
+    [
+     "花蓮縣長",
+     "游淑貞勝張峻，差 357 票",
+     "12 月 4 日"
+    ],
+    [
+     "雲林縣長",
+     "劉建國勝張嘉郡，差 173 票",
+     "12 月 7 日"
+    ],
+    [
+     "斗六市長",
+     "黃尤美勝尹令瑛，差 27 票",
+     "已聲請"
+    ]
+   ],
+   "caption": "資料：中央社、公視。"
+  }
+ ]
+}
