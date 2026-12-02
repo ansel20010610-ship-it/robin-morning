@@ -43,5 +43,10 @@
       "wildcard"
     ],
     "note": "精簡：perio、timeline 文體（植入時機）"
+  },
+  "concerts": {
+    "finished_at": "2026-12-03T05:37:49+08:00",
+    "missing": [],
+    "note": "新增 2、更新 0；補查做完（tanart 逾時、udn 429 沒讀到）；歷史上的今天 1967；無查核失敗"
   }
 }
