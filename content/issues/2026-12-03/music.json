@@ -1,0 +1,245 @@
+{
+  "column": "music",
+  "date": "2026-12-03",
+  "title": "聖桑的《動物狂歡節》：他自己不准人聽的玩笑",
+  "dek": "十四段模仿動物的小曲，聖桑生前只肯讓一段印出來。今天先講它為什麼有名，再告訴你播放時聽哪幾個地方。",
+  "brief": "《動物狂歡節》是聖桑 1886 年為一場狂歡日的私人音樂會寫的十四段小曲，他自己怕傷名聲，生前不准出版。只有〈天鵝〉例外，後來成了大提琴與芭蕾的招牌曲。播放時可以聽〈烏龜〉、〈鋼琴家〉、〈化石〉和最後的驢叫。",
+  "topic_key": "music:saint-saens-carnival",
+  "updated_at": "2026-12-03T00:57:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "form": "scene",
+  "voice": "listener",
+  "hero": {
+    "type": "figure",
+    "id": "hero",
+    "kind": "document",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Le_carnaval_des_animaux_de_Saint-Sa%C3%ABns.jpg",
+    "width": 1024,
+    "height": 1416,
+    "alt": "一頁米黃色的手寫樂譜紙，上面印著空白五線譜，樂譜線上用墨水手寫標題「Le Carnaval des Animaux」，下面是「Grande Fantaisie Zoologique」與樂器編制，再下面兩行手寫的十四個編號段落名稱。頁底有紅色圖書館章與藍色鉛筆寫的 ms. 2456。",
+    "caption": "《動物狂歡節》手稿的標題頁（Commons 標為聖桑的親筆手稿，1886 年）：聖桑在空白五線譜上寫下副題「Grande Fantaisie Zoologique」、編制，以及十四段的名稱，從第一段〈獅子的進行曲〉寫到第十四段〈終曲〉。影像出處：法國國家圖書館 Gallica。",
+    "credit": "聖桑（Camille Saint-Saëns）親筆手稿；法國國家圖書館（BnF）Gallica 數位影像，經 Wikimedia Commons 上傳",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Le_carnaval_des_animaux_de_Saint-Sa%C3%ABns.jpg",
+    "made": "1886"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "1886 年 3 月 9 日，巴黎，一場私人音樂會。主人是大提琴家**勒布克**（Charles Lebouc），他每年都在「懺悔星期二」辦一場。這一天是天主教大齋期（四十天的節制期）開始的前一天，法國人習慣在這天化妝、狂歡。"
+    },
+    {
+      "type": "p",
+      "text": "那天演出的曲子，是**聖桑**（Camille Saint-Saëns，1835–1921）新寫的《動物狂歡節》。聖桑是法國作曲家，也是鋼琴家和管風琴家，十歲就公開演出。演奏的人有長笛的塔法奈爾、單簧管的杜爾邦、鋼琴的迪埃梅，還有聖桑自己，他彈其中一部鋼琴。大提琴獨奏的段落，由勒布克本人拉。"
+    },
+    {
+      "type": "p",
+      "text": "這就是今天要聽的曲子。它一共**十四段短曲**，全長約 25 分鐘，每一段模仿或取笑一種動物，也有一段取笑人。編制很小：兩部鋼琴，加兩把小提琴、中提琴、大提琴、低音大提琴、長笛、單簧管、木琴，還有一件玻璃琴。玻璃琴是用手指摩擦玻璃杯緣或玻璃片發聲的樂器，現在多半用鐘琴或鋼片琴代替。聖桑自己在手稿上替它加了副題，叫「動物學大幻想曲」。"
+    },
+    {
+      "type": "h",
+      "text": "寫成的經過"
+    },
+    {
+      "type": "p",
+      "text": "這首寫於 1886 年 2 月，地點是奧地利的一個小村子。聖桑剛結束一趟不順利的德國巡演。同一段時間，他手上還有一件正經事：《第三號交響曲（管風琴）》，這首後來在倫敦首演。"
+    },
+    {
+      "type": "p",
+      "text": "據維基百科轉述，聖桑 2 月 9 日寫信給出版商杜朗，承認自己該做的是第三號交響曲，卻覺得這首「很好玩」。信裡也說，這首是為懺悔星期二寫的，也就是前面那場音樂會。"
+    },
+    {
+      "type": "h",
+      "text": "一首不准人聽的曲子"
+    },
+    {
+      "type": "p",
+      "text": "首演之後，還有第二次私人演出，在 4 月 2 日，地點是波琳・維雅朵（Pauline Viardot）家。李斯特也在場，他稱讚了配器，意思是這些旋律分給哪些樂器來演奏，分得好。"
+    },
+    {
+      "type": "p",
+      "text": "但聖桑後來反對這首曲子流傳。他怕這些輕鬆的小曲傷害自己「嚴肅作曲家」的名聲，**生前不准出版**，也不准公開演出。"
+    },
+    {
+      "type": "p",
+      "text": "只有一段例外：〈天鵝〉。1887 年，聖桑自己改成大提琴與鋼琴的版本出版，獻給勒布克。下面這一頁，就是那一版大提琴譜的第一頁，也是他生前唯一印出來的一段。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "document",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Le_Cygne%2C_extrait_du_Carnaval_des_animaux._M%C3%A9lodie_pour_violoncelle_et_piano_par_C._Saint-Sa%C3%ABns..._-_bpt6k319529z_%2803_of_12%29.jpg/1280px-Le_Cygne%2C_extrait_du_Carnaval_des_animaux._M%C3%A9lodie_pour_violoncelle_et_piano_par_C._Saint-Sa%C3%ABns..._-_bpt6k319529z_%2803_of_12%29.jpg",
+      "width": 1280,
+      "height": 1648,
+      "alt": "一頁印刷的樂譜，頁首大字「LE CYGNE」，下面小字「（extrait du Carnaval des animaux）Mélodie pour violoncelle et piano」，右邊是作曲者名。標「VIOLONCELLE」的單線旋律分成七行，一開始標 Adagio、6/4 拍，一行行的長弧線連起緩慢的音符。頁底有一個圖書館紅章。",
+      "caption": "1887 年出版的《天鵝》（大提琴與鋼琴版）的大提琴譜第一頁，標題下寫「Extrait du Carnaval des animaux」（取自《動物狂歡節》），譜上標 Adagio、6/4 拍。這是聖桑生前唯一印出來的一段。影像出處：法國國家圖書館 Gallica（出版者標 Durand et Schoenewerk，巴黎）。",
+      "credit": "聖桑（Camille Saint-Saëns）作曲；法國國家圖書館（BnF）Gallica 數位影像，經 Wikimedia Commons 上傳",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Le_Cygne,_extrait_du_Carnaval_des_animaux._M%C3%A9lodie_pour_violoncelle_et_piano_par_C._Saint-Sa%C3%ABns..._-_bpt6k319529z_(03_of_12).jpg",
+      "made": "1887"
+    },
+    {
+      "type": "p",
+      "text": "聖桑的遺囑要求死後再出版。他 1921 年 12 月過世，出版商杜朗在 1922 年 4 月出版了全曲。公開演出更早一點，在 1922 年 2 月底，皮耶內（Gabriel Pierné）指揮科隆音樂會（Concerts Colonne）。距離首演那個狂歡日，已經過了三十六年。"
+    },
+    {
+      "type": "h",
+      "text": "你可能在哪裡聽過"
+    },
+    {
+      "type": "p",
+      "text": "**〈天鵝〉**最多人認得。1905 年，編舞家福金（Michel Fokine）替芭蕾舞者安娜・巴芙洛娃編了獨舞《垂死的天鵝》，音樂就用這一段。它也是大提琴家的招牌曲。"
+    },
+    {
+      "type": "p",
+      "text": "〈水族館〉是 1978 年電影《天堂之日》（*Days of Heaven*，導演馬利克）片頭字幕的配樂。"
+    },
+    {
+      "type": "p",
+      "text": "〈終曲〉出現在 1999 年迪士尼的《幻想曲 2000》。其中一段，有一隻愛玩溜溜球的火鶴，不肯照鳥群的規矩走。"
+    },
+    {
+      "type": "h",
+      "text": "按下播放，聽這幾個地方"
+    },
+    {
+      "type": "p",
+      "text": "錄音我挑馬塔・阿格麗希（Martha Argerich）和帕帕諾（Antonio Pappano）這一張，2017 年由 Warner Classics 發行。這首曲子最有趣的是兩部鋼琴，而這張的兩位主角，一位是當代最有名的鋼琴家之一，一位是鋼琴與指揮兼備。"
+    },
+    {
+      "type": "music",
+      "composer": "聖桑（Camille Saint-Saëns）",
+      "work": "《動物狂歡節》，R. 125（副題：動物學大幻想曲）",
+      "work_original": "Le Carnaval des animaux, R. 125 (Grande fantaisie zoologique)",
+      "composed": "1886 年 2 月",
+      "performers": "馬塔・阿格麗希（Martha Argerich）鋼琴；安東尼奧・帕帕諾（Antonio Pappano）鋼琴兼指揮；聖切契莉亞學院管弦樂團（Orchestra dell'Accademia Nazionale di Santa Cecilia）團員",
+      "recording": "Warner Classics，2017 年 9 月 21 日發行（與聖桑第三號交響曲同一張專輯）",
+      "duration": "約 25 分鐘",
+      "movements": [
+        "I. Introduction et marche royale du lion",
+        "II. Poules et coqs",
+        "III. Hémiones (animaux véloces)",
+        "IV. Tortues",
+        "V. L'Éléphant",
+        "VI. Kangourous",
+        "VII. Aquarium",
+        "VIII. Personnages à longues oreilles",
+        "IX. Le Coucou au fond des bois",
+        "X. Volière",
+        "XI. Pianistes",
+        "XII. Fossiles",
+        "XIII. Le Cygne",
+        "XIV. Final"
+      ],
+      "spotify": {
+        "album": "",
+        "tracks": [],
+        "query": "Saint-Saens Carnival of the Animals Argerich Pappano Santa Cecilia",
+        "artist_hint": "Argerich",
+        "track_filter": [
+          "Carnaval des animaux",
+          "Carnival of the Animals"
+        ]
+      }
+    },
+    {
+      "type": "p",
+      "text": "第四段〈烏龜〉。先別找動物，注意聽弦樂。它拉的是奧芬巴赫歌劇《地獄裡的奧菲歐》裡的康康舞曲，但速度慢到不行。底下鋼琴一直跳著三連音。"
+    },
+    {
+      "type": "p",
+      "text": "第五段〈大象〉。低音大提琴加鋼琴，它是整首最低最重的樂器。聖桑把兩段輕盈的高音旋律交給它：孟德爾頌《仲夏夜之夢》的詼諧曲，和白遼士《浮士德的天譴》裡的〈空氣精靈之舞〉。"
+    },
+    {
+      "type": "p",
+      "text": "第十一段〈鋼琴家〉。兩部鋼琴上上下下練音階，弦樂插進來打和弦。這段模仿的是初學者練琴，樂譜上的編者附註，也要演奏者模仿初學者的笨拙。"
+    },
+    {
+      "type": "p",
+      "text": "第十二段〈化石〉。木琴在敲，像骨頭喀啦喀啦響。它引用了聖桑自己 1874 年的《骷髏之舞》，還有羅西尼《塞維亞的理髮師》裡的一段，由單簧管吹。另外有一句，是法國童謠〈Ah! vous dirai-je, maman〉，旋律就是〈小星星〉。"
+    },
+    {
+      "type": "p",
+      "text": "第十三段〈天鵝〉。就是前面說的那一段：大提琴拉一條緩慢滑行的旋律。一部鋼琴在底下鋪細碎、連續的音，另一部鋪分解和弦，像水波。"
+    },
+    {
+      "type": "p",
+      "text": "第十四段〈終曲〉。到這裡，十一位演奏者第一次全部一起演奏，還回頭翻出前面的幾種動物。最後，以驢子的六聲「Hee-haw」收尾。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Le Carnaval des animaux",
+      "publisher": "Palazzetto Bru Zane（Bru Zane Mediabase）",
+      "date": "未註明",
+      "url": "https://bruzanemediabase.com/en/node/3356",
+      "note": "1886 年 2 月寫於奧地利、1886 年 3 月 9 日 Mardi Gras 私人首演與演奏者、反對出版與 1922 年春出版、〈天鵝〉獻給勒布克與 1905 年福金編舞、〈化石〉引用；2026-12-02 查閱"
+    },
+    {
+      "title": "The Carnival of the Animals",
+      "publisher": "維基百科（英文版，二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/The_Carnival_of_the_Animals",
+      "note": "寫作地點與緣由、1886-02-09 致杜朗信（轉述）、禁止出版與〈天鵝〉1887 年例外、1922 年出版與公開首演、編制、各段描述、《天堂之日》；該頁寫首演為 3 月 3 日，與 Bru Zane 不同，本稿採 3 月 9 日；2026-12-02 查閱"
+    },
+    {
+      "title": "Le Carnaval des animaux",
+      "publisher": "維基百科（法文版，二手）",
+      "date": "未註明",
+      "url": "https://fr.wikipedia.org/wiki/Le_Carnaval_des_animaux",
+      "note": "為勒布克家 Mardi gras 音樂會而寫、1886 年 3 月 9 日首演、1886 年 4 月 2 日維雅朵家演出（李斯特在場）、1922 年 2 月 25、26 日公開演出；2026-12-02 查閱"
+    },
+    {
+      "title": "Charles Lebouc",
+      "publisher": "維基百科（英文版，二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Charles_Lebouc",
+      "note": "勒布克每年的懺悔星期二私人音樂會、1886 年 3 月 9 日首演、他拉〈天鵝〉獨奏（該句引 Ratner 的聖桑主題目錄）；2026-12-02 查閱"
+    },
+    {
+      "title": "The Carnival of the Animals: a guide to Saint-Saëns' humorous musical masterpiece",
+      "publisher": "Classic FM",
+      "date": "未註明",
+      "url": "https://www.classicfm.com/composers/saint-saens/carnival-of-the-animals-guide/",
+      "note": "〈烏龜〉〈大象〉〈鋼琴家〉〈化石〉〈天鵝〉〈終曲〉的聽點、禁演緣由、1922 年出版與 2 月 25 日公開首演；2026-12-02 查閱"
+    },
+    {
+      "title": "Camille Saint-Saëns",
+      "publisher": "維基百科（英文版，二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Camille_Saint-Sa%C3%ABns",
+      "note": "生卒年與地點、神童、第三號交響曲 1886 年倫敦首演、《骷髏之舞》1874 年；2026-12-02 查閱"
+    },
+    {
+      "title": "Days of Heaven",
+      "publisher": "維基百科（英文版，二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Days_of_Heaven",
+      "note": "〈水族館〉用於片頭字幕；2026-12-02 查閱"
+    },
+    {
+      "title": "Fantasia 2000",
+      "publisher": "維基百科（英文版，二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Fantasia_2000",
+      "note": "〈終曲〉的火鶴溜溜球段落、詹姆斯・厄爾・瓊斯介紹、1999-12-17 首映；2026-12-02 查閱"
+    },
+    {
+      "title": "Saint-Saëns: Organ Symphony and Carnival of the Animals",
+      "publisher": "Warner Classics",
+      "date": "2017-09-21",
+      "url": "http://www.warnerclassics.com/release/saint-saens-organ-symphony-and-carnival-animals",
+      "note": "專輯演出者、廠牌與發行日；頁面沒有錄音日期與地點；2026-12-02 查閱"
+    },
+    {
+      "title": "The Dying Swan",
+      "publisher": "維基百科（英文版，二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/The_Dying_Swan",
+      "note": "福金為巴芙洛娃編舞、用〈天鵝〉、約 4,000 次（單一來源，首演年該頁前後不一）；2026-12-02 查閱"
+    }
+  ]
+}
