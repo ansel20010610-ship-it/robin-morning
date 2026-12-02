@@ -1,0 +1,259 @@
+{
+  "column": "news",
+  "date": "2026-12-03",
+  "title": "艾森科特組閣還差 13 席，期限 12 月 6 日",
+  "dek": "以色列反對派領袖艾森科特的陣營有 48 席，離 61 席還差 13 席；班奈特還沒說是否接受阿拉伯政黨支持。",
+  "brief": "以色列反對派領袖艾森科特組閣還差 13 席，限期 12 月 6 日。俄軍週三空襲烏克蘭各地，至少 24 人死亡。北約外長對在烏克蘭上空擊落飛向北約的俄飛彈沒有共識。",
+  "topic_key": "news:2026-12-03",
+  "form": "flow",
+  "voice": "wire",
+  "updated_at": "2026-12-03T05:26:05+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "body": [
+    {
+      "type": "p",
+      "text": "以色列組閣進入倒數：反對派領袖艾森科特要在 12 月 6 日前湊足 61 席，納坦雅胡一方則在國會外號召集會反對。"
+    },
+    {
+      "type": "news",
+      "title": "世界",
+      "items": [
+        {
+          "headline": "艾森科特組閣還差 13 席",
+          "summary": "10 月大選後，暫時留任的看守總理**納坦雅胡**陣營只拿 53 席。反對派領袖**艾森科特**奉總統之命組閣，12 月 1 日（週二）簽下班奈特與拉皮德的黨，累計 48 席，還差 13 席。班奈特還沒說是否接受阿拉伯政黨支持。期限可延兩週。",
+          "source": "半島電視台、法國 24 電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/1/eisenkot-inks-deal-with-bennett-can-he-form-a-government-now",
+          "when": "12 月 1 至 2 日，以色列",
+          "place": "IL"
+        },
+        {
+          "headline": "俄軍空襲烏克蘭，至少 24 死",
+          "summary": "12 月 2 日（週三），俄軍以無人機和飛彈攻擊烏克蘭各地，烏克蘭內政部長說至少 **24 人死亡、90 人受傷**。哈爾科夫的巴士站 6 人死亡，基輔的德國大使館窗戶被炸破。",
+          "source": "法國 24 電視台",
+          "url": "https://www.france24.com/en/europe/20261202-russia-unleashes-deadly-drone-attack-on-central-kyiv",
+          "when": "12 月 2 日，烏克蘭",
+          "place": [
+            "UA",
+            "DE"
+          ]
+        },
+        {
+          "headline": "北約對擊落俄飛彈沒共識",
+          "summary": "12 月 2 日北約外長在布魯塞爾開會，**波蘭**要求考慮在烏克蘭上空擊落飛向北約的俄飛彈。北約秘書長呂特說：「目前對此沒有共識。」美國國務卿盧比歐擔心戰爭外溢。",
+          "source": "法國 24 電視台",
+          "url": "https://www.france24.com/en/europe/20261202-rubio-warns-ukraine-war-could-spread-beyond-borders-as-poland-seeks-missile-shootdowns-at-nato",
+          "when": "12 月 2 日，比利時布魯塞爾",
+          "place": [
+            "PL",
+            "UA",
+            "BE"
+          ]
+        },
+        {
+          "headline": "艾普斯坦檔案法案送交川普",
+          "summary": "美國國會通過新的**艾普斯坦檔案法案**，要管司法部手上的性侵案檔案。眾院 12 月 1 日 419 比 4，參院 12 月 2 日（美東）一致同意。受害者與州檢察長能到法院告司法部扣檔案。司法部說有重大缺陷，**川普**未表態是否簽署。",
+          "source": "半島電視台、法國 24 電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/2/us-congress-passes-a-new-epstein-files-bill-what-would-it-do",
+          "when": "12 月 1 至 2 日，美國",
+          "place": "US"
+        },
+        {
+          "headline": "塞內加爾移民船翻覆",
+          "summary": "395 人的獨木舟 11 月 19 日從塞內加爾出發往歐洲，在茅利塔尼亞外海翻覆。國際移民組織說至少 **100 人恐已死亡**；當地官員說 224 人失蹤，未獲其他當局證實。",
+          "source": "法國 24 電視台",
+          "url": "https://www.france24.com/en/africa/20261202-at-least-100-dead-as-migrant-boat-attempts-crossing-to-europe-from-senegal",
+          "when": "12 月 2 日報導，茅利塔尼亞外海",
+          "place": [
+            "SN",
+            "MR"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "以色列組閣：席次對照（國會 120 席，過半 61 席）",
+      "head": [
+        "陣營或政黨",
+        "席次",
+        "備註"
+      ],
+      "rows": [
+        [
+          "艾森科特的 Yashar 黨",
+          "21",
+          "12 月 1 日前已在其陣營內"
+        ],
+        [
+          "班奈特與拉皮德的 B'Yachad 黨",
+          "12",
+          "12 月 1 日宣布聯合執政協議"
+        ],
+        [
+          "民主黨（Democrats）",
+          "8",
+          "已簽協議"
+        ],
+        [
+          "以色列我們的家園黨（Yisrael Beiteinu）",
+          "7",
+          "已簽協議"
+        ],
+        [
+          "艾森科特陣營合計",
+          "48",
+          "還差 13 席"
+        ],
+        [
+          "納坦雅胡陣營",
+          "53",
+          "失去過半"
+        ],
+        [
+          "阿拉伯政黨（Ra'am 與 Joint List）",
+          "19",
+          "Ra'am 在談；尚未加入"
+        ]
+      ],
+      "caption": "資料：半島電視台 2026-12-01。組閣期限 12 月 6 日，可申請延長兩週。"
+    },
+    {
+      "type": "news",
+      "title": "台灣",
+      "items": [
+        {
+          "headline": "鄭麗文鞠躬致歉",
+          "summary": "國民黨主席**鄭麗文** 12 月 2 日在選後第一次中常會鞠躬致歉，說結果「不如預期」。報導稱國民黨約 30 位立委要逼她下台，秘書長否認。8 席立委出缺，三個月內補選。",
+          "source": "中央社焦點台灣、公視新聞網",
+          "url": "https://focustaiwan.tw/politics/202612020022",
+          "when": "12 月 2 日，台灣時間",
+          "place": "TW"
+        },
+        {
+          "headline": "政院：依法落實核能公投",
+          "summary": "11 月 28 日公投通過，要廢除台灣核電除役政策「非核家園」，同意 743 萬票。國民黨批評卓榮泰說公投「多餘」；行政院 12 月 2 日說是斷章取義，會依法落實，已啟動**核三再運轉**計畫。",
+          "source": "中央社",
+          "url": "https://www.cna.com.tw/news/aipl/202612020341.aspx",
+          "when": "11 月 28 日至 12 月 2 日，台灣時間",
+          "place": "TW"
+        },
+        {
+          "headline": "永和施工損及瓦斯管起火",
+          "summary": "12 月 2 日（週三）新北市永和下水道工程損及**瓦斯管線**，搶修時起火，**7 人受傷**，周邊約 1400 戶停氣，預估當晚 10 點多復供，截至發稿未見確認。",
+          "source": "中央社焦點台灣、中央社",
+          "url": "https://focustaiwan.tw/society/202612020021",
+          "when": "12 月 2 日，台灣時間",
+          "place": "TW"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eisenkot inks deal with Bennett: Can he form a government now?",
+      "publisher": "半島電視台",
+      "date": "2026-12-01",
+      "url": "https://www.aljazeera.com/news/2026/12/1/eisenkot-inks-deal-with-bennett-can-he-form-a-government-now",
+      "note": "選舉席次、聯合執政協議、12 月 6 日期限、卡關處"
+    },
+    {
+      "title": "Who is Naftali Bennett, and why is he key to Eisenkot's bid to lead Israel?",
+      "publisher": "半島電視台",
+      "date": "2026-12-02",
+      "url": "https://www.aljazeera.com/news/2026/12/2/who-is-naftali-bennett-and-why-is-he-key-to-eisenkots-bid-to-lead-israel",
+      "note": "班奈特的角色、尚未表態是否接受阿拉伯政黨支持"
+    },
+    {
+      "title": "'Last-ditch attempt'? Political tensions soar in Israel with Eisenkot poised to oust Netanyahu",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-02",
+      "url": "https://www.france24.com/en/middle-east/20261202-last-ditch-attempt-political-tensions-soar-in-israel-with-eisenkot-poised-to-oust-netanyahu",
+      "note": "納坦雅胡 12 月 1 日集會、本格維爾說法"
+    },
+    {
+      "title": "Russian strikes kill at least two dozen across Ukraine, damage German embassy in Kyiv",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-02",
+      "url": "https://www.france24.com/en/europe/20261202-russia-unleashes-deadly-drone-attack-on-central-kyiv",
+      "note": "死傷、哈爾科夫巴士站、德國大使館、切爾尼希夫停電"
+    },
+    {
+      "title": "Israel's Eisenkot reaches coalition deal with Naftali Bennett, Yair Lapid",
+      "publisher": "半島電視台",
+      "date": "2026-12-01",
+      "url": "https://www.aljazeera.com/news/2026/12/1/israels-eisenkot-reaches-coalition-deal-with-naftali-bennett-yair-lapid",
+      "note": "川普與艾森科特通話"
+    },
+    {
+      "title": "'No consensus' at NATO talks on downing missiles over Ukraine",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-02",
+      "url": "https://www.france24.com/en/europe/20261202-rubio-warns-ukraine-war-could-spread-beyond-borders-as-poland-seeks-missile-shootdowns-at-nato",
+      "note": "波蘭請求、呂特與各國外長說法、盧比歐警告"
+    },
+    {
+      "title": "US Congress passes a new Epstein files bill. What would it do?",
+      "publisher": "半島電視台",
+      "date": "2026-12-02",
+      "url": "https://www.aljazeera.com/news/2026/12/2/us-congress-passes-a-new-epstein-files-bill-what-would-it-do",
+      "note": "眾院 419 比 4、法案內容、司法部與白宮說法"
+    },
+    {
+      "title": "Bill to release more Epstein files awaits Trump signature after unanimously passing Senate",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-02",
+      "url": "https://www.france24.com/en/americas/20261202-us-senate-unanimously-passes-bill-to-release-more-epstein-files-sends-to-trump",
+      "note": "參院一致同意、法案內容、司法部說法"
+    },
+    {
+      "title": "At least 100 dead as migrant boat attempts crossing to Europe from Senegal",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-02",
+      "url": "https://www.france24.com/en/africa/20261202-at-least-100-dead-as-migrant-boat-attempts-crossing-to-europe-from-senegal",
+      "note": "出發人數、IOM 說法、失蹤人數（未獲證實）"
+    },
+    {
+      "title": "KMT chair apologizes for election setbacks, vows to lead party into 2028",
+      "publisher": "中央社焦點台灣",
+      "date": "2026-12-02",
+      "url": "https://focustaiwan.tw/politics/202612020022",
+      "note": "致歉、選舉結果、反鄭報導與否認、8 席補選"
+    },
+    {
+      "title": "鄭麗文為大選結果鞠躬致歉 藍擬提案徵召韓國瑜拚立委補選",
+      "publisher": "公視新聞網",
+      "date": "2026-12-02",
+      "url": "https://news.pts.org.tw/article/838272",
+      "note": "羅明才說的徵召提案（尚未定案）"
+    },
+    {
+      "title": "政院：依法落實廢除非核家園公投內容　外界勿片面解讀",
+      "publisher": "中央社",
+      "date": "2026-12-02",
+      "url": "https://www.cna.com.tw/news/aipl/202612020341.aspx",
+      "note": "公投票數、政院說明、核三再運轉"
+    },
+    {
+      "title": "Broken gas pipe fire injures 7 in Yonghe, New Taipei",
+      "publisher": "中央社焦點台灣",
+      "date": "2026-12-02",
+      "url": "https://focustaiwan.tw/society/202612020021",
+      "note": "傷者、起火經過、水利局處置"
+    },
+    {
+      "title": "永和瓦斯氣爆1400戶暫停供氣　欣欣天然氣：仍在搶修",
+      "publisher": "中央社",
+      "date": "2026-12-02",
+      "url": "https://www.cna.com.tw/news/aloc/202612020282.aspx",
+      "note": "停氣戶數、預計復供時間"
+    },
+    {
+      "title": "永和下水道工程挖破管氣爆　市府勞檢令停工",
+      "publisher": "中央社",
+      "date": "2026-12-02",
+      "url": "https://www.cna.com.tw/news/asoc/202612020293.aspx",
+      "note": "原因、勞檢處停工與罰則"
+    }
+  ]
+}
