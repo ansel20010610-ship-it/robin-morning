@@ -1,0 +1,15 @@
+{
+  "column": {
+    "finished_at": "2026-12-02T22:44:47+08:00",
+    "missing": [
+      "football",
+      "news",
+      "music",
+      "devotion",
+      "artwork",
+      "canon",
+      "wildcard"
+    ],
+    "note": "精簡：perio、timeline 文體（植入時機）"
+  }
+}
