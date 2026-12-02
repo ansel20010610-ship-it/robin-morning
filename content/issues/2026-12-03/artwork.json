@@ -1,0 +1,320 @@
+{
+  "column": "artwork",
+  "date": "2026-12-03",
+  "title": "維倫多夫的維納斯：肚臍可能是一顆崩掉的鐵粒",
+  "dek": "一尊 11 公分、沒有臉的石雕女人，出土的地方根本沒有這種石頭。比她老五千年的德國象牙小像，又讓人分得出哪些地方是她自己的。",
+  "brief": "維倫多夫的維納斯是約 29,500 年前的石雕女人像，高 11 公分，1908 年在奧地利出土，頭上刻滿紋路卻沒有臉。2022 年的斷層掃描發現，這種石頭當地沒有，最吻合的是義大利北部加爾達湖一帶。和 2008 年在德國出土、老了五千年以上的象牙小像並排，才看得出哪些地方是她獨有的。",
+  "topic_key": "artwork:unknown-venus-of-willendorf",
+  "name_zh": "維倫多夫的維納斯",
+  "form": "compare",
+  "voice": "appraiser",
+  "updated_at": "2026-12-03T01:57:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "hero",
+    "kind": "artwork",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Willendorf-Venus-1468.jpg/1280px-Willendorf-Venus-1468.jpg",
+    "src_large": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Willendorf-Venus-1468.jpg",
+    "width": 1280,
+    "height": 2032,
+    "alt": "一尊黃褐色的小石雕，正面立在黑色背景前，底下有一根細金屬支架。是一個裸體女人：頭部圓圓的，一圈圈排滿凸起的小紋路，看不到臉；脖子短，肩膀上方擱著兩條細細的手臂；胸前兩個很大的乳房垂到肚子上，肚子圓鼓，正中有一個深色的小圓洞當肚臍；臀部和大腿很寬，兩腿併攏，膝蓋以下很短，沒有雕出腳掌。整個表面布滿細小的孔洞，凹處留著一點紅褐色。",
+    "caption": "《維倫多夫的維納斯》，約 29,500 年前，鮞狀石灰岩，高 11 公分。1908 年 8 月 7 日在奧地利下奧地利邦 Willendorf II 遺址出土，維也納自然史博物館藏，第 11 展廳。Don Hitchcock 2008 年攝。",
+    "credit": "作者不詳（舊石器時代格拉維特文化）；攝影 Don Hitchcock（Wikimedia Commons）",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Willendorf-Venus-1468.jpg",
+    "made": "約 29,500 年前"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，照片上先看肚子正中那個深色小圓洞，那是肚臍。2022 年一組維也納的研究者掃描過這塊石頭，認為這個洞的大小，剛好符合一顆**褐鐵礦結核**崩掉後留下的坑。褐鐵礦結核是石頭裡比周圍硬的鐵質小圓粒，刻的時候常整顆掉出來。雕的人可能就順著這個坑，把它做成肚臍。"
+    },
+    {
+      "type": "p",
+      "text": "這件東西叫**維倫多夫的維納斯**，「維納斯」是這類史前女人小像的通稱。它是一尊裸體女人的石雕，高 11 公分，一隻手握得住，大約是 29,500 年前的人做的。1908 年在奧地利多瑙河邊出土，現在放在維也納自然史博物館第 11 展廳的一間小室。做的人是誰沒人知道，只知道屬於格拉維特文化，這是考古學家依工具樣式，替一群冰河時期歐洲人取的名字。"
+    },
+    {
+      "type": "p",
+      "text": "今天講它，是因為它有一個前輩。2008 年，德國一個洞穴挖出一尊象牙女人像，叫**霍勒菲爾斯的維納斯**，比它老五千年以上。兩件放在一起，才分得出維倫多夫哪些地方是自己的，哪些是更早就有的做法。"
+    },
+    {
+      "type": "h",
+      "text": "先看頭，再往下看"
+    },
+    {
+      "type": "p",
+      "text": "頭是圓的，一圈一圈排滿凸起的小紋路，正面看不到眼睛、鼻子和嘴。博物館的說法是：頭部一圈都刻了鋸齒線，但是沒有臉。這一圈是頭飾還是頭髮，2022 年的論文寫「頭飾或髮型」，沒有定下來。"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.24,
+        0.02,
+        0.46,
+        0.21
+      ],
+      "position": "畫面頂端，頭部",
+      "caption": "頭部一圈圈凸起的鋸齒紋路，從前面看不到五官。館方寫：頭部一圈都刻了鋸齒線，但沒有臉。"
+    },
+    {
+      "type": "p",
+      "text": "脖子很短。肩膀上方擱著兩條細手臂，搭在胸上。兩個很大的乳房垂到圓鼓的肚子上。臀部和大腿很寬，兩腿併攏，膝蓋以下很短，沒有雕出腳掌。博物館說，除了手臂和腿，這個身體都是照實刻的。"
+    },
+    {
+      "type": "p",
+      "text": "表面布滿針孔一樣的小洞，有些凹處留著一點紅褐色。它原本塗成紅色，用的可能是赭石，1908 年出土時一清洗，紅色幾乎全掉了。"
+    },
+    {
+      "type": "h",
+      "text": "石頭不是本地的"
+    },
+    {
+      "type": "p",
+      "text": "材料叫**鮞狀石灰岩**。這種石頭由許多小圓粒黏成，每顆外面是一層層同心的殼，中間一個核，擠在一起像魚卵。小圓粒叫鮞粒。"
+    },
+    {
+      "type": "p",
+      "text": "問題是，維倫多夫一帶完全沒有這種石頭。發掘隊的 Josef Szombathy 當年就懷疑，原料是從別處撿來的，可能是附近的維也納盆地。"
+    },
+    {
+      "type": "p",
+      "text": "2022 年，維也納大學人類學家 Gerhard W. Weber 和自然史博物館的地質學家，用微電腦斷層看這塊石頭。原理和醫院的 CT 一樣，只是解析度高得多，這次是 11.5 微米，原件不用切也不用刮。"
+    },
+    {
+      "type": "p",
+      "text": "石頭裡有一片 2.5 公釐長的雙殼貝碎片，在頭部右側。這片化石把岩石年代定在中生代，也就是 2.51 億到 6,600 萬年前，比維也納盆地那類石灰岩老，盆地就排除了。他們再從法國到烏克蘭、相距約 2,500 公里的許多地點取樣，比對鮞粒大小。最接近的是義大利北部**加爾達湖**旁的 Sega di Ala，論文說「幾乎完全吻合」，同一句也寫明不能絕對肯定。第二可能的產地是烏克蘭東部的 Isjum。"
+    },
+    {
+      "type": "p",
+      "text": "研究者畫了一條假設路線，從 Sega di Ala 到維倫多夫約 730 公里。這是推測，不是出土證據。論文摘要的用詞是「可能顯示」：格拉維特人群在末次冰盛期之前，會把東西從南方帶到北方。末次冰盛期是最近一次冰河期最冷的時候。"
+    },
+    {
+      "type": "p",
+      "text": "為什麼挑這種石頭，論文也有推測。這塊石頭的鮞粒，核在雕刻前就溶掉了，只剩中空的小殼，論文拿它比發泡混凝土：好刻，也輕，帶著走省力。紅色顏料就填在這些小孔裡。目前所知，沒有第二件舊石器時代的女人小像是用這種石頭做的。"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.37,
+        0.51,
+        0.2,
+        0.12
+      ],
+      "position": "畫面中央偏下，肚子正中",
+      "caption": "肚臍是一個深圓坑，四周的石面布滿針孔般的小洞。2022 年的斷層掃描研究認為，這個坑的大小符合一顆崩掉的褐鐵礦結核；小洞則是石頭裡溶空的鮞粒。"
+    },
+    {
+      "type": "h",
+      "text": "比它老五千年的那一件"
+    },
+    {
+      "type": "p",
+      "text": "看第二張照片。霍勒菲爾斯的維納斯 2008 年出土於德國西南部的霍勒菲爾斯洞穴，挖的是杜賓根大學 Nicholas Conard 的團隊。它碎成六塊，一個禮拜內陸續挖到，拼回去只缺左臂和左肩。"
+    },
+    {
+      "type": "p",
+      "text": "材料是猛獁象牙，也就是冰河時期長毛象的牙，高約 6 公分。Conard 2009 年發表時寫它至少是 35,000 年前做的，比大家熟知的格拉維特維納斯至少早 5,000 年；杜賓根大學後來寫到約 40,000 年。它屬於比格拉維特更早的一期，叫奧瑞納文化，大約是現代人剛進入歐洲的時候。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "artwork",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/-40.000_Venusanh%C3%A4nger_Aurignacien_anagoria.JPG/1280px--40.000_Venusanh%C3%A4nger_Aurignacien_anagoria.JPG",
+      "src_large": "https://upload.wikimedia.org/wikipedia/commons/2/22/-40.000_Venusanh%C3%A4nger_Aurignacien_anagoria.JPG",
+      "width": 1280,
+      "height": 1920,
+      "alt": "一尊淡黃色、帶深色斑點的小象牙雕像，近拍，背景是淺藍色，由細金屬絲固定在黑色支架上。是一個沒有頭的女人身體：肩膀上方偏右處立著一個小小的圓環；兩個大乳房向前突出；肚子和腰上刻滿一道道橫向細線，還有幾條裂縫；臀部寬，兩條腿很短，下端收成圓頭。",
+      "caption": "《霍勒菲爾斯的維納斯》，至少 35,000 年前，猛獁象牙，高約 6 公分。2008 年出土於德國西南部霍勒菲爾斯洞穴，現藏布勞博伊倫史前與冰河時期藝術博物館。Anagoria 2013 年攝於斯圖加特符騰堡邦立博物館（依 Commons 說明，借展自巴登－符騰堡邦考古博物館）。",
+      "credit": "作者不詳（舊石器時代奧瑞納文化）；攝影 Anagoria（Wikimedia Commons）",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:-40.000_Venusanh%C3%A4nger_Aurignacien_anagoria.JPG",
+      "made": "至少 35,000 年前"
+    },
+    {
+      "type": "p",
+      "text": "先看上端。該是頭的地方沒有頭，雕的是一個小圓環，可能是穿繩用的，讓小像當墜子掛。手臂很短，末端刻了五根手指。乳房很大，向前突出，手腳相對都小。肚子和腰上刻了一道道橫線。"
+    },
+    {
+      "type": "detail",
+      "of": "f1",
+      "region": [
+        0.48,
+        0.01,
+        0.28,
+        0.14
+      ],
+      "position": "畫面頂端偏右，肩膀上方",
+      "caption": "該是頭的地方，雕的是一個圓環。報導引述的研究說，它可能是用來穿繩，把小像當墜子掛起來。"
+    },
+    {
+      "type": "h",
+      "text": "兩件並排"
+    },
+    {
+      "type": "table",
+      "title": "兩尊「維納斯」並排",
+      "head": [
+        "對照點",
+        "維倫多夫的維納斯",
+        "霍勒菲爾斯的維納斯"
+      ],
+      "rows": [
+        [
+          "出土",
+          "1908 年 8 月 7 日，奧地利 Willendorf II（修瓦豪鐵路前的發掘）",
+          "2008 年，德國西南部霍勒菲爾斯洞穴（六塊碎片）"
+        ],
+        [
+          "年代",
+          "約 29,500 年前",
+          "至少 35,000 年前，杜賓根大學說約 40,000 年"
+        ],
+        [
+          "文化",
+          "格拉維特",
+          "奧瑞納"
+        ],
+        [
+          "材料",
+          "鮞狀石灰岩，原本塗紅",
+          "猛獁象牙"
+        ],
+        [
+          "高度",
+          "11 公分",
+          "約 6 公分"
+        ],
+        [
+          "頭",
+          "一圈鋸齒紋，沒有臉",
+          "沒有頭，位置上是一個環"
+        ],
+        [
+          "手",
+          "細手臂擱在胸上",
+          "短手臂，刻出五根手指"
+        ],
+        [
+          "原料從哪來",
+          "當地沒有這種石頭；最吻合義大利加爾達湖一帶，次為烏克蘭東部",
+          "未查到"
+        ],
+        [
+          "現在在哪",
+          "維也納自然史博物館，第 11 展廳",
+          "布勞博伊倫史前與冰河時期藝術博物館（urmu）"
+        ]
+      ],
+      "caption": "資料：維也納自然史博物館；Weber 等，Scientific Reports，2022；Conard，Nature，2009；National Geographic，2009；杜賓根大學新聞稿，2014、2015。"
+    },
+    {
+      "type": "p",
+      "text": "相同的地方很明顯：都是裸體女人，乳房和肚子做得大，手腳做得小。這個做法霍勒菲爾斯那一件就有了。2022 年的論文也寫到，學界一般把霍勒菲爾斯這類小像，看成通往格拉維特女人像的一條線。"
+    },
+    {
+      "type": "p",
+      "text": "不同的地方，才是維倫多夫自己的。材料是石頭，而且是當地沒有、也沒有第二件小像用過的石頭。頭刻滿紋路，卻不給臉。顏色原本整尊塗紅。"
+    },
+    {
+      "type": "p",
+      "text": "它出土的經過也記錄得很清楚。1908 年修瓦豪鐵路之前，得先在 Willendorf II 遺址做考古發掘，8 月 7 日由發掘工人 Johann Veran 挖到。隔天，發掘隊的 Hugo Obermaier 在嚴格保密下把它帶回維也納，之後鎖在保險箱 90 年，1998 年才第一次公開原件。"
+    },
+    {
+      "type": "p",
+      "text": "要我下判斷：它不是最老的，它要緊在別處。博物館說，它是第一件連同出土位置一起記錄下來的舊石器人像，29,500 年就是靠那些紀錄定的；它的石頭裡又留著一條可能通到義大利北部的線索。下次看到它，先看頭上那一圈紋路，再看肚臍那個坑，最後看凹處那一點紅褐色。"
+    },
+    {
+      "type": "facts",
+      "title": "作品資料",
+      "items": [
+        [
+          "作品",
+          "維倫多夫的維納斯（Venus von Willendorf）"
+        ],
+        [
+          "作者",
+          "不詳（舊石器時代格拉維特文化）"
+        ],
+        [
+          "年代",
+          "約 29,500 年前"
+        ],
+        [
+          "材料與尺寸",
+          "鮞狀石灰岩，原本塗紅；高 11 公分"
+        ],
+        [
+          "出土",
+          "1908 年 8 月 7 日，奧地利下奧地利邦瓦豪河谷 Willendorf II 遺址"
+        ],
+        [
+          "現藏",
+          "維也納自然史博物館，第 11 展廳（維也納）"
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Die Venus von Willendorf",
+      "publisher": "Naturhistorisches Museum Wien",
+      "date": "2026-12-02",
+      "url": "https://www.nhm.at/besuch/ausstellungen/urgeschichte/venus",
+      "note": "查閱日期（頁面未標發布日）。讀全文：11 公分、鮞狀石灰岩來自北義或烏克蘭東部、鋸齒紋與無臉、1908 年修瓦豪鐵路的發掘、1908.8.7 工人 Johann Veran 發現、29,500 年、隔天送維也納、保險箱 90 年、1998 年首次公開、2015 年起第 11 展廳。"
+    },
+    {
+      "title": "The microstructure and the origin of the Venus from Willendorf",
+      "publisher": "Scientific Reports 12:2926（Gerhard W. Weber、Alexander Lukeneder、Mathias Harzhauser 等）",
+      "date": "2022-02-28",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8885675/",
+      "note": "doi:10.1038/s41598-022-06799-z。讀 PMC 全文：110 mm、塗紅出土時洗掉、當地無鮞狀石灰岩、micro-CT 11.5 µm、Sega di Ala 幾乎完全吻合、烏克蘭 Isjum 第二、中生代化石、溶空鮞粒使石材輕且好刻、肚臍可能是崩掉的褐鐵礦結核、約 730 公里的假設路線。"
+    },
+    {
+      "title": "Venus of Willendorf",
+      "publisher": "Google Arts & Culture（Naturhistorisches Museum Wien 提供）",
+      "date": "2026-12-02",
+      "url": "https://artsandculture.google.com/asset/venus-of-willendorf/EgHv9xkYFyYrIw",
+      "note": "查閱日期（頁面未標發布日）。只讀到轉述：細手臂擱在胸上、燧石工具、原塗紅色。"
+    },
+    {
+      "title": "A female figurine from the basal Aurignacian of Hohle Fels Cave in southwestern Germany",
+      "publisher": "Nature 459:248–252（Nicholas J. Conard）",
+      "date": "2009-05",
+      "url": "https://europepmc.org/article/MED/19444215",
+      "note": "doi:10.1038/nature07995。只讀摘要（Europe PMC）與 Nature 網頁的編輯摘要，全文未讀：2008 年出土、猛獁象牙、至少 35,000 年、早於格拉維特維納斯至少 5,000 年、2008 年 9 月六塊碎片。"
+    },
+    {
+      "title": "Prehistoric carving is oldest known figurative art",
+      "publisher": "National Geographic（Ed Yong）",
+      "date": "2009-05-13",
+      "url": "https://www.nationalgeographic.com/science/article/prehistoric-carving-is-oldest-known-figurative-art",
+      "note": "六塊碎片、一週內陸續挖到、缺左臂與左肩、6 公分、頭的位置是可能用來吊掛的環、短手臂五根手指；Paul Mellars 的評語。"
+    },
+    {
+      "title": "The Venus of Hohle Fels finds a new home",
+      "publisher": "Universität Tübingen（新聞稿）",
+      "date": "2014-05-26",
+      "url": "https://uni-tuebingen.de/en/university/news-and-publications/press-releases/archive/archivfullview-press-releases/article/the-venus-of-hohle-fels-finds-a-new-home/",
+      "note": "移到布勞博伊倫 urmu 展出、6 公分、最多 40,000 年。"
+    },
+    {
+      "title": "„It must be a woman“",
+      "publisher": "Universität Tübingen（新聞稿）",
+      "date": "2015-07-22",
+      "url": "https://uni-tuebingen.de/en/university/news-and-publications/press-release/it-must-be-a-woman/",
+      "note": "第二件女性小像碎片；約 6 公分、40,000 年、表面刻線。"
+    },
+    {
+      "title": "Schatzkammern der Kunst／Welterbehöhlen（常設展）",
+      "publisher": "Museum für Urgeschichte und Eiszeitkunst（urmu），Blaubeuren",
+      "date": "2026-12-02",
+      "url": "https://www.urmu.de/dauerausstellung/welterbehoehlen",
+      "note": "查閱日期（頁面未標發布日）。奧瑞納期 43,000–34,000 年前、2017 年列世界遺產；展品標籤「Frauenstatuette 40 000 Jahre vor heute」見 https://www.urmu.de/dauerausstellung/schatzkammern-der-kunst-1 。"
+    }
+  ]
+}
