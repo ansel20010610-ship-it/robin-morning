@@ -1,12 +1,12 @@
 {
   "column": "canon",
-  "date": "reserve",
+  "date": "2026-12-03",
   "reserve_written": "2026-11-02",
   "title": "娜拉說，這是一場清算",
   "dek": "借據退回了。易卜生卻讓娜拉換掉舞會服，叫丈夫坐下來談。",
   "brief": "《玩偶之家》第三幕，借據退了回來，娜拉卻換下舞會的衣服，叫丈夫坐下，說結婚 8 年，這是他們第一次認真談話。初版 8,000 冊不到一個月就賣完。大家吵到後來，社交聚會只好明令不准談這齣戲。",
   "topic_key": "canon:a-dolls-house",
-  "updated_at": "2026-11-02T14:51:00+08:00",
+  "updated_at": "2026-12-03T02:13:20+08:00",
   "spoiler": "本文談到《玩偶之家》的結局。",
   "disclaimer": null,
   "hero": {
@@ -307,5 +307,6 @@
     }
   ],
   "form": "argument",
-  "voice": "critic"
+  "voice": "critic",
+  "from_reserve": true
 }

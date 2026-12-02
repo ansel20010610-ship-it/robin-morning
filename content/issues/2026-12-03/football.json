@@ -1,12 +1,12 @@
 {
   "column": "football",
-  "date": "reserve",
+  "date": "2026-12-03",
   "reserve_written": "2026-10-26",
   "title": "巴薩的出生證明，是一則把名字印錯的小廣告",
   "dek": "一則 1899 年的雜誌短訊、12 個人、一場輸掉的首戰，就是巴薩的起點，而且每一樣都有點亂。",
   "brief": "巴薩的起點，是 1899 年巴塞隆納一份運動週刊上的徵人短訊，創辦人 Gamper 的名字還被印成「Kans Kamper」。一個月後 12 個人成立俱樂部，首戰輸給英國僑民隊，兩位創辦人還站在對面。連首戰巴薩上了幾個人都對不上，Gamper 自己寫的是 9 個。",
   "topic_key": "football:gamper-los-deportes-1899",
-  "updated_at": "2026-10-26T14:50:00+08:00",
+  "updated_at": "2026-12-03T02:13:15+08:00",
   "spoiler": null,
   "disclaimer": null,
   "hero": {
@@ -330,5 +330,6 @@
     }
   ],
   "form": "document",
-  "voice": "fan"
+  "voice": "fan",
+  "from_reserve": true
 }
