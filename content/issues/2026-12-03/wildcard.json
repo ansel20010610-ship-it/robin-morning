@@ -1,0 +1,106 @@
+{
+  "column": "wildcard",
+  "date": "2026-12-03",
+  "title": "船上沒有生物學家，海底卻有一整群動物",
+  "dek": "1977 年一艘為了找熱水出海的船，在兩千五百公尺深的漆黑海底，拍到鋪了一片的白蛤。",
+  "brief": "1977 年，美國一艘研究船去找海底噴熱水的地方，船上沒有半個生物學家，卻在 2,500 公尺深的黑暗裡拍到一大片蛤。兩年後生物學家去看，發現管蟲沒有嘴也沒有消化道，養分來自住在體內、吃硫的細菌。這叫化學合成，但嚴格講還是間接靠太陽。",
+  "topic_key": "wildcard:ecology-hydrothermal-vents-1977-chemosynthesis",
+  "form": "flow",
+  "voice": "visitor",
+  "updated_at": "2026-12-03T01:46:04+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Riftia_tube_worm_colony_Galapagos_2011.jpg/1280px-Riftia_tube_worm_colony_Galapagos_2011.jpg",
+    "width": 1280,
+    "height": 720,
+    "alt": "深海海底的黑暗背景裡，一大叢白色細管子直立著，每根管子頂端伸出紅色的羽毛狀構造；管叢之間和旁邊附著白色的海葵與貽貝。",
+    "caption": "加拉巴哥裂谷的巨型管蟲（Riftia pachyptila）群落，2011 年 7 月 23 日由 NOAA Okeanos Explorer 探險拍下，與 1977 年發現熱泉生物的海域相同；NOAA 在原圖上調亮過。",
+    "credit": "NOAA Okeanos Explorer Program, Galapagos Rift Expedition 2011（Flickr NOAA Photo Library）",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Riftia_tube_worm_colony_Galapagos_2011.jpg",
+    "made": "2011 年 7 月 23 日"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，我先講一個味道。1977 年 2 月，美國的研究船 Knorr 號在加拉巴哥群島東北約 330 公里的太平洋上，化學家第一次把海底噴出來的熱水抽上船。實驗室裡滿是臭蛋味，水裡有硫化氫，船員趕快把舷窗打開。這趟是去找海底噴熱水的地方，叫熱泉。船上的人是地質學家、地球化學家和地球物理學家，**沒有生物學家**。"
+    },
+    {
+      "type": "p",
+      "text": "發現是從一台相機開始的。他們把拖曳式相機 ANGUS（兩噸重的鋼架，裝了相機和閃光燈）放到離海底約 4.5 公尺的地方，水深約 2,500 公尺。約午夜，溫度感測器記到一次三分鐘的尖峰，之後又回到接近冰點。ANGUS 拍了約 3,000 張照片，尖峰前一張，Robert Ballard 形容只有「only barren, fresh-looking lava terrain」，光禿的新熔岩。接下來十三張，熔岩上蓋著幾百個白色的蛤和褐色貽貝的殼，再後面又是光禿的海底。兩天後，小型載人潛水艇 Alvin 下去，8°C 的暖水從熔岩縫滲出來，白蛤有的長到 30 公分，鋪了約 50 公尺寬。同船的 Jack Corliss 問：「Isn't the deep ocean supposed to be like a desert?」深海不是應該像沙漠嗎？我原本也這樣想：兩千五百公尺深，一片漆黑，沒東西可吃。船上沒料到這麼多生物，防腐的福馬林只有學生帶的一小瓶，後來用了在巴拿馬買的俄羅斯伏特加，還是不夠。John Edmond 後來說：「It was like Columbus.」像哥倫布發現新大陸一樣。"
+    },
+    {
+      "type": "p",
+      "text": "1979 年春天探險隊再去，這次帶了生物學家。他們在一處叫 Rose Garden 的地方，看到高達 8 英尺的管蟲。這種蟲**沒有嘴，也沒有消化道**。Robert Hessler 是第一個解剖約兩公尺長管蟲的人，他說這些東西可以拿刀叉湯匙來解剖，「absolutely remarkable」。那牠吃什麼？"
+    },
+    {
+      "type": "p",
+      "text": "答案在蟲的身體裡。這種蟲學名 *Riftia pachyptila*，中文常叫**巨型管蟲**，長可達 3 公尺。牠身體中段有一團叫**營養體**的組織，細胞裡裝著吃硫的細菌。蟲頂端那叢紅色的羽毛，紅是因為血紅素，它能同時抓住氧氣和硫化氫，由血液送到營養體。細菌拿硫化氫把二氧化碳變成有機物，這叫**化學合成**，不用光。蟲再把長到一定大小的細菌消化掉，養分就進了蟲的身體。同一趟，Holger Jannasch 把帶放射性的二氧化碳加進熱泉水，培養兩天，顯示深海細菌真的能用硫化氫把二氧化碳變成有機碳。Jannasch 說這是「20 世紀主要生物學發現之一」。"
+    },
+    {
+      "type": "svg",
+      "title": "一條沒有嘴的蟲，怎麼吃飯",
+      "svg": "<svg viewBox=\"0 0 520 440\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"由上往下四格：熱泉邊的海水含硫化氫、氧氣、二氧化碳；紅色羽狀鰓用血紅素抓住氧氣和硫化氫；血液把它們送到營養體；營養體裡的細菌做出有機物，蟲消化細菌取得養分\">\n<text class=\"ink\" x=\"20\" y=\"28\" font-size=\"17\" font-weight=\"bold\">一條沒有嘴的蟲，怎麼吃飯</text>\n<rect class=\"soft\" x=\"20\" y=\"48\" width=\"480\" height=\"64\" rx=\"6\"/>\n<text class=\"ink\" x=\"36\" y=\"75\" font-size=\"16\" font-weight=\"bold\">1　熱泉邊的海水</text>\n<text class=\"muted\" x=\"36\" y=\"99\" font-size=\"14\">含硫化氫（H₂S）、氧氣（O₂）、二氧化碳（CO₂）</text>\n<path class=\"ink\" d=\"M260 114 L260 142 M252 134 L260 144 L268 134\" fill=\"none\" stroke-width=\"2\"/>\n<rect class=\"soft\" x=\"20\" y=\"148\" width=\"480\" height=\"64\" rx=\"6\"/>\n<text class=\"ink\" x=\"36\" y=\"175\" font-size=\"16\" font-weight=\"bold\">2　頂端紅色的羽狀鰓</text>\n<text class=\"muted\" x=\"36\" y=\"199\" font-size=\"14\">血紅素同時抓住氧氣和硫化氫</text>\n<path class=\"ink\" d=\"M260 214 L260 242 M252 234 L260 244 L268 234\" fill=\"none\" stroke-width=\"2\"/>\n<rect class=\"soft\" x=\"20\" y=\"248\" width=\"480\" height=\"64\" rx=\"6\"/>\n<text class=\"ink\" x=\"36\" y=\"275\" font-size=\"16\" font-weight=\"bold\">3　營養體（trophosome）</text>\n<text class=\"muted\" x=\"36\" y=\"299\" font-size=\"14\">血液送到身體中段，細胞裡住著吃硫的細菌</text>\n<path class=\"accent\" d=\"M260 314 L260 342 M252 334 L260 344 L268 334\" fill=\"none\" stroke-width=\"2\"/>\n<rect class=\"gold\" x=\"20\" y=\"348\" width=\"480\" height=\"64\" rx=\"6\"/>\n<text class=\"ink\" x=\"36\" y=\"375\" font-size=\"16\" font-weight=\"bold\">4　細菌做出有機物，蟲再把細菌消化掉</text>\n<text class=\"ink\" x=\"36\" y=\"399\" font-size=\"14\">養分就這樣進到蟲的身體</text>\n<text class=\"muted\" x=\"20\" y=\"432\" font-size=\"12\">依 Wikipedia〈Riftia pachyptila〉整理的示意，不按比例</text>\n</svg>",
+      "caption": "成蟲沒有嘴、沒有消化道；養分來自住在體內的細菌。依 Wikipedia〈Riftia pachyptila〉整理的示意，不按比例。"
+    },
+    {
+      "type": "p",
+      "text": "1981 年，Science 期刊登了一篇論文，標題是〈Prokaryotic Cells in the Hydrothermal Vent Tube Worm *Riftia pachyptila* Jones: Possible Chemoautotrophic Symbionts〉。摘要那一句的用字是 suggested，是「提出」，不是「證明」，依據是組織切片和酵素的證據。還有一點要修正：美國海洋大氣總署（NOAA）說熱泉的生物不靠陽光和光合作用，但維基百科更細，說嚴格講牠們仍間接靠太陽，因為海裡的氧氣是光合作用的副產品。那三千張照片裡，我最想看的就是尖峰前那張光禿的熔岩，和後面的十三張。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "1977 - Astounding Discoveries",
+      "publisher": "Woods Hole Oceanographic Institution（WHOI）",
+      "date": "",
+      "url": "https://www.whoi.edu/feature/history-hydrothermal-vents/discovery/1977.html",
+      "note": "讀了全頁：Knorr 與 Alvin 第 713 次下潛的人員、日期、深度、水溫，ANGUS 相機與溫度尖峰，船上沒有生物學家，福馬林與伏特加，臭蛋味，Corliss 與 Edmond 的話，Perlman 報導。"
+    },
+    {
+      "title": "1979 - Oases of Exotic Life",
+      "publisher": "Woods Hole Oceanographic Institution（WHOI）",
+      "date": "",
+      "url": "https://www.whoi.edu/feature/history-hydrothermal-vents/discovery/1979.html",
+      "note": "讀了全頁：1979 年探險、Grassle、Rose Garden 的管蟲沒有嘴也沒有消化道、Jannasch 的「20 世紀主要生物學發現之一」。"
+    },
+    {
+      "title": "\"Nothing Could Diminish the Excitement Of Seeing the Animals for the First Time\"",
+      "publisher": "Oceanus（WHOI）",
+      "date": "",
+      "url": "https://www.whoi.edu/oceanus/feature/nothing-could-diminish-the-excitement-of-seeing-the-animals-for-the-first-time",
+      "note": "讀了全頁：1979 年那一趟，Jannasch 的放射性二氧化碳實驗、Hessler 解剖管蟲、Turekian 的蛤生長速度。"
+    },
+    {
+      "title": "Prokaryotic Cells in the Hydrothermal Vent Tube Worm Riftia pachyptila Jones: Possible Chemoautotrophic Symbionts",
+      "publisher": "Science 213(4505):340–341（Cavanaugh, Gardiner, Jones, Jannasch, Waterbury）",
+      "date": "1981-07-17",
+      "url": "https://doi.org/10.1126/science.213.4505.340",
+      "note": "只讀到 Europe PMC（PMID 17819907）的一句摘要，未讀全文；依摘要。"
+    },
+    {
+      "title": "Riftia pachyptila",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Riftia_pachyptila",
+      "note": "讀了前約 100,000 字元：體型、沒有嘴與消化道、營養體、血紅素運送硫化氫、蟲消化細菌、幼蟲階段。"
+    },
+    {
+      "title": "The Depths Below - Life on a Vent",
+      "publisher": "NOAA Ocean Today",
+      "date": "",
+      "url": "https://oceantoday.noaa.gov/lifeonavent/",
+      "note": "化學合成的定義、不靠陽光與光合作用、1977 年加拉巴哥裂谷發現。"
+    },
+    {
+      "title": "Hydrothermal vent",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Hydrothermal_vent",
+      "note": "只查三點：氧氣來自光合作用、1979 年黑煙囪、水溫可超過 400°C。"
+    }
+  ]
+}
