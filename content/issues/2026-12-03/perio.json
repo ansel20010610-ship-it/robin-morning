@@ -1,0 +1,228 @@
+{
+  "column": "perio",
+  "date": "2026-12-03",
+  "title": "今天拔今天種？掉的都在一開始",
+  "dek": "病人常問能不能拔完當天就種。八篇研究、473 支單顆植體合起來看，當天種的存活率低一點，牙肉美觀分數卻差不多。",
+  "brief": "單顆牙拔掉當天就植，還是等上幾個月再植？根特大學團隊合併 473 支植體，當天植的存活率 94.9%，晚植是 98.9%，掉的全是早期失敗，美觀分數差不多。只是大部分研究偏差風險高，這個結論還不算很硬。",
+  "takeaway": "單顆牙拔牙當天就植，植體存活 94.9%；等至少 3 個月再植是 98.9%，掉的全是早期失敗，美觀分數差不多。研究偏差風險多半偏高；要不要當天植，同場共識報告列的考量有感染、初期穩定、骨壁受損、牙周表型等。",
+  "chairside": "研究裡，拔牙當天就種的植體留下來的比例是 94.9%，等至少 3 個月再種是 98.9%，掉的都發生在早期。要不要當天種，得先檢查有沒有感染、骨頭和牙肉的狀況再決定。",
+  "topic_key": "perio:doi:10.1111/jcpe.13054",
+  "form": "timeline",
+  "voice": "colleague",
+  "updated_at": "2026-12-02T22:44:26+08:00",
+  "spoiler": null,
+  "disclaimer": "醫學教學導讀，非個別診療建議。",
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Sofortimplantat_b7.jpg/1280px-Sofortimplantat_b7.jpg",
+    "width": 1280,
+    "height": 741,
+    "alt": "上顎前牙區的特寫。兩顆天然門牙之間的拔牙窩裡立著一根銀色金屬柱，牙肉邊緣帶著血跡，上方和右側有金屬拉鉤撐開嘴唇。",
+    "caption": "一顆因牙根斷裂拔掉的上顎正中門牙，拔牙當天就在拔牙窩裡植入植體（立即植入）。Wikimedia Commons 使用者 Drmscmuc 拍攝上傳（2017 年）；與 Cosyn 等人的研究受試者無關。",
+    "credit": "Drmscmuc，Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Sofortimplantat_b7.jpg",
+    "made": "2017（上傳日期）"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，病人拔前牙時常問：**能不能今天拔、今天就種？**論文是 2019 年的，不新，但它正好把這兩種時機放在一起比。"
+    },
+    {
+      "type": "p",
+      "text": "主角是比利時根特大學牙周與口腔植體學系 **Jan Cosyn** 團隊的系統性回顧與統合分析：把同一題的研究找齊，再把各篇數字合起來算一個總結果。它出自歐洲牙周病學會辦的第十五屆歐洲牙周研討會，這場會議要寫出共識和臨床建議。"
+    },
+    {
+      "type": "p",
+      "text": "它只比單顆牙的兩種時機：拔牙當天植的立即植入，和拔牙後至少 3 個月才植的延遲植入。只收追蹤至少 1 年的比較研究，最後是 3 篇隨機試驗、5 篇非隨機研究，共 473 支植體。"
+    },
+    {
+      "type": "h",
+      "text": "從拔牙那天算起"
+    },
+    {
+      "type": "timeline",
+      "title": "拔牙之後，什麼時候植",
+      "items": [
+        {
+          "when": "第 0 天",
+          "label": "立即植入（Type 1）",
+          "note": "拔牙同一天把植體放進拔牙窩。Cosyn 等人回顧裡的「立即組」。"
+        },
+        {
+          "when": "4–8 週",
+          "label": "早期植入（Type 2）",
+          "note": "等牙肉長好、蓋住拔牙窩再植。"
+        },
+        {
+          "when": "第 8 週",
+          "label": "唇側骨壁量一次",
+          "note": "39 名病人前牙不翻瓣拔牙：唇側骨壁 ≤1 毫米的，垂直吸收中位數 7.5 毫米；厚的只降 1.1 毫米（Chappuis 等，2013）。"
+        },
+        {
+          "when": "12–16 週",
+          "label": "早期植入（Type 3）",
+          "note": "等骨頭長了一部分再植。"
+        },
+        {
+          "when": "滿 3 個月",
+          "label": "Cosyn 回顧的「延遲組」起點",
+          "note": "拔牙後至少 3 個月才植，都算延遲組。"
+        },
+        {
+          "when": "6 個月以後",
+          "label": "延遲植入（Type 4）",
+          "note": "骨頭完全癒合後再植（Gallucci 等，2026 的定義）。"
+        },
+        {
+          "when": "植入後 1–3 年",
+          "label": "唇側牙肉退縮",
+          "note": "立即植入的 8 篇研究：退縮超過 1 毫米的部位中位數 26%（9%–41%）；早期植入的 2 篇沒有（Chen 與 Buser，2014）。"
+        },
+        {
+          "when": "使用 12–96 個月",
+          "label": "植體還在不在",
+          "note": "473 支單顆植體、使用 12–96 個月：立即組存活 94.9%，延遲組 98.9%（RR 0.96，95% CI 0.93–0.99），掉的全是早期失敗。"
+        }
+      ],
+      "caption": "分型與時間依 Gallucci 等 2026 年系統性回顧全文；第 8 週依 Chappuis 等 2013 摘要；植入後 1–3 年依 Chen 與 Buser 2014 摘要；最後一列依 Cosyn 等 2019 摘要。Cosyn 的延遲組（拔牙後 ≥3 個月）比 Type 4 的「超過 6 個月」寬。"
+    },
+    {
+      "type": "p",
+      "text": "第 0 天。拔牙當天植，分類上叫 Type 1。時機一般分四型，這裡照 Gallucci 等人 2026 年回顧的定義，和國際口腔植體學會歷屆共識的標準一致。"
+    },
+    {
+      "type": "p",
+      "text": "4 到 8 週。牙肉長好再植，是 Type 2。Chen 等人 2004 年的回顧說，晚一點植，感染有時間消退，牙肉也多，翻瓣好蓋；代價是牙脊同時在縮，要補骨的機會變多。"
+    },
+    {
+      "type": "p",
+      "text": "第 8 週。順手複習：**唇側骨壁越薄，拔牙後縮得越多**，縮在唇側中央。這是等著植的代價，不過只是 39 人的研究，當背景就好。"
+    },
+    {
+      "type": "p",
+      "text": "12 到 16 週。骨頭長了一部分再植，是 Type 3。"
+    },
+    {
+      "type": "p",
+      "text": "滿 3 個月。Cosyn 的延遲組從這裡算起，所以比 Type 4 寬，裡面可能有 Type 3 的病例。"
+    },
+    {
+      "type": "p",
+      "text": "6 個月以後。骨頭完全長好再植，才是 Type 4。"
+    },
+    {
+      "type": "p",
+      "text": "植入後 1 到 3 年。美觀看 Chen 和 Buser 2014 年的回顧，收的多是病例系列，沒辦法合併計算。立即植入唇側牙肉退縮比較多，所以到 2014 年，較新的研究已會先挑組織厚、唇側骨壁完整的病例。"
+    },
+    {
+      "type": "p",
+      "text": "使用 12 到 96 個月。回到 Cosyn：**立即植入的植體存活 94.9%，延遲植入 98.9%**。相對風險 0.96，就是立即組留下來的機率是延遲組的 0.96 倍；95% 信賴區間 0.93 到 0.99，沒跨過 1，差別有統計意義。掉的**全是早期失敗**，摘要沒說早期指多久。探測深度兩組差不多。美觀看粉紅美學分數，就是給植體周圍牙肉的外觀打分數，兩組也差不多；它量的不是前面「牙肉退超過 1 毫米」的比例，兩篇別拿來互比。"
+    },
+    {
+      "type": "p",
+      "text": "沒給術後抗生素的研究，立即組存活有偏低的趨勢，有給的沒有。但 p 值 0.07，沒達統計意義，要說給抗生素就能避免，我不買帳。"
+    },
+    {
+      "type": "h",
+      "text": "證據有多硬"
+    },
+    {
+      "type": "p",
+      "text": "老實說，普通。8 篇只有 1 篇隨機試驗的偏差風險是不明確，其餘全是高，也就是研究設計本身可能把結果帶偏。邊緣骨流失的資料互相矛盾，牙肉退縮和病人感受都報告不足。摘要也沒給證據確定性的評級。"
+    },
+    {
+      "type": "h",
+      "text": "明天怎麼用"
+    },
+    {
+      "type": "p",
+      "text": "同一場研討會的共識報告，Cosyn 也是作者，列了六個幫忙決定的考量：**有沒有感染、能不能在照假牙需求的位置拿到初期穩定、齒槽骨有沒有受損、牙周表型、美觀要求、全身狀況**。他們也提醒，證據多半來自單顆牙，套到多顆要小心。"
+    },
+    {
+      "type": "p",
+      "text": "所以病人問能不能今天拔今天種，我會說可以談，但要挑。存活率的差距有統計意義，只是量它的研究不夠乾淨。",
+      "tag": "推論"
+    },
+    {
+      "type": "paper",
+      "citation": "Cosyn J, De Lat L, Seyssens L, Doornewaard R, Deschepper E, Vervaeke S. The effectiveness of immediate implant placement for single tooth replacement compared to delayed implant placement: A systematic review and meta-analysis. *J Clin Periodontol*. 2019;46(Suppl 21):224–241.",
+      "doi": "10.1111/jcpe.13054",
+      "pmid": "30624808",
+      "link": "https://doi.org/10.1111/jcpe.13054",
+      "access": "依 PubMed 摘要；分型定義依 Gallucci 等 2026 年開放全文，共識報告與其他研究依摘要",
+      "evidence": "系統性回顧與統合分析：3 篇隨機試驗＋5 篇非隨機研究、473 支單顆植體",
+      "design": "系統性回顧與統合分析：比較拔牙當天植入與拔牙後至少 3 個月植入，只收追蹤至少 1 年的比較研究；8 篇中 7 篇偏差風險高（依摘要）",
+      "sample": "8 篇研究、473 支單顆植體（立即組 233 支、延遲組 240 支），使用 12–96 個月",
+      "question": "單顆牙拔掉當天就植，和等至少 3 個月再植，植體存活、探測深度與美觀有沒有差別？"
+    }
+  ],
+  "sources": [
+    {
+      "title": "The effectiveness of immediate implant placement for single tooth replacement compared to delayed implant placement: A systematic review and meta-analysis（PubMed 30624808）",
+      "publisher": "Journal of Clinical Periodontology 2019;46 Suppl 21:224–241；National Library of Medicine",
+      "date": "2019-06-18",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30624808/",
+      "note": "Cosyn、De Lat、Seyssens 等；主角論文。依摘要（E-utilities efetch 核對書目與標題，Crossref 核對卷期頁與線上日期）"
+    },
+    {
+      "title": "The effectiveness of immediate implant placement for single tooth replacement compared to delayed implant placement（期刊 DOI 頁）",
+      "publisher": "Journal of Clinical Periodontology（Wiley）",
+      "date": "2019-06-18",
+      "url": "https://doi.org/10.1111/jcpe.13054",
+      "note": "主角論文"
+    },
+    {
+      "title": "Management of the extraction socket and timing of implant placement: Consensus report and clinical recommendations of group 3 of the XV European Workshop in Periodontology",
+      "publisher": "Journal of Clinical Periodontology 2019;46 Suppl 21:183–194（PMID 31215112）",
+      "date": "2019-06-18",
+      "url": "https://doi.org/10.1111/jcpe.13131",
+      "note": "Tonetti、Jung、Avila-Ortiz 等；依摘要（六項決策考量、23 條聲明與 12 條建議）"
+    },
+    {
+      "title": "Current State of Evidence for Implant Placement and Loading in Partially Edentulous Patients: A Systematic Review",
+      "publisher": "Clinical Implant Dentistry and Related Research 2026;28(1):e70120（PMID 41574557）",
+      "date": "2026-01-23",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12828728/",
+      "note": "Gallucci、Hamilton、Akhondi、Pala、Peña-Cardelles；CC BY 開放全文，讀了引言、方法 2.1（植入與負重時機定義）、Table 13、討論"
+    },
+    {
+      "title": "Esthetic outcomes following immediate and early implant placement in the anterior maxilla—a systematic review",
+      "publisher": "International Journal of Oral & Maxillofacial Implants 2014;29 Suppl:186–215（PMID 24660198）",
+      "date": "2014-01-01",
+      "url": "https://doi.org/10.11607/jomi.2014suppl.g3.3",
+      "note": "Chen、Buser；依摘要"
+    },
+    {
+      "title": "Ridge alterations post-extraction in the esthetic zone: a 3D analysis with CBCT",
+      "publisher": "Journal of Dental Research 2013;92(12 Suppl):195S–201S（PMID 24158340）",
+      "date": "2013-10-24",
+      "url": "https://doi.org/10.1177/0022034513506713",
+      "note": "Chappuis、Engel、Reyes 等；依摘要"
+    },
+    {
+      "title": "Immediate or early placement of implants following tooth extraction: review of biologic basis, clinical procedures, and outcomes",
+      "publisher": "International Journal of Oral & Maxillofacial Implants 2004;19 Suppl:12–25（PMID 15635942）",
+      "date": "2004-01-01",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15635942/",
+      "note": "Chen、Wilson、Hämmerle；依摘要"
+    },
+    {
+      "title": "Consensus statements and recommended clinical procedures regarding the placement of implants in extraction sockets",
+      "publisher": "International Journal of Oral & Maxillofacial Implants 2004;19 Suppl:26–28（PMID 15635943）",
+      "date": "2004-01-01",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15635943/",
+      "note": "Hämmerle、Chen、Wilson；植入時機分型的來源之一（PubMed 無摘要，只核對書目）"
+    },
+    {
+      "title": "File:Sofortimplantat b7.jpg",
+      "publisher": "Wikimedia Commons",
+      "date": "2017-03-12",
+      "url": "https://commons.wikimedia.org/wiki/File:Sofortimplantat_b7.jpg",
+      "note": "頭圖；Drmscmuc，CC BY-SA 4.0；病例背景見同系列 File:Sofortimplantat_b1.jpg 的說明"
+    }
+  ]
+}
