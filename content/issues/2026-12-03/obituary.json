@@ -1,0 +1,162 @@
+{
+  "column": "obituary",
+  "date": "2026-12-03",
+  "status": "update",
+  "form": "number",
+  "voice": "eulogist",
+  "title": "Carpentier 過世：18 年的瓣膜，74 天的心臟",
+  "dek": "法國心臟外科醫師，用豬的瓣膜替人換心臟瓣膜，這個做法到今天還在用。他晚年做的人工心臟，結局差很多。",
+  "brief": "法國心臟外科醫師 Alain Carpentier 12 月 1 日週二在諾曼第家中過世，享年 93 歲。他發明用豬的瓣膜替人換掉壞掉的心臟瓣膜，這種做法今天仍是標準手術之一。他晚年做的人工心臟 Carmat，公司在 2025 年 6 月宣告無力償付。",
+  "topic_key": "obituary:carpentier-2026",
+  "updated_at": "2026-12-03T05:31:30+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "f0",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Coeur_artificiel%2C_Carmat_-_Grande_Exposition_du_Fabriqu%C3%A9_en_France%2C_Palais_de_l%27%C3%89lys%C3%A9e%2C_19_janvier_2020.jpg/1280px-Coeur_artificiel%2C_Carmat_-_Grande_Exposition_du_Fabriqu%C3%A9_en_France%2C_Palais_de_l%27%C3%89lys%C3%A9e%2C_19_janvier_2020.jpg",
+    "width": 1280,
+    "height": 1707,
+    "alt": "一顆放在透明壓克力座上的人工心臟展示品：淡黃色的橢圓外殼，表面有一排排小圓孔，上方伸出兩根白色的波紋管，一條透明管線繞過底座；背後是白色沙發和藍色地毯。",
+    "caption": "Carmat 公司做的人工心臟，2020 年 1 月 19 日在巴黎愛麗舍宮的「Grande Exposition du Fabriqué en France」展出。這顆心臟出自 Alain Carpentier 的構想，2013 年 12 月第一次植入病人。",
+    "credit": "Arthur Crbz（Wikimedia Commons，自行拍攝）",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Coeur_artificiel,_Carmat_-_Grande_Exposition_du_Fabriqu%C3%A9_en_France,_Palais_de_l%27%C3%89lys%C3%A9e,_19_janvier_2020.jpg",
+    "made": "2020（攝影）"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "**Alain Carpentier** 是法國的心臟外科醫師，12 月 1 日週二過世，93 歲。家屬隔天發給法新社的聲明說，他是在諾曼第的家中，家人陪在身邊走的。他一輩子做了兩件事：用**豬的心臟瓣膜**替人換掉壞掉的瓣膜，以及造一顆**人工心臟**。第一件今天還在醫院裡用。第二件，公司在他過世前就已經進了司法清算。"
+    },
+    {
+      "type": "p",
+      "text": "先講瓣膜是什麼。心臟裡有四個瓣膜，像單向門，讓血只往一個方向流。瓣膜變窄或漏了，心臟就白費力氣。1950 年代以前沒有替代品，醫生最多伸一根手指進去把它撐開，很多病人因此殘廢或死亡。1960 年，美國的 Albert Starr 和工程師 Lowell Edwards 做出第一個成功的人工瓣膜：一顆金屬球關在籠子裡。問題是血容易在上面結塊，病人得**終身吃抗凝血藥**，也就是血液稀釋劑，要冒出血的風險。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "photo",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Starr-Edwards-Mitral-Valve.jpg/1280px-Starr-Edwards-Mitral-Valve.jpg",
+      "width": 1280,
+      "height": 1320,
+      "alt": "一顆人工心臟瓣膜的特寫：一個銀色的金屬球，裝在白色布面包覆的圓頂籠子裡，底下是一圈白色的縫合環，背景是紅色與黑色。",
+      "caption": "Starr-Edwards 球籠瓣（二尖瓣型）：金屬球關在籠子裡，血流一推球就離開，壓力退了球回到座上封住。Carpentier 1964 年救那位畫家用的，是 Starr-Edwards 的瓣膜。",
+      "credit": "Dr. Mirko Junge（Wikimedia Commons）；Wellcome Museum, London（Science Museum 的一部分）",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Starr-Edwards-Mitral-Valve.jpg",
+      "made": "2008（攝影）"
+    },
+    {
+      "type": "h",
+      "text": "1964 年，巴黎，一位畫家"
+    },
+    {
+      "type": "p",
+      "text": "Carpentier 1933 年 8 月生在法國西南部的 Toulouse。1964 年他在巴黎的 Broussais 醫院當外科住院醫師，和同事用 Starr-Edwards 瓣膜救了一位畫家的命。後來瓣膜上結了血栓，脫落後堵到腦，畫家癱瘓，再也不能畫畫。畫家的名字，來源沒有留下。Carpentier 在 2007 年的文章裡這樣寫："
+    },
+    {
+      "type": "quote",
+      "text": "救了這位病人的同一顆瓣膜，現在卻讓他的生活壞到再也不能畫畫。就在那一刻，我決定把我的研究，投入瓣膜會讓血結塊這個難題。",
+      "original": "The same valve that saved the patient had now affected the quality of his life to a point in which he could not paint anymore. At that very moment, I decided to devote my research to the challenge of valve thrombogenicity.",
+      "cite": "Alain Carpentier，Nature Medicine，2007 年 10 月，談 1964 年他在巴黎 Broussais 醫院遇到的一位畫家病人（本文自譯）"
+    },
+    {
+      "type": "p",
+      "text": "他先試用屍體取下的瓣膜，但法國法律規定死後 48 小時內不能取組織，取到時多半已經感染。他回頭用豬的瓣膜，再用化學藥劑處理，讓人體不排斥。這個想法來自骨科：他輪調到骨科時，學到用含汞溶液消毒人的皮膚，排斥反應很小。**1965 年 9 月**，他和 Jean-Paul Binet 在 Broussais 做了第一例成功的動物瓣膜換人瓣膜，用在不能吃抗凝血藥的病人。一兩年後，這種瓣膜開始壞。他為了補生化的底子去讀博士班，找到**戊二醛**，能殺菌、降低排斥，還把膠原分子連起來，讓組織更耐用。"
+    },
+    {
+      "type": "h",
+      "text": "18 年"
+    },
+    {
+      "type": "p",
+      "text": "**1968 年 3 月**，Carpentier 和科主任 Charles Dubost 植入第一顆用戊二醛處理的生物瓣膜。那位病人用那顆瓣膜活了 **18 年**。法國的工業界不相信這項發明，專利只好在美國申請。Starr 看到後，把他介紹給 Edwards 公司，一起做出標準尺寸、能放在架上的豬瓣膜。Lasker 基金會說，這個處理法今天還在用。2007 年他和 Starr 共同得到 Lasker 獎，這是美國的重要醫學獎。他也當過法國科學院院長。"
+    },
+    {
+      "type": "p",
+      "text": "生物瓣膜有缺點：會鈣化，慢慢壞，年輕人壞得更快。他 2007 年的文章說，1980 年起的第二代加了界面活性劑減少鈣化，60 歲以上的病人，九成在 20 年後不必再開第二次刀。另一條路是修，不換：他發展出修復手術，核心是 **Carpentier-Edwards 環**，把瓣膜周圍的結構撐好，讓病人保住自己的瓣膜，也不必吃抗凝血藥。巴黎公立醫院集團（AP-HP）的聲明說，他特別關心小孩，因為修復手術讓孩子保住自己的瓣膜，能長大、念書。他還在越南胡志明市創辦了一家小兒心臟外科醫院。"
+    },
+    {
+      "type": "p",
+      "text": "這些病人您的診間會遇到。**美國心臟協會** 2021 年的科學聲明說，只有四類心臟病人，在做某些侵入性牙科處置前建議先吃預防性抗生素，第一類就是裝了人工心臟瓣膜、或用人工材料修復瓣膜的人。同一份聲明也說，維持口腔衛生、定期看牙，和處置前吃抗生素同樣重要。這是美國心臟協會的說法，不是 Carpentier 的。"
+    },
+    {
+      "type": "h",
+      "text": "74 天"
+    },
+    {
+      "type": "p",
+      "text": "心臟移植的心不夠用。1980 年代，Carpentier 構想一顆「複製人類心臟」的人工心臟。實業家 Jean-Luc Lagardère 把 Matra（法國的工業集團）的一組工程師交給他，公司取名 **Carmat**，就是 Carpentier 加 Matra。**2013 年 12 月**，他在巴黎的 Georges-Pompidou 歐洲醫院主持第一例植入。這顆心重 850 公克，當時被稱作世界第一顆可植入、生物性、永久的人工心臟。他說：「花 27 年做一件事，那是特別的感動。事情成真的時候，沒辦法形容。」"
+    },
+    {
+      "type": "p",
+      "text": "第一位病人 Claude Dany，76 歲，末期心臟衰竭，**74 天**後因為人工心臟的技術故障過世。Carmat 2020 年底取得歐洲認證，商品名 Aeson，但問題沒有停。France 3 的報導說，人工心臟的故障造成兩位病人死亡，公司 2021、2022 年先後暫停試驗。2025 年 6 月，在治療了 122 位病人之後，Carmat 宣告無力償付；2026 年初進入司法清算，業務由新公司接手。franceinfo 的導言說，Carpentier 給了心臟外科很大的希望，但這個希望從未真正實現。France 3 說，他很少談這些困難。他認為這場冒險裡唯一真正的英雄，是自願參加試驗的病人。"
+    },
+    {
+      "type": "p",
+      "text": "他訓練出來的外科醫師 Christian Latrémouille，參加過 2013 年那場首例手術。他對 franceinfo 說，不只有 Carmat。生物瓣膜 1970 年代就有人在用，很多人在做這件事，「但他的那一種完整地留了下來」。他還說：「他骨子裡是個研究者。」"
+    },
+    {
+      "type": "p",
+      "text": "今天要遇見他，最近的地方是任何一家做心臟瓣膜手術的醫院，豬或牛的心包做成的生物瓣膜，和修復環，都是他留下的做法。想讀他自己的話，可以找那篇 2007 年的 Nature Medicine 文章，Lasker 基金會的網站有 PDF，裡面寫了畫家，也寫了 1965 年的決定。文章裡的兩張照片也看得到：Starr-Edwards 球籠瓣收藏在倫敦的 Science Museum，Carmat 的人工心臟 2020 年在巴黎愛麗舍宮展出過。"
+    },
+    {
+      "type": "p",
+      "text": "他常說一句話：「醫師有兩個使命：照顧病人，做研究。」"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Décès du chirurgien français Alain Carpentier, pionnier du coeur artificiel",
+      "publisher": "AFP（Boursorama 轉載）",
+      "date": "2026-12-02",
+      "url": "https://www.boursorama.com/bourse/actualites/deces-du-chirurgien-francais-alain-carpentier-pionnier-du-coeur-artificiel-c770e46011206aa602bcb80a6f2ef73a",
+      "note": "全文讀過；家屬給法新社的聲明、生平、專利、Carmat 與 AP-HP 的回應"
+    },
+    {
+      "title": "Pioneering French cardiac surgeon Alain Carpentier dies at 93",
+      "publisher": "France 24（AFP 英文版）",
+      "date": "2026-12-02",
+      "url": "https://www.france24.com/en/france/20261202-pioneering-french-cardiac-surgeon-alain-carpentier-dies-at-93",
+      "note": "全文讀過；與上一則同為法新社稿，只用來對死訊與日期"
+    },
+    {
+      "title": "Mort d'Alain Carpentier : le chirurgien toulousain avait mis au point les valves biologiques et le cœur Carmat",
+      "publisher": "France 3 Occitanie",
+      "date": "2026-12-02",
+      "url": "https://france3-regions.franceinfo.fr/occitanie/haute-garonne/toulouse/mort-d-alain-carpentier-le-chirurgien-toulousain-avait-mis-au-point-les-valves-biologiques-et-le-c-ur-carmat-3459488.html",
+      "note": "全文讀過；Broussais、生物瓣膜、Carmat 的來龍去脈與 2013 年首例、病人 74 天"
+    },
+    {
+      "title": "\"C'était un chercheur dans l'âme\" : ce qu'Alain Carpentier a apporté à la médecine",
+      "publisher": "franceinfo（Radio France）",
+      "date": "2026-12-02",
+      "url": "https://www.franceinfo.fr/sante/soigner/coeur-artificiel/c-etait-un-chercheur-dans-l-ame-ce-qu-alain-carpentier-a-apporte-a-la-medecine_8311044.html",
+      "note": "全文讀過；學生 Christian Latrémouille 的訪談、2013 年 Carpentier 的話、Carmat 後來的結果"
+    },
+    {
+      "title": "Prosthetic aortic and mitral valves（2007 Albert Lasker Clinical Medical Research Award：Albert Starr、Alain Carpentier）",
+      "publisher": "Lasker Foundation",
+      "date": "2007-09-17",
+      "url": "https://laskerfoundation.org/winners/prosthetic-aortic-and-mitral-valves/",
+      "note": "全文讀過；1964 年畫家病人、1965 年豬瓣膜、戊二醛、1968 年第一顆生物瓣膜、修復環；頁面日期以 Nature Medicine 同批 2007 年 9 月發表為準"
+    },
+    {
+      "title": "The surprising rise of nonthrombogenic valvular surgery",
+      "publisher": "Nature Medicine 13(10)：Alain Carpentier 的 Lasker 得獎感言",
+      "date": "2007-09-17",
+      "url": "https://laskerfoundation.org/wp-content/uploads/2021/01/2007_c_carpentier.pdf",
+      "note": "讀到 1965 年首批豬瓣膜與併發症；畫家病人與決定的引文"
+    },
+    {
+      "title": "Good dental health may help prevent heart infection from mouth bacteria",
+      "publisher": "American Heart Association",
+      "date": "2021-04-15",
+      "url": "https://newsroom.heart.org/news/good-dental-health-may-help-prevent-heart-infection-from-mouth-bacteria",
+      "note": "全文讀過；只用於牙科背景：人工瓣膜病人在侵入性牙科處置前的抗生素建議與口腔衛生"
+    }
+  ]
+}
