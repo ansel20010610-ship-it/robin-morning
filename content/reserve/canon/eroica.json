@@ -1,0 +1,376 @@
+{
+  "column": "canon",
+  "date": "reserve",
+  "reserve_written": "2026-12-03",
+  "title": "首演時有人願意多付錢，只求《英雄》快停",
+  "dek": "一百五十多位指揮家把它選為史上第一的交響曲；1805 年首演那晚，樓座上有人喊著願意加錢，只求它停。",
+  "brief": "2016 年，一百五十多位指揮家投票選史上最偉大的交響曲，第一名是貝多芬的《英雄》。它長得出奇，還把一整段送葬進行曲放進交響曲裡。1805 年在維也納首演時，聽眾嫌它太長太重，有人喊著願意多付錢，只求它停下來。",
+  "topic_key": "canon:eroica",
+  "form": "reverse",
+  "voice": "critic",
+  "updated_at": "2026-12-03T17:40:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "hero",
+    "kind": "document",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/0/09/Eroica_Beethoven_title.jpg",
+    "src_large": "https://upload.wikimedia.org/wikipedia/commons/0/09/Eroica_Beethoven_title.jpg",
+    "width": 1024,
+    "height": 680,
+    "alt": "泛黃的五線譜紙近照。上方是大字花體手寫的「Sinfonia grande」，最下面一行寫著「Louis van Beethoven」。中間一行右半邊的墨跡被刮掉，紙面破了兩個不規則的洞，露出底下較淺的顏色。",
+    "caption": "《英雄》交響曲總譜抄本的標題頁。中間那行原本寫著「intitolata Bonaparte」（題名波拿巴），被刮得太用力，紙破了洞。",
+    "credit": "抄譜員 Benjamin Gebauer 抄寫、貝多芬修改的總譜抄本（據 Breitkopf 校訂本，原件藏維也納音樂之友協會檔案館，編號 A 20）；影像：Wikimedia Commons，未署拍攝者",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Eroica_Beethoven_title.jpg",
+    "made": "1803–1804"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "2016 年，英國的古典音樂雜誌《BBC Music Magazine》請一百五十多位指揮家投票，選史上最偉大的交響曲。第一名是**貝多芬的《英雄》**，排在他自己的《第九號》和莫札特的《第 41 號》前面。它贏在哪裡，兩句話講得完：**它把交響曲撐到前所未有的長度和分量，還第一次把死亡和追悼寫了進去。**後來兩百年，大家對一首交響曲該有多大、能裝什麼，標準就跟著變了。"
+    },
+    {
+      "type": "p",
+      "text": "貝多芬是 1770 年生、1827 年死的作曲家。《英雄》是他的第三號交響曲，主要在 1803 年寫成，全曲大約五十分鐘。交響曲是給整個管弦樂團演奏的大曲子，通常分成四段，每一段叫一個樂章。《英雄》的第二樂章是一首送葬進行曲，後來好幾場喪禮和追悼會都奏過它，包括 1963 年甘迺迪總統遇刺那天。曲名你可能也聽過一個故事：貝多芬本來要把它獻給拿破崙。"
+    },
+    {
+      "type": "p",
+      "text": "可是它一出生並不討人喜歡。1805 年 4 月在維也納第一次公開演出，後來有人回憶，那晚頂層樓座有個聽眾大喊，說他願意再多付一個小錢，只要這東西肯停。"
+    },
+    {
+      "type": "timeline",
+      "title": "倒著走回去",
+      "caption": "由近到遠排列。",
+      "items": [
+        {
+          "when": "2016 年",
+          "label": "指揮家票選第一",
+          "note": "BBC Music Magazine 請一百五十多位指揮選最偉大的交響曲"
+        },
+        {
+          "when": "1963.11.22",
+          "label": "波士頓換曲目",
+          "note": "萊因斯朵夫宣布甘迺迪遇刺，樂團改奏送葬進行曲"
+        },
+        {
+          "when": "1945.4.12",
+          "label": "史特勞斯《變形》完成",
+          "note": "曲末引用送葬進行曲，寫上 IN MEMORIAM!"
+        },
+        {
+          "when": "1806.10.29",
+          "label": "第一版分譜出版",
+          "note": "印上「比平常長，請排在音樂會前段」"
+        },
+        {
+          "when": "1805.4.7",
+          "label": "第一次公開演出",
+          "note": "維也納河畔劇院，貝多芬指揮"
+        },
+        {
+          "when": "1804.8.26",
+          "label": "寫信給出版商",
+          "note": "「這首交響曲其實題名叫波拿巴」"
+        },
+        {
+          "when": "1804.6.9",
+          "label": "親王府的排練帳單",
+          "note": "洛布科維茲親王付樂師兩次排練的酬勞"
+        },
+        {
+          "when": "1804.5.18",
+          "label": "拿破崙稱帝",
+          "note": "標題頁上的名字被刮掉"
+        },
+        {
+          "when": "1803.10.22",
+          "label": "里斯的信",
+          "note": "貝多芬認為這是他當時寫過最偉大的作品"
+        },
+        {
+          "when": "1802.10.6",
+          "label": "海利根施塔特遺書",
+          "note": "寫給弟弟們，談逐漸耳聾的絕望"
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "波士頓，那個星期五下午"
+    },
+    {
+      "type": "p",
+      "text": "1963 年 11 月 22 日是星期五。波士頓交響樂團的下午場照常開演，2 點 35 分中場短暫休息。指揮**萊因斯朵夫**（Erich Leinsdorf）回到台上，沒有舉起指揮棒，而是對著觀眾說：「各位先生女士，我們從電報收到一則新聞。我們希望它還沒證實，但恐怕是真的。美國總統遭到暗殺。我們將演奏貝多芬第三號交響曲的送葬進行曲。」"
+    },
+    {
+      "type": "p",
+      "text": "台下一片驚呼。樂團奏完那段送葬進行曲，團員在後台爭論還要不要演下去，最後理事長決定演下去。"
+    },
+    {
+      "type": "p",
+      "text": "再往前，1945 年 4 月，作曲家理查・史特勞斯寫完一首弦樂曲《變形》，曲子最後引了送葬進行曲開頭的四小節，底下寫著「IN MEMORIAM!」，意思是「紀念」。"
+    },
+    {
+      "type": "p",
+      "text": "在貝多芬之前，沒有人把一整段送葬進行曲放進交響曲。美國伊士曼音樂院的作品介紹引了學者洛克伍德的話：這段音樂第一次把死亡和追悼帶進交響曲。替 BBC 音樂雜誌寫稿的樂評人布萊恩說，後來馬勒和布拉姆斯寫自己的送葬進行曲，都受了它的影響。"
+    },
+    {
+      "type": "h",
+      "text": "印在樂譜上的一行說明"
+    },
+    {
+      "type": "p",
+      "text": "從二十世紀往回跳到 1806 年 10 月，這首交響曲第一次在維也納出版。標題頁寫著它是「為紀念一位偉人而作」，題獻給洛布科維茲親王，一位養著自己樂團的維也納貴族，也是貝多芬的贊助人。"
+    },
+    {
+      "type": "p",
+      "text": "樂譜上還印了一段說明：這首交響曲是刻意寫得比平常長的，應該排在音樂會前段，不要放到最後。替貝多芬寫傳記的塞爾說，他不肯刪短，只加了這段話，要大家趁聽眾還沒累的時候演。塞爾還記了一則他自己也說是傳聞的故事：有人嫌太長，貝多芬回說，等我寫出一首一小時的交響曲，大家就會覺得這首夠短了。"
+    },
+    {
+      "type": "h",
+      "text": "首演那晚，聽眾吵成三派"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "illustration",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Tranquillo_Mollo_Theater_an_der_Wien_c1830.jpg/1280px-Tranquillo_Mollo_Theater_an_der_Wien_c1830.jpg",
+      "width": 1280,
+      "height": 865,
+      "alt": "彩色版畫，劇院內部。左邊是掛著藍色布幔的舞台，台上有騎馬的人；右邊是好幾層馬蹄形包廂和頂層樓座，坐滿觀眾；正中掛著一盞大吊燈，下方池座也擠滿了人。",
+      "caption": "維也納河畔劇院內部，約 1830 年。《英雄》1805 年在這裡第一次公開演出；畫的是二十多年後的樣子，不是首演當晚。",
+      "credit": "Tranquillo Mollo；原是一只文具盒的盒蓋，Commons 註明藏奧地利戲劇博物館；影像為明信片掃描，Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tranquillo_Mollo_Theater_an_der_Wien_c1830.jpg",
+      "made": "約 1830"
+    },
+    {
+      "type": "p",
+      "text": "再往回一年半，1805 年 4 月 7 日，星期日晚上，維也納河畔劇院。那是小提琴家克萊門特的個人音樂會，《英雄》排在下半場第一首，貝多芬親自指揮。柏林一份報紙的維也納通訊記下，聽眾分成了三派。"
+    },
+    {
+      "type": "p",
+      "text": "第一派是貝多芬的好朋友，說這正是他的傑作；現在不受歡迎，是大眾的修養還跟不上，過了幾千年，它不會不生效果。第二派說它只是拚命標新立異，哪一段都談不上美。第三派人很少，站在中間：裡面有很多美的地方，可是前後常被打斷，而且長到連內行人都累，一般愛樂的人根本受不了。"
+    },
+    {
+      "type": "p",
+      "text": "那晚雙方都不滿意。觀眾覺得曲子太重、太長，也覺得貝多芬太沒禮貌，因為有人鼓掌，他連頭都沒點一下。德勒斯登還留著一份初版樂譜，整大段被人用紙貼起來，演出時直接跳過。"
+    },
+    {
+      "type": "p",
+      "text": "我覺得第三派講的是反對它最好的理由。它比之前任何交響曲都長了一倍，長到內行人都累，不能全怪聽眾沒文化。可是我還是站在第一派那邊，理由不是聽眾不懂，是那些長度都有用處。第一樂章中段本來是把前面的主題拆開來翻玩的地方，貝多芬卻在這裡丟進一個從沒出現過的新旋律。送葬進行曲中間插了兩段，一段明亮，一段是幾個聲部輪流追著同一個旋律跑的賦格。伊士曼音樂院的頁面引了學者伯納姆的說法：光是這個第一樂章，就改變了古典時期最核心那套寫法的命運，更不用說交響曲本身。"
+    },
+    {
+      "type": "h",
+      "text": "被刮破的那一行"
+    },
+    {
+      "type": "p",
+      "text": "首演前將近一年，1804 年 5 月 18 日，拿破崙被法國元老院宣布為皇帝。拿破崙是法國大革命後掌權的將軍，在這之前他的頭銜是「第一執政」。"
+    },
+    {
+      "type": "p",
+      "text": "貝多芬當時的學生**里斯**（Ferdinand Ries）在 1838 年出版的回憶裡寫，貝多芬寫這首曲子時想的是當第一執政時的拿破崙，那時非常敬重他。里斯見過抄好的總譜擺在桌上，標題頁最上面寫著「波拿巴」，最下面是貝多芬自己的名字。"
+    },
+    {
+      "type": "p",
+      "text": "里斯說，稱帝的消息是他第一個告訴貝多芬的。貝多芬大怒，喊道：「原來他也不過是個普通人！現在他也要把所有人權踩在腳下，只顧滿足自己的野心；他要把自己擺得比所有人都高，成為暴君！」接著他走到桌前，抓住標題頁上端撕成兩半，丟在地上。第一頁重寫之後，這首交響曲才叫做《英雄》。"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.2,
+        0.42,
+        0.68,
+        0.15
+      ],
+      "position": "標題頁中段，Sinfonia grande 下面那一行",
+      "caption": "「intitolata」之後原本是「Bonaparte」，刮除的地方破了兩個洞。據 Beethoven-Haus，貝多芬後來又在洞旁加寫「為波拿巴而寫」。"
+    },
+    {
+      "type": "p",
+      "text": "實物只支持故事的一半。維也納音樂之友協會收藏的那份總譜抄本，標題頁上「題名波拿巴」那幾個字被刮得太用力，**紙上刮出一個洞**。可是貝多芬故居博物館說，他絕對沒有撕掉整張紙。後來他還在洞旁用鉛筆補了一行「為波拿巴而寫」。"
+    },
+    {
+      "type": "p",
+      "text": "更有意思的是日期。1804 年 8 月 26 日，也就是稱帝的消息之後三個月，貝多芬寫信給萊比錫的出版商：「這首交響曲其實題名叫《波拿巴》，除了其他常用的樂器，還特別加了 3 支必要的法國號。」博物館的說法是，貝多芬對拿破崙的看法一輩子反反覆覆，可是這首曲子已經賣給洛布科維茲親王，也就沒有題獻給拿破崙。"
+    },
+    {
+      "type": "p",
+      "text": "親王留下一張 1804 年 6 月 9 日的帳單，付的是樂師排練的酬勞。所以《英雄》第一次有紀錄的演出，是那年 5 月底或 6 月初在親王的維也納宅邸，樂團只有二十多人。"
+    },
+    {
+      "type": "p",
+      "text": "那位「偉人」究竟是誰，說法不只一種。布萊恩的文章裡引了指揮家托斯卡尼尼的話：「有人說是拿破崙，有人說是希特勒，有人說是墨索里尼。對我來說，它就只是有精神的快板。」我同意他。刮掉的是誰的名字，改變不了第一樂章那個突然冒出來的新旋律。"
+    },
+    {
+      "type": "h",
+      "text": "還沒有名字的時候"
+    },
+    {
+      "type": "p",
+      "text": "再往回，1802 年 10 月 6 日，貝多芬寫了一封給兩個弟弟的信，後來叫做海利根施塔特遺書。信裡寫他對耳朵越來越聾的絕望，甚至想過自殺。這封信他死後才被人發現。寫完這封信不久，他就開始寫這首交響曲。"
+    },
+    {
+      "type": "p",
+      "text": "同一年秋天，他在草稿本裡記下交響曲最早的草稿。終樂章的主題，來自他自己的芭蕾舞劇《普羅米修斯的造物》。"
+    },
+    {
+      "type": "p",
+      "text": "1803 年 10 月 22 日，里斯寫信給另一位出版商，說貝多芬剛把這首交響曲彈給他聽過。信裡記下了貝多芬自己的評語：這是他到那時為止，寫過最偉大的作品。"
+    },
+    {
+      "type": "facts",
+      "title": "作品資料",
+      "items": [
+        [
+          "名稱",
+          "降 E 大調第三號交響曲，作品 55，《英雄》（Sinfonia eroica）"
+        ],
+        [
+          "作曲",
+          "貝多芬，主要寫於 1803 年，1804 年初完成修改"
+        ],
+        [
+          "題獻",
+          "洛布科維茲親王（Fürst Lobkowitz）"
+        ],
+        [
+          "第一次演出",
+          "1804 年 5 月底或 6 月初，洛布科維茲親王的維也納宅邸（私人）"
+        ],
+        [
+          "第一次公開演出",
+          "1805 年 4 月 7 日，維也納河畔劇院，貝多芬指揮"
+        ],
+        [
+          "出版",
+          "1806 年 10 月，維也納，分譜"
+        ],
+        [
+          "樂章",
+          "一、快板（Allegro con brio）／二、送葬進行曲（Marcia funebre）／三、詼諧曲（Scherzo）／四、終曲（Finale）"
+        ],
+        [
+          "長度",
+          "約 50 分鐘"
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Symphony no. 3 (E-flat major) op. 55 (Sinfonia eroica)",
+      "publisher": "Beethoven-Haus Bonn",
+      "url": "https://www.beethoven.de/en/work/view/5529920004423680",
+      "note": "作品說明（署名 J.R.）：作曲時間、1804-06-09 帳單、標題頁的洞「沒有撕掉整張」、加寫 written for Bonaparte、1804 年 8 月致出版商、1809 年倫敦版標題、其他軼事的可疑處；2026-12-03 查閱"
+    },
+    {
+      "title": "Ludwig van Beethoven, Brief an Breitkopf & Härtel in Leipzig, Wien, 26. August 1804, Autograph",
+      "publisher": "Beethoven-Haus Bonn 數位檔案（HCB Br 63）",
+      "date": "1804-08-26",
+      "url": "https://www.beethoven.de/en/media/view/5561491067502592",
+      "note": "館方說明：開價 2000 弗羅林、三支法國號、希望出總譜；date 為信件日期"
+    },
+    {
+      "title": "Beethoven an Breitkopf & Härtel, 26. August 1804（書信全文）",
+      "publisher": "Beethoven-Haus Bonn／Henle 版書信全集 Nr. 188",
+      "url": "https://brieftext.beethoven.de/henle/letters/b0188.phtml",
+      "note": "「die Simphonie ist eigentlich betitelt Ponaparte」一段原文；2026-12-03 查閱"
+    },
+    {
+      "title": "Contemporaries",
+      "publisher": "Beethoven-Haus Bonn",
+      "url": "https://www.beethoven.de/en/g/zeitgenossen",
+      "note": "Ries 轉述的「Ist der auch nichts anders, wie ein gewöhnlicher Mensch!」原文與英譯，館方標 Attributed to，出處 Wegeler/Ries 2012 重印本 p. 78；該頁把時間寫成加冕之後，與 Ries 原文「稱帝」不同；2026-12-03 查閱"
+    },
+    {
+      "title": "Biographische Notizen über Ludwig van Beethoven（Kalischer 新版）",
+      "publisher": "Franz Gerhard Wegeler、Ferdinand Ries 著，Schuster & Loeffler（Internet Archive 掃描）",
+      "date": "1906",
+      "url": "https://archive.org/details/biographischenot00wege",
+      "note": "Ries 回憶：想的是第一執政時的拿破崙、標題頁只有 Buonaparte 與 Luigi van Beethoven、撕開標題頁、Lobkowitz 買下數年使用權；初版 1838 年"
+    },
+    {
+      "title": "The Life of Ludwig van Beethoven, vol. 2",
+      "publisher": "Alexander Wheelock Thayer 著，Henry Edward Krehbiel 英文版，The Beethoven Association（Internet Archive 掃描）",
+      "date": "1921",
+      "url": "https://archive.org/details/lifeofludwigvanb02thay",
+      "note": "pp. 42–44：1805 年 2 月評論、4 月 7 日 Clement 音樂會與節目單、Czerny 記得的「another kreutzer」、Der Freymüthige 三派聽眾的英譯、「一小時長」傳聞、出版時加註"
+    },
+    {
+      "title": "Beethoven: Symphonie Nr. 3 Es-Dur op. 55, Vorwort / Preface",
+      "publisher": "Bathia Churgin，Breitkopf & Härtel（PB 14613）",
+      "date": "2015",
+      "url": "https://www.breitkopf.com/assets/pdf/PB_14613_Vorw_d_e.pdf",
+      "note": "前言：1802 年秋草稿、Op. 35 與普羅米修斯主題、1803 年作曲時間、Ries 1803-10-22 信、抄本上刮出的洞、第一版標題與題獻、1804 年私人演出與 22 人樂團、1805 年 1 月半公開演出與 4 月 7 日公開演出、1807 年樂評；署 2015 年秋"
+    },
+    {
+      "title": "Beethoven: Symphonie Nr. 3 Es-Dur op. 55, Bemerkungen / Comments",
+      "publisher": "Bathia Churgin，Breitkopf & Härtel（PB 14613）",
+      "date": "2016-07-08",
+      "url": "https://www.breitkopf.com/assets/pdf/PB_14613_Bem_d_e.pdf",
+      "note": "來源說明：音樂之友協會 A 20 抄本（抄譜員 Gebauer、Dessauer 1827 年購得、1870-12-11 捐贈）、第一版 1806-10-29 預告與「più lunga delle solite」說明原文；date 為 PDF 建檔日"
+    },
+    {
+      "title": "Symphony No. 3 in E-flat, Op. 55 “Eroica” (1804)",
+      "publisher": "Eastman School of Music，Beethoven Symphony Basics",
+      "url": "https://esm.rochester.edu/beethoven/?p=20",
+      "note": "首演日期、配器三支法國號、親筆總譜不存、轉引 Lockwood 與 Burnham 對其地位的說法、白遼士談送葬進行曲、海頓與莫札特的交響曲數量、1821 年拿破崙死訊傳聞；2026-12-03 查閱"
+    },
+    {
+      "title": "'The greatest single step in the history of music': the masterpiece that tore up the classical rulebook",
+      "publisher": "Terry Blain，BBC Music Magazine（classical-music.com）",
+      "date": "2025-03-15",
+      "url": "https://www.classical-music.com/features/works/eroica",
+      "note": "原載 2015 年 12 月號；長度一倍、kreutzer 一句、未具名評論者的「greatest single step」、托斯卡尼尼的話、送葬進行曲影響馬勒與布拉姆斯"
+    },
+    {
+      "title": "September 2016",
+      "publisher": "BBC Music Magazine（classical-music.com）",
+      "url": "https://www.classical-music.com/magazine/issues/september-2016/",
+      "note": "當期介紹：請超過 150 位指揮選最偉大的交響曲；2026-12-03 查閱"
+    },
+    {
+      "title": "Greatest symphonies of all time: 20 immortal orchestral masterpieces",
+      "publisher": "BBC Music Magazine（classical-music.com）",
+      "url": "https://classical-music.com/features/works/20-greatest-symphonies-all-time",
+      "note": "榜單第一《英雄》、第二貝多芬第九、第三莫札特第 41 號與評語；頁面標示更新於 2026-09-17"
+    },
+    {
+      "title": "Moved By Kennedy's Death, The Boston Symphony Played On",
+      "publisher": "Theo Balcomb，NPR",
+      "date": "2013-11-21",
+      "url": "https://www.npr.org/2013/11/21/246328972/moved-by-kennedys-death-the-boston-symphony-played-on",
+      "note": "1963-11-22 波士頓交響樂團下午場：萊因斯朵夫宣布遇刺與改奏送葬進行曲的原話、Cabot 的話、WGBH 錄音"
+    },
+    {
+      "title": "Symphony No. 3 (Beethoven)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Symphony_No._3_(Beethoven)",
+      "note": "2016 年 151 位指揮的調查、演出長度約 50 分鐘、Der Freymüthige 1805-04-17 出處、送葬進行曲用於葬禮的列表、WoO 14 主題；2026-12-03 查閱"
+    },
+    {
+      "title": "Metamorphosen (Strauss)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Metamorphosen",
+      "note": "1945-04-12 完成、曲末引用送葬進行曲並寫 IN MEMORIAM!、1946-01-25 蘇黎世首演；2026-12-03 查閱"
+    },
+    {
+      "title": "Napoleon",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Napoleon",
+      "note": "第一執政任期、1804-05-18 元老院宣布為皇帝、1804-12-02 加冕；2026-12-03 查閱"
+    },
+    {
+      "title": "Heiligenstadt Testament",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Heiligenstadt_Testament",
+      "note": "1802-10-06 寫給兩個弟弟、耳聾與自殺念頭、1827 年死後才被發現；2026-12-03 查閱"
+    }
+  ]
+}
