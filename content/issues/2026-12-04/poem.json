@@ -1,0 +1,211 @@
+{
+  "column": "poem",
+  "date": "2026-12-04",
+  "title": "到了冬天，只剩不出聲的牆和喀喀響的風向旗",
+  "dek": "這十四行當年被當成瘋話，整組從詩集裡拿掉。一行一行讀下來，它其實清楚得很：夏天有的，冬天一樣一樣都沒了。",
+  "brief": "德國詩人賀德林的〈生命的一半〉只有十四行，1804 年夏末印出來，當時的書評說它古怪，後來的編者還當成精神病的產物拿掉。前一節是掛滿梨和玫瑰的湖岸，還有把頭浸進水裡的天鵝；後一節一說到冬天，這些全不見了。最後只剩人做的牆和風向旗，他問了話，沒有誰回答。",
+  "topic_key": "poem:hoelderlin-haelfte-des-lebens",
+  "form": "argument",
+  "voice": "reader",
+  "updated_at": "2026-12-04T01:57:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/H%C3%B6ckerschwan_gr%C3%BCndelnd.JPG/1280px-H%C3%B6ckerschwan_gr%C3%BCndelnd.JPG",
+    "width": 1280,
+    "height": 960,
+    "alt": "一隻白色天鵝浮在深藍色的水面上，頭和脖子整個沒進水裡，只看得到背上的羽毛和翹起的尾羽。傍晚的陽光從左邊照過來，把羽毛染成金色，水面上有牠晃動的倒影和一圈圈波紋。",
+    "caption": "一隻疣鼻天鵝把頭埋進水裡覓食，相機記下的時間是 2008 年 10 月 4 日傍晚。賀德林詩裡的天鵝也是這樣把頭浸進水裡，只是他說牠們是吻得醉了。",
+    "credit": "3268zauber，經 Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:H%C3%B6ckerschwan_gr%C3%BCndelnd.JPG",
+    "made": "2008"
+  },
+  "body": [
+    {
+      "type": "quote",
+      "text": "掛著黃色的梨子，\n開滿了野玫瑰，\n大地垂進湖裡，\n你們，可愛的天鵝，\n吻得醉了，\n把頭浸進\n神聖而清醒的水。\n\n我好苦，到了冬天，我上哪裡\n去找那些花，又上哪裡\n找陽光，\n和大地的影子？\n牆立在那裡，\n不出聲，冰冷，風裡\n風向旗喀喀作響。",
+      "original": "Mit gelben Birnen hänget\nUnd voll mit wilden Rosen\nDas Land in den See,\nIhr holden Schwäne,\nUnd trunken von Küssen\nTunkt ihr das Haupt\nIns heilignüchterne Wasser.\n\nWeh mir, wo nehm’ ich, wenn\nEs Winter ist, die Blumen, und wo\nDen Sonnenschein,\nUnd Schatten der Erde?\nDie Mauern stehn\nSprachlos und kalt, im Winde\nKlirren die Fahnen.",
+      "cite": "賀德林（Friedrich Hölderlin），〈生命的一半〉（Hälfte des Lebens）；原文依初刊本《1805 年袖珍曆書：獻給愛與友誼》（Taschenbuch für das Jahr 1805. Der Liebe und Freundschaft gewidmet），法蘭克福 Friedrich Wilmans 出版，1804 年 8 月底問世，第 85 頁。本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "社長，今天讀的是**賀德林**的〈生命的一半〉。賀德林是德國詩人，和哲學家黑格爾同一年生，讀神學院時兩個人住同一間寢室。1803 年 12 月，法蘭克福的出版商 **Friedrich Wilmans** 寫信跟他邀稿，他那時住在紐爾廷根的母親家，當月就回信，說他正在替對方的年刊整理幾首「夜歌」。他一共寄了九首，這首排第 7，1804 年 8 月底印出來。它只有十四行，有一位文學學者說，這大概是德語抒情詩裡被詮釋得最密集的十四行。挑這幾天讀它，是因為詩的後半問的就是「到了冬天」怎麼辦。"
+    },
+    {
+      "type": "facts",
+      "title": "這首詩",
+      "items": [
+        [
+          "作者",
+          "弗里德里希・賀德林（Friedrich Hölderlin，1770–1843），德國詩人，生於符騰堡公國的勞芬（Lauffen am Neckar），卒於杜賓根"
+        ],
+        [
+          "詩題",
+          "〈生命的一半〉（Hälfte des Lebens）"
+        ],
+        [
+          "整理與寄出",
+          "1803 年 12 月他在紐爾廷根（Nürtingen）母親家整理這組詩，當月或稍後寄給出版商 Wilmans；確切寫作時間不明"
+        ],
+        [
+          "首次刊出",
+          "1804 年 8 月底，《1805 年袖珍曆書》第 85 頁，九首詩裡的第 7 首"
+        ],
+        [
+          "形式",
+          "抒情短詩，兩節，各七行"
+        ],
+        [
+          "原文從哪來",
+          "照第一次印出來的那一頁抄下來，再拿網路上的德文抄本對過一遍"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "這首詩一出來運氣就不好。當時的書評多半在笑它，有一則說這些是「賀德林那些晦暗而極其古怪的詩」。1826 年，**Schwab** 和 **Uhland** 兩位編者替他編第一本詩集，把這組夜歌整組拿掉，理由是他們認為那是他精神病的產物。這首詩要等到 1846 年的全集才又被收進去。他後來也真的進了診所。1806 年 9 月他被強行送進杜賓根的大學診所，隔年出院後，一位木匠收留他，讓他住在內卡河邊一座舊城牆塔樓的房間，他在那裡住了大約 36 年，活到 73 歲。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "document",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/H%C3%A4lfte_des_Lebens.jpg/500px-H%C3%A4lfte_des_Lebens.jpg",
+      "width": 500,
+      "height": 747,
+      "alt": "一頁泛黃舊書的黑白掃描，用德文尖角體印刷。頁首是頁碼 85，下面一個大大的「7.」，接著是詩題 Hälfte des Lebens 和兩節各七行的詩。一道短線之後是「8.」和下一首詩的題目 Lebensalter，頁底只露出那首詩的頭兩行。",
+      "caption": "〈生命的一半〉第一次印出來的樣子：《1805 年袖珍曆書》第 85 頁，這本書在 1804 年 8 月底出版。詩題上的「7」是它在賀德林這組九首詩裡的序號，下面接著第 8 首〈生命的年歲〉。",
+      "credit": "Friedrich Wilmans 出版（法蘭克福），掃描經 hoelderlin.de 與 Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:H%C3%A4lfte_des_Lebens.jpg",
+      "made": "1804"
+    },
+    {
+      "type": "p",
+      "text": "這首詩印出來時他三十四歲，後來又在塔樓裡過了三十多年，題目偏偏叫「生命的一半」。兩件事擺在一起，很容易讀成他預言了自己的下半生。我不這樣讀，那是我們知道了後來的事，才把它讀進去的。我也不同意當年那兩位編者。你把這十四行一行一行看下來，每一樣東西都指得出在哪裡，誰在說話也看得清楚。",
+      "tag": "詮釋"
+    },
+    {
+      "type": "h",
+      "text": "垂進湖裡的大地"
+    },
+    {
+      "type": "p",
+      "text": "前三行是一片風景：「掛著黃色的梨子，開滿了野玫瑰，大地垂進湖裡」，最後這句照研究這首詩的學者 **Karl Eibl** 的讀法，是岸在湖裡的倒影。梨已經黃了，野玫瑰還開滿著，是夏天快過完的樣子。岸當然不會真的垂到水裡去，Eibl 接受另一位學者的看法：這說的是岸上的梨樹和玫瑰倒映在湖面上，詩人把倒影寫得像真的東西一樣。你照這樣再讀一次那三行，湖面上就是一整片倒過來的梨樹和花。"
+    },
+    {
+      "type": "h",
+      "text": "有人對著天鵝開口"
+    },
+    {
+      "type": "p",
+      "text": "第 4 行忽然換了一個樣子：「你們，可愛的天鵝」。Eibl 指出，前三行的風景是自己擺在那裡的，到這一行才冒出一個在看、在說話的人。他對著天鵝講話，可是還沒說到自己。接下來是「吻得醉了，把頭浸進神聖而清醒的水」。照 Eibl 的讀法，天鵝吻的是自己在水裡的倒影，吻醉了，才把頭浸下去，所以醉的是天鵝，清醒的是牠們把頭浸進去的那片水。"
+    },
+    {
+      "type": "p",
+      "text": "讀到「吻」，人很自然會把牠們想成一對戀愛中的天鵝。Eibl 提醒，詩裡從頭到尾沒說天鵝是一對，那是讀的人自己補上去的。這一點我同意他。詩裡只有「你們」，沒說是兩隻；照倒影的讀法，牠們吻的對象也是水裡的自己。"
+    },
+    {
+      "type": "h",
+      "text": "冬天只是一句話"
+    },
+    {
+      "type": "p",
+      "text": "第二節一開口就是「我好苦」。Eibl 指出，這是那個說話的人第一次說到自己，而且一說就是一個問句：到了冬天，我上哪裡去找那些花，又上哪裡找陽光，和大地的影子？第一節他還在對天鵝說話，到這裡轉回來講他自己。你注意他說的是「到了冬天」。Eibl 說，這一節的冬天只是被說出來：除了一句「冰冷」，冰、雪這些冬天的東西一樣都沒寫出來。"
+    },
+    {
+      "type": "p",
+      "text": "他要找的那三樣，你回頭對著第一節看。花，第一節裡開得滿滿的。我覺得「大地的影子」也在第一節，就是垂進湖裡的那片倒影。到了第二節，Eibl 說，花不在，陽光不在，連影子都不在。"
+    },
+    {
+      "type": "h",
+      "text": "牆和風向旗"
+    },
+    {
+      "type": "p",
+      "text": "最後三行是「牆立在那裡，不出聲，冰冷，風裡風向旗喀喀作響」。**風向旗**是裝在屋頂上、跟著風轉、指出風往哪裡吹的金屬小旗，Eibl 說學界都同意這裡指的是它，不是一般的旗子。Eibl 還指出，第二節裡真的在場的東西只有兩樣，就是牆和風向旗，而且兩樣都是人做的。梨樹、玫瑰、天鵝、湖水都是自己長在那裡的；到了這裡，只剩人蓋的牆和人裝上去的鐵片。"
+    },
+    {
+      "type": "p",
+      "text": "Eibl 也指出，最後三行是在回應最前三行。開頭是掛滿梨和玫瑰、垂進湖裡的大地，結尾是牆和風，開頭滿，結尾空。我自己還多看到一個動作：開頭的大地是往下垂、彎進水裡的，結尾的牆是直直站著的。"
+    },
+    {
+      "type": "p",
+      "text": "所以最後一行「風向旗喀喀作響」，是整個第二節唯一的聲音。他問了上哪裡去找，牆不出聲，風向旗會響，可是它只會跟著風轉，不會回答他。第一節他對天鵝說話，天鵝也沒有回他，只管把頭浸進水裡。到了第二節他問出口，回他的就只剩一片鐵在風裡喀喀地響。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "File:Hälfte des Lebens.jpg",
+      "publisher": "Wikimedia Commons（掃描取自 hoelderlin.de）",
+      "date": "1804",
+      "url": "https://commons.wikimedia.org/wiki/File:H%C3%A4lfte_des_Lebens.jpg",
+      "note": "原文依據：《Taschenbuch für das Jahr 1805. Der Liebe und Freundschaft gewidmet》第 85 頁初刊本掃描，詩題前序號 7，下接 8. Lebensalter。第 8 行依掃描作 nehm’ ich（有省略號）。中譯為本報自譯。正文圖 f1 即此檔，授權 PD-old-100-1923。2026-12-04 查閱。"
+    },
+    {
+      "title": "Hälfte des Lebens",
+      "publisher": "Wikisource（德文）",
+      "url": "https://de.wikisource.org/wiki/H%C3%A4lfte_des_Lebens",
+      "note": "初刊本（Taschenbuch für das Jahr 1805，Seite 85，Frankfurt am Mayn: Friedrich Wilmans）的轉錄，對照用；與掃描的唯一出入是第 8 行 nehm ich 少了省略號。2026-12-04 查閱。"
+    },
+    {
+      "title": "Wilmans Taschenbuch 1805, S. 84/85",
+      "publisher": "hoelderlin.de",
+      "url": "https://www.hoelderlin.de/quellen-druck/d-27-09.html",
+      "note": "第 84–85 頁跨頁掃描；書名頁著錄：Taschenbuch für das Jahr 1805. Der Liebe und Freundschaft gewidmet. Frankfurt am Mayn, bei Friedrich Wilmans。2026-12-04 查閱。"
+    },
+    {
+      "title": "Hälfte des Lebens",
+      "publisher": "Wikipedia（德文）",
+      "url": "https://de.wikipedia.org/wiki/H%C3%A4lfte_des_Lebens",
+      "note": "1803 年底／1804 年初自紐爾廷根寄給 Wilmans 的九首「夜歌」之一，1804 年 8 月底刊於《Taschenbuch für das Jahr 1805》；Schwab 與 Uhland 1826 年編第一本賀德林詩集時略去「夜歌」，認為是精神病的產物，1846 年全集才收；Rüdiger Görner（2016，《Hölderlin und die Folgen》第 112 頁，本報轉引）稱它為「德語抒情詩裡大概被詮釋得最密集的十四行」。2026-12-04 查閱。"
+    },
+    {
+      "title": "Nachtgesänge",
+      "publisher": "Wikipedia（德文）",
+      "url": "https://de.wikipedia.org/wiki/Nachtges%C3%A4nge",
+      "note": "九首詩的順序（〈生命的一半〉第 7、〈生命的年歲〉第 8）；1803 年 12 月 Wilmans 邀稿，賀德林當月從紐爾廷根回信：「Ich bin eben an der Durchsicht einiger Nachtgesänge für Ihren Almanach.」印出時題為「Gedichte. Von Fr. Hölderlin.」；當時書評多半嘲諷，一則稱「den dunkeln und höchst sonderbaren Gedichten von Hölderlin」。2026-12-04 查閱。"
+    },
+    {
+      "title": "Der Blick hinter den Spiegel. Sinnbild und gedankliche Bewegung in Hölderlins „Hälfte des Lebens“",
+      "publisher": "Karl Eibl，Goethezeitportal（初刊 Jahrbuch der deutschen Schillergesellschaft 27, 1983, S. 222–235）",
+      "date": "2004-02-20",
+      "url": "https://publikationen.ub.uni-frankfurt.de/opus4/files/9805/haelfte_eibl.pdf",
+      "note": "讀全文。用到：第一節前三行是一片景、第四行起有一個「我」在說話；第二節「冬天」只被說出來，沒有冰雪，花、陽光、連影子都不在；牆和 Fahnen 是第二節裡唯一在場的東西，而且都是人造的；「把 Fahnen 讀成風向旗（Wetterfahnen）是學界共識」（注 12）；Maloney 的讀法：大地「垂進湖裡」是岸在水中的倒影，天鵝吻的是自己的倒影（Eibl 採此說）；最後三行回應最前三行。2026-12-04 查閱。"
+    },
+    {
+      "title": "Friedrich Hölderlin",
+      "publisher": "Wikipedia（英文）",
+      "url": "https://en.wikipedia.org/wiki/Friedrich_H%C3%B6lderlin",
+      "note": "1770-03-20 生於勞芬；在杜賓根神學院與黑格爾、謝林為友；在法蘭克福當家庭教師時愛上僱主、銀行家 Jakob Gontard 的妻子 Susette；事發後被辭退；1802 年在波爾多任職後步行經巴黎回鄉，身心俱疲；1806-09-11 送進杜賓根 Autenrieth 的診所；之後由木匠 Ernst Zimmer 收留，住在舊城牆塔樓，1807 年起直到 1843 年去世，享年 73；「生前少有人知、少有人懂」，1913 年起被公認為最偉大的德語詩人之一。卒年 1843，至 2026 年已 183 年，可整首刊。2026-12-04 查閱。"
+    },
+    {
+      "title": "Friedrich Hölderlin",
+      "publisher": "Wikipedia（德文）",
+      "url": "https://de.wikipedia.org/wiki/Friedrich_H%C3%B6lderlin",
+      "note": "生 1770-03-20 勞芬，卒 1843-06-07 杜賓根；1807-05-03 出院住進木匠 Zimmer 家，在內卡河上方的塔樓房間住到去世，約 36 年；生前只出版了部分詩作。英文版說 1802 年底才回到紐爾廷根，德文版說 1802 年 6 月底到斯圖加特、1803 年回母親家，兩者不一，正文不寫回鄉月份。2026-12-04 查閱。"
+    },
+    {
+      "title": "Susette Gontard",
+      "publisher": "Wikipedia（德文）",
+      "url": "https://de.wikipedia.org/wiki/Susette_Gontard",
+      "note": "1796 年 1 月賀德林到 Gontard 家當家庭教師，1798 年 9 月與丈夫衝突後離開，搬到洪堡；兩人通信並私下見面至少到 1800 年 5 月；她在詩與小說《許佩里翁》裡名叫「狄奧提瑪」；1802-06-22 卒於法蘭克福。死因德文版寫德國麻疹、英文版寫流感，正文不寫死因。2026-12-04 查閱。"
+    },
+    {
+      "title": "Georg Wilhelm Friedrich Hegel",
+      "publisher": "Wikipedia（英文）",
+      "url": "https://en.wikipedia.org/wiki/Georg_Wilhelm_Friedrich_Hegel",
+      "note": "1770-08-27 生於斯圖加特；在杜賓根神學院和賀德林、謝林同寢室。2026-12-04 查閱。"
+    },
+    {
+      "title": "File:Höckerschwan gründelnd.JPG",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:H%C3%B6ckerschwan_gr%C3%BCndelnd.JPG",
+      "note": "頭圖：3268zauber 攝，描述「gründelnder Höckerschwan in der Abendsonne」；EXIF 拍攝時間 2008-10-04 18:19；GFDL／CC BY-SA 3.0。2026-12-04 查閱。"
+    }
+  ]
+}
