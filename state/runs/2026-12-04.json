@@ -26,6 +26,11 @@
     ],
     "note": "精簡：concept、football；football 非比賽夜（馬競 12/3 補報，前一期為備稿）；未接第 1 班缺稿"
   },
+  "4": {
+    "finished_at": "2026-12-04T05:32:29+08:00",
+    "missing": [],
+    "note": "精簡：news、obituary（Alain Lombard）；巴薩晨報核對無新消息、next 正確，未更新；fm-watch、cosmere-watch 查核靜默；快訊實測可用 aljazeera/france24/news.un.org/news.pts.org.tw/cna.com.tw/focustaiwan.tw，不可用 cna rss 與 focustaiwan rss（404）；快訊正文 918 字高於建議 700（WARN）"
+  },
   "column": {
     "finished_at": "2026-12-03T22:50:32+08:00",
     "missing": [
