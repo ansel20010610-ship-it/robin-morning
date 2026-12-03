@@ -1,0 +1,477 @@
+{
+  "column": "football",
+  "date": "2026-12-04",
+  "title": "贏了馬競，亞馬爾卻缺到年底",
+  "dek": "巴薩 2 比 1 馬競，領先皇馬 6 分。賽後弗利克說亞馬爾只是預防性換下，隔天官方確認是大腿後側輕傷。",
+  "brief": "巴薩 12 月 2 日在諾坎普 2 比 1 贏馬競，聯賽領先皇馬 6 分。亞馬爾進球後傷退，12 月 3 日官方確認右大腿後側輕傷，耶誕假期後才回訓，對塞爾塔和曼城都不能上。下一場是台灣時間 12 月 6 日（週日）凌晨 4 點，主場對塞爾塔。",
+  "topic_key": "football:2026-12-04",
+  "form": "qa",
+  "voice": "fan",
+  "updated_at": "2026-12-04T02:47:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "next": {
+    "opponent": "塞爾塔",
+    "competition": "西甲",
+    "kickoff": "2026-12-06T04:00+08:00",
+    "venue": "諾坎普",
+    "home": true
+  },
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Lamine_Yamal_France_v_Spain_7.24.26-187.jpg/1280px-Lamine_Yamal_France_v_Spain_7.24.26-187.jpg",
+    "width": 1280,
+    "height": 853,
+    "alt": "球場邊線旁，一名穿白色 19 號球衣、酒紅短褲的球員身體騰空，雙腿張開，用右腳腳背停下一顆飛來的足球，背後是藍色廣告板和穿粉紅背心的人。",
+    "caption": "亞馬爾（19 號），Bryan Berlin 攝於 2026 年 7 月世界盃法國對西班牙。他 12 月 2 日對馬競進球後傷退。資料照片，非當日比賽畫面。",
+    "credit": "Bryan Berlin／WikiPortraits／Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lamine_Yamal_France_v_Spain_7.24.26-187.jpg",
+    "made": "2026"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長早。今早最要緊的事是亞馬爾。12 月 3 日，巴薩官網公布檢查結果：他是**右大腿後側輕傷**，預期耶誕假期後才回球隊訓練。"
+    },
+    {
+      "type": "p",
+      "text": "亞馬爾 19 歲，是巴薩的右邊鋒，也是球隊進攻最大的發動機。他是在西班牙時間 12 月 2 日晚上（台灣 12 月 3 日凌晨）對馬競那場傷退的，那場巴薩在諾坎普 2 比 1 贏球，他自己進了一球。"
+    },
+    {
+      "type": "p",
+      "text": "缺幾場，官網沒列。ESPN 的說法是：12 月 5 日的塞爾塔、12 月 8 日歐冠對曼城、之後的馬拉加和皇家社會，還有年底前的國王盃 32 強，他都不在。ESPN 還寫，他一月初西班牙人德比之前回到訓練。官方這邊只說到耶誕假期後回訓，哪一天沒有講。"
+    },
+    {
+      "type": "h",
+      "text": "這場球怎麼贏的？"
+    },
+    {
+      "type": "p",
+      "text": "先說這場球為什麼在 12 月 2 日踢。它原本排在二月，巴薩十二月要打聯賽、歐冠、國王盃三條線，所以提前。巴薩 24 天前才作客贏過馬競，這次主場再贏，ESPN 的說法是 24 天內兩勝馬競。"
+    },
+    {
+      "type": "p",
+      "text": "上半場 27 分鐘，巴薩拿到點球。（巴薩官網戰報寫 25 分鐘，ESPN 和 Goal 寫 27 分鐘，兩邊差了 2 分鐘。）起因是亞馬爾從右路切進禁區，過了馬競的 Hancko，又穿了格里馬爾多的襠，被科克在禁區裡放倒。拉菲尼亞主罰，左腳射進左下角，1 比 0。"
+    },
+    {
+      "type": "p",
+      "text": "下半場 50 分鐘，反擊。歐爾莫傳球，亞馬爾在禁區中央左腳射進左下角，2 比 0。這個分鐘數是 ESPN 和 Goal 的紀錄，巴薩官網戰報只寫「下半場」。"
+    },
+    {
+      "type": "p",
+      "text": "62 分鐘亞馬爾傷退，阿德耶米上場。88 分鐘馬競的大衛在禁區左側右腳射進左上角，朱利安・阿爾瓦雷斯助攻，2 比 1。ESPN 寫球彈到橫梁下緣才入網。補時有六、七分鐘（官網寫六分鐘，ESPN 紀錄是 90+7），最後十分鐘霍安・加西亞兩次撲救，擋下阿爾瑙・奧爾蒂斯和卡多索。"
+    },
+    {
+      "type": "p",
+      "text": "數據：控球 56.9% 對 43.1%，射門 13 對 10，射正 7 對 5。馬競門將奧布拉克撲了 5 球，他 63 分鐘連著撲出拉菲尼亞和戈登的射門。馬競也有機會：上半場結束前勒諾曼頭球打中橫梁，後段替補的阿爾瑙・奧爾蒂斯打中門柱。這場巴薩先發沒有德容，他有傷；費爾明則是停賽。"
+    },
+    {
+      "type": "p",
+      "text": "西蒙尼賽後對 DAZN 說的話，我覺得值得抄下來。他說馬競踢了一場很棒的比賽，「我們又一次跟一支比我們強的巴薩競爭」。他還說：「如果亞馬爾能來替我們踢一陣子，看看會發生什麼，那會很好。」又說：「梅西、C 羅、姆巴佩，這些球員我們請不來。這是現實。看起來我們很接近，但其實沒有那麼接近，我們比想像中更遠。」（ESPN 引述。西蒙尼帶馬競近 15 年，拿過兩次聯賽冠軍。）"
+    },
+    {
+      "type": "p",
+      "text": "佩德里賽後對 DAZN 說：「Lamine is a game-changer, and his work ethic inspires the rest of the team.」意思是亞馬爾能改變比賽，他的投入也帶著其他人跑。（Goal 引述。）"
+    },
+    {
+      "type": "h",
+      "text": "亞馬爾到底傷得怎樣？"
+    },
+    {
+      "type": "p",
+      "text": "弗利克賽後說了兩個版本，要分開看，我一個一個講。"
+    },
+    {
+      "type": "p",
+      "text": "ESPN 引的原話是：「It was more [muscle] fatigue, so a precautionary change. I think it was the right decision to substitute him. He felt something, it's not big, but we have to wait until tomorrow.」大意是比較像肌肉疲勞，所以是預防性換人，他覺得有點不舒服，不嚴重，要等明天再看。（方括號是 ESPN 補的。）"
+    },
+    {
+      "type": "p",
+      "text": "巴薩官網放的是另一組措辭：「He felt something, but it's nothing serious.」「We'll assess him tomorrow after some tests.」就是他有點不舒服，沒有大礙，明天做完檢查再評估。"
+    },
+    {
+      "type": "p",
+      "text": "另外 Goal 引弗利克說：「He's tired, it's not an injury.」這句只有 Goal 一家有，ESPN 和官網都沒有。西班牙媒體 AS（Goal 轉引）賽後也報他沒有傷、只是肌肉疲勞。這兩種說法被隔天的官方結果推翻了：12 月 3 日（週四）在訓練場做完測試，確認右大腿後側輕傷。"
+    },
+    {
+      "type": "p",
+      "text": "官方說「輕傷」，所以我不往重了寫，也不替他排日期。可以確定的是：年底前他不會出賽。"
+    },
+    {
+      "type": "p",
+      "text": "弗利克賽後講亞馬爾的話，一樣只引 ESPN 這一份：「Lamine is amazing. He's an unbelievable player.」他又說：「有時候我看他，會想要他在某些情況多給一點。他也還有空間做這件事，百分之百。他拿球做的事不可思議。今天又是，兩個進球都有他。」（ESPN 引述，中文是我自譯。）"
+    },
+    {
+      "type": "h",
+      "text": "孔德和德容呢？"
+    },
+    {
+      "type": "p",
+      "text": "孔德第 86 分鐘被坎塞洛換下。官網沒寫原因。ESPN 的逐字紀錄寫是因為傷；Goal 引 AS 說可能是大腿後側，要幾天才知道多嚴重。官方沒公布，所以我只能說：**被換下，原因不明**。下一次官方消息要等弗利克 12 月 4 日（週五）13:00（西班牙時間，台灣晚上 8 點）的賽前記者會。"
+    },
+    {
+      "type": "p",
+      "text": "那場是他的巴薩第 200 場，也是巴薩史上出賽最多的法國球員，超過阿比達（193 場）、登貝萊（185 場）和倫格萊（160 場）。他在巴薩拿過 7 座冠軍。"
+    },
+    {
+      "type": "p",
+      "text": "德容是 12 月 2 日報的左小腿傷，12 月 3 日到 4 日官網沒有新公告。費爾明停賽兩場，第二場已經服滿，照推算可以出賽對塞爾塔，不過這是推算，不是官方說的。貝爾納爾，弗利克 12 月 1 日在官網說「下週末」可以出賽，原話沒寫日期。"
+    },
+    {
+      "type": "h",
+      "text": "領先皇馬 6 分，數字上怎麼看？"
+    },
+    {
+      "type": "p",
+      "text": "巴薩 15 場 **14 勝 0 和 1 負**，進 58 球、失 17 球，42 分。皇馬 36 分，同一晚 4 比 0 贏了皇家社會；馬競 34 分。所以領先皇馬 6 分，領先馬競 8 分。"
+    },
+    {
+      "type": "table",
+      "title": "西甲積分榜前五名",
+      "head": [
+        "名次",
+        "球隊",
+        "場數",
+        "勝／和／負",
+        "進／失球",
+        "積分"
+      ],
+      "rows": [
+        [
+          "1",
+          "巴薩",
+          "15",
+          "14／0／1",
+          "58／17",
+          "42"
+        ],
+        [
+          "2",
+          "皇家馬德里",
+          "15",
+          "12／0／3",
+          "38／13",
+          "36"
+        ],
+        [
+          "3",
+          "馬德里競技",
+          "15",
+          "11／1／3",
+          "30／14",
+          "34"
+        ],
+        [
+          "4",
+          "皇家貝蒂斯",
+          "14",
+          "8／3／3",
+          "21／17",
+          "27"
+        ],
+        [
+          "5",
+          "塞維亞",
+          "14",
+          "6／4／4",
+          "22／22",
+          "22"
+        ]
+      ],
+      "caption": "拉利加官網與 ESPN 積分榜一致，12 月 4 日台灣凌晨讀取。巴薩領先皇馬 6 分、馬競 8 分；皇家社會同為 22 分（15 場）。"
+    },
+    {
+      "type": "p",
+      "text": "官網整理了幾個紀錄。前 15 輪 14 勝，追平 2012/13 年維拉諾瓦執教那季，是俱樂部史上第二次。前 15 輪進 58 球，是俱樂部這個階段進球最多，之前是 1950/51 年的 53 球、2012/13 年的 50 球。弗利克執教以來，聯賽連續 **50 場沒有和局**，上一次和局是 2025 年 8 月 31 日對 Rayo 1 比 1，之後 43 勝 7 負。官網寫，再一場就追平維拉（Aston Villa）1890 到 1892 年的 51 場不和局紀錄。"
+    },
+    {
+      "type": "p",
+      "text": "亞馬爾和拉菲尼亞這一對，官網算過：兩人在五大聯賽全部賽事共 56 次進球貢獻。亞馬爾 30 次（15 球 15 助攻），這場是他今季第 12 個聯賽進球；拉菲尼亞 26 次（23 球 3 助攻），聯賽 19 球，是聯賽最佳射手。"
+    },
+    {
+      "type": "h",
+      "text": "一月要買人，錢夠嗎？"
+    },
+    {
+      "type": "p",
+      "text": "先講官方的：本期查過，巴薩官網在 12 月 1 日到 3 日沒有任何轉會或合約公告。女足也沒有新消息。"
+    },
+    {
+      "type": "p",
+      "text": "以下是 ESPN 一月轉會窗預覽裡寫巴薩的部分，是記者報導，不是官方。巴薩在拉利加 5.82 億歐元的薪資上限（每隊每季能花的球員薪資）裡，只剩約 400 萬歐元空間，連新簽球員的薪水都算進去。巴薩需要中衛和邊後衛，但「不會為補而補」。舒爾克貝克、巴斯托尼、格瓦迪奧爾這三個名字，高層有人欣賞，但目前都不被視為一月能談成，原因是財務，也因為內部沒有共識。",
+      "tag": "傳聞"
+    },
+    {
+      "type": "p",
+      "text": "ESPN 還寫了幾件事：巴爾德在弗利克手下已經掉到後面，巴薩會聽報價，賣掉他可以增加一月預算；唯一合約明年夏天到期的是什琴斯尼，不太可能續約；拉菲尼亞、埃斯帕特已經簽新約，貝爾納爾會是下一個。轉會窗 1 月 1 日開。要買人，就得先賣人。"
+    },
+    {
+      "type": "news",
+      "title": "歐洲足壇速覽",
+      "items": [
+        {
+          "headline": "穆里尼奧：貝林厄姆「今天在坐牢」，皇馬 4 比 0 大勝",
+          "summary": "皇馬 12 月 2 日作客皇家社會 4 比 0，進球的是卡馬溫加 51 分鐘、呂迪格 65 分鐘、居勒爾 71 分鐘、維尼修斯 76 分鐘。貝林厄姆因為上週末對阿拉維斯吃了第二張黃牌停賽，皇馬上訴被駁回。穆里尼奧賽後說：「Jude was in prison today, and he wasn't guilty.」",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50666437/mourinho-real-madrid-win-bellingham",
+          "when": "12 月 2 日（週三）",
+          "place": "ES"
+        },
+        {
+          "headline": "曼聯 1 比 2 輸紐卡索，波切蒂諾創下 105 年來最差開局",
+          "summary": "12 月 2 日曼聯作客輸給紐卡索，哈維・巴恩斯進兩球，曼聯由肖追回一球。新任教練波切蒂諾上任後聯賽前三場全輸，ESPN 說這是曼聯 1921 年以來第一次。曼聯 13 場只贏 1 場，排第 19；下一場 12 月 5 日（週六）主場對考文垂。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50668339/mauricio-pochettino-man-united-transfers-january-newcastle",
+          "when": "12 月 2 日（週三）",
+          "place": "GB"
+        },
+        {
+          "headline": "消息人士：Pro Ref 承認約克雷斯手球那一次，VAR 該請主裁去看螢幕",
+          "summary": "ESPN 引消息人士說，裁判組織 Pro Ref 承認，上週日阿森納對曼城 2 比 2，補時第 6 分鐘約克雷斯手球那一次，VAR 應該請主裁到場邊看。這不是公開道歉，雙方也同意回覆內容不公開。阿森納 12 月 2 日作客布倫特福德 1 比 1，Ouattara 第 88 分鐘進球扳平，阿森納 30 分，領先曼城 26 分、利物浦 25 分。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50673497/pro-ref-var-viktor-gyokeres-handball-man-city",
+          "when": "12 月 3 日（週四）",
+          "place": "GB"
+        },
+        {
+          "headline": "切爾西補時兩球，2 比 1 贏水晶宮",
+          "summary": "切爾西 12 月 2 日對水晶宮，補時第 4 分鐘和第 6 分鐘，柯爾威爾與埃斯特旺各進一球，2 比 1 贏球。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50668758/chelsea-crystal-palace-xabi-alonso",
+          "when": "12 月 2 日（週三）",
+          "place": "GB"
+        },
+        {
+          "headline": "利物浦補時才進球，2 比 1 贏桑德蘭",
+          "summary": "利物浦 12 月 2 日 2 比 1 贏桑德蘭，巴爾科拉第 95 分鐘進球，是他的英超首球。利物浦 25 分排第 3。切爾西和利物浦 12 月 5 日（週六）在史丹佛橋對上。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50668403/bradley-barcola-andoni-iraola-liverpool-sunderland",
+          "when": "12 月 2 日（週三）",
+          "place": "GB"
+        },
+        {
+          "headline": "恩德里克向皇馬表達一月想走，傳聞米蘭領先",
+          "summary": "ESPN 引消息人士說，20 歲的巴西前鋒恩德里克已經告訴皇馬，他一月想離開。他今季 8 場只踢了 159 分鐘。Gazzetta dello Sport 報導、ESPN 證實 AC 米蘭領先，米蘭想外租，皇馬要求買回條款。這是消息人士的說法，不是官方，穆里尼奧說他的未來在伯納烏。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50676189/endrick-real-madrid-winter-transfer-window-brazil",
+          "when": "12 月 3 日（週四）",
+          "place": "ES"
+        },
+        {
+          "headline": "弗拉門戈中場若日尼奧藥檢驗出利尿劑，最高可能禁賽 4 年",
+          "summary": "若日尼奧是弗拉門戈（巴西球隊）的中場，義大利國手，以前待過切爾西和阿森納。ESPN 引消息人士說，他在 10 月解放者盃準決賽前的採樣驗出利尿劑，B 瓶結果相同，聽證下週在巴拉圭的南美足協總部開始。弗拉門戈說是微量、沒有意圖。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50669493/jorginho-four-year-ban-failed-drug-test",
+          "when": "12 月 3 日（週四）",
+          "place": "BR"
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "接下來：週日凌晨對塞爾塔"
+    },
+    {
+      "type": "p",
+      "text": "下一場是西甲對塞爾塔，西班牙時間 12 月 5 日（週六）21:00，**台灣時間 12 月 6 日（週日）凌晨 4 點**，在諾坎普。塞爾塔是西班牙西北加利西亞的球隊，14 場 13 分，ESPN 排第 15。拉利加官網頁面註明賽程可能調整。"
+    },
+    {
+      "type": "p",
+      "text": "這場亞馬爾確定缺，德容官網沒新資訊，孔德要看 12 月 4 日的記者會。再往後，12 月 8 日（週二）西班牙時間 21:00（台灣 12 月 9 日凌晨 4 點）是歐冠聯賽階段第 6 輪，主場對曼城。曼城 12 月 2 日主場 2 比 0 贏利茲，上週日 2 比 2 平阿森納。12 月 4 日（週五）西班牙時間 11:00（台灣下午 6 點）開放訓練。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FC Barcelona 賽程",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-04",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/schedule",
+      "note": "頁面註明 all times in peninsular Spain time：12 月 5 日 21:00 西甲對塞爾塔（Spotify Camp Nou）、12 月 8 日 21:00 歐冠對曼城；12 月 3 日 18:00 到 4 日 07:00 台灣時間之間無賽程；台灣時間為換算；12 月 4 日台灣凌晨讀取"
+    },
+    {
+      "title": "LaLiga EA Sports 第 23 輪賽程",
+      "publisher": "LaLiga",
+      "date": "2026-12-02",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-23",
+      "note": "巴薩 2–1 馬競（12 月 2 日 20:30，頁面時區為 UTC）、皇家社會 0–4 皇馬；頁面無進球者；12 月 4 日台灣凌晨讀取"
+    },
+    {
+      "title": "LaLiga EA Sports 第 15 輪賽程",
+      "publisher": "LaLiga",
+      "date": "2026-12-04",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-15",
+      "note": "巴薩對塞爾塔 12 月 5 日 20:00（頁面未標時區，與官網 21:00 CET 換算相符）；頁面註明賽程可能調整；12 月 4 日台灣凌晨讀取"
+    },
+    {
+      "title": "LaLiga EA Sports 積分榜",
+      "publisher": "LaLiga",
+      "date": "2026-12-04",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/standing",
+      "note": "巴薩 42、皇馬 36、馬競 34 及各隊勝負、進失球；頁面無日期，12 月 4 日台灣凌晨讀取"
+    },
+    {
+      "title": "ESPN 西甲積分榜（API）",
+      "publisher": "ESPN",
+      "date": "2026-12-04",
+      "url": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
+      "note": "與拉利加官網一致；12 月 4 日台灣凌晨讀取"
+    },
+    {
+      "title": "ESPN 比賽紀錄（巴薩對馬競，summary API）",
+      "publisher": "ESPN",
+      "date": "2026-12-02",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882700",
+      "note": "keyEvents：進球者與分鐘、黃牌、換人、先發、數據；2–1 終場；觀眾 57,722"
+    },
+    {
+      "title": "Barça 2-1 Atlético Madrid: Lead extended!",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-02",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4617833/fc-barcelona-2-1-atletico-madrid-lead-extended",
+      "note": "官網戰報：拉菲尼亞點球寫 25 分（ESPN 寫 27 分）；只寫亞馬爾進球在下半場；頁面只標相對時間，日期依新聞列表"
+    },
+    {
+      "title": "Hansi Flick: 'What the team is doing is incredible'",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-02",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4617962/hansi-flick-what-the-team-is-doing-is-incredible",
+      "note": "弗利克賽後原話；頁面只標相對時間，日期依新聞列表"
+    },
+    {
+      "title": "Lamine Yamal medical update",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-03",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4618367/lamine-yamal-medical-update",
+      "note": "官方：右大腿後側輕傷，耶誕假期後回訓；頁面只標 5 hrs ago，日期依新聞列表（12 月 3 日）"
+    },
+    {
+      "title": "Recovery session",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-03",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4618327/recovery-session",
+      "note": "賽後恢復訓練、12 月 4 日開放訓練與記者會時間；頁面只標相對時間，日期依網址與新聞列表"
+    },
+    {
+      "title": "Record-setting league start",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-03",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4618239/record-setting-league-start",
+      "note": "前 15 輪 14 勝、58 球與 50 場聯賽無和局的官網說法；頁面只標相對時間"
+    },
+    {
+      "title": "Lamine Yamal and Raphinha: a deadly duo",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-03",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4618256/lamine-yamal-and-raphinha-a-deadly-duo",
+      "note": "兩人合計 56 次進球貢獻、亞馬爾第 12 個聯賽進球、拉菲尼亞聯賽 19 球；頁面只標相對時間"
+    },
+    {
+      "title": "Jules Koundé, 200 games for Barça",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-02",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4617686/jules-kounde-200-games-for-fc-barcelona",
+      "note": "孔德第 200 場；官網只寫被坎塞洛換下、未寫原因；頁面只標相對時間"
+    },
+    {
+      "title": "Flick plays down Yamal injury after 'precautionary' sub in Barcelona win",
+      "publisher": "ESPN",
+      "date": "2026-12-03",
+      "url": "https://www.espn.com/soccer/story/_/id/50668020/lamine-yamal-injured-scoring-barcelona-atletico-madrid",
+      "note": "賽後弗利克原話、點球與亞馬爾進球過程（ESPN 新聞 API 時間 12-03T00:36Z）"
+    },
+    {
+      "title": "Yamal (hamstring) out for LaLiga leaders Barcelona until January",
+      "publisher": "ESPN",
+      "date": "2026-12-03",
+      "url": "https://www.espn.com/soccer/story/_/id/50674952/lamine-yamal-hamstring-barcelona-january",
+      "note": "缺哪幾場、返回訓練時間（ESPN 新聞 API 時間 12-03T14:35Z）"
+    },
+    {
+      "title": "Simeone wonders 'what would happen' if Yamal could play for Atlético",
+      "publisher": "ESPN",
+      "date": "2026-12-03",
+      "url": "https://www.espn.com/soccer/story/_/id/50668930/simeone-wonders-yamal-atletico-madrid",
+      "note": "西蒙尼賽後對 DAZN 說法；寫拉菲尼亞點球 27 分、大衛 88 分（ESPN 新聞 API 時間 12-03T00:23Z）"
+    },
+    {
+      "title": "January transfer window preview: What do Europe's big clubs need?",
+      "publisher": "ESPN",
+      "date": "2026-12-02",
+      "url": "https://www.espn.com/soccer/story/_/id/50643074/transfer-window-january-man-united-arsenal-barcelona",
+      "note": "巴薩段（Sam Marsden、Moises Llorens）：薪資上限與一月需求（ESPN 新聞 API 時間 12-02T09:12Z）"
+    },
+    {
+      "title": "Just tired? Hansi Flick's surprise update after Lamine Yamal scare at Barcelona",
+      "publisher": "Goal",
+      "date": "2026-12-03",
+      "url": "https://www.goal.com/en/news/just-tired-hansi-flick-s-surprise-update-after-lamine-yamal-scare-at-barcelona/blt74ba3443d6ae502c",
+      "note": "Goal 引弗利克「He's tired, it's not an injury」，僅此一處；頁面標 Last updated 3 Dec 2026, 09:12"
+    },
+    {
+      "title": "Yamal's condition revealed as Barcelona sweat over another star",
+      "publisher": "Goal",
+      "date": "2026-12-03",
+      "url": "https://www.goal.com/en-in/news/yamal-s-condition-revealed-as-barcelona-sweat-over-another-star/blt3671610b77f367bf",
+      "note": "Goal 引 AS 報導：孔德被換下可能是大腿後側、要幾天才知；頁面只標相對時間"
+    },
+    {
+      "title": "'Lamine is a game-changer!' - Pedri reveals the hidden trait behind Lamine Yamal's brilliance",
+      "publisher": "Goal",
+      "date": "2026-12-03",
+      "url": "https://www.goal.com/en/news/pedri-lamine-yamal-barcelona-atletico-madrid-la-liga/blt76879c1178339072",
+      "note": "佩德里賽後對 DAZN 的說法；頁面只標相對時間"
+    },
+    {
+      "title": "Mou calls Madrid win 'fantastic' with Bellingham 'in prison'",
+      "publisher": "ESPN",
+      "date": "2026-12-02",
+      "url": "https://www.espn.com/soccer/story/_/id/50666437/mourinho-real-madrid-win-bellingham",
+      "note": "皇馬 4–0 皇家社會；穆里尼奧賽後說法"
+    },
+    {
+      "title": "Pochettino targets signings after making worst Man United start in 105 years",
+      "publisher": "ESPN",
+      "date": "2026-12-03",
+      "url": "https://www.espn.com/soccer/story/_/id/50668339/mauricio-pochettino-man-united-transfers-january-newcastle",
+      "note": "曼聯 1–2 紐卡索；波切蒂諾賽後說法"
+    },
+    {
+      "title": "Pro Ref admits VAR error over Viktor Gyökeres handball in Arsenal-Man City - sources",
+      "publisher": "ESPN",
+      "date": "2026-12-03",
+      "url": "https://www.espn.com/soccer/story/_/id/50673497/pro-ref-var-viktor-gyokeres-handball-man-city",
+      "note": "消息人士說法"
+    },
+    {
+      "title": "Chelsea, Alonso get needed 'release' after dramatic comeback ends slump",
+      "publisher": "ESPN",
+      "date": "2026-12-03",
+      "url": "https://www.espn.com/soccer/story/_/id/50668758/chelsea-crystal-palace-xabi-alonso",
+      "note": "切爾西 2–1 水晶宮"
+    },
+    {
+      "title": "Andoni Iraola hails Bradley Barcola after Liverpool rescue act against Sunderland",
+      "publisher": "ESPN",
+      "date": "2026-12-02",
+      "url": "https://www.espn.com/soccer/story/_/id/50668403/bradley-barcola-andoni-iraola-liverpool-sunderland",
+      "note": "利物浦 2–1 桑德蘭；下一場對切爾西"
+    },
+    {
+      "title": "Endrick tells Real Madrid he wants to leave in January - sources",
+      "publisher": "ESPN",
+      "date": "2026-12-03",
+      "url": "https://www.espn.com/soccer/story/_/id/50676189/endrick-real-madrid-winter-transfer-window-brazil",
+      "note": "消息人士說法，非官方"
+    },
+    {
+      "title": "Sources: Jorginho could face four-year ban after failed drug test",
+      "publisher": "ESPN",
+      "date": "2026-12-03",
+      "url": "https://www.espn.com/soccer/story/_/id/50669493/jorginho-four-year-ban-failed-drug-test",
+      "note": "消息人士說法，非官方"
+    }
+  ]
+}
