@@ -1,0 +1,273 @@
+{
+ "column": "perio",
+ "date": "2026-12-04",
+ "title": "牙周治不好，先想到血糖",
+ "dek": "牙周炎和糖尿病互相拖累，大家都聽過。2023 年牙周醫師和家庭醫師一起寫的共識，把兩個方向分開算帳，也寫清楚牙醫這一半該做什麼。",
+ "brief": "沒治療過的病人冒出好幾處牙周膿腫，或治療反應不好，歐洲牙周病學會和家庭醫師組織 2023 年的共識要牙醫想到沒被診斷的糖尿病，評估風險後轉家醫。已經知道有糖尿病的人，要治到沒有超過 4 毫米且出血、也沒有 6 毫米以上的囊袋。兩個方向都有證據，最硬的是治牙周能讓血糖指標小幅下降。",
+ "takeaway": "未治療病人多處牙周膿腫或治療反應差，要想到未診斷的糖尿病，評估風險後轉家醫。已知糖尿病的人治到沒有 >4 毫米且出血、也沒有 ≥6 毫米的囊袋；治牙周後 3–4 個月，HbA1c 平均多降 0.43 個百分點。",
+ "chairside": "有糖尿病的人比較容易得牙周病，牙周病沒處理好，血糖也比較難控制。研究裡，牙周治療做完三、四個月，平均血糖指標會再降一點。牙周這邊我們顧，也請您定期回家庭醫師那裡追蹤。",
+ "topic_key": "perio:doi:10.1111/jcpe.13807",
+ "form": "compare",
+ "voice": "colleague",
+ "updated_at": "2026-12-03T22:50:07+08:00",
+ "spoiler": null,
+ "disclaimer": "醫學教學導讀，非個別診療建議。",
+ "hero": {
+  "id": "hero",
+  "kind": "document",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Take_Charge_of_Your_Diabetes_-_4th_edition.pdf/page75-960px-Take_Charge_of_Your_Diabetes_-_4th_edition.pdf.jpg",
+  "width": 960,
+  "height": 1280,
+  "alt": "黑白印刷的書頁。上方標題「10 Dental Disease」，左邊是一位長髮、耳邊別著花的女子線描插圖，右邊與下方是英文段落，下方小標「Signs of Dental Disease」，頁尾頁碼 65。",
+  "caption": "美國疾病管制與預防中心（CDC）2007 年第 4 版病人手冊《Take Charge of Your Diabetes》第 10 章〈Dental Disease〉首頁（印刷頁 65）。同一頁寫了兩個方向：高血糖讓糖尿病人的牙齒和牙齦較容易出問題；牙齒的感染也會讓血糖升高。",
+  "credit": "Centers for Disease Control and Prevention（美國疾病管制與預防中心），經 Wikimedia Commons",
+  "license": "Public domain",
+  "license_url": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Take_Charge_of_Your_Diabetes_-_4th_edition.pdf?page=75",
+  "made": "2007"
+ },
+ "body": [
+  {
+   "type": "p",
+   "text": "社長，週五談全身疾病，這次是糖尿病。主角是**歐洲牙周病學會和世界家庭醫師組織歐洲分會的共識報告**：兩邊 2022 年 7 月在馬德里合開研討會，牙周醫師和家庭醫師共 18 人署名，2023 年 3 月刊出。共識報告是指引這一層，比單篇研究硬。"
+  },
+  {
+   "type": "p",
+   "text": "它把牙周炎和糖尿病兩個方向分開算，再寫清楚牙醫該做什麼。為什麼要牙醫管？國際糖尿病聯盟估計，光歐洲就有 2,200 萬人有糖尿病卻沒被診斷。其中很多人每半年看一次牙，卻不一定定期看家醫。"
+  },
+  {
+   "type": "table",
+   "title": "牙周炎和糖尿病，兩個方向並排看",
+   "head": [
+    "對照點",
+    "牙周炎 → 糖尿病",
+    "糖尿病 → 牙周炎"
+   ],
+   "rows": [
+    [
+     "會不會變多",
+     "6 篇研究、77,716 人（美、日、台）：有牙周炎的人，日後出現糖尿病前期或糖尿病的機會較高，校正後 HR 1.19–1.33",
+     "第 2 型糖尿病人的牙周炎盛行率約高 3 倍；血糖控制不好，牙周炎風險與嚴重度都增加；控制良好者，附著喪失惡化的風險看不出增加"
+    ],
+    [
+     "會不會變重",
+     "13 篇研究、8,969 名糖尿病人：合併牙周炎者，視網膜病變 OR 2.8–8.7、腎病變 OR 1.9–8.5、死亡 OR 2.3–8.5",
+     "7 篇研究統合：糖尿病人的植體周圍炎風險約高 50%（RR 1.46，95% CI 1.21–1.77）；植體周圍黏膜炎看不出關聯"
+    ],
+    [
+     "治療之後",
+     "Cochrane 收 35 篇；3–4 個月的統合（30 篇、2,443 人）：治牙周後 HbA1c 多降 0.43 個百分點（95% CI 0.28–0.59；確定性中等）",
+     "牙周維護治療追蹤 5 年、92 人：血糖控制差的糖尿病人，牙周炎惡化與掉牙都比控制好的、沒有糖尿病的人多"
+    ],
+    [
+     "牙醫要做的",
+     "未治療病人多處牙周膿腫，或治療反應差，想到未診斷的代謝問題：先用問卷評估風險，高風險者測指尖 HbA1c，超標轉家醫",
+     "告知風險；做全口牙周記錄表、X 光、記錄探診出血；治到沒有 >4 毫米且出血、也沒有 ≥6 毫米的囊袋，做不到就轉牙周專科；告知植體周圍炎風險"
+    ]
+   ],
+   "caption": "依 Herrera 等 2023 年 EFP／WONCA Europe 共識報告的糖尿病章整理。各格的原始研究：6 篇研究（Graziani 等 2018 彙整）、Tsai 等 2002、Demmer 等 2012、Nguyen 等 2020、Monje 等 2017、Simpson 等 2022（Cochrane）、Costa 等 2013。"
+  },
+  {
+   "type": "h",
+   "text": "兩個方向"
+  },
+  {
+   "type": "p",
+   "text": "牙周炎這頭靠觀察性研究。表上的 HR 叫風險比，1.19 是把年齡等因素扣掉後，有牙周炎的人發病快約兩成。數字不大，報告的看法是牙周炎常見、好診斷也好治，放到整個族群就有份量。"
+  },
+  {
+   "type": "p",
+   "text": "糖尿病這頭看控制。**控制良好的人，附著喪失惡化的風險和沒有糖尿病的人比，看不出增加**；控制差的，惡化和掉牙都多。"
+  },
+  {
+   "type": "h",
+   "text": "治療之後"
+  },
+  {
+   "type": "p",
+   "text": "最硬的一格是治牙周降血糖：Cochrane 合併 30 篇隨機試驗、2,443 人：**治療後 3 到 4 個月，HbA1c 平均多降 0.43 個百分點**，確定性中等。HbA1c 是糖化血色素，反映約三個月的平均血糖。報告說這幅度和在 metformin 之外再加一種藥差不多。第 1 型的研究太少，說不上話。"
+  },
+  {
+   "type": "h",
+   "text": "牙醫這一半"
+  },
+  {
+   "type": "p",
+   "text": "先抓還沒被診斷的人。"
+  },
+  {
+   "type": "quote",
+   "text": "口腔醫療團隊要留意：未治療的病人出現多處牙周膿腫，和／或對最佳的牙周治療反應不佳，可能代表有尚未診斷的代謝疾病；這些人的糖尿病風險，應依各國處理這類病人的指引評估。",
+   "original": "The oral healthcare team should be aware that multiple periodontal abscesses in untreated patients, and/or a poor response to optimal periodontal treatment, can indicate an undiagnosed metabolic condition and such individuals' risk for diabetes should be assessed according to national guidelines for the management of such patients.",
+   "cite": "Herrera 等，EFP／WONCA Europe 共識報告（2023），給口腔醫療人員的指引第 3 條；本文自譯"
+  },
+  {
+   "type": "p",
+   "text": "報告認為最理想的是兩步：先用驗證過的問卷評估，高風險的在診間測指尖血 HbA1c，超標才轉家醫。做不到，就問卷評估後轉，或直接轉。"
+  },
+  {
+   "type": "p",
+   "text": "已知糖尿病的人，告知風險，做全口牙周記錄表、X 光、記下探診出血。**治療終點是沒有大於 4 毫米且出血的囊袋，也沒有 6 毫米以上的囊袋**，做不到就轉牙周專科。確診牙周炎要告訴他的家醫，雙方往來最好留書面，也鼓勵病人定期回家醫那裡追蹤。"
+  },
+  {
+   "type": "h",
+   "text": "證據有多硬"
+  },
+  {
+   "type": "p",
+   "text": "植體那格最軟，統合分析的作者自己說解讀要非常小心。牙周炎讓人更容易得糖尿病這件事，報告的用語是在部分病人「看來是第 2 型糖尿病的成因之一」。韓國一份 11 萬人的資料裡，牙周炎好轉的人風險低一點，但剛好卡在統計上算不算數的邊緣。所以我不會跟病人說，治好牙周就能少得糖尿病。"
+  },
+  {
+   "type": "h",
+   "text": "順手複習 Grade"
+  },
+  {
+   "type": "p",
+   "text": "2017 年分類的 Grade 估的是進展速度。糖尿病人 HbA1c 到 7.0% 就是 C。它的定義也寫了要反映對標準治療的反應，和對全身健康可能的影響。可以說，兩個方向本來就在分類裡。"
+  },
+  {
+   "type": "table",
+   "title": "Grade 怎麼看糖尿病與抽菸",
+   "head": [
+    "修飾因子",
+    "Grade A（慢）",
+    "Grade B（中）",
+    "Grade C（快）"
+   ],
+   "rows": [
+    [
+     "糖尿病",
+     "血糖正常／未診斷糖尿病",
+     "糖尿病人 HbA1c <7.0%",
+     "糖尿病人 HbA1c ≥7.0%"
+    ],
+    [
+     "抽菸",
+     "不抽菸",
+     "每天 <10 支",
+     "每天 ≥10 支"
+    ]
+   ],
+   "caption": "2017 年世界研討會牙周炎分類的 Grade 修飾因子，依 Tonetti、Greenwell、Kornman 2018 年論文（J Periodontol 89 Suppl 1:S159–S172）的表格，美國牙周病學會（AAP）整理版。表上註明：先假設 Grade B，有證據再往 A 或 C 調。"
+  },
+  {
+   "type": "paper",
+   "citation": "Herrera D, Sanz M, Shapira L, Brotons C, Chapple I, Frese T, Graziani F, Hobbs FDR, Huck O, Hummers E, Jepsen S, Kravtchenko O, Madianos P, Molina A, Ungan M, Vilaseca J, Windak A, Vinker S. Association between periodontal diseases and cardiovascular diseases, diabetes and respiratory diseases: Consensus report of the Joint Workshop by the European Federation of Periodontology (EFP) and the European arm of the World Organization of Family Doctors (WONCA Europe). *J Clin Periodontol*. 2023;50(6):819–841.",
+   "doi": "10.1111/jcpe.13807",
+   "pmid": "36935200",
+   "link": "https://doi.org/10.1111/jcpe.13807",
+   "evidence": "EFP／WONCA Europe 共識報告：糖尿病章依 2017 年共識的 3 篇系統性回顧與 2022 年 Cochrane",
+   "design": "共識報告：EFP 與 WONCA Europe 2022 年 7 月於馬德里合辦研討會；糖尿病章以 2017 年 EFP–IDF 共識與其 3 篇系統性回顧為底，加上新回顧、EFP S3 指引與 2022 年 Cochrane 回顧；工作小組起草，全體會議通過",
+   "sample": "作者 18 人，牙周與家庭醫學兩科；糖尿病章引用的發生風險資料 6 篇研究、77,716 人，介入資料 35 篇隨機試驗、3,249 人",
+   "question": "牙周炎和糖尿病兩個方向的關聯有多強，牙醫和家庭醫師各該做什麼",
+   "access": "依出版社版全文（UAB 機構典藏，CC BY-NC-ND）；2018 年 EFP–IDF 共識依期刊排版全文；Monje、Costa、Lalla 與 Cochrane 依摘要；其餘原始研究依共識報告轉述"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Association between periodontal diseases and cardiovascular diseases, diabetes and respiratory diseases: Consensus report of the Joint Workshop by the European Federation of Periodontology (EFP) and the European arm of the World Organization of Family Doctors (WONCA Europe)",
+   "publisher": "Journal of Clinical Periodontology 2023;50(6):819–841（Herrera D、Sanz M、Shapira L 等 18 人）",
+   "date": "2023-03-22",
+   "url": "https://doi.org/10.1111/jcpe.13807",
+   "note": "主角文獻。PMID 36935200（E-utilities efetch 回查標題一致），卷期頁與線上日期以 Crossref 核對。讀摘要、第 1 節引言（2022 年 7 月馬德里研討會、family doctors 用語）與第 3 節糖尿病章全文（3.1–3.4）。"
+  },
+  {
+   "title": "Association between periodontal diseases and cardiovascular diseases, diabetes and respiratory diseases（全文 PDF）",
+   "publisher": "Universitat Autònoma de Barcelona 機構典藏（Dipòsit Digital de Documents）",
+   "date": "2023-03-22",
+   "url": "https://ddd.uab.cat/pub/artpub/2023/301687/301687.pdf",
+   "note": "出版社排版全文，CC BY-NC-ND 4.0；本篇引文與數字都從這份讀。"
+  },
+  {
+   "title": "Scientific evidence on the links between periodontal diseases and diabetes: Consensus report and guidelines of the joint workshop on periodontal diseases and diabetes by the International Diabetes Federation and the European Federation of Periodontology",
+   "publisher": "Journal of Clinical Periodontology 2018;45(2):138–149（Sanz M、Ceriello A、Buysschaert M 等）",
+   "date": "2017-12-26",
+   "url": "https://doi.org/10.1111/jcpe.12808",
+   "note": "2017 年 EFP–IDF 共識，PMID 29280174。讀第 2、4 節與第 5.3 節給口腔醫療人員的指引（非手術治療不論血糖控制都做；血糖控制不佳不做手術與植牙；胰島素或磺醯脲類病人的低血糖）。"
+  },
+  {
+   "title": "Scientific evidence on the links between periodontal diseases and diabetes（期刊排版 PDF）",
+   "publisher": "Sunstar（GUM 專業網站，研討會贊助者）",
+   "date": "2017-12-26",
+   "url": "https://professional.sunstargum.com/content/dam/sunstar-europe/gum/documents/scientific-documentation/diabetes/Whitepaper-Scientific-Evidence-on-the-Links-between-Periodontal-Diseases-and%20Diabetes.pdf",
+   "note": "上一則的 Early View 排版全文（頁碼 1–12）；本篇從這份讀 2018 年共識。"
+  },
+  {
+   "title": "Treatment of periodontitis for glycaemic control in people with diabetes mellitus",
+   "publisher": "Cochrane Database of Systematic Reviews 2022;4:CD004714（Simpson TC 等）",
+   "date": "2022-04-14",
+   "url": "https://doi.org/10.1002/14651858.CD004714.pub4",
+   "note": "PMID 35420698。依 Europe PMC 摘要：35 篇、3,249 人；3–4 個月 −0.43%（95% CI −0.59 至 −0.28，30 篇、2,443 人），6 個月 −0.30%（12 篇、1,457 人），12 個月 −0.50%（1 篇、264 人）。共識報告寫 12 個月 n = 267，以摘要為準。"
+  },
+  {
+   "title": "Staging and grading of periodontitis: Framework and proposal of a new classification and case definition",
+   "publisher": "Journal of Periodontology 2018;89 Suppl 1:S159–S172（Tonetti MS、Greenwell H、Kornman KS）",
+   "date": "2018-06-21",
+   "url": "https://doi.org/10.1002/JPER.18-0006",
+   "note": "PMID 29926952（efetch 回查）。Grade 修飾因子表依下一則 AAP 整理版。"
+  },
+  {
+   "title": "Staging and Grading Periodontitis",
+   "publisher": "American Academy of Periodontology",
+   "date": "2019-08",
+   "url": "https://www.perio.org/wp-content/uploads/2019/08/Staging-and-Grading-Periodontitis.pdf",
+   "note": "兩頁表，註明「Tables from Tonetti, Greenwell, Kornman. J Periodontol 2018;89 (Suppl 1): S159-S172.」讀第 2 頁 Grade 表（糖尿病 HbA1c 7.0%、抽菸每天 10 支、先假設 Grade B）。日期依網址路徑。"
+  },
+  {
+   "title": "Association between diabetes mellitus/hyperglycaemia and peri-implant diseases: Systematic review and meta-analysis",
+   "publisher": "Journal of Clinical Periodontology 2017;44(6):636–648（Monje A、Catena A、Borgnakke WS）",
+   "date": "2017-05-05",
+   "url": "https://doi.org/10.1111/jcpe.12724",
+   "note": "PMID 28346753。依摘要：12 篇納入、7 篇統合；RR 1.46、OR 1.89；不抽菸者高血糖 3.39 倍；黏膜炎 RR 0.92 不顯著。"
+  },
+  {
+   "title": "Progression of periodontitis and tooth loss associated with glycemic control in individuals undergoing periodontal maintenance therapy: a 5-year follow-up study",
+   "publisher": "Journal of Periodontology 2013;84(5):595–605（Costa FO 等）",
+   "date": "2012-07-06",
+   "url": "https://doi.org/10.1902/jop.2012.120255",
+   "note": "PMID 22769441。依摘要：92 人（23／23／46）；HbA1c ≥6.5% 對惡化 OR 2.9、對掉牙 OR 3.1。兩組平均 HbA1c 9.1% 與 6.1% 依 Herrera 2023 轉述。"
+  },
+  {
+   "title": "Identification of unrecognized diabetes and pre-diabetes in a dental setting",
+   "publisher": "Journal of Dental Research 2011;90(7):855–860（Lalla E 等）",
+   "date": "2011-04-29",
+   "url": "https://doi.org/10.1177/0022034511407069",
+   "note": "PMID 21531917。依摘要：601 人、535 人做檢查；AUC 0.65→0.79；≥26% 深囊袋或 ≥4 顆缺牙抓到 73%，加 HbA1c ≥5.7% 到 92%。"
+  },
+  {
+   "title": "Six-month outcomes in dental patients identified with hyperglycaemia: a randomized clinical trial",
+   "publisher": "Journal of Clinical Periodontology 2015;42(3):228–235（Lalla E 等）",
+   "date": "2015-01-28",
+   "url": "https://doi.org/10.1111/jcpe.12358",
+   "note": "PMID 25581313。依摘要：101 人隨機、73 人回診；84% 自述看過醫師。共識報告轉述為 86%，以摘要為準。"
+  },
+  {
+   "title": "The influence of type 1 and type 2 diabetes on periodontal disease progression: prospective results from the Study of Health in Pomerania (SHIP)",
+   "publisher": "Diabetes Care 2012;35(10):2036–2042（Demmer RT 等）",
+   "date": "2012-09-11",
+   "url": "https://doi.org/10.2337/dc11-2453",
+   "note": "書目以 Crossref 核對；內容依 Herrera 2023 第 3.1.4 與 3.3.2 節轉述。"
+  },
+  {
+   "title": "The association of periodontal disease with the complications of diabetes mellitus. A systematic review",
+   "publisher": "Diabetes Research and Clinical Practice 2020;165:108244（Nguyen ATM 等）",
+   "date": "2020-07",
+   "url": "https://doi.org/10.1016/j.diabres.2020.108244",
+   "note": "書目以 Crossref 核對；13 篇、8,969 人與各併發症 OR 範圍依 Herrera 2023 第 3.3.1 節轉述。"
+  },
+  {
+   "title": "Glycemic control of type 2 diabetes and severe periodontal disease in the US adult population",
+   "publisher": "Community Dentistry and Oral Epidemiology 2002;30(3):182–192（Tsai C、Hayes C、Taylor GW）",
+   "date": "2002-05-08",
+   "url": "https://doi.org/10.1034/j.1600-0528.2002.300304.x",
+   "note": "書目以 Crossref 核對；「第 2 型糖尿病人牙周炎盛行率約高三倍」依 Herrera 2023 第 3.3.1 節轉述。"
+  },
+  {
+   "title": "Take Charge of Your Diabetes, 4th edition",
+   "publisher": "Centers for Disease Control and Prevention（U.S. Department of Health and Human Services）",
+   "date": "2007",
+   "url": "https://commons.wikimedia.org/wiki/File:Take_Charge_of_Your_Diabetes_-_4th_edition.pdf",
+   "note": "頭圖出處。讀 PDF 第 4 頁（公版聲明、建議引用格式）與第 75–77 頁（印刷頁 65–67，第 10 章 Dental Disease）。Commons 檔案 2014-07-07 上傳，Public domain。"
+  }
+ ]
+}
