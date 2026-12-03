@@ -1,0 +1,322 @@
+{
+  "column": "concept",
+  "date": "2026-12-04",
+  "title": "適者生存的「適」，要看誰留下後代",
+  "dek": "「適者生存」人人會講，可是「適」到底在比什麼？跟著一座小島上的中地雀走過兩場旱災，兩次的答案正好相反。",
+  "brief": "演化裡的「適應度」，量的是一個個體在某個環境裡留下後代的本事，不是力氣。1977 年加拉巴哥群島大旱，喙大的中地雀咬得開硬種子，活下來生的雛鳥，喙平均大了 4%。2003 年起又一場大旱，這回換喙小的占上風。",
+  "topic_key": "concept:evolutionary-fitness",
+  "form": "flow",
+  "voice": "tutor",
+  "updated_at": "2026-12-04T02:58:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "f1",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Medium_ground_finch_on_Floreana_Island_in_the_Gal%C3%A1pagos_Islands.jpg/1280px-Medium_ground_finch_on_Floreana_Island_in_the_Gal%C3%A1pagos_Islands.jpg",
+    "width": 1280,
+    "height": 853,
+    "alt": "紅褐色的碎石地上，一隻全身黑色的小鳥側身站著，頭朝左，粗短厚實的黑色圓錐形喙約佔頭部的三分之一，灰色的腳抓著地面，背景是失焦的碎石。",
+    "caption": "中地雀（*Geospiza fortis*）雄鳥，2026 年 3 月攝於加拉巴哥群島的弗洛雷安納島（Floreana）。這種鳥吃種子，靠粗厚的喙把種子咬開；本文的例子是另一座小島達夫尼大島上的同一種鳥。",
+    "credit": "Andrew Katsis 攝；影像取自 Wikimedia Commons",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Medium_ground_finch_on_Floreana_Island_in_the_Gal%C3%A1pagos_Islands.jpg",
+    "made": "2026"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，今天講演化生物學裡的**適應度**，英文叫 fitness。「適者生存」這四個字大家都會講，適應度講的就是裡面那個「適」。這個字最容易被聽錯，很多人以為它指的是強壯。它其實在問一件事：同一群生物裡，誰比較能把自己的後代留下來。"
+    },
+    {
+      "type": "p",
+      "text": "這個問題從達爾文開始。1859 年，他出版《物種起源》第一版，替一種現象取名叫「天擇」：生物彼此有差異，有用的細小差異被保留下來，有害的被淘汰。他還特別交代，書裡講的「生存競爭」是比喻，算的不只是一隻動物活不活。"
+    },
+    {
+      "type": "quote",
+      "text": "……不只包括個體的性命，更重要的，還包括留下後代的成功。",
+      "original": "not only the life of the individual, but success in leaving progeny.",
+      "cite": "達爾文《物種起源》第一版（1859），第 62 頁；中文由本報譯出"
+    },
+    {
+      "type": "p",
+      "text": "「適者生存」這句話，原本不是達爾文的。它是斯賓塞這位作者在 1864 年的《生物學原理》裡先用的。達爾文到 1869 年出第五版才採用，說這個說法「更準確」，還把定義改成「天擇，或適者生存」。麻煩就從這裡來。如果「最適者」的意思就是「留下最多後代的」，這句話就變成「留下最多後代的，留下最多後代」。有人批評它繞了一圈，什麼都沒說。"
+    },
+    {
+      "type": "p",
+      "text": "先放下這個圈，看一個真的例子。我只用這一個。"
+    },
+    {
+      "type": "h",
+      "text": "一座半公里寬的小島"
+    },
+    {
+      "type": "p",
+      "text": "地點在加拉巴哥群島。那是赤道上的一群火山島，離南美洲海岸大約 800 到 970 公里，達爾文寫《物種起源》時也拿它當過例子。群島裡有一座寬約半公里的小島，叫達夫尼大島。"
+    },
+    {
+      "type": "p",
+      "text": "島上住著一種吃種子的小鳥，叫**中地雀**，牠靠喙把種子咬開。普林斯頓大學的演化生物學家**格蘭特夫婦**，Peter 和 Rosemary，從 1973 年起每年上島。他們替鳥做標記、量尺寸，記下每一隻今年還活著沒有，多數年份也記下誰生了雛鳥。"
+    },
+    {
+      "type": "h",
+      "text": "第一步：同一座島上，喙有深有淺"
+    },
+    {
+      "type": "p",
+      "text": "同一座島上的中地雀，喙不一樣大，有的深一點、厚一點，有的淺一點。"
+    },
+    {
+      "type": "p",
+      "text": "這一步還沒有誰好誰壞，只有差異。"
+    },
+    {
+      "type": "h",
+      "text": "第二步：1977 年的旱災挑了誰"
+    },
+    {
+      "type": "p",
+      "text": "1977 年，島上大旱。鳥先把其他植物又小又軟的種子吃完，剩下的主要是蒺藜的果實。蒺藜是一類植物，果實又硬又木質。將近 85% 的中地雀餓死。"
+    },
+    {
+      "type": "p",
+      "text": "死掉的不是隨機的一群。體型大的鳥，特別是喙大的雄鳥，活得最好，因為牠們咬得開那些大而硬的種子。Boag 和格蘭特 1981 年的論文說，這次天擇的強度，是當時在脊椎動物族群裡量到的最高紀錄。"
+    },
+    {
+      "type": "p",
+      "text": "**適應度就在這一步。**在這一年、這座島上，喙大的鳥比喙小的更有機會活下來，接著留下後代。格蘭特夫婦量適應度的方法很實在：數一隻鳥這輩子生了幾隻能活到繁殖年齡的後代。"
+    },
+    {
+      "type": "p",
+      "text": "你可以把它想成一場考試，題目由那一年的環境出，1977 年考的是咬不咬得開硬殼。這個比喻有一個地方不準。考試分數是考完才算出來的，適應度比較像考前的實力。實力好的人多半考得好，但不保證每一次都考得好。"
+    },
+    {
+      "type": "h",
+      "text": "第三步：親鳥喙大，雛鳥的喙也大"
+    },
+    {
+      "type": "p",
+      "text": "光是活下來還不夠。如果喙的大小不會傳給下一代，這一年的篩選就只留在這一代身上。隔年雨回來了，存活者生下的雛鳥體型大，喙也大，像牠們的父母。"
+    },
+    {
+      "type": "p",
+      "text": "父母和子女在某個特徵上像到什麼程度，叫遺傳率，寫成 h²。它從 0 到 1，0 是完全不像，1 是差異全由遺傳決定。雌鳥偶爾會跟別的雄鳥交配，所以格蘭特夫婦先校正了認錯父親的情形，再算出中地雀這些形態特徵的遺傳率大約在 0.5 到 0.9，算是很高。"
+    },
+    {
+      "type": "p",
+      "text": "停一下。現在你有三樣東西：鳥有差異；差異影響誰留下後代；差異會遺傳。"
+    },
+    {
+      "type": "h",
+      "text": "第四步：整群鳥的平均喙變大了"
+    },
+    {
+      "type": "p",
+      "text": "1978 年，存活者交配，生下的子代，喙平均比上一代大 4%。這裡變的是**整群鳥的平均值**，沒有哪一隻鳥的喙在牠一生裡長大。"
+    },
+    {
+      "type": "p",
+      "text": "這一步還可以算。活下來的那群，平均值比原本整群多出的量，叫選擇差，寫成 S。下一代平均值改變的量，叫 R。兩者的關係是 R = h² × S，這條式子叫育種者方程式。假設活下來的鳥比原本整群平均多出 10 分，遺傳率是 0.5，下一代的平均就大約多出 5 分。",
+      "tag": "原創示範"
+    },
+    {
+      "type": "p",
+      "text": "格蘭特夫婦拿實際資料對過：喙的演化幅度，跟「選擇差乘遺傳率」預測的值是相關的。短期之內，演化可以預測。"
+    },
+    {
+      "type": "h",
+      "text": "2003 年，換喙小的占上風"
+    },
+    {
+      "type": "p",
+      "text": "同一群鳥還有下半場。2003 年底到 2004 年，島上又一次大旱，格蘭特說雨量跟 1977 年差不多。這次中地雀大約九成餓死。"
+    },
+    {
+      "type": "p",
+      "text": "可是這次活得比較好的，是喙小的那些。部分原因是島上多了大地雀，牠是體型和喙都比中地雀大的近親，已經在島上落腳，跟中地雀搶大種子。2003 到 2005 年間，中地雀的喙縮小了 5%。格蘭特夫婦說，這次的演化反應是他們 33 年研究裡最強的一次，也接近用遺傳率預測出來的值。"
+    },
+    {
+      "type": "p",
+      "text": "四個步驟一步也沒少，換掉的是第二步的方向。同樣是大喙，1977 年是本錢，2003 年起反而吃虧。格蘭特夫婦 2002 年回頭看前 30 年，中地雀的身體和喙先變小，再急遽變大，又慢慢變小。他們的看法是，演化短期可以預測，長期很難，因為決定天擇方向的環境，起伏本身就沒辦法預測。"
+    },
+    {
+      "type": "svg",
+      "title": "一隻鳥的喙，怎麼變成整群鳥的喙",
+      "svg": "<svg viewBox=\"0 0 680 560\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"天擇四步驟流程圖，左邊是步驟，右邊是達夫尼大島中地雀 1977 年旱災的對應事件，底部是 2003 到 2005 年方向反轉\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"ink\" d=\"M0,0 L10,5 L0,10 z\"/></marker><marker id=\"ahr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"accent\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"paper\" x=\"0\" y=\"0\" width=\"680\" height=\"560\" stroke=\"none\"/><rect class=\"soft\" x=\"32\" y=\"16\" width=\"200\" height=\"80\" rx=\"6\" stroke-width=\"1\"/><text x=\"44\" y=\"52\" font-size=\"15\" font-weight=\"700\">① 個體有差異</text><text class=\"muted\" x=\"44\" y=\"74\" font-size=\"13\">喙有深有淺</text><rect class=\"paper\" x=\"252\" y=\"16\" width=\"412\" height=\"80\" rx=\"6\" stroke-width=\"1\"/><text x=\"266\" y=\"50\" font-size=\"14\">1973 年起，格蘭特夫婦每年為達夫尼大島的</text><text x=\"266\" y=\"72\" font-size=\"14\">中地雀標記、測量：同一島上，喙有深有淺。</text><line class=\"muted line\" x1=\"232\" y1=\"56\" x2=\"252\" y2=\"56\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><line class=\"ink line\" x1=\"132\" y1=\"96\" x2=\"132\" y2=\"122\" stroke-width=\"1.5\" marker-end=\"url(#ah)\"/><rect class=\"soft\" x=\"32\" y=\"124\" width=\"200\" height=\"116\" rx=\"6\" stroke-width=\"1\"/><rect class=\"accent line\" x=\"32\" y=\"124\" width=\"200\" height=\"116\" rx=\"6\" stroke-width=\"2\"/><text x=\"44\" y=\"178\" font-size=\"15\" font-weight=\"700\">② 差異決定誰留下後代</text><text class=\"accent\" x=\"44\" y=\"200\" font-size=\"13\">適應度在這一步</text><rect class=\"paper\" x=\"252\" y=\"124\" width=\"412\" height=\"116\" rx=\"6\" stroke-width=\"1\"/><text x=\"266\" y=\"154\" font-size=\"14\">1977 年大旱：小而軟的種子先被吃光，</text><text x=\"266\" y=\"176\" font-size=\"14\">剩下蒺藜的硬殼果。中地雀將近 85% 餓死，</text><text x=\"266\" y=\"198\" font-size=\"14\">喙大、咬得開硬殼的，活下來的比例高。</text><text class=\"accent\" x=\"266\" y=\"220\" font-size=\"13\">相對適應度 ＝ 這一型平均留下的後代 ÷ 全族群平均</text><line class=\"muted line\" x1=\"232\" y1=\"182\" x2=\"252\" y2=\"182\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><line class=\"ink line\" x1=\"132\" y1=\"240\" x2=\"132\" y2=\"266\" stroke-width=\"1.5\" marker-end=\"url(#ah)\"/><rect class=\"soft\" x=\"32\" y=\"268\" width=\"200\" height=\"80\" rx=\"6\" stroke-width=\"1\"/><text x=\"44\" y=\"304\" font-size=\"15\" font-weight=\"700\">③ 差異會遺傳</text><text class=\"muted\" x=\"44\" y=\"326\" font-size=\"13\">遺傳率 h²</text><rect class=\"paper\" x=\"252\" y=\"268\" width=\"412\" height=\"80\" rx=\"6\" stroke-width=\"1\"/><text x=\"266\" y=\"302\" font-size=\"14\">親鳥喙大，雛鳥的喙也大。</text><text x=\"266\" y=\"324\" font-size=\"14\">中地雀喙的遺傳率約 0.5 到 0.9。</text><line class=\"muted line\" x1=\"232\" y1=\"308\" x2=\"252\" y2=\"308\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><line class=\"ink line\" x1=\"132\" y1=\"348\" x2=\"132\" y2=\"374\" stroke-width=\"1.5\" marker-end=\"url(#ah)\"/><rect class=\"soft\" x=\"32\" y=\"376\" width=\"200\" height=\"80\" rx=\"6\" stroke-width=\"1\"/><text x=\"44\" y=\"412\" font-size=\"15\" font-weight=\"700\">④ 下一代的平均變了</text><text class=\"muted\" x=\"44\" y=\"434\" font-size=\"13\">R ＝ h² × S</text><rect class=\"paper\" x=\"252\" y=\"376\" width=\"412\" height=\"80\" rx=\"6\" stroke-width=\"1\"/><text x=\"266\" y=\"410\" font-size=\"14\">1978 年，存活者交配生下的子代，</text><text x=\"266\" y=\"432\" font-size=\"14\">喙平均比上一代大約 4%。</text><line class=\"muted line\" x1=\"232\" y1=\"416\" x2=\"252\" y2=\"416\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><line class=\"ink line\" x1=\"132\" y1=\"456\" x2=\"132\" y2=\"482\" stroke-width=\"1.5\" marker-end=\"url(#ah)\"/><rect class=\"soft\" x=\"32\" y=\"484\" width=\"632\" height=\"60\" rx=\"6\" stroke-width=\"1\"/><text x=\"44\" y=\"508\" font-size=\"14\">環境換了，② 的方向跟著換：2003–04 年又一場大旱，大地雀搶走大種子，</text><text x=\"44\" y=\"530\" font-size=\"14\">這次喙小的中地雀活得多；2003 到 2005 年，中地雀的喙縮小約 5%。</text><path class=\"accent line\" d=\"M32,514 H16 V182 H30\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\" marker-end=\"url(#ahr)\"/></svg>",
+      "caption": "原創示意。左欄是天擇的四個步驟，右欄是達夫尼大島中地雀在 1977 年旱災前後的對應事件；底部是 2003 到 2005 年方向反過來的那一次。數字依 Grant & Grant 2002、PNAS 2010 年格蘭特人物專訪與 PBS NOVA；方框大小不代表數量。"
+    },
+    {
+      "type": "h",
+      "text": "繞圈的那句話，這樣解開"
+    },
+    {
+      "type": "p",
+      "text": "現在回到開頭那句「留下最多後代的，留下最多後代」。"
+    },
+    {
+      "type": "p",
+      "text": "主流的解法，是把適應度當成一種傾向，而不是事後數出來的後代數。1978、1979 年，就有學者先後提出這個想法。照這個講法，說一隻鳥比另一隻「適」，意思是在這個環境裡，牠有比較大的機率留下比較多後代，但不保證每次都多。"
+    },
+    {
+      "type": "p",
+      "text": "套回中地雀。在 1977 年那種旱季，喙大的鳥比較有機會活下來、生下雛鳥，這是牠的傾向。可是一隻喙大的鳥照樣可能運氣不好，一隻後代也沒留下。傾向高，不等於後代一定多，所以這句話不再是繞圈。剛才那個考試的比喻，就用在這裡：實力是傾向，分數是結果。"
+    },
+    {
+      "type": "p",
+      "text": "這個傾向要用哪一條數學式寫得精確，到今天還有爭議。"
+    },
+    {
+      "type": "h",
+      "text": "三個常聽到的誤會"
+    },
+    {
+      "type": "list",
+      "items": [
+        "「最適的就是最強、最大、最健康的。」錯在適應度量的是把基因傳到下一代的本事，1977 年喙大的占優勢，2003 年起換喙小的，大本身不等於適。",
+        "「天擇只留下族群裡最適的那一兩隻。」錯在活下來不必拿第一名，加州大學柏克萊分校的演化教學網站說，「夠適者生存」比「適者生存」更準確。",
+        "「中地雀的喙在旱災裡長大了。」錯在演化說的是整個族群，變的是下一代的平均值，個別鳥的喙並沒有在變。"
+      ]
+    },
+    {
+      "type": "h",
+      "text": "現在可以下定義了"
+    },
+    {
+      "type": "p",
+      "text": "到這裡，你已經把它用過好幾次。教科書的說法是，天擇挑的是對下一代的基因貢獻比較多的個體，這叫演化適應度，也叫達爾文適應度。算的時候不看絕對數字，要跟族群裡其他個體比，所以叫相對適應度：某一型的適應度，除以整個族群的平均。柏克萊那個網站還補了一句，適應度看環境，冰河期最適的，冰河期結束後可能就不是了。"
+    },
+    {
+      "type": "p",
+      "text": "合成一句話：**適應度是某一型生物在某個環境裡，比起同族群的其他個體，有多大本事留下還能再繁殖的後代。**"
+    },
+    {
+      "type": "callout",
+      "label": "用一句話說",
+      "items": [
+        "適應度是拿同一群生物比誰留下的後代多：1977 年大旱，喙大的中地雀咬得開硬種子、活下來生了下一代，那一年牠們的適應度就比喙小的高，下一代的喙也跟著變大。"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "On the Origin of Species, 1st edition",
+      "publisher": "Charles Darwin，John Murray；The Complete Work of Charles Darwin Online（John van Wyhe 編）",
+      "date": "1859-11-24",
+      "url": "https://darwin-online.org.uk/content/frameset?itemID=F373&viewtype=text&pageseq=1",
+      "note": "p. 61（天擇命名）、p. 62（生存競爭包括留下後代的成功）、p. 81（天擇定義）、p. 397（加拉巴哥群島位置）"
+    },
+    {
+      "title": "On the Origin of Species, 5th edition",
+      "publisher": "Charles Darwin，John Murray；The Complete Work of Charles Darwin Online",
+      "date": "1869",
+      "url": "https://darwin-online.org.uk/content/frameset?itemID=F387&viewtype=text&pageseq=1",
+      "note": "p. 72 採用斯賓塞的 Survival of the Fittest；p. 92 定義改為 Natural Selection, or the Survival of the Fittest"
+    },
+    {
+      "title": "Fitness",
+      "publisher": "Stanford Encyclopedia of Philosophy（Alexander Rosenberg, Frederic Bouchard）",
+      "date": "2015-09-18",
+      "url": "https://plato.stanford.edu/entries/fitness/",
+      "note": "第 1 節：斯賓塞 1864 年首創說法、同義反覆的指控、瓦丁頓的定義；第 3–5 節：傾向詮釋（Mills & Beatty 1979、Brandon 1978）。2002-12-09 首刊，2015-09-18 實質修訂"
+    },
+    {
+      "title": "18.1 Understanding Evolution",
+      "publisher": "OpenStax, Biology 2e（Mary Ann Clark, Matthew Douglas, Jung Choi）",
+      "date": "2018-03-28",
+      "url": "https://openstax.org/books/biology-2e/pages/18-1-understanding-evolution",
+      "note": "天擇的三個原則；格蘭特夫婦與聖嬰年的例子（本書寫 1976 年起，原始論文是 1973 年起）"
+    },
+    {
+      "title": "19.3 Adaptive Evolution",
+      "publisher": "OpenStax, Biology 2e（Mary Ann Clark, Matthew Douglas, Jung Choi）",
+      "date": "2018-03-28",
+      "url": "https://openstax.org/books/biology-2e/pages/19-3-adaptive-evolution",
+      "note": "演化（達爾文）適應度與相對適應度的定義"
+    },
+    {
+      "title": "Evolutionary fitness",
+      "publisher": "Understanding Evolution, University of California Museum of Paleontology, Berkeley",
+      "date": "2020-06-01",
+      "url": "https://evolution.berkeley.edu/evolution-101/mechanisms-the-processes-of-evolution/evolutionary-fitness/",
+      "note": "fitness 的定義、隨環境而定、不是力氣。頁面只標 Reviewed and updated, June 2020"
+    },
+    {
+      "title": "Misconceptions about evolution",
+      "publisher": "Understanding Evolution, University of California Museum of Paleontology, Berkeley",
+      "date": "2020-06-01",
+      "url": "https://evolution.berkeley.edu/teach-evolution/misconceptions-about-evolution/",
+      "note": "「最適者最強壯」「只留最適的一兩個」「個體會演化」「天擇給生物需要的東西」四條誤解與更正；頁面未標日期，日期依同站 Evolution 101 的修訂月份"
+    },
+    {
+      "title": "8: The Response to Phenotypic Selection",
+      "publisher": "Graham Coop, Population and Quantitative Genetics（UC Davis；Biology LibreTexts，CC BY）",
+      "date": "2022-09-23",
+      "url": "https://bio.libretexts.org/Bookshelves/Genetics/Population_and_Quantitative_Genetics_(Coop)/08%3A_The_Response_to_Phenotypic_Selection",
+      "note": "天擇演化的三個條件、選擇差 S、育種者方程式 R = h²S、相對適應度 w/w̄。2023-01-08 最後修改"
+    },
+    {
+      "title": "Intense Natural Selection in a Population of Darwin's Finches (Geospizinae) in the Galápagos",
+      "publisher": "Science 214(4516):82–85（Peter T. Boag, Peter R. Grant）",
+      "date": "1981-10-02",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17802577/",
+      "note": "依摘要：1977 年旱災存活非隨機，大型、喙大的雄鳥活得最好；脊椎動物族群最高的天擇強度。doi:10.1126/science.214.4516.82"
+    },
+    {
+      "title": "Recurrent patterns of natural selection in a population of Darwin's finches",
+      "publisher": "Nature 309:787–789（Trevor D. Price, Peter R. Grant, H. Lisle Gibbs, Peter T. Boag）",
+      "date": "1984-06",
+      "url": "https://doi.org/10.1038/309787a0",
+      "note": "依摘要：1980、1982 年兩次高死亡期出現同方向天擇；喙深、體重選大，喙寬選窄"
+    },
+    {
+      "title": "Unpredictable Evolution in a 30-Year Study of Darwin's Finches",
+      "publisher": "Science 296(5568):707–711（Peter R. Grant, B. Rosemary Grant）",
+      "date": "2002-04-26",
+      "url": "https://faculty.sites.iastate.edu/fjanzen/files/inline-files/Grant.pdf",
+      "note": "讀全文（愛荷華州立大學教師網站上的期刊 PDF）：1973 年起年年研究、h² 0.5–0.9、演化幅度與選擇差×遺傳率相關、世代 4.5 年、長期不可預測。doi:10.1126/science.1070315"
+    },
+    {
+      "title": "Evolution of character displacement in Darwin's finches",
+      "publisher": "Science 313(5784):224–226（Peter R. Grant, B. Rosemary Grant）",
+      "date": "2006-07-14",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16840700/",
+      "note": "依摘要：大地雀到來 22 年後中地雀喙變小，33 年來最強的演化反應，接近遺傳率預測值。doi:10.1126/science.1128374"
+    },
+    {
+      "title": "Profile of Peter R. Grant",
+      "publisher": "PNAS 107(13):5703–5705（Farooq Ahmed）",
+      "date": "2010-03-25",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2851900/",
+      "note": "1973 年初訪、島寬約半公里、1977 年將近 85% 餓死、蒺藜硬果、2003–04 年旱災九成餓死。doi:10.1073/pnas.1001348107"
+    },
+    {
+      "title": "Darwin's Predictions（3 of 13）",
+      "publisher": "PBS NOVA, Intelligent Design on Trial",
+      "date": "2007-11-13",
+      "url": "https://www.pbs.org/wgbh/nova/id/pred-03.html",
+      "note": "1,200 隻死了超過 1,000 隻、1978 年子代喙大 4%、2003–2005 年喙縮小 5%。日期為節目首播日，網頁未標日期"
+    },
+    {
+      "title": "A Career Among The Finches",
+      "publisher": "National Geographic（Carl Zimmer）",
+      "date": "2008-10-01",
+      "url": "https://www.nationalgeographic.com/science/article/a-career-among-the-finches",
+      "note": "1977 年旱災 85% 死亡；作為第二來源對照"
+    },
+    {
+      "title": "The Propensity Interpretation of Fitness",
+      "publisher": "Philosophy of Science 46(2):263–286（Susan K. Mills, John H. Beatty）",
+      "date": "1979-06",
+      "url": "https://doi.org/10.1086/288865",
+      "note": "未讀原文；論點依 SEP〈Fitness〉第 3 節轉述，書目依 Crossref"
+    },
+    {
+      "title": "A beak size locus in Darwin's finches facilitated character displacement during a drought",
+      "publisher": "Science 352(6284):470–474（Sangeet Lamichhaney 等）",
+      "date": "2016-04-22",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27102486/",
+      "note": "選用；依摘要：HMGA2 區段，大喙型基因型在中地雀中選擇係數 s = 0.59。doi:10.1126/science.aad8786"
+    }
+  ]
+}
