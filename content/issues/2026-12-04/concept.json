@@ -7,7 +7,7 @@
   "topic_key": "concept:evolutionary-fitness",
   "form": "flow",
   "voice": "tutor",
-  "updated_at": "2026-12-04T02:58:00+08:00",
+  "updated_at": "2026-12-04T03:04:51+08:00",
   "spoiler": null,
   "disclaimer": null,
   "hero": {
@@ -27,21 +27,21 @@
   "body": [
     {
       "type": "p",
-      "text": "社長，今天講演化生物學裡的**適應度**，英文叫 fitness。「適者生存」這四個字大家都會講，適應度講的就是裡面那個「適」。這個字最容易被聽錯，很多人以為它指的是強壯。它其實在問一件事：同一群生物裡，誰比較能把自己的後代留下來。"
+      "text": "社長，今天講演化生物學裡的**適應度**，英文叫 fitness。「適者生存」這四個字大家都會講，適應度講的就是裡面那個「適」。這個字最容易被聽錯，很多人以為它指的是強壯。它其實在問一件事：同一群生物裡，誰比較能把自己的後代留下來。這個字聽錯了，天擇在挑什麼也會跟著想錯。"
     },
     {
       "type": "p",
-      "text": "這個問題從達爾文開始。1859 年，他出版《物種起源》第一版，替一種現象取名叫「天擇」：生物彼此有差異，有用的細小差異被保留下來，有害的被淘汰。他還特別交代，書裡講的「生存競爭」是比喻，算的不只是一隻動物活不活。"
+      "text": "這個問題從達爾文開始。1859 年，距今一百六十多年，他出版《物種起源》第一版，替一種現象取名叫「天擇」：生物彼此有差異，有用的細小差異被保留下來，有害的被淘汰。他還特別交代，書裡講的「生存競爭」是比喻，算的不只是一隻動物活不活。"
     },
     {
       "type": "quote",
       "text": "……不只包括個體的性命，更重要的，還包括留下後代的成功。",
-      "original": "not only the life of the individual, but success in leaving progeny.",
+      "original": "including (which is more important) not only the life of the individual, but success in leaving progeny.",
       "cite": "達爾文《物種起源》第一版（1859），第 62 頁；中文由本報譯出"
     },
     {
       "type": "p",
-      "text": "「適者生存」這句話，原本不是達爾文的。它是斯賓塞這位作者在 1864 年的《生物學原理》裡先用的。達爾文到 1869 年出第五版才採用，說這個說法「更準確」，還把定義改成「天擇，或適者生存」。麻煩就從這裡來。如果「最適者」的意思就是「留下最多後代的」，這句話就變成「留下最多後代的，留下最多後代」。有人批評它繞了一圈，什麼都沒說。"
+      "text": "「適者生存」這四個字是作者斯賓塞先用的，出自他 1864 年的《生物學原理》。達爾文在 1869 年的《物種起源》第五版採用了它，說這個說法「更準確」。麻煩也跟著來：如果「最適者」就是指「留下最多後代的」，這句話就成了「後代最多的，後代最多」。有人批評它繞一圈，等於什麼都沒說。"
     },
     {
       "type": "p",
@@ -85,7 +85,7 @@
     },
     {
       "type": "p",
-      "text": "**適應度就在這一步。**在這一年、這座島上，喙大的鳥比喙小的更有機會活下來，接著留下後代。格蘭特夫婦量適應度的方法很實在：數一隻鳥這輩子生了幾隻能活到繁殖年齡的後代。"
+      "text": "**適應度就在這一步。**在這一年、這座島上，喙大的鳥比喙小的更有機會活下來，接著留下後代。1977 年這一次，研究者量的是誰活過了旱季。"
     },
     {
       "type": "p",
@@ -101,7 +101,7 @@
     },
     {
       "type": "p",
-      "text": "父母和子女在某個特徵上像到什麼程度，叫遺傳率，寫成 h²。它從 0 到 1，0 是完全不像，1 是差異全由遺傳決定。雌鳥偶爾會跟別的雄鳥交配，所以格蘭特夫婦先校正了認錯父親的情形，再算出中地雀這些形態特徵的遺傳率大約在 0.5 到 0.9，算是很高。"
+      "text": "父母和子女在某個特徵上有多像，叫遺傳率，符號寫作 h²。它介在 0 到 1 之間，越接近 1，子女越像父母。中地雀這些形態特徵的遺傳率大約在 0.5 到 0.9，算是很高。"
     },
     {
       "type": "p",
@@ -117,7 +117,7 @@
     },
     {
       "type": "p",
-      "text": "這一步還可以算。活下來的那群，平均值比原本整群多出的量，叫選擇差，寫成 S。下一代平均值改變的量，叫 R。兩者的關係是 R = h² × S，這條式子叫育種者方程式。假設活下來的鳥比原本整群平均多出 10 分，遺傳率是 0.5，下一代的平均就大約多出 5 分。",
+      "text": "這一步還可以算，分兩小步。第一，活下來的那群，平均值比原本整群多出多少，叫選擇差。第二，下一代的平均也會跟著變，變的量大約是選擇差乘上遺傳率。假設活下來的鳥比原本整群平均多出 10 分，遺傳率是 0.5，下一代的平均就大約多出 5 分。圖裡的 R = h² × S 講的就是這件事：S 是選擇差，R 是下一代的變化。",
       "tag": "原創示範"
     },
     {
@@ -143,7 +143,7 @@
     {
       "type": "svg",
       "title": "一隻鳥的喙，怎麼變成整群鳥的喙",
-      "svg": "<svg viewBox=\"0 0 680 560\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"天擇四步驟流程圖，左邊是步驟，右邊是達夫尼大島中地雀 1977 年旱災的對應事件，底部是 2003 到 2005 年方向反轉\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"ink\" d=\"M0,0 L10,5 L0,10 z\"/></marker><marker id=\"ahr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"accent\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"paper\" x=\"0\" y=\"0\" width=\"680\" height=\"560\" stroke=\"none\"/><rect class=\"soft\" x=\"32\" y=\"16\" width=\"200\" height=\"80\" rx=\"6\" stroke-width=\"1\"/><text x=\"44\" y=\"52\" font-size=\"15\" font-weight=\"700\">① 個體有差異</text><text class=\"muted\" x=\"44\" y=\"74\" font-size=\"13\">喙有深有淺</text><rect class=\"paper\" x=\"252\" y=\"16\" width=\"412\" height=\"80\" rx=\"6\" stroke-width=\"1\"/><text x=\"266\" y=\"50\" font-size=\"14\">1973 年起，格蘭特夫婦每年為達夫尼大島的</text><text x=\"266\" y=\"72\" font-size=\"14\">中地雀標記、測量：同一島上，喙有深有淺。</text><line class=\"muted line\" x1=\"232\" y1=\"56\" x2=\"252\" y2=\"56\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><line class=\"ink line\" x1=\"132\" y1=\"96\" x2=\"132\" y2=\"122\" stroke-width=\"1.5\" marker-end=\"url(#ah)\"/><rect class=\"soft\" x=\"32\" y=\"124\" width=\"200\" height=\"116\" rx=\"6\" stroke-width=\"1\"/><rect class=\"accent line\" x=\"32\" y=\"124\" width=\"200\" height=\"116\" rx=\"6\" stroke-width=\"2\"/><text x=\"44\" y=\"178\" font-size=\"15\" font-weight=\"700\">② 差異決定誰留下後代</text><text class=\"accent\" x=\"44\" y=\"200\" font-size=\"13\">適應度在這一步</text><rect class=\"paper\" x=\"252\" y=\"124\" width=\"412\" height=\"116\" rx=\"6\" stroke-width=\"1\"/><text x=\"266\" y=\"154\" font-size=\"14\">1977 年大旱：小而軟的種子先被吃光，</text><text x=\"266\" y=\"176\" font-size=\"14\">剩下蒺藜的硬殼果。中地雀將近 85% 餓死，</text><text x=\"266\" y=\"198\" font-size=\"14\">喙大、咬得開硬殼的，活下來的比例高。</text><text class=\"accent\" x=\"266\" y=\"220\" font-size=\"13\">相對適應度 ＝ 這一型平均留下的後代 ÷ 全族群平均</text><line class=\"muted line\" x1=\"232\" y1=\"182\" x2=\"252\" y2=\"182\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><line class=\"ink line\" x1=\"132\" y1=\"240\" x2=\"132\" y2=\"266\" stroke-width=\"1.5\" marker-end=\"url(#ah)\"/><rect class=\"soft\" x=\"32\" y=\"268\" width=\"200\" height=\"80\" rx=\"6\" stroke-width=\"1\"/><text x=\"44\" y=\"304\" font-size=\"15\" font-weight=\"700\">③ 差異會遺傳</text><text class=\"muted\" x=\"44\" y=\"326\" font-size=\"13\">遺傳率 h²</text><rect class=\"paper\" x=\"252\" y=\"268\" width=\"412\" height=\"80\" rx=\"6\" stroke-width=\"1\"/><text x=\"266\" y=\"302\" font-size=\"14\">親鳥喙大，雛鳥的喙也大。</text><text x=\"266\" y=\"324\" font-size=\"14\">中地雀喙的遺傳率約 0.5 到 0.9。</text><line class=\"muted line\" x1=\"232\" y1=\"308\" x2=\"252\" y2=\"308\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><line class=\"ink line\" x1=\"132\" y1=\"348\" x2=\"132\" y2=\"374\" stroke-width=\"1.5\" marker-end=\"url(#ah)\"/><rect class=\"soft\" x=\"32\" y=\"376\" width=\"200\" height=\"80\" rx=\"6\" stroke-width=\"1\"/><text x=\"44\" y=\"412\" font-size=\"15\" font-weight=\"700\">④ 下一代的平均變了</text><text class=\"muted\" x=\"44\" y=\"434\" font-size=\"13\">R ＝ h² × S</text><rect class=\"paper\" x=\"252\" y=\"376\" width=\"412\" height=\"80\" rx=\"6\" stroke-width=\"1\"/><text x=\"266\" y=\"410\" font-size=\"14\">1978 年，存活者交配生下的子代，</text><text x=\"266\" y=\"432\" font-size=\"14\">喙平均比上一代大約 4%。</text><line class=\"muted line\" x1=\"232\" y1=\"416\" x2=\"252\" y2=\"416\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><line class=\"ink line\" x1=\"132\" y1=\"456\" x2=\"132\" y2=\"482\" stroke-width=\"1.5\" marker-end=\"url(#ah)\"/><rect class=\"soft\" x=\"32\" y=\"484\" width=\"632\" height=\"60\" rx=\"6\" stroke-width=\"1\"/><text x=\"44\" y=\"508\" font-size=\"14\">環境換了，② 的方向跟著換：2003–04 年又一場大旱，大地雀搶走大種子，</text><text x=\"44\" y=\"530\" font-size=\"14\">這次喙小的中地雀活得多；2003 到 2005 年，中地雀的喙縮小約 5%。</text><path class=\"accent line\" d=\"M32,514 H16 V182 H30\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\" marker-end=\"url(#ahr)\"/></svg>",
+      "svg": "<svg viewBox=\"0 0 680 560\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"天擇四步驟流程圖，左邊是步驟，右邊是達夫尼大島中地雀 1977 年旱災的對應事件，底部是 2003 到 2005 年方向反轉\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"ink\" d=\"M0,0 L10,5 L0,10 z\"/></marker><marker id=\"ahr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"accent\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"paper\" x=\"0\" y=\"0\" width=\"680\" height=\"560\" stroke=\"none\"/><rect class=\"soft\" x=\"32\" y=\"16\" width=\"200\" height=\"80\" rx=\"6\" stroke-width=\"1\"/><text x=\"44\" y=\"52\" font-size=\"15\" font-weight=\"700\">① 個體有差異</text><text class=\"muted\" x=\"44\" y=\"74\" font-size=\"13\">喙有深有淺</text><rect class=\"paper\" x=\"252\" y=\"16\" width=\"412\" height=\"80\" rx=\"6\" stroke-width=\"1\"/><text x=\"266\" y=\"50\" font-size=\"14\">1973 年起，格蘭特夫婦每年為達夫尼大島的</text><text x=\"266\" y=\"72\" font-size=\"14\">中地雀標記、測量：同一島上，喙有深有淺。</text><line class=\"muted line\" x1=\"232\" y1=\"56\" x2=\"252\" y2=\"56\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><line class=\"ink line\" x1=\"132\" y1=\"96\" x2=\"132\" y2=\"122\" stroke-width=\"1.5\" marker-end=\"url(#ah)\"/><rect class=\"soft\" x=\"32\" y=\"124\" width=\"200\" height=\"116\" rx=\"6\" stroke-width=\"1\"/><rect class=\"accent line\" x=\"32\" y=\"124\" width=\"200\" height=\"116\" rx=\"6\" stroke-width=\"2\"/><text x=\"44\" y=\"178\" font-size=\"15\" font-weight=\"700\">② 差異決定誰留下後代</text><text class=\"accent\" x=\"44\" y=\"200\" font-size=\"13\">適應度在這一步</text><rect class=\"paper\" x=\"252\" y=\"124\" width=\"412\" height=\"116\" rx=\"6\" stroke-width=\"1\"/><text x=\"266\" y=\"154\" font-size=\"14\">1977 年大旱：小而軟的種子先被吃光，</text><text x=\"266\" y=\"176\" font-size=\"14\">剩下蒺藜的硬殼果。中地雀將近 85% 餓死，</text><text x=\"266\" y=\"198\" font-size=\"14\">喙大、咬得開硬殼的，活下來的比例高。</text><text class=\"accent\" x=\"266\" y=\"220\" font-size=\"13\">相對適應度 ＝ 這一型平均留下的後代 ÷ 全族群平均</text><line class=\"muted line\" x1=\"232\" y1=\"182\" x2=\"252\" y2=\"182\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><line class=\"ink line\" x1=\"132\" y1=\"240\" x2=\"132\" y2=\"266\" stroke-width=\"1.5\" marker-end=\"url(#ah)\"/><rect class=\"soft\" x=\"32\" y=\"268\" width=\"200\" height=\"80\" rx=\"6\" stroke-width=\"1\"/><text x=\"44\" y=\"304\" font-size=\"15\" font-weight=\"700\">③ 差異會遺傳</text><text class=\"muted\" x=\"44\" y=\"326\" font-size=\"13\">遺傳率 h²</text><rect class=\"paper\" x=\"252\" y=\"268\" width=\"412\" height=\"80\" rx=\"6\" stroke-width=\"1\"/><text x=\"266\" y=\"302\" font-size=\"14\">親鳥喙大，雛鳥的喙也大。</text><text x=\"266\" y=\"324\" font-size=\"14\">中地雀形態特徵的遺傳率約 0.5 到 0.9。</text><line class=\"muted line\" x1=\"232\" y1=\"308\" x2=\"252\" y2=\"308\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><line class=\"ink line\" x1=\"132\" y1=\"348\" x2=\"132\" y2=\"374\" stroke-width=\"1.5\" marker-end=\"url(#ah)\"/><rect class=\"soft\" x=\"32\" y=\"376\" width=\"200\" height=\"80\" rx=\"6\" stroke-width=\"1\"/><text x=\"44\" y=\"412\" font-size=\"15\" font-weight=\"700\">④ 下一代的平均變了</text><text class=\"muted\" x=\"44\" y=\"434\" font-size=\"13\">R ＝ h² × S</text><rect class=\"paper\" x=\"252\" y=\"376\" width=\"412\" height=\"80\" rx=\"6\" stroke-width=\"1\"/><text x=\"266\" y=\"410\" font-size=\"14\">1978 年，存活者交配生下的子代，</text><text x=\"266\" y=\"432\" font-size=\"14\">喙平均比上一代大約 4%。</text><line class=\"muted line\" x1=\"232\" y1=\"416\" x2=\"252\" y2=\"416\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><line class=\"ink line\" x1=\"132\" y1=\"456\" x2=\"132\" y2=\"482\" stroke-width=\"1.5\" marker-end=\"url(#ah)\"/><rect class=\"soft\" x=\"32\" y=\"484\" width=\"632\" height=\"60\" rx=\"6\" stroke-width=\"1\"/><text x=\"44\" y=\"508\" font-size=\"14\">環境換了，② 的方向跟著換：2003–04 年又一場大旱，部分因為大地雀跟中地雀搶大種子，</text><text x=\"44\" y=\"530\" font-size=\"14\">這次喙小的中地雀活得多；2003 到 2005 年，中地雀的喙縮小約 5%。</text><path class=\"accent line\" d=\"M32,514 H16 V182 H30\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\" marker-end=\"url(#ahr)\"/></svg>",
       "caption": "原創示意。左欄是天擇的四個步驟，右欄是達夫尼大島中地雀在 1977 年旱災前後的對應事件；底部是 2003 到 2005 年方向反過來的那一次。數字依 Grant & Grant 2002、PNAS 2010 年格蘭特人物專訪與 PBS NOVA；方框大小不代表數量。"
     },
     {
