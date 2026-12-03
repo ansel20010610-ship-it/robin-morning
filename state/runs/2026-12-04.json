@@ -1,4 +1,15 @@
 {
+  "1": {
+    "finished_at": "2026-12-04T00:54:27+08:00",
+    "missing": [
+      "football",
+      "news",
+      "architecture",
+      "concept",
+      "poem"
+    ],
+    "note": "devotion 申命記 31:6–8；精簡：music（number/listener，查事實修4處）；perio 先發班已完成"
+  },
   "column": {
     "finished_at": "2026-12-03T22:50:32+08:00",
     "missing": [
