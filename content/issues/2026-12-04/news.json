@@ -1,0 +1,265 @@
+{
+  "column": "news",
+  "date": "2026-12-04",
+  "title": "班奈特黨內六人倒戈，艾森科特組閣談判轉向",
+  "dek": "班奈特前一天才說不支持靠阿拉伯政黨撐腰的政府，隔天黨內六位議員就自己去和艾森科特談。",
+  "brief": "以色列政黨領袖班奈特黨內的六位議員，12 月 3 日（當地）決定自己和組閣者艾森科特談判。基輔一間購物中心被俄軍擊中，4 人死亡，這是俄軍連續第三天白天空襲。沙烏地阿拉伯指控葉門胡塞武裝首次以首都利雅德為目標，4 人受傷。",
+  "topic_key": "news:2026-12-04",
+  "form": "list",
+  "voice": "wire",
+  "updated_at": "2026-12-04T05:27:35+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "body": [
+    {
+      "type": "p",
+      "text": "以色列組閣有新變數：**班奈特**黨內六位議員，12 月 3 日（當地）起要自己和組閣者**艾森科特**談。"
+    },
+    {
+      "type": "news",
+      "title": "世界",
+      "items": [
+        {
+          "headline": "班奈特被黨內六人拋下",
+          "summary": "反對派領袖**艾森科特**奉指定組閣，期限 12 月 6 日。班奈特 12 月 2 日說不支持靠阿拉伯政黨撐腰的政府，隔天黨內六人聯名，要獨立和艾森科特談。看守總理**納坦雅胡**的路變窄；接下來看期限會不會延長，以及艾森科特能不能談成極端正統派和阿拉伯政黨拉姆。",
+          "source": "半島電視台、法國 24 電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/3/bennetts-demands-backfire-in-israel-leaving-netanyahus-future-in-doubt",
+          "when": "12 月 2 至 3 日，以色列",
+          "place": "IL"
+        },
+        {
+          "headline": "基輔購物中心遭擊中",
+          "summary": "12 月 3 日，基輔市長說奧博隆區一間**購物中心**被擊中，4 人死亡。這是俄軍連續第三天白天空襲。和談沒有突破，接下來看空襲會不會持續。",
+          "source": "法國 24 電視台",
+          "url": "https://www.france24.com/en/europe/20261203-ukraine-launches-hundreds-of-drones-at-russia-as-moscow-hits-black-sea-ships",
+          "when": "12 月 3 日，烏克蘭基輔",
+          "place": [
+            "UA",
+            "RU"
+          ]
+        },
+        {
+          "headline": "沙國稱利雅德遭胡塞攻擊",
+          "summary": "沙烏地阿拉伯 12 月 3 日說，葉門武裝組織**胡塞**首次以首都利雅德為目標。沙方民防局說飛彈被攔截，碎片砸中辦公大樓，4 人受傷。胡塞則說打了沙國南部軍營；接下來看雙方會不會升高攻擊。",
+          "source": "法國 24 電視台",
+          "url": "https://www.france24.com/en/middle-east/20261203-live-saudi-arabia-and-houthi-rebels-accuse-each-other-of-missile-strikes",
+          "when": "12 月 3 日，沙烏地阿拉伯利雅德",
+          "place": [
+            "SA",
+            "YE"
+          ]
+        },
+        {
+          "headline": "國際部隊將進加薩",
+          "summary": "國際穩定部隊指揮官、美軍少將 Jeffers，12 月 3 日說約 **500 名士兵**會在 60 天內進加薩。川普的和平計畫卡關：以色列說哈瑪斯交槍前不撤軍，哈瑪斯說以軍撤出前不繳械。接下來看部隊是否如期進駐。",
+          "source": "半島電視台、法國 24 電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/3/five-hundred-international-troops-to-deploy-to-gaza-within-two-months",
+          "when": "12 月 3 日，以色列與加薩",
+          "place": [
+            "PS",
+            "IL"
+          ]
+        },
+        {
+          "headline": "WMO：最強聖嬰現象",
+          "summary": "世界氣象組織秘書長 Saulo 12 月 3 日說，這次**聖嬰現象**（熱帶海水變暖）是有紀錄以來最強，「形容詞用完了」，已在造成傷害。預測 12 月至 2 月中太平洋赤道海溫比正常高 3.7℃，2015 至 2016 年那次是 2.6℃。**斐濟**約 5.5 萬人缺水。",
+          "source": "聯合國新聞、中央社",
+          "url": "https://news.un.org/feed/view/en/story/2026/12/1168922",
+          "when": "12 月 3 日，瑞士日內瓦",
+          "place": "FJ"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "以色列國會 120 席怎麼分",
+      "head": [
+        "陣營",
+        "政黨",
+        "席次"
+      ],
+      "rows": [
+        [
+          "艾森科特的「變革陣營」",
+          "Yashar（艾森科特）",
+          "21"
+        ],
+        [
+          "艾森科特的「變革陣營」",
+          "Together：班奈特的黨 7、拉皮德的黨 5",
+          "12"
+        ],
+        [
+          "艾森科特的「變革陣營」",
+          "民主黨",
+          "8"
+        ],
+        [
+          "艾森科特的「變革陣營」",
+          "以色列我們的家園黨",
+          "7"
+        ],
+        [
+          "納坦雅胡一方",
+          "利庫德 27、猶太力量 7、宗教錫安主義 6、沙斯黨 6",
+          "46"
+        ],
+        [
+          "極端正統派",
+          "托拉猶太教聯盟（UTJ）",
+          "7"
+        ],
+        [
+          "阿拉伯人主導的政黨",
+          "聯合名單 11、拉姆 8",
+          "19"
+        ]
+      ],
+      "caption": "資料：半島電視台 2026-12-03。過半 61 席；變革陣營合計 48 席，納坦雅胡一方 46 席。"
+    },
+    {
+      "type": "news",
+      "title": "台灣",
+      "items": [
+        {
+          "headline": "花蓮今天驗票，雲林週一",
+          "summary": "花蓮、雲林兩縣長落選人聲請法院重新點票。花蓮**張峻**差 357 票輸給國民黨游淑貞，今天驗票；他指控新城鄉選務人員沒戴證件，公所說與事實不符。雲林國民黨張嘉郡差 173 票輸給民進黨劉建國，有 2 本名冊、1 袋用餘票找不到，12 月 7 日驗票。",
+          "source": "中央社、公視新聞網",
+          "url": "https://www.cna.com.tw/news/aipl/202612030280.aspx",
+          "when": "12 月 3 至 4 日，台灣時間",
+          "place": "TW"
+        },
+        {
+          "headline": "健保擴大癌藥給付",
+          "summary": "12 月 1 日起健保多給付 11 項藥，含癌症用藥 5 項；肺癌藥泰格莎過去自費一年可能超過 100 萬元。總統賴清德 12 月 3 日在臉書說，癌症新藥基金 2 年投入百億元，明年規劃再投 60 億元，尚待預算。",
+          "source": "中央社",
+          "url": "https://www.cna.com.tw/news/aipl/202612030254.aspx",
+          "when": "12 月 3 日，台灣時間",
+          "place": "TW"
+        },
+        {
+          "headline": "主權基金機構擬備 300 億",
+          "summary": "國發會 12 月 3 日說，要成立專責機構管理**主權基金**（國家設的投資帳戶），機構資本額初估 300 億元。這不是基金規模，可投資的錢仍待規劃。專法草案年底前完成；立委邱議瑩質疑規模比他國小。",
+          "source": "中央社焦點台灣、公視新聞網",
+          "url": "https://focustaiwan.tw/politics/202612030020",
+          "when": "12 月 3 日，台灣時間",
+          "place": "TW"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bennett's demands backfire in Israel, leaving Netanyahu's future in doubt",
+      "publisher": "半島電視台",
+      "date": "2026-12-03",
+      "url": "https://www.aljazeera.com/news/2026/12/3/bennetts-demands-backfire-in-israel-leaving-netanyahus-future-in-doubt",
+      "note": "班奈特陣營倒戈後的局面、納坦雅胡的選項"
+    },
+    {
+      "title": "Bennett's party dumps him: What it means for Eisenkot, Israel gov't talks",
+      "publisher": "半島電視台",
+      "date": "2026-12-03",
+      "url": "https://www.aljazeera.com/news/2026/12/3/bennetts-party-dumps-him-what-it-means-for-eisenkot-israel-govt-talks",
+      "note": "各黨席次、12 月 2 日班奈特說法、倒戈經過"
+    },
+    {
+      "title": "Six Israeli MPs defect from Bennett's party, enter talks with Eisenkot",
+      "publisher": "半島電視台",
+      "date": "2026-12-03",
+      "url": "https://www.aljazeera.com/news/2026/12/3/six-israeli-mps-defect-from-bennetts-party-enter-talks-with-eisenkot",
+      "note": "六位議員聯名信、12 月 6 日期限、信任投票算法"
+    },
+    {
+      "title": "Israel's Bennett rejects an Eisenkot government backed by Arab parties",
+      "publisher": "半島電視台",
+      "date": "2026-12-03",
+      "url": "https://www.aljazeera.com/news/2026/12/3/israels-bennett-rejects-an-eisenkot-government-backed-by-arab-led-parties",
+      "note": "班奈特原話、聯合名單領袖回應、極端正統派（UTJ）條件"
+    },
+    {
+      "title": "Russian strike kills four in Kyiv as Ukraine launches massive drone attack",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-03",
+      "url": "https://www.france24.com/en/europe/20261203-ukraine-launches-hundreds-of-drones-at-russia-as-moscow-hits-black-sea-ships",
+      "note": "基輔購物中心死傷、俄方稱擊落 918 架無人機、德國召見俄大使"
+    },
+    {
+      "title": "4 killed as Kyiv mall takes direct Russian hit in third straight day of strikes",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-03",
+      "url": "https://www.france24.com/en/video/20261203-4-killed-as-kyiv-mall-takes-direct-russian-hit-in-third-straight-day-of-strikes",
+      "note": "連續第三天白天空襲、和談沒有突破"
+    },
+    {
+      "title": "Live: Riyadh city centre hit for the first time in suspected Houthi strike",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-03",
+      "url": "https://www.france24.com/en/middle-east/20261203-live-saudi-arabia-and-houthi-rebels-accuse-each-other-of-missile-strikes",
+      "note": "利雅德飛彈碎片、4 人受傷、民防時間、聯軍說法、葉門內戰背景"
+    },
+    {
+      "title": "Five hundred international troops to deploy to Gaza 'within two months'",
+      "publisher": "半島電視台",
+      "date": "2026-12-03",
+      "url": "https://www.aljazeera.com/news/2026/12/3/five-hundred-international-troops-to-deploy-to-gaza-within-two-months",
+      "note": "傑佛斯少將談話、出兵國、拉法基地、和平計畫卡關"
+    },
+    {
+      "title": "Strongest El Niño on record pushes temperatures into uncharted territory, UN warns",
+      "publisher": "聯合國新聞",
+      "date": "2026-12-03",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168922",
+      "note": "世界氣象組織（WMO）記者會：海溫預測、持續機率、受災地區"
+    },
+    {
+      "title": "最強聖嬰現象估12月至1月達高峰 聯合國：世界成行星級壓力鍋",
+      "publisher": "中央社",
+      "date": "2026-12-03",
+      "url": "https://www.cna.com.tw/news/aopl/202612030203.aspx",
+      "note": "古特瑞斯聲明、持續至 3 至 5 月的機率、11 月全球均溫"
+    },
+    {
+      "title": "花蓮縣長選舉4日驗票　張峻委任8名律師參與",
+      "publisher": "中央社",
+      "date": "2026-12-03",
+      "url": "https://www.cna.com.tw/news/aipl/202612030280.aspx",
+      "note": "357 票差、4 日驗票、法院未同意優先驗 4 所"
+    },
+    {
+      "title": "雲林縣長選舉驗票　尚有2本名冊、1袋用餘票未尋獲",
+      "publisher": "中央社",
+      "date": "2026-12-03",
+      "url": "https://www.cna.com.tw/news/aipl/202612030264.aspx",
+      "note": "173 票差、7 日驗票、遺失文件編號與尋獲經過"
+    },
+    {
+      "title": "雲林3袋消失用餘票尋獲2袋 選舉人名冊仍遺失",
+      "publisher": "公視新聞網",
+      "date": "2026-12-03",
+      "url": "https://news.pts.org.tw/article/838528",
+      "note": "新城鄉選務指控與公所否認、卓榮泰要求中選會了解"
+    },
+    {
+      "title": "健保擴大癌症用藥給付　賴總統：明年再挹注60億元",
+      "publisher": "中央社",
+      "date": "2026-12-03",
+      "url": "https://www.cna.com.tw/news/aipl/202612030254.aspx",
+      "note": "癌症新藥基金、泰格莎、擊癌利、艾樂延、受惠人數"
+    },
+    {
+      "title": "NDC eyes US$910 million in capital for sovereign wealth fund agency",
+      "publisher": "中央社焦點台灣",
+      "date": "2026-12-03",
+      "url": "https://focustaiwan.tw/politics/202612030020",
+      "note": "300 億元資本額、專法草案年底、資金來源"
+    },
+    {
+      "title": "國發會規劃設主權基金 擬以資本額3百億成立專責機構",
+      "publisher": "公視新聞網",
+      "date": "2026-12-03",
+      "url": "https://news.pts.org.tw/article/838514",
+      "note": "立委質疑、與國發基金分工、學者疑慮"
+    }
+  ]
+}
