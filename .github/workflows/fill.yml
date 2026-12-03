@@ -45,6 +45,12 @@ jobs:
           D="${{ github.event.inputs.date }}"
           [ -z "$D" ] && D=$(TZ=Asia/Taipei date +%F)
           echo "date=$D" >> "$GITHUB_OUTPUT"
+          # A cron start before 07:05 Taiwan time is one GitHub delayed by most of a day: on 2026-12-03 the 07:12 crons
+          # meant for 12-02 ran at 02:13 and filled football and canon before shift 3 (02:37) wrote them. The shifts are
+          # still writing then, so a missing column is normal: do nothing. Relay starts (workflow_dispatch) are not touched.
+          if [ "${{ github.event_name }}" = "schedule" ] && [ $(( 10#$(TZ=Asia/Taipei date +%H%M) )) -lt 705 ]; then
+            echo "台灣時間 $(TZ=Asia/Taipei date +%H:%M)：各班還在寫，排程延遲到這時才啟動，不補位。"; exit 0
+          fi
           # seconds from now to a Taiwan HH:MM today (0 when it has passed)
           until_tw() { local t=$(( $(TZ=Asia/Taipei date -d "$1" +%s) - $(date +%s) )); [ "$t" -gt 0 ] && echo "$t" || echo 0; }
           if [ -n "$WAIT_UNTIL" ]; then
