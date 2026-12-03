@@ -1,0 +1,260 @@
+{
+  "column": "architecture",
+  "date": "2026-12-04",
+  "title": "聖索菲亞：塌過的圓頂",
+  "dek": "東羅馬皇帝蓋的大教堂，施工時墩柱先裂，啟用約二十年後東側拱頂塌了。今天頭上的圓頂，有多少是原來的？",
+  "brief": "聖索菲亞是東羅馬皇帝查士丁尼 537 年啟用的大教堂，在今天的伊斯坦堡。大圓頂施工時墩柱就裂過，558 年東側拱頂還塌了一次，562 年重建。今天頭上的圓頂只有一部分來自那次重建，其餘靠後來的修復補上。",
+  "topic_key": "architecture:hagia-sophia",
+  "name_zh": "聖索菲亞",
+  "form": "walk",
+  "voice": "walker",
+  "updated_at": "2026-12-04T01:57:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Hagia_Sophia_Mars_2013.jpg/1280px-Hagia_Sophia_Mars_2013.jpg",
+    "width": 1280,
+    "height": 854,
+    "alt": "藍天底下，一座淺粉色的大建築：正中央是灰藍色的大圓頂，圓頂底緣一圈小窗；四周有幾層較矮的半圓頂往下疊；四根細長的白色與紅磚色尖塔從四個方向立起；右側牆邊有幾道斜坡形的厚石牆；近處是樹與矮屋頂。",
+    "caption": "聖索菲亞從外面看，2013 年 3 月 1 日拍攝：中間是主圓頂，四根尖塔是 1453 年之後才陸續加的，右側斜坡形的厚石牆是頂住牆面的扶壁。",
+    "credit": "Arild Vågen／Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_Mars_2013.jpg",
+    "made": "2013"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，這封要講的是**聖索菲亞**，在土耳其的伊斯坦堡。這座城當年叫君士坦丁堡，是東羅馬帝國的首都，歷史書也叫它拜占庭。Hagia Sophia 是希臘文「神聖智慧」，不是哪位聖人叫 Sophia，指的是基督。"
+    },
+    {
+      "type": "p",
+      "text": "現在這座是查士丁尼皇帝蓋的，532 年動工，537 年 12 月 27 日啟用。同一塊地以前蓋過兩座，第二座在 532 年 1 月被燒成平地。"
+    },
+    {
+      "type": "p",
+      "text": "你多半在新聞上聽過它：2020 年 7 月，它從博物館改回清真寺。我看的是照片和一張剖面圖，最想講的是它的大圓頂：施工時就裂過，啟用約二十年後的 558 年，東側的拱頂還塌了下來。"
+    },
+    {
+      "type": "h",
+      "text": "帝門：皇帝專用的門"
+    },
+    {
+      "type": "p",
+      "text": "先看西側的**帝門**。當年只有皇帝、近衛和隨從能走，高 7 公尺，是大殿裡最大的一扇，約 6 世紀的東西。拜占庭的文獻說，門木來自挪亞方舟。這只是文獻的說法，沒有人能證明。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "photo",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Imperial_Door_viewed_from_the_Nave%2C_Hagia_Sophia%2C_Istanbul_%28September_28%2C_2014%29.JPG/1280px-Imperial_Door_viewed_from_the_Nave%2C_Hagia_Sophia%2C_Istanbul_%28September_28%2C_2014%29.JPG",
+      "width": 1280,
+      "height": 1829,
+      "alt": "從下往上仰拍一扇極高的深色木門：門板由直條木板拼成，外圍有粗木框，框上釘著一圈圈同心圓形的銅飾釘，上方有一個較大的圓形凸飾；門右側是綠灰色的石柱，更右邊露出鑲嵌畫的拱頂。",
+      "caption": "帝門的一扇門板，從大殿這一側拍，2014 年 9 月 28 日。這是整座建築最大的門，約 6 世紀的東西。",
+      "credit": "Cpandmg／Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Imperial_Door_viewed_from_the_Nave,_Hagia_Sophia,_Istanbul_(September_28,_2014).JPG",
+      "made": "2014"
+    },
+    {
+      "type": "p",
+      "text": "照片從大殿這一側往上拍：門板是直條木板拼的，外框釘著一圈圈同心圓的銅飾釘。"
+    },
+    {
+      "type": "h",
+      "text": "抬頭看圓頂：像浮在光上面"
+    },
+    {
+      "type": "p",
+      "text": "進大殿，最該看頭上的大圓頂，也就是半顆球的屋頂。難處是大殿底下是方的，圓頂是圓的，四個角落是空的。解法是在四個角落補上四塊彎曲的三角形，叫**球面三角**，把圓頂的重量接到四根大柱上。"
+    },
+    {
+      "type": "svg",
+      "title": "圓頂靠什麼撐住（東西向剖面）",
+      "svg": "<svg viewBox=\"0 0 640 340\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"聖索菲亞大殿東西向剖面示意：中央圓頂坐在四個球面三角上，東西兩側各接一個半圓頂，外側有扶壁頂住往外的推力\">\n<line class=\"muted line\" x1=\"20\" y1=\"300\" x2=\"620\" y2=\"300\" stroke-width=\"1.5\"/>\n<path class=\"soft\" d=\"M205,185 Q112,182 98,262 L98,300 L205,300 Z\"/>\n<path class=\"ink line\" d=\"M205,185 Q112,182 98,262 L98,300\" fill=\"none\" stroke-width=\"1.5\"/>\n<path class=\"soft\" d=\"M435,185 Q528,182 542,262 L542,300 L435,300 Z\"/>\n<path class=\"ink line\" d=\"M435,185 Q528,182 542,262 L542,300\" fill=\"none\" stroke-width=\"1.5\"/>\n<path class=\"soft\" d=\"M205,180 Q320,15 435,180 Z\"/>\n<path class=\"ink line\" d=\"M205,180 Q320,15 435,180\" fill=\"none\" stroke-width=\"2\"/>\n<rect class=\"soft\" x=\"205\" y=\"180\" width=\"36\" height=\"120\"/>\n<rect class=\"soft\" x=\"399\" y=\"180\" width=\"36\" height=\"120\"/>\n<path class=\"ink line\" d=\"M205,180 L205,300 M241,180 L241,300 M399,180 L399,300 M435,180 L435,300\" fill=\"none\" stroke-width=\"1.5\"/>\n<path class=\"accent\" d=\"M205,180 L262,180 L205,236 Z\" fill-opacity=\"0.4\" stroke-width=\"1\"/>\n<path class=\"accent\" d=\"M435,180 L378,180 L435,236 Z\" fill-opacity=\"0.4\" stroke-width=\"1\"/>\n<g class=\"gold\" fill-opacity=\"0.9\" stroke-width=\"0.5\">\n<rect x=\"226\" y=\"160\" width=\"9\" height=\"14\"/><rect x=\"250\" y=\"160\" width=\"9\" height=\"14\"/><rect x=\"274\" y=\"160\" width=\"9\" height=\"14\"/><rect x=\"298\" y=\"160\" width=\"9\" height=\"14\"/><rect x=\"322\" y=\"160\" width=\"9\" height=\"14\"/><rect x=\"346\" y=\"160\" width=\"9\" height=\"14\"/><rect x=\"370\" y=\"160\" width=\"9\" height=\"14\"/><rect x=\"394\" y=\"160\" width=\"9\" height=\"14\"/>\n</g>\n<path class=\"soft\" d=\"M20,300 L20,248 L98,248 L98,300 Z\"/>\n<path class=\"ink line\" d=\"M20,300 L20,248 L98,248\" fill=\"none\" stroke-width=\"1.5\"/>\n<path class=\"soft\" d=\"M620,300 L620,248 L542,248 L542,300 Z\"/>\n<path class=\"ink line\" d=\"M620,300 L620,248 L542,248\" fill=\"none\" stroke-width=\"1.5\"/>\n<path class=\"accent line\" d=\"M250,200 L150,200\" fill=\"none\" stroke-width=\"2\"/>\n<path class=\"accent line\" d=\"M160,193 L148,200 L160,207\" fill=\"none\" stroke-width=\"2\"/>\n<path class=\"accent line\" d=\"M390,200 L490,200\" fill=\"none\" stroke-width=\"2\"/>\n<path class=\"accent line\" d=\"M480,193 L492,200 L480,207\" fill=\"none\" stroke-width=\"2\"/>\n<text class=\"ink\" x=\"320\" y=\"62\" text-anchor=\"middle\" font-size=\"15\">中央圓頂</text>\n<path class=\"muted line\" d=\"M320,167 L320,134\" fill=\"none\" stroke-width=\"1\"/>\n<text class=\"muted\" x=\"320\" y=\"128\" text-anchor=\"middle\" font-size=\"13\">底部一圈窗（共 40 扇）</text>\n<text class=\"muted\" x=\"320\" y=\"236\" text-anchor=\"middle\" font-size=\"13\">四個球面三角</text>\n<path class=\"muted line\" d=\"M262,232 L258,200 M378,232 L384,200\" fill=\"none\" stroke-width=\"1\"/>\n<text class=\"ink\" x=\"70\" y=\"150\" text-anchor=\"middle\" font-size=\"14\">東側</text>\n<text class=\"ink\" x=\"70\" y=\"168\" text-anchor=\"middle\" font-size=\"14\">半圓頂</text>\n<text class=\"ink\" x=\"570\" y=\"150\" text-anchor=\"middle\" font-size=\"14\">西側</text>\n<text class=\"ink\" x=\"570\" y=\"168\" text-anchor=\"middle\" font-size=\"14\">半圓頂</text>\n<text class=\"muted\" x=\"148\" y=\"192\" text-anchor=\"middle\" font-size=\"12\">往外的推力</text>\n<text class=\"muted\" x=\"492\" y=\"192\" text-anchor=\"middle\" font-size=\"12\">往外的推力</text>\n<text class=\"ink\" x=\"59\" y=\"278\" text-anchor=\"middle\" font-size=\"13\">外側扶壁</text>\n<text class=\"ink\" x=\"581\" y=\"278\" text-anchor=\"middle\" font-size=\"13\">外側扶壁</text>\n<text class=\"muted\" x=\"320\" y=\"324\" text-anchor=\"middle\" font-size=\"13\">地面</text>\n</svg>",
+      "caption": "示意，不按比例，只畫結構關係。依據：Procopius《建築》（Lethaby 與 Swainson 英譯）、Wikipedia〈Hagia Sophia〉的圓頂與扶壁說明。",
+      "credit": "本報原創"
+    },
+    {
+      "type": "p",
+      "text": "圖上圓頂兩側各貼一個半圓頂，幫大圓頂分擔重量。往外推的力，再由外面的扶壁頂住；扶壁就是從牆外頂住牆的厚牆或斜坡。"
+    },
+    {
+      "type": "p",
+      "text": "圓頂底緣一圈開了 40 扇窗，一方面減輕重量，一方面讓圓頂看起來像浮著。6 世紀寫過這座教堂的 Procopius 說，你會覺得這裡不是被外面的太陽照亮，光像是從裡面生出來的；圓頂像是用傳說中的金鍊從天上吊著。（這是照 1894 年的英譯轉成白話。）"
+    },
+    {
+      "type": "figure",
+      "id": "f2",
+      "kind": "illustration",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Gaspare_Fossati_-_Louis_Haghe_-_Vue_g%C3%A9n%C3%A9rale_de_la_grande_nef%2C_en_regardant_l%27occident_%28Hagia_Sophia_-_Ayasofya_Mosque_nave%29.jpg/1280px-Gaspare_Fossati_-_Louis_Haghe_-_Vue_g%C3%A9n%C3%A9rale_de_la_grande_nef%2C_en_regardant_l%27occident_%28Hagia_Sophia_-_Ayasofya_Mosque_nave%29.jpg",
+      "src_large": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Gaspare_Fossati_-_Louis_Haghe_-_Vue_g%C3%A9n%C3%A9rale_de_la_grande_nef%2C_en_regardant_l%27occident_%28Hagia_Sophia_-_Ayasofya_Mosque_nave%29.jpg",
+      "width": 1280,
+      "height": 1730,
+      "alt": "金黃色調的彩色石版畫：從大殿地面往上看，一個大圓頂，底緣一圈小窗透著光；圓頂下方左右各接一個半圓頂；四個角落是展翅的天使像；牆上掛著寫著阿拉伯文書法的大圓盤；地面上有許多人站著、跪著，半空吊著一盞盞燈。",
+      "caption": "《大殿全景，向西望》，Gaspare Fossati 繪、Louis Haghe 製版，1852 年出版的石版畫（Commons 上為後人修圖版）。畫的是 19 世紀中葉作為清真寺使用時的大殿，圓頂底緣那一圈窗看得很清楚。",
+      "credit": "Gaspare Fossati 繪、Louis Haghe 製版；影像：美國國會圖書館（Commons 修圖：Adam Cuerden）",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gaspare_Fossati_-_Louis_Haghe_-_Vue_g%C3%A9n%C3%A9rale_de_la_grande_nef,_en_regardant_l%27occident_(Hagia_Sophia_-_Ayasofya_Mosque_nave).jpg",
+      "made": "1852",
+      "depicts": "19 世紀中葉，作為清真寺使用時的大殿"
+    },
+    {
+      "type": "detail",
+      "of": "f2",
+      "region": [
+        0.22,
+        0.19,
+        0.58,
+        0.2
+      ],
+      "position": "畫面中上方，圓頂底緣那一圈小窗",
+      "caption": "圓頂底緣的一圈小窗。窗光從圓頂腳下進來，圓頂看起來像是浮在光上面。"
+    },
+    {
+      "type": "p",
+      "text": "這張是 1852 年的石版畫，畫的是 19 世紀中葉當清真寺用的大殿。牆上寫著阿拉伯文書法的大圓盤，是那時才掛的，不是拜占庭時期的樣子。"
+    },
+    {
+      "type": "h",
+      "text": "東側的拱：裂過，也塌過"
+    },
+    {
+      "type": "p",
+      "text": "設計的是數學家安特米烏斯和幾何學家伊西多羅斯。蓋的時候就不穩：東側那座拱底下的墩柱承不住重量，開始碎裂。Procopius 說，兩位設計者的人不敢處理，報給查士丁尼。皇帝下令，先把那座拱的弧線砌完。拱自己撐住之後，下面的墩柱就不再受力。這一手很實在。"
+    },
+    {
+      "type": "p",
+      "text": "557 年 12 月地震後，558 年 5 月 7 日修復期間，東側拱頂塌下來，壓壞了聖壇華蓋、祭桌和講經台。562 年 12 月 24 日重新祝聖。"
+    },
+    {
+      "type": "p",
+      "text": "重建的是伊西多羅斯（小），照安特米烏斯留下的設計殘存部分。當時的史家 Agathias 寫，新圓頂比原來更高、更窄。高多少來源不一：Wikipedia 轉述 Agathias 說約 6 公尺，Malalas 說約 30 呎，我只能說比原來高。Procopius 那段文字沒提 558 年的塌陷，他讚嘆的金鍊圓頂，不一定就是現在頭上這座。"
+    },
+    {
+      "type": "h",
+      "text": "南側樓廊：有人留了名字"
+    },
+    {
+      "type": "p",
+      "text": "南側樓廊，也就是大殿二樓的長廊，頂層欄板上有**盧恩字**刻痕，那是古代北歐人的字母。1964 年發現，磨損得很厲害，只有 “-ftan” 還讀得出，Elisabeth Svärdström 1970 年推測是北歐人名 Halfdan。刻的人可能是瓦蘭吉衛隊的成員，也就是皇帝身邊的外籍近衛，裡面不少北歐人。年代 9 到 11 世紀，來源明說只是「可能」。"
+    },
+    {
+      "type": "h",
+      "text": "走到外面：頂住圓頂的牆"
+    },
+    {
+      "type": "p",
+      "text": "看開頭那張外觀照：主圓頂四周半圓頂往下疊，右側斜坡形的厚石牆是扶壁。這些扶壁不全是 6 世紀的。1317 年，安德羅尼庫斯二世下令在東、北側加四座；1453 年攻下這座城的鄂圖曼帝國，後來又加了幾座，由建築師**錫南**主持。土耳其國營媒體 TRT World 引研究者 Yasin Karabacak 說，錫南的扶壁和宣禮塔，讓聖索菲亞撐到現在，不需要大修。西側兩座宣禮塔，也就是清真寺旁細高的塔，由塞利姆二世出資、錫南設計，各高 60 公尺，底座特別粗厚。"
+    },
+    {
+      "type": "h",
+      "text": "現在有多少是原來的"
+    },
+    {
+      "type": "p",
+      "text": "圓頂：562 年重建的那座，現在只剩圓頂北邊和南邊各一段。各佔多少，我手上的資料沒給比例。其餘的部分後來塌過，靠兩次修復補上。989 年地震，西側的圓頂拱塌下，亞美尼亞建築師 Trdat 修了六年，994 年重開。1346 年又有幾處塌下，1354 年起修復。"
+    },
+    {
+      "type": "p",
+      "text": "牆面：鄂圖曼人把它改成清真寺，蘇萊曼大帝時期，前廊和帝門上方的鑲嵌畫被石灰和灰泥蓋住，Wikipedia 寫 1930 年移除。1847 到 1849 年，Fossati 兄弟帶約 800 名工人整修，用一條鐵鍊箍住圓頂，也把鑲嵌畫一幅幅記錄下來，記完大多又蓋回去。西側兩個球面三角上的鑲嵌畫，找不到殘存的原件，他們用顏料畫了複製，那是 19 世紀的畫，不是原件。不過他們的紀錄，是 1894 年地震毀掉的一些鑲嵌畫的主要依據。"
+    },
+    {
+      "type": "p",
+      "text": "1935 年起它是博物館。2020 年 7 月 10 日，土耳其國務院撤銷這個決定，埃爾多安簽署命令改回清真寺。"
+    },
+    {
+      "type": "facts",
+      "title": "聖索菲亞",
+      "items": [
+        [
+          "位置",
+          "土耳其伊斯坦堡（古稱君士坦丁堡）"
+        ],
+        [
+          "建造年代",
+          "現存建築 532 年 2 月 23 日動工，537 年 12 月 27 日啟用；圓頂 558 年塌下，562 年重建完成"
+        ],
+        [
+          "設計者",
+          "特拉勒斯的安特米烏斯（Anthemius of Tralles）、米利都的伊西多羅斯（Isidore of Miletus）"
+        ],
+        [
+          "規模",
+          "長約 82 公尺、寬約 73 公尺、最高約 55 公尺"
+        ],
+        [
+          "世界遺產",
+          "1985 年，列在「伊斯坦堡歷史區域」之下"
+        ],
+        [
+          "現況",
+          "1935 年起是博物館；2020 年改回清真寺"
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hagia Sophia",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Hagia_Sophia",
+      "note": "2026-12-04 讀（頁面長，分段讀完前 20 萬字元）；頁面未標修訂日。用到：532 動工與 537 啟用、安特米烏斯與伊西多羅斯、長寬高、558 圓頂塌、989 地震與 994 重開、1204、1453、1317 年四座扶壁、Fossati 1847–49 鐵鍊、1935 博物館、2020 清真寺、世界遺產 1985、帝門 7 公尺與挪亞方舟說法（Byzantine sources say）、宣禮塔。頁面內數字彼此不一致處（圓頂直徑、倖存肋數、增高幾公尺）正文不寫單一數字。"
+    },
+    {
+      "title": "Procopius: De Aedificiis（《建築》）：Hagia Sophia 一段",
+      "publisher": "Fordham University Internet Medieval Sourcebook（Lethaby 與 Swainson 英譯，1894）",
+      "date": "1894",
+      "url": "https://sourcebooks.web.fordham.edu/source/procop-deaed1.asp",
+      "note": "2026-12-04 讀全文。光線（not lighted by the sun from without）、圓頂像用金鍊從天上吊著、安特米烏斯與伊西多羅斯並稱。"
+    },
+    {
+      "title": "Description of The Hagia Sophia in Constantinople by Prokopios, written 544",
+      "publisher": "Columbia University（引 Cyril Mango 英譯，1972）",
+      "date": "",
+      "url": "https://projects.mcah.columbia.edu/medieval-architecture/htm/or/ma_or_gloss_proko.htm",
+      "note": "2026-12-04 讀。施工中東側拱的墩柱開始碎裂、查士丁尼下令先把拱的弧線砌完。頁面標 544 年；Procopius《建築》的成書年學界說法不一，正文不寫他寫作的年份。"
+    },
+    {
+      "title": "The Collapse of Hagia Sophia's First Dome",
+      "publisher": "Columbia University（引 Cyril Mango 編譯《The Art of the Byzantine Empire》，1972）",
+      "date": "",
+      "url": "https://projects.mcah.columbia.edu/medieval-architecture/htm/or/ma_or_gloss_collapse.htm",
+      "note": "2026-12-04 讀（頁面為版權譯文，只讀到摘要）。557 年 12 月地震、558 年 5 月 7 日東側拱頂塌下、562 年 12 月 24 日重新祝聖；Agathias 說伊西多羅斯（小）等人重建得更高更窄並把南北拱往內延伸；Malalas 說新圓頂比舊的高約 30 呎；Theophanes 怪工程師削墩柱，Mango 註為不確。"
+    },
+    {
+      "title": "Isidore the Younger",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Isidore_the_Younger",
+      "note": "2026-12-04 讀。562 年 12 月 24 日祝聖、重建的工藝與後世 986–994、1347–1354 兩次修復的比較。此條目寫增高約 6 公尺（引 Agathias），與 Malalas 的 30 呎不同。"
+    },
+    {
+      "title": "Runic inscriptions in Hagia Sophia",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Runic_inscriptions_in_Hagia_Sophia",
+      "note": "2026-12-04 讀。Halfdan 刻字在南側樓廊頂層欄板、1964 年發現、1970 年 Svärdström 發表、只剩 -ftan 可讀；北側另有一處，1975 年發現、讀法有爭議；與瓦蘭吉衛隊的關係只是「可能」（may have been）。"
+    },
+    {
+      "title": "Varangian Guards and Their Traces in Istanbul: Runic Inscriptions in Hagia Sophia",
+      "publisher": "Notre Dame Medieval Institute 研究部落格（Husamettin Simsir）",
+      "date": "2020-06-05",
+      "url": "https://sites.nd.edu/manuscript-studies/?p=6200",
+      "note": "2026-12-04 讀。「-ftan」推為 Halfdan、其餘不可讀，可能原是「某某刻了這些盧恩字」的句式；作者為博士生，頁面另標 2021-01-21 更新。"
+    },
+    {
+      "title": "How the Ottoman architect Sinan helped Hagia Sophia survive for centuries",
+      "publisher": "TRT World（Murat Sofuoglu）",
+      "date": "",
+      "url": "https://www.trtworld.com/article/12871143",
+      "note": "2026-12-04 讀。16 世紀錫南（Sinan）加石扶壁、西側宣禮塔底座粗厚；說法出自受訪的土耳其學者 Hayri Fehmi Yilmaz 與 Yasin Karabacak，頁面無日期；TRT 為土耳其國營媒體，正文要寫成「某某學者說」。"
+    }
+  ]
+}
