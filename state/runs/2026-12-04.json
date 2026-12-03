@@ -31,6 +31,11 @@
     "missing": [],
     "note": "精簡：news、obituary（Alain Lombard）；巴薩晨報核對無新消息、next 正確，未更新；fm-watch、cosmere-watch 查核靜默；快訊實測可用 aljazeera/france24/news.un.org/news.pts.org.tw/cna.com.tw/focustaiwan.tw，不可用 cna rss 與 focustaiwan rss（404）；快訊正文 918 字高於建議 700（WARN）"
   },
+  "5": {
+    "finished_at": "2026-12-04T06:28:05+08:00",
+    "missing": [],
+    "note": "全刊已齊、無缺稿，無補寫；fm-watch 靜默、cosmere-watch 靜default 第4班已查（靜默）、obituary 已刊出；巴薩晨報 02:55 版為最新，查無新消息未動；無補位"
+  },
   "column": {
     "finished_at": "2026-12-03T22:50:32+08:00",
     "missing": [
