@@ -1,0 +1,306 @@
+{
+ "column": "music",
+ "date": "2026-12-04",
+ "title": "《展覽會之畫》裡那個走了五次的人",
+ "dek": "同一段走路的旋律，鋼琴原曲裡出現五次，拉威爾的樂團版只剩四次。少的是哪一次？",
+ "brief": "《展覽會之畫》是穆索斯基 1874 年為過世的朋友寫的鋼琴曲，後來拉威爾改成樂團版，現在音樂廳最常演出的就是這一版。曲子裡有一段走路的旋律叫〈漫步〉，鋼琴原曲出現五次，拉威爾版剩四次。按下播放，聽它每一次回來口氣怎麼變。",
+ "topic_key": "music:mussorgsky-pictures",
+ "updated_at": "2026-12-04T00:50:00+08:00",
+ "spoiler": null,
+ "disclaimer": null,
+ "form": "number",
+ "voice": "listener",
+ "hero": {
+  "type": "figure",
+  "id": "hero",
+  "kind": "portrait",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Ilya_Repin_-_%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%BE%D1%80%D0%B0_%D0%9C.%D0%9F.%D0%9C%D1%83%D1%81%D0%BE%D1%80%D0%B3%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_-_Google_Art_Project.jpg/1280px-Ilya_Repin_-_%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%BE%D1%80%D0%B0_%D0%9C.%D0%9F.%D0%9C%D1%83%D1%81%D0%BE%D1%80%D0%B3%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_-_Google_Art_Project.jpg",
+  "width": 1280,
+  "height": 1598,
+  "alt": "一幅油畫肖像：一個男人的半身像，頭髮蓬亂，留著濃密的鬍鬚，鼻頭發紅，眼睛直視前方；身穿深綠灰色的外袍，一條紅色的寬帶從頸邊斜披到胸前，領口露出繡了花紋的白襯衫。背景是淡藍灰色，右下角簽名後面寫著 1881。",
+  "caption": "伊利亞・列賓（Ilya Repin），〈穆索斯基肖像〉，1881 年，布面油畫，69 × 57 公分，莫斯科特列恰科夫美術館（館藏號 730）。穆索斯基 1881 年 3 月 28 日去世，這張是他生前最後一年的樣子；《展覽會之畫》寫在七年前的 1874 年。",
+  "credit": "伊利亞・列賓（Ilya Repin）；莫斯科特列恰科夫美術館；影像來自 Google Arts & Culture，經 Wikimedia Commons 上傳",
+  "license": "Public domain",
+  "license_url": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Ilya_Repin_-_%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%BE%D1%80%D0%B0_%D0%9C.%D0%9F.%D0%9C%D1%83%D1%81%D0%BE%D1%80%D0%B3%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_-_Google_Art_Project.jpg",
+  "made": "1881"
+ },
+ "body": [
+  {
+   "type": "p",
+   "text": "今天要聽的是《展覽會之畫》。**穆索斯基**是十九世紀的俄國作曲家，只活到 42 歲，這是他的名作之一。他在 1874 年 6 月用大約三個星期寫完這首鋼琴曲。後來法國作曲家拉威爾把它改成整個樂團演奏的版本，現在音樂廳最常演出的，就是拉威爾這一版。"
+  },
+  {
+   "type": "p",
+   "text": "曲子是為一個過世的朋友寫的。**哈特曼**是建築師兼畫家，1873 年 8 月突然去世，才 39 歲。隔年 2 月到 3 月，俄國評論家斯塔索夫在聖彼得堡的帝國藝術學院辦了哈特曼的遺作展，展出四百多件草圖、劇場設計和建築圖。穆索斯基把哈特曼送他的兩幅畫借給展覽，自己也去看了。"
+  },
+  {
+   "type": "p",
+   "text": "所以曲名裡的「畫」，是這些草圖和設計稿。全曲有十首，每一首寫哈特曼的一幅畫。穆索斯基生前沒有出版，要到 1886 年，他去世五年後，才由林姆斯基－高沙可夫編輯、在聖彼得堡出版。"
+  },
+  {
+   "type": "h",
+   "text": "要數的數字：5"
+  },
+  {
+   "type": "p",
+   "text": "這篇我要你數的不是畫，是畫與畫之間的一段旋律，叫**〈漫步〉**。它不描寫任何一幅畫，是穆索斯基自己走過展廳的腳步。斯塔索夫形容他在展覽裡走動，一會兒悠閒，一會兒快步（這是英譯轉述）。穆索斯基自己在信裡也提到，信寫在 1874 年 6 月中，收信的就是斯塔索夫："
+  },
+  {
+   "type": "quote",
+   "text": "我的相貌，在那些間奏裡看得見。",
+   "cite": "穆索斯基 1874 年 6 月 12 日左右寫給斯塔索夫的信，談〈漫步〉；英譯轉引自維基百科（引 Mussorgsky 1984, p. 185），中文本文自譯",
+   "original": "My physiognomy can be seen in the interludes."
+  },
+  {
+   "type": "p",
+   "text": "這段〈漫步〉，在鋼琴原曲裡出現**五次**。它不編號，夾在畫與畫之間，每次的口氣都不一樣。第一次在全曲最開頭，後面四次夾在下表的位置。"
+  },
+  {
+   "type": "table",
+   "title": "〈漫步〉在鋼琴原曲裡的五次",
+   "head": [
+    "第幾次",
+    "接在哪裡",
+    "穆索斯基標的速度與口氣",
+    "拉威爾管弦樂版"
+   ],
+   "rows": [
+    [
+     "第一次",
+     "全曲開頭，〈侏儒〉之前",
+     "Allegro giusto, nel modo russico; senza allegrezza, ma poco sostenuto",
+     "保留"
+    ],
+    [
+     "第二次",
+     "〈侏儒〉與〈古堡〉之間",
+     "Moderato commodo e con delicatezza",
+     "保留"
+    ],
+    [
+     "第三次",
+     "〈古堡〉與〈杜樂麗花園〉之間",
+     "Moderato non tanto, pesante",
+     "保留"
+    ],
+    [
+     "第四次",
+     "〈牛車〉與〈雛雞的芭蕾〉之間",
+     "Tranquillo",
+     "保留"
+    ],
+    [
+     "第五次",
+     "〈薩穆埃爾・戈爾登堡與施穆瑞〉與〈利摩吉的市集〉之間",
+     "Allegro giusto, nel modo russico, poco sostenuto",
+     "刪去"
+    ]
+   ],
+   "caption": "五次的位置與速度記號依維基百科〈Pictures at an Exhibition〉條目與 IMSLP 的曲目列表；拉威爾版刪去第五次，見維基百科同條。五次都在 5/4 與 6/4 拍之間換拍。"
+  },
+  {
+   "type": "p",
+   "text": "五次都在五拍和六拍之間換來換去。一般進行曲是兩拍或四拍，這裡每小節多出一兩拍，走起來一腳重一腳輕，不平均。聽的時候不用數拍子，聽到這種走路有點歪的感覺，就是它。"
+  },
+  {
+   "type": "p",
+   "text": "據維基百科的分析，第二次安靜平穩，是看完一件展品走向下一件。第三次只有八小節，比前面更外向，有分量。第四次十小節，口氣像在想事情。第五次幾乎逐小節重新講一遍第一次，後半縮短，聲音更厚，像下半場開始前的再現。"
+  },
+  {
+   "type": "h",
+   "text": "少一次會怎樣"
+  },
+  {
+   "type": "p",
+   "text": "拉威爾是 1922 年接到庫塞維茲基的委託。庫塞維茲基是俄國出身的指揮家，配成樂團版是他的點子。他還要求這份配器在數年內由他專用，出版社同意了。同年 10 月 19 日，他在巴黎歌劇院指揮首演。"
+  },
+  {
+   "type": "p",
+   "text": "拉威爾版只有**四次**〈漫步〉。維基百科說，被拿掉的是第五次，也就是〈利摩吉的市集〉之前那一次。要留意，維也納交響樂團網站的曲目表只列了四段〈漫步〉，沒有說刪的是哪一次，所以這個說法目前只有維基百科一個出處。"
+  },
+  {
+   "type": "p",
+   "text": "別人改編時，刪法各不一樣。史托科夫斯基的版本省略第三、第五次。另一位改編者 Tushmalov，只用最後一次，還把它放到全曲開頭。同一段旋律，原曲要走五次，到了改編者手上，有的少一次，有的少兩次，有的只剩一次。"
+  },
+  {
+   "type": "h",
+   "text": "如果你聽過搖滾版"
+  },
+  {
+   "type": "p",
+   "text": "英國搖滾樂團艾默生、雷克與帕爾默，1971 年 3 月 26 日在紐卡索市政廳現場錄下他們改編的《展覽會之畫》，同年 11 月在英國發行，登上英國專輯榜第 3 名、美國 Billboard 200 第 10 名。開頭的〈漫步〉，是用那間廳裡的管風琴彈的。"
+  },
+  {
+   "type": "h",
+   "text": "按下播放"
+  },
+  {
+   "type": "p",
+   "text": "建議聽弗利茲・萊納指揮、芝加哥交響樂團的錄音，RCA Living Stereo 唱片，1957 年錄在芝加哥管弦樂廳。唱片評論網站 MusicWeb International 的評論人說，這一批演出「從來沒有被超越過」，《展覽會之畫》是其中一張。拉威爾版全長約 35 分鐘。"
+  },
+  {
+   "type": "music",
+   "composer": "穆索斯基（Modest Mussorgsky），拉威爾（Maurice Ravel）配器",
+   "work": "《展覽會之畫》（拉威爾管弦樂版）",
+   "work_original": "Pictures at an Exhibition (orchestrated by Maurice Ravel)",
+   "composed": "鋼琴原曲 1874 年 6 月；拉威爾管弦樂版 1922 年",
+   "performers": "弗利茲・萊納（Fritz Reiner）指揮 芝加哥交響樂團",
+   "recording": "RCA Living Stereo，1957 年錄音於芝加哥管弦樂廳（Orchestra Hall）",
+   "duration": "約 35 分鐘（拉威爾管弦樂版）",
+   "movements": [
+    "Promenade",
+    "Gnomus",
+    "Promenade",
+    "Il vecchio castello",
+    "Promenade",
+    "Tuileries",
+    "Bydlo",
+    "Promenade",
+    "Ballet of the Unhatched Chicks",
+    "\"Samuel\" Goldenberg and \"Schmuyle\"",
+    "Limoges. The Market",
+    "Catacombae – Cum mortuis in lingua mortua",
+    "The Hut on Hen's Legs (Baba-Yaga)",
+    "The Great Gate of Kiev"
+   ],
+   "spotify": {
+    "album": "",
+    "tracks": [],
+    "query": "Mussorgsky Ravel Pictures at an Exhibition Reiner Chicago Symphony Orchestra",
+    "artist_hint": "Reiner",
+    "track_filter": [
+     "Pictures at an Exhibition"
+    ]
+   }
+  },
+  {
+   "type": "p",
+   "text": "第一個要注意的，是第一聲。拉威爾版一開始是銅管的號角，這就是第一次〈漫步〉。把它的走法記住，不整齊，慢慢往前。"
+  },
+  {
+   "type": "p",
+   "text": "第二個是第二首〈古堡〉。拉威爾在這裡用了中音薩克斯風，波士頓交響樂團的曲目解說特別提到這個用法。"
+  },
+  {
+   "type": "p",
+   "text": "第三個，是〈牛車〉之後的第四次〈漫步〉。穆索斯基在這裡標的是 Tranquillo，意思是安靜。它後面是〈雛雞的芭蕾〉，對應的就是下面這張哈特曼 1871 年為芭蕾舞劇《Trilby》畫的服裝設計稿，展覽目錄的描述是：小雞關在蛋殼裡，像穿著盔甲。"
+  },
+  {
+   "type": "figure",
+   "id": "f1",
+   "kind": "illustration",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Hartmann_Chicks_sketch_for_Trilby_ballet.jpg",
+   "width": 691,
+   "height": 831,
+   "alt": "一張淡米色紙上的水彩設計稿：中間一個孩子的身體套在一個大蛋殼裡，頭戴黃色小雞頭的帽子，雙手向兩側張開，腳穿黃襪；右邊一個較小的蛋殼人物側身走，長著鳥爪；左上角單獨畫了一個黃色小雞頭。",
+   "caption": "維克多・哈特曼（Viktor Hartmann），為芭蕾舞劇《Trilby》設計的雛雞服裝，1871 年，水彩，17.6 × 25.3 公分。展覽目錄對這幅畫的描述是：「Canary chicks, enclosed in eggs as in suits of armor.」穆索斯基的〈雛雞的芭蕾〉就是這一幅。影像出處：Wikimedia Commons。",
+   "credit": "維克多・哈特曼（Viktor Hartmann）；影像經 Wikimedia Commons 上傳（原始掃描來源見檔頁）",
+   "license": "Public domain",
+   "license_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Hartmann_Chicks_sketch_for_Trilby_ballet.jpg",
+   "made": "1871"
+  },
+  {
+   "type": "p",
+   "text": "第四個，是〈薩穆埃爾・戈爾登堡與施穆瑞〉結束的地方。照原曲，這裡該有第五次〈漫步〉，拉威爾版沒有，直接接上〈利摩吉的市集〉。聽這個接口。"
+  },
+  {
+   "type": "p",
+   "text": "最後一首是〈基輔大門〉。它對應的是哈特曼設計的基輔城門，為了紀念亞歷山大二世 1866 年 4 月躲過一次刺殺。這個設計贏得全國競圖，後來建造計畫取消，門沒有蓋成。"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Pictures at an Exhibition",
+   "publisher": "維基百科（英文版，二手）",
+   "date": "未註明",
+   "url": "https://en.wikipedia.org/wiki/Pictures_at_an_Exhibition",
+   "note": "哈特曼之死與遺作展、作曲時間、出版、〈漫步〉五次的位置與速度記號、致斯塔索夫信的引文、拉威爾配器與首演、刪去第五次、其他配器者的處理；2026-12-04 查閱"
+  },
+  {
+   "title": "Pictures at an Exhibition (Mussorgsky, Modest)",
+   "publisher": "IMSLP",
+   "date": "未註明",
+   "url": "https://imslp.org/wiki/Pictures_at_an_Exhibition_(Mussorgsky,_Modest)",
+   "note": "作曲日期 1874 年 6 月 2–22 日、1886 年 Bessel 初版、曲目順序、第一次〈漫步〉速度記號；2026-12-04 查閱"
+  },
+  {
+   "title": "The strange paintings that inspired a piano masterpiece",
+   "publisher": "BBC Music Magazine（classical-music.com），Steve Wright",
+   "date": "2025-05-18",
+   "url": "https://www.classical-music.com/features/works/mussorgsky-pictures",
+   "note": "斯塔索夫籌辦遺作展、約 400 件展品、十幅畫六幅留存、斯塔索夫形容穆索斯基走在展廳裡的話、5/4 與 6/4 拍；2026-12-04 查閱"
+  },
+  {
+   "title": "Pictures at an Exhibition",
+   "publisher": "波士頓交響樂團（BSO）曲目解說",
+   "date": "未註明",
+   "url": "https://www.bso.org/works/pictures-at-an-exhibition",
+   "note": "拉威爾 1922 年夏天為庫塞維茲基配器、庫塞維茲基專用與美國首演、基輔大門設計未建成、編制與中音薩克斯風；2026-12-04 查閱"
+  },
+  {
+   "title": "\"Pictures at an Exhibition\" (Orchestration: Maurice Ravel)",
+   "publisher": "維也納交響樂團（Wiener Symphoniker）",
+   "date": "未註明",
+   "url": "https://www.wienersymphoniker.at/en/opus/pictures-exhibition-orchestration-maurice-ravel",
+   "note": "1922 年 10 月 19 日巴黎首演、拉威爾版約 35 分鐘、列出四段〈漫步〉；2026-12-04 查閱"
+  },
+  {
+   "title": "Pictures at an Exhibition",
+   "publisher": "Hollywood Bowl",
+   "date": "未註明",
+   "url": "https://www.hollywoodbowl.com/musicdb/pieces/7159/pictures-at-an-exhibition",
+   "note": "鋼琴原曲約 31 分鐘、拉威爾版是今天最常演出的版本、〈漫步〉代表穆索斯基走過展廳；2026-12-04 查閱"
+  },
+  {
+   "title": "125 Moments: 055 Mussorgsky's Pictures at an Exhibition",
+   "publisher": "芝加哥交響樂團（CSO）",
+   "date": "未註明",
+   "url": "https://chicagosymphony.org/inside-the-music/article/8567/125-moments-055-mussorgskys-pictures-at-an-ex",
+   "note": "萊納與芝加哥交響樂團 1957 年 RCA 錄音、錄於 Orchestra Hall；2026-12-04 查閱"
+  },
+  {
+   "title": "Russian Showpieces（唱片評論）",
+   "publisher": "MusicWeb International，John Phillips",
+   "date": "2004-12",
+   "url": "https://www.musicweb-international.com/classrev/2004/Dec04/Russian_Showpieces.htm",
+   "note": "萊納／芝加哥交響樂團 RCA Living Stereo 錄音與評價；該頁列兩個錄音日期未說明哪個屬《展覽會之畫》，稿中只寫 1957 年；2026-12-04 查閱"
+  },
+  {
+   "title": "Modest Mussorgsky",
+   "publisher": "維基百科（英文版，二手）",
+   "date": "未註明",
+   "url": "https://en.wikipedia.org/wiki/Modest_Mussorgsky",
+   "note": "穆索斯基生卒日期與享年、1874 年作品年代、列賓肖像；2026-12-04 查閱"
+  },
+  {
+   "title": "Pictures at an Exhibition (Stokowski orchestration)",
+   "publisher": "維基百科（英文版，二手）",
+   "date": "未註明",
+   "url": "https://en.wikipedia.org/wiki/Pictures_at_an_Exhibition_(Stokowski_orchestration)",
+   "note": "拉威爾版開頭是銅管號角、與史托科夫斯基版的比較；2026-12-04 查閱"
+  },
+  {
+   "title": "Orchestral Masterpieces under the Microscope：Mussorgsky orch. Ravel, Pictures from an Exhibition",
+   "publisher": "Cambridge University Press",
+   "date": "未註明",
+   "url": "https://www.cambridge.org/core/books/orchestral-masterpieces-under-the-microscope/mussorgsky-orch-ravel-pictures-from-an-exhibition/568A696D9F554E9121B6F6164A97C716",
+   "note": "只讀到章節摘要：配器是庫塞維茲基的點子，首演在巴黎歌劇院；2026-12-04 查閱"
+  },
+  {
+   "title": "Portrait of M. P. Musorgsky（檔頁）",
+   "publisher": "Wikimedia Commons",
+   "date": "未註明",
+   "url": "https://commons.wikimedia.org/wiki/File:Ilya_Repin_-_%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%BE%D1%80%D0%B0_%D0%9C.%D0%9F.%D0%9C%D1%83%D1%81%D0%BE%D1%80%D0%B3%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_-_Google_Art_Project.jpg",
+   "note": "列賓肖像的年代、材質、尺寸、館藏、授權；2026-12-04 查閱"
+  },
+  {
+   "title": "Hartmann Chicks sketch for Trilby ballet（檔頁）",
+   "publisher": "Wikimedia Commons",
+   "date": "未註明",
+   "url": "https://commons.wikimedia.org/wiki/File:Hartmann_Chicks_sketch_for_Trilby_ballet.jpg",
+   "note": "雛雞服裝設計稿的年代、尺寸與展覽目錄的描述、授權；2026-12-04 查閱"
+  }
+ ]
+}
