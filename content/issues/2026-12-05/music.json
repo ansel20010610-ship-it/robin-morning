@@ -1,0 +1,275 @@
+{
+ "column": "music",
+ "date": "2026-12-05",
+ "title": "他替《天方夜譚》取好標題，後來又自己拿掉",
+ "dek": "林姆斯基－高沙可夫寫了一首講故事的曲子，卻不想讓聽的人被故事綁住。他是怎麼做的？",
+ "brief": "《天方夜譚》是俄國作曲家林姆斯基－高沙可夫 1888 年寫的管弦樂曲，用一把獨奏小提琴代表每晚講故事的謝赫拉莎德。他先替四個樂章取了故事標題，新版又自己拿掉，因為不想把聽的人綁在太明確的故事上。這首後來被編成芭蕾舞劇，2010 年也出現在冬奧冰上。",
+ "topic_key": "music:rimsky-korsakov-op35",
+ "updated_at": "2026-12-05T00:47:00+08:00",
+ "spoiler": null,
+ "disclaimer": null,
+ "form": "timeline",
+ "voice": "listener",
+ "hero": {
+  "type": "figure",
+  "id": "hero",
+  "kind": "portrait",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Walentin_Alexandrowitsch_Serow_004.jpg/1280px-Walentin_Alexandrowitsch_Serow_004.jpg",
+  "width": 1280,
+  "height": 1053,
+  "alt": "一幅油畫肖像：一個戴圓框眼鏡、留灰白長鬍子的男人坐在桌前，身體向左傾，右手拿著鉛筆指向攤開的大本樂譜，左手按著樂譜的邊；桌上左側有一根點著的蠟燭和墨水瓶，背後的木櫃上疊著一堆紙。",
+  "caption": "瓦倫汀・謝洛夫（Valentin Serov），〈作曲家尼古拉・林姆斯基－高沙可夫肖像〉，1898 年，布面油畫，94 × 111 公分，莫斯科特列恰科夫美術館；畫是收藏家特列恰科夫為他的肖像畫廊訂的。畫裡的人正在看樂譜。《天方夜譚》是十年前，1888 年夏天寫的。",
+  "credit": "瓦倫汀・謝洛夫（Valentin Serov）；莫斯科特列恰科夫美術館；影像來自 The Yorck Project，經 Wikimedia Commons 上傳",
+  "license": "Public domain",
+  "license_url": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Walentin_Alexandrowitsch_Serow_004.jpg",
+  "made": "1898"
+ },
+ "body": [
+  {
+   "type": "p",
+   "text": "今天這首是**林姆斯基－高沙可夫**的《天方夜譚》，1888 年寫的，四個樂章，整首約四十幾分鐘。他是俄國人，年輕時當過海軍軍官，後來在聖彼得堡的音樂院教作曲和配器。配器就是決定哪段旋律交給長笛、哪段交給小號，同一段旋律換個樂器，聽起來完全不同。昨天《展覽會之畫》的穆索斯基，是他的同伴。"
+  },
+  {
+   "type": "p",
+   "text": "《天方夜譚》就是一千零一夜，阿拉伯世界的民間故事。國王每天娶一個新娘，隔天就殺掉。**謝赫拉莎德**自願嫁給他，每晚講一個說到一半的故事，講了一千零一夜，國王最後放棄了殺人。這首曲子講的就是她。"
+  },
+  {
+   "type": "p",
+   "text": "這首在冰上出現過。2010 年溫哥華冬奧，美國選手萊薩切克（Evan Lysacek）自由滑用的就是它的選段，他拿了男單金牌。"
+  },
+  {
+   "type": "timeline",
+   "title": "《天方夜譚》（Scheherazade）：從想法到後來的樣子",
+   "items": [
+    {
+     "when": "1887 年冬",
+     "label": "冬天，他想到要寫這首",
+     "note": "林姆斯基－高沙可夫當時正忙著替過世的朋友鮑羅定整理歌劇《伊戈爾王》；忙到一半，他想到要寫一首管弦樂曲，題材取自《天方夜譚》裡的幾段故事。"
+    },
+    {
+     "when": "1888 年初夏",
+     "label": "全家搬到鄉下莊園",
+     "note": "他帶著全家搬到盧加（Luga）附近的格林卡－馬夫里納莊園，在湖邊把曲子寫完。"
+    },
+    {
+     "when": "1888.6.4–8.7",
+     "label": "手稿上記的寫作日期",
+     "note": "他親筆手稿上記的完成日期是 6 月 4 日到 8 月 7 日；同一個夏天，他還寫了《復活節序曲》。"
+    },
+    {
+     "when": "1888 年夏",
+     "label": "替四個樂章想好名字",
+     "note": "本來想叫「前奏曲、敘事曲、慢板、終曲」，聽了李亞多夫等人的意見，改用《天方夜譚》的故事當標題。"
+    },
+    {
+     "when": "1888 年秋",
+     "label": "在聖彼得堡首演",
+     "note": "作曲家自己指揮。各來源的日期不一：多數寫舊曆 10 月 22 日（新曆 11 月 3 日），也有寫 10 月 28 日的。"
+    },
+    {
+     "when": "1889 年",
+     "label": "樂譜在萊比錫出版",
+     "note": "出版商是別利亞耶夫（M. P. Belaieff）；IMSLP 列的版次是 1889 年，總譜版號 178。"
+    },
+    {
+     "when": "之後的新版",
+     "label": "他把四個樂章的標題拿掉",
+     "note": "他自己說，是因為不喜歡把曲子綁在太明確的故事上。"
+    },
+    {
+     "when": "1900.3",
+     "label": "他到布魯塞爾指揮這首",
+     "note": "在鑄幣局劇院（Théâtre de la Monnaie）的俄國音樂會上，他在自傳裡說，這首很受當地聽眾喜歡。"
+    },
+    {
+     "when": "1910.6.4",
+     "label": "巴黎歌劇院演出芭蕾舞劇",
+     "note": "俄羅斯芭蕾舞團用這首曲子編成舞劇《天方夜譚》；作曲家的遺孀抗議音樂被這樣處理。"
+    },
+    {
+     "when": "2010.2.18",
+     "label": "冬奧自由滑的配樂",
+     "note": "美國選手萊薩切克（Evan Lysacek）在溫哥華冬奧用這首的選段滑自由滑，拿到金牌。"
+    }
+   ],
+   "caption": "首演日期各來源不一：舊曆 10 月 22 日（新曆 11 月 3 日）與 10 月 28 日兩種說法並存，本表取前者並註明。"
+  },
+  {
+   "type": "h",
+   "text": "先取標題，再拿掉"
+  },
+  {
+   "type": "p",
+   "text": "1887 到 88 年的冬天，他正忙著替過世的朋友鮑羅定整理歌劇《伊戈爾王》，忙到一半，想到要寫這首。四個樂章後來分別叫：海與辛巴達的船、卡蘭達王子（Kalendar Prince）的故事、年輕王子與年輕公主、巴格達的節慶。辛巴達是故事裡出海冒險的水手。"
+  },
+  {
+   "type": "p",
+   "text": "可是新版出來時，這些標題被他自己拿掉了。他在自傳裡說，他不喜歡把曲子寫得太像在對應某個明確的故事。他要的是下面這個："
+  },
+  {
+   "type": "quote",
+   "text": "我只希望聽的人，如果喜歡這首曲子當交響音樂來聽，會帶走這樣一個印象：這無疑是一段東方的敘事，講了許多各式各樣的神話奇事，而不只是接連演奏的四首曲子，只是用四個樂章共通的主題寫成。",
+   "cite": "林姆斯基－高沙可夫《我的音樂人生》（My Musical Life），談《天方夜譚》；Judah A. Joffe 英譯，1923 年第二版，書中把曲名拼成 Shekherazada；中文本文自譯",
+   "original": "All I had desired was that the hearer, if he liked my piece as symphonic music, should carry away the impression that it is beyond doubt an oriental narrative of some numerous and varied fairy-tale wonders and not merely four pieces played one after the other and composed on the basis of themes common to all the four movements."
+  },
+  {
+   "type": "h",
+   "text": "一把小提琴，一個說故事的人"
+  },
+  {
+   "type": "p",
+   "text": "把四段串起來的，是**獨奏小提琴**，也就是在樂團前面單獨拉的那一把。它代表謝赫拉莎德本人，對著嚴厲的蘇丹說她的奇妙故事。第一、二、四樂章的開頭、第三樂章的中間，還有最後的結尾，都是它。"
+  },
+  {
+   "type": "p",
+   "text": "他還特別提醒，別以為某段旋律就固定代表某個人。曲子開頭那句低音樂器沉重的樂句，是在畫蘇丹。它在第一樂章變成辛巴達的船底下滾動的海，又出現在卡蘭達王子的故事裡，那個故事裡根本沒有蘇丹。同一段旋律，每次換一張臉。"
+  },
+  {
+   "type": "h",
+   "text": "後來怎麼走到今天"
+  },
+  {
+   "type": "p",
+   "text": "首演在聖彼得堡，1888 年秋天，他自己指揮。確切的日子各家說法不同：有寫舊曆 10 月 22 日（新曆 11 月 3 日），也有寫 10 月 28 日。我就不替你挑了。他自傳只說，這首在那一季的俄國交響音樂會上演出，很成功。1889 年樂譜在萊比錫出版。1900 年 3 月他到布魯塞爾指揮俄國音樂專場，他在自傳裡寫，《天方夜譚》很受歡迎，同場的另一首《薩德科》反應普通。"
+  },
+  {
+   "type": "p",
+   "text": "1910 年 6 月 4 日，狄亞基列夫的**俄羅斯芭蕾舞團**在巴黎歌劇院演出舞劇《天方夜譚》，編舞是福金，布景和服裝由巴克斯特畫。作曲家那時已經去世兩年，他的遺孀抗議這齣舞劇對她丈夫音樂的處理。下面是巴克斯特的服裝設計稿。"
+  },
+  {
+   "type": "figure",
+   "id": "f1",
+   "kind": "illustration",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Costume_Design_for_a_Eunuch_in_Scheherazade_MET_DP858641.jpg/1280px-Costume_Design_for_a_Eunuch_in_Scheherazade_MET_DP858641.jpg",
+   "width": 1280,
+   "height": 1979,
+   "alt": "一張白紙上的水彩設計稿：一個戴高高的紅色圓筒帽的人物站著，穿紅色鑲金線的長袖外衣、橘色燈籠褲，脖子上有好幾圈珍珠項鍊；右手舉著一個托盤，盤上放一把沾著紅色斑點的彎刀，左手垂在身側。左上角寫著 SHEHERASADE。",
+   "caption": "雷昂・巴克斯特（Léon Bakst），〈《天方夜譚》太監服裝設計〉，約 1910 年，水粉與石墨加金漆，43.2 × 27.3 公分，紐約大都會博物館（館藏號 2015.787.6）。這是 1910 年巴黎那齣芭蕾舞劇的服裝稿，不是 1888 年的原曲。",
+   "credit": "雷昂・巴克斯特（Léon Bakst）；紐約大都會博物館（Bequest of Sallie Blumenthal, 2015）；影像經 Wikimedia Commons 上傳，CC0",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Costume_Design_for_a_Eunuch_in_Scheherazade_MET_DP858641.jpg",
+   "made": "約 1910"
+  },
+  {
+   "type": "h",
+   "text": "聽哪一版"
+  },
+  {
+   "type": "p",
+   "text": "我挑**畢侃**（Sir Thomas Beecham）指揮皇家愛樂管弦樂團，1957 年的錄音。評論都稱讚演奏，尤其是木管，還有畢侃一貫的優雅。代價是 1950 年代的音響，有評論說低音不夠。"
+  },
+  {
+   "type": "music",
+   "composer": "林姆斯基－高沙可夫（Nikolai Rimsky-Korsakov）",
+   "work": "交響組曲《天方夜譚》，作品 35",
+   "work_original": "Scheherazade, Op. 35",
+   "composed": "1888 年（手稿記 6 月 4 日至 8 月 7 日）",
+   "performers": "湯瑪斯・畢侃（Sir Thomas Beecham）指揮 皇家愛樂管弦樂團（Royal Philharmonic Orchestra）；小提琴獨奏 史提芬・史塔瑞克（Steven Staryk）",
+   "recording": "EMI，1957 年 3 月 17–19 日與 28 日錄音於倫敦金斯威廳（Kingsway Hall）",
+   "duration": "約 40 至 45 分鐘（各版本不同）",
+   "movements": [
+    "I. The Sea and Sinbad's Ship (Largo e maestoso)",
+    "II. The Story of the Kalendar Prince (Lento)",
+    "III. The Young Prince and the Young Princess (Andantino quasi allegretto)",
+    "IV. Festival at Baghdad (Allegro molto)"
+   ],
+   "spotify": {
+    "album": "",
+    "tracks": [],
+    "query": "Rimsky-Korsakov Scheherazade Beecham Royal Philharmonic Orchestra",
+    "artist_hint": "Beecham",
+    "track_filter": [
+     "Scheherazade"
+    ]
+   }
+  }
+ ],
+ "sources": [
+  {
+   "title": "My Musical Life（Judah A. Joffe 英譯，第二版）",
+   "publisher": "林姆斯基－高沙可夫自傳，Alfred A. Knopf 1923；掃描檔在 IMSLP",
+   "date": "1923",
+   "url": "https://s9.imslp.org/files/imglnks/usimg/7/72/IMSLP721391-PMLP52433-My_Musical_Life_eng_edt.pdf",
+   "note": "印刷頁 246–249「Shekherazada」一節：1887–88 年冬天的想法、搬到 Nyezhgovitsy、夏天完成、作曲家自述的「節目」、本來想用的標題、新版拿掉標題、引文；另有布魯塞爾指揮一段；2026-12-04 查閱"
+  },
+  {
+   "title": "Scheherazade (Rimsky-Korsakov)",
+   "publisher": "維基百科（英文版，二手）",
+   "date": "未註明",
+   "url": "https://en.wikipedia.org/wiki/Scheherazade_(Rimsky-Korsakov)",
+   "note": "手稿日期 6 月 4 日至 8 月 7 日、1888 年的前言（蘇丹的故事）、首演日期、四個樂章原標題、1910 年芭蕾、冬奧與電影的用例；2026-12-04 查閱"
+  },
+  {
+   "title": "Scheherazade (ballet)",
+   "publisher": "維基百科（英文版，二手）",
+   "date": "未註明",
+   "url": "https://en.wikipedia.org/wiki/Scheherazade_(ballet)",
+   "note": "1910 年 6 月 4 日巴黎歌劇院演出、編舞福金與巴克斯特、遺孀抗議（轉引 1918–19 年波士頓交響樂團節目單）；2026-12-04 查閱"
+  },
+  {
+   "title": "Scheherazade, Op.35 (Rimsky-Korsakov, Nikolay)",
+   "publisher": "IMSLP",
+   "date": "未註明",
+   "url": "https://imslp.org/wiki/Scheherazade,_Op.35_(Rimsky-Korsakov,_Nikolay)",
+   "note": "1889 年萊比錫別利亞耶夫初版、總譜版號 178、樂章標題、錄音長度範圍；2026-12-04 查閱"
+  },
+  {
+   "title": "Rimsky-Korsakov: Scheherazade",
+   "publisher": "波士頓交響樂團（BSO）曲目解說",
+   "date": "未註明",
+   "url": "https://www.bso.org/works/rimsky-korsakov-scheherazade",
+   "note": "1888 年夏天寫於 Nyezhgovitzy、首演日期（寫 10 月 28 日）、蘇丹主題不專屬蘇丹、小提琴主題代表謝赫拉莎德、轉引作曲家自述；2026-12-04 查閱"
+  },
+  {
+   "title": "Scheherazade, Op. 35",
+   "publisher": "Composers Datebook（American Public Media / Classical MPR）",
+   "date": "2004-11-03",
+   "url": "https://www.yourclassical.org/episode/2004/11/03/middle-eastern-sounds-from-rimsky-korsakov-and-reza-vali",
+   "note": "首演列在 1888 年聖彼得堡、註明儒略曆 10 月 22 日；2026-12-04 查閱"
+  },
+  {
+   "title": "Sheherazade, symphonic suite arranged for piano（曲目頁）",
+   "publisher": "compozitor.spb.ru",
+   "date": "未註明",
+   "url": "https://compozitor.spb.ru/eng/catalog/piano/rimsky-korsakov-n-sheherazade-symphonic-suite-arrang-for-piano/",
+   "note": "寫首演在 1888 年 10 月 22 日、俄羅斯音樂協會的音樂會、作曲家指揮（該頁未說明新舊曆）；2026-12-04 查閱"
+  },
+  {
+   "title": "Rimsky-Korsakov: Sheherazade（曲目介紹）",
+   "publisher": "oocities.org 上的曲目介紹（二手）",
+   "date": "未註明",
+   "url": "https://www.oocities.org/vienna/3606/shehe.html",
+   "note": "1900 年 3 月 18 日布魯塞爾演出、1888 年 7 月 7 日致葛拉祖諾夫的信說沒有特定標題；該頁首演日期寫 11 月 9 日，與他處不同，稿中不採；2026-12-04 查閱"
+  },
+  {
+   "title": "Nikolai Rimsky-Korsakov",
+   "publisher": "維基百科（英文版，二手）",
+   "date": "未註明",
+   "url": "https://en.wikipedia.org/wiki/Nikolai_Rimsky-Korsakov",
+   "note": "生卒年、曾任海軍軍官、五人組成員、聖彼得堡音樂院教授、俄羅斯交響音樂會；2026-12-04 查閱"
+  },
+  {
+   "title": "Rimsky-Korsakov: Scheherazade / Borodin: Polovtsian Dances（唱片評論）",
+   "publisher": "MusicWeb International，Paul Serotsky",
+   "date": "2003-07",
+   "url": "https://musicweb-international.com/classrev/2003/Aug03/Rimsky_Beecham.htm",
+   "note": "畢侃／皇家愛樂、小提琴獨奏史塔瑞克、1957 年 3 月 17–19 與 28 日金斯威廳錄音、EMI Great Recordings of the Century、評語；2026-12-04 查閱"
+  },
+  {
+   "title": "Korsakov: Scheherazade, Beecham（唱片評論）",
+   "publisher": "ClassicsToday",
+   "date": "2000-07-09",
+   "url": "https://www.classicstoday.com/review/review-4279",
+   "note": "EMI 重發、木管演奏獲讚、錄音低頻不足的批評；2026-12-04 查閱"
+  },
+  {
+   "title": "Evan Lysacek: Vancouver 2010",
+   "publisher": "NBC Sports",
+   "date": "未註明",
+   "url": "https://www.nbcsports.com/olympics/news/evan-lysacek-vancouver-2010",
+   "note": "萊薩切克 2010 年 2 月 18 日溫哥華冬奧自由滑，配樂為《天方夜譚》選段；2026-12-04 查閱"
+  }
+ ]
+}
