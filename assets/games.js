@@ -13,6 +13,10 @@ const nextWeekday = (d) => { let t = Date.parse(`${d}T00:00:00Z`) + DAY; while (
 const WD = "日一二三四五六";
 const md = (d) => `${Number(d.slice(5, 7))} 月 ${Number(d.slice(8, 10))} 日（${WD[new Date(`${d}T00:00:00Z`).getUTCDay()]}）`;
 const OPEN = 9 * 60; // 09:00: a guess for a day is shut when that day's market opens
+// 今日一課 turns its day at 07:30, with the morning paper (the owner 2026-12-05): before that it is still the day before — the next lesson, the 複習 and
+// 段考 due, and a sheet left open overnight all change then, not at midnight.
+const LESSON_TURN = 7 * 60 + 30;
+const lessonDay = () => { const n = twNow(); return n.minutes < LESSON_TURN ? iso(Date.parse(`${n.date}T00:00:00Z`) - DAY) : n.date; };
 
 // ——— 明早開獎 ———
 // The closes seen so far, { date: change }, the last 40 market days: every read of market.json passes through here.
@@ -576,7 +580,7 @@ function lessonRecord() {
 }
 function lessonState() {
   const st = lessonRecord(), d = st.done[st.n];
-  if (d && d.on < twNow().date && st.n < TOTAL && st.n + 1 <= WRITTEN && (!examAt(st.n) || st.passed?.[segOf(st.n)] < twNow().date)) { st.n++; store.set(LKEY, st); }
+  if (d && d.on < lessonDay() && st.n < TOTAL && st.n + 1 <= WRITTEN && (!examAt(st.n) || st.passed?.[segOf(st.n)] < lessonDay())) { st.n++; store.set(LKEY, st); }
   return st;
 }
 // 段考 (the owner 2026-11-28 「段考」; his picks 2026-11-29: every 10 lessons, 9 of 10 to pass): the day after the tenth lesson of a stretch is
@@ -589,7 +593,7 @@ const SEG = 10, PASS = 9, EXAM_N = 10;
 const examAt = (n) => n % SEG === 0 || n === TOTAL, segOf = (n) => Math.ceil(n / SEG);
 const segLessons = (n) => Array.from({ length: n - (segOf(n) - 1) * SEG }, (_, j) => (segOf(n) - 1) * SEG + 1 + j); // the stretch up to lesson n
 function examOf(st) {
-  const today = twNow().date, seg = segOf(st.n), d = st.done[st.n];
+  const today = lessonDay(), seg = segOf(st.n), d = st.done[st.n];
   if (!examAt(st.n) || !d || d.on >= today || (st.passed?.[seg] && st.passed[seg] < today)) return null; // passed today: the result stays on the sheet
   let ex = st.exam?.seg === seg && st.exam.q.every(([n, i]) => lessonOf(n)?.exam?.[i]) ? st.exam : null; // a set naming a game no lesson has is set again
   if (!ex || (ex.at >= ex.q.length && ex.ok < PASS && ex.on < today)) { // a fresh ten: the first try, or the day after the one that fell short was finished
@@ -603,7 +607,7 @@ function examOf(st) {
   }
   return ex;
 }
-const dueAgain = (st) => st.again.find(([, , on]) => on < twNow().date);
+const dueAgain = (st) => st.again.find(([, , on]) => on < lessonDay());
 // 複習舊招 (the owner the same day): a learned lesson comes back 3, 7, 21 and 60 days after the day it was learned (his pick 2026-11-29: 「甲 從學會那天算」;
 // a day already gone, for a reader who came late, is tomorrow), each time in a real game not seen before while there are some (lessons.js review). All
 // that are due come after the day's lesson, one after another, the longest due first (his pick the same day: 「甲 到期的全出」). A wrong move or a look
@@ -612,7 +616,7 @@ const GAPS = [3, 7, 21, 60];
 const addDays = (d, k) => iso(Date.parse(`${d}T00:00:00Z`) + k * DAY);
 const daysTo = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / DAY);
 function dueReview(st) {
-  const today = twNow().date;
+  const today = lessonDay();
   const due = Object.entries(st.rev).filter(([n, r]) => r.due <= today && lessonOf(Number(n))?.review?.length).sort((a, b) => a[1].due.localeCompare(b[1].due))[0];
   return due ? Number(due[0]) : null;
 }
@@ -624,7 +628,7 @@ function pickTask(st) {
   const ex = examOf(st); if (ex && ex.at < ex.q.length) return { n: ex.q[ex.at][0], ri: ex.q[ex.at][1], ex: true, again: false, kind: "" };
   if (!st.done[st.n] && lessonOf(st.n)) { const got = [...(st.got[st.n] || []), ...(st.peek[st.n] || [])]; return { n: st.n, i: [0, 1, 2].find((i) => !got.includes(i)) ?? 0, again: false, kind: "" }; } // all three marked but not learned (a record gone wrong): the first again, which learns it
   const r = dueReview(st);
-  if (ex && (!r || SCORED !== twNow().date)) return { n: st.n, ex: true, kind: "examdone" }; // the result first (passed or not); its button leads on to the 複習 due
+  if (ex && (!r || SCORED !== lessonDay())) return { n: st.n, ex: true, kind: "examdone" }; // the result first (passed or not); its button leads on to the 複習 due
   if (r) { const k = lessonOf(r), seen = st.rev[r].seen || 0; return { n: r, i: 0, rev: true, ri: seen % k.review.length, unseen: seen < k.review.length, again: false, kind: "" }; }
   return { n: st.n, i: 0, again: false, kind: st.n === TOTAL && st.done[TOTAL] && st.passed?.[segOf(TOTAL)] ? "alldone" : "learned" }; // after the last 段考 only 複習 is left
 }
@@ -632,7 +636,7 @@ function pickTask(st) {
 // (lessons.js loadLessons) before the sheet is drawn. SHELVED holds the files fetched, so a file lacking a lesson is not fetched on and on.
 const SHELVED = new Set();
 function neededOf(st) {
-  const today = twNow().date, ns = [st.n, ...st.again.map(([n]) => n)];
+  const today = lessonDay(), ns = [st.n, ...st.again.map(([n]) => n)];
   for (const [n, r] of Object.entries(st.rev || {})) if (r?.due <= today) ns.push(Number(n));
   if (examAt(st.n)) { ns.push(...segLessons(st.n)); if (st.exam?.seg === segOf(st.n)) ns.push(...st.exam.q.map(([n]) => n)); }
   return [...new Set(ns)].filter((n) => Number.isInteger(n) && n >= 1 && n <= WRITTEN);
@@ -661,7 +665,7 @@ function lessonHtml() {
   if (!k) return `<div class="gm-slip gl-lesson"><p class="gm-head">今日一課</p><p class="gl-wait">第 ${st.n} 課還在寫，明天見。</p></div>`;
   // a sheet with nothing left to do today is picked again each time, so a 複習 due since it was drawn shows up; a sheet picked on another day (the
   // page left open overnight) is put away and today's picked
-  const today = twNow().date;
+  const today = lessonDay();
   if (L && L.on !== today) L = null;
   if (!L || ["learned", "alldone", "examdone"].includes(L.kind) || (!L.again && !L.rev && !L.ex && L.n !== st.n)) L = { ...pickTask(st), moves: [], sel: -1, say: "", on: today };
   if (L.kind === "alldone") return sheetOf(`${TOTAL} 課全部學完了`);
@@ -690,7 +694,7 @@ function lessonHtml() {
 // A sheet drawn on another day — the page left open overnight — is drawn again for today: when the app comes back to the front (app.js draws
 // #/games anew only on a new visit), or at a tap on it.
 let DRAWN = "", ROOT = null;
-const staleSheet = () => DRAWN !== twNow().date;
+const staleSheet = () => DRAWN !== lessonDay();
 function wakeLesson(root) {
   if (!ROOT) document.addEventListener("visibilitychange", () => {
     const b = !document.hidden && staleSheet() && ROOT.isConnected && ROOT.querySelector(".gl-lesson");
@@ -700,7 +704,7 @@ function wakeLesson(root) {
 }
 // 今日一課 drawn so that whatever goes wrong in it (a record or a lesson file of a shape it does not expect) stays in its own box: 對局 and 開獎・巴薩 are drawn as ever.
 function lessonSheet() {
-  DRAWN = twNow().date;
+  DRAWN = lessonDay();
   try { return lessonHtml(); } catch { L = null; return sheetOf("今日一課暫時打不開"); }
 }
 function examHtml(st) {
@@ -726,7 +730,7 @@ function examHtml(st) {
     ${says}${acts}</div>`;
 }
 function settle(peeked) { // the puzzle on the sheet is finished: by yourself, or by looking
-  const st = lessonState(), { n, i } = L, today = twNow().date, add = (o) => { o[n] = [...new Set([...(o[n] || []), i])]; };
+  const st = lessonState(), { n, i } = L, today = lessonDay(), add = (o) => { o[n] = [...new Set([...(o[n] || []), i])]; };
   if (L.ex) { // 段考: found by yourself with no wrong move counts; anything else does not
     const ex = st.exam, clean = !peeked && !L.miss;
     if (clean) ex.ok++; else ex.miss.push(ex.at);
@@ -755,12 +759,12 @@ function wireLesson(root) {
   const redraw = () => { box.outerHTML = lessonSheet(); wireLesson(root); };
   if (!L || !lessonOf(L.n) || !box.querySelector(".gc-board")) { // a sheet with no board (the 段考 result, the last word, a word for a lesson not there)
     box.addEventListener("click", (ev) => {
-      if (L?.kind === "examdone" && ev.target.closest('.gl-acts [data-l="next"]')) { SCORED = twNow().date; L = null; redraw(); } // the result's button (when 複習 is due) leads on to them
+      if (L?.kind === "examdone" && ev.target.closest('.gl-acts [data-l="next"]')) { SCORED = lessonDay(); L = null; redraw(); } // the result's button (when 複習 is due) leads on to them
       else if (staleSheet()) { L = null; redraw(); }
     });
     return;
   }
-  const K = lessonOf(L.n), q = curQ(), T = K.say, stale = staleSheet; // a sheet left open past midnight: a tap brings today's
+  const K = lessonOf(L.n), q = curQ(), T = K.say, stale = staleSheet; // a sheet left open past 07:30: a tap brings today's
   box.querySelector(".gl-acts")?.addEventListener("click", (ev) => {
     const a = ev.target.closest("[data-l]")?.dataset.l; if (!a || L.busy) return;
     if (a === "next" || stale()) { L = null; redraw(); return; }
