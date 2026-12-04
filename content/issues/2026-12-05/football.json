@@ -1,0 +1,422 @@
+{
+  "column": "football",
+  "date": "2026-12-05",
+  "title": "亞馬爾缺整個 12 月，弗利克說他信這批人",
+  "dek": "12 月 4 日賽前記者會：亞馬爾缺塞爾塔、曼城等五場；國王盃抽到作客薩拉戈薩。",
+  "brief": "昨晚巴薩沒有比賽。弗利克賽前記者會說，亞馬爾整個 12 月都不會上場，克里斯滕森也缺陣對塞爾塔。巴薩國王盃抽到作客薩拉戈薩，下一場是台灣時間 12 月 6 日（週日）凌晨 4 點，主場對塞爾塔。",
+  "topic_key": "football:2026-12-05",
+  "form": "list",
+  "voice": "fan",
+  "updated_at": "2026-12-05T02:46:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "next": {
+    "opponent": "塞爾塔",
+    "competition": "西甲",
+    "kickoff": "2026-12-06T04:00+08:00",
+    "venue": "諾坎普",
+    "home": true
+  },
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Dani_Olmo_France_v_Spain_7.24.26-065.jpg/1280px-Dani_Olmo_France_v_Spain_7.24.26-065.jpg",
+    "width": 1280,
+    "height": 853,
+    "alt": "草地球場上，一名穿白色 10 號球衣、背上印著 OLMO、搭配酒紅短褲的球員背對鏡頭，右腳正要觸到前方的足球，後方是藍色廣告板和看台上的觀眾。",
+    "caption": "奧爾莫（10 號），Bryan Berlin 攝於 2026 年 7 月世界盃法國對西班牙。資料照片，非當日比賽畫面。",
+    "credit": "Bryan Berlin／Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dani_Olmo_France_v_Spain_7.24.26-065.jpg",
+    "made": "2026"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長早。昨晚巴薩沒有比賽，今早最要緊的事是弗利克 12 月 4 日（週五）的賽前記者會：**亞馬爾整個 12 月都不會上場**。"
+    },
+    {
+      "type": "p",
+      "text": "亞馬爾是巴薩 19 歲的右邊鋒，今季 19 場 15 球 15 助攻（ESPN 的數字）。12 月 2 日 2 比 1 贏馬競那場他被換下，12 月 3 日官網確認是右大腿後側輕傷，這在上一期報過。今天新的部分是他缺哪幾場。"
+    },
+    {
+      "type": "p",
+      "text": "ESPN 列的清單：本月西甲對塞爾塔、馬拉加、皇家社會，歐冠對曼城，國王盃對皇家薩拉戈薩，他都不在，ESPN 說確認缺到一月。下一場塞爾塔是台灣時間 12 月 6 日（週日）凌晨 4 點，主場諾坎普。這是他受傷之後，第一場沒有他的比賽。"
+    },
+    {
+      "type": "h",
+      "text": "弗利克怎麼說亞馬爾"
+    },
+    {
+      "type": "p",
+      "text": "ESPN 引了弗利克的話：「To miss such a huge player, one of our best players, is not easy but we have to manage it」，缺這麼大的球員不容易，但我們得處理。他又說：「It is not a big injury. He feels OK, but the scan showed something and we have to take care.」不是大傷，他自己覺得還好，不過檢查看到了東西，我們得小心。"
+    },
+    {
+      "type": "p",
+      "text": "官網寫的版本措辭不一樣。弗利克說，失去最好的球員之一從來不容易，但這批球員品質很高，他完全相信他們；亞馬爾自己覺得沒事，只是檢查顯示有東西在那裡。"
+    },
+    {
+      "type": "p",
+      "text": "弗利克也誇了他。ESPN 引的原話是：「In these skills, he's the best player in the world. In the offence, with the ball, in the last third, he's the best player.」他說亞馬爾在這些技術上是世界最好，進攻、帶球、最後三分之一場，他最好。"
+    },
+    {
+      "type": "h",
+      "text": "塞爾塔一戰：誰缺，誰補"
+    },
+    {
+      "type": "p",
+      "text": "ESPN 列出對塞爾塔仍然缺陣的人：**德容、哈維・埃斯帕特、貝爾納爾、巴爾哈吉**，克里斯滕森也確定缺陣。ESPN 沒有把孔德列進去。"
+    },
+    {
+      "type": "p",
+      "text": "克里斯滕森這次，ESPN 形容是「another niggling injury」，又是一個反覆發作的小傷。弗利克說：「It's a pity, also for him, because he plays two games and then he's out again.」又說：「The situation is not good for him or us. We need a player with his quality to be available; to count on him.」意思是對他、對球隊都不好，球隊需要他的水準，而且要能指望他。官網沒有他的醫療公告，只有記者會的話。"
+    },
+    {
+      "type": "p",
+      "text": "貝爾納爾，官網引弗利克的說法是還有輕微的肌肉問題，要再等，也許曼城那場可以上。費爾明，官網摘要寫他的停賽已經結束，回到可出賽名單。孔德官方沒有傷情公告；Goal 轉述西班牙《Sport》的報導，說他沒有新傷，但可能為對曼城的歐冠輪休。這是報導，不是官方。"
+    },
+    {
+      "type": "p",
+      "text": "亞馬爾右路誰來補？ESPN 的分析是阿德耶米最直接，算同類型的替身。另一種可能是拉菲尼亞拉回邊路，讓加布里埃爾・熱蘇斯踢中路。費爾明、奧爾莫、加維、坎塞洛以前也踢過邊路。這是 ESPN 的分析，不是官方先發。"
+    },
+    {
+      "type": "p",
+      "text": "年輕人也有機會。ESPN 寫，比利時邊鋒比西瓦（Jesse Bisiwu，今夏 850 萬歐元從布魯日簽來，今季多半在二隊）12 月 4 日被叫上一隊練球，弗利克對他說：「You have the second chance here with us, use it.」官網寫二隊有三個人跟一隊上最後一次訓練：Àlex Campos、Orian Goren、Jesse Bisiwu。"
+    },
+    {
+      "type": "p",
+      "text": "賽程這麼擠，弗利克也提到休息。官網的轉述是：沒辦法放球員假，讓他們腦子休息，沒這個選項，也許曼城那場的隔天可以；眼前就是要這三分。"
+    },
+    {
+      "type": "h",
+      "text": "國王盃：作客薩拉戈薩"
+    },
+    {
+      "type": "p",
+      "text": "12 月 4 日國王盃三十二強抽籤，巴薩抽到**皇家薩拉戈薩**，單場淘汰，巴薩作客。官網寫的時間是 12 月 15 日（週二）西班牙 21:00，台灣 12 月 16 日（週三）凌晨 4 點，沒寫球場。但官網的賽程頁還掛著 12 月 16 日、時間待定；ESPN 則寫三十二強在 12 月 15 到 17 日之間踢。我先照官網新聞稿的時間，賽程頁還沒更新。"
+    },
+    {
+      "type": "p",
+      "text": "薩拉戈薩現在在西班牙第三級聯賽。官網寫他們以 31 分領先 B 組，領先第二名四分；12 月 3 日國王盃第二輪 5 比 0 贏布爾戈斯。ESPN 提醒，他們 1995 年拿過歐洲優勝者盃，決賽贏的是阿森納。"
+    },
+    {
+      "type": "p",
+      "text": "巴薩、皇馬、馬競、皇家社會因為要去踢中場的西班牙超級盃，所以到這一輪才加入國王盃，頭部球隊全部客場。巴薩是國王盃史上最多冠軍的球隊，32 座，最近一次是 2025 年；第二名畢爾包 24 座，皇馬 20 座。決賽 2027 年 4 月 24 日在卡爾圖哈體育場。"
+    },
+    {
+      "type": "h",
+      "text": "16 歲的圖恩卡拉"
+    },
+    {
+      "type": "p",
+      "text": "上一期沒報到的一則，補上。巴薩青訓前鋒**圖恩卡拉**（Ebrima Tunkara），16 歲，西班牙 U17 的一員。12 月 3 日（台灣 12 月 4 日凌晨）U17 世界盃十六強，西班牙 1 比 0 贏愛爾蘭，唯一的球是他第 4 分鐘的頭球，ESPN 的比賽紀錄和報導一致。他 4 場進了 5 球。"
+    },
+    {
+      "type": "p",
+      "text": "八強對手是阿根廷，12 月 7 日（週一）在杜哈。ESPN 寫他生在甘比亞，八歲進巴薩，今年夏天季前賽跟過一隊，上個月西甲對阿拉維斯和對馬競，兩場都在板凳上。"
+    },
+    {
+      "type": "news",
+      "title": "歐洲足壇速覽",
+      "items": [
+        {
+          "headline": "巴爾韋德跟皇馬續約到 2031 年",
+          "summary": "皇馬 12 月 4 日官宣，隊長巴爾韋德續約到 2031 年 6 月 30 日。他 28 歲，烏拉圭人，2016 年來到皇馬。皇馬給的數字是 391 場、45 球、14 座冠軍；Goal 寫的是 390 場，這裡照官方的。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50683595/real-madrid-federico-valverde-new-deal-2031",
+          "when": "12 月 4 日（週五）",
+          "place": "ES"
+        },
+        {
+          "headline": "勒沃庫森的梅迪納被禁賽六場",
+          "summary": "勒沃庫森（德甲球隊）的阿根廷後衛梅迪納被罰停六場。12 月 2 日德國盃對萊比錫，終場前他把萊比錫的格魯達推倒，還多次打到頭臉，雙方都吃紅牌，萊比錫延長賽 5 比 4 贏球。六場包括德甲年內剩下三場，加上三場盃賽；格魯達因為推開梅迪納，也被禁一場盃賽。ESPN 寫萊比錫不上訴；Goal 寫勒沃庫森打算上訴。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50685072/bayer-leverkusen-facundo-medina-six-game-ban-leipzig-gruda",
+          "when": "12 月 4 日（週五）",
+          "place": "DE"
+        },
+        {
+          "headline": "熱刺 1 比 1 富勒姆，波羅一球被吹掉",
+          "summary": "12 月 3 日，富勒姆穆尼茲 21 分鐘先進球，熱刺貝格瓦爾 60 分鐘遠射，球碰到巴塞改向入網，扳平。上半場波羅有一球，因為判定犯規羅賓遜而取消。熱刺全場只有一次射正，總教練德澤爾比賽後說：「Why, I don't know, I don't know if it was a foul or not」。熱刺目前第 8、19 分，下一場 12 月 6 日（週日）主場對阿森納，台灣時間 12 月 7 日凌晨 0:30。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50679459/tottenham-roberto-de-zerbi-omar-marmoush-fulham",
+          "when": "12 月 3 日（週四）",
+          "place": "GB"
+        },
+        {
+          "headline": "桑德蘭說裁判機構承認有錯，利物浦開場那球",
+          "summary": "12 月 2 日利物浦 2 比 1 桑德蘭，維爾茨 9 分鐘進球。VAR 看索博斯萊在邊線搶球的畫面，認為看不出球出界，進球有效。桑德蘭 12 月 3 日說，他們跟英超裁判管理機構 Pro Ref 的首席裁判官韋伯談過，對方承認助理裁判「沒有看球」；Sky 補充，桑德蘭沒有主張這球該取消。利物浦總教練伊拉奧拉 12 月 4 日說：「I think there is no conclusive image the ball is out.」",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50677691/sunderland-pro-ref-var-liverpool-goal",
+          "when": "12 月 3 日（週四）",
+          "place": "GB"
+        },
+        {
+          "headline": "馬雷斯卡：球迷也該聽到 VAR 的對話錄音",
+          "summary": "接上一期的新進展。曼城總教練馬雷斯卡 12 月 4 日說，Pro Ref 承認「there was a mistake」，就這樣，沒有更多。他要求公開 VAR 的對話錄音，理由是不只球會和教練，球迷也應該聽到。上一期報過，Pro Ref 承認阿森納對曼城補時那次約克雷斯手球，VAR 本來該請主裁去看螢幕（ESPN 引消息人士）。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50683392/enzo-maresca-man-city-transfers",
+          "when": "12 月 4 日（週五）",
+          "place": "GB"
+        },
+        {
+          "headline": "國王盃抽籤：皇馬、馬競、皇家社會都要作客",
+          "summary": "12 月 4 日國王盃三十二強抽籤，皇馬客場對第四級的皇家阿維拉，他們本週 1 比 0 淘汰了甲級的赫塔菲。馬競對阿羅薩，上季冠軍皇家社會對雷烏斯。單場淘汰，12 月 15 到 17 日踢，強隊都在客場。巴薩對薩拉戈薩的部分，上面講過了。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50683933/real-madrid-avila-barcelona-zaragoza",
+          "when": "12 月 4 日（週五）",
+          "place": "ES"
+        },
+        {
+          "headline": "塞內加爾正式抗議非洲足協的頒獎結果",
+          "summary": "塞內加爾足協 12 月 4 日說，已經向非洲足協（CAF）正式抗議 12 月 2 日在奈及利亞拉哥斯的頒獎典禮：摩洛哥拿下最佳球隊、球員、教練、門將。塞內加爾是今年一月非洲國家盃決賽的場上贏家，賽後非洲足協上訴委員會一度改判摩洛哥 3 比 0，上週體育仲裁法庭（CAS）一致判回塞內加爾的冠軍。塞內加爾要求 CAF 說明評選方式、提供投票稽核，還問為什麼 11 月 20 日投票截止沒有延後。CAF 還沒回應。這則只有 ESPN 轉述美聯社一個來源。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50685604/senegal-formally-protest-morocco-wins-awards-ceremony",
+          "when": "12 月 4 日（週五）",
+          "place": [
+            "SN",
+            "MA",
+            "NG"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "接下來：週日凌晨對塞爾塔"
+    },
+    {
+      "type": "p",
+      "text": "**台灣時間 12 月 6 日（週日）凌晨 4 點**，西甲第 15 輪，諾坎普，巴薩主場對塞爾塔。官網、拉利加官網和 ESPN 三邊的時間對得起來。裁判是 José María Sánchez Martínez（拉利加官網）。"
+    },
+    {
+      "type": "p",
+      "text": "ESPN 的積分榜：巴薩 15 場 14 勝 0 和 1 負，進 58 球失 17 球，42 分。塞爾塔第 15 名，14 場 2 勝 7 和 5 負，進 12 失 14，13 分。官網賽前稿的意思是，巴薩要守住領先皇馬至少 6 分的位置；皇馬 12 月 6 日（週日）西班牙 16:15 作客畢爾包，台灣晚上 11:15，在巴薩之後踢。"
+    },
+    {
+      "type": "table",
+      "title": "巴薩接下來五場（台灣時間）",
+      "head": [
+        "台灣時間",
+        "賽事",
+        "對手",
+        "場地"
+      ],
+      "rows": [
+        [
+          "12 月 6 日（週日）04:00",
+          "西甲第 15 輪",
+          "塞爾塔",
+          "主場，諾坎普"
+        ],
+        [
+          "12 月 9 日（週三）04:00",
+          "歐冠第 6 輪",
+          "曼城",
+          "主場，諾坎普"
+        ],
+        [
+          "12 月 13 日（週日）01:30",
+          "西甲第 16 輪",
+          "馬拉加",
+          "客場，拉羅塞達"
+        ],
+        [
+          "12 月 16 日（週三）04:00",
+          "國王盃三十二強",
+          "皇家薩拉戈薩",
+          "客場，薩拉戈薩"
+        ],
+        [
+          "12 月 20 日（週日）04:00",
+          "西甲第 17 輪",
+          "皇家社會",
+          "主場，諾坎普"
+        ]
+      ],
+      "caption": "依巴薩官網賽程頁與新聞（西班牙時間減七小時換算），12 月 5 日台灣凌晨讀取。國王盃一場，官網新聞寫 12 月 15 日 21:00（西班牙時間），賽程頁仍寫 12 月 16 日、時間待定；拉利加賽程可能調整。"
+    },
+    {
+      "type": "p",
+      "text": "接著的歐冠對曼城，西班牙時間 12 月 8 日（週二）21:00，台灣 12 月 9 日（週三）凌晨 4 點，主場。英超這幾天還有：12 月 5 日（週六）切爾西對利物浦，台灣晚上 8:30；熱刺對阿森納是台灣 12 月 7 日（週一）凌晨 0:30。西甲 12 月 6 日還有馬競對貝蒂斯。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FC Barcelona 賽程",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-05",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/schedule",
+      "note": "頁面註明 all times in peninsular Spain time：12 月 5 日 21:00 西甲對塞爾塔（Spotify Camp Nou）、12 月 8 日 21:00 歐冠對曼城、12 月 12 日 18:30 馬拉加、12 月 16 日（TBA）國王盃薩拉戈薩、12 月 19 日 21:00 皇家社會；12 月 4 日 18:00（UTC）後到 5 日清晨無巴薩賽程；台灣時間為換算；12 月 5 日台灣凌晨讀取"
+    },
+    {
+      "title": "Flick: 'I trust the team'",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-04",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4618804/hansi-flick-i-trust-the-team",
+      "note": "賽前記者會：亞馬爾、貝爾納爾、克里斯滕森；頁面只標 5 hrs ago，日期依新聞列表與記者會時間（12 月 4 日 13:00 CET）"
+    },
+    {
+      "title": "Ready for another test in La Liga",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-04",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4618790/ready-for-another-test-in-la-liga",
+      "note": "賽前稿：週六 21:00 CET、Spotify Camp Nou、Barça Atlètic 三人跟練；頁面只標相對時間"
+    },
+    {
+      "title": "When and where to watch Barça v Celta",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-04",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4618516/when-and-where-to-watch-fc-barcelona-v-rc-celta-de-vigo",
+      "note": "各地開球時間（西班牙 21:00、日本 12 月 6 日 5:00）；頁面只標相對時間"
+    },
+    {
+      "title": "Zaragoza in Copa del Rey",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-04",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4618769/fc-barcelona-to-face-real-zaragoza-in-the-last-32",
+      "note": "抽籤結果、12 月 15 日（週二）21:00 CET 作客薩拉戈薩；頁面只標相對時間，與賽程頁（12 月 16 日 TBA）不一致"
+    },
+    {
+      "title": "LaLiga EA Sports 第 15 輪賽程",
+      "publisher": "LaLiga",
+      "date": "2026-12-05",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-15",
+      "note": "巴薩對塞爾塔 12 月 5 日 20:00（頁面未標時區，與官網 21:00 CET 換算相符）、裁判 José María Sánchez Martínez；頁面註明賽程可能調整；12 月 5 日台灣凌晨讀取"
+    },
+    {
+      "title": "LaLiga EA Sports 第 16 輪賽程",
+      "publisher": "LaLiga",
+      "date": "2026-12-05",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-16",
+      "note": "馬拉加對巴薩 12 月 12 日 17:30（未標時區，與官網 18:30 CET 相符）；12 月 5 日台灣凌晨讀取"
+    },
+    {
+      "title": "Lamine Yamal injury absence 'not easy' for Barcelona - Hansi Flick",
+      "publisher": "ESPN",
+      "date": "2026-12-04",
+      "url": "https://www.espn.com/soccer/story/_/id/50684096/lamine-yamal-injury-barcelona-hansi-flick-la-liga",
+      "note": "記者會引言、缺陣名單、補位人選、Bisiwu（ESPN 新聞 API 時間 12-04T13:55Z）"
+    },
+    {
+      "title": "Real Madrid to face fourth-tier opponents in Copa del Rey, Barcelona meet Zaragoza",
+      "publisher": "ESPN",
+      "date": "2026-12-04",
+      "url": "https://www.espn.com/soccer/story/_/id/50683933/real-madrid-avila-barcelona-zaragoza",
+      "note": "國王盃第三輪抽籤（ESPN 新聞 API 時間 12-04T12:55Z）"
+    },
+    {
+      "title": "Barça's teen star sends Spain into U17 World Cup grudge tie with Argentina",
+      "publisher": "ESPN",
+      "date": "2026-12-04",
+      "url": "https://www.espn.com/soccer/story/_/id/50683520/ebrima-tunkara-spain-argentina-17-world-cup-final",
+      "note": "圖恩卡拉；比賽於 2026-12-03T16:00Z 開球，ESPN summary（fifa.world.u17，event 401937007）核對 4' 進球、1–0"
+    },
+    {
+      "title": "ESPN 西甲積分榜（API）",
+      "publisher": "ESPN",
+      "date": "2026-12-05",
+      "url": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
+      "note": "巴薩 42 分、塞爾塔第 15 名 13 分；12 月 5 日台灣凌晨讀取"
+    },
+    {
+      "title": "ESPN 比賽紀錄（巴薩對塞爾塔，summary API）",
+      "publisher": "ESPN",
+      "date": "2026-12-05",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882783",
+      "note": "開球 2026-12-05T20:00Z、Spotify Camp Nou；尚未開賽"
+    },
+    {
+      "title": "Barcelona flick plans line-up revolution against Celta Vigo",
+      "publisher": "Goal",
+      "date": "2026-12-04",
+      "url": "https://www.goal.com/en/news/flick-plans-barcelona-line-up-revolution-against-celta-vigo/bltb785316caaa589b9",
+      "note": "轉述 Sport 報導：孔德無新傷、可能輪休；頁面只標 10 hours ago；非官方"
+    },
+    {
+      "title": "Real Madrid captain Federico Valverde signs new contract, extends stay to 2031",
+      "publisher": "ESPN",
+      "date": "2026-12-04",
+      "url": "https://www.espn.com/soccer/story/_/id/50683595/real-madrid-federico-valverde-new-deal-2031",
+      "note": "皇馬官方聲明原文（ESPN 新聞 API 時間 12-04T11:41Z）"
+    },
+    {
+      "title": "Fede Valverde, Real Madrid captain, signs massive new contract",
+      "publisher": "Goal",
+      "date": "2026-12-04",
+      "url": "https://www.goal.com/en/news/fede-valverde-real-madrid-contract-extension-2031/blt18037c9fad992f0a",
+      "note": "第二來源；出賽場數與 ESPN 引官方數字差一場"
+    },
+    {
+      "title": "Leverkusen's Medina banned six games for attack on Leipzig's Gruda",
+      "publisher": "ESPN",
+      "date": "2026-12-04",
+      "url": "https://www.espn.com/soccer/story/_/id/50685072/bayer-leverkusen-facundo-medina-six-game-ban-leipzig-gruda",
+      "note": "禁賽場數與範圍（ESPN 新聞 API 時間 12-04T16:40Z）"
+    },
+    {
+      "title": "Heavy ban after cup brawl: Leverkusen's Medina handed lengthy suspension",
+      "publisher": "Goal",
+      "date": "2026-12-04",
+      "url": "https://www.goal.com/en/news/heavy-ban-after-cup-brawl-leverkusen-s-medina-suspended-for-six-games-with-victim-gruda-also-punished/blt507d71cd938030dd",
+      "note": "第二來源；勒沃庫森上訴說法與 ESPN 對萊比錫上訴的說法有出入"
+    },
+    {
+      "title": "De Zerbi demands more from Marmoush after shot-shy Spurs held to draw",
+      "publisher": "ESPN",
+      "date": "2026-12-04",
+      "url": "https://www.espn.com/soccer/story/_/id/50679459/tottenham-roberto-de-zerbi-omar-marmoush-fulham",
+      "note": "熱刺 1–1 富勒姆；比賽 12 月 3 日 20:00Z，ESPN summary 核對進球分鐘（ESPN 新聞 API 時間 12-04T00:25Z）"
+    },
+    {
+      "title": "Tottenham 1-1 Fulham: Lucas Bergvall levels after Rodrigo Muniz finish",
+      "publisher": "Sky Sports",
+      "date": "2026-12-03",
+      "url": "https://www.skysports.com/football/tottenham-hotspur-vs-fulham/7510426739732047232",
+      "note": "第二來源（比分、進球者）；頁面日期未顯示，依比賽日"
+    },
+    {
+      "title": "Sunderland: Refs' body acknowledged 'mistake' in allowing Liverpool goal",
+      "publisher": "ESPN",
+      "date": "2026-12-03",
+      "url": "https://www.espn.com/soccer/story/_/id/50677691/sunderland-pro-ref-var-liverpool-goal",
+      "note": "桑德蘭說法（ESPN 新聞 API 時間 12-03T20:39Z）"
+    },
+    {
+      "title": "Andoni Iraola: 'No conclusive' evidence to disallow Florian Wirtz's Liverpool goal",
+      "publisher": "ESPN",
+      "date": "2026-12-04",
+      "url": "https://www.espn.com/soccer/story/_/id/50683583/andoni-iraola-liverpool-wirtz-sunderland-goal",
+      "note": "伊拉奧拉 12 月 4 日說法（ESPN 新聞 API 時間 12-04T12:13Z）"
+    },
+    {
+      "title": "Sunderland say Pro Ref chief Howard Webb acknowledged 'mistake'",
+      "publisher": "Sky Sports",
+      "date": "2026-12-03",
+      "url": "https://www.skysports.com/football/news/13619727/sunderland-say-pro-ref-chief-howard-webb-acknowledged-mistake-in-build-up-to-florian-wirtzs-opener-for-liverpool",
+      "note": "第二來源；Sunderland 未主張該球應取消；頁面日期未顯示，依事件日"
+    },
+    {
+      "title": "Man City boss Enzo Maresca: Let fans hear audio of VAR decision-making",
+      "publisher": "ESPN",
+      "date": "2026-12-04",
+      "url": "https://www.espn.com/soccer/story/_/id/50683392/enzo-maresca-man-city-transfers",
+      "note": "馬雷斯卡要求公開 VAR 對話（ESPN 新聞 API 時間 12-04T12:14Z）"
+    },
+    {
+      "title": "Senegal formally protest Morocco's wins at awards ceremony",
+      "publisher": "ESPN",
+      "date": "2026-12-04",
+      "url": "https://www.espn.com/soccer/story/_/id/50685604/senegal-formally-protest-morocco-wins-awards-ceremony",
+      "note": "轉述美聯社；單一來源（ESPN 新聞 API 時間 12-04T18:05Z）"
+    },
+    {
+      "title": "ESPN 英超積分榜（API）",
+      "publisher": "ESPN",
+      "date": "2026-12-05",
+      "url": "https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings",
+      "note": "熱刺第 8（19 分）；12 月 5 日台灣凌晨讀取"
+    }
+  ]
+}
