@@ -570,6 +570,12 @@
    "shift": "serial",
    "usd": 1.116,
    "status": "success"
+  },
+  {
+   "at": "2026-12-04T17:30+08:00",
+   "shift": "reserve",
+   "usd": 0.05,
+   "status": "success"
   }
  ]
 }
