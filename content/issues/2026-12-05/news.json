@@ -1,0 +1,253 @@
+{
+  "column": "news",
+  "date": "2026-12-05",
+  "title": "艾森科特說下週組成以色列新政府，拒絕納坦雅胡的提議",
+  "dek": "以色列的組閣期限到週日。另有俄羅斯核武研究中心死五人，美國預定週日凌晨槍決哈桑。",
+  "brief": "以色列的艾森科特說下週會組成新政府，不接受看守總理納坦雅胡的聯合政府提議，組閣期限到週日。俄羅斯薩羅夫的核武研究中心有 5 名員工死亡，官方說沒有輻射影響。美國預定台灣時間週日 03:00 槍決福特胡德基地槍擊案凶手哈桑。",
+  "topic_key": "news:2026-12-05",
+  "form": "number",
+  "voice": "wire",
+  "updated_at": "2026-12-05T05:27:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "body": [
+    {
+      "type": "news",
+      "title": "世界",
+      "items": [
+        {
+          "headline": "艾森科特說下週組成新政府",
+          "summary": "以色列前參謀總長**艾森科特**說，下週會有新政府。看守總理**納坦雅胡**提議輪流當總理、艾森科特先當；艾森科特沒接受，他的 Yashar 黨說以色列必須換掉納坦雅胡。期限到週日，看他宣布組成或延長 14 天。",
+          "source": "半島電視台、法國 24 電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/4/eisenkots-party-insists-netanyahu-must-go-as-israeli-pm-offers-concessions",
+          "when": "12 月 4 日，以色列",
+          "place": "IL"
+        },
+        {
+          "headline": "俄羅斯核研究中心死亡五人",
+          "summary": "俄羅斯薩羅夫（蘇聯造出第一顆原子彈的封閉城市）的核武研究中心，12 月 3 日晚間有 **5 名員工死亡**。緊急部門說是火災，研究中心說調查委員會認定是火藥自行起爆。俄國家原子能公司說沒有輻射影響；半島電視台報導，還沒有獨立讀數。",
+          "source": "半島電視台、法國 24 電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/4/five-staff-killed-in-incident-at-russian-nuclear-research-centre",
+          "when": "12 月 3 至 4 日，俄羅斯薩羅夫",
+          "place": "RU"
+        },
+        {
+          "headline": "美軍預定週日凌晨槍決哈桑",
+          "summary": "美國最高法院 12 月 4 日拒絕阻止執行，前陸軍少校**哈桑**預定台灣時間週日 03:00 在德州福特胡德基地槍決。他 2009 年在此開槍，13 人死亡。這是美軍 1961 年以來第一次處決。",
+          "source": "半島電視台、法國 24 電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/4/nidal-hasan-execution-to-proceed-after-us-supreme-court-denies-appeal",
+          "when": "12 月 4 日，美國",
+          "place": "US"
+        },
+        {
+          "headline": "貝魯特抗議，三名士兵受傷",
+          "summary": "黎巴嫩武裝組織**真主黨**的支持者連日封鎖貝魯特道路，要求釋放被捕成員、歸還炸藥。12 月 4 日機場附近，手榴彈與槍擊讓 **3 名士兵受傷**。起因是內閣把真主黨的炸藥案送交司法。",
+          "source": "半島電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/4/grenade-attack-injures-lebanese-soldiers-amid-hezbollah-protests",
+          "when": "12 月 4 日，黎巴嫩貝魯特",
+          "place": "LB"
+        },
+        {
+          "headline": "加薩疑似腦膜炎病例暴增",
+          "summary": "世界衛生組織 12 月 4 日說，加薩自 10 月中旬有超過 570 例**疑似腦膜炎**，是去年同期 4 倍，3 人死亡，七成是嬰兒。世衛說「到了臨界點」。看檢驗設備與燃料能否進入。",
+          "source": "聯合國新聞",
+          "url": "https://news.un.org/feed/view/en/story/2026/12/1168934",
+          "when": "12 月 4 日，加薩",
+          "place": [
+            "PS"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "news",
+      "title": "台灣",
+      "items": [
+        {
+          "headline": "行政院不副署普發 2 萬條例",
+          "summary": "行政院長**卓榮泰**12 月 4 日說，不副署立法院三讀的每人 2 萬元條例；依憲法，總統公布法律須行政院長副署。行政院說經費超過 4,700 億元，賸餘只有 857 億元；國民黨團說這是架空國會。看立法院怎麼回應。",
+          "source": "中央社、公視新聞網",
+          "url": "https://www.cna.com.tw/news/aipl/202612040101.aspx",
+          "when": "12 月 4 日，台灣時間",
+          "place": "TW"
+        },
+        {
+          "headline": "台灣出現首例 PJ.2.1 變異株",
+          "summary": "疾管署 12 月 4 日公布國內首例新冠變異株 **PJ.2.1**，是 30 多歲男性從印尼返台，輕微症狀。疾管署說現行疫苗預期仍有保護力，沒有證據顯示會更重症。看會不會有本土病例。",
+          "source": "中央社",
+          "url": "https://www.cna.com.tw/news/ahel/202612040148.aspx",
+          "when": "12 月 4 日，台灣時間",
+          "place": "TW"
+        },
+        {
+          "headline": "健保大降 Pradaxa 給付價",
+          "summary": "預防中風的藥 **Pradaxa**，健保 2027 年 1 月 1 日起主要規格每顆從 33.5 元降到 10.3 元。藥師團體警告社區藥局可能少進貨，台北市藥師公會估缺藥最早 12 月中下旬。看健保署如何回應。",
+          "source": "中央社焦點台灣",
+          "url": "https://focustaiwan.tw/society/202612040022",
+          "when": "12 月 4 日，台灣時間",
+          "place": "TW"
+        }
+      ]
+    },
+    {
+      "type": "timeline",
+      "title": "接下來的時間點",
+      "items": [
+        {
+          "when": "12.6 03:00",
+          "label": "美國預定槍決哈桑",
+          "note": "台灣時間；德州週六 13:00"
+        },
+        {
+          "when": "12.6",
+          "label": "艾森科特組閣期限",
+          "note": "以色列當地"
+        },
+        {
+          "when": "2027.1.1",
+          "label": "Pradaxa 新給付價生效"
+        },
+        {
+          "when": "2027.1.5",
+          "label": "總預算須三讀",
+          "note": "含普發 1 萬元"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eisenkot's party insists Netanyahu must go as Israeli PM offers concessions",
+      "publisher": "半島電視台",
+      "date": "2026-12-04",
+      "url": "https://www.aljazeera.com/news/2026/12/4/eisenkots-party-insists-netanyahu-must-go-as-israeli-pm-offers-concessions",
+      "note": "納坦雅胡提議、Yashar 回應、期限、緊急政府表決"
+    },
+    {
+      "title": "Eisenkot promises new Israel government next week, rejecting Netanyahu",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-04",
+      "url": "https://www.france24.com/en/live-news/20261204-eisenkot-promises-new-israel-government-next-week-rejecting-netanyahu",
+      "note": "艾森科特承諾、輪流擔任總理提議、UTJ 條件"
+    },
+    {
+      "title": "Bennett's party dumps him: What it means for Eisenkot, Israel gov't talks",
+      "publisher": "半島電視台",
+      "date": "2026-12-03",
+      "url": "https://www.aljazeera.com/news/2026/12/3/bennetts-party-dumps-him-what-it-means-for-eisenkot-israel-govt-talks",
+      "note": "各黨席次、28 天期限與 14 天延長、班奈特原話"
+    },
+    {
+      "title": "Fire at Russian nuclear research centre kills five, no wider risk reported",
+      "publisher": "半島電視台",
+      "date": "2026-12-04",
+      "url": "https://www.aljazeera.com/news/2026/12/4/five-staff-killed-in-incident-at-russian-nuclear-research-centre",
+      "note": "死亡人數、官方說法、IAEA、德國反應"
+    },
+    {
+      "title": "What is Sarov, and why is it central to Russia's nuclear weapons programme?",
+      "publisher": "半島電視台",
+      "date": "2026-12-04",
+      "url": "https://www.aljazeera.com/news/2026/12/4/what-is-sarov-and-why-is-it-central-to-russias-nuclear-weapons-programme",
+      "note": "事發時間、VNIIEF 說法、Podvig 評論、背景"
+    },
+    {
+      "title": "Cinco muertos en un incendio en un sitio nuclear en Rusia",
+      "publisher": "法國 24 電視台（西班牙語）",
+      "date": "2026-12-04",
+      "url": "https://www.france24.com/es/minuto-a-minuto/20261204-cinco-muertos-en-un-incendio-en-un-sitio-nuclear-en-rusia",
+      "note": "第二來源：五人死亡、調查委員會說法、輻射"
+    },
+    {
+      "title": "Nidal Hasan execution to proceed after US Supreme Court denies appeal",
+      "publisher": "半島電視台",
+      "date": "2026-12-04",
+      "url": "https://www.aljazeera.com/news/2026/12/4/nidal-hasan-execution-to-proceed-after-us-supreme-court-denies-appeal",
+      "note": "最高法院拒絕阻止、執行改期原因"
+    },
+    {
+      "title": "Fort Hood shooter Nidal Hasan files last-ditch appeal as US Army prepares for firing squad execution",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-04",
+      "url": "https://www.france24.com/en/americas/20261204-fort-hood-shooter-nidal-hasan-files-last-ditch-appeal-as-us-army-prepares-for-firing-squad-execution",
+      "note": "執行時間 1 p.m. CST、2009 年傷亡、法院經過、家屬"
+    },
+    {
+      "title": "US Army says it will execute Fort Hood shooter by firing squad Saturday after appeals court ruling",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-03",
+      "url": "https://www.france24.com/en/americas/20261203-appeals-court-clears-way-for-fort-hood-shooter-execution-by-firing-squad",
+      "note": "上訴法院推翻暫停、司法部長與 ACLU 說法"
+    },
+    {
+      "title": "Grenade attack injures Lebanese soldiers amid Hezbollah protests",
+      "publisher": "半島電視台",
+      "date": "2026-12-04",
+      "url": "https://www.aljazeera.com/news/2026/12/4/grenade-attack-injures-lebanese-soldiers-amid-hezbollah-protests",
+      "note": "12 月 4 日抗議、三名士兵受傷、真主黨要求"
+    },
+    {
+      "title": "Hezbollah under pressure as Lebanon gov't refers explosives case to court",
+      "publisher": "半島電視台",
+      "date": "2026-12-02",
+      "url": "https://www.aljazeera.com/features/2026/12/2/pressure-on-hezbollah-as-beirut-refers-explosives-case-to-judicial-council",
+      "note": "12 月 1 日內閣決定、炸藥案經過、真主黨與美國聲明"
+    },
+    {
+      "title": "Gaza: Suspected meningitis cases quadruple",
+      "publisher": "聯合國新聞",
+      "date": "2026-12-04",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168934",
+      "note": "世衛 Van De Weerdt 談話、病例數、醫院燃料"
+    },
+    {
+      "title": "立院普發2萬條例 卓揆任內第11度不副署",
+      "publisher": "公視新聞網",
+      "date": "2026-12-04",
+      "url": "https://news.pts.org.tw/article/838599",
+      "note": "卓榮泰原話、各黨團反應、明年 1 萬元時程"
+    },
+    {
+      "title": "政院：普發2萬特別條例須舉債且侵害預算權 不予副署",
+      "publisher": "中央社",
+      "date": "2026-12-04",
+      "url": "https://www.cna.com.tw/news/aipl/202612040101.aspx",
+      "note": "行政院理由、4700 億與 857 億、副署依據"
+    },
+    {
+      "title": "Premier says he will not countersign NT$20,000 cash handout bill",
+      "publisher": "中央社焦點台灣",
+      "date": "2026-12-04",
+      "url": "https://focustaiwan.tw/politics/202612040006",
+      "note": "卓榮泰說法、1 萬元時程"
+    },
+    {
+      "title": "政院不副署普發2萬特別條例 藍：架空國會強烈譴責",
+      "publisher": "中央社",
+      "date": "2026-12-04",
+      "url": "https://www.cna.com.tw/news/aipl/202612040185.aspx",
+      "note": "國民黨團許宇甄回應"
+    },
+    {
+      "title": "COVID-19變異株PJ.2.1現蹤 男印尼發病返台驗出",
+      "publisher": "中央社",
+      "date": "2026-12-04",
+      "url": "https://www.cna.com.tw/news/ahel/202612040148.aspx",
+      "note": "首例個案、疾管署曾淑慧說法、全球與疫苗數據"
+    },
+    {
+      "title": "Taiwan reports 1st imported case of new PJ.2.1 COVID-19 variant",
+      "publisher": "中央社焦點台灣",
+      "date": "2026-12-04",
+      "url": "https://focustaiwan.tw/society/202612040015",
+      "note": "第二來源：個案日期、WHO 評估"
+    },
+    {
+      "title": "NHI drug price cuts may affect supply of stroke-prevention drug: Pharmacists",
+      "publisher": "中央社焦點台灣",
+      "date": "2026-12-04",
+      "url": "https://focustaiwan.tw/society/202612040022",
+      "note": "Pradaxa 降價幅度與生效日、藥師公會說法"
+    }
+  ]
+}
