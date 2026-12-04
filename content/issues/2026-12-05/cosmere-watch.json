@@ -5,20 +5,20 @@
   "form": "flow",
   "voice": "watchman",
   "title": "報導：Chernin 加入《迷霧之子》電影，仍在開發",
-  "dek": "製作方第一次有了名字，但這是媒體的獨家報導，沒有 Apple 或作者的說法；電影還在早期開發。",
-  "brief": "Deadline 12 月 4 日獨家報導，Peter Chernin 的製作公司 Chernin Entertainment 加入《迷霧之子》電影擔任製作方，片子與 Apple 合作，仍在早期開發。這是媒體報導，不是官宣，Apple、作者 Sanderson、Chernin 都沒有公開說法。導演、選角、時程都沒公布；《颶光典籍》本期無新增。",
+  "dek": "製作方第一次有了名字，但這是媒體的獨家報導，轉述報導裡也沒有 Apple 或作者的說法；電影還在早期開發。",
+  "brief": "Deadline 12 月 4 日獨家報導，Peter Chernin 的製作公司 Chernin Entertainment 加入《迷霧之子》電影擔任製作方，片子與 Apple 合作，仍在早期開發。這是媒體報導，不是官宣，Screen Rant、CBR 的轉述裡沒有引到 Apple、作者 Sanderson、Chernin 的說法。導演、選角、時程都沒公布；《颶光典籍》本期無新增。",
   "topic_key": "cosmere-watch:2026-12-05-mistborn-chernin",
-  "updated_at": "2026-12-05T05:23:06+08:00",
+  "updated_at": "2026-12-05T05:41:00+08:00",
   "spoiler": null,
   "disclaimer": null,
   "body": [
     {
       "type": "p",
-      "text": "12 月 4 日，美國娛樂產業媒體 **Deadline** 獨家報導：**Chernin Entertainment** 加入《迷霧之子》電影，擔任製作方。Chernin Entertainment 是製片人 **Peter Chernin** 的製作公司，隸屬全球獨立製作公司 **Mediawan**。這則消息出在台灣時間 12 月 4 日上午 9 點半，也就是美國西岸 12 月 3 日週四傍晚。"
+      "text": "12 月 4 日，美國娛樂產業媒體 **Deadline** 獨家報導：**Chernin Entertainment** 加入《迷霧之子》電影，擔任製作方。Chernin Entertainment 是製片人 **Peter Chernin** 的製作公司，母公司是全球性的獨立製作公司 **Mediawan**。據 CBR 轉述，這家公司拍過《猩球崛起》系列、《大娛樂家》、《賽道狂人》。這則消息出在台灣時間 12 月 4 日上午 9 點半，也就是美國西岸 12 月 3 日週四傍晚。"
     },
     {
       "type": "p",
-      "text": "先交代背景。《迷霧之子》是作家 **Brandon Sanderson** 寫的奇幻小說系列。今年 1 月，**Apple TV** 取得他筆下 Cosmere 書系（《迷霧之子》和《颶光典籍》都在裡面）的改編權，《迷霧之子》要拍電影，《颶光典籍》要拍影集。這一欄就是替您盯這兩部走到哪一步。"
+      "text": "先交代背景。《迷霧之子》是作家 **Brandon Sanderson** 寫的奇幻小說系列。今年 1 月，**Apple TV** 取得他的 **Cosmere** 書系（Sanderson 的一批小說，《迷霧之子》和《颶光典籍》都在裡面）的改編權，《迷霧之子》要拍電影，《颶光典籍》要拍影集。這一篇要講的，就是這兩部改編各走到哪一步。"
     },
     {
       "type": "table",
@@ -30,7 +30,7 @@
       "rows": [
         [
           "來源",
-          "Deadline 獨家報導（2026-12-04）"
+          "Deadline 獨家報導（台灣時間 2026-12-04，美西為 12-03）"
         ],
         [
           "性質",
@@ -38,7 +38,7 @@
         ],
         [
           "有沒有當事人說法",
-          "文內沒有 Apple、Sanderson、Chernin 的聲明"
+          "Screen Rant、CBR 轉述裡沒有 Apple、Sanderson、Chernin 的聲明"
         ],
         [
           "階段",
@@ -53,7 +53,7 @@
     },
     {
       "type": "p",
-      "text": "**說這件事的，只有 Deadline 一家。** 這是產業媒體的獨家報導，沒有具名的消息來源，也沒有 Apple、Sanderson、Chernin 或 Mediawan 任何一方的引述。Apple 新聞室、Chernin 和 North Road 都沒找到相關的新聞稿；Mediawan 的新聞頁讀不到內容，無法確認有沒有發。所以這是**可信的報導，不是官方宣布**。"
+      "text": "**說這件事的，只有 Deadline 一家。** 這是產業媒體的獨家報導。Screen Rant、CBR 轉述的內容裡，沒有引到 Apple、Sanderson、Chernin 或 Mediawan 任何一方的話。Apple 新聞室、Chernin 和 North Road 都沒找到相關的新聞稿；Mediawan 的新聞頁讀不到內容，無法確認有沒有發。所以這是**可信的報導，不是官方宣布**。"
     },
     {
       "type": "p",
@@ -65,11 +65,11 @@
     },
     {
       "type": "p",
-      "text": "Deadline 的原話是，這部電影「在 Apple Original Films 底下處於早期開發」。Apple Original Films 是 Apple 做電影的部門；Deadline 這樣稱呼，我不把它當成合約有什麼新變化。"
+      "text": "據 CBR 轉述，這部電影「already in early development at Apple Original Films」，也就是已經在 Apple Original Films 底下進入早期開發。Apple Original Films 是 Apple 做電影的部門。"
     },
     {
       "type": "p",
-      "text": "所以階段沒有變：**還是開發**。製作方加入，不等於確定開拍。Deadline 說，Peter Chernin 和 **David Ready** 會代表 **North Road** 擔任製作。North Road 是 Chernin 的公司，今年 1 月被 Mediawan 買下。Deadline 列的代表作有《猩球崛起》三部曲、《大娛樂家》、《賽道狂人》。"
+      "text": "所以階段沒有變：**還是開發**。製作方加入，不等於確定開拍。據 CBR 轉述，Peter Chernin 和 **David Ready** 會代表 **North Road** 擔任製作。North Road 是 Chernin 的公司，今年 1 月 Mediawan 宣布要收購它。"
     },
     {
       "type": "p",
@@ -88,13 +88,13 @@
       "items": [
         "導演、選角",
         "開拍和上映時間",
-        "Deadline 標題寫的是「書系的電影改編」，內文沒說是一部還是好幾部",
+        "是一部電影還是一個系列：Deadline 標題寫的是「書系的電影改編」，轉述報導也沒交代",
         "Sanderson 怎麼說：我沒找到他對這件事的說法。他的頻道 12 月 4 日有 Dragonsteel Nexus 2026 活動的直播，沒有逐字稿，我不知道他有沒有談到這件事"
       ]
     },
     {
       "type": "p",
-      "text": "另外，網路上 Christopher Nolan 和《迷霧之子》的說法，到現在還找不到原始來源，**仍是傳聞**。這次 Deadline 的報導完全沒提到他。"
+      "text": "另外，11 月中旬起，X 上有幾個影視爆料帳號說，導演 **Christopher Nolan** 會執導《迷霧之子》電影。Deadline、Variety、The Hollywood Reporter 都查不到對應報導，Sanderson、Apple 也沒說過，所以**仍是未證實的傳聞**，我不當真。Screen Rant、CBR 轉述的 Chernin 消息也沒提到他。"
     },
     {
       "type": "h",
@@ -119,7 +119,7 @@
       "publisher": "Deadline",
       "date": "2026-12-04",
       "url": "https://deadline.com/2026/12/north-road-company-brandon-sanderson-mistborn-apple-1237240201/",
-      "note": "獨家；網頁有付費牆，全文經 Deadline WordPress API 取得；發布時間 2026-12-04 01:30 UTC（台灣時間 09:30）"
+      "note": "Deadline 網頁有付費牆；內容以 Screen Rant、CBR 轉述核對。日期為台灣／UTC 日期，美西為 12-03"
     },
     {
       "title": "Mediawan Confirms Acquisition Of Peter Chernin's North Road",
@@ -180,9 +180,9 @@
         "影集，Apple TV",
         "開發：仍在找 showrunner（作者 2026-10-05 說法）",
         "本期無新增",
-        "showrunner、編劇室、集數下單、選角、時程"
+        "showrunner、編劇室、選角、時程；集數：Sanderson 6 月說是 10 集，Apple 未官宣"
       ]
     ],
-    "caption": "階段依本站基準（state/watch/cosmere.md）與 Deadline 2026-12-04 報導整理；Deadline 稿沒有 Apple、Sanderson 或 Chernin 的聲明。"
+    "caption": "階段依本站基準（state/watch/cosmere.md）與 Deadline 2026-12-04 報導整理；Screen Rant、CBR 轉述的 Deadline 報導裡沒有 Apple、Sanderson 或 Chernin 的聲明。"
   }
 }
