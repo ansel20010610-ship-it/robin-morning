@@ -1,23 +1,12 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "complete": true,
   "note": "",
   "incomplete_since": null,
   "dropped": {
-    "2125849788414623745": {
-      "title": "果陀劇場《人生清理員》暖心舞台劇",
-      "shows": [
-        "2027-04-30 高雄",
-        "2027-05-01 高雄",
-        "2027-06-26 台中",
-        "2027-06-27 台中"
-      ],
-      "why": "戲劇類，標題沒有「音樂劇」或「歌劇」"
-    },
     "ntch:27656": {
       "title": "2026廳院選 當代傳奇劇場《慾望城國》王者再臨",
       "shows": [
-        "2026-12-04 台北",
         "2026-12-05 台北",
         "2026-12-06 台北"
       ],
@@ -176,10 +165,10 @@
     "opentix": {
       "ok": true,
       "note": "",
-      "new": 6,
-      "pages": 72,
-      "left": 0,
-      "newest": "2026-12-02"
+      "new": 32,
+      "pages": 80,
+      "left": 16,
+      "newest": "2026-12-03"
     },
     "venues": {
       "ok": true,
@@ -187,17 +176,17 @@
       "read": {
         "ntch": {
           "ok": true,
-          "n": 144,
+          "n": 143,
           "note": ""
         },
         "wwy": {
           "ok": true,
-          "n": 131,
+          "n": 133,
           "note": ""
         },
         "ntt": {
           "ok": true,
-          "n": 43,
+          "n": 42,
           "note": ""
         },
         "bach": {
@@ -209,11 +198,6 @@
     }
   },
   "log": [
-    {
-      "date": "2026-11-21",
-      "feed": true,
-      "opentix": true
-    },
     {
       "date": "2026-11-22",
       "feed": true,
@@ -287,6 +271,12 @@
     },
     {
       "date": "2026-12-04",
+      "feed": true,
+      "opentix": true,
+      "venues": true
+    },
+    {
+      "date": "2026-12-05",
       "feed": true,
       "opentix": true,
       "venues": true

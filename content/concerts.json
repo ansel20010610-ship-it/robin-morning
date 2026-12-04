@@ -1,42 +1,6 @@
 {
-  "checked": "2026-12-04",
+  "checked": "2026-12-05",
   "events": [
-    {
-      "id": "wispelwey-bach-suites-2026",
-      "title": "威斯培衛：巴赫無伴奏大提琴組曲全本",
-      "kind": "獨奏",
-      "rating": 4,
-      "why": "荷蘭大提琴家威斯培衛一個晚上拉完巴赫六首無伴奏組曲，台中、高雄都是這個全本。台北場換成布瑞頓。",
-      "who": "皮耶特．威斯培衛（大提琴）",
-      "program": "台中、高雄場：巴赫《無伴奏大提琴組曲》全本；台北場：布瑞頓《無伴奏大提琴組曲》全本",
-      "shows": [
-        {
-          "date": "2026-12-04",
-          "time": "19:00",
-          "city": "台中",
-          "venue": "臺中國家歌劇院中劇院",
-          "tickets": "https://www.opentix.life/program/2089596437878657025"
-        }
-      ],
-      "uids": [
-        "6a8c790426b32434f435803b",
-        "6a8c790426b32434f4358039",
-        "ntch:29553",
-        "wwy:6a6b002def008b00072bcf5c",
-        "ntt:c-IzyqY3cWJD4"
-      ],
-      "sources": [
-        {
-          "title": "OPENTIX 台中場節目頁",
-          "url": "https://www.opentix.life/program/2089596437878657025"
-        },
-        {
-          "title": "OPENTIX 高雄、台北場節目頁",
-          "url": "https://www.opentix.life/program/2089194355117297665"
-        }
-      ],
-      "added": "2026-11-02"
-    },
     {
       "id": "didonato-recital-2026",
       "title": "狄杜娜朵冬日音樂會",
@@ -1016,7 +980,9 @@
       ],
       "added": "2026-11-09",
       "uids": [
-        "bach:6abe0d7ebc9a9d0a101ed612"
+        "bach:6abe0d7ebc9a9d0a101ed612",
+        "bach:6b128e5ccca26276a677c964",
+        "bach:6b128f8a6e51f7698b1b3ce3"
       ],
       "sources": [
         {
@@ -1104,60 +1070,6 @@
         {
           "title": "OPENTIX 售票頁",
           "url": "https://www.opentix.life/event/2079139102634627073"
-        }
-      ]
-    },
-    {
-      "id": "baroque-soloists-london-bach-2026",
-      "title": "巴洛克獨奏家樂團《倫敦巴赫》",
-      "kind": "協奏曲",
-      "rating": 3,
-      "why": "巴赫的么兒在倫敦是最早把鋼琴搬上音樂會舞台的人之一，這場用一架仿1790年代華爾特式的古鋼琴彈他的降E大調鋼琴協奏曲。另一首掛他名字的c小調大提琴協奏曲，其實是卡薩德旭的仿作。",
-      "who": "巴洛克獨奏家樂團",
-      "program": "約翰．克里斯蒂安．巴赫：A大調交響協奏曲（小提琴、大提琴與樂團）、降E大調鋼琴協奏曲 Op.7 No.5、G大調交響協奏曲（兩把小提琴、大提琴與樂團）；卡薩德旭：c小調大提琴協奏曲（舊託名 J.C. 巴赫）",
-      "price": "NT$800／1,200／1,500／1,800／2,200（台中、高雄場）",
-      "note": "全長約120分鐘，含中場休息20分鐘",
-      "shows": [
-        {
-          "date": "2026-12-04",
-          "time": "19:30",
-          "city": "台中",
-          "venue": "臺中國家歌劇院小劇場",
-          "tickets": "https://www.opentix.life/event/2010907685806804993"
-        },
-        {
-          "date": "2026-12-06",
-          "time": "14:30",
-          "city": "高雄",
-          "venue": "衛武營國家藝術文化中心表演廳",
-          "tickets": "https://www.opentix.life/event/2010907685806804993"
-        },
-        {
-          "date": "2026-12-13",
-          "time": "14:30",
-          "city": "台北",
-          "venue": "誠品表演廳",
-          "tickets": "https://www.opentix.life/event/2010907685806804993"
-        }
-      ],
-      "added": "2026-11-09",
-      "uids": [
-        "6973ae8b26b32454e437c3cb",
-        "wwy:698017666d11ed00072e6dfb",
-        "ntt:c-c6ofkysCEpd"
-      ],
-      "sources": [
-        {
-          "title": "臺中國家歌劇院節目頁",
-          "url": "https://www.npac-ntt.org/program/events/c-c6ofkysCEpd"
-        },
-        {
-          "title": "衛武營節目頁",
-          "url": "https://www.npac-weiwuying.org/programs/698017666d11ed00072e6dfb?lang=zh"
-        },
-        {
-          "title": "OPENTIX 節目頁",
-          "url": "https://www.opentix.life/event/2010907685806804993"
         }
       ]
     },
@@ -2444,6 +2356,93 @@
         {
           "title": "OPENTIX 節目頁",
           "url": "https://www.opentix.life/event/2113240665360117761"
+        }
+      ]
+    },
+    {
+      "id": "liebreich-abduraimov-tso-2027",
+      "title": "里柏瑞契、阿布杜萊默夫與北市交",
+      "kind": "協奏曲",
+      "rating": 4,
+      "why": "阿布杜萊默夫彈拉赫瑪尼諾夫第二號鋼琴協奏曲，前面先排亞當斯的《震教徒之環》，一首濃的接在一首轉不停的後面。",
+      "who": "里柏瑞契（指揮）、阿布杜萊默夫（鋼琴）、臺北市立交響樂團",
+      "program": "亞當斯《震教徒之環》、拉赫瑪尼諾夫《第二號鋼琴協奏曲》",
+      "note": "早鳥 7 折至 2027-01-04 中午",
+      "shows": [
+        {
+          "date": "2027-03-19",
+          "time": "19:30",
+          "city": "台北",
+          "venue": "臺北市中山堂中正廳",
+          "tickets": "https://www.opentix.life/event/2122620797158326272"
+        }
+      ],
+      "added": "2026-12-05",
+      "uids": [
+        "2122620797158326272"
+      ],
+      "sources": [
+        {
+          "title": "OPENTIX 節目頁",
+          "url": "https://www.opentix.life/event/2122620797158326272"
+        }
+      ]
+    },
+    {
+      "id": "inbal-mahler4-tso-2027",
+      "title": "殷巴爾與北市交：馬勒第四號",
+      "kind": "交響樂",
+      "rating": 4,
+      "why": "殷巴爾指揮馬勒第四號，前半是理查．史特勞斯的《最後的四首歌》，由南非女高音朗汪娜莎演唱，兩首都是晚年的告別氣氛。",
+      "who": "殷巴爾（指揮）、朗汪娜莎（女高音）、臺北市立交響樂團",
+      "program": "理查．史特勞斯《最後的四首歌》、馬勒《第四號交響曲》",
+      "note": "早鳥 7 折至 2027-01-04 中午",
+      "shows": [
+        {
+          "date": "2027-04-23",
+          "time": "19:30",
+          "city": "台北",
+          "venue": "國家音樂廳",
+          "tickets": "https://www.opentix.life/event/2125427284867649536"
+        }
+      ],
+      "added": "2026-12-05",
+      "uids": [
+        "2125427284867649536"
+      ],
+      "sources": [
+        {
+          "title": "OPENTIX 節目頁",
+          "url": "https://www.opentix.life/event/2125427284867649536"
+        }
+      ]
+    },
+    {
+      "id": "inbal-beilman-tso-2027",
+      "title": "殷巴爾、比爾曼與北市交：火鳥",
+      "kind": "協奏曲",
+      "rating": 4,
+      "why": "殷巴爾帶來史特拉溫斯基《火鳥》1910 年的完整芭蕾版，比爾曼先拉聖桑第三號小提琴協奏曲。",
+      "who": "殷巴爾（指揮）、比爾曼（小提琴）、臺北市立交響樂團",
+      "program": "聖桑《第三號小提琴協奏曲》、史特拉溫斯基《火鳥》（1910 年完整版）",
+      "note": "早鳥 7 折至 2027-01-04 中午",
+      "shows": [
+        {
+          "date": "2027-04-14",
+          "time": "19:30",
+          "city": "台北",
+          "venue": "國家音樂廳",
+          "tickets": "https://www.opentix.life/event/2125154613187727361"
+        }
+      ],
+      "added": "2026-12-05",
+      "uids": [
+        "2125154613187727361"
+      ],
+      "sources": [
+        {
+          "title": "OPENTIX 節目頁",
+          "url": "https://www.opentix.life/event/2125154613187727361"
         }
       ]
     }

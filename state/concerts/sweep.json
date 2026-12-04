@@ -1,13 +1,11 @@
 {
-  "last": "2026-12-03",
-  "date": "2026-12-03",
+  "last": "2026-12-05",
+  "date": "2026-12-05",
   "sources": {
     "mna": {
       "urls": [
         "https://www.mna.com.tw/concerts.html",
-        "https://www.mna.com.tw/concerts.html?page=2",
-        "https://www.mna.com.tw/concerts_detail.html?id=776",
-        "https://www.mna.com.tw/concerts_detail.html?id=775"
+        "https://www.mna.com.tw/concerts.html?page=2"
       ],
       "seen": [
         {
@@ -16,61 +14,64 @@
           "id": "philharmonix-2026"
         },
         {
-          "title": "Lang Lang Piano Recital",
+          "title": "郎朗鋼琴獨奏會",
           "verdict": "已列入",
           "id": "lang-lang-recital-2026"
         },
         {
-          "title": "庫爾提斯與烏托邦樂團 11/25",
+          "title": "Currentzis and Utopia Orchestra",
           "verdict": "不收",
-          "why": "已演完（11/25）"
+          "why": "演出日 2026-11-25 已過"
         },
         {
-          "title": "王羽佳與馬勒室內樂團 11/21–24",
+          "title": "Yuja Wang and Mahler Chamber Orchestra",
           "verdict": "不收",
-          "why": "已演完"
-        },
-        {
-          "title": "提勒曼與柏林國家管弦樂團 11/21",
-          "verdict": "不收",
-          "why": "已演完"
-        },
-        {
-          "title": "Diana Krall 11/28",
-          "verdict": "不收",
-          "why": "爵士，已演完"
+          "why": "演出日 2026-11-21 已過"
         },
         {
           "title": "INTERSTELLAR LIVE",
           "verdict": "不收",
-          "why": "電影配樂，2分"
+          "why": "電影配樂"
         },
         {
-          "title": "Attack on Titan 世界巡演",
+          "title": "進擊的巨人世界巡演",
           "verdict": "不收",
-          "why": "動漫配樂，不在範圍"
+          "why": "動漫配樂"
+        },
+        {
+          "title": "Thielemann and Staatskapelle Berlin",
+          "verdict": "不收",
+          "why": "演出日 2026-11-21 已過"
+        },
+        {
+          "title": "Diana Krall",
+          "verdict": "不收",
+          "why": "爵士，11-28 已過"
         }
       ]
     },
     "ntch": {
       "auto": true,
-      "n": 142
+      "n": 143
     },
     "wwy": {
       "auto": true,
-      "n": 132
+      "n": 133
     },
     "ntt": {
       "auto": true,
-      "n": 45
+      "n": 42
     },
     "newaspect": {
       "urls": [
-        "https://www.newaspect.org.tw"
+        "https://www.newaspect.org.tw",
+        "https://www.newaspect.org.tw/argerichmartha2026",
+        "https://www.newaspect.org.tw/pianochopinproject",
+        "https://www.newaspect.org.tw/quintetolegrandtango"
       ],
       "seen": [
         {
-          "title": "2027向貝多芬致敬－吉爾特伯格",
+          "title": "2027向貝多芬致敬-吉爾特伯格",
           "verdict": "已列入",
           "id": "giltburg-beethoven-tso-2027"
         },
@@ -80,50 +81,56 @@
           "why": "8月已演完"
         },
         {
-          "title": "2026阿格麗希音樂節在台灣",
+          "title": "皮亞佐拉五重奏",
           "verdict": "不收",
-          "why": "查不到場次日期，無從評分"
+          "why": "10/3 已演完"
         },
         {
-          "title": "2026皮亞佐拉五重奏",
+          "title": "窩噗瘋一下",
           "verdict": "不收",
-          "why": "首頁無日期，探戈，未評到3分"
-        },
-        {
-          "title": "煦春聞笛2027楊智越長笛演奏會",
-          "verdict": "不收",
-          "why": "首頁無日期曲目，查不到，留待"
-        },
-        {
-          "title": "維尼奧夫斯基大賽金獎 博赫丹盧茨",
-          "verdict": "不收",
-          "why": "尚未啟售，無日期"
+          "why": "非古典主流演出"
         }
-      ]
+      ],
+      "error": "阿格麗希音樂節頁面只讀到導覽列，沒有場次；明天補"
     },
     "news": {
       "queries": [
-        "交響樂團 來台 2027 音樂會 國家音樂廳",
-        "貝九 12月 2026 台灣 音樂會",
-        "歌劇院 來台 2027 演出 售票",
-        "鋼琴家 來台 獨奏會 2027",
-        "音樂劇 原版 來台 2027",
-        "新年音樂會 台中 2027",
+        "交響樂團 來台",
         "訪台 音樂會 國家音樂廳",
-        "聖誕 音樂會 國家音樂廳 2026",
-        "跨年 音樂會 衛武營 2026"
+        "歌劇院 來台",
+        "鋼琴家 來台 獨奏會",
+        "音樂劇 原版 來台",
+        "貝九 12月",
+        "聖誕 音樂會 國家音樂廳",
+        "跨年 音樂會 衛武營",
+        "新年音樂會 台中"
       ],
       "urls": [],
       "seen": [
         {
-          "title": "MJ 麥可・傑克森（百老匯音樂劇，2027年4月，臺北流行音樂中心）",
+          "title": "《MJ 麥可・傑克森》百老匯音樂劇 2027/4 台北",
           "verdict": "不收",
-          "why": "原版百老匯可到5分，但目前沒有場次日期與票價，無法列入；日期公布後再收"
+          "why": "原版百老匯可到 5 分，但場次日期尚未公布，等公布再收"
         },
         {
-          "title": "郎朗獨奏會",
+          "title": "Final Fantasy XIV 交響音樂會 2027/4/20-21",
+          "verdict": "不收",
+          "why": "電玩配樂"
+        },
+        {
+          "title": "王羽佳 5 月訪台",
+          "verdict": "不收",
+          "why": "搜尋結果沒有確切年份與日期，待查"
+        },
+        {
+          "title": "郎朗鋼琴獨奏會",
           "verdict": "已列入",
           "id": "lang-lang-recital-2026"
+        },
+        {
+          "title": "梵志登與ESO",
+          "verdict": "已列入",
+          "id": "van-zweden-goerne-eso-2026"
         }
       ]
     },
@@ -131,7 +138,7 @@
       "urls": [
         "https://www.arsformosa.com.tw/h/News?key=895669656116"
       ],
-      "error": "30 秒沒有回應，讀不到"
+      "error": "連線 30 秒沒回應"
     },
     "kham": {
       "urls": [
@@ -139,89 +146,63 @@
       ],
       "seen": [
         {
-          "title": "2026 SHOW MUSICAL《WILD WILD》",
+          "title": "SHOW MUSICAL《WILD WILD》",
           "verdict": "不收",
-          "why": "首頁無日期地點，非西方歌劇或原版製作，不評分"
+          "why": "流行音樂劇秀，無日期，不夠門檻"
         }
       ]
     },
     "pbc": {
       "urls": [
-        "https://www.opentix.life/ticketpackage/2114997862611017729"
+        "https://www.opentix.life（WebSearch 鵬博藝術 2027）"
       ],
-      "seen": [
-        {
-          "title": "丹奈爾四重奏",
-          "verdict": "收",
-          "id": "danel-quartet-beethoven-op59-2027"
-        },
-        {
-          "title": "巴佛傑獨奏會",
-          "verdict": "收",
-          "id": "bavouzet-recital-2027"
-        },
-        {
-          "title": "梅第揚巴赫無伴奏大提琴組曲 1/25",
-          "verdict": "已列入",
-          "id": "mei-bach-suites-2027"
-        },
-        {
-          "title": "瓦洛金獨奏會",
-          "verdict": "已列入",
-          "id": "volodin-recital-2027"
-        },
-        {
-          "title": "路易沙達獨奏會",
-          "verdict": "已列入",
-          "id": "luisada-recital-2027"
-        },
-        {
-          "title": "馬丁．賈西亞．賈西亞獨奏會 2027/5/15 國家音樂廳",
-          "verdict": "不收",
-          "why": "2021年克里夫蘭大賽冠軍，約4分，但查不到節目頁與曲目，明天再查"
-        },
-        {
-          "title": "周善祥獨奏會 2027/6/7 國家音樂廳",
-          "verdict": "不收",
-          "why": "查不到曲目與節目頁，暫不判，明天再查"
-        }
-      ]
+      "error": "搜尋沒找到鵬博的節目頁"
     },
     "udn": {
       "urls": [
-        "https://udnfunlife.com"
+        "WebSearch 聯合數位文創 音樂劇 歌劇 2027",
+        "https://udn.com/news/story/7270/8926219（搜尋結果）"
       ],
-      "error": "HTTP 429 Too Many Requests"
+      "seen": [
+        {
+          "title": "史瑞克音樂劇",
+          "verdict": "不收",
+          "why": "11/20-29 已演完"
+        }
+      ],
+      "error": "搜尋沒找到 2027 的音樂劇或歌劇"
     }
   },
   "looked": {
-    "mna": "2026-12-03",
+    "mna": "2026-12-05",
     "pbc": "2026-12-03",
     "newaspect": "2026-12-03",
-    "kham": "2026-12-03",
+    "kham": "2026-12-05",
     "udn": "2026-12-01",
-    "ntch": "2026-12-03",
-    "ntt": "2026-12-03",
-    "wwy": "2026-12-03",
-    "news": "2026-12-03"
+    "ntch": "2026-12-05",
+    "ntt": "2026-12-05",
+    "wwy": "2026-12-05",
+    "news": "2026-12-05"
   },
   "order": [
     "mna",
     "newaspect",
     "news",
     "tanart",
+    "udn",
     "kham",
-    "pbc",
-    "udn"
+    "pbc"
   ],
   "asked": {
-    "newaspect": 1,
+    "mna": 1,
     "news": 1,
+    "tanart": 1,
     "udn": 1
   },
   "calls": [
-    "05:35",
     "05:36",
+    "05:36",
+    "05:37",
     "05:37",
     "05:37"
   ]
