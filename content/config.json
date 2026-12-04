@@ -109,12 +109,12 @@
       "full": "熵、賽局均衡、相對論、供需曲線——從它要解決的問題開始，一個例子貫穿全文，定義放最後。目標是讀完真的懂，不是認得名詞。",
       "latin": "Grundbegriffe"
     },
-    "poem": {
+    "geography": {
       "group": "supplement",
-      "since": "2026-11-03",
-      "name": "一首詩，讀到最後一行",
-      "full": "一次一首，中外輪流，整首刊出，然後一段一段讀給你看：這一段讓人看見什麼、從哪裡轉了彎、最後一行為什麼在那裡。",
-      "latin": "Lyrik"
+      "since": "2026-12-08",
+      "name": "地球上真有這種地方",
+      "full": "你認得的地標、沒聽過的飛地與怪國界、孤島、極端地貌、消失的聚落，還有自然界裡反直覺的運作。一次一個地方。",
+      "latin": "Erdkunde"
     },
     "mystery": {
       "group": "supplement",
@@ -122,6 +122,14 @@
       "name": "至今沒有人知道答案",
       "full": "科學、歷史、考古、宇宙裡真正還沒有答案的問題：我們確實知道什麼、幾種解釋各卡在哪裡、為什麼難、下一步可能從哪來。不假裝解開。",
       "latin": "Ungelöstes"
+    },
+    "poem": {
+      "group": "supplement",
+      "since": "2026-11-03",
+      "name": "一首詩，讀到最後一行",
+      "full": "已停刊。一次一首詩，整首刊出，一段一段讀到最後一行。刊到 2026-12-04。",
+      "latin": "Lyrik",
+      "until": "2026-12-04"
     },
     "art": {
       "group": "supplement",
@@ -194,7 +202,7 @@
     "tue": [
       "architecture",
       "philosophy",
-      "poem"
+      "geography"
     ],
     "wed": [
       "civilization",
@@ -209,7 +217,7 @@
     "fri": [
       "architecture",
       "concept",
-      "poem"
+      "geography"
     ],
     "sat": [
       "civilization",

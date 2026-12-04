@@ -64,7 +64,7 @@
 - 副刊十欄，各每週兩次（經典何以不朽每週三次）：
   - 走進一件作品與推開一座古蹟的門輪流：週一、四作品，週二、五古蹟；
   - 歷史課本沒寫的那一半＝文明欄、書頁上劃線的那一句＝文學欄、咖啡館裡的思想實驗、經典何以不朽；
-  - 不在計畫裡的知識、從零理解一個概念、一首詩，讀到最後一行＝詩欄、至今沒有人知道答案＝謎題欄。
+  - 不在計畫裡的知識、從零理解一個概念、地球上真有這種地方＝地理欄、至今沒有人知道答案＝謎題欄。
 - **欄名是讀者看到的。**
   - **手冊與 routine 裡的「巴薩晨報」「快訊」「牙周欄」「古典欄」「文明欄」「文學欄」「FM 觀測站」是編輯部簡稱，對照見各 `columns/<code>.md` 第一行。**
   - **讀者在首頁看到的觀測站區塊標題是「遠方有動靜」。**
@@ -101,11 +101,11 @@
 
    | 工作 | model | effort |
    |---|---|---|
-   | 寫稿：牙周（perio）、文明（civilization）、哲學（philosophy）、文學（literature）、走進一件作品（artwork）、經典何以不朽（canon）、從零理解一個概念（concept）、詩（poem）、謎題（mystery） | `opus` | `high` |
+   | 寫稿：牙周（perio）、文明（civilization）、哲學（philosophy）、文學（literature）、走進一件作品（artwork）、經典何以不朽（canon）、從零理解一個概念（concept）、地理（geography）、謎題（mystery） | `opus` | `high` |
    | 寫稿：巴薩晨報、快訊、古典、古蹟、不在計畫裡的知識、三個觀測站（FM、寰宇片場、訃聞） | `sonnet` | `high` |
    | 連載翻譯（serial，連載班）：譯者 `opus`／`high`，雙語核對 `sonnet`／`high` | — | — |
    | 今日經文與禱告（devotion，只有經文與禱告，不審稿） | `sonnet` | `medium` |
-   | 查事實（精簡流程）：牙周、文明、文學、謎題、詩 `opus`，其餘 `sonnet` | — | `high` |
+   | 查事實（精簡流程）：牙周、文明、文學、謎題、地理 `opus`，其餘 `sonnet` | — | `high` |
    | 普通讀者試讀（精簡流程） | `haiku`（不接受時改 `sonnet`） | —（`sonnet` 時 `low`） |
    | 查單一資料、其他雜務 | `sonnet` | `medium` |
 
@@ -154,7 +154,7 @@
 
 ## 牙周、古典、經典：精簡流程
 
-- 牙周（perio）、古典（music）、經典（canon）、哲學（philosophy）、文明（civilization）、文學（literature）、作品（artwork）、古蹟（architecture）、不在計畫裡（wildcard）、概念（concept）、謎題（mystery）、詩（poem）、快訊（news）、訃聞（obituary）、FM 觀測站（fm-watch）、山德森觀測站（cosmere-watch）、巴薩晨報（football）的正文，不論哪一班寫、補寫、接手或重寫（含備稿），都照這一節，不照第 3 步的派稿與第 7–9 步；其餘各步照舊。
+- 牙周（perio）、古典（music）、經典（canon）、哲學（philosophy）、文明（civilization）、文學（literature）、作品（artwork）、古蹟（architecture）、不在計畫裡（wildcard）、概念（concept）、謎題（mystery）、地理（geography）、快訊（news）、訃聞（obituary）、FM 觀測站（fm-watch）、山德森觀測站（cosmere-watch）、巴薩晨報（football）的正文，不論哪一班寫、補寫、接手或重寫（含備稿），都照這一節，不照第 3 步的派稿與第 7–9 步；其餘各步照舊。
 - 每篇依序派新的子代理：備料 → 寫手 → 查事實與普通讀者試讀（同時派）→ 寫手自己改一次。備料、寫手、自己改都用該欄的寫稿模型（分工表）。
 - 主控照第 3 步用 `forms.py` 指定 `form`、照記者表指定 `voice`，連同 STYLE 〇之四該文體那一列只交給備料。選題由備料照欄位規格挑，規格寫明主控定的除外。
 - **備料**：讀 `SCHEMA.md`、`IMAGES.md`、`LESSONS-short.md`、`columns/<欄>.md`（古典另讀 `music-canon.md`）與 `briefs/common.md`、`briefs/<欄>.md`，不讀 STYLE。做第 4–6 步，交出：

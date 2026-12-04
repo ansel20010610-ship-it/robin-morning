@@ -113,7 +113,7 @@ const BYLINES = {
   football: "文／看台上的老球迷", news: "文／電報員", perio: "文／愛挑論文的人", music: "文／坐你旁邊的樂迷",
   civilization: "文／電台說書人", literature: "文／拿鉛筆讀書的人", philosophy: "文／街角咖啡館老闆", artwork: "文／拍賣行的鑑定師",
   architecture: "文／修古蹟的師傅", canon: "文／寫副刊的評論人", wildcard: "文／愛串門子的外行", concept: "文／家教老師",
-  poem: "文／讀了一輩子詩的人", mystery: "文／退休刑警", obituary: "文／寫訃聞的老編輯",
+  geography: "文／畫了一輩子地圖的人", poem: "文／讀了一輩子詩的人", mystery: "文／退休刑警", obituary: "文／寫訃聞的老編輯",
   "fm-watch": "文／守望員", "cosmere-watch": "文／守望員", serial: "譯／編輯部",
 };
 const bylineOf = (c) => BYLINES[c] || "";
