@@ -1,0 +1,345 @@
+{
+  "column": "civilization",
+  "date": "2026-12-05",
+  "title": "伽利略跪下認的罪，寫在一張沒人簽名的紙上",
+  "dek": "課本記得他說「可是它還是在動」，那句話是一百多年後才有的。把他送上法庭的，是一張十七年前、他沒簽過名的紀錄。",
+  "brief": "1633 年 6 月 22 日，快七十歲的伽利略在羅馬跪在樞機面前，念完棄絕書，認了錯。他被定罪，是因為違反 1616 年的一道禁令，可是卷宗裡那份禁令紀錄沒有他的簽名，還比他手上的證明多了兩個詞。他在軟禁中過完餘生，教會到 1992 年才說當年的神學家錯了。",
+  "form": "flow",
+  "voice": "lecturer",
+  "topic_key": "civilization:italy-galileo-trial-1633",
+  "updated_at": "2026-12-05T01:52:17+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "kind": "artwork",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Galileo_before_the_Holy_Office_-_Joseph-Nicolas_Robert-Fleury%2C_1847.png/1280px-Galileo_before_the_Holy_Office_-_Joseph-Nicolas_Robert-Fleury%2C_1847.png",
+    "width": 1280,
+    "height": 812,
+    "alt": "一幅橫長的油畫。一間大廳的牆上畫著滿滿的宗教壁畫。前景中央，一位白鬍子老人穿深色長袍，站在一座擺著打開書本的讀經台旁，一手按在胸前。他左邊站著一名穿盔甲、戴頭盔、拄長杖的士兵；右邊站著一位穿紅袍、戴紅帽的樞機和一位穿灰袍、手拿書的人。後方長桌旁坐著一排穿紅衣的樞機。右側有一座點著蠟燭的金色燭台和十字架。地上散落幾本書。",
+    "caption": "法國畫家 Joseph-Nicolas Robert-Fleury 的〈伽利略在宗教裁判所前〉，油畫，1847 年，巴黎羅浮宮藏。畫家把場景畫在一座滿是壁畫的大廳裡，伽利略站著；實際上他的棄絕書寫明是在羅馬的密涅瓦修道院簽的，書中他自稱跪在樞機面前。這是兩百多年後的想像，不是現場紀錄。",
+    "credit": "Joseph-Nicolas Robert-Fleury／羅浮宮（收藏地據 Museo Galileo 圖說）；影像取自 Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Galileo_before_the_Holy_Office_-_Joseph-Nicolas_Robert-Fleury,_1847.png",
+    "made": "1847",
+    "depicts": "1633 年"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，這回講**伽利略**，義大利佛羅倫斯人，用望遠鏡看天的科學家。課本說他被教會審判後，還講了一句「可是它還是在動」。沒有證據他說過這句話，它最早出現在他死後一百多年。"
+    },
+    {
+      "type": "p",
+      "text": "事情是這樣的。1616 年，羅馬教會判定哥白尼學說違反聖經，也就是太陽在中心不動、地球在動的地動說。教會派樞機貝拉明通知伽利略放棄。樞機是教宗底下最高一級的神職。"
+    },
+    {
+      "type": "p",
+      "text": "1632 年，他出了一本書叫《對話》，三個人輪流談地動和地靜。書出來以後，他被叫到羅馬，由宗教裁判所審。這是教會專審異端的最高法庭，教宗是首長。1633 年 6 月 22 日，69 歲的他跪在樞機面前，念完棄絕書認錯，從此被軟禁到死。"
+    },
+    {
+      "type": "p",
+      "text": "所以要問的是：他到底違反了什麼？答案要回到 1616 年，一張沒有他簽名的紙。"
+    },
+    {
+      "type": "timeline",
+      "title": "從一道禁令到一次下跪",
+      "items": [
+        {
+          "when": "1616.2.26",
+          "label": "貝拉明府上，伽利略被告知放棄地動說",
+          "note": "卷宗裡多了一份沒有簽名的禁令紀錄"
+        },
+        {
+          "when": "1616.5.26",
+          "label": "貝拉明親筆證明：他沒有棄絕、沒有受罰",
+          "note": "只寫「不可持有、不可辯護」"
+        },
+        {
+          "when": "1623.8.6",
+          "label": "Maffeo Barberini 當選教宗，稱烏爾班八世",
+          "note": "伽利略的同鄉，1624 年七週內接見他六次"
+        },
+        {
+          "when": "1632.2.22",
+          "label": "《對話》出版，呈給托斯卡尼大公",
+          "note": "同年 7 月教宗下令從書店撤下"
+        },
+        {
+          "when": "1632.9.23",
+          "label": "宗教裁判所決定傳他到羅馬受審",
+          "note": "罪名：違反 1616 年禁令，申請出版時隱瞞"
+        },
+        {
+          "when": "1633.4.12",
+          "label": "第一次訊問，他拿出貝拉明的證明",
+          "note": "說不記得有「教授」「以任何方式」"
+        },
+        {
+          "when": "1633.4.28",
+          "label": "總監察 Maculano 獲准在法庭外和他談",
+          "note": "寫信給教宗的姪子：法庭保住名聲，被告可以從輕"
+        },
+        {
+          "when": "1633.4.30",
+          "label": "他當庭承認書寫得太像在替地動說辯護",
+          "note": "原因說是虛榮與疏忽"
+        },
+        {
+          "when": "1633.6.16",
+          "label": "教宗決定：就意圖審訊，必要時以酷刑相脅",
+          "note": "撐過去就當眾棄絕、監禁，書要禁"
+        },
+        {
+          "when": "1633.6.22",
+          "label": "判決「強烈涉嫌異端」，他在密涅瓦修道院棄絕",
+          "note": "判決書上十位樞機，七個簽名"
+        },
+        {
+          "when": "1642.1.8",
+          "label": "死於佛羅倫斯郊外 Arcetri 的軟禁中",
+          "note": ""
+        },
+        {
+          "when": "1835 年",
+          "label": "《對話》從新版禁書目錄消失",
+          "note": ""
+        },
+        {
+          "when": "1992.10.31",
+          "label": "若望保祿二世：當時神學家錯在拿聖經字面決定物理世界",
+          "note": ""
+        }
+      ],
+      "caption": "依判決書與棄絕書原文、Holden（1905）、Shea 與 Artigas（2006）、Santillana 轉引的 1633 年 6 月 16 日紀錄、英文維基百科〈Galileo affair〉〈Pope Urban VIII〉、vatican.va 1992 年講話。"
+    },
+    {
+      "type": "h",
+      "text": "兩張紙"
+    },
+    {
+      "type": "p",
+      "text": "1616 年那回，貝拉明事後親手寫了一張證明給他：他沒有受罰，只是被告知這個學說「不可持有、不可辯護」。他要這張證明，是因為外面有人傳他被迫棄絕、還受了罰。可是裁判所的卷宗裡另有一份紀錄，寫的是他被正式禁止「以任何方式，口頭或書面，持有、辯護或教授」。"
+    },
+    {
+      "type": "p",
+      "text": "差別就在**「教授」和「以任何方式」**兩個詞。照證明，他可以說書裡沒有替地動說辯護；照紀錄，書裡談了就算犯禁。而那份紀錄上，伽利略、下令的人、證人，都沒有簽名。"
+    },
+    {
+      "type": "table",
+      "title": "兩張紙，差兩個詞",
+      "head": [
+        "",
+        "貝拉明的親筆證明",
+        "卷宗裡的禁令紀錄"
+      ],
+      "rows": [
+        [
+          "日期",
+          "1616 年 5 月 26 日",
+          "1616 年 2 月 26 日"
+        ],
+        [
+          "誰寫、誰拿著",
+          "樞機貝拉明親筆寫給伽利略，伽利略自己收著",
+          "宗教裁判所卷宗裡的一份紀錄；伽利略 1633 年受審時說，其中「教授」「以任何方式」對他是新的"
+        ],
+        [
+          "禁止什麼",
+          "這個學說違反聖經，「不可辯護、不可持有」",
+          "以後不得以任何方式，口頭或書面，持有、辯護或教授"
+        ],
+        [
+          "簽名",
+          "貝拉明親筆",
+          "伽利略、下令的總監察、證人都沒有簽名"
+        ],
+        [
+          "1633 年法庭怎麼看",
+          "判決書說：證明上寫了學說違反聖經，你還敢討論，所以這張證明反而讓你罪更重",
+          "判決書照這份紀錄的字句，認定《對話》違反了禁令"
+        ]
+      ],
+      "caption": "依 1633 年 6 月 22 日判決書（Le opere di Galileo Galilei 第 19 冊）與 Holden（1905）英譯的 4 月 12 日訊問紀錄；簽名狀況依 Museo Galileo 與 Gearhart 整理的 Finocchiaro 文件導讀。"
+    },
+    {
+      "type": "h",
+      "text": "書怎麼惹了禍"
+    },
+    {
+      "type": "p",
+      "text": "教宗烏爾班八世是伽利略的同鄉，也是老朋友。他當樞機時講過一個想法：上帝無所不能，人想出的宇宙模型都只能算「可能」。伽利略把這話寫進《對話》，卻放在一個名字聽來像義大利文「傻子」的角色嘴裡。教宗大為不悅。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "illustration",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Frontispiece_for_Dialogo_di_Galileo_Galilei_MET_DP818095.jpg/1280px-Frontispiece_for_Dialogo_di_Galileo_Galilei_MET_DP818095.jpg",
+      "width": 1280,
+      "height": 1770,
+      "alt": "一張黑白蝕刻版畫。上方兩個小天使拉著一塊有流蘇的布幔，布幔上方有一頂王冠，布上寫著「DIALOGO di GALILEO GALILEI LINCEO」和獻給托斯卡尼大公斐迪南二世的字樣。下方海邊站著三位留鬍子的老人在交談：左邊一人背對觀者、拄著杖；中間一人包頭巾、手拿一個環狀天球儀，衣襬上寫著「TOLO」；右邊一人戴方帽、穿毛邊長袍，衣襬上寫著「NIC. COP」。背景有帆船。右下角署名「Stefan Della Bella F.」。",
+      "caption": "伽利略《關於兩大世界體系的對話》1632 年佛羅倫斯初版的卷首畫，Stefano della Bella 蝕刻，紙張 20.3 × 14.2 公分，紐約大都會藝術博物館藏（1986.1180.586）。三個人依序是亞里斯多德、托勒密（衣襬寫 TOLO）和哥白尼（衣襬寫 NIC. COP）。書名上方寫著「獻給托斯卡尼大公斐迪南二世」，伽利略在 1632 年 2 月 22 日把書呈給了他。",
+      "credit": "Stefano della Bella（蝕刻）、Giovanni Battista Landini（出版）／The Metropolitan Museum of Art, Bequest of Grace M. Pugh, 1985",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://www.metmuseum.org/art/collection/search/377632",
+      "made": "1632"
+    },
+    {
+      "type": "p",
+      "text": "他申請出版時，也沒向審查官提 1616 年的禁令。1632 年 9 月，裁判所就以違反禁令、隱瞞不報這兩條，叫他到羅馬受審。他說年老多病，想延期。羅馬回話：醫生說他走得動，就用鐵鍊把他帶來。"
+    },
+    {
+      "type": "h",
+      "text": "一場談好的認罪"
+    },
+    {
+      "type": "p",
+      "text": "1633 年 4 月第一次訊問，他拿出貝拉明的證明，說當年只聽到「不可持有、不可辯護」，不記得還有別的。"
+    },
+    {
+      "type": "p",
+      "text": "案子卡住了。主審的總監察寫信給教宗的姪子，說照程序走下去就得更嚴厲，請准在法庭外私下勸他認錯，獲准了。信上的結論是：**法庭保住名聲，被告可以從輕**。"
+    },
+    {
+      "type": "p",
+      "text": "兩天後他再出庭，主動說書裡有些地方讓人以為地動說的論證很有力，錯在虛榮和疏忽。認完錯，他獲准回大使館住，以為很快會有好結果。"
+    },
+    {
+      "type": "p",
+      "text": "可是 6 月 16 日教宗決定：要審他的「意圖」，必要時拿酷刑嚇他；撐過去就當眾棄絕、監禁，書也要禁。6 月 21 日他被警告可能用刑，他說：「我在這裡是為了服從。」沒有紀錄顯示他真的受了刑。"
+    },
+    {
+      "type": "h",
+      "text": "6 月 22 日"
+    },
+    {
+      "type": "p",
+      "text": "第二天判決：**強烈涉嫌異端**，比異端低一級，當眾棄絕才能免罪。判決書引的禁令，正是卷宗那份紀錄的字句。貝拉明的證明，判決書說反而讓他罪更重，因為上面寫明了學說違反聖經，他還敢寫。刑罰是書禁掉、人監禁，三年內每週念七篇懺悔詩篇。"
+    },
+    {
+      "type": "p",
+      "text": "他在密涅瓦修道院跪著念完棄絕書，手按福音書，發誓不再講。判決書上列了十位樞機，末尾只有**七個簽名**。"
+    },
+    {
+      "type": "h",
+      "text": "誰付了代價"
+    },
+    {
+      "type": "p",
+      "text": "他先後在羅馬、西恩納軟禁，1633 年底回到佛羅倫斯郊外，後來眼睛瞎了，1642 年死在軟禁中。每週的詩篇，是他當修女的女兒瑪麗亞・切萊斯特申請替他念的。"
+    },
+    {
+      "type": "p",
+      "text": "判決還發到各地，要讓教哲學和數學的人都知道他錯得多重。《對話》到 1835 年才從禁書目錄消失。1992 年，教宗若望保祿二世說，當年神學家錯在拿聖經字面來定物理世界。"
+    },
+    {
+      "type": "h",
+      "text": "哪些確定，哪些是猜的"
+    },
+    {
+      "type": "p",
+      "text": "審判紀錄是裁判所自己的卷宗。1616 年那份沒簽名的紀錄至今有爭議：證人像是貝拉明家裡的人，在卷宗裡的位置也跟別的文件不同；可是 X 光和紫外線查不出塗改，筆跡也一致，有學者猜是熱心的官員記下來的。總監察那封信，是審他的人自己寫的報告。6 月 16 日的決定，靠的是英譯轉引。少的三個簽名，有人說拒簽，有人說缺席，沒有文件說原因。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sentenza di condanna di Galileo Galilei（1633 年 6 月 22 日判決書）",
+      "publisher": "Le opere di Galileo Galilei 第 19 冊頁 402–406（據 Modena 國家檔案館同時代抄本）；義大利文維基文庫",
+      "date": "",
+      "url": "https://it.wikisource.org/wiki/Sentenza_di_condanna_di_Galileo_Galilei",
+      "note": "讀全文：1615 年被告發的內容、1616 年 2 月 24–26 日的定性與禁令、《對話》、出版許可、貝拉明證明與 docere／quovis modo 兩詞、rigoroso essame、判決與刑罰、七位樞機署名。"
+    },
+    {
+      "title": "Abiura di Galileo Galilei（1633 年 6 月 22 日棄絕書）",
+      "publisher": "Le opere di Galileo Galilei 第 19 冊頁 406–407；義大利文維基文庫",
+      "date": "",
+      "url": "https://it.wikisource.org/wiki/Abiura_di_Galileo_Galilei",
+      "note": "讀全文：自稱七十歲、跪在樞機前、手按福音書、棄絕與告發異端的誓言、密涅瓦修道院簽名行。"
+    },
+    {
+      "title": "Galileo IV",
+      "publisher": "Edward S. Holden, Popular Science Monthly 第 67 卷；英文維基文庫",
+      "date": "1905-06",
+      "url": "https://en.wikisource.org/wiki/Popular_Science_Monthly/Volume_67/June_1905/Galileo_IV",
+      "note": "讀全文：《對話》出版與 Simplicio、1632 年 9 月教宗對大使的話與傳喚、4 月 12 日訊問、4 月 28 日總監察致 Francesco Barberini 信的英譯節錄、4 月 30 日供詞、5 月 10 日答辯、6 月 21 日訊問、7 月 2 日通知各地、作者對禁令字義與酷刑的看法。英譯多據 Delambre 法譯轉譯。"
+    },
+    {
+      "title": "The Galileo Affair",
+      "publisher": "William R. Shea & Mariano Artigas；Ciencia, Razón y Fe（納瓦拉大學）",
+      "date": "2006-01",
+      "url": "https://en.unav.edu/web/ciencia-razon-y-fe/the-galileo-affair",
+      "note": "未刊稿，摘要兩人的 Galileo in Rome（OUP, 2003）。讀了 1611 與 1624 年和 Barberini 的往來、1616 年未簽名備忘錄與貝拉明證明、1633 年四次出庭與 4 月 28 日會議、三位樞機缺席、Villa Medici／西恩納／Arcetri、瑪麗亞・切萊斯特代念詩篇、失明。"
+    },
+    {
+      "title": "The Trial",
+      "publisher": "Sara Bonechi 文、Anna Teicher 英譯；Museo Galileo（IMSS）Scientific Itineraries in Tuscany",
+      "date": "2008-01-16",
+      "url": "https://brunelleschi.imss.fi.it/itineraries/itinerary/TheTrial.html",
+      "note": "1616 年總監察 Seghezzi、禁令文件無印無簽名、Maculano 的私下勸說、三位樞機「refused to sign」（與 Shea、Artigas 說法不同）。"
+    },
+    {
+      "title": "The Abjuration",
+      "publisher": "Museo Galileo（IMSS）Scientific Itineraries in Tuscany",
+      "date": "2008",
+      "url": "https://brunelleschi.imss.fi.it/itineraries/itinerary/TheAbjuration.html",
+      "note": "判決後的反應：笛卡兒、伽桑狄、霍布斯；義大利反哥白尼著作增加、裁判所禁止出版對他有利的意見。"
+    },
+    {
+      "title": "Documents Concerning the Trial of Galileo",
+      "publisher": "C. Gearhart，聖約翰大學（CSB/SJU）課程講義",
+      "date": "2003-10-01",
+      "url": "https://employees.csbsju.edu/cgearhart/Courses/Honors210/Labs/GALTRIAL.pdf",
+      "note": "依 Finocchiaro, The Galileo Affair 編排的文件導讀；讀了 1616 年 2 月 26 日禁令紀錄的疑點與反證、轉引 Santillana, The Crime of Galileo 頁 292 的 1633 年 6 月 16 日紀錄英譯、頁 311 的棄絕前兩點要求。"
+    },
+    {
+      "title": "Discorso di Giovanni Paolo II ai partecipanti alla sessione plenaria della Pontificia Accademia delle Scienze",
+      "publisher": "vatican.va",
+      "date": "1992-10-31",
+      "url": "https://www.vatican.va/content/john-paul-ii/it/speeches/1992/october/documents/hf_jp-ii_spe_19921031_accademia-scienze.html",
+      "note": "讀第 4–11 節：1979 年的呼籲、1981 年研究委員會、神學家的錯誤。"
+    },
+    {
+      "title": "Galileo affair",
+      "publisher": "Wikipedia",
+      "date": "2026-12-05（讀取日）",
+      "url": "https://en.wikipedia.org/wiki/Galileo_affair",
+      "note": "讀前段：1616 年 2 月 24 日顧問意見、3 月 5 日禁書令、3 月 11 日保祿五世接見、Simplicio 與教宗、判決後軟禁、Eppur si muove 傳說、1835 年禁書目錄、1992 年。"
+    },
+    {
+      "title": "And yet it moves",
+      "publisher": "Wikipedia",
+      "date": "2026-12-05（讀取日）",
+      "url": "https://en.wikipedia.org/wiki/And_yet_it_moves",
+      "note": "最早見於 Giuseppe Baretti, The Italian Library（倫敦，1757）。"
+    },
+    {
+      "title": "Galileo's \"Confession\"",
+      "publisher": "MacTutor History of Mathematics, University of St Andrews",
+      "date": "",
+      "url": "https://mathshistory.st-andrews.ac.uk/Extras/Galileo_confession/",
+      "note": "棄絕書英譯與年齡註：他當時 69 歲，在他的第七十個年頭。"
+    },
+    {
+      "title": "Pope Urban VIII",
+      "publisher": "Wikipedia",
+      "date": "2026-12-05（讀取日）",
+      "url": "https://en.wikipedia.org/wiki/Pope_Urban_VIII",
+      "note": "1623 年 8 月 6 日當選；Francesco Barberini 是他的姪子。"
+    },
+    {
+      "title": "Galileo Galilei before the Holy Office（圖說）",
+      "publisher": "Museo Galileo（IMSS）",
+      "date": "",
+      "url": "https://brunelleschi.imss.fi.it/itineraries/gallery/TheTrial_34563.html",
+      "note": "頭圖收藏地：Robert-Fleury，1847，油畫，巴黎羅浮宮。"
+    },
+    {
+      "title": "Frontispiece for Dialogo di Galileo Galilei",
+      "publisher": "The Metropolitan Museum of Art（Open Access，經 Wikimedia Commons）",
+      "date": "",
+      "url": "https://commons.wikimedia.org/wiki/File:Frontispiece_for_Dialogo_di_Galileo_Galilei_MET_DP818095.jpg",
+      "note": "館藏號 1986.1180.586、尺寸、蝕刻第四版；三人身分另參 Commons 上美國國會圖書館同版題名「Aristotle, Ptolemy, and Copernicus discussing matters of astronomy」。"
+    }
+  ]
+}
