@@ -1,0 +1,404 @@
+{
+  "column": "canon",
+  "date": "2026-12-05",
+  "title": "被英國編輯刪掉的，正是《白鯨記》不朽的地方",
+  "dek": "1851 年，同一部小說在倫敦和紐約各出一版，相隔不到一個月。倫敦版刪掉的東西，為什麼正好是後人最愛的部分？",
+  "brief": "《白鯨記》寫船長追殺白鯨，卻把捕鯨知識、冒犯宗教的句子、對國王的玩笑全塞進去，1851 年的書評嫌它雜亂，作者死時書已絕版。倫敦版還刪掉了這些段落，甚至弄丟了尾聲。我認為這些被嫌、被刪的地方，正是 20 世紀讀者把它奉為經典的理由。",
+  "topic_key": "canon:moby-dick",
+  "updated_at": "2026-12-05T01:55:00+08:00",
+  "form": "compare",
+  "voice": "critic",
+  "spoiler": "本文談到《白鯨記》的結局。",
+  "disclaimer": null,
+  "hero": {
+    "id": "hero",
+    "kind": "document",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/The_Whale_or_Moby_Dick_Vol_1_1851.jpg/1280px-The_Whale_or_Moby_Dick_Vol_1_1851.jpg",
+    "width": 1280,
+    "height": 2083,
+    "alt": "泛黃的書頁。最上方是大寫書名「THE WHALE.」，書名下方蓋著一枚圓形圖書館印章。中間印著作者名 BY HERMAN MELVILLE 與他前幾本書的書名，再下面是一段五行的英文詩，署名 Paradise Lost。下半頁印著 IN THREE VOLUMES、VOL. I.，最底下是 LONDON: RICHARD BENTLEY, NEW BURLINGTON STREET. 1851.。",
+    "caption": "倫敦版第一冊的書名頁：書名只有「THE WHALE.」，下面印著《失樂園》的詩句，標明「三冊」。Richard Bentley 1851 年 10 月 18 日出版，新南威爾斯州立圖書館藏。",
+    "credit": "Herman Melville 著，Richard Bentley 出版（倫敦，1851）；影像：State Library of New South Wales",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Whale_or_Moby_Dick_Vol_1_1851.jpg",
+    "made": "1851"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "**《白鯨記》**為什麼是經典？我的答案是兩句話。它把一個船長追殺鯨魚的復仇故事，寫成一本什麼都往裡塞的書：捕鯨知識、冒犯宗教的句子、拿英國國王開的玩笑、作者自己的牢騷，全攪在一起。1851 年，倫敦的審稿人把這些當毛病，能刪就刪，書評也嫌它亂；六十多年後的讀者才發現，被嫌棄的地方正是別本小說沒有的東西。"
+    },
+    {
+      "type": "p",
+      "text": "先說這是什麼書。作者**梅爾維爾**是美國小說家，年輕時上過捕鯨船，本來靠好讀的南洋冒險小說出名。《白鯨記》講水手以實瑪利上了捕鯨船披谷號。船長**亞哈**的一條腿，被一頭叫莫比・迪克的巨大白色抹香鯨咬掉，他要追殺這頭鯨報仇。小說第一句是「Call me Ishmael.」，叫我以實瑪利。"
+    },
+    {
+      "type": "p",
+      "text": "今年秋天，這本書出版滿 175 年。新貝德福捕鯨博物館每年一月辦「白鯨記馬拉松」，花 25 小時把全書從頭唸到尾，下一場在 2027 年 1 月 8 日到 10 日。"
+    },
+    {
+      "type": "p",
+      "text": "要看懂它好在哪，把兩個初版擺在一起最清楚：1851 年 10 月倫敦出的《The Whale》，和 11 月紐約出的《Moby-Dick; or, The Whale》。同一部小說，前後差不到一個月，內容卻不一樣。"
+    },
+    {
+      "type": "facts",
+      "title": "作品資料",
+      "items": [
+        [
+          "書名",
+          "《白鯨記》（Moby-Dick; or, The Whale）；倫敦版題為《The Whale》"
+        ],
+        [
+          "作者",
+          "梅爾維爾（Herman Melville，1819–1891），美國小說家"
+        ],
+        [
+          "初版",
+          "倫敦 Richard Bentley，1851 年 10 月 18 日，三冊；紐約 Harper & Brothers，1851 年 11 月 14 日，一冊"
+        ],
+        [
+          "篇幅",
+          "135 章，外加尾聲"
+        ],
+        [
+          "開頭第一句",
+          "Call me Ishmael.（叫我以實瑪利。）"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "同一本書，兩個初版"
+    },
+    {
+      "type": "p",
+      "text": "那時候沒有國際版權。美國作家要先在英國出書拿到英國版權，再讓美國版幾乎同時上市，免得被盜印。"
+    },
+    {
+      "type": "p",
+      "text": "書名不同是個意外。梅爾維爾把校樣寄去倫敦，兩天後決定改名叫 Moby-Dick，還把書獻給好友霍桑。倫敦的出版商 Richard Bentley 來得及加獻詞，卻來不及改書名，因為預告已經登出去了。他只好在第一冊多插一頁，印上「The Whale; or, Moby Dick」。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "document",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/3/36/Moby-Dick_FE_title_page.jpg",
+      "width": 840,
+      "height": 1380,
+      "alt": "白色書頁，字距拉開的大寫標題「MOBY-DICK; OR, THE WHALE.」，下面是 BY HERMAN MELVILLE 與他前幾本書的書名，一道短波浪線，最下方印著 NEW YORK: HARPER & BROTHERS, PUBLISHERS. LONDON: RICHARD BENTLEY. 1851.。",
+      "caption": "紐約版的書名頁：改了名的《Moby-Dick; or, The Whale》，1851 年 11 月 14 日由 Harper & Brothers 出版，一冊。頁底也印上倫敦 Richard Bentley 的名字。",
+      "credit": "Herman Melville 著，Harper & Brothers 出版（紐約，1851）；Commons 註記影像出自耶魯大學 Beinecke 圖書館",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Moby-Dick_FE_title_page.jpg",
+      "made": "1851"
+    },
+    {
+      "type": "h",
+      "text": "倫敦版少了什麼"
+    },
+    {
+      "type": "p",
+      "text": "據梅爾維爾電子圖書館的整理，Bentley 請的審稿人 Henry Milton 照英國的用法和出版社的規矩改稿，動了兩百多處。學者把刪掉的東西分成四類："
+    },
+    {
+      "type": "list",
+      "items": [
+        "冒犯宗教的句子，加起來超過 1,200 個英文字",
+        "跟性有關的暗示",
+        "貶低王室、批評英國的話",
+        "被認為不合文法的寫法"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "舉個例子。第 28 章的原句說，亞哈站在大家面前，「臉上帶著一場釘十字架」。英國版改成「一種看似永恆的痛苦」。意思還在，那個讓人不舒服的比喻沒了。"
+    },
+    {
+      "type": "p",
+      "text": "再一個例子：**第 25 章**整章不見了。這一章說國王加冕時頭上抹的油，一定是抹香鯨油，結尾是：「想想看吧，忠誠的英國人！你們國王和女王加冕用的東西，是我們捕鯨人供應的！」一整章跟故事無關的閒聊，還順手調侃英國王室，在倫敦被拿掉，我一點也不意外。"
+    },
+    {
+      "type": "p",
+      "text": "英國版還把書前的「字源」和「摘錄」挪到第三冊最後面。今天的學者都同意，紐約版比較完整地代表梅爾維爾想寫的樣子。"
+    },
+    {
+      "type": "table",
+      "title": "同一本小說，兩個初版",
+      "head": [
+        "",
+        "倫敦版",
+        "紐約版"
+      ],
+      "rows": [
+        [
+          "出版日",
+          "1851 年 10 月 18 日",
+          "1851 年 11 月 14 日"
+        ],
+        [
+          "出版社",
+          "Richard Bentley",
+          "Harper & Brothers"
+        ],
+        [
+          "書名",
+          "The Whale（第一冊另加一頁 The Whale; or, Moby Dick）",
+          "Moby-Dick; or, The Whale"
+        ],
+        [
+          "冊數與頁數",
+          "三冊，共 927 頁",
+          "一冊，635 頁"
+        ],
+        [
+          "首刷",
+          "500 套",
+          "2,915 冊"
+        ],
+        [
+          "定價",
+          "約紐約版的五倍",
+          "1.50 美元"
+        ],
+        [
+          "「字源」與「摘錄」",
+          "移到第三冊書末",
+          "放在書前"
+        ],
+        [
+          "第 25 章〈Postscript〉",
+          "整章刪去",
+          "保留"
+        ],
+        [
+          "尾聲（Epilogue）",
+          "缺",
+          "有"
+        ],
+        [
+          "書評",
+          "倫敦 21 篇，多數讚賞；數篇質疑敘事者怎麼活下來",
+          "約 60 篇，較不友善，多跟著倫敦的評語走"
+        ]
+      ],
+      "caption": "資料：Library of America、Yale Library、Melville Electronic Library、Wikipedia「Moby-Dick」條目（頁數、首刷 2,915 冊、定價比例、書評篇數）。"
+    },
+    {
+      "type": "h",
+      "text": "被嫌的地方，就是它的本事"
+    },
+    {
+      "type": "p",
+      "text": "很多人抱怨這本書的故事一直停下來。每一場跟鯨魚的正面衝突，就配上幾十頁近乎科學的海洋生物討論。"
+    },
+    {
+      "type": "p",
+      "text": "梅爾維爾寫的時候就料到了。1850 年 5 月他在信裡說：「這恐怕會是一本怪書；鯨脂就是鯨脂嘛。」下一句是：「但我還是要把這件事的真相寫出來。」第 32 章講鯨類學，講到一半，敘事者說：「上帝保佑，別讓我完成任何東西。這整本書只是一份草稿，不，是草稿的草稿。」"
+    },
+    {
+      "type": "p",
+      "text": "我看倫敦版刪掉的那些，冒犯宗教的比喻、拿國王開玩笑的一整章，剛好都是這種「不該出現在小說裡」的東西。審稿人想把它修成一本規矩的書，後來最愛它的讀者，愛的偏偏是它不規矩。2017 年巴布・狄倫領諾貝爾文學獎，演講裡說影響他最深的三本書，其中一本就是《白鯨記》。他說「什麼都攪在裡面」：聖經、神話、切割鯨魚、地理、加冕用的鯨油，「高雅的、低俗的，追逐幻影，追逐死亡」。加冕用的鯨油，就是倫敦版刪掉的第 25 章。"
+    },
+    {
+      "type": "spoiler",
+      "text": "以下談到《白鯨記》的結局。"
+    },
+    {
+      "type": "h",
+      "text": "少了尾聲，書評拿來取笑"
+    },
+    {
+      "type": "p",
+      "text": "倫敦版還弄丟了一段：**尾聲**。故事最後，追到第三天，白鯨撞沉披谷號，亞哈被捕鯨索纏住脖子拖下海。紐約版接著有尾聲：「戲演完了。那為什麼這裡還有人站出來？因為有一個人在船難中活了下來。」以實瑪利靠一口棺材浮在海上，漂了將近一天一夜，被一艘正在找失蹤船員的船救起。"
+    },
+    {
+      "type": "p",
+      "text": "為什麼少了這一段，到今天沒有定論，最可能是印刷廠搬動「字源」和「摘錄」時弄丟的。梅爾維爾幾個月後收到英國版樣書才發現。"
+    },
+    {
+      "type": "p",
+      "text": "倫敦的書評就抓住這一點。《Spectator》說它是「一鍋奇怪的大雜燴」，「把讀者推開，而不是吸引過來」，還笑它用第一人稱講故事，船上的人卻全死了。它的道理是：礦坑裡的礦工如果全死了，作者就不該寫他們聊了什麼。"
+    },
+    {
+      "type": "p",
+      "text": "美國約有 60 篇書評，比英國更不友善，常跟著倫敦的意見走。《Boston Post》說它「不管當文學作品，還是當一疊印了字的紙，都不值這個價錢」。沒有一位美國書評人去查，倫敦對英國版的抱怨，放到美國版上大概不成立。"
+    },
+    {
+      "type": "p",
+      "text": "書也賣不動。梅爾維爾生前，這本書總共賣了 3,215 冊，最後四年絕版。他在 1891 年去世，認為自己是個失敗者。當時的文學刊物《The Critic》不知道他是誰，只好從美國文學概要裡抄一段介紹。"
+    },
+    {
+      "type": "timeline",
+      "title": "從賣不動到人人朗讀",
+      "items": [
+        {
+          "when": "1851.10.18",
+          "label": "倫敦出版《The Whale》",
+          "note": "三冊，500 套，沒有尾聲"
+        },
+        {
+          "when": "1851.11.14",
+          "label": "紐約出版《Moby-Dick》",
+          "note": "一冊，首刷 2,915 冊"
+        },
+        {
+          "when": "1871 年",
+          "label": "美國第四刷",
+          "note": "277 冊，之後不再加印"
+        },
+        {
+          "when": "1891.9.28",
+          "label": "梅爾維爾去世",
+          "note": "生前共賣出 3,215 冊，書已絕版"
+        },
+        {
+          "when": "1917 年",
+          "label": "Carl Van Doren 撰文",
+          "note": "《劍橋美國文學史》，開始替他平反"
+        },
+        {
+          "when": "1921 年",
+          "label": "Weaver 出版傳記",
+          "note": "《Herman Melville, Mariner and Mystic》"
+        },
+        {
+          "when": "1923 年",
+          "label": "D. H. Lawrence 評論",
+          "note": "稱它是寫海最偉大的書；他讀的是沒有尾聲的倫敦版"
+        },
+        {
+          "when": "1927.7.16",
+          "label": "福克納投書",
+          "note": "《芝加哥論壇報》：最希望是自己寫的書"
+        },
+        {
+          "when": "2017.6.5",
+          "label": "狄倫諾貝爾演講",
+          "note": "影響他最深的三本書之一"
+        }
+      ],
+      "caption": "資料：Library of America、Yale Library、Wikipedia「Moby-Dick」條目、American Heritage、Mumford《Herman Melville》、Lawrence《Studies in Classic American Literature》、Talking Big 轉錄的福克納投書、NobelPrize.org。"
+    },
+    {
+      "type": "h",
+      "text": "六十多年後，讀者讀懂了"
+    },
+    {
+      "type": "p",
+      "text": "1917 年，美國評論家 Carl Van Doren 在《劍橋美國文學史》開始替他平反：「《白鯨記》巨大的原創性，足以撐起喜愛它的人的說法：它屬於全世界文學裡最偉大的海洋傳奇。」"
+    },
+    {
+      "type": "p",
+      "text": "1923 年，作家 D. H. Lawrence 在沉船那一段後面寫道：「世上最奇怪、最美妙的書之一，就這樣結束了。」他還說這是「寫海寫得最偉大的書」。他讀的是刪過、沒有尾聲的倫敦版。刪成那樣，還是擋不住這本書。"
+    },
+    {
+      "type": "p",
+      "text": "1927 年，福克納在《芝加哥論壇報》寫道：「我放下書時毫無保留地想著『真希望這是我寫的』，那本書是《白鯨記》。」替艾里森寫傳記的 Rampersad 認為，艾里森 1952 年的小說《隱形人》用第一人稱講故事，主要是受《白鯨記》啟發。狄倫也說，以實瑪利漂在棺材上活下來，「這個主題和它帶出的一切，後來跑進我不少首歌裡」。"
+    },
+    {
+      "type": "p",
+      "text": "耶魯大學圖書館的說法是，沒多久這本書就成了美國文學無可爭議的經典。1926 年第一部改編電影讓亞哈殺了鯨魚，回家娶未婚妻。倫敦版弄丟了尾聲，電影乾脆把結局換掉。"
+    },
+    {
+      "type": "h",
+      "text": "反對的人有道理嗎"
+    },
+    {
+      "type": "p",
+      "text": "有，我替他們把話講滿。很多讀者覺得書裡的捕鯨知識太多。編輯 Duyckinck 當年就說，這是三本書捲在一起：鯨魚的紀錄寫得好，船員的冒險差一點，議論說教他不能接受。梅爾維爾自己在信裡也說，他的書是「一鍋大雜燴」，「我所有的書都是失敗之作」。如果你要的是緊湊的追鯨故事，1851 年那些書評沒說錯。"
+    },
+    {
+      "type": "p",
+      "text": "我還是站在原來那一邊，理由就在兩個版本的對照裡。倫敦版已經替反對的人試過一次：刪掉冒犯宗教的句子，拿掉離題的一整章，《Spectator》照樣說它是一鍋大雜燴。我的看法是，這本來就修不掉，因為雜燴就是這本書的寫法。"
+    },
+    {
+      "type": "p",
+      "text": "最早讀懂的人是霍桑。1851 年 11 月，梅爾維爾收到霍桑稱讚這本書的信，回信說：「此刻我心裡有一種說不出的安穩，因為你讀懂了這本書。我寫了一本邪惡的書，卻覺得自己像羔羊一樣潔白。」霍桑那封信沒有留下來。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "October 18, 1851: Melville's Moby-Dick is published in London as The Whale",
+      "publisher": "Library of America, Reader's Almanac",
+      "date": "2010-10-18",
+      "url": "https://blog.loa.org/2010/10/october-18-1851-melvilles-moby-dick-is.html",
+      "note": "倫敦版出版日與 500 套、封面；為何先在英國出版；改書名與獻詞；紐約版出版日；《Athenaeum》《Spectator》《Boston Post》書評原句；尾聲遺漏與摘錄移位；約 600 處用字差異與 35 段；梅爾維爾收入 556.37 美元"
+    },
+    {
+      "title": "Moby Dick: Context and Resources",
+      "publisher": "Yale Library（Beinecke 館藏介紹）",
+      "date": "2020-09-13",
+      "url": "https://library.yale.edu/blog/moby-dick-context-and-resources",
+      "note": "兩版出版日；約 600 處實質差異、英國版短約 2,000 字；第 25 章整章刪去；尾聲「possibly a printing error」；三冊本 500 套；美國版 1.50 美元與第二到第四刷印量；1920 年代 Weaver、Van Doren、Van Vechten、Lawrence 的重新評價；「undisputed classic」一句。該頁寫美國首刷「915 copies」，與 Wikipedia 的 2,915 不一致，本稿採 2,915"
+    },
+    {
+      "title": "Moby-Dick Side-by-Side: The American and British First Editions",
+      "publisher": "Melville Electronic Library",
+      "url": "https://melville.electroniclibrary.org/moby-dick-side-by-side",
+      "note": "Henry Milton 審稿、刪改 200 多處；尾聲遺漏、字源摘錄錯位、書名不一可能源於校樣寄送的混亂；第一冊副書名頁「The Whale; or, Moby Dick」；學者認為美國版較能代表作者本意"
+    },
+    {
+      "title": "Moby-Dick",
+      "publisher": "Wikipedia",
+      "date": "2026-12-04",
+      "url": "https://en.wikipedia.org/wiki/Moby-Dick",
+      "note": "讀了導言、情節、出版史、英國刪改四類、尾聲遺漏、改書名、銷量與收入、英美書評、後世影響各節；條目轉引 Parker、Tanselle、Bryant 與 Springer、Rampersad 等，正文引用時寫明是誰的看法；日期為條目最後修訂日"
+    },
+    {
+      "title": "Moby-Dick; or, The Whale（Project Gutenberg eBook #15）",
+      "publisher": "Project Gutenberg",
+      "date": "1991-05-01",
+      "url": "https://www.gutenberg.org/ebooks/15",
+      "note": "依美國版的全文：開頭句、獻詞、第 25、28、32、93 章與尾聲原文"
+    },
+    {
+      "title": "Bob Dylan – Nobel Lecture",
+      "publisher": "NobelPrize.org",
+      "date": "2017-06-05",
+      "url": "https://www.nobelprize.org/prizes/literature/2016/dylan/lecture/",
+      "note": "談《白鯨記》的段落"
+    },
+    {
+      "title": "Studies in Classic American Literature, Chapter 11: Herman Melville's Moby Dick",
+      "publisher": "D. H. Lawrence（1923）；americanliterature.com 電子版",
+      "url": "https://americanliterature.com/author/d-h-lawrence/book/studies-in-classic-american-literature/chapter-11-herman-melvilles-moby-dick",
+      "note": "「strangest and most wonderful books」「the greatest book of the sea ever written」兩句"
+    },
+    {
+      "title": "William Faulkner on wishing he'd written Moby-Dick (1851)",
+      "publisher": "Talking Big（thevisionarycompany.net）",
+      "date": "2022-09-11",
+      "url": "https://thevisionarycompany.net/2022/09/11/william-faulkner-on-moby-dick-1851/",
+      "note": "轉錄福克納 1927 年 7 月 16 日《Chicago Tribune》投書全文"
+    },
+    {
+      "title": "Moby-Dick—Undiscovered Masterpiece",
+      "publisher": "Alexander Burns，American Heritage",
+      "date": "2006-11-14",
+      "url": "https://www.americanheritage.com/content/moby-dick-undiscovered-masterpiece",
+      "note": "梅爾維爾生平與捕鯨船經歷；書中大量捕鯨知識；1891 年去世時自認失敗；Van Doren 1917 年文章引文；福克納 1920 年代末的說法"
+    },
+    {
+      "title": "Herman Melville, Mariner and Mystic（Project Gutenberg eBook #50461）",
+      "publisher": "Raymond M. Weaver（1921）；Project Gutenberg",
+      "date": "2015-11-15",
+      "url": "https://www.gutenberg.org/ebooks/50461",
+      "note": "梅爾維爾致霍桑「PITTSFIELD, Monday Afternoon」信（wicked book 一句）；倫敦《Nation》1921 年 1 月 22 日社論"
+    },
+    {
+      "title": "Herman Melville（Project Gutenberg eBook #78016）",
+      "publisher": "Lewis Mumford（1929）；Project Gutenberg",
+      "date": "2026-02-23",
+      "url": "https://www.gutenberg.org/ebooks/78016",
+      "note": "序章：梅爾維爾 1891 年去世時《The Critic》不知道他是誰；卒日 1891 年 9 月 28 日"
+    },
+    {
+      "title": "Moby-Dick Marathon",
+      "publisher": "New Bedford Whaling Museum",
+      "url": "https://www.whalingmuseum.org/program/mdm/",
+      "note": "每年一月 25 小時從頭到尾朗讀；2027 年場次頁（https://www.whalingmuseum.org/program/moby-dick-marathon-2027）訂 1 月 8–10 日"
+    }
+  ]
+}
