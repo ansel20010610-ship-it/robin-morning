@@ -7,7 +7,7 @@
   "form": "flow",
   "voice": "lecturer",
   "topic_key": "civilization:italy-galileo-trial-1633",
-  "updated_at": "2026-12-05T01:52:17+08:00",
+  "updated_at": "2026-12-05T02:01:26+08:00",
   "spoiler": null,
   "disclaimer": null,
   "hero": {
@@ -62,7 +62,7 @@
         },
         {
           "when": "1632.2.22",
-          "label": "《對話》出版，呈給托斯卡尼大公",
+          "label": "伽利略把《對話》呈給托斯卡尼大公",
           "note": "同年 7 月教宗下令從書店撤下"
         },
         {
@@ -77,8 +77,8 @@
         },
         {
           "when": "1633.4.28",
-          "label": "總監察 Maculano 獲准在法庭外和他談",
-          "note": "寫信給教宗的姪子：法庭保住名聲，被告可以從輕"
+          "label": "主審官向教宗的姪子報告：前一天已在庭外勸過他",
+          "note": "信上說：法庭保住名聲，被告可以從輕"
         },
         {
           "when": "1633.4.30",
@@ -160,7 +160,7 @@
           "判決書照這份紀錄的字句，認定《對話》違反了禁令"
         ]
       ],
-      "caption": "依 1633 年 6 月 22 日判決書（Le opere di Galileo Galilei 第 19 冊）與 Holden（1905）英譯的 4 月 12 日訊問紀錄；簽名狀況依 Museo Galileo 與 Gearhart 整理的 Finocchiaro 文件導讀。"
+      "caption": "依 1633 年 6 月 22 日判決書（Le opere di Galileo Galilei 第 19 冊）與 Holden（1905）英譯的 4 月 12 日訊問與 5 月 10 日答辯；簽名狀況依 Museo Galileo 與 Gearhart 整理的 Finocchiaro 文件導讀。"
     },
     {
       "type": "h",
@@ -178,7 +178,7 @@
       "width": 1280,
       "height": 1770,
       "alt": "一張黑白蝕刻版畫。上方兩個小天使拉著一塊有流蘇的布幔，布幔上方有一頂王冠，布上寫著「DIALOGO di GALILEO GALILEI LINCEO」和獻給托斯卡尼大公斐迪南二世的字樣。下方海邊站著三位留鬍子的老人在交談：左邊一人背對觀者、拄著杖；中間一人包頭巾、手拿一個環狀天球儀，衣襬上寫著「TOLO」；右邊一人戴方帽、穿毛邊長袍，衣襬上寫著「NIC. COP」。背景有帆船。右下角署名「Stefan Della Bella F.」。",
-      "caption": "伽利略《關於兩大世界體系的對話》1632 年佛羅倫斯初版的卷首畫，Stefano della Bella 蝕刻，紙張 20.3 × 14.2 公分，紐約大都會藝術博物館藏（1986.1180.586）。三個人依序是亞里斯多德、托勒密（衣襬寫 TOLO）和哥白尼（衣襬寫 NIC. COP）。書名上方寫著「獻給托斯卡尼大公斐迪南二世」，伽利略在 1632 年 2 月 22 日把書呈給了他。",
+      "caption": "為伽利略《關於兩大世界體系的對話》1632 年佛羅倫斯初版所作的卷首畫，Stefano della Bella 蝕刻（此張為第四版次），紙張 20.3 × 14.2 公分，紐約大都會藝術博物館藏（1986.1180.586）。三個人依序是亞里斯多德、托勒密（衣襬寫 TOLO）和哥白尼（衣襬寫 NIC. COP）。書名下方寫著「獻給托斯卡尼大公斐迪南二世」，伽利略在 1632 年 2 月 22 日把書呈給了他。",
       "credit": "Stefano della Bella（蝕刻）、Giovanni Battista Landini（出版）／The Metropolitan Museum of Art, Bequest of Grace M. Pugh, 1985",
       "license": "CC0",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -199,7 +199,7 @@
     },
     {
       "type": "p",
-      "text": "案子卡住了。主審的總監察寫信給教宗的姪子，說照程序走下去就得更嚴厲，請准在法庭外私下勸他認錯，獲准了。信上的結論是：**法庭保住名聲，被告可以從輕**。"
+      "text": "案子卡住了，照程序走下去就得更嚴厲。主審的官員請准在法庭外私下勸他認錯，獲准後馬上去談。隔天他寫信向教宗的姪子報告，這位姪子也是審案的樞機。信上的結論是：**法庭保住名聲，被告可以從輕**。"
     },
     {
       "type": "p",
@@ -239,7 +239,7 @@
     },
     {
       "type": "p",
-      "text": "審判紀錄是裁判所自己的卷宗。1616 年那份沒簽名的紀錄至今有爭議：證人像是貝拉明家裡的人，在卷宗裡的位置也跟別的文件不同；可是 X 光和紫外線查不出塗改，筆跡也一致，有學者猜是熱心的官員記下來的。總監察那封信，是審他的人自己寫的報告。6 月 16 日的決定，靠的是英譯轉引。少的三個簽名，有人說拒簽，有人說缺席，沒有文件說原因。"
+      "text": "審判紀錄是裁判所自己的卷宗。1616 年那份沒簽名的紀錄至今有爭議：證人像是貝拉明家裡的人，在卷宗裡的位置也跟別的文件不同；可是 X 光和紫外線查不出塗改，筆跡也一致，有學者猜是熱心的官員記下來的。主審官那封信，是審他的人自己寫的報告。6 月 16 日的決定，靠的是英譯轉引。少的三個簽名，沒有文件說原因，有學者認為那三位只是缺席。"
     }
   ],
   "sources": [
@@ -276,7 +276,7 @@
       "publisher": "Sara Bonechi 文、Anna Teicher 英譯；Museo Galileo（IMSS）Scientific Itineraries in Tuscany",
       "date": "2008-01-16",
       "url": "https://brunelleschi.imss.fi.it/itineraries/itinerary/TheTrial.html",
-      "note": "1616 年總監察 Seghezzi、禁令文件無印無簽名、Maculano 的私下勸說、三位樞機「refused to sign」（與 Shea、Artigas 說法不同）。"
+      "note": "1616 年總監察 Seghezzi、禁令文件無印無簽名、Maculano 的私下勸說、三位樞機「did not sign」。"
     },
     {
       "title": "The Abjuration",
