@@ -1,0 +1,215 @@
+{
+  "column": "perio",
+  "date": "2026-12-05",
+  "title": "維護期誰比較會掉牙：20 篇研究算出的名單",
+  "dek": "治療完的牙周炎病人，每人每年平均掉 0.12 顆。會掉的是哪些人、哪幾顆牙？一篇統合分析把抽菸、糖尿病、牙齒動搖等 12 個常聽到的因子一次算清楚。",
+  "brief": "柏林 Charité 大學團隊 2019 年合併 20 篇長期追蹤研究、15,422 名牙周炎病人，算出維護期掉牙的危險因子。抽菸、糖尿病、不按時回診、年紀大的病人，以及臼齒、動搖、囊袋深、骨流失多的牙，掉牙風險都比較高。性別和牙髓問題則看不出顯著關聯。",
+  "takeaway": "抽菸、糖尿病、不按時回診的病人，和臼齒、動搖、囊袋深的牙，維護期掉牙的風險都比較高；回診間隔就照這些風險排，在 3 到 12 個月之間調整。",
+  "chairside": "您的牙周治療做完了，接下來很重要的一件事是按時回來檢查。長期追蹤上萬名病人的研究發現，有抽菸、糖尿病、沒有按時回診的人，後來掉牙的機會比較高。我們會照您的狀況，決定多久回來一次。",
+  "topic_key": "perio:doi:10.1111/jcpe.13118",
+  "form": "qa",
+  "voice": "colleague",
+  "updated_at": "2026-12-04T22:37:00+08:00",
+  "spoiler": null,
+  "disclaimer": "醫學教學導讀，非個別診療建議。",
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Periodontitis_01.jpg/1280px-Periodontitis_01.jpg",
+    "width": 1280,
+    "height": 523,
+    "alt": "左右兩張照片並排。左邊標 A，是口內上顎後牙的側面，牙面上有黃褐色牙結石，牙齦退縮、牙根露出。右邊標 B，是一顆放在藍色紙巾上的拔除臼齒，兩根之間的分岔處沾著白色與褐色的沉積物。",
+    "caption": "慢性牙周炎病人的後牙（A），與同一位病人因嚴重牙周病拔除的臼齒（B）。臨床照片與本文導讀的研究受試者無關。",
+    "credit": "Francisco B. Teixeira、Miki T. Saito、Filipe C. Matheus、Rui D. Prediger、Elizabeth S. Yamada、Cristiane S. F. Maia、Rafael R. Lima（Front Aging Neurosci 2017;9:327），經 Wikimedia Commons",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Periodontitis_01.jpg",
+    "made": "2017"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "今天聊一篇 2019 年刊在 *J Clin Periodontol* 的系統性回顧與統合分析。做的人是德國柏林 Charité 大學 **Falk Schwendicke** 的團隊，和基爾大學牙周科一起寫。系統性回顧與統合分析，就是照固定規則把相關研究找齊，再把數字合起來算一個總結果。"
+    },
+    {
+      "type": "p",
+      "text": "他們找的是牙周炎病人長期追蹤掉牙的研究，至少追 3 年。最後收了 20 篇、15,422 名病人，平均追 12 年。問題很單純：常被提到的 12 個因子，哪些真的和掉牙有關、關聯多大。"
+    },
+    {
+      "type": "p",
+      "text": "為什麼今天講？我們在診間天天都在估兩件事：這顆牙留不留得住，這個人多久要回來一次。這篇把散在各研究裡的危險因子合起來給了數字。歐洲牙周病學會 EFP 在 2020 年的 S3 臨床指引，也要求維護回診的間隔照病人的風險調整。"
+    },
+    {
+      "type": "h",
+      "text": "維護期的病人，一年掉幾顆？"
+    },
+    {
+      "type": "p",
+      "text": "不多。每位病人每年平均掉 **0.12 顆**，各研究從 0.01 到 0.36。EFP 指引引述另一篇系統性回顧：規律維護的病人，追 5 年的年掉牙率是 0.15，追 12 到 14 年是 0.09。指引的結論是，治療過的牙周炎病人規律配合維護，多半保得住牙齒，牙周指標也變動不大。"
+    },
+    {
+      "type": "h",
+      "text": "哪些病人比較會掉？"
+    },
+    {
+      "type": "p",
+      "text": "先複習勝算比：1 代表兩組一樣，大於 1 代表這組比較容易掉牙；信賴區間跨過 1，就算不顯著。病人層級有五個因子顯著。**抽菸、糖尿病、不按時回診**是我們最常碰到的三個：抽菸 1.98，有 15 篇研究；糖尿病 1.80，7 篇；不按時回診 1.51，11 篇。抽菸和糖尿病，也正是 2017 年新分類拿來調整分級的兩個因子。"
+    },
+    {
+      "type": "p",
+      "text": "IL-1 基因多型性也是 1.80，但只有 3 篇。它是介白素-1 基因的變異型，要做基因檢測才知道。年齡的 1.05 是每大一歲，勝算多 5%；其他因子算的是有或沒有，單位不同，不能直接比大小。"
+    },
+    {
+      "type": "h",
+      "text": "哪些牙比較會掉？"
+    },
+    {
+      "type": "p",
+      "text": "牙齒層級的數字更大。**臼齒、動搖、探測深度深**這三項，勝算比分別是 4.22、3.71、3.19；有根分岔病變的臼齒是 2.68。骨流失是每多 1% 為 1.04，和年齡一樣是連續算的。2020 年 *Evid Based Dent* 有兩位姓 Gugnani 的作者寫了評論，他們的總結是：牙齒層級的因子比病人層級的關聯更強。"
+    },
+    {
+      "type": "p",
+      "text": "要注意，臼齒和動搖各只有 4 篇研究，信賴區間很寬，臼齒是 2.12 到 8.39，動搖是 1.65 到 8.38。探測深度要幾毫米才算深，摘要沒寫。"
+    },
+    {
+      "type": "table",
+      "title": "12 個因子，哪些和掉牙有關",
+      "head": [
+        "因子",
+        "納入研究數",
+        "勝算比（95% 信賴區間）"
+      ],
+      "rows": [
+        [
+          "抽菸",
+          "15",
+          "1.98（1.58–2.48）"
+        ],
+        [
+          "糖尿病",
+          "7",
+          "1.80（1.26–2.57）"
+        ],
+        [
+          "IL-1 基因多型性",
+          "3",
+          "1.80（1.29–2.52）"
+        ],
+        [
+          "不按時回診",
+          "11",
+          "1.51（1.06–2.16）"
+        ],
+        [
+          "年齡（每多 1 歲）",
+          "8",
+          "1.05（1.03–1.08）"
+        ],
+        [
+          "臼齒",
+          "4",
+          "4.22（2.12–8.39）"
+        ],
+        [
+          "動搖",
+          "4",
+          "3.71（1.65–8.38）"
+        ],
+        [
+          "探測深度深",
+          "6",
+          "3.19（1.70–5.98）"
+        ],
+        [
+          "根分岔病變",
+          "5",
+          "2.68（1.75–4.08）"
+        ],
+        [
+          "骨流失（每多 1%）",
+          "3",
+          "1.04（1.03–1.05）"
+        ],
+        [
+          "性別",
+          "16",
+          "0.95（0.86–1.05），不顯著"
+        ],
+        [
+          "牙髓問題",
+          "3",
+          "3.62（0.99–13.2），不顯著"
+        ]
+      ],
+      "caption": "依 Helal 等 2019 年統合分析摘要的數據整理。前五列是病人層級的因子，接著五列是牙齒層級，最後兩列的信賴區間跨過 1，關聯不顯著。勝算比 1 代表和對照組一樣，越大代表越容易掉牙。"
+    },
+    {
+      "type": "h",
+      "text": "哪些看不出關聯？"
+    },
+    {
+      "type": "p",
+      "text": "兩個。性別的勝算比 0.95，16 篇研究，區間 0.86 到 1.05，看不出顯著關聯。牙髓問題點估計 3.62，但只有 3 篇，區間 0.99 到 13.2，下限剛好跨過 1。這不等於有牙髓問題的牙不會比較容易掉，只是三篇還說不清楚。"
+    },
+    {
+      "type": "h",
+      "text": "證據有多硬，診間怎麼用？"
+    },
+    {
+      "type": "p",
+      "text": "20 篇、一萬五千多人、平均追 12 年，量是夠的。收進來的研究觀察性和介入性都有，但這些因子本身都不是隨機分派的，看到的是關聯，所以這是預測，不是因果。"
+    },
+    {
+      "type": "p",
+      "text": "用法很直接。EFP 指引建議維護回診間隔 **3 到 12 個月**，照病人的風險和治療後的牙周狀況調整，這是 A 級建議。上面那幾類病人和牙，就是排間隔時要算進去的風險。指引也建議維護期要幫病人控制危險因子、戒菸，並建議促進糖尿病控制，需要時轉診控制血糖。"
+    },
+    {
+      "type": "quote",
+      "text": "我們建議支持性牙周照護的回診間隔為 3 個月到最多 12 個月，並依病人的風險概況與主動治療後的牙周狀況調整。",
+      "original": "We recommend that supportive periodontal care visits should be scheduled at intervals of 3 to a maximum of 12 months and ought to be tailored according to patient's risk profile and periodontal conditions after active therapy.",
+      "cite": "Sanz 等，EFP S3 臨床指引（2020），建議 4.1（專家共識，Grade A）；本文自譯"
+    },
+    {
+      "type": "paper",
+      "citation": "Helal O, Göstemeyer G, Krois J, Fawzy El Sayed K, Graetz C, Schwendicke F. Predictors for tooth loss in periodontitis patients: Systematic review and meta-analysis. *J Clin Periodontol*. 2019;46(7):699–712.",
+      "doi": "10.1111/jcpe.13118",
+      "pmid": "31025366",
+      "link": "https://doi.org/10.1111/jcpe.13118",
+      "evidence": "系統性回顧與統合分析：20 篇縱向研究、15,422 人，平均追蹤 12 年",
+      "design": "系統性回顧與隨機效應統合分析：搜尋 Medline、Embase、Central，收牙周炎病人預測因子與掉牙關聯的縱向研究（追蹤至少 3 年），評估研究品質",
+      "sample": "20 篇研究、15,422 名牙周炎病人；平均追蹤 12 年（4–20 年），平均年齡 44.5 歲",
+      "question": "12 個常被提到的預測因子，和牙周炎病人掉牙的關聯一致嗎、有多大",
+      "access": "依摘要（PubMed）；納入條件、追蹤範圍與年齡依 Evid Based Dent 2020 評論摘要；回診間隔依 EFP S3 指引全文"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Predictors for tooth loss in periodontitis patients: Systematic review and meta-analysis",
+      "publisher": "Journal of Clinical Periodontology 2019;46(7):699–712（Helal O、Göstemeyer G、Krois J、Fawzy El Sayed K、Graetz C、Schwendicke F）",
+      "date": "2019-05-28",
+      "url": "https://doi.org/10.1111/jcpe.13118",
+      "note": "主角論文。PMID 31025366（E-utilities efetch 回查標題一致），卷期頁與線上日期以 Crossref 核對。出版社全文付費，只讀摘要：20 篇、15,422 人、平均追蹤 12 年、每人每年平均掉 0.12 顆與 12 個因子的 OR。"
+    },
+    {
+      "title": "Tooth loss in periodontitis: how valuable are the predictors?",
+      "publisher": "Evidence-Based Dentistry 2020;21(1):12–13（Gugnani S、Gugnani N）",
+      "date": "2020-03-27",
+      "url": "https://doi.org/10.1038/s41432-020-0081-y",
+      "note": "對 Helal 2019 的評論，PMID 32221485。依 Europe PMC 摘要：納入條件（追蹤至少 3 年）、平均年齡 44.5 歲（31–54）、追蹤 4–20 年、病人與牙齒兩層級分組。"
+    },
+    {
+      "title": "Treatment of stage I–III periodontitis—The EFP S3 level clinical practice guideline",
+      "publisher": "Journal of Clinical Periodontology 2020;47 Suppl 22:4–60（Sanz M、Herrera D、Kebschull M 等）",
+      "date": "2020-07-27",
+      "url": "https://doi.org/10.1111/jcpe.13290",
+      "note": "PMID 32383274，PMC7891343（Europe PMC 全文）。讀第 8 節支持性牙周照護的引言與建議 4.1、4.2、4.14、4.17–4.19；Trombelli 2015 的年掉牙率 0.15／0.09 依本指引轉述。"
+    },
+    {
+      "title": "File:Periodontitis 01.jpg",
+      "publisher": "Wikimedia Commons（出自 Teixeira FB 等，Front Aging Neurosci 2017;9:327）",
+      "date": "2017-10-10",
+      "url": "https://commons.wikimedia.org/wiki/File:Periodontitis_01.jpg",
+      "note": "頭圖出處，CC BY 4.0。日期為原論文刊出日。"
+    }
+  ]
+}
