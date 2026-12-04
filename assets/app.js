@@ -219,7 +219,9 @@ function kicker(c, link = false, date = null) {
 // correction nobody is told about is no correction (audit 2026-11-08, findings 32 and 43).
 const md = (iso) => { const [, m, d] = String(iso || "").split("-").map(Number); return m && d ? `${m}/${d}` : ""; };
 const correctionLine = (a) => a.corrected ? `<p class="corr"><b>更正</b>${esc(a.correction || `本篇 ${md(a.corrected)} 有更正，見文末。`)}</p>` : "";
-const summary = (a) => (a.brief ? `<p class="brief">${esc(a.brief)}</p>` : `<p>${esc(a.dek)}</p>`) + correctionLine(a);
+// The brief and the dek are shown as plain text, so a writer's **bold** marks are dropped rather than shown as stars (the 2026-11-30 perio brief).
+const plain = (s) => esc(String(s ?? "").replace(/\*\*/g, ""));
+const summary = (a) => (a.brief ? `<p class="brief">${plain(a.brief)}</p>` : `<p>${plain(a.dek)}</p>`) + correctionLine(a);
 // 上次讀到: where the reader left an article (pos.<key>, a 0–1 scroll ratio; dropped once it is read to the end).
 // Under 8% is not worth coming back to.
 const posOf = (key) => { const p = Number(store.get(`pos.${key}`, 0)); return p > 0.08 && p < 1 ? p : 0; };
@@ -329,7 +331,7 @@ const serialWhere = (s) => [s.part, s.chapter].filter(Boolean).join(" ") + (s.pi
 const serialPlate = (s) => `<p class="plate"><span class="book">《${esc(s.book || "")}》</span><span class="by">${esc(s.author || "")}</span><span class="where">${esc(serialWhere(s))}</span></p>`;
 function serialCard(date, a, read, { plate = true, recap = true } = {}) {
   const s = a.serial || {}, done = read.has(`${date}/${a.column}`);
-  const inner = `${plate ? serialPlate(s) : `<p class="plate"><span class="where">${esc(serialWhere(s))}</span></p>`}<h3>${esc(a.title)}</h3>${recap ? (a.dek ? `<p class="recap"><b>${s.n === 1 ? "開場" : "前情"}</b>${esc(a.dek)}</p>` : "") : a.brief ? `<p class="recap"><b>本回</b>${esc(a.brief)}</p>` : ""}
+  const inner = `${plate ? serialPlate(s) : `<p class="plate"><span class="where">${esc(serialWhere(s))}</span></p>`}<h3>${esc(a.title)}</h3>${recap ? (a.dek ? `<p class="recap"><b>${s.n === 1 ? "開場" : "前情"}</b>${plain(a.dek)}</p>` : "") : a.brief ? `<p class="recap"><b>本回</b>${plain(a.brief)}</p>` : ""}
     <p class="meta-s">${esc(fmtDate(date, "short"))}・${done ? '<span class="read-mark">已讀</span>' : `約 ${esc(String(a.minutes || 6))} 分鐘`}</p>`; // the same gold 已讀 as every other card (the owner, 2026-11-10: 到首頁不會標示已讀 — the serial's 讀過了 did not read as one)
   return `<a class="item noimg serial-card${done ? " read" : ""}" href="#/a/${date}/${a.column}"><div>${inner}</div>${done ? "" : '<i class="ecke" aria-hidden="true"></i>'}</a>`; // 摺角: the turned-down corner of a page not yet read
 }
@@ -1768,7 +1770,7 @@ async function viewArticle(date, column, my) {
     <article class="wrap"><div class="read">
       <header class="article-head">${kicker(column, true, date)}${a.serial ? serialPlate(a.serial) : ""}<h1>${esc(a.title)}</h1>
         ${a.takeaway ? `<aside class="takeaway"><span class="lbl">帶得走的結論</span><p>${inline(a.takeaway)}</p>${evidenceOf(a) ? `<p class="ev"><b>證據力</b>${inline(evidenceOf(a))}</p>` : ""}</aside>` : ""}
-        <p class="dek">${esc(a.dek)}</p>
+        <p class="dek">${plain(a.dek)}</p>
         <div class="meta${ruler ? " has-zl" : ""}"><div class="row"><span>${esc(fmtDate(date))}</span>${issue ? `<span>${esc(issueNo(issue.no))}</span>` : ""}${minutes ? `<span>閱讀約 ${minutes} 分鐘</span>` : ""}${corr ? `<span class="corr"><button type="button" data-corr aria-label="跳到文末的更正">本篇有更正（${md(corr)}）→</button></span>` : ""}${corr && String(a.updated_at || "").slice(0, 10) === corr ? "" : updatedNote(date, a)}${bylineOf(column) ? `<span class="by">${esc(bylineOf(column))}</span>` : ""}</div>${ruler}</div>
         ${fixtureHtml(fix)}
         ${a.from_reserve && column === "football" ? `<div class="banner">今晨新聞稿未能如期完成，先刊出這篇備用專題；最新消息併入下一期。</div>` : ""}
@@ -2547,7 +2549,7 @@ function viewSavedList() {
   const row = ({ date, a, k }, i) => {
     const h = a.hero, th = h?.src ? `<span class="th"><img src="${esc(h.thumb || h.src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>` : "";
     return `<li><a class="sv${read.has(k) ? " read" : ""}" href="#/a/${date}/${a.column}" style="--i:${i}"><span class="no" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
-      <span class="t"><span class="m"><span class="k">${esc(col(a.column, date).name)}</span><span class="d">${esc(fmtDate(date, "short"))}</span>${read.has(k) ? `<span class="tick" role="img" aria-label="讀過">✓</span>` : ""}</span><b>${esc(a.title)}</b>${a.dek ? `<span class="dek">${esc(a.dek)}</span>` : ""}${a.corrected ? `<span class="corr"><b>更正</b>${esc(a.correction || `${md(a.corrected)} 有更正，見文末`)}</span>` : ""}</span>${th}</a></li>`;
+      <span class="t"><span class="m"><span class="k">${esc(col(a.column, date).name)}</span><span class="d">${esc(fmtDate(date, "short"))}</span>${read.has(k) ? `<span class="tick" role="img" aria-label="讀過">✓</span>` : ""}</span><b>${esc(a.title)}</b>${a.dek ? `<span class="dek">${plain(a.dek)}</span>` : ""}${a.corrected ? `<span class="corr"><b>更正</b>${esc(a.correction || `${md(a.corrected)} 有更正，見文末`)}</span>` : ""}</span>${th}</a></li>`;
   };
   main.innerHTML = `<div class="topbar"><div class="in"><a class="icon-btn" data-back href="#/saved" aria-label="返回">${ICON.back}</a><div class="title">收藏</div></div></div>
     <div class="wrap sammlung">${rows.length ? `<div class="sec-head"><h2>收進來的</h2><span class="de">Gesammelt</span><span class="note">${rows.length} 篇</span></div><ol class="svl">${rows.map(row).join("")}</ol>`
