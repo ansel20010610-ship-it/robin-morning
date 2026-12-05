@@ -85,14 +85,8 @@ void main() {
   oAux = vec4(b16(kz), b16(kw));
   gl_FragDepth = solid ? gl_FragCoord.z : 0.75 + 0.25 * gl_FragCoord.z; // a torn quad never hides its own view's real surfaces
 }`;
-// 吊燈殘影樣張（1130，只在網址有 ?ghost= 時換；沒有參數時著色器原文不動）。殘影是一個洞：書房門檻廣角圖從 9.35 m 看，
-// 吊燈擋住了它後面的天花板；退到 2～3.5 m，那塊天花板露出來，三張圖都沒拍到，洞照斷層格的補色填，填進來的是 210 拉長的暖色
-// 條紋，形狀就是吊燈的剪影。c：斷層格的補色往遠的那一側多取兩格（避開邊上混到吊燈的顏色），補洞時看拉長多少、不看路上權重。
-// （b 在合成那一段：洞用四周最遠的實面補。）
-// 社長 11-30 選了乙（他答「用推薦」，編輯部推薦的是乙）：b 是預設；?ghost=a 回到原本的合成（對照用），?ghost=c／d 是沒選的樣張
-const GHOST = (() => { try { return new URLSearchParams(location.search).get("ghost") || "b"; } catch { return "b"; } })();
-const vsMesh = () => (GHOST === "c" ? VS_MESH.replace("  vBg = sb / uImg;", "  sb = clamp(sb + sign(sb - vec2(g) * uStep) * 2.0 * uStep, vec2(0.0), uImg);\n  vBg = sb / uImg;") : VS_MESH);
-const fsMesh = () => (GHOST === "c" ? FS_MESH.replace("float w = max(uBase * vConf * sharp * e, exp2(-31.0));", "float w = max((solid ? uBase : 1.0) * vConf * sharp * e, exp2(-31.0));") : FS_MESH);
+// 吊燈殘影（1130）：書房門檻廣角圖從 9.35 m 看，吊燈擋住了它後面的天花板；退到 2～3.5 m 那塊天花板露出來，三張圖都沒拍到，是一個洞。
+// 社長 11-30 選了乙（他答「用推薦」）：洞用四周最遠的實面補（FS_COMP_B）。沒選的 a／c／d 樣張 12-05 一、3 拿掉。
 // the near corner of a quad that tears on this camera, as a small solid square of its own 2×2 pixels at its own depth: the thin
 // things (a chandelier's arms, a railing's balusters) stay solid where their quads part, instead of fading into the fill
 const VS_PTS = `#version 300 es
@@ -190,7 +184,7 @@ void main() {
   if (uDbg == 2 && any == 0.0) o = mix(o, vec4(1.0, 0.0, 1.0, 1.0), 0.7);
 }`;
 
-// 吊燈殘影樣張 b（只在 ?ghost=b）：一個沒有任何一張看得到的像素，往八個方向找最近的實面（每 3 px 一步，至多 48 px），
+// 吊燈殘影乙：一個沒有任何一張看得到的像素，往八個方向找最近的實面（每 3 px 一步，至多 48 px），
 // 只用找到的裡面最遠的那一層（差 15% 以內）的顏色、依距離平均——洞露出來的是後面的東西，不是前面那個東西拉長
 const FS_COMP_B = FS_COMP.replace("void main() {", `uniform int uHole;
 float solidAt(ivec2 q, out vec4 col) {
@@ -292,7 +286,7 @@ export function glReady(W, H) {
     const canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H; canvas.className = "pl-gl";
     const gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: "high-performance" });
     if (!gl) throw new Error("no webgl2");
-    const mesh = compile(gl, vsMesh(), fsMesh()), pts = compile(gl, VS_PTS, FS_PTS), comp = compile(gl, VS_FULL, GHOST === "b" ? FS_COMP_B : FS_COMP);
+    const mesh = compile(gl, VS_MESH, FS_MESH), pts = compile(gl, VS_PTS, FS_PTS), comp = compile(gl, VS_FULL, FS_COMP_B);
     const g = { gl, canvas, mesh, pts, comp, fbo: null, dep: null, warm: null, W, H, ibo: null, nIdx: 0, grid: null, views: new Map(), lost: false };
     targets(g);
     canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); g.lost = true; }); // only marked: made anew when next wanted
@@ -459,7 +453,7 @@ export function glDraw(g, pose, list, opt) {
   gl.viewport(0, 0, out ? 4 : g.W, out ? 4 : g.H);
   gl.useProgram(g.comp.p);
   const C = g.comp.u;
-  if (C.uHole) gl.uniform1i(C.uHole, list.kind === "step" ? 1 : 0); // 吊燈殘影樣張 b：只在直走
+  if (C.uHole) gl.uniform1i(C.uHole, list.kind === "step" ? 1 : 0); // 吊燈殘影乙：只在直走
   for (let i = 0; i < 3; i++) {
     gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, g.fbo[i].col); gl.uniform1i(C[`uC${i}`], i);
     gl.activeTexture(gl.TEXTURE3 + i); gl.bindTexture(gl.TEXTURE_2D, g.fbo[i].aux); gl.uniform1i(C[`uA${i}`], 3 + i);

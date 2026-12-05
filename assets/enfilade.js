@@ -553,9 +553,7 @@ function weightsAt(r, pose) {
     l = bracket(r.path, "m", m);
     // the wide look rendered where the next (else this) look stands, a little, inside the stretch between the two (none at either end)
     const [a, b] = l.map((x) => r.path.find((y) => y.id === x.id)), wv = b.wv || a.wv;
-    // (吊燈殘影樣張 1130：?ghost=d 直走不放廣角圖；沒有參數時照舊)
-    const gd = (weightsAt.gd ??= (() => { try { return new URLSearchParams(location.search).get("ghost") === "d"; } catch { return false; } })());
-    if (wv && !gd) { const t = l[1].w; l.push({ view: wv.v, w: 0.05 * clamp(t / 0.15) * clamp((1 - t) / 0.1), id: wv.id }); }
+    if (wv) { const t = l[1].w; l.push({ view: wv.v, w: 0.05 * clamp(t / 0.15) * clamp((1 - t) / 0.1), id: wv.id }); }
   } else {
     const lam = r.lam({ loc: pose, yaw: pose[2] });
     l = bracket(r.path, "lam", lam);
@@ -563,7 +561,7 @@ function weightsAt(r, pose) {
     if (r.wide) l.push({ view: r.wide, w: 0.05 * clamp(lam / 0.05) * clamp((0.6 - lam) / 0.2), id: r.wideId });
   }
   if (PROBE.only) { const one = [...r.path, ...r.path.filter((x) => x.wv).map((x) => x.wv), ...(r.wide ? [{ v: r.wide, id: r.wideId }] : [])].find((x) => x.id.includes(PROBE.only)); if (one) l = [{ view: one.v, w: 1, id: one.id }]; }
-  l.kind = r.kind; // (吊燈殘影樣張 ?ghost=b 只在直走用；glDraw 不看它以外的東西)
+  l.kind = r.kind; // (吊燈殘影乙只在直走用；glDraw 不看它以外的東西)
   return l;
 }
 // where the camera is at u (0..1) of one part of a move
