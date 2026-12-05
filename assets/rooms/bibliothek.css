@@ -1,0 +1,35 @@
+/* 書房 Bibliothek (宮殿穿堂, 派工 02): the owner's books cut from the rendered strips, their gold titles, the brass of
+   his shelf, the close look at it, the taps. In picture pixels inside .pl-box (enfilade.js); only transform and opacity move. */
+.pl-bibliothek-sp { overflow: hidden; }
+.pl-bibliothek-sp > img, .pl-bibliothek-lift > img { position: absolute; top: 0; display: block; max-width: none; -webkit-user-drag: none; }
+/* a title on a spine: gold leaf pressed into the leather (dark below, catching the light above) */
+.pl-bibliothek-t { left: 0; top: 0; width: 57px; height: 190px; transform-origin: 0 0; display: flex; align-items: flex-start; justify-content: center; overflow: hidden; padding-top: 10px; box-sizing: border-box; } /* titles start at one height, as on a set of bound volumes */
+.pl-bibliothek-t b { writing-mode: vertical-rl; font-family: "Noto Serif TC", "Songti TC", serif; font-weight: 700; line-height: 1; letter-spacing: .06em; white-space: nowrap;
+  text-shadow: 0 1.5px 0 rgba(20, 6, 4, .55), 0 -1px 0 rgba(255, 240, 200, .25); }
+/* the cover facing out (210 × 300 mm): the robin in the rendered medallion, then title, author, the years read */
+.pl-bibliothek-c { left: 0; top: 0; width: 210px; height: 300px; transform-origin: 0 0; text-align: center; }
+.pl-bibliothek-c svg { position: absolute; left: 82px; top: 116px; width: 46px; height: 32px; overflow: visible; }
+.pl-bibliothek-c b, .pl-bibliothek-c i, .pl-bibliothek-c u { position: absolute; left: 12px; right: 12px; display: block; white-space: nowrap; line-height: 1; text-decoration: none; font-style: normal;
+  text-shadow: 0 1.2px 0 rgba(20, 6, 4, .55), 0 -.8px 0 rgba(255, 240, 200, .22); }
+.pl-bibliothek-c b { top: 205px; font-family: "Noto Serif TC", "Songti TC", serif; font-weight: 700; letter-spacing: .1em; padding-left: .1em; }
+.pl-bibliothek-c i { top: 236px; font: 400 10px/1 "Noto Serif TC", "Songti TC", serif; letter-spacing: .2em; padding-left: .2em; }
+.pl-bibliothek-c u { top: 262px; font: 500 9px/1 "Cormorant Garamond", Georgia, serif; letter-spacing: .3em; padding-left: .3em; }
+/* the brass over his shelf: cut and filled with black wax, like the plates under the lintels */
+.pl-bibliothek-plate { left: 0; top: 0; width: 560px; height: 95px; transform-origin: 0 0; display: flex; align-items: center; justify-content: center; }
+.pl-bibliothek-plate span { font-family: "Noto Serif TC", "Songti TC", serif; font-weight: 600; font-size: 46px; letter-spacing: .32em; padding-left: .32em; line-height: 1; white-space: nowrap;
+  color: #2b2119; text-shadow: 0 .045em 0 rgba(255, 236, 190, calc(.42 * var(--l, 1))), 0 -.03em 0 rgba(40, 24, 8, .35); opacity: .9; }
+.pl-bibliothek-plate i { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; font-size: 44px; letter-spacing: .04em; margin-right: .7em; }
+/* the close look: the same station at twice the resolution, over the wall's picture as it enlarges */
+.pl-bibliothek-zoom { position: absolute; left: 0; top: 0; width: 804px; height: 1748px; will-change: opacity; }
+.pl-bibliothek-zim { position: absolute; left: 0; top: 0; width: 804px; height: 1748px; display: block; -webkit-user-drag: none; }
+.pl-bibliothek-zov { position: absolute; inset: 0; pointer-events: none; }
+.pl-bibliothek-zov > * { position: absolute; }
+/* the taps: over the palace's own (a doorway, the back arrow keep theirs) */
+.pl-bibliothek-tap { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 804 / 1748; pointer-events: none; z-index: 1; }
+.pl-bibliothek-tap[hidden] { display: none; }
+.pl-bibliothek-tap a, .pl-bibliothek-away { position: absolute; display: block; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.pl-bibliothek-away { inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: none; cursor: default; }
+.pl.moving .pl-bibliothek-tap a, .pl.moving .pl-bibliothek-away { pointer-events: none; }
+.pl-bibliothek-lift { overflow: hidden; transform-origin: 50% 50%; will-change: transform, opacity; }
+.pl-bibliothek-lift.hole { will-change: auto; }
+.pl-bibliothek-drape { left: 0; top: 0; width: 804px; height: 1748px; will-change: transform, opacity; }

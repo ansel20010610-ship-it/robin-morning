@@ -600,7 +600,7 @@ async function viewRecord(date, my) {
 // 我的書架 (#/shelf, one of 收藏's corners; the owner, 2026-11-18): the finished books, the newest facing out.
 async function viewShelf(my) {
   if (S.book === undefined) { main.innerHTML = `<div class="wrap"><p class="empty">翻書中……</p></div>`; await loadBook(); if (my !== undefined && my !== routeSeq) return; }
-  drawEnfilade("bibliothek.axis"); // 宮殿穿堂 (共同底子 demo): the library's threshold; its bookcase is the 書房 room's to build
+  drawEnfilade(efStation("#/shelf") || "bibliothek.axis"); // 宮殿穿堂: the book wall (bibliothek.shelf) once the 書房 is built; else the threshold
   document.title = `我的書架｜${S.cfg.title}`;
 }
 // A book on the shelf, opened (#/shelf/<slug>): the bookplate on the endpaper under the cover. The first opening is

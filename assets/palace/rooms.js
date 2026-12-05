@@ -1,9 +1,9 @@
 // 宮殿穿堂：每一間房自己的 DOM（assets/rooms/<key>.js）。每個房間視窗只在自己的副本加一行；收尾視窗把各行合起來。
 // 一個房間模組可以 export：overlay(stationId, d, ctx) → 疊在圖上的 HTML（圖的像素座標，ctx.quadMatrix 把方框貼到四角），
 //                        wire(root, stationId, d, ctx) → 綁事件，回傳清掉的函式。
-// import * as bibliothek from "../rooms/bibliothek.js";
+import * as bibliothek from "../rooms/bibliothek.js"; // 書房（派工 02）
 import * as vorzimmer from "../rooms/vorzimmer.js";
 export const ROOMS = {
-  // bibliothek,
+  bibliothek,
   vorzimmer,
 };

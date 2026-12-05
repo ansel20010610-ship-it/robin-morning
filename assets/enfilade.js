@@ -158,6 +158,22 @@ function canvasOf(imgs, mix, mask) {
   if (mask) { x.globalCompositeOperation = "destination-in"; x.drawImage(mask, 0, 0, W, H); }
   return c;
 }
+// the rooms beyond a picture's own room: every pixel its room mask does not wholly hold, opaque — so where the room's
+// soft edge lets them through, the layer under them never shows (a seam round the far doorway as a step began)
+const FAR = new Map();
+function farOf(mask) {
+  let c = FAR.get(mask.src);
+  if (c) return c;
+  c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  x.drawImage(mask, 0, 0, W, H);
+  const d = x.getImageData(0, 0, W, H), a = d.data;
+  for (let i = 3; i < a.length; i += 4) a[i] = a[i] < 250 ? 255 : 0;
+  x.putImageData(d, 0, 0);
+  FAR.set(mask.src, c);
+  if (FAR.size > 8) FAR.delete(FAR.keys().next().value);
+  return c;
+}
 // the next picture's edges softened (so it melts into the soft copy under it), and that soft copy
 function feather(c, px) {
   const m = document.createElement("canvas"); m.width = W; m.height = H;
@@ -173,13 +189,26 @@ function softOf(imgs, mix) { // a twelfth the size: only the colours and the lig
   if (mix.t > 0.003) { x.globalAlpha = mix.t; x.drawImage(imgs[1], 0, 0, c.width, c.height); }
   return c;
 }
+// the next station's wide-angle picture (共同底子/blender/render_wide.py: the same place, the lens widened by k, the
+// vanishing point where it was), if it has one: under the next picture as the camera steps on it shows, sharp, the
+// rooms just past the doorway that neither picture has (the owner, 2026-11-30: 「往前走的時候 旁邊霧霧的 我不喜歡」;
+// without it the soft copy below, a twelfth the size, fills them)
+function wideOf(id) {
+  const v = (P.ST[id]?.variants || []).find((x) => /^wide:/.test(x.when || ""));
+  return v ? { k: Number(v.when.slice(5)) || 1, slots: v.slots } : null;
+}
 async function rig(A, B, mix) {
   const key = `${A}>${B}>${mix.a}${mix.b}${mix.t.toFixed(2)}`;
   if (live.rigs.has(key)) return live.rigs.get(key);
-  const SA = P.ST[A], SB = P.ST[B];
-  const [ia, ib, mr, mn] = await Promise.all([mixImages(A, mix), mixImages(B, mix), image(DIR + SA.masks.room), image(DIR + SA.masks.near)]);
-  const r = { c2: canvasOf(ia, mix), c1: canvasOf(ia, mix, mr), c0: canvasOf(ia, mix, mn), cB: feather(canvasOf(ib, mix), 64), cW: softOf(ib, mix),
-    move: SB.loc[1] - SA.loc[1], dW: SA.masks.d_wall, dN: SA.masks.d_next, dB: SB.masks.d_wall, z0: SA.masks.d_near * 0.85, vp: SA.vp };
+  const SA = P.ST[A], SB = P.ST[B], wide = wideOf(B);
+  const [ia, ib, mr, mn, iw, mbr] = await Promise.all([mixImages(A, mix), mixImages(B, mix), image(DIR + SA.masks.room), image(DIR + SA.masks.near),
+    wide ? Promise.all([image(DIR + wide.slots[mix.a]), image(DIR + wide.slots[mix.b])]) : null, SB.masks?.room ? image(DIR + SB.masks.room) : null]);
+  // the next picture in two depths when it has its room mask (the owner, 2026-11-30: 「退出的時候遠景會閃」): its room, scaled for its
+  // far wall, and the rooms beyond its doorway, scaled for the wall after — one scale for both left the far rooms too small
+  // early in the step and the picture behind them too large, two copies of the far doorways crossing as they faded
+  const r = { c2: canvasOf(ia, mix), c1: canvasOf(ia, mix, mr), c0: canvasOf(ia, mix, mn), cB: iw ? canvasOf(ib, mix, mbr) : feather(canvasOf(ib, mix, mbr), 64), cF: mbr ? canvasOf(ib, mix, farOf(mbr)) : null, // with the wide picture under it the next one needs no soft edge
+    cW: iw ? canvasOf(iw, mix) : softOf(ib, mix),
+    wide: iw ? wide.k : 0, move: SB.loc[1] - SA.loc[1], dW: SA.masks.d_wall, dN: SA.masks.d_next, dB: SB.masks.d_wall, dBn: mbr ? SB.masks.d_next : 0, z0: SA.masks.d_near * 0.85, vp: SA.vp };
   live.rigs.set(key, r);
   if (live.rigs.size > 4) live.rigs.delete(live.rigs.keys().next().value);
   return r;
@@ -188,10 +217,13 @@ const smooth = (t) => t * t * (3 - 2 * t), clamp = (x) => Math.max(0, Math.min(1
 function frame(r, layers, p) {
   const m = r.move * p, sc = (d) => d / Math.max(0.04, d - m);
   const s0 = sc(r.z0), s1 = sc(r.dW), s2 = sc(r.dN), sB = r.dB / Math.max(0.04, r.dN - m);
-  const [l0, l1, l2, lB, lW] = layers;
+  const [l0, l1, l2, lB, lW, lF] = layers;
+  if (lF) { lF.style.transform = `scale(${(r.dBn / Math.max(0.04, r.dBn + r.move - m)).toFixed(5)})`; lF.style.opacity = clamp((p - 0.02) / 0.3).toFixed(3); }
   // bottom up: the next picture, wider and soft (what the doorway's camera cannot see: the walls just past the door);
   // this picture as the rooms beyond, fading as the next picture comes in over it; the room and its near part on top
-  lW.style.transform = "none"; // the next picture as taken: it covers the screen, and is exactly the picture when the step ends
+  // the next station wide (scaled as the next picture is, times its lens), else the next picture as taken, soft: it covers the screen
+  lW.style.transform = r.wide ? `scale(${(sB * r.wide).toFixed(5)})` : "none";
+  lW.style.opacity = clamp((p - 0.01) / 0.05).toFixed(3); // not at the doorway itself: there the sky shows through where the sky is
   l2.style.transform = `scale(${s2.toFixed(5)})`; l2.style.opacity = (1 - clamp((p - 0.04) / 0.34)).toFixed(3);
   lB.style.transform = `scale(${sB.toFixed(5)})`; lB.style.opacity = clamp((p - 0.02) / 0.3).toFixed(3);
   const o1 = m >= r.dW - 0.05 ? 0 : 1 - clamp((s1 - 3.0) / 0.8), o0 = m >= r.z0 - 0.05 ? 0 : 1 - clamp((s0 - 1.8) / 0.6);
@@ -199,15 +231,32 @@ function frame(r, layers, p) {
   l0.style.opacity = o0.toFixed(3); l0.style.transform = `scale(${o0 > 0 ? s0.toFixed(5) : 1})`;
 }
 // one step, forward (A to B) or back (B to A), `ms` long; `ease` the shape of the walk ("both" alone, "in"/"out"/"none" in a run of steps)
-async function step(A, B, fw, ms, ease) {
+// what is laid on a station's picture (the counts on the brass, the candles' flames, a room's own DOM), for a move to carry
+// with that picture — so nothing appears or vanishes at once as a step or a turn begins or ends (the owner, 2026-11-30:
+// 「再退回前廳的那一瞬間會閃一下」: the brass's count, a lit candle's halo came in all at once on arriving)
+function ovOf(id, mix) {
+  const o = document.createElement("div"); o.className = "pl-ov"; o.innerHTML = overlays(id, live.data, mix);
+  return o;
+}
+// `last`: the move that arrives draws the station; one that another move follows leaves its last frame (live.carry) for it
+async function step(A, B, fw, ms, ease, last = true) {
   const mix = live.mix || nowMix(), r = await rig(A, B, mix);
   if (!mounted()) return;
   const wrap = document.createElement("div"); wrap.className = "pl-walk";
   wrap.style.cssText = `--vx:${f(r.vp[0])}px;--vy:${f(r.vp[1])}px`;
-  const layers = [r.c0, r.c1, r.c2, r.cB, r.cW];
-  for (const c of [r.cW, r.c2, r.cB, r.c1, r.c0]) wrap.append(c);
-  frame(r, layers, fw ? 0 : 1);
+  const layers = [r.c0, r.c1, r.c2, r.cB, r.cW, r.cF];
+  for (const c of [r.cW, r.c2, r.cF, r.cB, r.c1, r.c0]) if (c) wrap.append(c);
+  // A's things go with A's room as the step leaves it, B's come with B's picture as it arrives (scaled about the vanishing point)
+  const oA = ovOf(A, mix), oB = ovOf(B, mix);
+  for (const o of [oA, oB]) { o.style.transformOrigin = `${f(r.vp[0])}px ${f(r.vp[1])}px`; wrap.append(o); }
+  const ovs = (p) => {
+    const m = r.move * p, s1 = r.dW / Math.max(0.04, r.dW - m), sB = r.dB / Math.max(0.04, r.dB + r.move - m);
+    oA.style.transform = `scale(${s1.toFixed(5)})`; oA.style.opacity = (1 - clamp(p / 0.12)).toFixed(3);
+    oB.style.transform = `scale(${sB.toFixed(5)})`; oB.style.opacity = clamp((p - 0.88) / 0.12).toFixed(3);
+  };
+  frame(r, layers, fw ? 0 : 1); ovs(fw ? 0 : 1);
   live.box.append(wrap);
+  live.carry?.remove(); live.carry = null;
   const old = live.box.querySelector(".pl-st");
   old.style.visibility = "hidden";
   const e = (t) => (ease === "both" ? smooth(t) : ease === "in" ? t * t : ease === "out" ? 1 - (1 - t) * (1 - t) : t);
@@ -215,43 +264,47 @@ async function step(A, B, fw, ms, ease) {
     const t0 = performance.now();
     const tick = (now) => {
       const u = Math.min(1, (now - t0) / ms), p = fw ? e(u) : 1 - e(u);
-      frame(r, layers, p);
+      frame(r, layers, p); ovs(p);
       if (u < 1 && mounted()) live.moving = requestAnimationFrame(tick); else done();
     };
     live.moving = requestAnimationFrame(tick);
   });
   if (!mounted()) return;
+  if (!last) { live.carry = wrap; return; } // the next move takes over from this frame: no station drawn between (its plaques' words came and went)
   const to = fw ? B : A;
   old.remove();
   const tmp = document.createElement("div"); tmp.innerHTML = stationHtml(to, live.data, mix);
-  const st = tmp.firstElementChild; st.style.opacity = "0";
-  live.box.append(st); // over the walk: the same picture, sharp to its edges, faded in
+  const st = tmp.firstElementChild; st.style.visibility = "hidden";
+  live.box.append(st); // under the walk's last frame, which is already the station as it stands: shown once its pictures are ready
   await Promise.all([...st.querySelectorAll("img")].map((i) => (i.decode ? i.decode().catch(() => {}) : 0)));
-  await st.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "linear" }).finished.catch(() => {});
-  st.style.opacity = "";
+  st.style.visibility = "";
+  await new Promise((r2) => requestAnimationFrame(() => r2()));
   wrap.remove();
 }
 
 // A turn within a room, from its threshold to a page station (or back): the room swings past — the one picture slides
 // away the way the eyes turn and fades, the other comes in from the other side. `yaw` from the stations (+90 = left).
-async function turn(A, B, ms) {
+async function turn(A, B, ms, last = true) {
   const mix = live.mix || nowMix(), [ia, ib] = await Promise.all([mixImages(A, mix), mixImages(B, mix)]);
   if (!mounted()) return;
   const cA = canvasOf(ia, mix), cB = canvasOf(ib, mix), dy = (P.ST[B].yaw || 0) - (P.ST[A].yaw || 0), sg = dy === 0 ? 1 : Math.sign(dy);
   const wrap = document.createElement("div"); wrap.className = "pl-walk pl-turn";
-  wrap.append(cB, cA); live.box.append(wrap);
+  const oA = ovOf(A, mix), oB = ovOf(B, mix); oB.style.opacity = "0";
+  wrap.append(cB, oB, cA, oA); live.box.append(wrap);
+  live.carry?.remove(); live.carry = null;
   const old = live.box.querySelector(".pl-st"); old.style.visibility = "hidden";
   await new Promise((done) => {
     const t0 = performance.now();
     const tick = (now) => {
       const u = Math.min(1, (now - t0) / ms), e = smooth(u);
-      cA.style.transform = `translateX(${(sg * W * 0.42 * e).toFixed(1)}px) scale(${(1 + 0.05 * e).toFixed(4)})`; cA.style.opacity = (1 - clamp((e - 0.15) / 0.6)).toFixed(3);
-      cB.style.transform = `translateX(${(-sg * W * 0.30 * (1 - e)).toFixed(1)}px) scale(${(1.04 - 0.04 * e).toFixed(4)})`; cB.style.opacity = clamp(e / 0.55).toFixed(3);
+      cA.style.transform = oA.style.transform = `translateX(${(sg * W * 0.42 * e).toFixed(1)}px) scale(${(1 + 0.05 * e).toFixed(4)})`; cA.style.opacity = oA.style.opacity = (1 - clamp((e - 0.15) / 0.6)).toFixed(3);
+      cB.style.transform = oB.style.transform = `translateX(${(-sg * W * 0.30 * (1 - e)).toFixed(1)}px) scale(${(1.04 - 0.04 * e).toFixed(4)})`; cB.style.opacity = oB.style.opacity = clamp(e / 0.55).toFixed(3);
       if (u < 1 && mounted()) live.moving = requestAnimationFrame(tick); else done();
     };
     live.moving = requestAnimationFrame(tick);
   });
   if (!mounted()) return;
+  if (!last) { live.carry = wrap; return; }
   old.outerHTML = stationHtml(B, live.data, mix);
   await Promise.all([...live.box.querySelectorAll(".pl-st img")].map((i) => (i.decode ? i.decode().catch(() => {}) : 0)));
   wrap.remove();
@@ -273,14 +326,15 @@ export function walk(h) {
   for (let i = i0; i !== i1; i += fw ? 1 : -1) hops.push(fw ? [P.ORDER[i], P.ORDER[i + 1]] : [P.ORDER[i - 1], P.ORDER[i]]);
   live.root.classList.add("moving");
   (async () => {
-    if (from !== a0) await turn(from, a0, 850);
+    const turnIn = to !== a1, n = hops.length;
+    if (from !== a0) await turn(from, a0, 850, n === 0 && !turnIn);
     for (const [k, [A, B]] of hops.entries()) {
       if (!mounted() || live.at !== to) return;
-      const n = hops.length, ease = n === 1 ? "both" : k === 0 ? "in" : k === n - 1 ? "out" : "none";
+      const ease = n === 1 ? "both" : k === 0 ? "in" : k === n - 1 ? "out" : "none";
       const ms = Math.max(650, (P.ST[B].loc[1] - P.ST[A].loc[1]) * (n === 1 ? 290 : 190));
-      await step(A, B, fw, ms, ease);
+      await step(A, B, fw, ms, ease, k === n - 1 && !turnIn);
     }
-    if (mounted() && live.at === to && to !== a1) await turn(a1, to, 900);
+    if (mounted() && live.at === to && turnIn) await turn(a1, to, 900, true);
     if (!mounted() || live.at !== to) return;
     live.moving = null; live.root.classList.remove("moving");
     settle();
@@ -291,6 +345,7 @@ export function walk(h) {
 function settle() {
   if (!mounted()) return;
   live.moving = null;
+  live.carry?.remove(); live.carry = null;
   live.unwire?.(); live.unwire = null;
   const R = ROOMS[P.ST[live.at]?.room];
   if (R?.wire) live.unwire = R.wire(live.root, live.at, live.data, { mix: live.mix || nowMix(), quadMatrix, bbox, lit, W, H, st: P.ST[live.at] }) || null;
@@ -301,9 +356,9 @@ function settle() {
 // the steps that can be taken from here (on and back), their canvases made while nothing moves
 function ready(at) {
   if (!mounted() || live.at !== at || live.moving) return;
-  const i = P.ORDER.indexOf(at), mix = live.mix || nowMix();
-  if (i >= 0 && i + 1 < P.ORDER.length) rig(at, P.ORDER[i + 1], mix).catch(() => {});
-  if (i > 0) rig(P.ORDER[i - 1], at, mix).catch(() => {});
+  const ax = axisOf(at), i = P.ORDER.indexOf(ax), mix = live.mix || nowMix(); // at a room's page, the steps from its threshold
+  if (i >= 0 && i + 1 < P.ORDER.length) rig(ax, P.ORDER[i + 1], mix).catch(() => {});
+  if (i > 0) rig(P.ORDER[i - 1], ax, mix).catch(() => {});
   for (const [id, e] of Object.entries(P.ST)) if (e.axis === at || id === P.ST[at]?.axis) mixImages(id, mix).catch(() => {}); // the room's pages, decoded
 }
 
@@ -341,6 +396,6 @@ export async function holdAt(p, A = P.ORDER[0], B = P.ORDER[1]) {
   if (!mounted()) return;
   const r = await rig(A, B, live.mix || nowMix());
   let wrap = live.box.querySelector(".pl-walk");
-  if (!wrap) { wrap = document.createElement("div"); wrap.className = "pl-walk"; wrap.style.cssText = `--vx:${f(r.vp[0])}px;--vy:${f(r.vp[1])}px`; for (const c of [r.cW, r.c2, r.cB, r.c1, r.c0]) wrap.append(c); live.box.append(wrap); live.box.querySelector(".pl-st").style.visibility = "hidden"; }
-  frame(r, [r.c0, r.c1, r.c2, r.cB, r.cW], p);
+  if (!wrap) { wrap = document.createElement("div"); wrap.className = "pl-walk"; wrap.style.cssText = `--vx:${f(r.vp[0])}px;--vy:${f(r.vp[1])}px`; for (const c of [r.cW, r.c2, r.cF, r.cB, r.c1, r.c0]) if (c) wrap.append(c); live.box.append(wrap); live.box.querySelector(".pl-st").style.visibility = "hidden"; }
+  frame(r, [r.c0, r.c1, r.c2, r.cB, r.cW, r.cF], p);
 }
