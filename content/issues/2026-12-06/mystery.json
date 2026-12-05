@@ -1,0 +1,381 @@
+{
+  "column": "mystery",
+  "date": "2026-12-06",
+  "title": "中子的死亡時間，兩份報告差了十秒",
+  "dek": "單獨一顆中子大約活 15 分鐘。兩種量法各量各的，答案一直差 10 秒，到今天沒人說得出是哪一邊錯了。",
+  "brief": "中子離開原子核，大約 15 分鐘就會衰變；可是「數死掉的」光束法量出 888 秒，「數活著的」瓶子法量出 878 秒。說是新粒子作怪的幾個版本陸續被實驗排除，多數人認為是某一邊有沒抓到的誤差，但沒有共識是哪一邊。兩邊的新一代實驗都在準備，光束法的 BL3 預定 2027 年上線。",
+  "topic_key": "mystery:science-neutron-lifetime",
+  "form": "compare",
+  "voice": "detective",
+  "updated_at": "2026-12-06T01:51:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "f0",
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Arthur_Snell_and_neutron_decay_counter_at_ORNL.jpg",
+    "width": 1000,
+    "height": 782,
+    "alt": "黑白照片。一名穿白色短袖襯衫、灰色長褲的男子站在一台放在有輪金屬推車上的儀器前，低頭用雙手調整斜面面板上一排排旋鈕和接線。左邊是幾層帶指針錶頭和旋鈕的電子機架，電線纏繞。右邊是一根粗大的白色圓柱，柱身小窗裡立著一支玻璃管。",
+    "caption": "美國物理學家 Arthur Snell 和一台中子衰變計數器，地點是橡樹嶺國家實驗室的前身 Clinton Laboratories。二戰結束後不久，他和同事 Leonard Miller 把橡樹嶺石墨反應爐的中子聚成一道束，數中子在路上衰變生出的質子和電子；1948 年 4 月，Snell 在美國物理學會的會議上發表了這個觀測。這就是今天「光束法」的老祖宗：不直接看中子死掉，而是數它死後留下的東西。",
+    "credit": "Oak Ridge National Laboratory（美國能源部）提供",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Arthur_Snell_and_neutron_decay_counter_at_ORNL.jpg",
+    "made": "約 1948 年"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，這件案子的死者是**中子**。原子核裡有兩種粒子，一種是質子，另一種就是中子，不帶電，重量和質子差不多。它待在穩定的原子核裡，可以一直活下去；單獨拉出來，大約 15 分鐘就散了，變成一顆質子、一顆電子，外加一顆幾乎不跟任何東西作用的小粒子。"
+    },
+    {
+      "type": "p",
+      "text": "麻煩出在死亡時間。量它平均活多久的方法有兩種，一邊得到 888.1 秒，一邊得到 878.27 秒，差了將近 10 秒。這差距從 2005 年前後浮上來，到現在還在。拿球場來比，中場休息規定不超過 15 分鐘，中子比它短命一點；兩邊吵的那 10 秒，大約是中場休息的百分之一。"
+    },
+    {
+      "type": "p",
+      "text": "差得不多，但宇宙誕生最初幾分鐘造出多少氦，要靠這個數字來算。今年 1 月，物理雜誌 CERN Courier 的一篇會議報導說，未來幾年幾個實驗室的新結果，應該能把這團亂理清楚。"
+    },
+    {
+      "type": "h",
+      "text": "一邊數死的，一邊數活的"
+    },
+    {
+      "type": "p",
+      "text": "**光束法**讓一道中子束飛過一段陷阱，數中子在半路衰變生出的質子，也數束流裡有多少中子，兩個數一比，就算得出壽命。**瓶子法**把每秒只走幾公尺的超冷中子關進容器，隔一段時間打開，看還剩幾顆。美國能源部 2020 年的一篇專文裡，受訪的 Geoff Greene 說，瓶子數的是倖存者，光束數的是死者。"
+    },
+    {
+      "type": "table",
+      "title": "同一顆中子，兩種數法",
+      "head": [
+        "對照點",
+        "光束法",
+        "瓶子法"
+      ],
+      "rows": [
+        [
+          "數的是什麼",
+          "一道中子束飛過一段「質子陷阱」，數衰變生出的質子；同時數這段束流裡有多少中子",
+          "把超冷中子關進容器，隔一段時間打開，數還活著幾顆"
+        ],
+        [
+          "Greene 的一句話",
+          "「measures the dead」：數死後留下的東西",
+          "「measures the survivors」：數倖存者"
+        ],
+        [
+          "中子多快",
+          "冷中子束",
+          "超冷中子，每秒只走幾公尺，慢到關得住"
+        ],
+        [
+          "最難的地方",
+          "要兩個絕對數字都準：質子幾顆、中子幾顆；2005 年最大誤差來自數中子（2.7 秒）",
+          "中子撞牆、從縫漏掉，會被誤當成衰變；UCNτ 等「磁瓶」改用磁鐵和重力代替牆壁"
+        ],
+        [
+          "代表實驗",
+          "NIST（美國國家標準與技術研究院），2005 年資料、2013 年重算：887.7 ± 1.2 ± 1.9 秒",
+          "洛斯阿拉莫斯的 UCNτ，2017–2022 五年平均：877.83 秒，誤差不到 0.3 秒"
+        ],
+        [
+          "整派平均",
+          "888.1 ± 2.0 秒",
+          "878.27 ± 0.37 秒"
+        ],
+        [
+          "國際標準值",
+          "PDG 的平均不收光束法",
+          "PDG 2025 年平均 878.4 ± 0.5 秒，只用八個瓶子實驗"
+        ],
+        [
+          "漏掉東西時往哪邊偏",
+          "漏數質子，壽命看起來變長",
+          "漏掉中子沒扣，壽命看起來變短"
+        ],
+        [
+          "下一個結果",
+          "BL3：預定 2027 年在 NIST 上線，2027–2029 年取資料，目標誤差 0.3 秒以下",
+          "UCNτ+：目標誤差 0.1 秒；瑞士 PSI 的 τSPECT 已開始取資料"
+        ]
+      ],
+      "caption": "數字出處：NIST 2013 年論文（Yue 等）、UCNτ 2025 年論文與洛斯阿拉莫斯新聞稿、PDG 2025 年中子條目、Wietfeldt 2025 年 CIPANP 報告；兩句引語出自美國能源部 2020 年專文中 Geoff Greene 的話。「往哪邊偏」一列的光束法一格依 Fornal 2023 年綜述的關係式，瓶子法一格是本文推論。"
+    },
+    {
+      "type": "p",
+      "text": "差這麼多，會不會只是運氣？2018 年帶隊做磁瓶實驗的印第安那大學教授 Chen-Yu Liu 說，純屬巧合的機率小於萬分之一。"
+    },
+    {
+      "type": "svg",
+      "title": "差了約 10 秒的兩群點",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 432\" role=\"img\" aria-label=\"橫軸是中子平均壽命，從 870 到 895 秒。光束法三個結果：1996 年 889.2 秒、NIST 887.7 秒落在右邊，2024 年 J-PARC 改數電子得 877.2 秒落在左邊。瓶子法六個結果都擠在 877.8 到 881.5 秒之間。月球探測器的太空測量 887 秒，誤差橫線超出圖的兩端。兩條虛線標出光束法平均 888.1 秒與瓶子法平均 878.3 秒，相差約 10 秒。\"><text class=\"accent\" x=\"512.9\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">光束法平均 888.1</text><text class=\"gold\" x=\"360.4\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">瓶子法平均 878.3</text><text x=\"16\" y=\"22\" font-size=\"13\">同一個數字，兩種量法：點是測得值，橫線是誤差範圍</text><rect class=\"soft\" x=\"481.9\" y=\"52\" width=\"62.1\" height=\"330\" /><line class=\"accent\" x1=\"512.9\" y1=\"52\" x2=\"512.9\" y2=\"382\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><rect class=\"soft\" x=\"354.6\" y=\"52\" width=\"11.5\" height=\"330\" /><line class=\"gold\" x1=\"360.4\" y1=\"52\" x2=\"360.4\" y2=\"382\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><line class=\"muted\" x1=\"232\" y1=\"382\" x2=\"620\" y2=\"382\" stroke-width=\"1\"/><line class=\"muted\" x1=\"232.0\" y1=\"382\" x2=\"232.0\" y2=\"387\" stroke-width=\"1\"/><text class=\"muted\" x=\"232.0\" y=\"400\" font-size=\"11\" text-anchor=\"middle\">870</text><line class=\"muted\" x1=\"309.6\" y1=\"382\" x2=\"309.6\" y2=\"387\" stroke-width=\"1\"/><text class=\"muted\" x=\"309.6\" y=\"400\" font-size=\"11\" text-anchor=\"middle\">875</text><line class=\"muted\" x1=\"387.2\" y1=\"382\" x2=\"387.2\" y2=\"387\" stroke-width=\"1\"/><text class=\"muted\" x=\"387.2\" y=\"400\" font-size=\"11\" text-anchor=\"middle\">880</text><line class=\"muted\" x1=\"464.8\" y1=\"382\" x2=\"464.8\" y2=\"387\" stroke-width=\"1\"/><text class=\"muted\" x=\"464.8\" y=\"400\" font-size=\"11\" text-anchor=\"middle\">885</text><line class=\"muted\" x1=\"542.4\" y1=\"382\" x2=\"542.4\" y2=\"387\" stroke-width=\"1\"/><text class=\"muted\" x=\"542.4\" y=\"400\" font-size=\"11\" text-anchor=\"middle\">890</text><line class=\"muted\" x1=\"620.0\" y1=\"382\" x2=\"620.0\" y2=\"387\" stroke-width=\"1\"/><text class=\"muted\" x=\"620.0\" y=\"400\" font-size=\"11\" text-anchor=\"middle\">895</text><text class=\"muted\" x=\"426\" y=\"418\" font-size=\"11\" text-anchor=\"middle\">中子平均壽命（秒）</text><text x=\"16\" y=\"76\" font-size=\"13\" font-weight=\"bold\">光束法：數生出來的質子</text><text class=\"muted\" x=\"24\" y=\"100\" font-size=\"12\">Byrne 等，1996</text><line class=\"accent\" x1=\"454.8\" y1=\"96\" x2=\"605.1\" y2=\"96\" stroke-width=\"1.5\"/><line class=\"accent\" x1=\"454.8\" y1=\"92\" x2=\"454.8\" y2=\"100\" stroke-width=\"1.5\"/><line class=\"accent\" x1=\"605.1\" y1=\"92\" x2=\"605.1\" y2=\"100\" stroke-width=\"1.5\"/><circle class=\"accent\" cx=\"530.0\" cy=\"96\" r=\"4.5\"/><text class=\"muted\" x=\"24\" y=\"124\" font-size=\"12\">NIST，2005 資料／2013 重算</text><line class=\"accent\" x1=\"471.8\" y1=\"120\" x2=\"541.6\" y2=\"120\" stroke-width=\"1.5\"/><line class=\"accent\" x1=\"471.8\" y1=\"116\" x2=\"471.8\" y2=\"124\" stroke-width=\"1.5\"/><line class=\"accent\" x1=\"541.6\" y1=\"116\" x2=\"541.6\" y2=\"124\" stroke-width=\"1.5\"/><circle class=\"accent\" cx=\"506.7\" cy=\"120\" r=\"4.5\"/><text class=\"muted\" x=\"24\" y=\"148\" font-size=\"12\">J-PARC，2024（改數電子）</text><line class=\"accent\" x1=\"282.0\" y1=\"144\" x2=\"411.2\" y2=\"144\" stroke-width=\"1.5\"/><line class=\"accent\" x1=\"282.0\" y1=\"140\" x2=\"282.0\" y2=\"148\" stroke-width=\"1.5\"/><line class=\"accent\" x1=\"411.2\" y1=\"140\" x2=\"411.2\" y2=\"148\" stroke-width=\"1.5\"/><circle class=\"accent\" cx=\"343.7\" cy=\"144\" r=\"4.5\"/><text x=\"16\" y=\"174\" font-size=\"13\" font-weight=\"bold\">瓶子法：數活下來的中子</text><text class=\"muted\" x=\"24\" y=\"198\" font-size=\"12\">Serebrov 等，2005</text><line class=\"ink\" x1=\"352.1\" y1=\"194\" x2=\"375.7\" y2=\"194\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"352.1\" y1=\"190\" x2=\"352.1\" y2=\"198\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"375.7\" y1=\"190\" x2=\"375.7\" y2=\"198\" stroke-width=\"1.5\"/><circle class=\"ink\" cx=\"363.9\" cy=\"194\" r=\"4.5\"/><text class=\"muted\" x=\"24\" y=\"222\" font-size=\"12\">Pichlmaier 等，2010</text><line class=\"ink\" x1=\"370.6\" y1=\"218\" x2=\"425.5\" y2=\"218\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"370.6\" y1=\"214\" x2=\"370.6\" y2=\"222\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"425.5\" y1=\"214\" x2=\"425.5\" y2=\"222\" stroke-width=\"1.5\"/><circle class=\"ink\" cx=\"398.1\" cy=\"218\" r=\"4.5\"/><text class=\"muted\" x=\"24\" y=\"246\" font-size=\"12\">Arzumanov 等，2015</text><line class=\"ink\" x1=\"371.7\" y1=\"242\" x2=\"408.9\" y2=\"242\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"371.7\" y1=\"238\" x2=\"371.7\" y2=\"246\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"408.9\" y1=\"238\" x2=\"408.9\" y2=\"246\" stroke-width=\"1.5\"/><circle class=\"ink\" cx=\"390.3\" cy=\"242\" r=\"4.5\"/><text class=\"muted\" x=\"24\" y=\"270\" font-size=\"12\">Serebrov 等，2018</text><line class=\"ink\" x1=\"396.2\" y1=\"266\" x2=\"424.8\" y2=\"266\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"396.2\" y1=\"262\" x2=\"396.2\" y2=\"270\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"424.8\" y1=\"262\" x2=\"424.8\" y2=\"270\" stroke-width=\"1.5\"/><circle class=\"ink\" cx=\"410.5\" cy=\"266\" r=\"4.5\"/><text class=\"muted\" x=\"24\" y=\"294\" font-size=\"12\">Ezhov 等，2018</text><line class=\"ink\" x1=\"331.5\" y1=\"290\" x2=\"390.1\" y2=\"290\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"331.5\" y1=\"286\" x2=\"331.5\" y2=\"294\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"390.1\" y1=\"286\" x2=\"390.1\" y2=\"294\" stroke-width=\"1.5\"/><circle class=\"ink\" cx=\"360.8\" cy=\"290\" r=\"4.5\"/><text class=\"muted\" x=\"24\" y=\"318\" font-size=\"12\">UCNτ，2025</text><line class=\"ink\" x1=\"349.2\" y1=\"314\" x2=\"358.1\" y2=\"314\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"349.2\" y1=\"310\" x2=\"349.2\" y2=\"318\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"358.1\" y1=\"310\" x2=\"358.1\" y2=\"318\" stroke-width=\"1.5\"/><circle class=\"ink\" cx=\"353.5\" cy=\"314\" r=\"4.5\"/><text x=\"16\" y=\"344\" font-size=\"13\" font-weight=\"bold\">太空：數月球飄上來的中子</text><text class=\"muted\" x=\"24\" y=\"368\" font-size=\"12\">Lunar Prospector 資料，2021</text><line class=\"muted\" x1=\"273.6\" y1=\"364\" x2=\"620.0\" y2=\"364\" stroke-width=\"1.5\"/><line class=\"muted\" x1=\"273.6\" y1=\"360\" x2=\"273.6\" y2=\"368\" stroke-width=\"1.5\"/><path class=\"muted\" d=\"M620.0 364 l-6 -4 l0 8 z\"/><rect class=\"muted\" x=\"491.8\" y=\"360\" width=\"8\" height=\"8\"/></svg>",
+      "caption": "原創示意。每個點是一次實驗的結果，橫線是統計誤差與系統誤差合併後的範圍（本文以平方相加開根號合併）。紅色是光束法，黑色是瓶子法，灰色方塊是用月球探測器資料推算的太空量法，誤差超出圖框，以箭頭表示。兩條虛線與淺色帶是兩派的平均與誤差。2024 年 J-PARC 是光束法，但改數電子，結果落在瓶子那一群。另一個太空量法（MESSENGER 探測器，780 秒）落在圖的範圍外，未畫。",
+      "credit": "原創示意圖；數據來源 PDG 2025 年中子條目、Fuwa 等 2024（J-PARC）、Musedinovic 等 2025（UCNτ）、Wilson 等 2021（Lunar Prospector）、Wietfeldt 2025（兩派平均）"
+    },
+    {
+      "type": "h",
+      "text": "三個嫌疑人"
+    },
+    {
+      "type": "p",
+      "text": "第一種說法是光束法有個還沒找到的偏差。瓶子這邊用牆、用重力、用磁場，結果大致落在一起；國際上整理粒子數值的手冊 PDG，平均也只收瓶子法。那是取數的做法，不是判決。光束法的主力是美國國家標準與技術研究院，簡稱 NIST。他們認定誤差最大的是數中子，就把這一步的精度提高五倍，差距幾乎沒動，到今天也沒人指得出錯在哪。"
+    },
+    {
+      "type": "p",
+      "text": "第二種反過來：瓶子法有偏差，中子從別的地方漏掉，被當成死掉。早年的瓶子實驗確實互相打架，還有一筆結果被撤回。可是洛斯阿拉莫斯國家實驗室的 UCNτ 把牆整個拿掉，改用磁鐵和重力關中子。Liu 原本押中子會因此活久一點，向光束法靠攏；結果拿掉牆的磁瓶最精確，數字也最短。Liu 說，看到結果嚇了一大跳。"
+    },
+    {
+      "type": "p",
+      "text": "兩邊漏東西的方向剛好相反：瓶子漏掉中子沒扣，壽命看起來變短；光束漏數質子，壽命看起來變長。",
+      "tag": "推論"
+    },
+    {
+      "type": "p",
+      "text": "第三種是兩邊都沒錯。2018 年，Bartosz Fornal 和 Benjamín Grinstein 提出，大約 1% 的中子衰變時不生質子，而是變成暗物質之類看不見的粒子；光束法只數質子，就漏了這 1%，瓶子法只看中子還在不在，不受影響。毛病是這說法一講具體就被逮，衰變時放出伽馬射線的版本、放出一對正負電子的版本，都被實驗排除。Fornal 仍主張有相容的模型。"
+    },
+    {
+      "type": "p",
+      "text": "多數人押的是某一邊有**系統誤差**，就是實驗本身沒抓到、多量幾次也不會變小的偏差。至於是哪一邊，沒有共識。"
+    },
+    {
+      "type": "table",
+      "title": "差的那 10 秒，三種解釋",
+      "head": [
+        "解釋",
+        "最有力的證據",
+        "解釋不了的事",
+        "卡在哪裡"
+      ],
+      "rows": [
+        [
+          "光束法有一個還沒找到的偏差",
+          "瓶子法用材料牆、重力、磁場等不同設計，結果大致落在一起；從另一個獨立量到的衰變參數（gA）用標準模型反推，偏好 879.4 秒；2024 年 J-PARC 改數電子，得 877.2 秒",
+          "NIST 已把最大的誤差來源（數中子）精度提高五倍，差距沒動；沒有人指出是哪一項出錯；J-PARC 自己四組資料彼此也不一致，還只是預印本",
+          "證據不足：能和瓶子法比精度的光束結果只有 NIST 一組"
+        ],
+        [
+          "瓶子法有一個還沒找到的偏差（中子漏掉被當成死掉）",
+          "早年的瓶子實驗彼此打架，有一筆結果已被撤回，修正方法也被質疑過",
+          "把牆壁整個拿掉的磁瓶（UCNτ 等），結果沒有變長，反而是最精確、也最短的一批；帶隊做 2018 年那次 UCNτ 的 Liu 原本押它會變長",
+          "和另一項證據矛盾：漏法完全不同的瓶子，給出同一個數"
+        ],
+        [
+          "新物理：約 1% 的中子衰變時不生出質子",
+          "2018 年 Fornal 與 Grinstein 指出，只要約 1% 的中子變成看不見的粒子，兩派的數字就都對：光束法只數質子，瓶子法數的是消失",
+          "衰變附帶伽馬射線的版本被排除（4σ 以上）；附帶正負電子對的版本被排除；中子星的質量、gA 推算（奇異衰變要小於 0.27%）、鏡像中子實驗都不支持；2024 年提出的「激發態」版本被 UCNτ 資料排除一部分",
+          "每個具體版本一提出，就有實驗把它關掉；Fornal 仍主張有與所有實驗相容的模型，2026 年 CERN Courier 的會議報導寫多數研究已大致排除"
+        ]
+      ],
+      "caption": "依 PDG 2025、Czarnecki 等 2018、Fuwa 等 2024（J-PARC 預印本）、Yue 等 2013、美國能源部 2020 年專文、Fornal 與 Grinstein 2018、Tang 等 2018、Sun 等 2018（UCNA）、McKeen 等 2018、Dubbers 等 2019、Broussard 等 2022、Koch 與 Hummel 2024、Blatnik 等 2024、Fornal 2023、CERN Courier 2026 整理。"
+    },
+    {
+      "type": "h",
+      "text": "十五分鐘，量起來最彆扭"
+    },
+    {
+      "type": "p",
+      "text": "NIST 的物理學家 Shannon Hoogerheide 說，中子壽命既太短又太長，15 分鐘在物理裡是很彆扭的時間。兩種實驗會出錯的地方完全不同，數字對得上能互相作證，對不上就很難查原因。"
+    },
+    {
+      "type": "p",
+      "text": "洛斯阿拉莫斯在準備 UCNτ+，誤差目標 0.1 秒；瑞士的 τSPECT 已經開始取資料。光束這邊是 NIST 主導的 **BL3**，目標把誤差壓到 0.3 秒以下。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "photo",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Neutron_Research_facility_%285888575512%29.jpg/1280px-Neutron_Research_facility_%285888575512%29.jpg",
+      "width": 1280,
+      "height": 960,
+      "alt": "從高處俯瞰一座寬大的廠房。地上縱橫排著好幾條長長的淺藍色方形管道，管道上方架著黃色鋼架走道和樓梯。前景右邊是一座外牆漆成紅白相間的八角形大型設備，頂上放著液態氮罐；左下角是擺著舊式映像管螢幕與鍵盤的工作桌。",
+      "caption": "美國馬里蘭州 Gaithersburg 的 NIST 中子研究中心導管廳。反應爐產生的中子先減速成冷中子，再沿著淺藍色的導管送到各台儀器。NIST 的光束法壽命實驗就在這個中心做；新一代的 BL3 預定 2027 年運來這裡上線。照片中央偏右的紅色設備是另一台儀器（圓盤斬波器光譜儀），不是壽命實驗。",
+      "credit": "National Institute of Standards and Technology；攝影 Ronald Cappelletti",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Neutron_Research_facility_(5888575512).jpg",
+      "made": "2005 年"
+    },
+    {
+      "type": "p",
+      "text": "BL3 的磁鐵在倫敦製造，原定 2025 年夏天交貨。整套設備預定 2027 年運到 NIST 中子研究中心，2027 到 2029 年正式取資料。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "The short life of a neutron",
+      "publisher": "Oak Ridge National Laboratory（ORNL）",
+      "date": "2016-09-12",
+      "url": "https://www.ornl.gov/news/short-life-neutron",
+      "note": "全文讀過：中子在穩定原子核內不衰變、單獨約衰變成質子電子反微中子；Snell 與 Miller 用石墨反應爐中子束觀測衰變、1948 年 4 月 APS 會議發表；Pleasonton、McCord 改良；Robson 在 Chalk River；1950 年兩隊同時發表半衰期 10–30 分、9–25 分；現估半衰期約 10.2 分鐘。頭圖原出處（Commons 標 ornl.gov/blog/ornl-review/short-life-neutron，現轉址至此）"
+    },
+    {
+      "title": "The Mystery of the Neutron Lifetime（Shannon Brescher Shea）",
+      "publisher": "U.S. Department of Energy, Office of Science",
+      "date": "2020-09-02",
+      "url": "https://www.energy.gov/node/4557675",
+      "note": "全文讀過；新聞專文，只用於引語（Greene、Hoogerheide、Liu、Tang）、光束與瓶子的白話描述、超冷中子速度、2018 年磁瓶結果的反應、伽馬射線版本未出現、鏡像中子"
+    },
+    {
+      "title": "The beam–bottle debate at PSI（Bernhard Lauss、Dieter Ries）",
+      "publisher": "CERN Courier",
+      "date": "2026-01-14",
+      "url": "https://cerncourier.com/a/the-beam-bottle-debate-at-psi/",
+      "note": "會議報導全文讀過：兩派 888.1 ± 2.0 與 877.8 ± 0.3 秒、約 5σ；2025-09-13 PSI 會議 40 位代表；τSPECT 已開始取資料；奇異衰變「largely excluded」；LANL、NIST、J-PARC、PSI 未來幾年的新結果"
+    },
+    {
+      "title": "New measurement of free neutron lifetime achieves world-record precision",
+      "publisher": "Los Alamos National Laboratory",
+      "date": "2025-07-31",
+      "url": "https://www.lanl.gov/media/news/0731-free-neutron-record",
+      "note": "新聞稿全文讀過：877.83 秒、誤差小於 0.3 秒、浴缸式磁重力陷阱的運作、Clayton 引語、UCNτ+（升降機、密度提高 5–10 倍、目標 0.1 秒）。論文本身見 Musedinovic 等 2025"
+    },
+    {
+      "title": "Improved Determination of the Neutron Lifetime（A. T. Yue 等）",
+      "publisher": "Physical Review Letters 111, 222501；arXiv:1309.2623",
+      "date": "2013-11-27",
+      "url": "https://arxiv.org/abs/1309.2623",
+      "note": "DOI 10.1103/PhysRevLett.111.222501。讀 arXiv 版摘要與前言：2005 年 886.3 ± 1.2 ± 3.2 秒、中子通量誤差 2.7 秒、重新量測監測器效率精度 0.057%（五倍改善）、更新為 887.7 ± 1.2 ± 1.9 秒；實驗在 NIST NCNR"
+    },
+    {
+      "title": "n（中子）條目：n MEAN LIFE（S. Navas 等，Particle Data Group）",
+      "publisher": "Particle Data Group；Phys. Rev. D 110, 030001 (2024) and 2025 update",
+      "date": "2025",
+      "url": "https://pdg.lbl.gov/2025/listings/rpp2025-list-n.pdf",
+      "note": "讀 n MEAN LIFE 一節：平均 878.4 ± 0.5 秒（scale factor 1.8），只平均八個超冷中子實驗；含 YUE 13 則為 878.6 ± 0.6 秒；各實驗數值與註記（NESVIZHEVSKII 92 撤回、MAMPE 93 爭議、YUE 13 比 NICO 05 長 1.4 秒）"
+    },
+    {
+      "title": "Dark Matter Interpretation of the Neutron Decay Anomaly（Bartosz Fornal、Benjamín Grinstein）",
+      "publisher": "Physical Review Letters 120, 191801；arXiv:1801.01124",
+      "date": "2018-05-09",
+      "url": "https://arxiv.org/abs/1801.01124",
+      "note": "DOI 10.1103/PhysRevLett.120.191801。讀摘要"
+    },
+    {
+      "title": "Improved measurements of neutron lifetime with cold neutron beam at J-PARC（Y. Fuwa 等）",
+      "publisher": "arXiv:2412.19519（預印本）",
+      "date": "2024-12-27",
+      "url": "https://arxiv.org/abs/2412.19519",
+      "note": "讀全文前言、結果與表 II：877.2 ± 1.7 +4.0/−3.6 秒、數電子、與數質子光束平均 2.3σ；四種條件 870.9／868.3／868.2／884.8 秒、χ²/DOF = 15.8/3 原因未定；質子與殘餘氣體電荷交換「considered negligible」。2026-12-05 查 Crossref 未見期刊版"
+    },
+    {
+      "title": "BL3: A Next Generation Beam Neutron Lifetime Experiment（F. E. Wietfeldt，CIPANP 2025 報告投影片）",
+      "publisher": "CIPANP 2025（Madison, Wisconsin）",
+      "date": "2025-06-11",
+      "url": "https://agenda.hep.wisc.edu/event/2257/contributions/33839/attachments/10619/13694/CIPANP%20BL3%20few.pdf",
+      "note": "讀全份投影片：光束平均 888.1 ± 2.0、瓶子平均 878.27 ± 0.37（expanded error）、差 9.8 ± 2.0 秒、磁瓶平均 878.07 ± 0.16；BL3 規格與時程（NSF 820 萬美元、磁鐵 2025 夏交貨、2027 運至 NCNR、2027–2029 取資料）"
+    },
+    {
+      "title": "Improved Neutron Lifetime Measurement with UCNτ（F. M. Gonzalez 等）",
+      "publisher": "Physical Review Letters 127, 162501；arXiv:2106.10375",
+      "date": "2021-10-13",
+      "url": "https://arxiv.org/abs/2106.10375",
+      "note": "DOI 10.1103/PhysRevLett.127.162501。讀摘要：約 3,800 萬顆存活中子、2017 與 2018 兩季、三組盲分析、877.75 ± 0.28 +0.22/−0.16 秒"
+    },
+    {
+      "title": "Measurement of the free neutron lifetime in a magneto-gravitational trap with in situ detection（R. Musedinovic 等）",
+      "publisher": "Physical Review C 111, 045501；arXiv:2409.05560",
+      "date": "2025-04-07",
+      "url": "https://arxiv.org/abs/2409.05560",
+      "note": "DOI 10.1103/PhysRevC.111.045501。讀 arXiv 摘要（寫 877.82）與 ORNL 期刊書目頁摘要（期刊版 877.83 ± 0.22 +0.20/−0.17 秒）；正文用期刊版數字"
+    },
+    {
+      "title": "Neutron Dark Decay（Bartosz Fornal）",
+      "publisher": "Universe 9, 449；arXiv:2306.11349",
+      "date": "2023-10-16",
+      "url": "https://arxiv.org/abs/2306.11349",
+      "note": "DOI 10.3390/universe9100449。讀前言（光束與瓶子方法、888.0 ± 2.0 與 878.4 ± 0.5、約 1% 暗衰變、τbottle = τbeam × Br 的關係）與結論"
+    },
+    {
+      "title": "Search for the Neutron Decay n → X + γ where X is a dark matter particle（Z. Tang 等）",
+      "publisher": "Physical Review Letters 121, 022505；arXiv:1802.01595",
+      "date": "2018-07-11",
+      "url": "https://arxiv.org/abs/1802.01595",
+      "note": "DOI 10.1103/PhysRevLett.121.022505。讀摘要"
+    },
+    {
+      "title": "Search for dark matter decay of the free neutron from the UCNA experiment: n → χ + e⁺e⁻（X. Sun 等）",
+      "publisher": "Physical Review C 97, 052501；arXiv:1803.10890",
+      "date": "2018-05-21",
+      "url": "https://arxiv.org/abs/1803.10890",
+      "note": "DOI 10.1103/PhysRevC.97.052501。讀摘要"
+    },
+    {
+      "title": "Neutron Lifetime and Axial Coupling Connection（A. Czarnecki、W. J. Marciano、A. Sirlin）",
+      "publisher": "Physical Review Letters 120, 202002；arXiv:1802.01804",
+      "date": "2018-05-16",
+      "url": "https://arxiv.org/abs/1802.01804",
+      "note": "DOI 10.1103/PhysRevLett.120.202002。讀摘要：偏好值 879.4(6) 秒、奇異衰變分支 < 0.27%"
+    },
+    {
+      "title": "Neutron Stars Exclude Light Dark Baryons（D. McKeen、A. E. Nelson、S. Reddy、D. Zhou）",
+      "publisher": "Physical Review Letters 121, 061802；arXiv:1802.08244",
+      "date": "2018-08-06",
+      "url": "https://arxiv.org/abs/1802.08244",
+      "note": "DOI 10.1103/PhysRevLett.121.061802。讀摘要"
+    },
+    {
+      "title": "Exotic decay channels are not the cause of the neutron lifetime anomaly（D. Dubbers 等）",
+      "publisher": "Physics Letters B 791, 6–10；arXiv:1812.00626",
+      "date": "2019-04",
+      "url": "https://arxiv.org/abs/1812.00626",
+      "note": "DOI 10.1016/j.physletb.2019.02.013（卷期 2019 年 4 月）。讀摘要"
+    },
+    {
+      "title": "Experimental Search for Neutron to Mirror Neutron Oscillations as an Explanation of the Neutron Lifetime Anomaly（L. J. Broussard 等）",
+      "publisher": "Physical Review Letters 128, 212503；arXiv:2111.05543",
+      "date": "2022-05-27",
+      "url": "https://arxiv.org/abs/2111.05543",
+      "note": "DOI 10.1103/PhysRevLett.128.212503。讀摘要：ORNL 散裂中子源 6.6 T 磁場，排除鏡像中子解釋"
+    },
+    {
+      "title": "Space-Based Measurement of the Neutron Lifetime using Data from the Neutron Spectrometer on NASA's MESSENGER Mission（J. T. Wilson 等）",
+      "publisher": "Physical Review Research 2, 023316；arXiv:2006.10008",
+      "date": "2020-06-11",
+      "url": "https://arxiv.org/abs/2006.10008",
+      "note": "DOI 10.1103/PhysRevResearch.2.023316。讀摘要：780 ± 60 ± 70 秒"
+    },
+    {
+      "title": "Measurement of the Free Neutron Lifetime using the Neutron Spectrometer on NASA's Lunar Prospector Mission（J. T. Wilson 等）",
+      "publisher": "Physical Review C 104, 045501；arXiv:2011.07061",
+      "date": "2021-10-13",
+      "url": "https://arxiv.org/abs/2011.07061",
+      "note": "DOI 10.1103/PhysRevC.104.045501。讀摘要：887 ± 14 +7/−3 秒"
+    },
+    {
+      "title": "Systematic Uncertainties in the Measurement of Neutron lifetime Using Lunar Prospector Neutron Spectrometer（A. K. Vydula 等）",
+      "publisher": "arXiv:2501.18831（作者註：已獲 Physical Review C 接受）",
+      "date": "2025-01-31",
+      "url": "https://arxiv.org/abs/2501.18831",
+      "note": "讀摘要（v3，2025-05-08）：四種模型得 738.6–777.6 秒，「not competitive with the laboratory results」"
+    },
+    {
+      "title": "Exciting hint toward the solution of the neutron lifetime puzzle（Benjamin Koch、Felix Hummel）",
+      "publisher": "Physical Review D 110, 073004；arXiv:2403.00914",
+      "date": "2024-10-10",
+      "url": "https://arxiv.org/abs/2403.00914",
+      "note": "DOI 10.1103/PhysRevD.110.073004。讀摘要"
+    },
+    {
+      "title": "An experimental search for an explanation of the difference between beam and bottle neutron lifetime measurements（M. F. Blatnik 等）",
+      "publisher": "arXiv:2406.10378（LA-UR-24-25619）",
+      "date": "2024-06-14",
+      "url": "https://arxiv.org/abs/2406.10378",
+      "note": "讀全文結論：重分析 UCNτ 資料，無證據支持伽馬衰變壽命長於 139 秒的激發中子（95% 信心）"
+    },
+    {
+      "title": "File:Arthur Snell and neutron decay counter at ORNL.jpg",
+      "publisher": "Wikimedia Commons",
+      "date": "1948-01-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Arthur_Snell_and_neutron_decay_counter_at_ORNL.jpg",
+      "note": "頭圖檔案頁：PD-USGov，ORNL 提供；Commons 日期欄填 1948-01-01，看來只知年份，故 made 寫「約 1948 年」"
+    },
+    {
+      "title": "Laws of the Game, Law 7: The Duration of the Match",
+      "publisher": "The International Football Association Board（IFAB）",
+      "date": "2025",
+      "url": "https://www.theifab.com/laws/latest/the-duration-of-the-match/",
+      "note": "7.2：中場休息「not exceeding 15 minutes」；只供量級比喻"
+    }
+  ]
+}
