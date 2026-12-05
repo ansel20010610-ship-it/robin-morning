@@ -1,0 +1,5 @@
+// 版畫室：白布滑落的兩塊圖（流程盤點 05_kupferstich/程式/tools/kupferstich_unveil.py 產生，不要手改）。
+// SHEET：白布本身（rooms/kupferstich.py drape() 的變體 drapemask 算出的輪廓，從白布圖裁下）；滑落時往下移、淡出。
+// BARE：沒有版畫時收起來的讀書燈、放大鏡、版畫等，在白布圖裡是牆的那幾處；不動，只跟著淡出。box 是站圖的像素 [x0, y0, x1, y1]。
+export const SHEET = {"box": [129, 567, 804, 1565], "slots": {"sunrise": "kupferstich.easel~sheet/sunrise.aba11429.webp", "morning": "kupferstich.easel~sheet/morning.a84807ac.webp", "noon": "kupferstich.easel~sheet/noon.cad70b2b.webp", "afternoon": "kupferstich.easel~sheet/afternoon.d3751194.webp", "golden": "kupferstich.easel~sheet/golden.8050a0a8.webp", "dusk": "kupferstich.easel~sheet/dusk.3024f67e.webp", "night": "kupferstich.easel~sheet/night.da6289bb.webp"}};
+export const BARE = {"box": [0, 381, 804, 1748], "slots": {"sunrise": "kupferstich.easel~bare/sunrise.501a04e1.webp", "morning": "kupferstich.easel~bare/morning.62b56008.webp", "noon": "kupferstich.easel~bare/noon.12a3e3d3.webp", "afternoon": "kupferstich.easel~bare/afternoon.f6dc841e.webp", "golden": "kupferstich.easel~bare/golden.e203d897.webp", "dusk": "kupferstich.easel~bare/dusk.6989f25f.webp", "night": "kupferstich.easel~bare/night.aa708c77.webp"}};

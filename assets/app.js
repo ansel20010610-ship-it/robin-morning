@@ -502,6 +502,8 @@ function viewPoems() {
 // 版畫冊 (#/prints, one of 收藏's corners; the owner, 2026-11-19): every 建築 piece read is an etching (prints.js).
 const prints = () => { const read = readSet(); return publishedIssues().flatMap((i) => i.articles.filter((a) => a.column === "architecture" && read.has(`${i.date}/architecture`)).map((a) => ({ date: i.date, a }))).sort((x, y) => y.date.localeCompare(x.date)); };
 function viewPrints() {
+  if (efStation(location.hash)) { drawEnfilade(efStation(location.hash)); document.title = `版畫冊｜${S.cfg.title}`; return; } // 宮殿穿堂 (派工 05): #/prints is the print room's easel (kupferstich.easel) once it is built; the portfolio as it was is #/prints/folio
+  if (efStation(cameFrom)) resetPrints(); // from the palace (the easel's portfolio tapped) the portfolio opens on every print laid out, as from 收藏 (viewSaved)
   const list = prints(), fresh = freshIn("prints", list);
   if (fresh) printOnTop(fresh);
   main.innerHTML = scenePage("Radierungen", "版畫冊", "#/saved", `<div class="sc-scene sc-desk prints-scene"><i class="sc-lamp"></i>${list.length ? printsHtml(list) : '<p class="sc-empty">讀完一篇建築，就會收進一張版畫。</p>'}</div>`);
