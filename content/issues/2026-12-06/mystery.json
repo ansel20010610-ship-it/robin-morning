@@ -1,9 +1,9 @@
 {
   "column": "mystery",
   "date": "2026-12-06",
-  "title": "中子的死亡時間，兩份報告差了十秒",
+  "title": "中子的死亡時間，兩種量法差了十秒",
   "dek": "單獨一顆中子大約活 15 分鐘。兩種量法各量各的，答案一直差 10 秒，到今天沒人說得出是哪一邊錯了。",
-  "brief": "中子離開原子核，大約 15 分鐘就會衰變；可是「數死掉的」光束法量出 888 秒，「數活著的」瓶子法量出 878 秒。說是新粒子作怪的幾個版本陸續被實驗排除，多數人認為是某一邊有沒抓到的誤差，但沒有共識是哪一邊。兩邊的新一代實驗都在準備，光束法的 BL3 預定 2027 年上線。",
+  "brief": "中子離開原子核，大約 15 分鐘就會衰變；可是「數死掉的」光束法量出 888 秒，「數活著的」瓶子法量出 878 秒。說是新粒子作怪的幾個版本陸續被實驗排除，剩下的懷疑落在某一邊有沒抓到的誤差，但沒有共識是哪一邊。兩邊的新一代實驗都在準備，光束法的 BL3 預定 2027 年上線。",
   "topic_key": "mystery:science-neutron-lifetime",
   "form": "compare",
   "voice": "detective",
@@ -17,7 +17,7 @@
     "width": 1000,
     "height": 782,
     "alt": "黑白照片。一名穿白色短袖襯衫、灰色長褲的男子站在一台放在有輪金屬推車上的儀器前，低頭用雙手調整斜面面板上一排排旋鈕和接線。左邊是幾層帶指針錶頭和旋鈕的電子機架，電線纏繞。右邊是一根粗大的白色圓柱，柱身小窗裡立著一支玻璃管。",
-    "caption": "美國物理學家 Arthur Snell 和一台中子衰變計數器，地點是橡樹嶺國家實驗室的前身 Clinton Laboratories。二戰結束後不久，他和同事 Leonard Miller 把橡樹嶺石墨反應爐的中子聚成一道束，數中子在路上衰變生出的質子和電子；1948 年 4 月，Snell 在美國物理學會的會議上發表了這個觀測。這就是今天「光束法」的老祖宗：不直接看中子死掉，而是數它死後留下的東西。",
+    "caption": "物理學家 Arthur Snell 和一台中子衰變計數器，地點是橡樹嶺國家實驗室，前身叫 Clinton Laboratories。二戰結束後不久，他和同事 Leonard Miller 把橡樹嶺石墨反應爐的中子聚成一道束，數中子在路上衰變生出的質子和電子；1948 年 4 月，Snell 在美國物理學會的會議上發表了這個觀測。這就是今天「光束法」的老祖宗：不直接看中子死掉，而是數它死後留下的東西。",
     "credit": "Oak Ridge National Laboratory（美國能源部）提供",
     "license": "Public domain",
     "license_url": "",
@@ -27,7 +27,7 @@
   "body": [
     {
       "type": "p",
-      "text": "社長，這件案子的死者是**中子**。原子核裡有兩種粒子，一種是質子，另一種就是中子，不帶電，重量和質子差不多。它待在穩定的原子核裡，可以一直活下去；單獨拉出來，大約 15 分鐘就散了，變成一顆質子、一顆電子，外加一顆幾乎不跟任何東西作用的小粒子。"
+      "text": "社長，這回不是刑案，是物理學的懸案，「死者」是**中子**。原子核裡有兩種粒子，一種是質子，另一種就是中子，不帶電，重量和質子差不多。它待在穩定的原子核裡，可以一直活下去；單獨拉出來，大約 15 分鐘就散了，變成一顆質子、一顆電子，外加一顆幾乎不跟任何東西作用的小粒子。"
     },
     {
       "type": "p",
@@ -35,7 +35,7 @@
     },
     {
       "type": "p",
-      "text": "差得不多，但宇宙誕生最初幾分鐘造出多少氦，要靠這個數字來算。今年 1 月，物理雜誌 CERN Courier 的一篇會議報導說，未來幾年幾個實驗室的新結果，應該能把這團亂理清楚。"
+      "text": "差得不多，但宇宙誕生最初幾分鐘造出多少氦，要靠這個數字來算。中子活多久，決定那幾分鐘裡中子和質子各剩多少，也就影響能造出多少氦。今年 1 月，物理雜誌 CERN Courier 的一篇會議報導說，未來幾年幾個實驗室的新結果，應該能把這團亂理清楚。"
     },
     {
       "type": "h",
@@ -77,7 +77,7 @@
         [
           "代表實驗",
           "NIST（美國國家標準與技術研究院），2005 年資料、2013 年重算：887.7 ± 1.2 ± 1.9 秒",
-          "洛斯阿拉莫斯的 UCNτ，2017–2022 五年平均：877.83 秒，誤差不到 0.3 秒"
+          "洛斯阿拉莫斯的 UCNτ，2017–2022 年間五季資料：877.83 秒，誤差不到 0.3 秒"
         ],
         [
           "整派平均",
@@ -86,7 +86,7 @@
         ],
         [
           "國際標準值",
-          "PDG 的平均不收光束法",
+          "國際手冊 PDG 算平均時，不採用光束法",
           "PDG 2025 年平均 878.4 ± 0.5 秒，只用八個瓶子實驗"
         ],
         [
@@ -104,12 +104,12 @@
     },
     {
       "type": "p",
-      "text": "差這麼多，會不會只是運氣？2018 年帶隊做磁瓶實驗的印第安那大學教授 Chen-Yu Liu 說，純屬巧合的機率小於萬分之一。"
+      "text": "差這麼多，會不會只是運氣？美國能源部 2020 年的專文寫，純屬巧合的機率小於萬分之一。物理學家用 σ 這個單位講這種把握，數字越大，越不可能是巧合。"
     },
     {
       "type": "svg",
       "title": "差了約 10 秒的兩群點",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 432\" role=\"img\" aria-label=\"橫軸是中子平均壽命，從 870 到 895 秒。光束法三個結果：1996 年 889.2 秒、NIST 887.7 秒落在右邊，2024 年 J-PARC 改數電子得 877.2 秒落在左邊。瓶子法六個結果都擠在 877.8 到 881.5 秒之間。月球探測器的太空測量 887 秒，誤差橫線超出圖的兩端。兩條虛線標出光束法平均 888.1 秒與瓶子法平均 878.3 秒，相差約 10 秒。\"><text class=\"accent\" x=\"512.9\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">光束法平均 888.1</text><text class=\"gold\" x=\"360.4\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">瓶子法平均 878.3</text><text x=\"16\" y=\"22\" font-size=\"13\">同一個數字，兩種量法：點是測得值，橫線是誤差範圍</text><rect class=\"soft\" x=\"481.9\" y=\"52\" width=\"62.1\" height=\"330\" /><line class=\"accent\" x1=\"512.9\" y1=\"52\" x2=\"512.9\" y2=\"382\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><rect class=\"soft\" x=\"354.6\" y=\"52\" width=\"11.5\" height=\"330\" /><line class=\"gold\" x1=\"360.4\" y1=\"52\" x2=\"360.4\" y2=\"382\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><line class=\"muted\" x1=\"232\" y1=\"382\" x2=\"620\" y2=\"382\" stroke-width=\"1\"/><line class=\"muted\" x1=\"232.0\" y1=\"382\" x2=\"232.0\" y2=\"387\" stroke-width=\"1\"/><text class=\"muted\" x=\"232.0\" y=\"400\" font-size=\"11\" text-anchor=\"middle\">870</text><line class=\"muted\" x1=\"309.6\" y1=\"382\" x2=\"309.6\" y2=\"387\" stroke-width=\"1\"/><text class=\"muted\" x=\"309.6\" y=\"400\" font-size=\"11\" text-anchor=\"middle\">875</text><line class=\"muted\" x1=\"387.2\" y1=\"382\" x2=\"387.2\" y2=\"387\" stroke-width=\"1\"/><text class=\"muted\" x=\"387.2\" y=\"400\" font-size=\"11\" text-anchor=\"middle\">880</text><line class=\"muted\" x1=\"464.8\" y1=\"382\" x2=\"464.8\" y2=\"387\" stroke-width=\"1\"/><text class=\"muted\" x=\"464.8\" y=\"400\" font-size=\"11\" text-anchor=\"middle\">885</text><line class=\"muted\" x1=\"542.4\" y1=\"382\" x2=\"542.4\" y2=\"387\" stroke-width=\"1\"/><text class=\"muted\" x=\"542.4\" y=\"400\" font-size=\"11\" text-anchor=\"middle\">890</text><line class=\"muted\" x1=\"620.0\" y1=\"382\" x2=\"620.0\" y2=\"387\" stroke-width=\"1\"/><text class=\"muted\" x=\"620.0\" y=\"400\" font-size=\"11\" text-anchor=\"middle\">895</text><text class=\"muted\" x=\"426\" y=\"418\" font-size=\"11\" text-anchor=\"middle\">中子平均壽命（秒）</text><text x=\"16\" y=\"76\" font-size=\"13\" font-weight=\"bold\">光束法：數生出來的質子</text><text class=\"muted\" x=\"24\" y=\"100\" font-size=\"12\">Byrne 等，1996</text><line class=\"accent\" x1=\"454.8\" y1=\"96\" x2=\"605.1\" y2=\"96\" stroke-width=\"1.5\"/><line class=\"accent\" x1=\"454.8\" y1=\"92\" x2=\"454.8\" y2=\"100\" stroke-width=\"1.5\"/><line class=\"accent\" x1=\"605.1\" y1=\"92\" x2=\"605.1\" y2=\"100\" stroke-width=\"1.5\"/><circle class=\"accent\" cx=\"530.0\" cy=\"96\" r=\"4.5\"/><text class=\"muted\" x=\"24\" y=\"124\" font-size=\"12\">NIST，2005 資料／2013 重算</text><line class=\"accent\" x1=\"471.8\" y1=\"120\" x2=\"541.6\" y2=\"120\" stroke-width=\"1.5\"/><line class=\"accent\" x1=\"471.8\" y1=\"116\" x2=\"471.8\" y2=\"124\" stroke-width=\"1.5\"/><line class=\"accent\" x1=\"541.6\" y1=\"116\" x2=\"541.6\" y2=\"124\" stroke-width=\"1.5\"/><circle class=\"accent\" cx=\"506.7\" cy=\"120\" r=\"4.5\"/><text class=\"muted\" x=\"24\" y=\"148\" font-size=\"12\">J-PARC，2024（改數電子）</text><line class=\"accent\" x1=\"282.0\" y1=\"144\" x2=\"411.2\" y2=\"144\" stroke-width=\"1.5\"/><line class=\"accent\" x1=\"282.0\" y1=\"140\" x2=\"282.0\" y2=\"148\" stroke-width=\"1.5\"/><line class=\"accent\" x1=\"411.2\" y1=\"140\" x2=\"411.2\" y2=\"148\" stroke-width=\"1.5\"/><circle class=\"accent\" cx=\"343.7\" cy=\"144\" r=\"4.5\"/><text x=\"16\" y=\"174\" font-size=\"13\" font-weight=\"bold\">瓶子法：數活下來的中子</text><text class=\"muted\" x=\"24\" y=\"198\" font-size=\"12\">Serebrov 等，2005</text><line class=\"ink\" x1=\"352.1\" y1=\"194\" x2=\"375.7\" y2=\"194\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"352.1\" y1=\"190\" x2=\"352.1\" y2=\"198\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"375.7\" y1=\"190\" x2=\"375.7\" y2=\"198\" stroke-width=\"1.5\"/><circle class=\"ink\" cx=\"363.9\" cy=\"194\" r=\"4.5\"/><text class=\"muted\" x=\"24\" y=\"222\" font-size=\"12\">Pichlmaier 等，2010</text><line class=\"ink\" x1=\"370.6\" y1=\"218\" x2=\"425.5\" y2=\"218\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"370.6\" y1=\"214\" x2=\"370.6\" y2=\"222\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"425.5\" y1=\"214\" x2=\"425.5\" y2=\"222\" stroke-width=\"1.5\"/><circle class=\"ink\" cx=\"398.1\" cy=\"218\" r=\"4.5\"/><text class=\"muted\" x=\"24\" y=\"246\" font-size=\"12\">Arzumanov 等，2015</text><line class=\"ink\" x1=\"371.7\" y1=\"242\" x2=\"408.9\" y2=\"242\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"371.7\" y1=\"238\" x2=\"371.7\" y2=\"246\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"408.9\" y1=\"238\" x2=\"408.9\" y2=\"246\" stroke-width=\"1.5\"/><circle class=\"ink\" cx=\"390.3\" cy=\"242\" r=\"4.5\"/><text class=\"muted\" x=\"24\" y=\"270\" font-size=\"12\">Serebrov 等，2018</text><line class=\"ink\" x1=\"396.2\" y1=\"266\" x2=\"424.8\" y2=\"266\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"396.2\" y1=\"262\" x2=\"396.2\" y2=\"270\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"424.8\" y1=\"262\" x2=\"424.8\" y2=\"270\" stroke-width=\"1.5\"/><circle class=\"ink\" cx=\"410.5\" cy=\"266\" r=\"4.5\"/><text class=\"muted\" x=\"24\" y=\"294\" font-size=\"12\">Ezhov 等，2018</text><line class=\"ink\" x1=\"331.5\" y1=\"290\" x2=\"390.1\" y2=\"290\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"331.5\" y1=\"286\" x2=\"331.5\" y2=\"294\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"390.1\" y1=\"286\" x2=\"390.1\" y2=\"294\" stroke-width=\"1.5\"/><circle class=\"ink\" cx=\"360.8\" cy=\"290\" r=\"4.5\"/><text class=\"muted\" x=\"24\" y=\"318\" font-size=\"12\">UCNτ，2025</text><line class=\"ink\" x1=\"349.2\" y1=\"314\" x2=\"358.1\" y2=\"314\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"349.2\" y1=\"310\" x2=\"349.2\" y2=\"318\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"358.1\" y1=\"310\" x2=\"358.1\" y2=\"318\" stroke-width=\"1.5\"/><circle class=\"ink\" cx=\"353.5\" cy=\"314\" r=\"4.5\"/><text x=\"16\" y=\"344\" font-size=\"13\" font-weight=\"bold\">太空：數月球飄上來的中子</text><text class=\"muted\" x=\"24\" y=\"368\" font-size=\"12\">Lunar Prospector 資料，2021</text><line class=\"muted\" x1=\"273.6\" y1=\"364\" x2=\"620.0\" y2=\"364\" stroke-width=\"1.5\"/><line class=\"muted\" x1=\"273.6\" y1=\"360\" x2=\"273.6\" y2=\"368\" stroke-width=\"1.5\"/><path class=\"muted\" d=\"M620.0 364 l-6 -4 l0 8 z\"/><rect class=\"muted\" x=\"491.8\" y=\"360\" width=\"8\" height=\"8\"/></svg>",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 432\" role=\"img\" aria-label=\"橫軸是中子平均壽命，從 870 到 895 秒。光束法三個結果：1996 年 889.2 秒、NIST 887.7 秒落在右邊，2024 年 J-PARC 改數電子得 877.2 秒落在左邊。瓶子法六個結果都擠在 877.8 到 881.5 秒之間。月球探測器的太空測量 887 秒，誤差橫線往右超出圖框。兩條虛線標出光束法平均 888.1 秒與瓶子法平均 878.3 秒，相差約 10 秒。\"><text class=\"accent\" x=\"512.9\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">光束法平均 888.1</text><text class=\"gold\" x=\"360.4\" y=\"40\" font-size=\"11\" text-anchor=\"middle\">瓶子法平均 878.3</text><text x=\"16\" y=\"22\" font-size=\"13\">同一個數字，兩種量法：點是測得值，橫線是誤差範圍</text><rect class=\"soft\" x=\"481.9\" y=\"52\" width=\"62.1\" height=\"330\" /><line class=\"accent\" x1=\"512.9\" y1=\"52\" x2=\"512.9\" y2=\"382\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><rect class=\"soft\" x=\"354.6\" y=\"52\" width=\"11.5\" height=\"330\" /><line class=\"gold\" x1=\"360.4\" y1=\"52\" x2=\"360.4\" y2=\"382\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><line class=\"muted\" x1=\"232\" y1=\"382\" x2=\"620\" y2=\"382\" stroke-width=\"1\"/><line class=\"muted\" x1=\"232.0\" y1=\"382\" x2=\"232.0\" y2=\"387\" stroke-width=\"1\"/><text class=\"muted\" x=\"232.0\" y=\"400\" font-size=\"11\" text-anchor=\"middle\">870</text><line class=\"muted\" x1=\"309.6\" y1=\"382\" x2=\"309.6\" y2=\"387\" stroke-width=\"1\"/><text class=\"muted\" x=\"309.6\" y=\"400\" font-size=\"11\" text-anchor=\"middle\">875</text><line class=\"muted\" x1=\"387.2\" y1=\"382\" x2=\"387.2\" y2=\"387\" stroke-width=\"1\"/><text class=\"muted\" x=\"387.2\" y=\"400\" font-size=\"11\" text-anchor=\"middle\">880</text><line class=\"muted\" x1=\"464.8\" y1=\"382\" x2=\"464.8\" y2=\"387\" stroke-width=\"1\"/><text class=\"muted\" x=\"464.8\" y=\"400\" font-size=\"11\" text-anchor=\"middle\">885</text><line class=\"muted\" x1=\"542.4\" y1=\"382\" x2=\"542.4\" y2=\"387\" stroke-width=\"1\"/><text class=\"muted\" x=\"542.4\" y=\"400\" font-size=\"11\" text-anchor=\"middle\">890</text><line class=\"muted\" x1=\"620.0\" y1=\"382\" x2=\"620.0\" y2=\"387\" stroke-width=\"1\"/><text class=\"muted\" x=\"620.0\" y=\"400\" font-size=\"11\" text-anchor=\"middle\">895</text><text class=\"muted\" x=\"426\" y=\"418\" font-size=\"11\" text-anchor=\"middle\">中子平均壽命（秒）</text><text x=\"16\" y=\"76\" font-size=\"13\" font-weight=\"bold\">光束法：數生出來的質子</text><text class=\"muted\" x=\"24\" y=\"100\" font-size=\"12\">Byrne 等，1996</text><line class=\"accent\" x1=\"454.8\" y1=\"96\" x2=\"605.1\" y2=\"96\" stroke-width=\"1.5\"/><line class=\"accent\" x1=\"454.8\" y1=\"92\" x2=\"454.8\" y2=\"100\" stroke-width=\"1.5\"/><line class=\"accent\" x1=\"605.1\" y1=\"92\" x2=\"605.1\" y2=\"100\" stroke-width=\"1.5\"/><circle class=\"accent\" cx=\"530.0\" cy=\"96\" r=\"4.5\"/><text class=\"muted\" x=\"24\" y=\"124\" font-size=\"12\">NIST，2005 資料／2013 重算</text><line class=\"accent\" x1=\"471.8\" y1=\"120\" x2=\"541.6\" y2=\"120\" stroke-width=\"1.5\"/><line class=\"accent\" x1=\"471.8\" y1=\"116\" x2=\"471.8\" y2=\"124\" stroke-width=\"1.5\"/><line class=\"accent\" x1=\"541.6\" y1=\"116\" x2=\"541.6\" y2=\"124\" stroke-width=\"1.5\"/><circle class=\"accent\" cx=\"506.7\" cy=\"120\" r=\"4.5\"/><text class=\"muted\" x=\"24\" y=\"148\" font-size=\"12\">J-PARC，2024（改數電子）</text><line class=\"accent\" x1=\"282.0\" y1=\"144\" x2=\"411.2\" y2=\"144\" stroke-width=\"1.5\"/><line class=\"accent\" x1=\"282.0\" y1=\"140\" x2=\"282.0\" y2=\"148\" stroke-width=\"1.5\"/><line class=\"accent\" x1=\"411.2\" y1=\"140\" x2=\"411.2\" y2=\"148\" stroke-width=\"1.5\"/><circle class=\"accent\" cx=\"343.7\" cy=\"144\" r=\"4.5\"/><text x=\"16\" y=\"174\" font-size=\"13\" font-weight=\"bold\">瓶子法：數活下來的中子</text><text class=\"muted\" x=\"24\" y=\"198\" font-size=\"12\">Serebrov 等，2005</text><line class=\"ink\" x1=\"352.1\" y1=\"194\" x2=\"375.7\" y2=\"194\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"352.1\" y1=\"190\" x2=\"352.1\" y2=\"198\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"375.7\" y1=\"190\" x2=\"375.7\" y2=\"198\" stroke-width=\"1.5\"/><circle class=\"ink\" cx=\"363.9\" cy=\"194\" r=\"4.5\"/><text class=\"muted\" x=\"24\" y=\"222\" font-size=\"12\">Pichlmaier 等，2010</text><line class=\"ink\" x1=\"370.6\" y1=\"218\" x2=\"425.5\" y2=\"218\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"370.6\" y1=\"214\" x2=\"370.6\" y2=\"222\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"425.5\" y1=\"214\" x2=\"425.5\" y2=\"222\" stroke-width=\"1.5\"/><circle class=\"ink\" cx=\"398.1\" cy=\"218\" r=\"4.5\"/><text class=\"muted\" x=\"24\" y=\"246\" font-size=\"12\">Arzumanov 等，2015</text><line class=\"ink\" x1=\"371.7\" y1=\"242\" x2=\"408.9\" y2=\"242\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"371.7\" y1=\"238\" x2=\"371.7\" y2=\"246\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"408.9\" y1=\"238\" x2=\"408.9\" y2=\"246\" stroke-width=\"1.5\"/><circle class=\"ink\" cx=\"390.3\" cy=\"242\" r=\"4.5\"/><text class=\"muted\" x=\"24\" y=\"270\" font-size=\"12\">Serebrov 等，2018</text><line class=\"ink\" x1=\"396.2\" y1=\"266\" x2=\"424.8\" y2=\"266\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"396.2\" y1=\"262\" x2=\"396.2\" y2=\"270\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"424.8\" y1=\"262\" x2=\"424.8\" y2=\"270\" stroke-width=\"1.5\"/><circle class=\"ink\" cx=\"410.5\" cy=\"266\" r=\"4.5\"/><text class=\"muted\" x=\"24\" y=\"294\" font-size=\"12\">Ezhov 等，2018</text><line class=\"ink\" x1=\"331.5\" y1=\"290\" x2=\"390.1\" y2=\"290\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"331.5\" y1=\"286\" x2=\"331.5\" y2=\"294\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"390.1\" y1=\"286\" x2=\"390.1\" y2=\"294\" stroke-width=\"1.5\"/><circle class=\"ink\" cx=\"360.8\" cy=\"290\" r=\"4.5\"/><text class=\"muted\" x=\"24\" y=\"318\" font-size=\"12\">UCNτ，2025</text><line class=\"ink\" x1=\"349.2\" y1=\"314\" x2=\"358.1\" y2=\"314\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"349.2\" y1=\"310\" x2=\"349.2\" y2=\"318\" stroke-width=\"1.5\"/><line class=\"ink\" x1=\"358.1\" y1=\"310\" x2=\"358.1\" y2=\"318\" stroke-width=\"1.5\"/><circle class=\"ink\" cx=\"353.5\" cy=\"314\" r=\"4.5\"/><text x=\"16\" y=\"344\" font-size=\"13\" font-weight=\"bold\">太空：數月球飄上來的中子</text><text class=\"muted\" x=\"24\" y=\"368\" font-size=\"12\">Lunar Prospector 資料，2021</text><line class=\"muted\" x1=\"273.6\" y1=\"364\" x2=\"620.0\" y2=\"364\" stroke-width=\"1.5\"/><line class=\"muted\" x1=\"273.6\" y1=\"360\" x2=\"273.6\" y2=\"368\" stroke-width=\"1.5\"/><path class=\"muted\" d=\"M620.0 364 l-6 -4 l0 8 z\"/><rect class=\"muted\" x=\"491.8\" y=\"360\" width=\"8\" height=\"8\"/></svg>",
       "caption": "原創示意。每個點是一次實驗的結果，橫線是統計誤差與系統誤差合併後的範圍（本文以平方相加開根號合併）。紅色是光束法，黑色是瓶子法，灰色方塊是用月球探測器資料推算的太空量法，誤差超出圖框，以箭頭表示。兩條虛線與淺色帶是兩派的平均與誤差。2024 年 J-PARC 是光束法，但改數電子，結果落在瓶子那一群。另一個太空量法（MESSENGER 探測器，780 秒）落在圖的範圍外，未畫。",
       "credit": "原創示意圖；數據來源 PDG 2025 年中子條目、Fuwa 等 2024（J-PARC）、Musedinovic 等 2025（UCNτ）、Wilson 等 2021（Lunar Prospector）、Wietfeldt 2025（兩派平均）"
     },
@@ -123,7 +123,7 @@
     },
     {
       "type": "p",
-      "text": "第二種反過來：瓶子法有偏差，中子從別的地方漏掉，被當成死掉。早年的瓶子實驗確實互相打架，還有一筆結果被撤回。可是洛斯阿拉莫斯國家實驗室的 UCNτ 把牆整個拿掉，改用磁鐵和重力關中子。Liu 原本押中子會因此活久一點，向光束法靠攏；結果拿掉牆的磁瓶最精確，數字也最短。Liu 說，看到結果嚇了一大跳。"
+      "text": "第二種反過來：瓶子法有偏差，中子從別的地方漏掉，被當成死掉。早年的瓶子實驗確實互相打架，還有一筆結果被撤回。可是洛斯阿拉莫斯國家實驗室的 UCNτ 把牆整個拿掉，改用磁鐵和重力關中子。帶隊的 Chen-Yu Liu 原本押中子會因此活久一點，向光束法靠攏；結果拿掉牆的磁瓶最精確，數字也最短。Liu 說，看到結果嚇了一大跳。"
     },
     {
       "type": "p",
@@ -132,11 +132,11 @@
     },
     {
       "type": "p",
-      "text": "第三種是兩邊都沒錯。2018 年，Bartosz Fornal 和 Benjamín Grinstein 提出，大約 1% 的中子衰變時不生質子，而是變成暗物質之類看不見的粒子；光束法只數質子，就漏了這 1%，瓶子法只看中子還在不在，不受影響。毛病是這說法一講具體就被逮，衰變時放出伽馬射線的版本、放出一對正負電子的版本，都被實驗排除。Fornal 仍主張有相容的模型。"
+      "text": "第三種是兩邊都沒錯。2018 年，Bartosz Fornal 和 Benjamín Grinstein 提出，大約 1% 的中子衰變時不生質子，而是變成暗物質之類看不見的粒子；光束法只數質子，就漏了這 1%，瓶子法只看中子還在不在，不受影響。毛病是這說法一講具體就被逮，衰變時放出伽馬射線的版本、放出一對正負電子的版本，都被實驗排除。Fornal 2023 年的綜述仍主張有相容的模型。"
     },
     {
       "type": "p",
-      "text": "多數人押的是某一邊有**系統誤差**，就是實驗本身沒抓到、多量幾次也不會變小的偏差。至於是哪一邊，沒有共識。"
+      "text": "CERN Courier 的會議報導說，新粒子這類解釋大致已被排除。剩下的懷疑落在某一邊有**系統誤差**，就是實驗本身沒抓到、多量幾次也不會變小的偏差。至於是哪一邊，沒有共識。"
     },
     {
       "type": "table",
@@ -150,7 +150,7 @@
       "rows": [
         [
           "光束法有一個還沒找到的偏差",
-          "瓶子法用材料牆、重力、磁場等不同設計，結果大致落在一起；從另一個獨立量到的衰變參數（gA）用標準模型反推，偏好 879.4 秒；2024 年 J-PARC 改數電子，得 877.2 秒",
+          "瓶子法用材料牆、重力、磁場等不同設計，結果大致落在一起；另外量中子衰變的一個參數 gA，再用描述已知粒子的理論「標準模型」換算，算出的壽命偏向 879.4 秒；2024 年 J-PARC 改數電子，得 877.2 秒",
           "NIST 已把最大的誤差來源（數中子）精度提高五倍，差距沒動；沒有人指出是哪一項出錯；J-PARC 自己四組資料彼此也不一致，還只是預印本",
           "證據不足：能和瓶子法比精度的光束結果只有 NIST 一組"
         ],
@@ -163,8 +163,8 @@
         [
           "新物理：約 1% 的中子衰變時不生出質子",
           "2018 年 Fornal 與 Grinstein 指出，只要約 1% 的中子變成看不見的粒子，兩派的數字就都對：光束法只數質子，瓶子法數的是消失",
-          "衰變附帶伽馬射線的版本被排除（4σ 以上）；附帶正負電子對的版本被排除；中子星的質量、gA 推算（奇異衰變要小於 0.27%）、鏡像中子實驗都不支持；2024 年提出的「激發態」版本被 UCNτ 資料排除一部分",
-          "每個具體版本一提出，就有實驗把它關掉；Fornal 仍主張有與所有實驗相容的模型，2026 年 CERN Courier 的會議報導寫多數研究已大致排除"
+          "衰變附帶伽馬射線的版本被排除（4σ 以上）；附帶正負電子對的版本被排除；中子星的質量不支持；用 gA 推算，這類不生質子的衰變要少於 0.27%；找中子變成「鏡像世界」分身的實驗也不支持；2024 年提出的「激發態」版本被 UCNτ 資料排除一部分",
+          "每個具體版本一提出，就有實驗把它關掉；Fornal 2023 年的綜述仍主張有與所有實驗相容的模型；2026 年 CERN Courier 的會議報導寫，其他研究已大致排除"
         ]
       ],
       "caption": "依 PDG 2025、Czarnecki 等 2018、Fuwa 等 2024（J-PARC 預印本）、Yue 等 2013、美國能源部 2020 年專文、Fornal 與 Grinstein 2018、Tang 等 2018、Sun 等 2018（UCNA）、McKeen 等 2018、Dubbers 等 2019、Broussard 等 2022、Koch 與 Hummel 2024、Blatnik 等 2024、Fornal 2023、CERN Courier 2026 整理。"
@@ -179,7 +179,7 @@
     },
     {
       "type": "p",
-      "text": "洛斯阿拉莫斯在準備 UCNτ+，誤差目標 0.1 秒；瑞士的 τSPECT 已經開始取資料。光束這邊是 NIST 主導的 **BL3**，目標把誤差壓到 0.3 秒以下。"
+      "text": "洛斯阿拉莫斯在準備 UCNτ+，誤差目標 0.1 秒；瑞士的 τSPECT 已經開始取資料。光束這邊是新一代的 **BL3**，目標把誤差壓到 0.3 秒以下。"
     },
     {
       "type": "figure",
@@ -189,7 +189,7 @@
       "width": 1280,
       "height": 960,
       "alt": "從高處俯瞰一座寬大的廠房。地上縱橫排著好幾條長長的淺藍色方形管道，管道上方架著黃色鋼架走道和樓梯。前景右邊是一座外牆漆成紅白相間的八角形大型設備，頂上放著液態氮罐；左下角是擺著舊式映像管螢幕與鍵盤的工作桌。",
-      "caption": "美國馬里蘭州 Gaithersburg 的 NIST 中子研究中心導管廳。反應爐產生的中子先減速成冷中子，再沿著淺藍色的導管送到各台儀器。NIST 的光束法壽命實驗就在這個中心做；新一代的 BL3 預定 2027 年運來這裡上線。照片中央偏右的紅色設備是另一台儀器（圓盤斬波器光譜儀），不是壽命實驗。",
+      "caption": "美國馬里蘭州 Gaithersburg 的 NIST 中子研究中心導管廳。反應爐產生的中子先減速成冷中子，再沿著淺藍色的導管送到各台儀器。NIST 的光束法壽命實驗就在這個中心做；新一代的 BL3 預定 2027 年運來這裡上線。照片右側前景的紅色設備是另一台儀器（圓盤斬波器光譜儀），不是壽命實驗。",
       "credit": "National Institute of Standards and Technology；攝影 Ronald Cappelletti",
       "license": "Public domain",
       "license_url": "",
