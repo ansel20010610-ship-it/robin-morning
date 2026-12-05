@@ -719,7 +719,8 @@ function planOf(from, to) {
   const turnOut = from !== a0, turnIn = to !== a1, n = hops.length, segs = [];
   if (turnOut) segs.push({ kind: "turn", A: a0, S: from, out: true, ms: TURN_MS, m0: 0 });
   hops.forEach(([A, B], k) => {
-    const L = P.ST[B].loc[1] - P.ST[A].loc[1], ms = Math.max(650, L * (n === 1 ? 290 : 190));
+    // 走一間每公尺 230 ms、連走好幾間 150 ms（社長 12-05「走路速度加快一點」：原本 290／190，快約兩成；轉身 TURN_MS 沒動）
+    const L = P.ST[B].loc[1] - P.ST[A].loc[1], ms = Math.max(650, L * (n === 1 ? 230 : 150));
     const ease = n === 1 ? "both" : k === 0 ? "in" : k === n - 1 ? "out" : "none", [m0d, m1d] = { both: [0, 0], in: [0, 2], out: [2, 0], none: [1, 1] }[ease];
     // met at speed from the turn, or ending at speed into it: not stopping at the threshold (when the turn is drawn by depth) —
     // only when the turn goes along the line the way the step goes; a page deeper than its threshold turned back from, then on
