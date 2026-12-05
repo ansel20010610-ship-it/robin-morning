@@ -434,6 +434,7 @@ function showDock(title, sdk) {
   $("#dock-title").textContent = title || "正在播放";
   dock.hidden = false;
   document.documentElement.style.setProperty("--dock-h", dock.offsetHeight + "px");
+  document.documentElement.classList.add("dock-on"); // (宮殿的房名看它：style.css .pl-name)
 }
 export function initDock() {
   $("#dock-toggle").addEventListener("click", () => {
@@ -462,6 +463,7 @@ export function initDock() {
     if (player) player.pause().catch(() => {});
     $("#dock").hidden = true;
     document.documentElement.style.setProperty("--dock-h", "0px");
+    document.documentElement.classList.remove("dock-on");
   });
 }
 

@@ -338,6 +338,8 @@ export function depthOf(url) {
   }
   return p;
 }
+// 只留 keep(url) 為真的深度（enfilade.js keepNear：這一間和前後各兩間）
+export function depthKeep(keep) { for (const u of [...DEPTH.keys()]) if (!keep(u)) DEPTH.delete(u); }
 // q at a picture pixel (the nearest grid cell), for the DOM laid on a picture
 export function qAt(u16, dw, dh, step, x, y) {
   const i = Math.max(0, Math.min(dw - 1, Math.floor(x / step))), j = Math.max(0, Math.min(dh - 1, Math.floor(y / step)));

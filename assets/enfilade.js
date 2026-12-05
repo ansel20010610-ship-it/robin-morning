@@ -16,7 +16,7 @@ import { advent } from "./feasts.js";
 import { calm } from "./motion.js";
 import * as P from "./palace/suite.js";
 import { ROOMS } from "./palace/rooms.js"; // each room's own DOM on its pictures (assets/rooms/<key>.js), listed by the integration
-import { glReady, glView, glHas, glKeep, glStats, glDraw, glWarm, glAlive, glFree, glEpoch, glStale, glWatch, depthOf, qAt } from "./palace/walkgl.js"; // moves by depth (WebGL2): the camera itself walks and turns
+import { glReady, glView, glHas, glKeep, glStats, glDraw, glWarm, glAlive, glFree, glEpoch, glStale, glWatch, depthOf, depthKeep, qAt } from "./palace/walkgl.js"; // moves by depth (WebGL2): the camera itself walks and turns
 
 const W = P.RES[0], H = P.RES[1], DIR = "assets/palace/";
 const f = (n) => (Math.round(n * 100) / 100).toString();
@@ -191,6 +191,17 @@ function image(url) {
   return p;
 }
 const mixImages = (id, mix) => Promise.all([image(src(id, mix.a)), image(src(id, mix.b))]);
+// 只留這一間和前後各兩間的圖與深度（建議 8，編輯部自訂：iPhone 逛久了不白屏重載）。一張解開的站圖約 5.6 MB（804×1748×4）；
+// 圖的網址是 assets/palace/<站>[~變體]/<時段>.<雜湊>，站屬於哪一間照 suite.js；認不出的留著（40 張的上限照舊兜底）。
+// GPU 上的圖另由 ready() 收（只留從這一站出發的走路與轉身用得到的）。
+function keepNear(at) {
+  const i = P.ORDER.indexOf(axisOf(at));
+  if (i < 0) return;
+  const near = new Set(P.ORDER.slice(Math.max(0, i - 2), i + 3).map((id) => P.ST[id].room));
+  const roomOf = (url) => { const id = url.startsWith(DIR) ? url.slice(DIR.length).split("/")[0].split("~")[0] : ""; return P.ST[id]?.room; };
+  for (const u of [...IMG.keys()]) { const r = roomOf(u); if (r && !near.has(r)) IMG.delete(u); }
+  depthKeep((u) => { const r = roomOf(u); return !r || near.has(r); });
+}
 
 // the hour's light: the two pictures and the fade between them; the sky behind the panes (salon.js lightAt's sky)
 function paint() {
@@ -815,7 +826,7 @@ function settle() {
   live.root.querySelector(".pl-hot").innerHTML = hotspots(live.at, live.data);
   nameAt(live.at);
   paint();
-  setTimeout(() => { if (live) ready(live.at); }, 500); // (收藏 left meanwhile: live let go)
+  setTimeout(() => { if (live) ready(live.at); }, 300); // 站定 0.3 秒，趁空備好下一步（建議 8，編輯部自訂）(收藏 left meanwhile: live let go)
 }
 // the steps that can be taken from here (on and back), their canvases made while nothing moves
 // (by depth: the pictures of every move that can start here on the GPU — the steps on and back, the turns to the pages of
@@ -828,6 +839,7 @@ function ready(at) {
   if (!mounted() || live.at !== at || live.moving || live.busy) return;
   if (document.hidden) { live.held = true; return; }
   live.held = false;
+  keepNear(at);
   const ax = axisOf(at), i = P.ORDER.indexOf(ax), mix = live.mix || nowMix(); // at a room's page, the steps from its threshold
   for (const [id, e] of Object.entries(P.ST)) if (e.axis === at || id === P.ST[at]?.axis) mixImages(id, mix).catch(() => {}); // the room's pages, decoded
   const jobs = [];
