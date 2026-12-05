@@ -2,8 +2,10 @@
 // 一個房間模組可以 export：overlay(stationId, d, ctx) → 疊在圖上的 HTML（圖的像素座標，ctx.quadMatrix 把方框貼到四角），
 //                        wire(root, stationId, d, ctx) → 綁事件，回傳清掉的函式。
 import * as bibliothek from "../rooms/bibliothek.js"; // 書房（派工 02）
+import * as musikzimmer from "../rooms/musikzimmer.js"; // 音樂廳（派工 03）
 import * as vorzimmer from "../rooms/vorzimmer.js";
 export const ROOMS = {
   bibliothek,
+  musikzimmer,
   vorzimmer,
 };

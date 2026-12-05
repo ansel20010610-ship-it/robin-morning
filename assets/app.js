@@ -553,6 +553,7 @@ function viewRecordsAll() {
   document.title = `全部唱片｜${S.cfg.title}`;
 }
 function viewRecords() {
+  if (efStation(location.hash)) { drawEnfilade(efStation(location.hash)); document.title = `唱片櫃｜${S.cfg.title}`; return; } // 宮殿穿堂: #/records is the music room's record corner (musikzimmer.crate) once it is built; the page as it was is #/records/crate
   const list = records(), fresh = freshIn("records", list);
   if (fresh) toFront(fresh);
   main.innerHTML = scenePage("Schallplatten", "唱片櫃", "#/saved", `<div class="sc-scene sc-wall crate-scene"><i class="sc-lamp"></i>${list.length ? "" : '<p class="sc-empty">讀完一篇古典音樂，就會收進一張唱片。</p>'}${crateHtml(list)}</div>`);
@@ -2514,7 +2515,7 @@ function drawEnfilade(at) {
   const DRAWERS = [["stamps", "郵票冊", st, st ? "張" : "還沒有郵票"], ["marks", "劃線本", n, n ? "處劃線" : "還沒有劃線"], ["world", "你讀過的世界", w, w ? "國" : "還沒出發"],
     ["museum", "美術館", mul, mul ? "件" : "還沒有作品"], ["poems", "詩箋", pol, pol ? "張" : "還沒有詩箋"], ["prints", "版畫冊", prl, prl ? "張" : "還沒有版畫"], ["medals", "紀念章", mdl, mdl ? "枚" : "還沒有紀念章"],
     ["records", "唱片櫃", rc, rc ? "張" : "還沒有唱片"], ["shelf", "我的書架", bk, bk ? "冊" : "還沒有讀完的書"], ["list", "收進來的", sv, sv ? "篇" : "還沒有收藏的文章"]];
-  const d = { drawers: DRAWERS, books, reading, bird: sonder(), at, enter: at === "vorzimmer.axis" && !efStation(cameFrom) };
+  const d = { drawers: DRAWERS, books, reading, records: rcl, bird: sonder(), at, enter: at === "vorzimmer.axis" && !efStation(cameFrom) };
   main.innerHTML = `<div class="sammlung"><h1 class="sc-sr">收藏</h1>${enfiladeHtml(d)}</div>`;
   wireBack();
   wireEnfilade(main.querySelector(".pl"), d);
