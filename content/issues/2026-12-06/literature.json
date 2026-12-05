@@ -1,0 +1,486 @@
+{
+ "column": "literature",
+ "date": "2026-12-06",
+ "title": "《維特》的最後一句，是從一份報告裡抄來的",
+ "dek": "歌德這本小說的最後一句只有五個德文字，而且是從一份真實的自殺報告裡照抄的。抄來的句子，怎麼會是全書最重的一句？",
+ "brief": "歌德《少年維特的煩惱》的最後一句是「沒有一位神職人員陪他」。這句話幾乎原字照抄自一份真實自殺事件的報告，歌德只刪掉了前面那支十字架。同時代的萊辛要他在結尾補幾句勸人的話，歌德十三年後大改全書，這兩句卻一字沒動。",
+ "topic_key": "literature:goethe-werther-1774-ii-ending",
+ "form": "argument",
+ "voice": "correspondent",
+ "updated_at": "2026-12-06T01:59:00+08:00",
+ "spoiler": "本文談到《少年維特的煩惱》的結局",
+ "disclaimer": null,
+ "hero": {
+  "id": "hero",
+  "kind": "document",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Die_Leiden_des_jungen_Werthers_%28IA_00070246bsb%29.pdf/page228-1280px-Die_Leiden_des_jungen_Werthers_%28IA_00070246bsb%29.pdf.jpg",
+  "src_large": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Die_Leiden_des_jungen_Werthers_%28IA_00070246bsb%29.pdf/page228-1920px-Die_Leiden_des_jungen_Werthers_%28IA_00070246bsb%29.pdf.jpg",
+  "width": 1280,
+  "height": 2088,
+  "alt": "一頁泛黃的舊書，德文花體字排印。左上角頁碼 224，頁眉中間一個花飾。上半頁八行正文，最後一行是 Kein Geistlicher hat ihn begleitet.。下面一條橫線，再下面是置中的標題 Druckfehler.，底下十一行短短的勘誤，每行以頁碼開頭；頁底一個小花飾。",
+  "caption": "《少年維特的煩惱》1774 年萊比錫初版的最後一頁（第 224 頁）。上半頁是全書最後一段，最後兩行就是「Handwerker trugen ihn. Kein Geistlicher hat ihn begleitet.」；橫線下面緊接著印刷廠的「勘誤」，共十一條。末頁印有這十一條勘誤，是 1774 年第一刷的特徵。",
+  "credit": "歌德著（初版匿名），Leipzig: Weygand 1774；巴伐利亞邦立圖書館藏本（Rar. 138），Internet Archive 掃描，經 Wikimedia Commons",
+  "license": "Public domain",
+  "license_url": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Die_Leiden_des_jungen_Werthers_(IA_00070246bsb).pdf",
+  "made": "1774"
+ },
+ "body": [
+  {
+   "type": "spoiler",
+   "text": "下面談到《少年維特的煩惱》的結局：維特舉槍自殺、下葬的經過。"
+  },
+  {
+   "type": "p",
+   "text": "社長，這次我在一本小說的最後一句下面劃了線：「**沒有一位神職人員陪他**」。我的判斷先講：這是全書最重的一句，可是它不是主角說的，也幾乎不是作者自己想出來的。它原本是一份真實自殺事件報告的最後幾個字。作者歌德把它幾乎一字不改搬進書裡，拿掉了它前面的一支十字架，再讓它單獨站在全書最後。"
+  },
+  {
+   "type": "p",
+   "text": "這本書是歌德的**《少年維特的煩惱》**。1774 年秋天在萊比錫出版，出版時沒有署名。歌德寫這本書時 24 歲，是法蘭克福的年輕律師。故事不複雜：年輕人維特愛上了綠蒂，可是綠蒂已經跟阿爾貝特訂了婚，後來也嫁給了他。書的大半是維特寫給朋友威廉的信。到了最後，維特向阿爾貝特借了手槍，開槍自殺。"
+  },
+  {
+   "type": "p",
+   "text": "我劃線的那一句在書的最後一頁，講的是維特下葬那一夜。它只有五個德文字。我讀到這裡停住，是因為它寫的是一件沒發生的事：該來的人沒有來。"
+  },
+  {
+   "type": "quote",
+   "original": "Handwerker trugen ihn. Kein Geistlicher hat ihn begleitet.",
+   "text": "工匠抬著他。沒有一位神職人員陪他。",
+   "cite": "歌德《少年維特的煩惱》全書最後兩句；原文據 1774 年萊比錫初版第 224 頁，本文自譯"
+  },
+  {
+   "type": "h",
+   "text": "書的最後一頁"
+  },
+  {
+   "type": "p",
+   "text": "我對的是 1774 年萊比錫初版的掃描本。全書最後一頁是第 224 頁，最後兩句的原文是「Handwerker trugen ihn. Kein Geistlicher hat ihn begleitet.」中文是我自己翻的。"
+  },
+  {
+   "type": "p",
+   "text": "先說一件事：這本書的結尾不是維特講的。前面兩百多頁都是他的信，到了第 176 頁，突然換上一個標題「編者致讀者」，由一位「編者」接手往下說。這位編者一開頭就交代，他的材料是從綠蒂、阿爾貝特、維特的僕人和其他證人口中問來的。所以最後這幾頁，讀起來像一份筆錄。"
+  },
+  {
+   "type": "p",
+   "text": "最後一段我翻給你：「中午十二點，他死了。……夜裡將近十一點，地方官讓人把他葬在他自己選的地方；老人和幾個兒子跟在遺體後面。阿爾貝特撐不住，沒去。大家擔心綠蒂的性命。工匠抬著他。沒有一位神職人員陪他。」這裡的「地方官」和「老人」是同一個人，就是綠蒂的父親，他在當地管行政和司法。"
+  },
+  {
+   "type": "detail",
+   "of": "hero",
+   "region": [
+    0.19,
+    0.225,
+    0.73,
+    0.16
+   ],
+   "position": "頁面上半，從 gegen eilfe 那一行到頁面上半最後一行，共五行",
+   "caption": "「Nachts gegen eilfe ließ er ihn an die Stätte begraben, die er sich erwählt hatte」到「Kein Geistlicher hat ihn begleitet.」：夜裡將近十一點下葬、老人和兒子跟在後面、阿爾貝特沒去、擔心綠蒂，最後是抬他的人和沒來的人。"
+  },
+  {
+   "type": "p",
+   "text": "這兩句有個地方，翻成中文就看不見了。「trugen」（抬）用的是德文的過去式，「hat … begleitet」（陪）用的是現在完成式。同一個晚上的兩件事，動詞換了兩種時態。這是文法上的事實。效果是我自己感覺到的：前一句像在講故事，後一句像講故事的人停下來，抬頭對你說：「神父沒有來。」這只是我讀出來的味道，研究這本書的人不一定這樣看。",
+   "tag": "詮釋"
+  },
+  {
+   "type": "facts",
+   "title": "作品與版本資料",
+   "items": [
+    [
+     "作者",
+     "歌德（Johann Wolfgang Goethe，1749–1832）；初版沒有署名"
+    ],
+    [
+     "作品",
+     "《少年維特的煩惱》，原名 Die Leiden des jungen Werthers（1787 年修訂版起書名作 Werther）"
+    ],
+    [
+     "首次出版",
+     "1774 年 9 月，萊比錫 Weygand 書店，兩部合一冊，224 頁"
+    ],
+    [
+     "本文依據的版本",
+     "1774 年初版第一刷（末頁有十一條勘誤），巴伐利亞邦立圖書館藏本 Rar. 138，Internet Archive 掃描，Wikimedia Commons PDF（PDF 頁碼＝印刷頁碼＋4）"
+    ],
+    [
+     "引句位置",
+     "第二部結尾「編者致讀者」（Der Herausgeber an den Leser，自第 176 頁起）的最後一段，第 224 頁第 7–8 行"
+    ],
+    [
+     "對照文本",
+     "克斯特納〈Nachrichten über den Tod Jerusalems〉，1772 年 11 月 2 日署名，收在 A. Kestner 編《Goethe und Werther》（Stuttgart und Tübingen: Cotta，1854）第 86–99 頁；1787 年修訂版據 Project Gutenberg #2408"
+    ],
+    [
+     "譯文",
+     "德文引文皆本文自譯"
+    ]
+   ]
+  },
+  {
+   "type": "h",
+   "text": "這句話原本在一份報告裡"
+  },
+  {
+   "type": "p",
+   "text": "《維特》背後有一件真事。1772 年 10 月 30 日，一個叫**耶路撒冷**的年輕人在德國中部的小城韋茨拉爾開槍自殺，那年 25 歲。他的全名是卡爾・威廉・耶路撒冷，姓 Jerusalem 字面上就是「耶路撒冷」。韋茨拉爾當時設有帝國最高法院，是神聖羅馬帝國兩個最高的司法機構之一。從 1767 年起，各邦派使節到這裡來視察這個法院。耶路撒冷是 1771 年 9 月被派來的，替布倫瑞克的公使當使館秘書。"
+  },
+  {
+   "type": "p",
+   "text": "歌德 1772 年 5 月到 9 月也在韋茨拉爾，在帝國最高法院當實習生，9 月 11 日離開，回了法蘭克福。他跟耶路撒冷只是偶爾碰面。同一個城裡還有一位漢諾威派來的使館秘書，叫**克斯特納**。克斯特納從 1768 到 1772 年是夏綠蒂・布芙的未婚夫，夏綠蒂就是小說裡綠蒂的原型。"
+  },
+  {
+   "type": "p",
+   "text": "耶路撒冷很少去克斯特納那裡，有一次去拜訪，看見牆上掛著一對手槍。1772 年 10 月 29 日，他寫了一張便條去借。克斯特納下午三點半左右收到，他不知道內情，事後寫說自己「毫不猶豫，立刻把槍送去」。小說第 213 頁，維特寫給阿爾貝特的借槍便條，連「為一趟即將啟程的旅行」這幾個字都照搬，只拿掉了「懇請閣下」那種客套，多加一句「祝您一切安好」。"
+  },
+  {
+   "type": "figure",
+   "id": "f1",
+   "kind": "document",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/b/b4/BilletDesJungenWertherJerusalemKestners.jpg",
+   "width": 816,
+   "height": 555,
+   "alt": "一張橫放的舊紙條黑白影像。上方兩行潦草的德文手寫字，右下方一個大寫的 J. 簽名；紙的正中間有一道從上到下的撕裂痕。右下角另有一行不同筆跡的小字，可以看出 d. 29. Oct. 1772。",
+   "caption": "耶路撒冷向克斯特納借手槍的便條：「為一趟即將啟程的旅行，可否懇請閣下借我手槍？　J.」右下角是另一人補寫的日期與時刻。小說第 213 頁維特寫給阿爾貝特的便條，「為一趟即將啟程的旅行」（zu einer vorhabenden Reise）幾個字原樣搬了過去。中間的撕痕原件就有；1854 年把這份報告編進書信集的 A. Kestner 說，便條被撕成了兩半。",
+   "credit": "卡爾・威廉・耶路撒冷手書，1772；影像翻拍自 Hans Wahl、Anton Kippenberg《Goethe und seine Welt》（Leipzig: Insel，1932）第 33 頁，經 Wikimedia Commons；原件藏威瑪歌德與席勒檔案館（據 Commons 檔案說明）",
+   "license": "Public domain",
+   "license_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:BilletDesJungenWertherJerusalemKestners.jpg",
+   "made": "1772 年 10 月 29 日"
+  },
+  {
+   "type": "p",
+   "text": "第二天耶路撒冷就死了。克斯特納寫了一份很詳細的報告，11 月 2 日署名，月底寄給在法蘭克福的歌德。歌德大約在隔年 1 月 20 日把它寄回去。歌德晚年在自傳《詩與真》裡寫，他收到這份「最精確、最詳盡的描述」，那一刻《維特》的計畫就有了，整件事「就像容器裡快要結冰的水，輕輕一震，立刻凍成堅冰」。他說這本書四個星期就寫完了。研究《維特》的學者 Appell 在 1882 年的書裡說，是 1774 年 2、3 月間寫的。"
+  },
+  {
+   "type": "p",
+   "text": "報告講下葬的那一段，我整段翻出來："
+  },
+  {
+   "type": "quote",
+   "original": "Gegen 12 Uhr starb er. Abends 3/4-11 Uhr ward er auf dem gewöhnlichen Kirchhof begraben, (ohne daß er seciret ist, weil man von dem Reichs-Marschall-Amte Eingriffe in die gesandtschaftlichen Rechte fürchtete) in der Stille mit 12 Laternen und einigen Begleitern; Barbiergesellen haben ihn getragen; das Kreutz ward voraus getragen; kein Geistlicher hat ihn begleitet.",
+   "text": "將近十二點，他死了。晚上十點三刻，他葬在一般的墓地（沒有解剖，因為怕帝國元帥府插手、侵犯使節的權利）；靜悄悄的，十二盞燈籠，幾個人跟著；理髮店的夥計們抬了他；十字架走在前頭；沒有一位神職人員陪他。",
+   "cite": "克斯特納〈Nachrichten über den Tod Jerusalems〉，韋茨拉爾，1772 年 11 月 2 日；據 A. Kestner 編《Goethe und Werther》（1854），本文自譯"
+  },
+  {
+   "type": "p",
+   "text": "你看這一段怎麼寫的。用分號一路串下去：幾點死、幾點埋、為什麼沒解剖、幾盞燈籠、誰抬的、十字架在前面，最後才是「kein Geistlicher hat ihn begleitet」。在報告裡，它是一長串清單的最後一項，開頭還是小寫的 k。到了小說，它把開頭改成大寫，其他一個字都沒改，自己成了一句，放在全書的最後。"
+  },
+  {
+   "type": "p",
+   "text": "這件事不是我一個人看出來的。Appell 早就寫過，報告裡有好幾處「逐字進了小說」，連那句「悶悶回響」的結尾，報告裡就已經有了。德國的大型人物傳記辭典 NDB 也說，歌德寫《維特》的結尾時，是緊貼著克斯特納這份報告寫的。"
+  },
+  {
+   "type": "h",
+   "text": "照抄得很緊，只動了幾個地方"
+  },
+  {
+   "type": "p",
+   "text": "我把報告和小說的最後幾頁一項一項對過，放在下面的表裡。大部分都是照抄。藍外套配黃背心，一樣。酒只喝了一杯，一樣。臨死前呼吸的樣子，幾乎逐字一樣。連書桌上攤開的那本書都一樣，是《艾米莉亞・迦洛蒂》。那是劇作家萊辛的悲劇，1772 年首演，Appell 說在當時還是一齣新戲。這齣戲的結局是女兒為了保住尊嚴，請父親把她刺死。"
+  },
+  {
+   "type": "table",
+   "title": "克斯特納的報告和小說的最後幾頁，逐項對照",
+   "head": [
+    "細節",
+    "克斯特納的報告（1772）",
+    "《維特》初版（1774）",
+    "差在哪裡"
+   ],
+   "rows": [
+    [
+     "借槍便條",
+     "Dürfte ich Ew. Wohlgeb. wohl zu einer vorhabenden Reise um ihre Pistolen gehorsamst ersuchen?",
+     "Wollten Sie mir wohl zu einer vorhabenden Reise ihre Pistolen leihen? Leben Sie recht wohl.（第 213 頁）",
+     "「為一趟即將啟程的旅行」原樣保留；拿掉「懇請閣下」的客套，多了一句「祝您一切安好」"
+    ],
+    [
+     "看見火藥一閃的人",
+     "der Franciskaner Pater Guardian（方濟會修院的院長神父）",
+     "Ein Nachbar（一個鄰居）（第 222 頁）",
+     "神父換成鄰居"
+    ],
+    [
+     "衣著",
+     "im blauen Rock mit gelber Weste",
+     "im blauen Frak mit gelber Weste（第 223 頁）",
+     "藍外套黃背心，只把外套換成燕尾外套"
+    ],
+    [
+     "呼吸",
+     "nur die Lunge war noch in Bewegung, und röchelte fürchterlich, bald schwach, bald stärker, man erwartete sein Ende",
+     "die Lunge röchelte noch fürchterlich bald schwach bald stärker, man erwartete sein Ende（第 223 頁）",
+     "幾乎逐字相同"
+    ],
+    [
+     "酒與書",
+     "Von dem Wein hatte er nur ein Glas getrunken. … Emilia Galotti lag auf einem Pult am Fenster aufgeschlagen",
+     "Von dem Weine hatte er nur ein Glas getrunken. Emilia Galotti lag auf dem Pulte aufgeschlagen.（第 223 頁）",
+     "拿掉「窗邊」，也拿掉旁邊那份哲學手稿"
+    ],
+    [
+     "死亡時刻",
+     "Gegen 12 Uhr starb er.",
+     "Um zwölfe Mittags starb er.（第 224 頁）",
+     "「將近十二點」寫成「中午十二點」"
+    ],
+    [
+     "下葬",
+     "Abends 3/4-11 Uhr … auf dem gewöhnlichen Kirchhof … mit 12 Laternen",
+     "Nachts gegen eilfe … an die Stätte …, die er sich erwählt hatte（第 224 頁）",
+     "十點三刻改成將近十一點；一般墓地改成他自己選的地方；十二盞燈籠沒有寫"
+    ],
+    [
+     "抬他的人",
+     "Barbiergesellen haben ihn getragen",
+     "Handwerker trugen ihn.（第 224 頁）",
+     "理髮店夥計改成工匠；完成式改成過去式"
+    ],
+    [
+     "十字架",
+     "das Kreutz ward voraus getragen",
+     "（沒有這一句）",
+     "刪掉"
+    ],
+    [
+     "最後一句",
+     "kein Geistlicher hat ihn begleitet.",
+     "Kein Geistlicher hat ihn begleitet.（第 224 頁）",
+     "一字不改；從分號串起的長句末尾，變成獨立的一句、全書最後一句"
+    ]
+   ],
+   "caption": "報告據 A. Kestner 編《Goethe und Werther》（1854）第 86–99 頁；小說據 1774 年初版。中文說明為本文整理。"
+  },
+  {
+   "type": "p",
+   "text": "抄得這麼緊，改掉的地方就特別顯眼。報告裡看見火藥一閃的人，是方濟會修院的院長神父，小說換成了「一個鄰居」。報告裡「十字架走在前頭」，小說整句刪掉。報告說他葬在一般的墓地，小說改成他自己選的地方。改完以後，下葬那一夜，神父、十字架、教會的墓地都不在場了，只留下最後一句「沒有一位神職人員陪他」。歌德是不是故意這樣安排，我沒看到研究者這樣講，這是我自己推出來的。",
+   "tag": "推論"
+  },
+  {
+   "type": "p",
+   "text": "這裡要替當時的教會說句公道話。研究近代早期德國自殺問題的學者 Lederer 寫過，從 533 年在奧爾良開的一次教會會議，到中世紀的教會法，教會一般不替自殺的人辦安魂彌撒和正式的葬禮；只有不能排除當事人精神失常的時候，才會給。所以沒有神職人員送葬，在當時是常規做法，不是韋茨拉爾特別刁難誰。報告和小說也都沒寫，這是誰決定的。"
+  },
+  {
+   "type": "p",
+   "text": "可是這句話落在耶路撒冷身上，又多一層重量。他的父親是有名的神學家。Appell 說，耶路撒冷是這位德高望重、本身就是神職人員的父親唯一的兒子，父親當時是沃爾芬比特爾宗教事務院的副院長，那是管當地教會事務的機關。Appell 轉引過韋茨拉爾新教教會的教會簿，上面只記了一行：死於致命槍傷，同日靜悄悄下葬。"
+  },
+  {
+   "type": "h",
+   "text": "維特自己先寫好了這一幕"
+  },
+  {
+   "type": "p",
+   "text": "在小說裡，這一句其實有人先說過，說的是維特自己。他死前寫給綠蒂的最後一封信在第 220 頁，裡面交代後事：他已經寫了張字條，求綠蒂的父親保護他的遺體；墓地後面朝田野的角落有兩棵椴樹，他想葬在那裡。接著他寫了這一段："
+  },
+  {
+   "type": "quote",
+   "original": "Ich will frommen Christen nicht zumuthen, ihren Körper neben einem armen Unglüklichen niederzulegen. Ach ich wollte, ihr begrübt mich am Wege, oder im einsamen Thale, daß Priester und Levite vor dem bezeichnenden Steine sich segnend vorüberging, und der Samariter eine Thräne weinte.",
+   "text": "我不想勉強虔誠的基督徒，把他們的身體放在一個可憐的不幸者旁邊。啊，我寧可你們把我葬在路邊，或是寂靜的山谷裡，讓祭司和利未人在作記號的那塊石頭前畫著十字走過去，讓那個撒馬利亞人掉一滴眼淚。",
+   "cite": "維特寫給綠蒂的最後一封信，《少年維特的煩惱》1774 年初版第 220 頁，本文自譯"
+  },
+  {
+   "type": "p",
+   "text": "祭司、利未人和撒馬利亞人，出自《聖經》路加福音第 10 章「好撒馬利亞人」的比喻。有人被強盜打個半死，丟在路上。和合本是這樣寫的：「偶然有一個祭司從這條路下來，看見他就從那邊過去了。」利未人也一樣走過去。「惟有一個撒馬利亞人行路來到那裡，看見他就動了慈心」，停下來救了他。原本的故事裡，祭司走過去是不對的。維特卻反過來用：他希望祭司和利未人走過他的墳，只要那個撒馬利亞人替他掉一滴眼淚。"
+  },
+  {
+   "type": "p",
+   "text": "然後翻過四頁，就是最後一段。維特想葬在自己選的地方，書上說他葬在「他自己選的地方」。維特說祭司會從旁邊走過去，書上說神職人員根本沒來。跟在遺體後面的，是綠蒂的父親和他的兒子們。那位編者在前一頁還說：「阿爾貝特有多震驚、綠蒂有多悲痛，請容我一個字也不說。」我讀到這裡才覺得那一句重：維特在信裡自己求來的結局，最後由一個不肯多講一個字的人，平平地交代完。這兩處的呼應書裡沒有明說，是我把它們連在一起的。",
+   "tag": "推論"
+  },
+  {
+   "type": "h",
+   "text": "當時的人受不了這個不說話的結尾"
+  },
+  {
+   "type": "p",
+   "text": "書一出來，對這個結尾最不滿的人之一，就是**萊辛**，寫《艾米莉亞・迦洛蒂》的那位劇作家，也是耶路撒冷的朋友。1774 年 10 月 26 日，他寫信給朋友埃申堡。他說，這麼熾熱的作品，要是不想造成的禍比福多，您不覺得它還得有「另一種結語」（eine andre Art Schlußrede）嗎？他要的是事後點幾句：維特怎麼會變成這樣，天生有類似傾向的年輕人又該怎麼防著自己。信的最後一句是：「所以，親愛的歌德，結尾再加一小章吧；越犬儒越好！」"
+  },
+  {
+   "type": "p",
+   "text": "這封信流傳最廣的版本，寫的是「再一段短短的冷靜結語」，那是 1794 年萊辛全集印的。Appell 說，原信後來在夏綠蒂・布芙的兒子手上，有人照原信抄了一份，抄本上萊辛寫的其實是「另一種結語」。同一封信裡，萊辛還說，如果耶路撒冷真是這種心態，「我幾乎要——瞧不起他了」。NDB 說，萊辛因為強烈反對《維特》，決定把耶路撒冷留下的哲學論文出版，還寫了一篇替他辯護的序。這本論文集 1776 年在布倫瑞克出版。"
+  },
+  {
+   "type": "p",
+   "text": "不滿的不只萊辛。萊比錫把這本書禁了，違者罰一百帝國塔勒。德文維基百科說，提出查禁申請的是萊比錫的神學院，時間是 1775 年 1 月 28 日。同一年出的第二版，兩部的書名頁各加了一首短詩，第二部那首的最後一句是「Sey ein Mann, und folge mir nicht nach.」意思是：做個男子漢，別跟著我走。"
+  },
+  {
+   "type": "p",
+   "text": "歌德自己在《詩與真》裡回頭講過這件事。他說，他把現實變成了詩，因此覺得輕鬆、明白了；他的朋友們卻反被弄糊塗了，以為必須把詩變回現實，照著這樣的小說演一遍，必要時自己開槍。"
+  },
+  {
+   "type": "h",
+   "text": "十三年後，這兩句一個字都沒動"
+  },
+  {
+   "type": "p",
+   "text": "1787 年，歌德大幅修訂了這本書，連書名都改了：Werthers 少了最後那個 s，變成 Werther。維特借槍的便條也動了，「ihre」改成大寫的「Ihre」，句尾的句號換成驚嘆號。可是全書最後兩句，字句一個都沒變，還是「Handwerker trugen ihn. Kein Geistlicher hat ihn begleitet.」"
+  },
+  {
+   "type": "p",
+   "text": "最後再回到初版那一頁。最後一句底下，緊接著一條橫線，然後是印刷廠的「勘誤」，列了十一條錯字，從第 9 頁到第 199 頁。Appell 說，1774 年這本書印了兩次，第一刷和第二刷的差別，就在第一刷最後一頁有這十一條勘誤。所以我對的這一本是第一刷。那張表裡沒有一條是第 224 頁的。"
+  },
+  {
+   "type": "detail",
+   "of": "hero",
+   "region": [
+    0.19,
+    0.455,
+    0.73,
+    0.3
+   ],
+   "position": "頁面下半，Druckfehler. 標題和底下十一行",
+   "caption": "「Druckfehler.」（勘誤）：從第 9 頁的 als 應作 all，到第 199 頁的 Hügel 應作 Hügeln，十一條。小說的最後一句底下，緊接著就是印刷廠的更正表。"
+  },
+  {
+   "type": "timeline",
+   "title": "從韋茨拉爾的一個夜晚到書的最後一頁",
+   "items": [
+    {
+     "when": "1772.5",
+     "label": "歌德到韋茨拉爾",
+     "note": "在帝國最高法院實習，到 9 月"
+    },
+    {
+     "when": "1772.9.11",
+     "label": "歌德離開韋茨拉爾",
+     "note": "回法蘭克福"
+    },
+    {
+     "when": "1772.10.29",
+     "label": "耶路撒冷寫便條借槍",
+     "note": "向克斯特納借手槍"
+    },
+    {
+     "when": "1772.10.30",
+     "label": "耶路撒冷死去，當晚下葬",
+     "note": "沒有神職人員送葬"
+    },
+    {
+     "when": "1772.11.2",
+     "label": "克斯特納的報告署名",
+     "note": "11 月寄給在法蘭克福的歌德"
+    },
+    {
+     "when": "1773.1",
+     "label": "歌德寄回報告",
+     "note": "約 1 月 20 日"
+    },
+    {
+     "when": "1774.2–3",
+     "label": "歌德寫《維特》",
+     "note": "自傳說四個星期寫完"
+    },
+    {
+     "when": "1774.9",
+     "label": "萊比錫書展匿名出版",
+     "note": "Weygand 書店，224 頁"
+    },
+    {
+     "when": "1774.10.26",
+     "label": "萊辛寫信要「另一種結語」",
+     "note": "致埃申堡"
+    },
+    {
+     "when": "1775 年",
+     "label": "萊比錫禁書；第二版加短詩",
+     "note": "違者罰一百帝國塔勒；詩的末句「別跟著我走」"
+    },
+    {
+     "when": "1776 年",
+     "label": "萊辛出版耶路撒冷的哲學論文",
+     "note": "布倫瑞克"
+    },
+    {
+     "when": "1787 年",
+     "label": "歌德修訂全書",
+     "note": "最後兩句沒有改"
+    }
+   ],
+   "caption": "據 A. Kestner 編《Goethe und Werther》（1854）導言與所收報告、NDB、Appell（1882）、德文維基百科整理。"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Die Leiden des jungen Werthers. Erster Theil / Zweyter Theil（1774 年初版第一刷）",
+   "publisher": "Leipzig: Weygand；巴伐利亞邦立圖書館藏本 Rar. 138，Internet Archive 00070246bsb 掃描，Wikimedia Commons PDF",
+   "date": "1774",
+   "url": "https://commons.wikimedia.org/wiki/File:Die_Leiden_des_jungen_Werthers_(IA_00070246bsb).pdf",
+   "note": "PDF 頁＝印刷頁＋4。讀了第 176 頁（PDF 180，編者致讀者開頭）、第 208–213 頁（PDF 212–217，借槍便條在第 213 頁）、第 220–224 頁（PDF 224–228，最後一封信、槍響、下葬、末頁勘誤十一條），逐字對過頁面影像"
+  },
+  {
+   "title": "Kestners Nachrichten über den Tod Jerusalems（收在 A. Kestner 編 Goethe und Werther. Briefe Goethe's, meistens aus seiner Jugendzeit, mit erläuternden Documenten）",
+   "publisher": "Stuttgart und Tübingen: J. G. Cotta，1854；Project Gutenberg #48919",
+   "date": "1854",
+   "url": "https://www.gutenberg.org/ebooks/48919",
+   "note": "Nr. 28，第 86–99 頁（報告全文，末署 Wetzlar d. 2. Nov. 1772）；目錄（便條日期 29. Oct. 1772）；導言（克斯特納生年與到韋茨拉爾、歌德 1772 年 9 月 11 日離開、借槍經過、便條「fast wörtlich im Werther copirt」、報告寄出與寄回時間）"
+  },
+  {
+   "title": "Die Leiden des jungen Werther — Band 2",
+   "publisher": "Project Gutenberg #2408（1787 年修訂版文本）",
+   "date": "2000-11-01",
+   "url": "https://www.gutenberg.org/ebooks/2408",
+   "note": "結尾兩句與借槍便條的修訂版字句"
+  },
+  {
+   "title": "Aus meinem Leben. Dichtung und Wahrheit, Dritter Teil, Dreizehntes Buch",
+   "publisher": "zeno.org",
+   "date": "",
+   "url": "https://www.zeno.org/Literatur/M/Goethe,+Johann+Wolfgang/Autobiographisches/Aus+meinem+Leben.+Dichtung+und+Wahrheit/Dritter+Teil/Dreizehntes+Buch",
+   "note": "「in diesem Augenblick war der Plan zu »Werthern« gefunden」、四週寫成、「die Wirklichkeit in Poesie verwandelt」三段；網站未註明頁面日期"
+  },
+  {
+   "title": "Werther und seine Zeit. Zur Goethe-Litteratur",
+   "publisher": "Johann Wilhelm Appell，Oldenburg: Schulze；Internet Archive（Getty Research Institute 藏本）",
+   "date": "1882",
+   "url": "https://archive.org/details/wertherundseinez00appe",
+   "note": "約第 3 頁（寫作與出版時間）、第 83 頁（耶路撒冷之死、父親）、第 88–89 頁（萊辛致埃申堡信）、第 92 頁（報告字句進入小說、致拉羅什信）、第 110 頁（萊比錫禁書）、第 234–235 頁（初版兩刷、第二版短詩）、書末註 21–22（第 254 頁：教會簿、萊辛信的兩種讀法）；據 archive.org 文字層，頁碼依文字層頁眉"
+  },
+  {
+   "title": "Jerusalem, Karl Wilhelm",
+   "publisher": "Adalbert Elschenbroich，Neue Deutsche Biographie 10 (1974), S. 416–418；同頁收 Jacob Minor，Allgemeine Deutsche Biographie 13 (1881), S. 783–785（deutsche-biographie.de）",
+   "date": "1974",
+   "url": "https://www.deutsche-biographie.de/pnd118776150.html",
+   "note": "生卒、使館秘書職務、與歌德只是偶遇、克斯特納報告與歌德「eng daran angeschlossen」、萊辛出版遺稿；ADB：父親是神學家、論文集 1776 年布倫瑞克出版"
+  },
+  {
+   "title": "Selbstmord im frühneuzeitlichen Deutschland: Klischee und Geschichte",
+   "publisher": "David Lederer，Psychotherapie 4. Jg. 1999, Bd. 4, Heft 2, S. 206–212（Maynooth University 典藏）",
+   "date": "1999",
+   "url": "https://mural.maynoothuniversity.ie/id/eprint/11487/1/DL_Selbstmord_1999.pdf",
+   "note": "第 208 頁：教會一般拒絕為自殺者辦安魂彌撒與正式葬禮，無法排除精神失常時仍可給予"
+  },
+  {
+   "title": "File:BilletDesJungenWertherJerusalemKestners.jpg",
+   "publisher": "Wikimedia Commons（翻拍自 Hans Wahl、Anton Kippenberg《Goethe und seine Welt》，Insel 1932，第 33 頁）",
+   "date": "",
+   "url": "https://commons.wikimedia.org/wiki/File:BilletDesJungenWertherJerusalemKestners.jpg",
+   "note": "檔案說明：便條原件存威瑪歌德與席勒檔案館，另有他人筆跡的日期與時刻"
+  },
+  {
+   "title": "Die Leiden des jungen Werthers",
+   "publisher": "德文維基百科",
+   "date": "",
+   "url": "https://de.wikipedia.org/wiki/Die_Leiden_des_jungen_Werthers",
+   "note": "歌德 1772 年 5–9 月在韋茨拉爾實習（註 3）、1774 年 9 月匿名出版、萊比錫神學院 1775 年 1 月 28 日申請查禁（註 32）、1787 年修訂與書名去掉屬格 s；查閱 2026-12-06"
+  },
+  {
+   "title": "Emilia Galotti",
+   "publisher": "英文維基百科",
+   "date": "",
+   "url": "https://en.wikipedia.org/wiki/Emilia_Galotti",
+   "note": "1772 年布倫瑞克首演（內文與資訊框日期不一，只用年份）、結局；查閱 2026-12-06"
+  },
+  {
+   "title": "Imperial Chamber Court",
+   "publisher": "英文維基百科",
+   "date": "",
+   "url": "https://en.wikipedia.org/wiki/Imperial_Chamber_Court",
+   "note": "神聖羅馬帝國兩個最高司法機構之一，設於韋茨拉爾直到 1806 年；查閱 2026-12-06"
+  },
+  {
+   "title": "路加福音 10:30–33（和合本）",
+   "publisher": "信望愛聖經工具 FHL",
+   "date": "",
+   "url": "https://bible.fhl.net/new/read.php?chineses=%E8%B7%AF&chap=10",
+   "note": "好撒馬利亞人的比喻，維特信中典故的出處"
+  }
+ ]
+}
