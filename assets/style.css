@@ -3985,12 +3985,11 @@ html.room-in, html.room-in body { overflow-x: clip; } /* both: with the root's o
 .pl-ovi > * { position: absolute; }
 .pl-back { z-index: 2; }
 /* the room's name under the picture (社長 11-30 點樣張「甲」): gold on the picture itself, no ground; a soft dark halo keeps it legible on the noon floor */
-/* 播放列開著時（一、3，社長在預覽站挑一種；06 複核判斷第 12 行）：甲 房名釘在圖上（圖的第 1456 列＝iPhone 沒開播放列時原本的位置），
-   播放列蓋到就蓋；乙 照舊貼宮殿下緣，播放列一開就淡出（html.dock-on 由 spotify.js 設）。html[data-pl-name="b"] 是乙，其餘是甲。 */
-.pl-name { position: absolute; left: 0; right: 0; top: calc(1456px * var(--k, .5)); z-index: 1; display: flex; flex-direction: column; align-items: center; pointer-events: none; will-change: opacity; }
+/* 播放列開著時（一、3；06 複核判斷第 12 行）：社長 12-05 在預覽站挑了乙——房名貼宮殿下緣，播放列一開就淡出（html.dock-on 由 spotify.js 設）。
+   沒選的甲（釘在圖上、播放列蓋到就蓋）已拿掉。 */
+.pl-name { position: absolute; left: 0; right: 0; bottom: 16px; z-index: 1; display: flex; flex-direction: column; align-items: center; pointer-events: none; will-change: opacity; transition: visibility 0s; }
 .pl-name:empty { display: none; }
-html[data-pl-name="b"] .pl-name { top: auto; bottom: 16px; transition: visibility 0s; }
-html[data-pl-name="b"].dock-on .pl-name { opacity: 0 !important; visibility: hidden; transition: visibility 0s .3s; }
+html.dock-on .pl-name { opacity: 0 !important; visibility: hidden; transition: visibility 0s .3s; }
 .pl-name b { font: 600 19px/1 var(--serif); letter-spacing: .55em; margin-right: -.55em; color: #F2D896; white-space: nowrap;
   text-shadow: 0 1px 1px rgba(38, 20, 6, .85), 0 0 6px rgba(30, 16, 4, .7), 0 0 16px rgba(30, 16, 4, .45); }
 .pl-name i { display: flex; align-items: center; gap: 9px; margin: 7px -.3em 0 0; font: normal 600 12px/1 "Cormorant SC", var(--latin); letter-spacing: .3em; color: #EBCF8A; white-space: nowrap;
