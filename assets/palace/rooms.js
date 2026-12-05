@@ -6,10 +6,12 @@ import * as musikzimmer from "../rooms/musikzimmer.js"; // 音樂廳（派工 03
 import * as vorzimmer from "../rooms/vorzimmer.js";
 import * as galerie from "../rooms/galerie.js"; // 長廊畫廊（派工 04）
 import * as kupferstich from "../rooms/kupferstich.js"; // 版畫室（派工 05）
+import * as muenzkabinett from "../rooms/muenzkabinett.js"; // 錢幣陳列室（派工 07）
 export const ROOMS = {
   bibliothek,
   musikzimmer,
   vorzimmer,
   galerie,
   kupferstich,
+  muenzkabinett,
 };

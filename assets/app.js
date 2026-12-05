@@ -516,6 +516,7 @@ function viewPrints() {
 // 紀念章 (#/medals, one of 收藏's corners; the owner, 2026-11-19): a month with every issue read through (medals.js).
 const medals = () => medalMonths(publishedIssues(), digestDone(), twNow().date);
 function viewMedals() {
+  if (efStation(location.hash)) { drawEnfilade(efStation(location.hash)); document.title = `紀念章｜${S.cfg.title}`; return; } // 宮殿穿堂 (派工 07): #/medals is the coin room's case (muenzkabinett.case) once it is built; the page as it was is #/medals/box
   const first = publishedIssues().map((i) => i.date).sort()[0] || twNow().date;
   main.innerHTML = scenePage("Medaillen", "紀念章", "#/saved", `<div class="sc-scene sc-desk medals-scene"><i class="sc-lamp"></i>${medalsHtml(medals(), first, twNow().date)}</div>`);
   wireBack();
@@ -2518,7 +2519,7 @@ function drawEnfilade(at) {
   const DRAWERS = [["stamps", "郵票冊", st, st ? "張" : "還沒有郵票"], ["marks", "劃線本", n, n ? "處劃線" : "還沒有劃線"], ["world", "你讀過的世界", w, w ? "國" : "還沒出發"],
     ["museum", "美術館", mul, mul ? "件" : "還沒有作品"], ["poems", "詩箋", pol, pol ? "張" : "還沒有詩箋"], ["prints", "版畫冊", prl, prl ? "張" : "還沒有版畫"], ["medals", "紀念章", mdl, mdl ? "枚" : "還沒有紀念章"],
     ["records", "唱片櫃", rc, rc ? "張" : "還沒有唱片"], ["shelf", "我的書架", bk, bk ? "冊" : "還沒有讀完的書"], ["list", "收進來的", sv, sv ? "篇" : "還沒有收藏的文章"]];
-  const d = { drawers: DRAWERS, books, reading, records: rcl, museum: mu, fresh: { museum: freshIn("museum", mu) }, seen: { museum: saw("museum", mu) }, bird: sonder(), at, enter: at === "vorzimmer.axis" && !efStation(cameFrom) };
+  const d = { drawers: DRAWERS, medals: { earned: medals(), first: publishedIssues().map((i) => i.date).sort()[0] || twNow().date }, books, reading, records: rcl, museum: mu, fresh: { museum: freshIn("museum", mu) }, seen: { museum: saw("museum", mu) }, bird: sonder(), at, enter: at === "vorzimmer.axis" && !efStation(cameFrom) };
   main.innerHTML = `<div class="sammlung"><h1 class="sc-sr">收藏</h1>${enfiladeHtml(d)}</div>`;
   wireBack();
   wireEnfilade(main.querySelector(".pl"), d);

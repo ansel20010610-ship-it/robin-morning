@@ -1,0 +1,24 @@
+/* 錢幣陳列室 Münzkabinett（宮殿穿堂, 派工 07）: the boxes of the years since the first and the medals earned (pieces cut from the
+   same camera, laid on the case's picture), the words on the brass, the dust sheet that slides off once, the tap on the case.
+   In picture pixels inside .pl-box (enfilade.js); only transform and opacity move. */
+.pl-muenzkabinett-case { left: 0; top: 0; width: 804px; height: 1748px; }
+.pl-muenzkabinett-box, .pl-muenzkabinett-m { position: absolute; overflow: hidden; }
+.pl-muenzkabinett-box > img { position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; max-width: none; -webkit-user-drag: none; }
+.pl-muenzkabinett-m > img { position: absolute; display: block; max-width: none; -webkit-user-drag: none; }
+/* the brass under the glass (400 × 64 mm): cut and filled with black wax, like the plates under the lintels */
+.pl-muenzkabinett-plate { left: 0; top: 0; width: 400px; height: 64px; transform-origin: 0 0; display: flex; align-items: center; justify-content: center; }
+.pl-muenzkabinett-plate b { display: block; line-height: 1; white-space: nowrap; font-style: normal;
+  font-family: "Cormorant SC", "Cormorant Garamond", Georgia, serif; font-weight: 700; letter-spacing: .1em; padding-left: .1em;
+  color: #2b2119; text-shadow: 0 .045em 0 rgba(255, 236, 190, calc(.42 * var(--l, 1))), 0 -.03em 0 rgba(40, 24, 8, .35); opacity: .92; }
+.pl-muenzkabinett-plate b i { font-style: normal; letter-spacing: 0; }
+.pl-muenzkabinett-plate b.pl-muenzkabinett-zh { font-family: "Noto Serif TC", "Songti TC", serif; font-weight: 600; letter-spacing: .14em; padding-left: .14em; }
+/* the dust sheet of the empty case, for the one turn it is slid off on: the cloth (moves) and the bits round it (fade) */
+.pl-muenzkabinett-drape { left: 0; top: 0; width: 804px; height: 1748px; }
+.pl-muenzkabinett-sheet, .pl-muenzkabinett-bare { position: absolute; }
+.pl-muenzkabinett-sheet { will-change: transform, opacity; }
+.pl-muenzkabinett-bare { will-change: opacity; }
+.pl-muenzkabinett-sheet > img, .pl-muenzkabinett-bare > img { position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; max-width: none; -webkit-user-drag: none; }
+/* the tap: over the palace's own (the back arrow keeps its own) */
+.pl-muenzkabinett-tap { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 804 / 1748; pointer-events: none; z-index: 1; }
+.pl-muenzkabinett-tap a { position: absolute; display: block; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.pl.moving .pl-muenzkabinett-tap a { pointer-events: none; }
