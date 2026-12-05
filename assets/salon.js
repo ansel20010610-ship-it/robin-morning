@@ -1161,9 +1161,9 @@ let door = null; // the page last entered from the room, for the way back: { k, 
 // where the browser has it, else a touch that starts at the left edge and is taken over by the browser).
 let swipeAt = 0, edgeAt = 0;
 addEventListener("popstate", (e) => { if (e.hasUAVisualTransition) swipeAt = performance.now(); });
-addEventListener("touchstart", (e) => { edgeAt = e.touches.length === 1 && e.touches[0].clientX < 20 ? performance.now() : 0; }, { passive: true, capture: true });
+addEventListener("touchstart", (e) => { swipeAt = 0; edgeAt = e.touches.length === 1 && e.touches[0].clientX < 20 ? performance.now() : 0; }, { passive: true, capture: true }); // (a new touch: the reader's own, not the browser's back)
 addEventListener("touchcancel", () => { if (edgeAt && performance.now() - edgeAt < 1500) swipeAt = performance.now(); }, { passive: true, capture: true });
-const swiped = () => performance.now() - swipeAt < 1500;
+export const swiped = () => performance.now() - swipeAt < 1500; // (also enfilade.js: the palace drawn at once then, not walked)
 
 // ——— 新藏品入館 (the owner's pick of the samples, 2026-11-25) ———
 // Opened from its corner (or any other way), a page whose corner held a piece not yet seen there (app.js keeps what each

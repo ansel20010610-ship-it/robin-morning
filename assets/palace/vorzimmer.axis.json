@@ -5962,5 +5962,13 @@
    "route": "#/saved/list",
    "label": "收進來的"
   }
- ]
+ ],
+ "depth": {
+  "file": "vorzimmer.axis/depth.716aed7d.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 2.404296875
+ }
 }

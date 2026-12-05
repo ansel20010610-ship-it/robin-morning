@@ -1,0 +1,104 @@
+{
+ "id": "turn.bibliothek.shelf.45",
+ "variant_of": null,
+ "variant": null,
+ "when": null,
+ "room": "bibliothek",
+ "kind": "walk",
+ "route": null,
+ "res": [
+  804,
+  1748
+ ],
+ "f_px": 1003.2,
+ "vp": [
+  402.0,
+  1080.0
+ ],
+ "camera": {
+  "loc": [
+   0.184,
+   11.766,
+   1.6
+  ],
+  "yaw": 45.0
+ },
+ "alpha": false,
+ "slots": {
+  "noon": "turn.bibliothek.shelf.45/noon.1556f2c8.webp"
+ },
+ "bytes": {
+  "noon": {
+   "bytes": 127248,
+   "quality": 86
+  }
+ },
+ "masks": null,
+ "anchors": [
+  {
+   "id": "bibliothek.face",
+   "kind": "item",
+   "quad": [
+    [
+     -11.01,
+     1092.46
+    ],
+    [
+     54.58,
+     1091.88
+    ],
+    [
+     62.97,
+     1185.35
+    ],
+    [
+     -3.09,
+     1190.54
+    ]
+   ],
+   "depth_m": 3.112,
+   "visible": 1.0,
+   "on_screen": 0.778,
+   "route": null,
+   "label": "正在讀的書",
+   "world": [
+    [
+     -2.8682427406311035,
+     13.038000106811523,
+     1.5620286464691162
+    ],
+    [
+     -2.8682427406311035,
+     13.248000144958496,
+     1.5620286464691162
+    ],
+    [
+     -2.811000108718872,
+     13.248000144958496,
+     1.267540454864502
+    ],
+    [
+     -2.811000108718872,
+     13.038000106811523,
+     1.267540454864502
+    ]
+   ],
+   "light": {
+    "noon": [
+     63,
+     40,
+     35
+    ]
+   }
+  }
+ ],
+ "hotspots": [],
+ "depth": {
+  "file": "turn.bibliothek.shelf.45/depth.690ffe3d.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 1.685546875
+ }
+}

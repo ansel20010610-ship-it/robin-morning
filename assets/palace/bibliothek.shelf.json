@@ -418,5 +418,13 @@
    }
   }
  ],
- "hotspots": []
+ "hotspots": [],
+ "depth": {
+  "file": "bibliothek.shelf/depth.dca66950.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 1.71484375
+ }
 }

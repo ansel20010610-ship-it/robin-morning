@@ -4,22 +4,33 @@
 // per station (where the camera stands) and per hour (seven: sunrise … night, the key frames of salon.js lightAt):
 // the page shows the two around the minute, one faded over the other. What changes (the counts on the brass, the
 // candles lit on the wreath, the doorways to tap) is DOM laid on the picture by four corners rendered with it
-// (matrix3d). Walking from one doorway to the next is the picture itself, drawn three times by depth (the room,
-// its near part, the rooms beyond) and each enlarged as the camera's step enlarges it, the next station's picture
-// showing through the doorway: only transform and opacity move, on four canvases made before the step is taken.
+// (matrix3d). Walking from one doorway to the next, and turning from a threshold to a room's wall, is the camera itself
+// moving: every pixel of the nearest pictures carried by its own depth onto the camera where it stands (palace/walkgl.js,
+// one WebGL2 canvas; see 「moves by depth」 below). Without WebGL2 (or ?nogl=1) the step is the picture drawn three times
+// by depth and enlarged, the turn a slide: only transform and opacity move, on canvases made before the move is taken.
 // The data is assets/palace/suite.js (written by 共同底子/blender/post/suite.py, never by hand).
 import { esc, twNow, ROBIN_PATHS } from "./util.js";
-import { lightAt } from "./salon.js";
+import { lightAt, swiped } from "./salon.js";
 import { sunTimes } from "./wetter.js";
 import { advent } from "./feasts.js";
 import { calm } from "./motion.js";
 import * as P from "./palace/suite.js";
 import { ROOMS } from "./palace/rooms.js"; // each room's own DOM on its pictures (assets/rooms/<key>.js), listed by the integration
+import { glReady, glView, glHas, glKeep, glStats, glDraw, glWarm, glAlive, glFree, depthOf, qAt } from "./palace/walkgl.js"; // moves by depth (WebGL2): the camera itself walks and turns
 
 const W = P.RES[0], H = P.RES[1], DIR = "assets/palace/";
 const f = (n) => (Math.round(n * 100) / 100).toString();
+// A threshold's own address (the owner, 11-30: 「我要走進房間 我滑再轉頭」; the address is 編輯部自訂): walking on into a room
+// stops at its threshold, #/saved/<room>, looking on; the antechamber's stays #/saved, a room's pages keep theirs (#/shelf).
+// Made here, from suite.js's ORDER, and nowhere else.
+const ROUTES = { ...P.ROUTES };
+P.ORDER.forEach((id, i) => { if (i) ROUTES[`#/saved/${P.ST[id].room}`] = id; });
+const ADDR = Object.fromEntries(Object.entries(ROUTES).map(([r, id]) => [id, r])); // a station's address (a threshold's own the last made)
 // the page at an address, if it is a station of the palace: the station's id, else null
-export const station = (h) => P.ROUTES[String(h || "").replace(/\/+$/, "")] || null;
+export const station = (h) => ROUTES[String(h || "").replace(/\/+$/, "")] || null;
+// Each history entry, as it is made, keeps the address it was made from (before app.js's route() stamps it: this module is
+// evaluated first): a step back within the palace is the browser's own back when the entry before is where it goes back to
+if (typeof addEventListener === "function") addEventListener("hashchange", (e) => { if (history.state == null) { try { history.replaceState({ efPrev: new URL(e.oldURL).hash || "#/" }, ""); } catch { /* ignore */ } } });
 // which drawer of 收藏 (app.js DRAWERS) a room's brass counts
 const DRAWER = { bibliothek: "shelf", musikzimmer: "records", galerie: "museum", kupferstich: "prints", schreibkabinett: "poems",
   muenzkabinett: "medals", kartenzimmer: "world" };
@@ -47,7 +58,7 @@ function slotsOf(id) {
   for (const v of S.variants || []) if (v.when === "empty" ? EMPTY.has(S.room) : v.when && v.when.includes("..") && inDays(v.when, md)) return v.slots;
   return S.slots;
 }
-const src = (id, k) => DIR + slotsOf(id)[k];
+const src = (id, k) => { const s = slotsOf(id); return DIR + (s[k] || s.noon || Object.values(s)[0]); }; // a station rendered at fewer hours: its noon
 
 // ——— DOM on the picture: a w×h box carried onto four corners (tl, tr, br, bl, picture pixels) ———
 function quadMatrix(w, h, q) {
@@ -81,23 +92,29 @@ function overlays(id, d, mix) {
     const t = countLine(p.room, by), [x0, , x1] = bbox(p.quad);
     if (!t || x1 - x0 < 80) continue; // too far to be read: the brass as it was rendered
     const w = Math.round(p.size[0] * 1000), h = Math.round(p.size[1] * 1000), fs = Math.min(86, (w * 0.8) / Math.max(2.2, [...t].length * 0.92));
-    s += `<div class="pl-plaque" style="width:${w}px;height:${h}px;font-size:${f(fs)}px;--l:${f(lit(p, mix))};transform:${quadMatrix(w, h, p.quad)}"><span>${esc(t)}</span></div>`;
+    s += `<div class="pl-plaque" data-pid="${esc(p.id)}"${p.d ? ` data-d="${p.d}"` : ""} style="width:${w}px;height:${h}px;font-size:${f(fs)}px;--l:${f(lit(p, mix))};transform:${quadMatrix(w, h, p.quad)}"><span>${esc(t)}</span></div>`;
   }
   const n = candles(twNow().date);
   (S.flames || []).slice(0, n).forEach((fl, i) => {
     const [x0, y0, x1, y1] = bbox(fl.quad), cx = (x0 + x1) / 2, sz = Math.max(4, (y1 - y0));
-    s += `<i class="pl-flame" style="left:${f(cx)}px;top:${f(y1)}px;--s:${f(sz / 40)};--d:${f(i * 0.37)}s"><i></i></i>`;
+    s += `<i class="pl-flame"${fl.d ? ` data-d="${fl.d}"` : ""} style="left:${f(cx)}px;top:${f(y1)}px;--s:${f(sz / 40)};--d:${f(i * 0.37)}s"><i></i></i>`;
   });
   const R = ROOMS[S.room];
   if (R?.overlay) s += R.overlay(id, d, { mix, quadMatrix, bbox, lit, W, H, st: S });
   if (d.bird && S.bird) s += `<svg class="pl-robin" viewBox="6 16 54 38" style="left:${f(S.bird[0])}px;top:${f(S.bird[1])}px;width:${f(S.bird[2])}px" aria-hidden="true">${ROBIN_PATHS.replace(/class="e-robin"/g, 'fill="#c0562a"').replace(/class="e-(wing|legs)"/g, 'fill="none" stroke="#2a1a10"').replace(/class="e-[a-z]+"/g, 'fill="#2a1a10"')}</svg>`;
   return s;
 }
+// a doorway leads to the next room's threshold once that is built (else, as before, opens that room's page as it is)
+const isDoor = (h) => /^door\d+\.opening$/.test(h.id);
+function doorTo(h) { const id = station(h.route), ax = id && axisOf(id); return isDoor(h) && ax && P.ORDER.includes(ax) ? ADDR[ax] : h.route; }
+// where a step back goes: from a room's page its threshold, from a threshold the one before (none from the antechamber)
+const backOf = (id) => (P.ST[id]?.kind === "page" ? P.ST[id].axis : P.ORDER[P.ORDER.indexOf(id) - 1] || null);
+function backLink(el, id) { const b = backOf(id); el.hidden = !b; el.href = ADDR[b] || "#/saved"; el.setAttribute("aria-label", `退回${P.NAMES?.[P.ST[b]?.room]?.[0] || "前廳"}`); }
 function hotspots(id, d) {
   const S = P.ST[id];
   return (S.hot || []).map((h) => {
-    const [x0, y0, x1, y1] = bbox(h.quad), built = station(h.route);
-    return `<a class="pl-door" href="${esc(h.route)}" style="left:${f((x0 / W) * 100)}%;top:${f((y0 / H) * 100)}%;width:${f(((x1 - x0) / W) * 100)}%;height:${f(((y1 - y0) / H) * 100)}%" aria-label="${built ? "走進" : "打開"}${esc(h.label || "")}"></a>`;
+    const [x0, y0, x1, y1] = bbox(h.quad), to = doorTo(h), built = station(to);
+    return `<a class="pl-door" href="${esc(to)}" style="left:${f((x0 / W) * 100)}%;top:${f((y0 / H) * 100)}%;width:${f(((x1 - x0) / W) * 100)}%;height:${f(((y1 - y0) / H) * 100)}%" aria-label="${built ? "走進" : "打開"}${esc(h.label || "")}"></a>`;
   }).join("");
 }
 function stationHtml(id, d, mix) {
@@ -108,12 +125,12 @@ function stationHtml(id, d, mix) {
 const emptyRooms = (d) => new Set(Object.entries(DRAWER).filter(([, k]) => d.drawers.some(([dk, , n]) => dk === k && !n)).map(([room]) => room));
 export function enfiladeHtml(d) {
   EMPTY = emptyRooms(d);
-  const mix = nowMix(), first = d.at === P.ORDER[0];
+  const mix = nowMix(), b = backOf(d.at);
   return `<div class="pl" data-at="${d.at}" aria-label="收藏：宮殿穿堂">
     <i class="pl-sky" aria-hidden="true"></i>
     <div class="pl-box">${stationHtml(d.at, d, mix)}</div>
     <div class="pl-hot">${hotspots(d.at, d)}</div>
-    <a class="sc-back pl-back"${first ? " hidden" : ""} data-back href="#/saved" aria-label="退回前廳"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <a class="sc-back pl-back"${b ? "" : " hidden"} href="${esc(ADDR[b] || "#/saved")}" aria-label="退回${esc(P.NAMES?.[P.ST[b]?.room]?.[0] || "前廳")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
     <div class="pl-name" data-room="${esc(P.ST[d.at]?.room || "")}"${NAME_OFF.has(d.at) ? ' style="opacity:0"' : ""} aria-live="polite">${nameHtml(P.ST[d.at]?.room)}</div>
   </div>`;
 }
@@ -166,7 +183,8 @@ function image(url) {
   let p = IMG.get(url);
   if (!p) {
     const im = new Image(); im.decoding = "async"; im.src = url;
-    p = (im.decode ? im.decode() : new Promise((r) => { im.onload = r; })).then(() => im, () => im);
+    // (not loaded — offline a moment, a picture not yet kept: not kept broken, it is asked for again the next time it is wanted)
+    p = (im.decode ? im.decode() : new Promise((r) => { im.onload = r; })).then(() => im, () => { if (!im.naturalWidth && IMG.get(url) === p) IMG.delete(url); return im; });
     IMG.set(url, p);
     if (IMG.size > 40) IMG.delete(IMG.keys().next().value);
   }
@@ -176,27 +194,52 @@ const mixImages = (id, mix) => Promise.all([image(src(id, mix.a)), image(src(id,
 
 // the hour's light: the two pictures and the fade between them; the sky behind the panes (salon.js lightAt's sky)
 function paint() {
-  if (!mounted() || live.moving) return;
+  if (!mounted() || live.moving || live.busy) return;
   const mix = nowMix(), st = live.box.querySelector(".pl-st"), [ia, ib] = st.querySelectorAll(".pl-im"), id = live.at;
   const { rise, set } = sunTimes(), L = lightAt(minutes(), rise, set);
   live.root.querySelector(".pl-sky").style.background = `linear-gradient(${L.sky.map((c, i) => `rgb(${c.map(Math.round).join(",")}) ${i * 33}%`).join(",")})`;
   const same = live.mix && live.mix.a === mix.a && live.mix.b === mix.b;
   live.mix = mix;
   if (same) { ib.style.opacity = f(mix.t); return; }
-  mixImages(id, mix).then(() => { if (!mounted() || live.at !== id || live.moving) return; ia.src = src(id, mix.a); ib.src = src(id, mix.b); ib.style.opacity = f(mix.t); });
+  mixImages(id, mix).then(() => { if (!mounted() || live.at !== id || live.moving || live.busy) return; ia.src = src(id, mix.a); ib.src = src(id, mix.b); ib.style.opacity = f(mix.t); });
 }
 
 // ——— the step from one doorway to the next ———
 // One station's picture drawn into three canvases — whole, the room (masks.room), its near part (masks.near) — and
 // the next station's whole; each scaled about the vanishing point by d / (d − m) for its depth d as the camera
 // steps m metres on: the near part fastest, the room, the rooms seen through the doorway, the next picture exact.
-function canvasOf(imgs, mix, mask) {
+function canvasOf(imgs, mix, mask, tone = null) {
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const x = c.getContext("2d");
   x.drawImage(imgs[0], 0, 0, W, H);
   if (mix.t > 0.003) { x.globalAlpha = mix.t; x.drawImage(imgs[1], 0, 0, W, H); x.globalAlpha = 1; }
+  if (tone) toned(x, tone);
   if (mask) { x.globalCompositeOperation = "destination-in"; x.drawImage(mask, 0, 0, W, H); }
   return c;
+}
+// The dark theme dims every picture (style.css: img { filter: brightness(.93) contrast(1.02) }); a move is drawn on canvases,
+// which it does not reach, so each move's first frame came out a little brighter than the station it left and its last
+// brighter than the one it reached. toneNow: that filter as k·x + o, read off the station's own img as a move begins (so the
+// numbers stay in style.css alone), null when the pictures are not dimmed. walkgl.js draws with it; a canvas drawn as before
+// has it put in once, as it is made (toned), never as a filter on the canvas (redone every frame).
+function toneNow() {
+  const im = live?.root?.querySelector(".pl-st .pl-im");
+  if (!im) return live?.tone ?? null;
+  let k = 1, o = 0;
+  for (const [, fn, v, pc] of String(getComputedStyle(im).filter || "").matchAll(/(brightness|contrast)\(\s*([-\d.e]+)(%?)\s*\)/g)) {
+    const a = Number(v) / (pc ? 100 : 1);
+    if (!Number.isFinite(a)) continue;
+    if (fn === "brightness") { k *= a; o *= a; } else { k *= a; o = a * o + 0.5 * (1 - a); }
+  }
+  const t = Math.abs(k - 1) < 1e-4 && Math.abs(o) < 1e-4 ? null : [k, o];
+  if (live) live.tone = t;
+  return t;
+}
+function toned(x, [k, o]) {
+  const d = x.getImageData(0, 0, x.canvas.width, x.canvas.height), a = d.data, lut = new Uint8ClampedArray(256);
+  for (let v = 0; v < 256; v++) lut[v] = k * v + o * 255;
+  for (let i = 0; i < a.length; i += 4) { a[i] = lut[a[i]]; a[i + 1] = lut[a[i + 1]]; a[i + 2] = lut[a[i + 2]]; }
+  x.putImageData(d, 0, 0);
 }
 // the rooms beyond a picture's own room: every pixel its room mask does not wholly hold, opaque — so where the room's
 // soft edge lets them through, the layer under them never shows (a seam round the far doorway as a step began)
@@ -223,10 +266,11 @@ function feather(c, px) {
   const x = c.getContext("2d"); x.globalCompositeOperation = "destination-in"; x.drawImage(m, 0, 0); x.globalCompositeOperation = "source-over";
   return c;
 }
-function softOf(imgs, mix) { // a twelfth the size: only the colours and the light are left, as at the edge of the eye when walking
+function softOf(imgs, mix, tone = null) { // a twelfth the size: only the colours and the light are left, as at the edge of the eye when walking
   const c = document.createElement("canvas"); c.width = W / 12; c.height = H / 12;
   const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(imgs[0], 0, 0, c.width, c.height);
-  if (mix.t > 0.003) { x.globalAlpha = mix.t; x.drawImage(imgs[1], 0, 0, c.width, c.height); }
+  if (mix.t > 0.003) { x.globalAlpha = mix.t; x.drawImage(imgs[1], 0, 0, c.width, c.height); x.globalAlpha = 1; }
+  if (tone) toned(x, tone);
   return c;
 }
 // the next station's wide-angle picture (共同底子/blender/render_wide.py: the same place, the lens widened by k, the
@@ -237,21 +281,25 @@ function wideOf(id) {
   const v = (P.ST[id]?.variants || []).find((x) => /^wide:/.test(x.when || ""));
   return v ? { k: Number(v.when.slice(5)) || 1, slots: v.slots } : null;
 }
+// (when the move cannot be drawn by depth: no WebGL2, ?nogl=1, a variant shown, the pictures at different hours — see glRun)
 async function rig(A, B, mix) {
-  const key = `${A}>${B}>${mix.a}${mix.b}${mix.t.toFixed(2)}`;
+  const tone = toneNow(), key = `${A}>${B}>${mix.a}${mix.b}${mix.t.toFixed(2)}>${tone ? tone.map((v) => v.toFixed(4)).join() : ""}`;
   if (live.rigs.has(key)) return live.rigs.get(key);
+  const keep = (r) => {
+    live.rigs.set(key, r);
+    if (live.rigs.size > 4) live.rigs.delete(live.rigs.keys().next().value);
+    return r;
+  };
   const SA = P.ST[A], SB = P.ST[B], wide = wideOf(B);
   const [ia, ib, mr, mn, iw, mbr] = await Promise.all([mixImages(A, mix), mixImages(B, mix), image(DIR + SA.masks.room), image(DIR + SA.masks.near),
-    wide ? Promise.all([image(DIR + wide.slots[mix.a]), image(DIR + wide.slots[mix.b])]) : null, SB.masks?.room ? image(DIR + SB.masks.room) : null]);
+    wide ? Promise.all([image(DIR + (wide.slots[mix.a] || wide.slots.noon)), image(DIR + (wide.slots[mix.b] || wide.slots.noon))]) : null, SB.masks?.room ? image(DIR + SB.masks.room) : null]);
   // the next picture in two depths when it has its room mask (the owner, 2026-11-30: 「退出的時候遠景會閃」): its room, scaled for its
   // far wall, and the rooms beyond its doorway, scaled for the wall after — one scale for both left the far rooms too small
   // early in the step and the picture behind them too large, two copies of the far doorways crossing as they faded
-  const r = { c2: canvasOf(ia, mix), c1: canvasOf(ia, mix, mr), c0: canvasOf(ia, mix, mn), cB: iw ? canvasOf(ib, mix, mbr) : feather(canvasOf(ib, mix, mbr), 64), cF: mbr ? canvasOf(ib, mix, farOf(mbr)) : null, // with the wide picture under it the next one needs no soft edge
-    cW: iw ? canvasOf(iw, mix) : softOf(ib, mix),
+  const r = { c2: canvasOf(ia, mix, null, tone), c1: canvasOf(ia, mix, mr, tone), c0: canvasOf(ia, mix, mn, tone), cB: iw ? canvasOf(ib, mix, mbr, tone) : feather(canvasOf(ib, mix, mbr, tone), 64), cF: mbr ? canvasOf(ib, mix, farOf(mbr), tone) : null, // with the wide picture under it the next one needs no soft edge
+    cW: iw ? canvasOf(iw, mix, null, tone) : softOf(ib, mix, tone),
     wide: iw ? wide.k : 0, move: SB.loc[1] - SA.loc[1], dW: SA.masks.d_wall, dN: SA.masks.d_next, dB: SB.masks.d_wall, dBn: mbr ? SB.masks.d_next : 0, z0: SA.masks.d_near * 0.85, vp: SA.vp };
-  live.rigs.set(key, r);
-  if (live.rigs.size > 4) live.rigs.delete(live.rigs.keys().next().value);
-  return r;
+  return keep(r);
 }
 const smooth = (t) => t * t * (3 - 2 * t), clamp = (x) => Math.max(0, Math.min(1, x));
 function frame(r, layers, p) {
@@ -278,10 +326,12 @@ function ovOf(id, mix) {
   const o = document.createElement("div"); o.className = "pl-ov"; o.innerHTML = overlays(id, live.data, mix);
   return o;
 }
-// `last`: the move that arrives draws the station; one that another move follows leaves its last frame (live.carry) for it
-async function step(A, B, fw, ms, ease, last = true) {
-  const mix = live.mix || nowMix(), r = await rig(A, B, mix);
-  if (!mounted()) return;
+// `last`: the move that arrives draws the station; one that another move follows leaves its last frame (live.carry) for it;
+// `first`: called as its first frame is drawn (the room's name keeps time with the picture)
+const still = (me) => mounted() && live === me; // the palace this move began in is still the one on screen (not drawn again)
+async function step(A, B, fw, ms, ease, last = true, first = null) {
+  const me = live, mix = live.mix || nowMix(), r = await rig(A, B, mix);
+  if (!still(me)) return;
   const wrap = document.createElement("div"); wrap.className = "pl-walk";
   wrap.style.cssText = `--vx:${f(r.vp[0])}px;--vy:${f(r.vp[1])}px`;
   const layers = [r.c0, r.c1, r.c2, r.cB, r.cW, r.cF];
@@ -295,7 +345,7 @@ async function step(A, B, fw, ms, ease, last = true) {
     oB.style.transform = `scale(${sB.toFixed(5)})`; oB.style.opacity = clamp((p - 0.88) / 0.12).toFixed(3);
   };
   frame(r, layers, fw ? 0 : 1); ovs(fw ? 0 : 1);
-  live.box.append(wrap);
+  live.box.append(wrap); first?.(ms);
   live.carry?.remove(); live.carry = null;
   const old = live.box.querySelector(".pl-st");
   old.style.visibility = "hidden";
@@ -309,7 +359,7 @@ async function step(A, B, fw, ms, ease, last = true) {
     };
     live.moving = requestAnimationFrame(tick);
   });
-  if (!mounted()) return;
+  if (!still(me)) return;
   if (!last) { live.carry = wrap; return; } // the next move takes over from this frame: no station drawn between (its plaques' words came and went)
   const to = fw ? B : A;
   old.remove();
@@ -324,13 +374,13 @@ async function step(A, B, fw, ms, ease, last = true) {
 
 // A turn within a room, from its threshold to a page station (or back): the room swings past — the one picture slides
 // away the way the eyes turn and fades, the other comes in from the other side. `yaw` from the stations (+90 = left).
-async function turn(A, B, ms, last = true) {
-  const mix = live.mix || nowMix(), [ia, ib] = await Promise.all([mixImages(A, mix), mixImages(B, mix)]);
-  if (!mounted()) return;
-  const cA = canvasOf(ia, mix), cB = canvasOf(ib, mix), dy = (P.ST[B].yaw || 0) - (P.ST[A].yaw || 0), sg = dy === 0 ? 1 : Math.sign(dy);
+async function turn(A, B, ms, last = true, first = null) {
+  const me = live, mix = live.mix || nowMix(), [ia, ib] = await Promise.all([mixImages(A, mix), mixImages(B, mix)]);
+  if (!still(me)) return;
+  const tone = toneNow(), cA = canvasOf(ia, mix, null, tone), cB = canvasOf(ib, mix, null, tone), dy = (P.ST[B].yaw || 0) - (P.ST[A].yaw || 0), sg = dy === 0 ? 1 : Math.sign(dy);
   const wrap = document.createElement("div"); wrap.className = "pl-walk pl-turn";
   const oA = ovOf(A, mix), oB = ovOf(B, mix); oB.style.opacity = "0";
-  wrap.append(cB, oB, cA, oA); live.box.append(wrap);
+  wrap.append(cB, oB, cA, oA); live.box.append(wrap); first?.(ms);
   live.carry?.remove(); live.carry = null;
   const old = live.box.querySelector(".pl-st"); old.style.visibility = "hidden";
   await new Promise((done) => {
@@ -343,7 +393,7 @@ async function turn(A, B, ms, last = true) {
     };
     live.moving = requestAnimationFrame(tick);
   });
-  if (!mounted()) return;
+  if (!still(me)) return;
   if (!last) { live.carry = wrap; return; }
   old.outerHTML = stationHtml(B, live.data, mix);
   await Promise.all([...live.box.querySelectorAll(".pl-st img")].map((i) => (i.decode ? i.decode().catch(() => {}) : 0)));
@@ -351,43 +401,389 @@ async function turn(A, B, ms, last = true) {
 }
 const axisOf = (id) => (P.ST[id]?.kind === "page" ? P.ST[id].axis : id);
 
+// ——— moves by depth (palace/walkgl.js): the camera itself walks on and turns (the owner, 2026-11-30: 「我要彷彿真的在走」
+// 「轉身我也想要彷彿是真的轉身」) ———
+// Every station's picture has its depth (a ray per 2×2 pixels), and so do a few pictures rendered on the way (kind "walk" in
+// suite.js: a step's look from part-way, a turn's looks at 22.5°, 45°, 67.5°). Each frame the camera is where the move has it
+// then (place and yaw), and the two or three pictures nearest that pose are carried pixel by pixel onto it by their depths.
+// Its first frame is the station it leaves and its last the station it reaches, as they are. The DOM laid on a station's
+// picture (the brass's words, the candles, a room's own) is carried with it, each thing by its own depth (a plane's homography).
+// A turn: walking on into the room while turning to the wall, the walk easing off first and the turn settling last (轉身路徑
+// below). A step that meets a turn does not stop at the threshold: it ends at speed and the turn takes that speed on.
+const F_PX = 1003.2; // the lens in picture pixels (共同底子/blender/palace/camera.py F_PX); every station shares it
+const VP = P.ST[P.ORDER[0]]?.vp || [W / 2, H * 0.618];
+const TURN_MS = 1400;
+const GL_WAIT = 300; // ms a swipe waits for a move's pictures to be on the GPU (else that move is drawn as before)
+const rad = (d) => (d * Math.PI) / 180;
+const ss5 = (x) => { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); };
+// an ease from slope m0 to slope m1 (cubic Hermite; the steps' own eases are its cases: both 0,0 · in 0,2 · out 2,0 · none 1,1)
+const herm3 = (a, m0, m1) => (a * a * a - 2 * a * a + a) * m0 + (3 * a * a - 2 * a * a * a) + (a * a * a - a * a) * m1;
+const herm5 = (a, m0) => clamp(m0 * (a - 6 * a ** 3 + 8 * a ** 4 - 3 * a ** 5) + ss5(a)); // from slope m0 to rest, no jolt
+const poseOf = (S) => [S.loc[0], S.loc[1], S.yaw || 0];
+const pick = (slots, k) => (slots[k] ? k : slots.noon ? "noon" : Object.keys(slots)[0]);
+// the picture a station shows at this hour, as one key: its slot (a station with noon only shows noon all day), or two and the fade
+const pairOf = (slots, mix) => { const a = pick(slots, mix.a), b = mix.t > 0.003 ? pick(slots, mix.b) : a; return a === b ? a : `${a}/${b}/${mix.t.toFixed(2)}`; };
+const PROBE = (() => { try { const q = new URLSearchParams(location.search); return { dbg: Number(q.get("dbg")) || 0, only: q.get("only") || "" }; } catch { return { dbg: 0, only: "" }; } })();
+
+// a picture that can be carried by its depth: a station's own (not a variant: those have no depth), or its wide one
+function srcOf(id, wide) {
+  const S = P.ST[id];
+  if (!S) return null;
+  if (wide) {
+    const v = (S.variants || []).find((x) => /^wide:/.test(x.when || ""));
+    return v?.depth ? { key: id + "~wide", slots: v.slots, depth: v.depth, pose: poseOf(S), k: Number(v.when.slice(5)) || 1, opaque: !S.alpha } : null;
+  }
+  if (!S.depth || slotsOf(id) !== S.slots) return null;
+  return { key: id, slots: S.slots, depth: S.depth, pose: poseOf(S), k: 1, opaque: !S.alpha };
+}
+// on the GPU, one a frame (the pictures drawn into a canvas at the hour, then uploaded): while nothing moves
+let UPQ = Promise.resolve();
+async function glViewOf(s, mix) {
+  const key = `${s.key}|${pairOf(s.slots, mix)}`;
+  if (glHas(key)) return glView(key, {});
+  const [imgs, q] = await Promise.all([Promise.all([image(DIR + s.slots[pick(s.slots, mix.a)]), image(DIR + s.slots[pick(s.slots, mix.b)])]), depthOf(DIR + s.depth.file)]);
+  // (not once 收藏 is left: what was queued then would stay on the GPU after it was let go)
+  const up = UPQ.then(() => new Promise((r) => requestAnimationFrame(() => r()))).then(() => (mounted() ? glView(key, { pic: canvasOf(imgs, mix), q, dw: s.depth.w, dh: s.depth.h, step: s.depth.step, k: s.k, pose: s.pose, opaque: s.opaque }) : null));
+  UPQ = up.catch(() => {});
+  return up;
+}
+// the pictures of a move, all at one hour (or null: then the move is drawn as before)
+async function viewsOf(list, mix) {
+  if (list.some((x) => !x.src)) return null;
+  const p0 = pairOf(list[0].src.slots, mix);
+  if (list.some((x) => pairOf(x.src.slots, mix) !== p0)) return null;
+  const vs = await Promise.all(list.map((x) => glViewOf(x.src, mix)));
+  return vs.some((v) => !v) ? null : list.map((x, i) => ({ ...x, v: vs[i] }));
+}
+const GLR = new Map(), RIGS = new Map(); // a move's pictures on the GPU, by its stations and what they show at this hour → Promise<rig | null>; the rigs made
+let PENDING = 0;
+function glRig(kind, A, B, mix) {
+  const sl = (id) => (srcOf(id) || P.ST[id]).slots, base = `${kind}:${A}>${B}|`, key = `${base}${pairOf(sl(A), mix)}|${pairOf(sl(B), mix)}`;
+  let p = GLR.get(key);
+  if (!p) {
+    let stale = false; // the same move at an hour gone by: its pictures go once nothing is being made
+    for (const k of [...GLR.keys()]) if (k.startsWith(base)) { GLR.delete(k); RIGS.delete(k); stale = true; }
+    PENDING++;
+    let failed = false; // (a picture or a depth that would not load: not kept as "cannot", made again the next time it is wanted)
+    p = (kind === "step" ? stepRig(A, B, mix) : turnRig(A, B, mix)).catch((e) => { console.warn("move by depth off:", e?.message); failed = true; return null; }).then((r) => {
+      PENDING--;
+      if (r && GLR.get(key) === p) RIGS.set(key, r);
+      if (!r && failed && GLR.get(key) === p) GLR.delete(key);
+      if (stale && !PENDING) glKeep(new Set([...RIGS.values()].flatMap((x) => [...x.path.flatMap((y) => [y.v.key, y.wv?.v.key]), x.wide?.key]).filter(Boolean)));
+      return r;
+    });
+    GLR.set(key, p);
+  }
+  return p;
+}
+// a step along the line of doorways: the two thresholds, the looks rendered on the way, the next threshold's wide look
+async function stepRig(A, B, mix) {
+  if (!glReady(W, H)) return null;
+  const SA = P.ST[A], SB = P.ST[B], M = SB.loc[1] - SA.loc[1];
+  const mids = Object.keys(P.ST).filter((id) => { const e = P.ST[id]; return e.kind === "walk" && Math.abs(e.loc[0] - SA.loc[0]) < 1e-3 && !(e.yaw || 0) && e.loc[1] > SA.loc[1] + 0.05 && e.loc[1] < SB.loc[1] - 0.05; })
+    .sort((a, b) => P.ST[a].loc[1] - P.ST[b].loc[1]);
+  const list = [A, ...mids, B].map((id) => ({ id, src: srcOf(id), m: P.ST[id].loc[1] - SA.loc[1] }));
+  const wides = [...mids, B].map((id) => ({ id: id + "~wide", of: id, src: srcOf(id, true), wide: true })).filter((x) => x.src);
+  const all = await viewsOf([...list, ...wides], mix);
+  if (!all) return null;
+  const path = all.filter((x) => !x.wide);
+  for (const x of all) if (x.wide) path.find((y) => y.id === x.of).wv = x; // a look's wide one, with it
+  return { kind: "step", A, B, M, path };
+}
+// a turn from a threshold to one of its room's pages: the threshold, the looks on the way (turn.<page>.*), the page
+async function turnRig(A, S, mix) {
+  if (!glReady(W, H)) return null;
+  const SA = P.ST[A], SS = P.ST[S], L = SS.loc[1] - SA.loc[1], dw = (SS.yaw || 0) - (SA.yaw || 0);
+  const lam = (e) => 0.5 * (L ? clamp((e.loc[1] - SA.loc[1]) / L) : 0) + 0.5 * (dw ? clamp(((e.yaw || 0) - (SA.yaw || 0)) / dw) : 0);
+  const keys = Object.keys(P.ST).filter((id) => P.ST[id].kind === "walk" && id.startsWith(`turn.${S}.`)).sort((a, b) => lam(P.ST[a]) - lam(P.ST[b]));
+  // looks on the way farther apart than the lens sees (2·atan(402 / 1003.2) ≈ 43.6°: half-way, the walls between two pictures that
+  // far apart are seen by neither, smeared or empty): the turn drawn as before, a slide (35° 編輯部自訂; the 書房's are 22.5° apart)
+  const ys = [A, ...keys, S].map((id) => P.ST[id].yaw || 0);
+  if (ys.some((y, i) => i && Math.abs(y - ys[i - 1]) > 35)) return null;
+  const list = [A, ...keys, S].map((id) => ({ id, src: srcOf(id), lam: lam(P.ST[id]) })), ws = srcOf(A, true);
+  const all = await viewsOf(ws ? [...list, { id: A + "~wide", src: ws, wide: true }] : list, mix);
+  return all && { kind: "turn", A, S, path: all.filter((x) => !x.wide), wide: all.find((x) => x.wide)?.v || null, wideId: A + "~wide", L, dw, lam };
+}
+// how much each picture is believed at a pose: the two on either side of it along the move (each wholly itself at its own
+// pose), and on a step the next threshold's wide look a little, to fill what neither sees (walkgl.js: a picture only counts
+// where it sees the nearest surface; one that is sharper there counts for more)
+function bracket(path, key, x) {
+  let j = 0;
+  while (j < path.length - 2 && x > path[j + 1][key]) j++;
+  const a = path[j], b = path[j + 1], t = clamp((x - a[key]) / Math.max(1e-6, b[key] - a[key]));
+  return [{ view: a.v, w: 1 - t, id: a.id }, { view: b.v, w: t, id: b.id }];
+}
+function weightsAt(r, pose) {
+  let l;
+  if (r.kind === "step") {
+    const m = pose[1] - P.ST[r.A].loc[1];
+    l = bracket(r.path, "m", m);
+    // the wide look rendered where the next (else this) look stands, a little, inside the stretch between the two (none at either end)
+    const [a, b] = l.map((x) => r.path.find((y) => y.id === x.id)), wv = b.wv || a.wv;
+    // (吊燈殘影樣張 1130：?ghost=d 直走不放廣角圖；沒有參數時照舊)
+    const gd = (weightsAt.gd ??= (() => { try { return new URLSearchParams(location.search).get("ghost") === "d"; } catch { return false; } })());
+    if (wv && !gd) { const t = l[1].w; l.push({ view: wv.v, w: 0.05 * clamp(t / 0.15) * clamp((1 - t) / 0.1), id: wv.id }); }
+  } else {
+    const lam = r.lam({ loc: pose, yaw: pose[2] });
+    l = bracket(r.path, "lam", lam);
+    // the threshold's wide look, early in the turn: the walls and floor just beside the camera that neither nearest look has
+    if (r.wide) l.push({ view: r.wide, w: 0.05 * clamp(lam / 0.05) * clamp((0.6 - lam) / 0.2), id: r.wideId });
+  }
+  if (PROBE.only) { const one = [...r.path, ...r.path.filter((x) => x.wv).map((x) => x.wv), ...(r.wide ? [{ v: r.wide, id: r.wideId }] : [])].find((x) => x.id.includes(PROBE.only)); if (one) l = [{ view: one.v, w: 1, id: one.id }]; }
+  l.kind = r.kind; // (吊燈殘影樣張 ?ghost=b 只在直走用；glDraw 不看它以外的東西)
+  return l;
+}
+// where the camera is at u (0..1) of one part of a move
+// 轉身路徑 (編輯部自訂, 11-30): the walk to the wall's place eases in and is done at 85% of the turn (smootherstep: no jolt at
+// either end); the yaw begins a beat later (5%) and settles at the end, so the last steps are the body squaring up to the
+// shelf. Met at speed from a step (m0), the walk keeps that speed on as it eases off. Back out, the same path in reverse.
+function segPose(s, u) {
+  const SA = P.ST[s.A];
+  if (s.kind === "step") { const e = herm3(u, s.m0, s.m1), m = s.L * (s.fw ? e : 1 - e); return [SA.loc[0], SA.loc[1] + m, SA.yaw || 0]; }
+  const SS = P.ST[s.S], v = s.out ? 1 - u : u, a = clamp(v / 0.85), sig = s.m0 ? herm5(a, s.m0) : ss5(a), phi = ss5((v - 0.05) / 0.95);
+  return [SA.loc[0] + (SS.loc[0] - SA.loc[0]) * smooth(sig), SA.loc[1] + (SS.loc[1] - SA.loc[1]) * sig, (SA.yaw || 0) + ((SS.yaw || 0) - (SA.yaw || 0)) * phi];
+}
+// a plane d metres along the axis of the camera at pose ps, seen by the camera at pose pd: picture px → picture px (3×3, row-major)
+function homog(ps, pd, d) {
+  const [cx, cy] = VP, Fp = F_PX, D = rad(ps[2] - pd[2]), c = Math.cos(D), s = Math.sin(D), cd = Math.cos(rad(pd[2])), sd = Math.sin(rad(pd[2]));
+  const dx = ps[0] - pd[0], dy = ps[1] - pd[1], tx = (dx * cd + dy * sd) / d, tz = (-dx * sd + dy * cd) / d, wz = (-s * cx) / Fp + c + tz;
+  return [c + (cx * s) / Fp, 0, Fp * ((-c * cx) / Fp - s + tx) + cx * wz, (cy * s) / Fp, 1, -cy + cy * wz, s / Fp, 0, wz];
+}
+// a wrapper's own box starts at x0, y0: T(−x0,−y0)·H·T(x0,y0), as CSS matrix3d
+function m3d(h, x0, y0) {
+  const m = [h[0], h[1], h[0] * x0 + h[1] * y0 + h[2], h[3], h[4], h[3] * x0 + h[4] * y0 + h[5], h[6], h[7], h[6] * x0 + h[7] * y0 + h[8]];
+  for (let i = 0; i < 3; i++) { m[i] -= x0 * m[6 + i]; m[3 + i] -= y0 * m[6 + i]; }
+  const n = m[8];
+  return `matrix3d(${[m[0], m[3], 0, m[6], m[1], m[4], 0, m[7], 0, 0, 1, 0, m[2], m[5], 0, m[8]].map((v) => +(v / n).toPrecision(9)).join(",")})`;
+}
+// a station's DOM for a move: built as the station builds it, then (in the page) each thing in a wrapper of its own box
+function layerOf(id, mix) {
+  const o = document.createElement("div"); o.className = "pl-ov pl-ovm"; o.innerHTML = overlays(id, live.data, mix);
+  return { id, o, S: P.ST[id], pose: poseOf(P.ST[id]), els: [], on: null };
+}
+function fasten(L, q) {
+  const R = L.o.getBoundingClientRect(), kx = W / (R.width || W), ky = H / (R.height || H), items = (L.S.items || []).filter((a) => a.d);
+  const kids = [...L.o.children], rects = kids.map((el) => el.getBoundingClientRect());
+  L.els = kids.map((el, i) => {
+    const r = rects[i], b = [(r.left - R.left) * kx, (r.top - R.top) * ky, (r.right - R.left) * kx, (r.bottom - R.top) * ky], cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
+    let d = Number(el.dataset.d) || 0; // a plaque's, a flame's: its anchor's; a room's things: the item they are laid on, else the picture's depth there
+    if (!d) { const it = items.find((a) => { const [x0, y0, x1, y1] = bbox(a.quad); return cx >= x0 - 2 && cx <= x1 + 2 && cy >= y0 - 2 && cy <= y1 + 2; }); d = it ? it.d : 0; }
+    if (!d && q && L.S.depth) { const v = qAt(q, L.S.depth.w, L.S.depth.h, L.S.depth.step, cx, cy); d = v > 0 ? 1 / v : 0; }
+    if (!d) d = L.S.masks?.d_wall || 4;
+    const pad = el.classList.contains("pl-flame") ? 110 : 3, x0 = Math.floor(b[0] - pad), y0 = Math.floor(b[1] - pad), x1 = Math.ceil(b[2] + pad), y1 = Math.ceil(b[3] + pad);
+    const w = document.createElement("div"); w.className = "pl-ovd"; w.style.cssText = `left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px`;
+    const inner = document.createElement("div"); inner.className = "pl-ovi"; inner.style.cssText = `left:${-x0}px;top:${-y0}px`;
+    el.before(w); inner.append(el); w.append(inner);
+    return { w, d, box: [x0, y0, x1, y1], plaque: el.classList.contains("pl-plaque"), op: 1, tf: "none" };
+  });
+}
+// each thing where its plane is seen from this pose; a plaque's words only while they can be read (as a station draws them)
+function carryLayer(L, pose, on) {
+  if (!on) { if (L.on !== false) { L.o.style.opacity = "0"; L.on = false; } return; }
+  if (L.on !== true) { L.o.style.opacity = ""; L.on = true; }
+  const same = Math.abs(pose[0] - L.pose[0]) < 1e-6 && Math.abs(pose[1] - L.pose[1]) < 1e-6 && Math.abs(pose[2] - L.pose[2]) < 1e-6, Hs = new Map();
+  for (const e of L.els) {
+    let h = Hs.get(e.d);
+    if (!h) { h = homog(L.pose, pose, e.d); Hs.set(e.d, h); }
+    const [x0, y0, x1, y1] = e.box;
+    let op = 1;
+    for (const [x, y] of [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]) if (h[6] * x + h[7] * y + h[8] < 0.05) op = 0; // behind the camera
+    if (op && e.plaque) { const yc = (y0 + y1) / 2, X = (x) => (h[0] * x + h[1] * yc + h[2]) / (h[6] * x + h[7] * yc + h[8]); op = clamp((Math.abs(X(x1 - 3) - X(x0 + 3)) - 60) / 20); }
+    const tf = same || !op ? "none" : m3d(h, x0, y0);
+    if (tf !== e.tf) { e.w.style.transform = tf; e.tf = tf; }
+    if (op !== e.op) { e.w.style.opacity = op >= 1 ? "" : op.toFixed(3); e.op = op; }
+  }
+}
+// one move by depth: its parts (steps along the doorways, turns at the ends) run as one, with one canvas and one clock.
+// Returns true (done; `last`: the station drawn, else its last frame left for the next part), "landed" (the GPU lost on the
+// way: the station drawn at once), false (it cannot be drawn so: draw it as before), null (another move took over)
+const WARM = new WeakSet(); // the rigs drawn once already (into the hidden target): the GPU has their pictures in hand
+function warm(r, kind) {
+  if (WARM.has(r)) return false;
+  const s = kind === "step" ? { kind, A: r.A, B: r.B, L: r.M, fw: true, m0: 0, m1: 0 } : { kind, A: r.A, S: r.S, m0: 0 }, pose = segPose(s, 0.5);
+  glWarm(glReady(W, H), pose, weightsAt(r, pose), { F: F_PX, c: VP });
+  WARM.add(r);
+  return true;
+}
+async function glRun(segs, rigs, to, mix, last = true) {
+  const g = glReady(W, H), me = live, tone = toneNow();
+  if (!g || rigs.some((r) => !r) || !glAlive(g)) return false;
+  // a move tapped before its pictures were made ready (just come back to 收藏): drawn once while still standing, so the first
+  // frames of the move do not wait for the GPU to take the pictures in
+  if (rigs.map((r, i) => warm(r, segs[i].kind)).some(Boolean)) { await new Promise((r2) => requestAnimationFrame(() => r2())); if (!still(me) || live.at !== to) return null; }
+  let T = 0;
+  const parts = segs.map((s, i) => { const p = { s, r: rigs[i], t0: T, t1: T + s.ms }; T += s.ms; return p; });
+  const ids = [...new Set(segs.flatMap((s) => (s.kind === "step" ? [s.A, s.B] : [s.A, s.S])))];
+  const layers = new Map(ids.map((id) => [id, layerOf(id, mix)]));
+  for (const s of segs) if (s.kind === "step") { // a plaque both thresholds draw is carried once (the farther one's)
+    const keep = new Set([...layers.get(s.B).o.querySelectorAll("[data-pid]")].map((e) => e.dataset.pid));
+    layers.get(s.A).o.querySelectorAll("[data-pid]").forEach((e) => { if (keep.has(e.dataset.pid)) e.remove(); });
+  }
+  const qs = await Promise.all(ids.map((id) => (P.ST[id].depth ? depthOf(DIR + P.ST[id].depth.file).catch(() => null) : null)));
+  // the pictures in the DOM (a room's strips of books…) decoded before the first frame: what the station showed stays shown
+  await Promise.all([...layers.values()].flatMap((L) => [...L.o.querySelectorAll("img")].map((i) => (i.decode ? i.decode().catch(() => {}) : 0))));
+  if (!still(me) || live.at !== to) return null;
+  const wrap = document.createElement("div"); wrap.className = "pl-walk pl-glw";
+  wrap.append(g.canvas, ...[...layers.values()].map((L) => L.o));
+  const at = (t) => { const p = parts.find((x) => t < x.t1) || parts[parts.length - 1]; const u0 = p.s.u0 || 0; return { p, pose: segPose(p.s, u0 + (1 - u0) * clamp((t - p.t0) / p.s.ms)) }; };
+  const draw = (t) => {
+    const { p, pose } = at(t);
+    if (!glDraw(g, pose, weightsAt(p.r, pose), { F: F_PX, c: VP, dbg: PROBE.dbg, tone })) return false;
+    for (const L of layers.values()) carryLayer(L, pose, L.id === p.s.A || L.id === p.s.B || L.id === p.s.S);
+    live.pose = pose;
+    return true;
+  };
+  live.box.append(wrap);
+  [...layers.values()].forEach((L, i) => fasten(L, qs[i]));
+  const old = live.box.querySelector(".pl-st");
+  const land = () => { // the GPU gone on the way: the station reached, at once
+    wrap.remove();
+    live.box.querySelectorAll(".pl-st, .pl-walk").forEach((e) => e.remove());
+    const tmp = document.createElement("div"); tmp.innerHTML = stationHtml(to, live.data, mix); live.box.append(tmp.firstElementChild);
+    return "landed";
+  };
+  if (!draw(0)) return land();
+  live.carry?.remove(); live.carry = null;
+  live.box.querySelectorAll(".pl-walk").forEach((w) => { if (w !== wrap) w.remove(); }); // a move this one took over from: its last frame goes now
+  if (old) old.style.visibility = "hidden";
+  const done = await new Promise((fin) => {
+    let t0 = null;
+    const tick = (now) => {
+      if (!still(me) || live.at !== to) return fin(null);
+      if (t0 === null) t0 = now;
+      const t = Math.min(T, now - t0);
+      if (!draw(t)) return fin(false);
+      const { p } = at(t); // a part's first frame on screen (the one before this, at once for the first): the room's name keeps time with it
+      if (p.s.first) { const f1 = p.s.first; p.s.first = null; f1(); }
+      if (t < T) live.moving = requestAnimationFrame(tick); else fin(true);
+    };
+    live.moving = requestAnimationFrame(tick);
+  });
+  if (done === null) { if (wrap.isConnected && still(me)) { if (live.carry !== wrap) live.carry?.remove(); live.carry = wrap; } return null; } // the next move takes over from this frame
+  if (!still(me)) return null;
+  if (done === false) return land();
+  if (!last) { live.carry = wrap; return true; } // the next part (drawn as before) takes over from this frame
+  old?.remove();
+  const tmp = document.createElement("div"); tmp.innerHTML = stationHtml(to, live.data, mix);
+  const st = tmp.firstElementChild; st.style.visibility = "hidden";
+  live.box.append(st); // under the last frame, which is already the station as it stands: shown once its pictures are ready
+  await Promise.all([...st.querySelectorAll("img")].map((i) => (i.decode ? i.decode().catch(() => {}) : 0)));
+  st.style.visibility = "";
+  await new Promise((r2) => requestAnimationFrame(() => r2()));
+  wrap.remove();
+  return true;
+}
+// the parts of a move from one station to another: turn back to the threshold, the steps, turn to the page
+function planOf(from, to) {
+  const a0 = axisOf(from), a1 = axisOf(to), i0 = P.ORDER.indexOf(a0), i1 = P.ORDER.indexOf(a1), fw = i1 > i0, hops = [];
+  for (let i = i0; i !== i1; i += fw ? 1 : -1) hops.push(fw ? [P.ORDER[i], P.ORDER[i + 1]] : [P.ORDER[i - 1], P.ORDER[i]]);
+  const turnOut = from !== a0, turnIn = to !== a1, n = hops.length, segs = [];
+  if (turnOut) segs.push({ kind: "turn", A: a0, S: from, out: true, ms: TURN_MS, m0: 0 });
+  hops.forEach(([A, B], k) => {
+    const L = P.ST[B].loc[1] - P.ST[A].loc[1], ms = Math.max(650, L * (n === 1 ? 290 : 190));
+    const ease = n === 1 ? "both" : k === 0 ? "in" : k === n - 1 ? "out" : "none", [m0d, m1d] = { both: [0, 0], in: [0, 2], out: [2, 0], none: [1, 1] }[ease];
+    // met at speed from the turn, or ending at speed into it: not stopping at the threshold (when the turn is drawn by depth) —
+    // only when the turn goes along the line the way the step goes; a page deeper than its threshold turned back from, then on
+    // into the next room (the turn walking back as it ends, the step setting out forward), or the reverse: both stop there
+    const g = fw ? 1 : -1, outOK = turnOut && g * (P.ST[a0].loc[1] - P.ST[from].loc[1]) > 0.01, inOK = turnIn && g * (P.ST[to].loc[1] - P.ST[a1].loc[1]) > 0.01;
+    const m0l = outOK && k === 0 ? 1 : m0d, m1l = inOK && k === n - 1 ? 1 : m1d;
+    segs.push({ kind: "step", A, B, fw, L, ms, ease, k, n, m0d, m1d, m0l, m1l, m0: m0l, m1: m1l });
+  });
+  if (turnIn) segs.push({ kind: "turn", A: a1, S: to, out: false, ms: TURN_MS, m0: 0 });
+  for (let k = 0; k < segs.length; k++) { // a turn takes the step's speed on (or hands it on): the same metres per millisecond
+    const s = segs[k];
+    if (s.kind !== "turn") continue;
+    const st = s.out ? segs[k + 1] : segs[k - 1], Lt = Math.abs(P.ST[s.S].loc[1] - P.ST[s.A].loc[1]);
+    if (st?.kind === "step" && Lt > 0.01) s.m0 = ((s.out ? st.m0l : st.m1l) * st.L / st.ms) * (0.85 * s.ms) / Lt;
+    s.m0l = s.m0;
+  }
+  return { segs, hops, fw, turnOut, turnIn, a0, a1, i0, i1 };
+}
+
 // For app.js: the page at `h` is a station of the palace already on screen — walk there instead of drawing:
 // turn back to the room's threshold if at one of its pages, step along the line of doorways (one room at a time,
 // several in one run when the plan is tapped), turn to the page.
-export function walk(h) {
-  const to = station(h);
-  if (!to || !mounted() || live.at === to) return false;
-  const from = live.at, a0 = axisOf(from), a1 = axisOf(to), i0 = P.ORDER.indexOf(a0), i1 = P.ORDER.indexOf(a1);
-  live.at = to; live.root.dataset.at = to;
+export function walk(h) { return go(station(h)); }
+export const walkTo = (id) => go(P.ST[id] ? id : null); // probe only: a station by its id (also one with no address: kind walk)
+function go(to) {
+  if (!to || !mounted()) return false;
+  // A move under way, from the swipe that began it to its arrival (its first frame not yet drawn included): an address that
+  // comes meanwhile (the bottom bar's 收藏, the browser's back or forward, the page drawn again by 下拉更新 or on coming back
+  // to the app) is walked to once this move has arrived, from there — not begun from where this one is going (a jump to its
+  // end and back), nor the palace drawn again under it (app.js draws the page when this says false)
+  if (live.busy) { live.queued = to; return true; }
+  if (live.at === to) return false;
+  const from = live.at, { segs, i0, i1 } = planOf(from, to), me = live;
+  live.at = to; live.root.dataset.at = to; live.busy = true; live.queued = null;
   live.root.querySelector(".pl-hot").innerHTML = "";
-  live.root.querySelector(".pl-back").hidden = to === P.ORDER[0];
-  if (calm() || i0 < 0 || i1 < 0) { live.box.innerHTML = stationHtml(to, live.data, live.mix || nowMix()); settle(); return true; }
-  const fw = i1 > i0, hops = [];
-  for (let i = i0; i !== i1; i += fw ? 1 : -1) hops.push(fw ? [P.ORDER[i], P.ORDER[i + 1]] : [P.ORDER[i - 1], P.ORDER[i]]);
+  backLink(live.root.querySelector(".pl-back"), to);
+  const sc = live.scrub; live.scrub = null; let held = null; // (樣張 ?drag=1) a turn the finger took part of the way: it goes on from there
+  if (sc && sc.to === to && segs.length === 1 && segs[0].kind === "turn") { segs[0].u0 = sc.u; segs[0].ms = Math.max(180, TURN_MS * (1 - sc.u)); held = HOLD?.wrap || null; HOLD = null; }
+  // drawn at once: 減少動態; or the browser's own swipe back (iOS, from the screen's edge) has slid the page in already (salon.js swiped)
+  if (calm() || swiped() || i0 < 0 || i1 < 0) { live.box.innerHTML = stationHtml(to, live.data, live.mix || nowMix()); settle(); return true; }
   live.root.classList.add("moving");
+  live.unwire?.(); live.unwire = null; // the room's taps and close look go as the move begins (they are drawn again on arriving)
+  // the room's name, as each part's first frame is drawn (by depth or as before): a step's (nameStep, step k of n); a turn's
+  // only when the move is that turn alone (nameTurn: to or from a station without the name). `ms`: how long it runs drawn so
+  const n = segs.filter((s) => s.kind === "step").length;
+  for (const s of segs) s.first = s.kind === "step" ? (ms = s.ms) => nameStep(s.A, s.B, s.fw, ms, s.k, s.n, NAME_OFF.has(from), NAME_OFF.has(to))
+    : n ? null : (ms = s.ms) => (s.out ? nameTurn(s.S, s.A, ms) : nameTurn(s.A, s.S, ms));
   (async () => {
-    const turnIn = to !== a1, n = hops.length;
-    if (from !== a0) { if (n === 0) nameTurn(from, a0, 850); await turn(from, a0, 850, n === 0 && !turnIn); }
-    for (const [k, [A, B]] of hops.entries()) {
-      if (!mounted() || live.at !== to) return;
-      const ease = n === 1 ? "both" : k === 0 ? "in" : k === n - 1 ? "out" : "none";
-      const ms = Math.max(650, (P.ST[B].loc[1] - P.ST[A].loc[1]) * (n === 1 ? 290 : 190));
-      await rig(A, B, live.mix || nowMix()).catch(() => {}); // the step's canvases first (kept), so the name keeps time with the picture
-      if (!mounted() || live.at !== to) return;
-      nameStep(A, B, fw, ms, k, n, NAME_OFF.has(from), NAME_OFF.has(to));
-      await step(A, B, fw, ms, ease, k === n - 1 && !turnIn);
+    const mix = live.mix || nowMix();
+    // a move whose pictures are not on the GPU yet (收藏 just opened, still loading) is not waited for: drawn as before this
+    // once, while they go on loading for the next
+    const late = () => new Promise((r) => setTimeout(() => r(null), GL_WAIT));
+    const rigs = glReady(W, H) ? await Promise.all(segs.map((s) => Promise.race([glRig(s.kind, s.A, s.kind === "step" ? s.B : s.S, mix), late()]))) : segs.map(() => null);
+    if (!still(me) || live.at !== to) return;
+    // each part by depth where it can be (else as before: no WebGL2, ?nogl=1, a variant shown, its pictures at different hours —
+    // the layered step, the sliding turn); a part drawn as before starts and ends at rest, so its neighbours meet it at rest
+    const relink = () => segs.forEach((s, k) => {
+      const prev = segs[k - 1], next = segs[k + 1];
+      if (s.kind === "step") { s.m0 = prev?.kind === "turn" && !rigs[k - 1] ? s.m0d : s.m0l; s.m1 = next?.kind === "turn" && !rigs[k + 1] ? s.m1d : s.m1l; }
+      else s.m0 = (s.out ? next : prev)?.kind === "step" && !rigs[s.out ? k + 1 : k - 1] ? 0 : s.m0l;
+    });
+    relink();
+    for (let k = 0; k < segs.length;) {
+      if (!still(me) || live.at !== to) return;
+      if (rigs[k]) {
+        let j = k;
+        while (j < segs.length && rigs[j]) j++;
+        const r = await glRun(segs.slice(k, j), rigs.slice(k, j), to, mix, j === segs.length);
+        if (r === null) return;
+        if (r === "landed") break; // the GPU gone on the way: at the station already
+        if (r === false) { for (let i = k; i < j; i++) rigs[i] = null; relink(); continue; }
+        k = j; continue;
+      }
+      const s = segs[k], last = k === segs.length - 1;
+      held?.remove(); held = null; // (樣張 ?drag=1) the finger's frame, where the turn goes on drawn as before
+      if (s.kind === "turn") await (s.out ? turn(s.S, s.A, 850, last, s.first) : turn(s.A, s.S, 900, last, s.first));
+      else await step(s.A, s.B, s.fw, s.ms, s.ease, last, s.first);
+      k++;
     }
-    if (mounted() && live.at === to && turnIn) { if (n === 0) nameTurn(a1, to, 900); await turn(a1, to, 900, true); }
-    if (!mounted() || live.at !== to) return;
+    if (!still(me) || live.at !== to) return;
     live.moving = null; live.root.classList.remove("moving");
-    settle();
-  })();
+    arrived();
+  })().catch((e) => { // a move that threw on the way (a picture that would not draw…): the station at once, its taps back
+    console.warn("walk off, drawn at once:", e?.message);
+    if (!still(me) || live.at !== to) return;
+    if (live.moving > 0) cancelAnimationFrame(live.moving);
+    live.box.querySelectorAll(".pl-st, .pl-walk").forEach((x) => x.remove()); live.carry = null;
+    try { const t = document.createElement("div"); t.innerHTML = stationHtml(to, live.data, live.mix || nowMix()); live.box.append(t.firstElementChild); } catch { /* the taps at least */ }
+    live.moving = null; live.root.classList.remove("moving");
+    arrived();
+  });
   return true;
+}
+// a move arrived: settled there, then the address that came on the way (if any) walked to from there
+function arrived() {
+  settle();
+  const q = live.queued; live.queued = null;
+  if (q && q !== live.at) go(q);
 }
 // arrived: the doorways to tap, the hour's light, the next steps made ready
 function settle() {
   if (!mounted()) return;
-  live.moving = null;
+  live.moving = null; live.busy = false;
   live.carry?.remove(); live.carry = null;
   live.unwire?.(); live.unwire = null;
   const R = ROOMS[P.ST[live.at]?.room];
@@ -398,16 +794,144 @@ function settle() {
   setTimeout(() => ready(live.at), 500);
 }
 // the steps that can be taken from here (on and back), their canvases made while nothing moves
+// (by depth: the pictures of every move that can start here on the GPU — the steps on and back, the turns to the pages of
+// this room and of the rooms either side, so that a tap on the plan walks and turns without stopping — and each move drawn
+// once into a hidden target, so its first frame does not wait for the GPU; as before where a move cannot be drawn so)
 function ready(at) {
-  if (!mounted() || live.at !== at || live.moving) return;
+  if (!mounted() || live.at !== at || live.moving || live.busy) return;
   const ax = axisOf(at), i = P.ORDER.indexOf(ax), mix = live.mix || nowMix(); // at a room's page, the steps from its threshold
-  if (i >= 0 && i + 1 < P.ORDER.length) rig(ax, P.ORDER[i + 1], mix).catch(() => {});
-  if (i > 0) rig(P.ORDER[i - 1], ax, mix).catch(() => {});
   for (const [id, e] of Object.entries(P.ST)) if (e.axis === at || id === P.ST[at]?.axis) mixImages(id, mix).catch(() => {}); // the room's pages, decoded
+  const jobs = [];
+  if (i >= 0 && i + 1 < P.ORDER.length) jobs.push(["step", ax, P.ORDER[i + 1]]);
+  if (i > 0) jobs.push(["step", P.ORDER[i - 1], ax]);
+  for (const a of [P.ORDER[i], P.ORDER[i - 1], P.ORDER[i + 1]].filter(Boolean)) for (const [id, e] of Object.entries(P.ST)) if (e.kind === "page" && e.axis === a) jobs.push(["turn", a, id]);
+  (async () => {
+    for (const [k, A, B] of jobs) {
+      if (!mounted() || live.at !== at) return;
+      const r = await glRig(k, A, B, mix);
+      if (!mounted()) return;
+      if (!r) { if (k === "step") rig(A, B, mix).catch(() => {}); continue; }
+      if (live.moving || live.busy) continue;
+      warm(r, k);
+    }
+  })().catch(() => {});
 }
 
+// A swipe (the owner, 11-30: 「我要走進房間 我滑再轉頭」). Up: on into the next room, stopping at its threshold, looking on
+// (or its page opened as it is, if it is not built yet). Across: the eyes turn to the room's page that way — the picture
+// follows the finger, as in a street view (編輯部自訂): the finger to the right turns the head to the left (yaw +), so on the
+// 書房's threshold to the book wall on the left; the other way nothing (no page there). On a page, across the other way, or
+// down, turns back to the threshold; down on a threshold steps back a room. One swipe, one whole move.
+function pageToward(ax, sg) {
+  const y0 = P.ST[ax]?.yaw || 0, dy = (id) => (P.ST[id].yaw || 0) - y0;
+  return Object.keys(P.ST).filter((id) => P.ST[id].kind === "page" && P.ST[id].axis === ax && ADDR[id] && Math.sign(dy(id)) === sg)
+    .sort((a, b) => Math.abs(dy(a)) - Math.abs(dy(b)))[0] || null;
+}
+function stepBack(id) { // the entry before, if that is where it goes back to (so back and forth stay the browser's own), else a new one
+  const h = ADDR[id];
+  if (!h) return false;
+  if (history.state?.efPrev === h) history.back(); else location.hash = h;
+  return true;
+}
+// (ms: how long the finger was down) Not while a move is under way, its first frame not yet drawn included (go: busy), nor
+// while a room's own move runs (the 書房's close look coming or going: .moving on the palace).
+function swipe(dx, dy, ms = 0) {
+  if (!mounted() || live.moving || live.busy || live.root.classList.contains("moving")) return false;
+  const S = P.ST[live.at], ax = Math.abs(dx), ay = Math.abs(dy);
+  if (!S) return false;
+  if (ax >= 60) {
+    // across where the head can turn that way: a thumb's arc leaning as far as 56° from level still turns, and a slow swipe (to
+    // 1.2 s) too (編輯部自訂); where it cannot, a level swipe does nothing and a leaning one is up or down, as before
+    const sg = Math.sign(dx), back = S.kind === "page" && Math.sign((P.ST[S.axis]?.yaw || 0) - (S.yaw || 0)) === sg, pg = S.kind === "page" ? null : pageToward(live.at, sg);
+    if ((back || pg) && 1.5 * ax > ay && ms <= 1200) { if (back) return stepBack(S.axis); location.hash = ADDR[pg]; return true; }
+    if (ax > 1.5 * ay) return false;
+  }
+  if (ay < 60 || ms > 700) return false;
+  if (dy < 0) { const door = (S.hot || []).find(isDoor); if (door) location.hash = doorTo(door); return Boolean(door); }
+  const b = backOf(live.at);
+  return Boolean(b) && stepBack(b);
+}
+
+// ——— 樣張專用（11-30 未決：「手指拖多少轉多少」還是「滑一下轉一整次」）。?drag=1 才有，預設照舊滑一下轉一整次 ———
+// On a threshold (or a page), a finger moved across turns the head as far as it has moved (DRAG_PX for the whole turn, the yaw
+// in step with the finger); let go past DRAG_ON of the way, or flicked, and the turn goes on from there to its end; short of
+// it, the head turns back. Drawn by depth only (no 2D drag): where the move cannot be drawn so, the swipe as before.
+const SAMPLE = (() => { try { const q = new URLSearchParams(location.search); return { drag: q.get("drag") === "1", mouse: q.get("mouse") === "1" }; } catch { return {}; } })();
+const DRAG_PX = 240, DRAG_ON = 0.35;
+let DRAG = null;
+const ss5inv = (y) => { let a = 0, b = 1; for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (ss5(m) < y) a = m; else b = m; } return (a + b) / 2; };
+// the turn's time u at which its yaw is w of the way (segPose: the yaw is ss5((v − 0.05) / 0.95), v = u in, 1 − u out)
+const uOfYaw = (w, out) => { const v = 0.05 + 0.95 * ss5inv(clamp(out ? 1 - w : w)); return out ? 1 - v : v; };
+function dragMove(dx, dy) {
+  if (!mounted() || ((live.moving || live.busy || live.root.classList.contains("moving")) && !DRAG)) return;
+  if (!DRAG) {
+    if (Math.abs(dx) < 12 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+    const S = P.ST[live.at], sg = Math.sign(dx);
+    if (!S) return;
+    const t = S.kind === "page" ? (Math.sign((P.ST[S.axis]?.yaw || 0) - (S.yaw || 0)) === sg ? { A: S.axis, S: live.at, out: true } : null)
+      : ((pg) => (pg ? { A: live.at, S: pg, out: false } : null))(pageToward(live.at, sg));
+    const mix = live.mix || nowMix(), k = t && `turn:${t.A}>${t.S}|${pairOf((srcOf(t.A) || P.ST[t.A]).slots, mix)}|${pairOf((srcOf(t.S) || P.ST[t.S]).slots, mix)}`;
+    if (!t || !RIGS.get(k) || !glAlive(glReady(W, H))) return; // not drawn by depth (yet, or the GPU lost): the swipe as before
+    DRAG = { ...t, sg, w: 0, drawn: -1, busy: false, hist: [] };
+    // (the room's taps stay wired while the finger is down: a touch begun on one of them must go on reaching the palace; they are
+    // let go when the turn is taken, and wired again if the head turns back)
+    live.moving = -1; live.root.classList.add("moving");
+  }
+  DRAG.w = clamp((DRAG.sg * dx) / DRAG_PX);
+  DRAG.hist.push([performance.now(), DRAG.w]); if (DRAG.hist.length > 6) DRAG.hist.shift();
+  dragDraw();
+}
+async function dragDraw() {
+  const D = DRAG;
+  if (!D || D.busy || D.drawn === D.w) return;
+  D.busy = true;
+  const w = D.w, pose = segPose({ kind: "turn", A: D.A, S: D.S, m0: 0, out: D.out, ms: TURN_MS }, uOfYaw(w, D.out));
+  await hold("turn", D.A, D.S, pose).catch(() => null); // (a frame that could not be drawn: the drag still ends)
+  D.drawn = w; D.busy = false;
+  if (DRAG === D && D.w !== w) requestAnimationFrame(dragDraw);
+}
+function dragEnd() {
+  const D = DRAG;
+  if (!D) return;
+  const h = D.hist, v = h.length > 1 ? (h[h.length - 1][1] - h[0][1]) / Math.max(1, h[h.length - 1][0] - h[0][0]) : 0; // of the way per ms
+  if (!D.cancel && (D.w >= DRAG_ON || (D.w > 0.08 && v > 0.0015))) { // on to the end: the turn takes over from where the finger left it
+    D.done = true;
+    live.scrub = { to: D.out ? D.A : D.S, u: uOfYaw(D.w, D.out) };
+    live.moving = null; DRAG = null;
+    if (D.out) stepBack(D.A); else location.hash = ADDR[D.S];
+    return;
+  }
+  const w0 = D.w, t0 = performance.now(), ms = 120 + 260 * w0; // back: the head turns back the way it came
+  const back = (now) => {
+    if (DRAG !== D || !mounted()) return;
+    D.w = w0 * (1 - smooth(clamp((now - t0) / ms)));
+    dragDraw();
+    if (now - t0 < ms) requestAnimationFrame(back);
+    else { const fin = () => { if (DRAG !== D || !mounted()) return; if (D.busy) return requestAnimationFrame(fin); DRAG = null; holdEnd(); live.root.classList.remove("moving"); settle(); }; fin(); }
+  };
+  requestAnimationFrame(back);
+}
+// the touch taken away (the system took it, or a second finger came down): the head turns back, the turn not taken
+function dragCancel() { if (DRAG) { DRAG.cancel = true; dragEnd(); } }
+
+let BYE = false;
+// A palace no longer on screen (drawn again, or 收藏 left): what it holds let go — the room's own taps and watchers (its
+// wire()), its clock and window listeners, a move under way; and the GPU's pictures, the canvas taken out of the old DOM
+// (palace/walkgl.js glFree), so nothing keeps the old tree
+function bye(L) {
+  if (!L || L.gone) return;
+  L.gone = true;
+  L.unwire?.(); L.unwire = null;
+  if (L.moving) cancelAnimationFrame(L.moving);
+  L.nameA?.cancel(); clearTimeout(L.nameT);
+  L.off?.(); L.carry = null;
+  if (HOLD?.wrap && !HOLD.wrap.isConnected) HOLD = null;
+  DRAG = null; // (樣張 ?drag=1) a drag the old palace still held: not carried over to the next
+}
+const freeGL = () => { glFree(); GLR.clear(); RIGS.clear(); };
 export function wireEnfilade(root, d) {
   if (!root) return;
+  if (live && live.root !== root) { bye(live); freeGL(); } // the palace drawn before this one (left, or drawn again)
   const box = root.querySelector(".pl-box");
   live = { root, box, at: d.at, data: d, mix: null, moving: null, rigs: new Map(), unwire: null };
   EMPTY = emptyRooms(d);
@@ -415,31 +939,95 @@ export function wireEnfilade(root, d) {
   fit(); addEventListener("resize", fit);
   paint();
   const tick = setInterval(() => { if (!root.isConnected) { clearInterval(tick); removeEventListener("resize", fit); return; } if (!document.hidden) paint(); }, 2 * 60 * 1000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && root.isConnected) paint(); });
-  // a swipe up walks on into the next room (or opens its page as it is, if it is not built yet), down walks back
-  let y0 = null, t0 = 0;
-  root.addEventListener("touchstart", (e) => { y0 = e.touches[0].clientY; t0 = Date.now(); }, { passive: true });
-  root.addEventListener("touchend", (e) => {
-    if (y0 == null || live.moving) return;
-    const dy = e.changedTouches[0].clientY - y0; y0 = null;
-    if (Date.now() - t0 > 700 || Math.abs(dy) < 60) return;
-    const i = P.ORDER.indexOf(live.at);
-    if (dy < 0) { const next = P.ST[live.at]?.hot?.find((h) => /^door\d+\.opening$/.test(h.id)); if (next) location.hash = next.route; }
-    else if (i > 0) history.back();
-  }, { passive: true });
+  if (!BYE) { BYE = true; addEventListener("hashchange", () => setTimeout(() => { if (!mounted() && live && !live.gone) { bye(live); freeGL(); } }, 900)); } // left 收藏: the GPU let go
+  const vis = () => { if (!document.hidden && root.isConnected) paint(); };
+  document.addEventListener("visibilitychange", vis);
+  live.off = () => { clearInterval(tick); removeEventListener("resize", fit); document.removeEventListener("visibilitychange", vis); };
+  // the back arrow: the same step back as a swipe down (from a page its threshold, from a threshold the room before; the browser's
+  // own back when the entry before is that one) — not app.js's wireBack, which always went back in history, wherever that led
+  root.querySelector(".pl-back")?.addEventListener("click", (e) => {
+    if (!live || live.root !== root || live.gone) return;
+    const b = backOf(live.at);
+    if (!b || !ADDR[b]) return;
+    e.preventDefault();
+    if (!live.busy && !DRAG) stepBack(b);
+  });
+  let x0 = 0, y0 = null, t0 = 0, noDrag = false;
+  // (樣張 ?drag=1) no drag begun in the 書房's close look: it keeps the touch's end to itself (rooms/bibliothek.js)
+  const gStart = (x, y, tg) => { x0 = x; y0 = y; t0 = Date.now(); noDrag = Boolean(tg?.closest?.(".pl-bibliothek-tap.close")); };
+  const gMove = (x, y) => { if (y0 != null && SAMPLE.drag && !noDrag) dragMove(x - x0, y - y0); };
+  const gEnd = (x, y) => {
+    if (y0 == null) return;
+    const dx = x - x0, dy = y - y0, ms = Date.now() - t0; y0 = null;
+    if (DRAG) return dragEnd(dx);
+    if (ms <= 1200) swipe(dx, dy, ms);
+  };
+  // a second finger down (a pinch, two fingers tapped): not a swipe; the system taking the touch (its swipe back from the edge, a
+  // call): none either (編輯部自訂)
+  root.addEventListener("touchstart", (e) => { if (e.touches.length > 1) { y0 = null; dragCancel(); return; } gStart(e.touches[0].clientX, e.touches[0].clientY, e.target); }, { passive: true });
+  root.addEventListener("touchcancel", () => { y0 = null; dragCancel(); }, { passive: true });
+  if (SAMPLE.drag) root.addEventListener("touchmove", (e) => gMove(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+  root.addEventListener("touchend", (e) => gEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY), { passive: true });
+  if (SAMPLE.mouse) { // 樣張專用：在 Mac 的預覽面板用滑鼠按住拖，當作手指滑
+    root.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") gStart(e.clientX, e.clientY, e.target); });
+    root.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" && e.buttons) gMove(e.clientX, e.clientY); });
+    root.addEventListener("pointerup", (e) => { if (e.pointerType === "mouse") gEnd(e.clientX, e.clientY); });
+    root.addEventListener("dragstart", (e) => e.preventDefault());
+  }
   settle();
-  if (d.enter && !calm()) { // arriving from another tab: the camera settles a step forward as the light comes up
+  if (d.enter && !calm() && !swiped()) { // arriving from another tab: the camera settles a step forward as the light comes up (not after the browser's own swipe back: it slid the page in already)
     const st = box.querySelector(".pl-st"), vp = P.ST[d.at].vp;
     st.style.transformOrigin = `${vp[0]}px ${vp[1]}px`;
     st.animate([{ transform: "scale(.965)", opacity: 0.2 }, { transform: "scale(1)", opacity: 1 }], { duration: 900, easing: "cubic-bezier(.2,.7,.2,1)" });
   }
 }
 
-// probe only (共同底子/工具): hold the walk from A to B at fraction p (still frames for the report)
-export async function holdAt(p, A = P.ORDER[0], B = P.ORDER[1]) {
-  if (!mounted()) return;
-  const r = await rig(A, B, live.mix || nowMix());
-  let wrap = live.box.querySelector(".pl-walk");
-  if (!wrap) { wrap = document.createElement("div"); wrap.className = "pl-walk"; wrap.style.cssText = `--vx:${f(r.vp[0])}px;--vy:${f(r.vp[1])}px`; for (const c of [r.cW, r.c2, r.cF, r.cB, r.c1, r.c0]) if (c) wrap.append(c); live.box.append(wrap); live.box.querySelector(".pl-st").style.visibility = "hidden"; }
-  frame(r, [r.c0, r.c1, r.c2, r.cB, r.cW, r.cF], p);
+// probe only (共同底子/工具): hold a move still (frames for the report). holdAt: the step from A to B at fraction p;
+// holdPose: the camera at any pose [x, y, yaw°] drawn by that step's or turn's pictures (to set beside a true rendering);
+// holdTurn: the turn from threshold A to page S at u of its time (m0: met at speed, out: the way back). Each returns "gl" or "2d".
+let HOLD = null;
+async function hold(kind, A, B, pose) {
+  if (!mounted()) return null;
+  const mix = live.mix || nowMix(), r = await glRig(kind, A, B, mix);
+  if (!r) {
+    if (kind !== "step") return "none";
+    const r2 = await rig(A, B, mix), wrap = document.createElement("div"); wrap.className = "pl-walk"; wrap.style.cssText = `--vx:${f(r2.vp[0])}px;--vy:${f(r2.vp[1])}px`;
+    for (const c of [r2.cW, r2.c2, r2.cF, r2.cB, r2.c1, r2.c0]) if (c) wrap.append(c);
+    HOLD?.wrap.remove(); live.box.append(wrap); live.box.querySelector(".pl-st").style.visibility = "hidden"; HOLD = null;
+    frame(r2, [r2.c0, r2.c1, r2.c2, r2.cB, r2.cW, r2.cF], clamp((pose[1] - P.ST[A].loc[1]) / r2.move));
+    return "2d";
+  }
+  const g = glReady(W, H), key = `${kind}:${A}>${B}`;
+  if (!HOLD || HOLD.key !== key || !HOLD.wrap.isConnected) {
+    HOLD?.wrap.remove();
+    const wrap = document.createElement("div"); wrap.className = "pl-walk pl-glw";
+    const layers = [A, B].map((id) => layerOf(id, mix));
+    wrap.append(g.canvas, ...layers.map((L) => L.o)); live.box.append(wrap);
+    const qs = await Promise.all([A, B].map((id) => (P.ST[id].depth ? depthOf(DIR + P.ST[id].depth.file).catch(() => null) : null)));
+    layers.forEach((L, i) => fasten(L, qs[i]));
+    live.box.querySelector(".pl-st").style.visibility = "hidden";
+    HOLD = { key, wrap, layers, tone: toneNow() };
+  }
+  glDraw(g, pose, weightsAt(r, pose), { F: F_PX, c: VP, dbg: PROBE.dbg, tone: HOLD.tone });
+  for (const L of HOLD.layers) carryLayer(L, pose, true);
+  return "gl";
 }
+export async function holdAt(p, A = P.ORDER[0], B = P.ORDER[1]) {
+  const SA = P.ST[A], SB = P.ST[B];
+  return hold("step", A, B, [SA.loc[0], SA.loc[1] + (SB.loc[1] - SA.loc[1]) * p, SA.yaw || 0]);
+}
+export const holdPose = (pose, kind = "turn", A = "bibliothek.axis", B = "bibliothek.shelf") => hold(kind, A, B, pose);
+export function holdTurn(u, A = "bibliothek.axis", S = "bibliothek.shelf", m0 = 0, out = false) {
+  const pose = segPose({ kind: "turn", A, S, m0, out, ms: TURN_MS }, u);
+  return hold("turn", A, S, pose).then((how) => ({ how, pose }));
+}
+// probe only: where a move puts the camera through its time (the plan from one station to another, sampled every dt ms)
+export function planPoses(from, to, dt = 50) {
+  const { segs } = planOf(from, to), out = [];
+  let T = 0;
+  for (const s of segs) { for (let t = 0; t < s.ms; t += dt) out.push([T + t, s.kind, ...segPose(s, t / s.ms).map((v) => +v.toFixed(4))]); T += s.ms; }
+  const s = segs[segs.length - 1]; if (s) out.push([T, s.kind, ...segPose(s, 1).map((v) => +v.toFixed(4))]);
+  return out;
+}
+export const glInfo = () => ({ rigs: [...GLR.keys()], pose: live?.pose || null, gpu: glStats() });
+export function holdEnd() { HOLD?.wrap.remove(); HOLD = null; live?.box.querySelectorAll(".pl-walk").forEach((w) => w.remove()); const st = live?.box.querySelector(".pl-st"); if (st) st.style.visibility = ""; }

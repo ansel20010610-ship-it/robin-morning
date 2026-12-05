@@ -21,6 +21,7 @@
 import { esc, store, ROBIN_PATHS } from "../util.js";
 import { calm } from "../motion.js";
 import { ROW, ZOOM } from "../palace/bibliothek.row.js";
+import { ST } from "../palace/suite.js";
 
 const DIR = "assets/palace/", SHELF = "bibliothek.shelf";
 const K_EMPTY = "palace.bibliothek.sawEmpty", K_UNVEILED = "palace.bibliothek.unveiled"; // store adds "rm." (localStorage rm.palace.bibliothek.*)
@@ -60,11 +61,59 @@ function looks(st) {
 const rowX = (q, m) => q[0][0] + ((q[1][0] - q[0][0]) * m) / (ROW.n * ROW.pitch);
 const spineRect = (q, i) => [rowX(q, i * ROW.pitch), q[0][1], rowX(q, i * ROW.pitch + ROW.w), q[3][1]];
 
+// The wall's strip, only where it shows the books (11-30, 複查 F4): in the turn from the threshold the strip is carried on one
+// plane over the room drawn by depth, and what it holds as rendered round the books — the posts, the boards, the books on the
+// shelf below — showed as a box out of step at its edges. So it is masked to where it differs from the wall's own picture
+// (the books, their shadow in the velvet, the ribbon; the grain left out, thin slivers dropped), grown and feathered over the
+// velvet (編輯部自訂): at rest the same picture as before. Made once from noon (the books stand where they stand at every
+// hour) when the room is first drawn; until it is ready, the strip as before.
+let MASK = null, MASKING = false;
+function filt(a, w, h, r, op) { // over rows, then columns: the mean, min or max of 2r + 1 (edges held)
+  const f2 = op === "min" ? Math.min : Math.max, t = new Float32Array(a.length), o = new Float32Array(a.length);
+  const pass = (src, dst, n, m, at) => {
+    for (let l = 0; l < n; l++) for (let k = 0; k < m; k++) {
+      let s = op === "mean" ? 0 : src[at(l, k)];
+      for (let j = -r; j <= r; j++) { const v = src[at(l, Math.max(0, Math.min(m - 1, k + j)))]; s = op === "mean" ? s + v : f2(s, v); }
+      dst[at(l, k)] = op === "mean" ? s / (2 * r + 1) : s;
+    }
+  };
+  pass(a, t, h, w, (l, k) => l * w + k);
+  pass(t, o, w, h, (l, k) => k * w + l);
+  return o;
+}
+function mask() {
+  const S = ST[SHELF];
+  if (MASK || MASKING || typeof document === "undefined" || !S?.slots?.noon || !ROW.slots.noon) return MASK;
+  MASKING = true;
+  const load = (src) => { const i = new Image(); i.src = src; return (i.decode ? i.decode() : new Promise((r, j) => { i.onload = r; i.onerror = j; })).then(() => i); };
+  Promise.all([load(DIR + ROW.slots.noon), load(DIR + S.slots.noon)]).then(([sa, sb]) => {
+    const [x0, y0, x1, y1] = ROW.box, w = x1 - x0, h = y1 - y0, c = document.createElement("canvas"); c.width = w; c.height = h;
+    const x = c.getContext("2d");
+    const px = (...a) => { x.clearRect(0, 0, w, h); x.drawImage(...a); return x.getImageData(0, 0, w, h).data; };
+    const pa = px(sa, 0, 0, w, h), pb = px(sb, x0, y0, w, h, 0, 0, w, h);
+    let m = new Float32Array(w * h);
+    for (let i = 0; i < m.length; i++) m[i] = Math.max(Math.abs(pa[4 * i] - pb[4 * i]), Math.abs(pa[4 * i + 1] - pb[4 * i + 1]), Math.abs(pa[4 * i + 2] - pb[4 * i + 2]));
+    m = filt(m, w, h, 1, "mean");
+    // only round his shelf and below the book facing out (its ribbon): not what stands before the wall at the strip's foot
+    const rq = item(S, "bibliothek.row"), fq = item(S, "bibliothek.face"), R = rq ? bb(rq.quad) : [x0, y0, x1, y1], Q = fq ? bb(fq.quad) : R;
+    const keep = (X, Y) => (X >= Math.min(R[0], Q[0]) - 14 && X <= Math.max(R[2], Q[2]) + 14 && Y <= Math.max(R[3], Q[3]) + 14) || (X >= Q[0] - 6 && X <= Q[2] + 6);
+    for (let i = 0; i < m.length; i++) m[i] = m[i] > 12 && keep(x0 + (i % w), y0 + Math.floor(i / w)) ? 1 : 0;
+    m = filt(filt(m, w, h, 2, "min"), w, h, 6, "max");
+    m = filt(filt(m, w, h, 3, "mean"), w, h, 3, "mean");
+    const d = x.createImageData(w, h);
+    for (let i = 0; i < m.length; i++) d.data[4 * i + 3] = Math.round(m[i] * 255);
+    x.putImageData(d, 0, 0);
+    c.toBlob((bl) => { if (bl) MASK = URL.createObjectURL(bl); else MASKING = false; });
+  }).catch(() => { MASKING = false; });
+  return null;
+}
+
 // a window onto a look's strip (its books as rendered) from x0 to x1 of that look's picture
 function strip(L, x0, x1, mix) {
   const [bx0, by0, bx1, by1] = L.strip.box, a = Math.max(bx0, x0), b = Math.min(bx1, x1);
   if (b - a < 1) return "";
-  const im = (k) => `<img data-k="${k}" src="${DIR + L.strip.slots[mix[k]]}" style="position:absolute;top:0;max-width:none;left:${f(bx0 - a)}px;width:${bx1 - bx0}px;height:${by1 - by0}px${k === "b" ? `;opacity:${f(mix.t)}` : ""}" alt="" draggable="false">`;
+  const mk = L.strip === ROW && mask(), ms = mk ? `;-webkit-mask-image:url(${mk});mask-image:url(${mk});-webkit-mask-size:100% 100%;mask-size:100% 100%` : "";
+  const im = (k) => `<img data-k="${k}" src="${DIR + L.strip.slots[mix[k]]}" style="position:absolute;top:0;max-width:none;left:${f(bx0 - a)}px;width:${bx1 - bx0}px;height:${by1 - by0}px${k === "b" ? `;opacity:${f(mix.t)}` : ""}${ms}" alt="" draggable="false">`;
   return `<div class="pl-bibliothek-sp" style="overflow:hidden;left:${f(a)}px;top:${by0}px;width:${f(b - a)}px;height:${by1 - by0}px">${im("a")}${im("b")}</div>`;
 }
 // what is laid on a look: the brass's words, the books from the strip, the gold on their spines and on the cover
@@ -118,6 +167,7 @@ const ease = "cubic-bezier(.45,0,.2,1)";
 
 export function wire(root, id, d, c) {
   const st = c.st, gone = [];
+  if (!empty(d)) mask(); // (made while standing anywhere in the room: ready before the turn to the wall)
   // the dust sheets: remember an empty room; the first time it is seen with a book in it, they slide off (once)
   if (empty(d)) { try { store.set(K_EMPTY, 1); } catch { /* private mode */ } }
   else if (store.get(K_EMPTY, 0) && !store.get(K_UNVEILED, 0)) {

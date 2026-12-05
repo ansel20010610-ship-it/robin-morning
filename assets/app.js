@@ -3524,8 +3524,10 @@ async function boot() {
     // 後院 and 收藏's plate are drawn as of an hour too (asleep or awake, 今天吃了幾口, last night's goodnights, the morning's
     // diary): left open in the evening and woken in the morning, they stood as they were until the reader went away and
     // came back (audit 2026-11-11). Away for ten minutes or more, they are drawn afresh.
-    // (收藏 only on a phone that has the yard's plate on it; the page keeps its place.)
-    const yard = hiddenAt && Date.now() - hiddenAt > 10 * 60 * 1000 && (location.hash === "#/nest" || (location.hash === "#/saved" && sonder() && nest())) && !typing();
+    // (收藏 only on a phone that has the yard's plate on it; the page keeps its place. Not the palace, 宮殿穿堂: it has no yard
+    // plate, its light it paints itself on coming back (enfilade.js), and drawn again it let go of its pictures on the GPU and cut
+    // a walk under way short.)
+    const yard = hiddenAt && Date.now() - hiddenAt > 10 * 60 * 1000 && (location.hash === "#/nest" || (location.hash === "#/saved" && sonder() && nest() && !efMounted())) && !typing();
     if (yard) { const y = scrollY; route().then(() => window.scrollTo(0, y)); }
     else if (replay && (location.hash || "#/") === "#/" && scrollY < 400 && !typing()) route(); else refreshFront();
     if (stale) runAutoAdd();
