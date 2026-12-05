@@ -114,7 +114,47 @@ export function enfiladeHtml(d) {
     <div class="pl-box">${stationHtml(d.at, d, mix)}</div>
     <div class="pl-hot">${hotspots(d.at, d)}</div>
     <a class="sc-back pl-back"${first ? " hidden" : ""} data-back href="#/saved" aria-label="退回前廳"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <div class="pl-name" data-room="${esc(P.ST[d.at]?.room || "")}"${NAME_OFF.has(d.at) ? ' style="opacity:0"' : ""} aria-live="polite">${nameHtml(P.ST[d.at]?.room)}</div>
   </div>`;
+}
+
+// ——— the room's name under the picture (社長 11-30 點樣張「甲」: gold, no ground; 中文 large, the German small) ———
+// It stays put on the screen. Walking, it goes as the doorway comes near and the next room's comes once through it:
+// each threshold station stands just past its doorway, so on the way in the doorway is crossed near the end of the
+// step, on the way back near its start. In a run of steps (the plan) only the room arrived at is named.
+// Stations where it is not written: 近看平面圖, whose gold frame runs along the bottom under it (社長 11-30
+// 「近看平面圖修正一下就好」); the plan names every room itself. It goes as the eyes turn to the plan, comes back as they turn away.
+const NAME_OFF = new Set(["vorzimmer.plan"]);
+function nameHtml(room) { const n = P.NAMES?.[room]; return n ? `<b>${esc(n[0])}</b><i>${esc(n[1])}</i>` : ""; }
+function nameTo(room, ms, frames, swap) { // frames: [opacity, offset]…; swap: when (share of ms) the words change, unseen
+  const el = live.root.querySelector(".pl-name");
+  if (!el) return;
+  live.nameA?.cancel(); clearTimeout(live.nameT);
+  el.style.opacity = String(frames[frames.length - 1][0]);
+  live.nameA = el.animate(frames.map(([opacity, offset]) => ({ opacity, offset })), { duration: ms });
+  if (room != null && el.dataset.room !== room) live.nameT = setTimeout(() => { el.dataset.room = room; el.innerHTML = nameHtml(room); }, ms * swap);
+}
+// step k of n; off0: the walk set out from a station without the name (it is not there to fade), off1: it ends at one
+function nameStep(A, B, fw, ms, k, n, off0 = false, off1 = false) {
+  const room = P.ST[fw ? B : A].room, out = k === 0 && !off0, inn = k === n - 1 && !off1;
+  const F = fw ? { o: [[1, 0], [1, 0.35], [0, 0.65]], i: [[0, 0.75], [1, 1]], s: 0.7 } : { o: [[1, 0], [0, 0.2]], i: [[0, 0.3], [1, 0.6], [1, 1]], s: 0.25 };
+  if (out && inn) nameTo(room, ms, [...F.o, ...F.i], F.s);
+  else if (out) nameTo(null, ms, [...F.o, [0, 1]]);
+  else if (inn) nameTo(room, ms, [[0, 0], ...F.i], 0);
+  else if (k === n - 1) nameTo(room, ms, [[0, 0], [0, 1]], 0); // arriving where it stays off: only the words change, unseen
+}
+// a turn within the room to or from a station without the name (no step on the way): it goes or comes with the turn
+function nameTurn(A, B, ms) {
+  if (NAME_OFF.has(B) && !NAME_OFF.has(A)) nameTo(null, ms, [[1, 0], [0, 0.45], [0, 1]]);
+  else if (NAME_OFF.has(A) && !NAME_OFF.has(B)) nameTo(P.ST[B].room, ms, [[0, 0], [0, 0.4], [1, 1]], 0);
+}
+function nameAt(at) { // arrived (or no walk: 減少動態): the name as it should stand
+  const el = live.root.querySelector(".pl-name"), room = P.ST[at]?.room || "";
+  if (!el) return;
+  const a = live.nameA;
+  if (a?.playState === "running") { a.finished.then(() => { if (mounted() && live.at === at) nameAt(at); }, () => {}); return; }
+  clearTimeout(live.nameT); el.style.opacity = NAME_OFF.has(at) ? "0" : "";
+  if (el.dataset.room !== room) { el.dataset.room = room; el.innerHTML = nameHtml(room); }
 }
 
 let live = null; // { root, box, at, data, mix, moving, rigs }
@@ -327,14 +367,17 @@ export function walk(h) {
   live.root.classList.add("moving");
   (async () => {
     const turnIn = to !== a1, n = hops.length;
-    if (from !== a0) await turn(from, a0, 850, n === 0 && !turnIn);
+    if (from !== a0) { if (n === 0) nameTurn(from, a0, 850); await turn(from, a0, 850, n === 0 && !turnIn); }
     for (const [k, [A, B]] of hops.entries()) {
       if (!mounted() || live.at !== to) return;
       const ease = n === 1 ? "both" : k === 0 ? "in" : k === n - 1 ? "out" : "none";
       const ms = Math.max(650, (P.ST[B].loc[1] - P.ST[A].loc[1]) * (n === 1 ? 290 : 190));
+      await rig(A, B, live.mix || nowMix()).catch(() => {}); // the step's canvases first (kept), so the name keeps time with the picture
+      if (!mounted() || live.at !== to) return;
+      nameStep(A, B, fw, ms, k, n, NAME_OFF.has(from), NAME_OFF.has(to));
       await step(A, B, fw, ms, ease, k === n - 1 && !turnIn);
     }
-    if (mounted() && live.at === to && turnIn) await turn(a1, to, 900, true);
+    if (mounted() && live.at === to && turnIn) { if (n === 0) nameTurn(a1, to, 900); await turn(a1, to, 900, true); }
     if (!mounted() || live.at !== to) return;
     live.moving = null; live.root.classList.remove("moving");
     settle();
@@ -350,6 +393,7 @@ function settle() {
   const R = ROOMS[P.ST[live.at]?.room];
   if (R?.wire) live.unwire = R.wire(live.root, live.at, live.data, { mix: live.mix || nowMix(), quadMatrix, bbox, lit, W, H, st: P.ST[live.at] }) || null;
   live.root.querySelector(".pl-hot").innerHTML = hotspots(live.at, live.data);
+  nameAt(live.at);
   paint();
   setTimeout(() => ready(live.at), 500);
 }
