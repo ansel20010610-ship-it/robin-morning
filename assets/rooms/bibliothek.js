@@ -13,7 +13,7 @@
 //
 // On the wall a tap on his shelf looks closer: the picture enlarges about the shelf and gives way to the close one,
 // where every book can be told and tapped. A tap there draws the book forward and opens it (#/shelf/<slug>); coming
-// back from it, the shelf is still close. Back, a swipe down or a tap beside the books steps back to the wall. The
+// back from it, the shelf is still close. Back, a swipe up or a tap beside the books steps back to the wall. The
 // notebook on the standing desk opens 劃線本 (#/marks).
 //
 // When nothing has been read yet the room is under dust sheets (the station's `empty` variant, chosen by enfilade.js);
@@ -222,9 +222,9 @@ export function wire(root, id, d, c) {
       lift(root, zl, rect, { srcs: srcs(ZOOM.strip.slots, m2), t: m2.t, box: stripBox }, { srcs: srcs(ZOOM.slots, m2), t: m2.t, box: [0, 0, 804, 1748] }, href);
     }));
     closeTaps.querySelector(".pl-bibliothek-away").addEventListener("click", () => far(true));
-    let y0 = null; // a swipe down steps back to the wall (and no further: the palace's own swipe is not told)
+    let y0 = null; // a swipe up steps back to the wall (and no further: the palace's own swipe is not told; 社長 12-05 退回改往上滑)
     closeTaps.addEventListener("touchstart", (e) => { y0 = e.touches[0].clientY; }, { passive: true });
-    closeTaps.addEventListener("touchend", (e) => { if (y0 == null) return; const dy = e.changedTouches[0].clientY - y0; y0 = null; e.stopPropagation(); if (dy > 60) far(true); }, { passive: true });
+    closeTaps.addEventListener("touchend", (e) => { if (y0 == null) return; const dy = e.changedTouches[0].clientY - y0; y0 = null; e.stopPropagation(); if (dy < -60) far(true); }, { passive: true });
     wallTaps.after(closeTaps);
   };
   const anim = (el, kf, ms) => el.animate(kf, { duration: ms, easing: ease, fill: "forwards" });

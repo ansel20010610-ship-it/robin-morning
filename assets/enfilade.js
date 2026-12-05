@@ -895,7 +895,7 @@ function swipe(dx, dy, ms = 0) {
   if (ax >= 60 && ax > 1.5 * ay && S.kind === "page" && alongWall(live.at)) return false;
   if (ax >= 60) {
     // across where the head can turn that way: a slow swipe (to 1.2 s) too (編輯部自訂). On a threshold only one more across than up
-    // or down (|dx| > |dy|: up there is on into the next room, down back a room, as the spec has it); on a page a thumb's arc leaning
+    // or down (|dx| > |dy|: down there is on into the next room, up back a room, as the spec has it); on a page a thumb's arc leaning
     // as far as 56° from level still turns back (編輯部自訂). Where it cannot turn, a level swipe does nothing and a leaning one is up
     // or down, as before
     const sg = Math.sign(dx), back = S.kind === "page" && Math.sign((P.ST[S.axis]?.yaw || 0) - (S.yaw || 0)) === sg, pg = S.kind === "page" ? null : pageToward(live.at, sg);
@@ -903,7 +903,8 @@ function swipe(dx, dy, ms = 0) {
     if (ax > 1.5 * ay) return false;
   }
   if (ay < 60 || ms > 700) return false;
-  if (dy < 0) { const door = (S.hot || []).find(isDoor); if (door) location.hash = doorTo(door); return Boolean(door); }
+  // 往下滑走進下一間、往上滑退回（社長 12-05「退回上一個房間我要往上滑」，問過他選甲：上下對調，像用手指把地板拉過來）
+  if (dy > 0) { const door = (S.hot || []).find(isDoor); if (door) location.hash = doorTo(door); return Boolean(door); }
   const b = backOf(live.at);
   return Boolean(b) && stepBack(b);
 }
@@ -943,7 +944,7 @@ export function wireEnfilade(root, d) {
   const vis = () => { if (document.hidden || !root.isConnected) return; paint(); if (live?.root === root && !live.gone && (glStale() || live.held)) ready(live.at); };
   document.addEventListener("visibilitychange", vis);
   live.off = () => { clearInterval(tick); removeEventListener("resize", fit); document.removeEventListener("visibilitychange", vis); };
-  // the back arrow: the same step back as a swipe down (from a page its threshold, from a threshold the room before; the browser's
+  // the back arrow: the same step back as a swipe up (from a page its threshold, from a threshold the room before; the browser's
   // own back when the entry before is that one) — not app.js's wireBack, which always went back in history, wherever that led
   root.querySelector(".pl-back")?.addEventListener("click", (e) => {
     if (!live || live.root !== root || live.gone) return;
