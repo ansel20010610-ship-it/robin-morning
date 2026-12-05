@@ -1,0 +1,346 @@
+// 宮殿穿堂 (Enfilade), photographic (共同底子, 2026-11-29 night; the owner picked 丙 照片級 and, for its light, 乙 暗一階).
+// 收藏 is a wing of a Viennese palace, room after room with the doorways in one line, the garden and its wishing pool
+// beyond the ballroom's French doors. Every room is a set of photographs rendered in Blender (共同底子/blender), one
+// per station (where the camera stands) and per hour (seven: sunrise … night, the key frames of salon.js lightAt):
+// the page shows the two around the minute, one faded over the other. What changes (the counts on the brass, the
+// candles lit on the wreath, the doorways to tap) is DOM laid on the picture by four corners rendered with it
+// (matrix3d). Walking from one doorway to the next is the picture itself, drawn three times by depth (the room,
+// its near part, the rooms beyond) and each enlarged as the camera's step enlarges it, the next station's picture
+// showing through the doorway: only transform and opacity move, on four canvases made before the step is taken.
+// The data is assets/palace/suite.js (written by 共同底子/blender/post/suite.py, never by hand).
+import { esc, twNow, ROBIN_PATHS } from "./util.js";
+import { lightAt } from "./salon.js";
+import { sunTimes } from "./wetter.js";
+import { advent } from "./feasts.js";
+import { calm } from "./motion.js";
+import * as P from "./palace/suite.js";
+import { ROOMS } from "./palace/rooms.js"; // each room's own DOM on its pictures (assets/rooms/<key>.js), listed by the integration
+
+const W = P.RES[0], H = P.RES[1], DIR = "assets/palace/";
+const f = (n) => (Math.round(n * 100) / 100).toString();
+// the page at an address, if it is a station of the palace: the station's id, else null
+export const station = (h) => P.ROUTES[String(h || "").replace(/\/+$/, "")] || null;
+// which drawer of 收藏 (app.js DRAWERS) a room's brass counts
+const DRAWER = { bibliothek: "shelf", musikzimmer: "records", galerie: "museum", kupferstich: "prints", schreibkabinett: "poems",
+  muenzkabinett: "medals", kartenzimmer: "world" };
+
+// ——— the hour: the two pictures around the minute (the key frames of salon.js lightAt's DAY) ———
+const KEYS = [["night", "R", -80], ["sunrise", "R", 15], ["morning", "R", 160], ["noon", "N", 0], ["afternoon", "S", -95],
+  ["golden", "S", -30], ["dusk", "S", 30], ["night", "S", 75]];
+const hm = (s) => Number(s.slice(0, 2)) * 60 + Number(s.slice(3, 5));
+export function slotMix(m, rise, set) {
+  let R = hm(rise), S = hm(set);
+  if (!(R + 240 < S)) [R, S] = [370, 1040];
+  const at = { R, N: (R + S) / 2, S }, K = KEYS.map(([k, a, d]) => [at[a] + d, k]);
+  if (m <= K[0][0] || m >= K[K.length - 1][0]) return { a: "night", b: "night", t: 0 };
+  const j = K.findIndex(([t]) => t > m), [t0, a] = K[j - 1], [t1, b] = K[j], u = (m - t0) / (t1 - t0);
+  return { a, b, t: u * u * (3 - 2 * u) };
+}
+const minutes = () => (Number.isFinite(window.__efMinutes) ? window.__efMinutes : twNow().minutes);
+const nowMix = () => { const { rise, set } = sunTimes(); return slotMix(minutes(), rise, set); };
+// a station's pictures today: a variant if one holds (the room still empty under its white cloths, Christmas in the
+// antechamber…), else its own; `when` is "empty" (that room's drawer has nothing yet) or "MM-DD..MM-DD" (each year)
+let EMPTY = new Set();
+function inDays(when, md) { const [a, b] = when.split(".."); return a <= b ? md >= a && md <= b : md >= a || md <= b; }
+function slotsOf(id) {
+  const S = P.ST[id], md = twNow().date.slice(5);
+  for (const v of S.variants || []) if (v.when === "empty" ? EMPTY.has(S.room) : v.when && v.when.includes("..") && inDays(v.when, md)) return v.slots;
+  return S.slots;
+}
+const src = (id, k) => DIR + slotsOf(id)[k];
+
+// ——— DOM on the picture: a w×h box carried onto four corners (tl, tr, br, bl, picture pixels) ———
+function quadMatrix(w, h, q) {
+  const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q;
+  const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3;
+  let g = 0, k = 0;
+  if (Math.abs(sx) > 1e-9 || Math.abs(sy) > 1e-9) { const den = dx1 * dy2 - dx2 * dy1; g = (sx * dy2 - dx2 * sy) / den; k = (dx1 * sy - sx * dy1) / den; }
+  const a = x1 - x0 + g * x1, b = x3 - x0 + k * x3, d = y1 - y0 + g * y1, e = y3 - y0 + k * y3;
+  return `matrix3d(${[a / w, d / w, 0, g / w, b / h, e / h, 0, k / h, 0, 0, 1, 0, x0, y0, 0, 1].map((v) => +v.toFixed(8)).join(",")})`;
+}
+const bbox = (q) => { const xs = q.map((p) => p[0]), ys = q.map((p) => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
+// the light on an anchor at this hour, 0..1 of its noon brightness (post/station.py measured it under each picture)
+function lit(an, mix) {
+  const L = an.light; if (!L) return 1;
+  const v = (k) => (L[k] ? (L[k][0] + L[k][1] + L[k][2]) / 3 : 128), n = Math.max(1, v("noon"));
+  return Math.min(1.3, (v(mix.a) * (1 - mix.t) + v(mix.b) * mix.t) / n);
+}
+
+// the Advent wreath's candles lit today (advent.js's count: one more on each Sunday of Advent), none outside Advent
+function candles(date) {
+  const y = Number(date.slice(0, 4)), first = advent(y);
+  if (date < first || date > `${y}-12-24`) return 0;
+  return [0, 7, 14, 21].filter((k) => new Date(Date.parse(first) + k * 864e5).toISOString().slice(0, 10) <= date).length;
+}
+const countLine = (room, by) => { const x = by[DRAWER[room]]; return x ? (x.count ? `${x.count} ${x.unit}` : x.unit) : ""; };
+
+function overlays(id, d, mix) {
+  const S = P.ST[id], by = Object.fromEntries(d.drawers.map(([k, name, count, unit]) => [k, { name, count, unit }]));
+  let s = "";
+  for (const p of S.plaques || []) { // the brass under a lintel: what is inside (cut and filled with black wax)
+    const t = countLine(p.room, by), [x0, , x1] = bbox(p.quad);
+    if (!t || x1 - x0 < 80) continue; // too far to be read: the brass as it was rendered
+    const w = Math.round(p.size[0] * 1000), h = Math.round(p.size[1] * 1000), fs = Math.min(86, (w * 0.8) / Math.max(2.2, [...t].length * 0.92));
+    s += `<div class="pl-plaque" style="width:${w}px;height:${h}px;font-size:${f(fs)}px;--l:${f(lit(p, mix))};transform:${quadMatrix(w, h, p.quad)}"><span>${esc(t)}</span></div>`;
+  }
+  const n = candles(twNow().date);
+  (S.flames || []).slice(0, n).forEach((fl, i) => {
+    const [x0, y0, x1, y1] = bbox(fl.quad), cx = (x0 + x1) / 2, sz = Math.max(4, (y1 - y0));
+    s += `<i class="pl-flame" style="left:${f(cx)}px;top:${f(y1)}px;--s:${f(sz / 40)};--d:${f(i * 0.37)}s"><i></i></i>`;
+  });
+  const R = ROOMS[S.room];
+  if (R?.overlay) s += R.overlay(id, d, { mix, quadMatrix, bbox, lit, W, H, st: S });
+  if (d.bird && S.bird) s += `<svg class="pl-robin" viewBox="6 16 54 38" style="left:${f(S.bird[0])}px;top:${f(S.bird[1])}px;width:${f(S.bird[2])}px" aria-hidden="true">${ROBIN_PATHS.replace(/class="e-robin"/g, 'fill="#c0562a"').replace(/class="e-(wing|legs)"/g, 'fill="none" stroke="#2a1a10"').replace(/class="e-[a-z]+"/g, 'fill="#2a1a10"')}</svg>`;
+  return s;
+}
+function hotspots(id, d) {
+  const S = P.ST[id];
+  return (S.hot || []).map((h) => {
+    const [x0, y0, x1, y1] = bbox(h.quad), built = station(h.route);
+    return `<a class="pl-door" href="${esc(h.route)}" style="left:${f((x0 / W) * 100)}%;top:${f((y0 / H) * 100)}%;width:${f(((x1 - x0) / W) * 100)}%;height:${f(((y1 - y0) / H) * 100)}%" aria-label="${built ? "走進" : "打開"}${esc(h.label || "")}"></a>`;
+  }).join("");
+}
+function stationHtml(id, d, mix) {
+  return `<div class="pl-st" data-id="${id}"><img class="pl-im" src="${src(id, mix.a)}" alt="" draggable="false"><img class="pl-im b" src="${src(id, mix.b)}" style="opacity:${f(mix.t)}" alt="" draggable="false"><div class="pl-ov">${overlays(id, d, mix)}</div></div>`;
+}
+
+// d: { drawers: app.js's DRAWERS, bird (a 特供版 phone), at: a station id, enter }
+const emptyRooms = (d) => new Set(Object.entries(DRAWER).filter(([, k]) => d.drawers.some(([dk, , n]) => dk === k && !n)).map(([room]) => room));
+export function enfiladeHtml(d) {
+  EMPTY = emptyRooms(d);
+  const mix = nowMix(), first = d.at === P.ORDER[0];
+  return `<div class="pl" data-at="${d.at}" aria-label="收藏：宮殿穿堂">
+    <i class="pl-sky" aria-hidden="true"></i>
+    <div class="pl-box">${stationHtml(d.at, d, mix)}</div>
+    <div class="pl-hot">${hotspots(d.at, d)}</div>
+    <a class="sc-back pl-back"${first ? " hidden" : ""} data-back href="#/saved" aria-label="退回前廳"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+  </div>`;
+}
+
+let live = null; // { root, box, at, data, mix, moving, rigs }
+export const mounted = () => Boolean(live?.root?.isConnected);
+
+// ——— pictures, decoded before they are wanted ———
+const IMG = new Map();
+function image(url) {
+  let p = IMG.get(url);
+  if (!p) {
+    const im = new Image(); im.decoding = "async"; im.src = url;
+    p = (im.decode ? im.decode() : new Promise((r) => { im.onload = r; })).then(() => im, () => im);
+    IMG.set(url, p);
+    if (IMG.size > 40) IMG.delete(IMG.keys().next().value);
+  }
+  return p;
+}
+const mixImages = (id, mix) => Promise.all([image(src(id, mix.a)), image(src(id, mix.b))]);
+
+// the hour's light: the two pictures and the fade between them; the sky behind the panes (salon.js lightAt's sky)
+function paint() {
+  if (!mounted() || live.moving) return;
+  const mix = nowMix(), st = live.box.querySelector(".pl-st"), [ia, ib] = st.querySelectorAll(".pl-im"), id = live.at;
+  const { rise, set } = sunTimes(), L = lightAt(minutes(), rise, set);
+  live.root.querySelector(".pl-sky").style.background = `linear-gradient(${L.sky.map((c, i) => `rgb(${c.map(Math.round).join(",")}) ${i * 33}%`).join(",")})`;
+  const same = live.mix && live.mix.a === mix.a && live.mix.b === mix.b;
+  live.mix = mix;
+  if (same) { ib.style.opacity = f(mix.t); return; }
+  mixImages(id, mix).then(() => { if (!mounted() || live.at !== id || live.moving) return; ia.src = src(id, mix.a); ib.src = src(id, mix.b); ib.style.opacity = f(mix.t); });
+}
+
+// ——— the step from one doorway to the next ———
+// One station's picture drawn into three canvases — whole, the room (masks.room), its near part (masks.near) — and
+// the next station's whole; each scaled about the vanishing point by d / (d − m) for its depth d as the camera
+// steps m metres on: the near part fastest, the room, the rooms seen through the doorway, the next picture exact.
+function canvasOf(imgs, mix, mask) {
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  x.drawImage(imgs[0], 0, 0, W, H);
+  if (mix.t > 0.003) { x.globalAlpha = mix.t; x.drawImage(imgs[1], 0, 0, W, H); x.globalAlpha = 1; }
+  if (mask) { x.globalCompositeOperation = "destination-in"; x.drawImage(mask, 0, 0, W, H); }
+  return c;
+}
+// the next picture's edges softened (so it melts into the soft copy under it), and that soft copy
+function feather(c, px) {
+  const m = document.createElement("canvas"); m.width = W; m.height = H;
+  const y = m.getContext("2d"), ramp = (x1, y1, n) => { const g = y.createLinearGradient(0, 0, x1, y1); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(px / n, "#000"); g.addColorStop(1 - px / n, "#000"); g.addColorStop(1, "rgba(0,0,0,0)"); return g; };
+  y.fillStyle = ramp(W, 0, W); y.fillRect(0, 0, W, H);
+  y.globalCompositeOperation = "destination-in"; y.fillStyle = ramp(0, H, H); y.fillRect(0, 0, W, H);
+  const x = c.getContext("2d"); x.globalCompositeOperation = "destination-in"; x.drawImage(m, 0, 0); x.globalCompositeOperation = "source-over";
+  return c;
+}
+function softOf(imgs, mix) { // a twelfth the size: only the colours and the light are left, as at the edge of the eye when walking
+  const c = document.createElement("canvas"); c.width = W / 12; c.height = H / 12;
+  const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(imgs[0], 0, 0, c.width, c.height);
+  if (mix.t > 0.003) { x.globalAlpha = mix.t; x.drawImage(imgs[1], 0, 0, c.width, c.height); }
+  return c;
+}
+async function rig(A, B, mix) {
+  const key = `${A}>${B}>${mix.a}${mix.b}${mix.t.toFixed(2)}`;
+  if (live.rigs.has(key)) return live.rigs.get(key);
+  const SA = P.ST[A], SB = P.ST[B];
+  const [ia, ib, mr, mn] = await Promise.all([mixImages(A, mix), mixImages(B, mix), image(DIR + SA.masks.room), image(DIR + SA.masks.near)]);
+  const r = { c2: canvasOf(ia, mix), c1: canvasOf(ia, mix, mr), c0: canvasOf(ia, mix, mn), cB: feather(canvasOf(ib, mix), 64), cW: softOf(ib, mix),
+    move: SB.loc[1] - SA.loc[1], dW: SA.masks.d_wall, dN: SA.masks.d_next, dB: SB.masks.d_wall, z0: SA.masks.d_near * 0.85, vp: SA.vp };
+  live.rigs.set(key, r);
+  if (live.rigs.size > 4) live.rigs.delete(live.rigs.keys().next().value);
+  return r;
+}
+const smooth = (t) => t * t * (3 - 2 * t), clamp = (x) => Math.max(0, Math.min(1, x));
+function frame(r, layers, p) {
+  const m = r.move * p, sc = (d) => d / Math.max(0.04, d - m);
+  const s0 = sc(r.z0), s1 = sc(r.dW), s2 = sc(r.dN), sB = r.dB / Math.max(0.04, r.dN - m);
+  const [l0, l1, l2, lB, lW] = layers;
+  // bottom up: the next picture, wider and soft (what the doorway's camera cannot see: the walls just past the door);
+  // this picture as the rooms beyond, fading as the next picture comes in over it; the room and its near part on top
+  lW.style.transform = "none"; // the next picture as taken: it covers the screen, and is exactly the picture when the step ends
+  l2.style.transform = `scale(${s2.toFixed(5)})`; l2.style.opacity = (1 - clamp((p - 0.04) / 0.34)).toFixed(3);
+  lB.style.transform = `scale(${sB.toFixed(5)})`; lB.style.opacity = clamp((p - 0.02) / 0.3).toFixed(3);
+  const o1 = m >= r.dW - 0.05 ? 0 : 1 - clamp((s1 - 3.0) / 0.8), o0 = m >= r.z0 - 0.05 ? 0 : 1 - clamp((s0 - 1.8) / 0.6);
+  l1.style.opacity = o1.toFixed(3); l1.style.transform = `scale(${o1 > 0 ? s1.toFixed(5) : 1})`;
+  l0.style.opacity = o0.toFixed(3); l0.style.transform = `scale(${o0 > 0 ? s0.toFixed(5) : 1})`;
+}
+// one step, forward (A to B) or back (B to A), `ms` long; `ease` the shape of the walk ("both" alone, "in"/"out"/"none" in a run of steps)
+async function step(A, B, fw, ms, ease) {
+  const mix = live.mix || nowMix(), r = await rig(A, B, mix);
+  if (!mounted()) return;
+  const wrap = document.createElement("div"); wrap.className = "pl-walk";
+  wrap.style.cssText = `--vx:${f(r.vp[0])}px;--vy:${f(r.vp[1])}px`;
+  const layers = [r.c0, r.c1, r.c2, r.cB, r.cW];
+  for (const c of [r.cW, r.c2, r.cB, r.c1, r.c0]) wrap.append(c);
+  frame(r, layers, fw ? 0 : 1);
+  live.box.append(wrap);
+  const old = live.box.querySelector(".pl-st");
+  old.style.visibility = "hidden";
+  const e = (t) => (ease === "both" ? smooth(t) : ease === "in" ? t * t : ease === "out" ? 1 - (1 - t) * (1 - t) : t);
+  await new Promise((done) => {
+    const t0 = performance.now();
+    const tick = (now) => {
+      const u = Math.min(1, (now - t0) / ms), p = fw ? e(u) : 1 - e(u);
+      frame(r, layers, p);
+      if (u < 1 && mounted()) live.moving = requestAnimationFrame(tick); else done();
+    };
+    live.moving = requestAnimationFrame(tick);
+  });
+  if (!mounted()) return;
+  const to = fw ? B : A;
+  old.remove();
+  const tmp = document.createElement("div"); tmp.innerHTML = stationHtml(to, live.data, mix);
+  const st = tmp.firstElementChild; st.style.opacity = "0";
+  live.box.append(st); // over the walk: the same picture, sharp to its edges, faded in
+  await Promise.all([...st.querySelectorAll("img")].map((i) => (i.decode ? i.decode().catch(() => {}) : 0)));
+  await st.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "linear" }).finished.catch(() => {});
+  st.style.opacity = "";
+  wrap.remove();
+}
+
+// A turn within a room, from its threshold to a page station (or back): the room swings past — the one picture slides
+// away the way the eyes turn and fades, the other comes in from the other side. `yaw` from the stations (+90 = left).
+async function turn(A, B, ms) {
+  const mix = live.mix || nowMix(), [ia, ib] = await Promise.all([mixImages(A, mix), mixImages(B, mix)]);
+  if (!mounted()) return;
+  const cA = canvasOf(ia, mix), cB = canvasOf(ib, mix), dy = (P.ST[B].yaw || 0) - (P.ST[A].yaw || 0), sg = dy === 0 ? 1 : Math.sign(dy);
+  const wrap = document.createElement("div"); wrap.className = "pl-walk pl-turn";
+  wrap.append(cB, cA); live.box.append(wrap);
+  const old = live.box.querySelector(".pl-st"); old.style.visibility = "hidden";
+  await new Promise((done) => {
+    const t0 = performance.now();
+    const tick = (now) => {
+      const u = Math.min(1, (now - t0) / ms), e = smooth(u);
+      cA.style.transform = `translateX(${(sg * W * 0.42 * e).toFixed(1)}px) scale(${(1 + 0.05 * e).toFixed(4)})`; cA.style.opacity = (1 - clamp((e - 0.15) / 0.6)).toFixed(3);
+      cB.style.transform = `translateX(${(-sg * W * 0.30 * (1 - e)).toFixed(1)}px) scale(${(1.04 - 0.04 * e).toFixed(4)})`; cB.style.opacity = clamp(e / 0.55).toFixed(3);
+      if (u < 1 && mounted()) live.moving = requestAnimationFrame(tick); else done();
+    };
+    live.moving = requestAnimationFrame(tick);
+  });
+  if (!mounted()) return;
+  old.outerHTML = stationHtml(B, live.data, mix);
+  await Promise.all([...live.box.querySelectorAll(".pl-st img")].map((i) => (i.decode ? i.decode().catch(() => {}) : 0)));
+  wrap.remove();
+}
+const axisOf = (id) => (P.ST[id]?.kind === "page" ? P.ST[id].axis : id);
+
+// For app.js: the page at `h` is a station of the palace already on screen — walk there instead of drawing:
+// turn back to the room's threshold if at one of its pages, step along the line of doorways (one room at a time,
+// several in one run when the plan is tapped), turn to the page.
+export function walk(h) {
+  const to = station(h);
+  if (!to || !mounted() || live.at === to) return false;
+  const from = live.at, a0 = axisOf(from), a1 = axisOf(to), i0 = P.ORDER.indexOf(a0), i1 = P.ORDER.indexOf(a1);
+  live.at = to; live.root.dataset.at = to;
+  live.root.querySelector(".pl-hot").innerHTML = "";
+  live.root.querySelector(".pl-back").hidden = to === P.ORDER[0];
+  if (calm() || i0 < 0 || i1 < 0) { live.box.innerHTML = stationHtml(to, live.data, live.mix || nowMix()); settle(); return true; }
+  const fw = i1 > i0, hops = [];
+  for (let i = i0; i !== i1; i += fw ? 1 : -1) hops.push(fw ? [P.ORDER[i], P.ORDER[i + 1]] : [P.ORDER[i - 1], P.ORDER[i]]);
+  live.root.classList.add("moving");
+  (async () => {
+    if (from !== a0) await turn(from, a0, 850);
+    for (const [k, [A, B]] of hops.entries()) {
+      if (!mounted() || live.at !== to) return;
+      const n = hops.length, ease = n === 1 ? "both" : k === 0 ? "in" : k === n - 1 ? "out" : "none";
+      const ms = Math.max(650, (P.ST[B].loc[1] - P.ST[A].loc[1]) * (n === 1 ? 290 : 190));
+      await step(A, B, fw, ms, ease);
+    }
+    if (mounted() && live.at === to && to !== a1) await turn(a1, to, 900);
+    if (!mounted() || live.at !== to) return;
+    live.moving = null; live.root.classList.remove("moving");
+    settle();
+  })();
+  return true;
+}
+// arrived: the doorways to tap, the hour's light, the next steps made ready
+function settle() {
+  if (!mounted()) return;
+  live.moving = null;
+  live.unwire?.(); live.unwire = null;
+  const R = ROOMS[P.ST[live.at]?.room];
+  if (R?.wire) live.unwire = R.wire(live.root, live.at, live.data, { mix: live.mix || nowMix(), quadMatrix, bbox, lit, W, H, st: P.ST[live.at] }) || null;
+  live.root.querySelector(".pl-hot").innerHTML = hotspots(live.at, live.data);
+  paint();
+  setTimeout(() => ready(live.at), 500);
+}
+// the steps that can be taken from here (on and back), their canvases made while nothing moves
+function ready(at) {
+  if (!mounted() || live.at !== at || live.moving) return;
+  const i = P.ORDER.indexOf(at), mix = live.mix || nowMix();
+  if (i >= 0 && i + 1 < P.ORDER.length) rig(at, P.ORDER[i + 1], mix).catch(() => {});
+  if (i > 0) rig(P.ORDER[i - 1], at, mix).catch(() => {});
+  for (const [id, e] of Object.entries(P.ST)) if (e.axis === at || id === P.ST[at]?.axis) mixImages(id, mix).catch(() => {}); // the room's pages, decoded
+}
+
+export function wireEnfilade(root, d) {
+  if (!root) return;
+  const box = root.querySelector(".pl-box");
+  live = { root, box, at: d.at, data: d, mix: null, moving: null, rigs: new Map(), unwire: null };
+  EMPTY = emptyRooms(d);
+  const fit = () => root.style.setProperty("--k", (root.clientWidth / W).toFixed(5));
+  fit(); addEventListener("resize", fit);
+  paint();
+  const tick = setInterval(() => { if (!root.isConnected) { clearInterval(tick); removeEventListener("resize", fit); return; } if (!document.hidden) paint(); }, 2 * 60 * 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && root.isConnected) paint(); });
+  // a swipe up walks on into the next room (or opens its page as it is, if it is not built yet), down walks back
+  let y0 = null, t0 = 0;
+  root.addEventListener("touchstart", (e) => { y0 = e.touches[0].clientY; t0 = Date.now(); }, { passive: true });
+  root.addEventListener("touchend", (e) => {
+    if (y0 == null || live.moving) return;
+    const dy = e.changedTouches[0].clientY - y0; y0 = null;
+    if (Date.now() - t0 > 700 || Math.abs(dy) < 60) return;
+    const i = P.ORDER.indexOf(live.at);
+    if (dy < 0) { const next = P.ST[live.at]?.hot?.find((h) => /^door\d+\.opening$/.test(h.id)); if (next) location.hash = next.route; }
+    else if (i > 0) history.back();
+  }, { passive: true });
+  settle();
+  if (d.enter && !calm()) { // arriving from another tab: the camera settles a step forward as the light comes up
+    const st = box.querySelector(".pl-st"), vp = P.ST[d.at].vp;
+    st.style.transformOrigin = `${vp[0]}px ${vp[1]}px`;
+    st.animate([{ transform: "scale(.965)", opacity: 0.2 }, { transform: "scale(1)", opacity: 1 }], { duration: 900, easing: "cubic-bezier(.2,.7,.2,1)" });
+  }
+}
+
+// probe only (共同底子/工具): hold the walk from A to B at fraction p (still frames for the report)
+export async function holdAt(p, A = P.ORDER[0], B = P.ORDER[1]) {
+  if (!mounted()) return;
+  const r = await rig(A, B, live.mix || nowMix());
+  let wrap = live.box.querySelector(".pl-walk");
+  if (!wrap) { wrap = document.createElement("div"); wrap.className = "pl-walk"; wrap.style.cssText = `--vx:${f(r.vp[0])}px;--vy:${f(r.vp[1])}px`; for (const c of [r.cW, r.c2, r.cB, r.c1, r.c0]) wrap.append(c); live.box.append(wrap); live.box.querySelector(".pl-st").style.visibility = "hidden"; }
+  frame(r, [r.c0, r.c1, r.c2, r.cB, r.cW], p);
+}

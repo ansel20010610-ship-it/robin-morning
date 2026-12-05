@@ -3948,3 +3948,36 @@ html.room-in, html.room-in body { overflow-x: clip; } /* both: with the root's o
 .gp-sec { scroll-margin-top: 112px; }
 .gl-lesson .gl-goal .gc-turn { display: inline-block; flex: none; }
 .gl-lesson .gl-wait { margin: 14px 0 4px !important; text-align: center; font: 15px "Noto Serif TC", serif; }
+
+/* ——— 宮殿穿堂 (enfilade.js; photographic, 共同底子 2026-11-29) ———
+   The pictures are 804×1748 (the phone's screen at 2×): .pl-box is that size, scaled to the width by --k, so every
+   anchor, overlay and the walk's canvases are laid in picture pixels. Only transform and opacity move. */
+.pl { position: relative; overflow: hidden; background: #1c140e; height: calc(100vh - var(--nav-h) - var(--dock-h) - env(safe-area-inset-bottom)); touch-action: pan-x; -webkit-user-select: none; user-select: none; contain: strict; }
+@supports (height: 100svh) { .pl { height: calc(100svh - var(--nav-h) - var(--dock-h) - env(safe-area-inset-bottom)); } }
+.pl-sky { position: absolute; inset: 0; background: #9cbcd8; }
+.pl-box { position: absolute; left: 0; top: 0; width: 804px; height: 1748px; transform-origin: 0 0; transform: scale(var(--k, .5)); }
+.pl-st { position: absolute; inset: 0; }
+.pl-im { position: absolute; left: 0; top: 0; width: 804px; height: 1748px; display: block; -webkit-user-drag: none; }
+.pl-ov { position: absolute; inset: 0; pointer-events: none; }
+.pl-ov > * { position: absolute; }
+/* the brass under a lintel: the count cut into it and filled with black wax; its lower edge catches the light */
+.pl-plaque { left: 0; top: 0; transform-origin: 0 0; display: flex; align-items: center; justify-content: center; }
+.pl-plaque span { font-family: "Cormorant Garamond", "Noto Serif TC", "Songti TC", serif; font-weight: 600; letter-spacing: .06em; line-height: 1; white-space: nowrap;
+  color: #2b2119; text-shadow: 0 .045em 0 rgba(255, 236, 190, calc(.42 * var(--l, 1))), 0 -.03em 0 rgba(40, 24, 8, .35); opacity: .92; }
+/* a candle's flame on the Advent wreath (lit by the week of Advent): a halo that breathes, a flame that wavers */
+.pl-flame { width: 0; height: 0; }
+.pl-flame::before { content: ""; position: absolute; left: -90px; top: -120px; width: 180px; height: 180px; border-radius: 50%; transform: scale(var(--s, 1));
+  background: radial-gradient(closest-side, rgba(255, 196, 120, .30), rgba(255, 160, 80, .10) 55%, transparent); animation: pl-breathe 3.1s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.pl-flame > i { position: absolute; left: -6px; top: -30px; width: 12px; height: 30px; transform-origin: 50% 100%; transform: scale(var(--s, 1));
+  border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%; background: radial-gradient(ellipse 40% 55% at 50% 72%, #fff7da, #ffd27a 45%, rgba(255, 140, 40, .85) 70%, rgba(255, 120, 30, 0) 100%);
+  animation: pl-waver 1.7s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes pl-waver { 0%, 100% { transform: scale(var(--s, 1)) rotate(-1.5deg); } 50% { transform: scale(calc(var(--s, 1) * 1.04), calc(var(--s, 1) * .95)) rotate(1.8deg); } }
+@keyframes pl-breathe { 0%, 100% { opacity: .85; } 50% { opacity: 1; } }
+.pl-robin { position: absolute; height: auto; }
+.pl-hot { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 804 / 1748; }
+.pl-door { position: absolute; display: block; -webkit-tap-highlight-color: transparent; }
+.pl.moving .pl-hot, .pl.moving .pl-back { pointer-events: none; }
+.pl-walk { position: absolute; inset: 0; }
+.pl-walk canvas { position: absolute; left: 0; top: 0; width: 804px; height: 1748px; transform-origin: var(--vx) var(--vy); will-change: transform, opacity; }
+.pl-back { z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .pl-flame > i, .pl-flame::before { animation: none; } }

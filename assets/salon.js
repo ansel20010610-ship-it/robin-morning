@@ -721,7 +721,7 @@ const minutesOf = (s) => Number(s.slice(0, 2)) * 60 + Number(s.slice(3, 5));
 // patch as it was drawn, 37 and 215 below the foot of the wall) and `reach` (the shadows' length, 1 at about nine).
 // The panes (`sun`) and the shadows cast (`shade`) go with the sun over the horizon, fading in its first 3°: below it
 // neither, only the contact shadows under the feet.
-function lightAt(m, rise, set) {
+export function lightAt(m, rise, set) { // exported for the enfilade sample (enfilade.js)
   let [R, S] = [minutesOf(rise), minutesOf(set)];
   if (!(R + 240 < S)) { const f = sunTimes(null); [R, S] = [minutesOf(f.rise), minutesOf(f.set)]; } // a day that cannot be: the times sunTimes falls back on
   const noon = (R + S) / 2, at = { R, N: noon, S }, K = DAY.map(([a, dt, k]) => [at[a] + dt, FRAMES[k]]), j = K.findIndex(([t]) => t > m);

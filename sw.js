@@ -6,12 +6,15 @@ const CONTENT = "robin-content";
 // Pictures and font files, kept as they are seen so an article read once still shows its images offline.
 const IMAGES = "robin-images";
 const FONTS = "robin-fonts";
-const KEEP = [CACHE, CONTENT, IMAGES, FONTS];
-const LIMIT = { [IMAGES]: 400, [FONTS]: 400 }; // entries; the oldest go first
-const BYTES = { [IMAGES]: 60 * 1024 * 1024 }; // and a byte budget for the pictures: 400 heroes ran to ~180 MB (audit 2026-11-08), Safari's quota is the real limit
+// 宮殿穿堂's pictures (assets/palace/, ~1 MB a station): their names carry their content's hash, so they are kept
+// across deploys (the shell cache is not) and only the ones seen are fetched; the oldest go first past the budget.
+const PALACE = "robin-palace";
+const KEEP = [CACHE, CONTENT, IMAGES, FONTS, PALACE];
+const LIMIT = { [IMAGES]: 400, [FONTS]: 400, [PALACE]: 400 }; // entries; the oldest go first
+const BYTES = { [IMAGES]: 60 * 1024 * 1024, [PALACE]: 80 * 1024 * 1024 }; // and a byte budget for the pictures: 400 heroes ran to ~180 MB (audit 2026-11-08), Safari's quota is the real limit
 const IMAGE_HOSTS = new Set(["upload.wikimedia.org", "thumb.wikimedia.org", "tile.loc.gov"]);
 const SHELL = ["index.html", "assets/style.css", "assets/app.js", "assets/games.js", "assets/lessons.js", "assets/util.js", "assets/blocks.js", "assets/stamps.js", "assets/feasts.js", "assets/advent.js", "assets/masthead.js",
-  "assets/pitch.js", "assets/pull.js", "assets/spotify.js", "assets/speak.js", "assets/notify.js", "assets/motion.js", "assets/marks.js", "assets/press.js", "assets/wetter.js", "assets/outdoor.js", "assets/outdoor-card.js", "assets/rainbag.js", "assets/almanac.js", "assets/market.js", "assets/boerse.js", "assets/world.js", "assets/nest.js", "assets/jupiter.js", "assets/shelf.js", "assets/records.js", "assets/cabinet.js", "assets/phono.js", "assets/medals.js", "assets/prints.js", "assets/poems.js", "assets/museum.js", "assets/salon.js", "assets/cities.js", "assets/yueling.js", "assets/robin.svg", "assets/world.svg", "assets/globe.json", "manifest.webmanifest"];
+  "assets/pitch.js", "assets/pull.js", "assets/spotify.js", "assets/speak.js", "assets/notify.js", "assets/motion.js", "assets/marks.js", "assets/press.js", "assets/wetter.js", "assets/outdoor.js", "assets/outdoor-card.js", "assets/rainbag.js", "assets/almanac.js", "assets/market.js", "assets/boerse.js", "assets/world.js", "assets/nest.js", "assets/jupiter.js", "assets/shelf.js", "assets/records.js", "assets/cabinet.js", "assets/phono.js", "assets/medals.js", "assets/prints.js", "assets/poems.js", "assets/museum.js", "assets/salon.js", "assets/enfilade.js", "assets/palace/suite.js", "assets/palace/rooms.js", "assets/cities.js", "assets/yueling.js", "assets/robin.svg", "assets/world.svg", "assets/globe.json", "manifest.webmanifest"];
 const DATA = ["content/config.json", "content/index.json", "content/onthisday.json"];
 const TIMEOUT = 4000; // ms to wait for the network before answering content from the cache
 const ROOT = new URL(self.registration.scope).pathname;
@@ -115,6 +118,7 @@ self.addEventListener("fetch", (e) => {
   const p = u.pathname.slice(ROOT.length);
   // Other pages (oauth/spotify/callback) are left to the network.
   if (e.request.mode === "navigate") { if (p === "" || p === "index.html") e.respondWith(appPage(e.request)); }
+  else if (p.startsWith("assets/palace/") && /\.(webp|png)$/.test(p)) e.respondWith(kept(e, PALACE)); // 宮殿穿堂: hashed names, kept across deploys
   else if (p.startsWith("content/") || p.startsWith("ics/")) e.respondWith(networkFirst(e)); // ics/: calendar files, rewritten at every deploy
   else e.respondWith(cacheFirst(e.request));
 });

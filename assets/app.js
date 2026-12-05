@@ -31,6 +31,7 @@ import { poemsHtml, wirePoems, toTop as letterOnTop } from "./poems.js";
 import { salonHtml, roomHtml, wireRoom, wallSilk } from "./museum.js";
 import { gamesHtml, wireGames, deskHtml } from "./games.js";
 import { salonRoom, wireSalon, redrawBird, roomMove, arrive } from "./salon.js";
+import { enfiladeHtml, wireEnfilade, walk as efWalk, station as efStation, mounted as efMounted } from "./enfilade.js"; // sample 丙 (宮殿穿堂)
 
 const S = { cfg: null, index: null, articles: new Map() };
 const main = $("#main");
@@ -599,9 +600,7 @@ async function viewRecord(date, my) {
 // 我的書架 (#/shelf, one of 收藏's corners; the owner, 2026-11-18): the finished books, the newest facing out.
 async function viewShelf(my) {
   if (S.book === undefined) { main.innerHTML = `<div class="wrap"><p class="empty">翻書中……</p></div>`; await loadBook(); if (my !== undefined && my !== routeSeq) return; }
-  const books = shelf(), reading = readingBook();
-  main.innerHTML = scenePage("Bibliothek", "我的書架", "#/saved", `<div class="sc-scene sc-wall shelf-scene"><i class="sc-lamp"></i>${shelfHtml(books, reading)}${books.length || reading ? "" : '<p class="sc-empty">讀完一整本連載，它就會變成一本精裝書，收在這裡。</p>'}</div>`);
-  wireBack();
+  drawEnfilade("bibliothek.axis"); // 宮殿穿堂 (共同底子 demo): the library's threshold; its bookcase is the 書房 room's to build
   document.title = `我的書架｜${S.cfg.title}`;
 }
 // A book on the shelf, opened (#/shelf/<slug>): the bookplate on the endpaper under the cover. The first opening is
@@ -2507,8 +2506,24 @@ const savedRows = () => saved().map((k) => {
   const a = issueBy(date)?.articles.find((x) => x.column === c);
   return a && isPublished(date) ? { date, a, k } : null;
 }).filter(Boolean);
-function viewSaved() {
-  resetPrints(); // from 收藏 the 版畫冊 opens on all the prints laid out
+// sample 丙 (宮殿穿堂): 收藏 and 我的書架 are two stations of one enfilade; drawn here, walked between by route().
+function drawEnfilade(at) {
+  const read = readSet(), sv = savedRows().length;
+  const stl = stampsEarned(), mu = museum(), rcl = records(), pml = poems(), prl0 = prints(), books = shelf(), reading = readingBook(), wd = worldState(publishedIssues(), read).read;
+  const n = allMarks().length, st = stl.length, w = wd.length, bk = books.length + (reading ? 1 : 0), rc = rcl.length, mdl = medals().length, prl = prl0.length, pol = pml.length, mul = mu.length;
+  const DRAWERS = [["stamps", "郵票冊", st, st ? "張" : "還沒有郵票"], ["marks", "劃線本", n, n ? "處劃線" : "還沒有劃線"], ["world", "你讀過的世界", w, w ? "國" : "還沒出發"],
+    ["museum", "美術館", mul, mul ? "件" : "還沒有作品"], ["poems", "詩箋", pol, pol ? "張" : "還沒有詩箋"], ["prints", "版畫冊", prl, prl ? "張" : "還沒有版畫"], ["medals", "紀念章", mdl, mdl ? "枚" : "還沒有紀念章"],
+    ["records", "唱片櫃", rc, rc ? "張" : "還沒有唱片"], ["shelf", "我的書架", bk, bk ? "冊" : "還沒有讀完的書"], ["list", "收進來的", sv, sv ? "篇" : "還沒有收藏的文章"]];
+  const d = { drawers: DRAWERS, books, reading, bird: sonder(), at, enter: at === "vorzimmer.axis" && !efStation(cameFrom) };
+  main.innerHTML = `<div class="sammlung"><h1 class="sc-sr">收藏</h1>${enfiladeHtml(d)}</div>`;
+  wireBack();
+  wireEnfilade(main.querySelector(".pl"), d);
+}
+async function viewSaved(my) {
+  if (S.book === undefined) { await loadBook(); if (my !== undefined && my !== routeSeq) return; }
+  resetPrints();
+  if (!new URLSearchParams(location.search).has("salon")) { drawEnfilade("vorzimmer.axis"); if (sonder()) nestSeen(); return; } // 宮殿穿堂; ?salon shows the room as it is
+ // from 收藏 the 版畫冊 opens on all the prints laid out
   // 收藏 is the salon and nothing else (the owner, 2026-11-19): one screen, each corner a thing in the room (salon.js) —
   // the articles starred too, as the clippings in the letter rack (#/saved/list), and on a 特供版 phone the yard's robin.
   const read = readSet(), sv = savedRows().length;
@@ -3250,6 +3265,7 @@ async function route(ev) {
   // 收藏's room (salon.js): into one of its corners, the room's camera instead of the cross-fade; back out, the reverse.
   const rm = roomMove(h, { from: cameFrom, left, ev: Boolean(ev) });
   if (rm && !rm.keep) morph = null;
+  if (efStation(h) && (efMounted() || efStation(h) === "vorzimmer.axis")) morph = null; // 宮殿穿堂: the palace moves its own camera
   lastTapped = null;
   plateLater = Boolean(art && morph?.to);
   const draw = async () => {
@@ -3274,6 +3290,7 @@ async function route(ev) {
 // The view for the address: an article (`art`), or one of the pages.
 async function drawRoute(h, art, my) {
   let m;
+  if (efStation(h) && efWalk(h)) { document.title = `${h === "#/shelf" ? "我的書架" : "收藏"}｜${S.cfg.title}`; return; } // sample 丙: walked, not drawn
   if (art) await viewArticle(art[1], art[2], my);
   else if ((m = h.match(/^#\/issue\/(\d{4}-\d{2}-\d{2})/))) viewFront(m[1]);
   else if ((m = h.match(/^#\/column\/([\w-]+)/))) viewColumn(m[1]);
@@ -3289,7 +3306,7 @@ async function drawRoute(h, art, my) {
   else if (h.startsWith("#/nest")) viewNest(h.startsWith("#/nest/settings") ? "settings" : h.startsWith("#/nest/album") ? "album" : ""); // 相簿: the bird's life (nest.js renderNestAlbum)
   else if ((m = h.match(/^#\/random(?:\/(\d{4}-\d{2}-\d{2})\/([\w-]+))?/))) viewRandom(m[1], m[2]);
   else if (h.startsWith("#/saved/list")) viewSavedList();
-  else if (h.startsWith("#/saved")) viewSaved();
+  else if (h.startsWith("#/saved")) await viewSaved(my);
   else if (h.startsWith("#/marks")) viewMarks();
   else if ((m = h.match(/^#\/shelf\/([\w-]+)/))) await viewShelfBook(m[1], my);
   else if (h.startsWith("#/shelf")) await viewShelf(my);
