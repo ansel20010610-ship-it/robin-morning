@@ -1,13 +1,13 @@
 {
   "column": "football",
   "date": "2026-12-06",
-  "title": "亞馬爾缺陣的夜晚，Deco 說一月沒人走就沒人來",
-  "dek": "巴薩 42 分、58 球，凌晨 4 點迎戰第 15 名的塞爾塔；Deco 說一月轉會窗，沒人離開就沒人加入。",
-  "brief": "巴薩 12 月 6 日（週日）凌晨 4 點在諾坎普對塞爾塔，這是亞馬爾傷後第一場沒有他的比賽，截稿的凌晨 2 點 45 分還沒開球。運動總監 Deco 說，一月沒有球員離開，就不會有人加入。",
+  "title": "加維先開紀錄，拉菲尼亞兩球，巴薩 4 比 1 塞爾塔",
+  "dek": "亞馬爾缺陣，阿德耶米補右路；巴薩 45 分領先皇馬 9 分，下一場是 12 月 9 日凌晨 4 點的歐冠對曼城。",
+  "brief": "巴薩 12 月 6 日凌晨在諾坎普 4 比 1 贏塞爾塔，加維、戈登、拉菲尼亞兩球，塞爾塔 89 分鐘才挽回一球。這是亞馬爾傷後第一場沒有他的比賽，阿德耶米先發補右路，巴薩 16 場 45 分領先皇馬 9 分，不過皇馬週日才踢。下一場是 12 月 9 日（週三）凌晨 4 點的歐冠對曼城。",
   "topic_key": "football:2026-12-06",
   "form": "timeline",
   "voice": "fan",
-  "updated_at": "2026-12-06T02:52:00+08:00",
+  "updated_at": "2026-12-06T06:07:00+08:00",
   "spoiler": null,
   "disclaimer": null,
   "next": {
@@ -20,25 +20,29 @@
   "hero": {
     "id": "hero",
     "kind": "photo",
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Jules_Kounde_France_v_Senegal_16_June_2026-245.jpg/1280px-Jules_Kounde_France_v_Senegal_16_June_2026-245.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Gavi_France_v_Spain_7.24.26-275.jpg/1280px-Gavi_France_v_Spain_7.24.26-275.jpg",
     "width": 1280,
     "height": 1920,
-    "alt": "一名留著辮子頭、蓄小鬍子的球員正臉望向前方，身上套著橘色訓練背心，背心印著 FIFA 世界盃 2026 標誌，背心下露出藍底細條紋球衣，背景是模糊的看台。",
-    "caption": "孔德，Bryan Berlin 攝於 2026 年 6 月 16 日世界盃法國對塞內加爾（紐澤西）。資料照片，非當日比賽畫面；官網預覽稿寫他週中抽筋，這場可以踢。",
+    "alt": "一名留著棕色短捲髮的年輕球員面向鏡頭微笑，身穿天藍色西班牙國家隊球衣，胸前是西班牙足協徽章，袖口有紅黃藍條紋，背景是模糊的看台與工作人員。",
+    "caption": "加維，Bryan Berlin 攝於 2026 年 7 月世界盃法國對西班牙。資料照片，非當日比賽畫面；他是這場先進球的人，本季第一球。",
     "credit": "Bryan Berlin／Wikimedia Commons",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Jules_Kounde_France_v_Senegal_16_June_2026-245.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gavi_France_v_Spain_7.24.26-275.jpg",
     "made": "2026"
   },
   "body": [
     {
       "type": "p",
-      "text": "巴薩 **12 月 6 日（週日）台灣時間凌晨 4 點**在諾坎普對塞爾塔，西甲第 15 輪。我寫這段是凌晨 2 點 45 分，球還沒開。這是**亞馬爾**傷後第一場沒有他的比賽：官網寫他是右大腿後側的股二頭肌輕傷，預計 2026 年剩下的比賽都不上。"
+      "text": "**巴薩 4 比 1 贏塞爾塔**。你睡醒的時候，這場在諾坎普的西甲第 15 輪已經踢完了，台灣時間凌晨 4 點開球，終場哨大約 6 點。進球的是加維、戈登，還有一個人兩球的拉菲尼亞；塞爾塔到 89 分鐘才由替補上場的 Williot Swedberg 打進安慰球。"
     },
     {
       "type": "p",
-      "text": "塞爾塔是西班牙西北角維哥的球隊，上季排第六，這季掉到第 15 名，14 場只贏 2 場，13 分，比降級區多 1 分。官網說他們各賽事已經四連敗，其中一場是國王盃 0 比 1 輸給第四級的 Arosa。巴薩這邊是 15 場 14 勝，進 58 球，42 分，領先皇馬 6 分。"
+      "text": "這也是**亞馬爾**傷後第一場沒有他的比賽。官網 12 月 3 日的醫療報告寫他右大腿後側（股二頭肌）輕傷，預計 2026 年剩下的比賽都不上。沒有他，巴薩還是贏了 3 球。"
+    },
+    {
+      "type": "p",
+      "text": "巴薩現在 16 場 15 勝 0 和 1 負，進 62 球、失 18 球，**45 分**，領先皇馬 9 分。不過皇馬週日（12 月 6 日）台灣時間 23:15 才作客 Athletic，他們若贏球，差距就縮成 6 分。塞爾塔這邊，賽前就是各賽事四連敗，今天再輸一場，變成五連敗；他們仍是 13 分、第 15 名。"
     },
     {
       "type": "timeline",
@@ -67,7 +71,7 @@
         {
           "when": "12.6 04:00",
           "label": "巴薩對塞爾塔",
-          "note": "諾坎普，西甲第 15 輪"
+          "note": "諾坎普，西甲第 15 輪，終場巴薩 4 比 1"
         },
         {
           "when": "12.6 23:15",
@@ -84,80 +88,75 @@
     },
     {
       "type": "h",
-      "text": "凌晨 4:30，Deco 開口"
+      "text": "誰補亞馬爾：阿德耶米，加上先發的戈登"
     },
     {
       "type": "p",
-      "text": "ESPN 在台灣時間 12 月 5 日凌晨 4:30 發出 EFE 的稿子：巴薩運動總監 **Deco**，也就是管買人賣人的那位，週五（12 月 4 日）在卡斯特爾德費爾斯的一場慈善活動上跟記者說了一串話。最要緊的一句是一月轉會窗：沒有球員離開，就不會有人加入。理由兩個，一是財務公平競賽，也就是拉利加限制俱樂部花錢的規則；二是巴薩已經把拉利加允許的 25 個註冊名額填滿。Goal 的英文版引他的話：「If no one leaves, we won't be able to sign anyone.」"
+      "text": "先發陣容跟賽前的猜測差不少，ESPN 列的是 4-3-3。門將霍安・加西亞；後防孔德踢右邊、庫巴爾西和埃里克・加西亞守中間、坎塞洛踢左邊；中場羅德里、加維、費爾明；前場**阿德耶米**在右、熱蘇斯當中鋒、戈登在左。"
     },
     {
       "type": "p",
-      "text": "有人問他是不是缺一個中後衛。Deco 回答夏天沒有留下沒做完的事，問題是球員一直受傷，他點名克里斯滕森。這是他公開說的，不是記者報的。"
+      "text": "所以亞馬爾的右路，是阿德耶米補上。拉菲尼亞、佩德里、赫拉爾・馬丁三個人一開始坐板凳。賽前記者會上，弗里克講過一句話，Goal 引的是：「They always play games at high intensity and give us a lot of intensity, and we have to look after them.」Goal 把這三人坐板凳解讀成輪休。"
     },
     {
       "type": "p",
-      "text": "巴爾德的去留，他說「No lo sé」，不知道。他又說：「Creo que Balde se quiere quedar en el Barça. Es un jugador de la casa, ya veremos」，意思是他覺得巴爾德想留下，這是自家青訓出來的球員，再看看。巴爾德還在週六的 22 人名單裡。"
-    },
-    {
-      "type": "p",
-      "text": "接著他拿皇馬開了一槍。內格雷拉案調查的是巴薩付給前裁判技術委員會副主席的款項。Deco 說：「Quizás cuando llegas al Madrid tienes una cartilla hecha de lo que tienes que decir. Los jugadores, incluso los que no saben quién es Negreira, también hablan.」白話是，到了皇馬好像發一張講稿，連不知道內格雷拉是誰的球員也跟著講。"
-    },
-    {
-      "type": "p",
-      "text": "穆里尼奧之前提過「藏起來的貓」，那是皇馬對 Real Sociedad、貝林厄姆被罰下之後的事。Deco 笑著回他：「Los gatos no sé dónde están」，貓我不知道在哪。他也說自己很了解穆里尼奧。"
-    },
-    {
-      "type": "p",
-      "text": "其他幾句：國王盃對手薩拉戈薩「es un club histórico」，他自己踢過那座球場，只是球場已經不是原來那座；「LaLiga no se gana en navidad」，聖誕節前贏不了聯賽；亞馬爾是世界最好的球員，不過球隊以前撐過沒有拉菲尼亞的比賽，「Estamos bien」。"
+      "text": "另外兩件事。孔德賽前官網說是抽筋、這場可以踢，結果真的先發；西班牙《Sport》先前說他可能留給曼城那場，沒有成真。羅德里也先發，Goal 賽前預測他可能輪休，結果踢到 72 分鐘才被換下。"
     },
     {
       "type": "h",
-      "text": "週六，官網的名單與預覽"
+      "text": "42 分鐘加維先開紀錄，下半場拉開"
     },
     {
       "type": "p",
-      "text": "官網的 22 人名單，門將三人：霍安・加西亞、什琴斯尼、利瓦科維奇。後防六人：坎塞洛、巴爾德、庫巴爾西、赫拉爾・馬丁、孔德、埃里克・加西亞。中場六人：法里尼亞斯、加維、費爾明、佩德里、羅德里、奧爾莫。前場五人：加布里埃爾・熱蘇斯、拉菲尼亞、阿德耶米、戈登，再加二隊的 Jesse Bisiwu。名單上還有 Orian Goren 和 Campos，官網沒標位置。"
+      "text": "上半場 1 比 0。加維在 42 分鐘（Goal 寫 41 分鐘，總之是上半場尾聲）禁區外右腳打進右下角，沒有助攻。這是他本季第一球，也是自 2025 年 4 月 5 日對貝蒂斯那場 1 比 1 以來的第一球。Goal 寫弗里克從板凳區跳起來慶祝。"
     },
     {
       "type": "p",
-      "text": "缺陣的是亞馬爾、克里斯滕森、貝爾納爾、德容、哈維・埃斯帕特和 Roony Bardghji。費爾明停賽兩場結束，回來了。孔德週中對馬競被換下，官網寫是抽筋，這場可以踢。"
+      "text": "上半場還有一件事。塞爾塔的 Marcos Alonso 在 45+4 分鐘因為惡意犯規吃黃牌，中場休息就被換下。"
     },
     {
       "type": "p",
-      "text": "官網的賽前稿給了幾個數字。巴薩 42 分，是三分制年代同階段第二高，只輸給 2012/13 年巴薩自己的 43 分。聯賽進 58 球，拉菲尼亞一個人 19 球。巴薩近三次聯賽碰塞爾塔都贏，六場不敗，主場聯賽五連勝；塞爾塔上一次在諾坎普贏球是 2021 年 5 月。塞爾塔陣中有三個前巴薩球員：伊拉伊克斯・莫里巴、馬科斯・阿隆索、Ferran Jutglà。他們被抓越位 44 次，是歐洲五大聯賽最多；巴薩讓對手越位 48 次。"
+      "text": "下半場 56 分鐘，弗里克一次換兩人：拉菲尼亞換熱蘇斯，佩德里換加維。1 分鐘後就是 2 比 0。57 分鐘，坎塞洛把球傳到塞爾塔後衛身後，戈登接球過人，禁區左側右腳打進右下角。Goal 說門將 Radu 碰到球，沒擋住。"
     },
     {
       "type": "p",
-      "text": "巴薩二隊（Barça Atlètic）週六作客 Ebro，1 比 2 輸球。官網寫 Muñoz 22 分鐘先進，Àlex González 47 分鐘追平，Novials 90 分鐘又靠角球決勝；二隊 Isaac 罰球射飛，這是他們本季第三場敗仗。"
+      "text": "68 分鐘，費爾明助攻，拉菲尼亞在禁區中央左腳打進球門上方中間，3 比 0。81 分鐘，阿德耶米助攻，拉菲尼亞近距離右腳推進，4 比 0。兩球都在他進場之後，一個隔 12 分鐘，一個隔 25 分鐘。"
+    },
+    {
+      "type": "p",
+      "text": "拉菲尼亞賽前聯賽進了 19 球（官網賽前稿），今天再進 2 球，照這樣加是**本季聯賽 21 球**。這個 21 是我自己加出來的，不是官方數字。"
+    },
+    {
+      "type": "p",
+      "text": "89 分鐘，塞爾塔的替補 Swedberg 在禁區右側右腳打進，4 比 1。他是中場休息上場的。塞爾塔另一個換上場的是 Iago Aspas，73 分鐘登場，沒有進球。"
     },
     {
       "type": "h",
-      "text": "凌晨 1:51，穆里尼奧回話"
+      "text": "數字、牌，還有一次 VAR"
     },
     {
       "type": "p",
-      "text": "皇馬總教練穆里尼奧在週六的賽前記者會被問到 Deco，ESPN 在台灣時間 12 月 6 日凌晨 1:51 發稿。他說：「I don't know what [Deco] said, and I don't want to know. He does his job very well, in terms of sporting management. He is very happy with his work, and he is very happy about the work that he doesn't actually do himself, but which someone else does for him.」前面誇一句，後面那句意思是 Deco 很滿意那些不是他自己做、而是別人替他做好的事。"
+      "text": "ESPN 的數字：巴薩控球 64.6%，射門 21 次對 8 次，射正 6 次對 5 次。射正差不多，但巴薩門將霍安・加西亞救了 4 球，Radu 救了 2 球。"
     },
     {
       "type": "p",
-      "text": "Goal 另外寫到，穆里尼奧解釋「藏起來的貓」是葡萄牙說法：貓藏起來了，尾巴卻露在外面。皇馬週日（12 月 6 日）西班牙時間 16:15、台灣 23:15 作客 Athletic，目前 36 分。巴薩贏塞爾塔，領先會拉到 9 分，皇馬那場要踢完才知道。"
+      "text": "沒有紅牌。巴薩只有費爾明 83 分鐘一張黃牌；塞爾塔吃了 5 張，除了 Alonso，還有 Javi Galán、Hugo Burcio、Javi Rueda、Ilaix Moriba，全是犯規。塞爾塔今天被抓越位 5 次，賽前官網提過他們被抓越位 44 次，是五大聯賽最多。"
+    },
+    {
+      "type": "p",
+      "text": "ESPN 紀錄裡有一次 4 分鐘的 VAR 檢查，結果是「巴薩沒有點球」。是哪個動作，來源沒寫，我這邊就不亂說。賽中沒有任何一邊因為傷被換下，賽後的官方醫療報告還沒出。"
     },
     {
       "type": "h",
-      "text": "凌晨 2:45，誰補亞馬爾"
+      "text": "積分榜：45 分，皇馬還沒踢"
     },
     {
       "type": "p",
-      "text": "沒有任何一家公布先發。Goal 的西班牙語預測稿（頁面只標「昨天」）給的是選項：阿德耶米原本就是右路第一人選；也可能讓拉菲尼亞拉到右邊，熱蘇斯踢中鋒；還有一種是奧爾莫當假 9。戈登被列為最不可能先發的人之一。後防，孔德沒有新傷、也有練球，但可能留給曼城那場，這一點是西班牙《Sport》報的，Goal 轉述，不是官方；他若休息，Goal 預期坎塞洛踢右後衛，埃里克・加西亞或法里尼亞斯備援。羅德里、佩德里也可能輪休，加維頂上。"
-    },
-    {
-      "type": "p",
-      "text": "照這些選項，我湊的預測是：門將霍安・加西亞；後防坎塞洛、庫巴爾西、埃里克・加西亞、赫拉爾・馬丁；中場加維、佩德里；前場阿德耶米、費爾明、奧爾莫，拉菲尼亞頂中鋒。右後衛、左後衛、單後腰三個位置最沒把握。這是預測，不是官方陣容。",
-      "tag": "戰術推論"
+      "text": "下面這個榜是拉利加官網的。皇馬 15 場 36 分，馬競 15 場 34 分，馬競週日西班牙時間 21:00（台灣 12 月 7 日凌晨 4 點）主場對貝蒂斯。巴薩比皇馬多踢一場，所以「領先 9 分」現在是帳面的，要看皇馬週日晚上的結果。"
     },
     {
       "type": "table",
-      "title": "開球前的西甲積分榜（前四名與塞爾塔）",
+      "title": "賽後的西甲積分榜（前四名與塞爾塔）",
       "head": [
         "名次",
         "球隊",
@@ -172,12 +171,12 @@
         [
           "1",
           "巴薩",
+          "16",
           "15",
-          "14",
           "0",
           "1",
-          "58／17",
-          "42"
+          "62／18",
+          "45"
         ],
         [
           "2",
@@ -212,20 +211,108 @@
         [
           "15",
           "塞爾塔",
-          "14",
+          "15",
           "2",
           "7",
-          "5",
-          "12／14",
+          "6",
+          "13／18",
           "13"
         ]
       ],
-      "caption": "拉利加官網與 ESPN 積分榜，12 月 6 日凌晨 2:45 查閱，兩邊一致，未含巴薩對塞爾塔。第 15 名塞爾塔與瓦倫西亞、赫塔菲同為 13 分，塞爾塔得失球差 −2，另兩隊 −11、−13，所以排在前面。"
+      "caption": "拉利加官網積分榜，12 月 6 日台灣時間約 06:05 查閱，已含巴薩對塞爾塔。ESPN 積分榜 API 當時還沒更新（巴薩仍是 15 場 42 分），其餘球隊與官網一致，巴薩與塞爾塔的欄位自己用比分加總核對過。皇馬週日（12 月 6 日）才踢，巴薩多踢一場。第 15 名塞爾塔與瓦倫西亞、赫塔菲同為 13 分，塞爾塔得失球差 −5，另兩隊 −11、−13，所以排在前面。"
+    },
+    {
+      "type": "p",
+      "text": "塞爾塔和瓦倫西亞、赫塔菲同樣 13 分。塞爾塔得失球差 −5，另外兩隊 −11、−13，所以塞爾塔還排在前面。瓦倫西亞和赫塔菲週日互踢，這個順序可能會變。"
+    },
+    {
+      "type": "p",
+      "text": "官網賽前稿還說，塞爾塔上一次在諾坎普贏球是 2021 年 5 月，今天他們沒有改寫。賽前稿提的三名前巴薩球員，Moriba 先發、吃了黃牌，Marcos Alonso 先發、半場就被換，Ferran Jutglà 在板凳，沒有上場。"
+    },
+    {
+      "type": "h",
+      "text": "缺陣的人"
+    },
+    {
+      "type": "p",
+      "text": "缺陣的除了亞馬爾，還有克里斯滕森、貝爾納爾、德容（左小腿傷，官網 12 月 1 日公布）、哈維・埃斯帕特和 Roony Bardghji。費爾明停賽結束，今天先發。巴爾德在板凳，沒有上場；他的去留，Deco 週五也被問到，下一段講。"
+    },
+    {
+      "type": "h",
+      "text": "Deco 說：一月沒人走，就沒人來"
+    },
+    {
+      "type": "p",
+      "text": "ESPN 在台灣時間 12 月 5 日凌晨 4:30 發出 EFE 的稿子：巴薩運動總監 Deco，也就是管買人賣人的那位，週五（12 月 4 日）在卡斯特爾德費爾斯的一場慈善活動上跟記者說了一串話。最要緊的一句是一月轉會窗：沒有球員離開，就不會有人加入。理由兩個，一是財務公平競賽，也就是拉利加限制俱樂部花錢的規則；二是巴薩已經把拉利加允許的 25 個註冊名額填滿。Goal 的英文版引他的話：「If no one leaves, we won't be able to sign anyone.」"
+    },
+    {
+      "type": "p",
+      "text": "有人問他是不是缺一個中後衛。Deco 回答夏天沒有留下沒做完的事，問題是球員一直受傷，他點名克里斯滕森。這是他公開說的，不是記者報的。"
+    },
+    {
+      "type": "p",
+      "text": "巴爾德的去留，他說「No lo sé」，不知道。他又說：「Creo que Balde se quiere quedar en el Barça. Es un jugador de la casa, ya veremos」，意思是他覺得巴爾德想留下，這是自家青訓出來的球員，再看看。"
+    },
+    {
+      "type": "p",
+      "text": "接著他拿皇馬開了一槍。內格雷拉案調查的是巴薩付給前裁判技術委員會副主席的款項。Deco 說：「Quizás cuando llegas al Madrid tienes una cartilla hecha de lo que tienes que decir. Los jugadores, incluso los que no saben quién es Negreira, también hablan.」白話是，到了皇馬好像發一張講稿，連不知道內格雷拉是誰的球員也跟著講。"
+    },
+    {
+      "type": "p",
+      "text": "穆里尼奧之前提過「藏起來的貓」，那是皇馬對 Real Sociedad、貝林厄姆被罰下之後的事。Deco 笑著回他：「Los gatos no sé dónde están」，貓我不知道在哪。他也說自己很了解穆里尼奧。"
+    },
+    {
+      "type": "p",
+      "text": "其他幾句：國王盃對手薩拉戈薩「es un club histórico」；「LaLiga no se gana en navidad」，聖誕節前贏不了聯賽；亞馬爾是世界最好的球員，不過球隊以前撐過沒有拉菲尼亞的比賽，「Estamos bien」。"
+    },
+    {
+      "type": "h",
+      "text": "穆里尼奧回話"
+    },
+    {
+      "type": "p",
+      "text": "皇馬總教練穆里尼奧在週六的賽前記者會被問到 Deco，ESPN 在台灣時間 12 月 6 日凌晨 1:51 發稿。他說：「I don't know what [Deco] said, and I don't want to know. He does his job very well, in terms of sporting management. He is very happy with his work, and he is very happy about the work that he doesn't actually do himself, but which someone else does for him.」前面誇一句，後面那句意思是 Deco 很滿意那些不是他自己做、而是別人替他做好的事。"
+    },
+    {
+      "type": "p",
+      "text": "Goal 另外寫到，穆里尼奧解釋「藏起來的貓」是葡萄牙說法：貓藏起來了，尾巴卻露在外面。"
+    },
+    {
+      "type": "h",
+      "text": "巴薩二隊"
+    },
+    {
+      "type": "p",
+      "text": "巴薩二隊（Barça Atlètic）週六作客 Ebro，1 比 2 輸球。官網寫 Muñoz 22 分鐘先進，Àlex González 47 分鐘追平，Novials 90 分鐘又靠角球決勝；二隊 Isaac 罰球射飛，這是他們本季第三場敗仗。"
     },
     {
       "type": "news",
       "title": "歐洲足壇速覽",
       "items": [
+        {
+          "headline": "Brentford 1 比 1 曼城，Haaland 罰球先進，88 分鐘被追平",
+          "summary": "英超，跟巴薩同一個時間開球。45 分鐘曼城前鋒 Haaland 罰球先進，88 分鐘 Brentford 的 Igor Thiago 近距離補進，1 比 1。曼城賽後 14 場 27 分，排第 2；他們就是巴薩下一場歐冠的對手。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401879214",
+          "when": "12 月 5 日（週六）晚間",
+          "place": "GB"
+        },
+        {
+          "headline": "Inter 落後三球，Frosinone 4 比 4 追平",
+          "summary": "義大利甲級聯賽。Frosinone 是升班馬，上半場 4 比 1 領先，Inter（國際米蘭）只有 Thuram 一球。下半場 Esposito 73 分鐘進球，Luis Henrique 90 分鐘進球，Esposito 90+1 分鐘再用頭槌扳平，他進了兩球。Goal 稱 Inter 是從三球落後追平，Inter 賽後 33 分，排第 3。",
+          "source": "Goal",
+          "url": "https://www.goal.com/en/news/frosinone-4-4-inter-chivu-s-side-fight-back-from-three-goals-down-with-esposito-s-late-equaliser/blt074cf8fcb01c8245",
+          "when": "12 月 5 日（週六）",
+          "place": "IT"
+        },
+        {
+          "headline": "Napoli 0 比 1 輸給 Lecce",
+          "summary": "義大利甲級聯賽。Lecce 的 Geubbels 10 分鐘在禁區外右腳打進左下角，Siebert 助攻。Napoli 的總教練是 Allegri，Lecce 的是 Di Francesco。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401874788",
+          "when": "12 月 5 日（週六）晚間",
+          "place": "IT"
+        },
         {
           "headline": "切爾西 3 比 0 利物浦，巴爾科拉被罰下",
           "summary": "英超，12 月 5 日在斯坦福橋。切爾西中場凱塞多 17 分鐘頭槌先開紀錄，利物浦邊鋒巴爾科拉 60 分鐘吃第二張黃牌被罰下，切爾西再靠替補前鋒埃梅加 82 分鐘、邊鋒埃斯特旺 87 分鐘各進一球。切爾西總教練阿隆索賽後說這是他任內最完整的一場，但又強調重點是要一場接一場做到。",
@@ -235,18 +322,10 @@
           "place": "GB"
         },
         {
-          "headline": "曼聯球迷擋巴士，賽事延後 95 分鐘，曼聯 3 比 1 贏 Coventry",
-          "summary": "約 100 名球迷在 Carrington 訓練基地堵住球隊巴士，ESPN 整理他們的怒氣衝著持有球隊的 Glazer 家族，還有 Ineos 的新球場計畫。俱樂部在英國時間 14:11 宣布延後，原定 15:00 的比賽 16:35 才開球。曼聯的庫尼亞 8、10 分鐘連進兩球，隊長費南德斯 30 分鐘再進，Coventry 的魯多尼 53 分鐘罰進一球；ESPN 說這是新總教練波切蒂諾上任後的首勝，曼聯離開降級區。",
+          "headline": "曼聯 3 比 1 贏 Coventry，球迷示威讓球隊巴士晚到兩個多小時",
+          "summary": "英超。總教練 Pochettino（原美國國家隊教練）上任五場來第一次贏球，賽後說想和球迷「build a bridge」。球迷示威讓球隊巴士晚了兩個多小時才到，曼聯只有 21 分鐘熱身；警方表示將調查，一人被捕、兩名警員受傷，比賽中 Yoro、Shaw、Maguire 三名後衛受傷。Pochettino 批評英超的處理：「I don't understand, to be honest.」",
           "source": "ESPN",
-          "url": "https://www.espn.com/soccer/story/_/id/50692410/man-united-fan-protests-glazers-coventry-premier-league",
-          "when": "12 月 5 日（週六）",
-          "place": "GB"
-        },
-        {
-          "headline": "Villa 落後三球追平，Palace 又在補時被追上",
-          "summary": "英超，Villa Park。Palace 前鋒馬特塔 13、42 分鐘各進一球，皮諾 35 分鐘也進球，上半場 3 比 0；Villa 在 79 分鐘（阿利松）、84 分鐘（馬喬）追到一球差，90+5 分鐘姆巴耶角球後打進，3 比 3。Palace 新帥湯瑪斯・法蘭克上任後仍未贏球，Sky 稱這是 16 分鐘內的三球反撲。",
-          "source": "ESPN",
-          "url": "http://www.espn.com/soccer/report/_/gameId/401879215",
+          "url": "https://www.espn.com/soccer/story/_/id/50694959/man-united-fan-protests-mauricio-pochettino-coventry",
           "when": "12 月 5 日（週六）",
           "place": "GB"
         },
@@ -268,7 +347,7 @@
         },
         {
           "headline": "Endrick 想走？穆里尼奧說沒有人要走",
-          "summary": "ESPN 週四報導，皇馬的巴西前鋒 Endrick 告訴球隊想在冬窗離開，因為出賽少，本季西甲只上場 5 次；AC 米蘭是最主要的買家候選。穆里尼奧週六說：「No, none of them [have asked to leave].」又說：「I'm open to listening, but not to changing my mind.」",
+          "summary": "ESPN 週四報導，皇馬的巴西前鋒 Endrick 告訴球隊想在冬窗離開，因為出賽少，本季西甲只上場 5 次；AC 米蘭是最主要的買家候選。這是記者報導，皇馬沒有證實。穆里尼奧週六說：「No, none of them [have asked to leave].」又說：「I'm open to listening, but not to changing my mind.」",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/story/_/id/50693190/jose-mourinho-endrick-real-madrid-la-liga",
           "when": "12 月 5 日（週六）",
@@ -285,11 +364,11 @@
     },
     {
       "type": "p",
-      "text": "巴薩下一場是**歐冠第 6 輪對曼城**：西班牙時間 12 月 8 日（週二）21:00，台灣 12 月 9 日（週三）凌晨 4 點，諾坎普。官網的賽程頁往後是 12 月 12 日（週六）18:30 作客馬拉加，台灣 12 月 13 日（週日）凌晨 1:30；12 月 15 日（週二）21:00 國王盃作客薩拉戈薩，台灣 12 月 16 日（週三）凌晨 4 點；12 月 19 日（週六）21:00 主場皇家社會，台灣 12 月 20 日（週日）凌晨 4 點。"
+      "text": "巴薩下一場是歐冠第 6 輪對曼城：西班牙時間 12 月 8 日（週二）21:00，台灣 12 月 9 日（週三）凌晨 4 點，諾坎普。曼城週六在 Brentford 只拿 1 分，英超積分榜第 2，14 場 27 分，阿森納 13 場 30 分居首。"
     },
     {
       "type": "p",
-      "text": "英超那邊，熱刺對阿森納是 12 月 6 日（週日）倫敦時間，台灣 12 月 7 日（週一）凌晨 0:30；馬競對貝蒂斯是台灣 12 月 7 日（週一）凌晨 4 點。要記的日子是 12 月 9 日凌晨 4 點。"
+      "text": "再往後，12 月 12 日（週六）18:30 作客馬拉加，台灣 12 月 13 日（週日）凌晨 1:30；12 月 15 日（週二）21:00 國王盃作客薩拉戈薩，台灣 12 月 16 日（週三）凌晨 4 點；12 月 19 日（週六）21:00 主場皇家社會，台灣 12 月 20 日（週日）凌晨 4 點。"
     }
   ],
   "sources": [
@@ -326,7 +405,7 @@
       "publisher": "FC Barcelona",
       "date": "2026-12-05",
       "url": "https://www.fcbarcelona.com/en/football/first-team/news/4618794/the-squad-to-face-celta",
-      "note": "22 人名單、缺陣名單；頁面只標相對時間"
+      "note": "22 人名單、缺陣名單；頁面只標相對時間；賽前"
     },
     {
       "title": "PREVIEW | Barça v Celta Vigo",
@@ -347,28 +426,28 @@
       "publisher": "FC Barcelona",
       "date": "2026-12-06",
       "url": "https://www.fcbarcelona.com/en/football/first-team/schedule",
-      "note": "頁面註明 all times in peninsular Spain time：12 月 8 日 21:00 歐冠對曼城（主場）、12 月 12 日 18:30 馬拉加、12 月 15 日 21:00 薩拉戈薩、12 月 19 日 21:00 皇家社會；台灣時間為換算；12 月 6 日台灣凌晨讀取"
+      "note": "頁面註明 all times in peninsular Spain time：12 月 8 日 21:00 歐冠對曼城（主場）、12 月 12 日 18:30 馬拉加、12 月 15 日 21:00 薩拉戈薩、12 月 19 日 21:00 皇家社會、2027 年 1 月 2 日 21:00 Espanyol；台灣時間為換算；12 月 6 日台灣 06:05 再讀，無變動"
     },
     {
       "title": "LaLiga EA SPORTS 第 15 輪賽程",
       "publisher": "LaLiga",
       "date": "2026-12-06",
       "url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-15",
-      "note": "巴薩對塞爾塔 12 月 5 日 20:00（頁面時間為 UTC）、裁判 José María Sánchez Martínez；皇馬對 Athletic 12 月 6 日 15:15（UTC）；12 月 6 日台灣凌晨讀取"
+      "note": "巴薩對塞爾塔 4-1（頁面標 LIVE，尚未改終場）、各場賽果、週日賽程、裁判 José María Sánchez Martínez；時間為 UTC；12 月 6 日台灣 06:05 讀取"
     },
     {
       "title": "LaLiga EA SPORTS 積分榜",
       "publisher": "LaLiga",
       "date": "2026-12-06",
       "url": "https://www.laliga.com/en-GB/laliga-easports/standing",
-      "note": "積分榜（巴薩 42 分、塞爾塔第 15 名 13 分）；12 月 6 日台灣凌晨讀取"
+      "note": "賽後積分榜（巴薩 16 場 45 分、塞爾塔第 15 名 13 分；皇馬 15 場 36 分）；12 月 6 日台灣 06:05 讀取"
     },
     {
       "title": "ESPN 西甲積分榜（API）",
       "publisher": "ESPN",
       "date": "2026-12-06",
       "url": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
-      "note": "與拉利加官網前四名及塞爾塔一致；12 月 6 日台灣凌晨讀取"
+      "note": "賽後尚未更新（巴薩仍 15 場 42 分），其他球隊與官網一致；12 月 6 日台灣 06:05 讀取"
     },
     {
       "title": "¿Descansará Rodri? Flick prepara cambios prudentes ante el Celta de Vigo con la vista puesta en el City",
@@ -427,20 +506,6 @@
       "note": "第二來源：庫尼亞兩球、費南德斯一球；頁面日期未顯示，依比賽日"
     },
     {
-      "title": "Aston Villa come back from three down to keep Crystal Palace waiting for win",
-      "publisher": "ESPN",
-      "date": "2026-12-05",
-      "url": "http://www.espn.com/soccer/report/_/gameId/401879215",
-      "note": "戰報；進球分鐘對 ESPN 比賽紀錄"
-    },
-    {
-      "title": "Aston Villa 3-3 Crystal Palace: Ibrahim Mbaye rescues stunning point as Villa mount 16-minute, three-goal comeback",
-      "publisher": "Sky Sports",
-      "date": "2026-12-05",
-      "url": "https://www.skysports.com/football/news/13619628/aston-villa-3-3-crystal-palace-ibrahim-mbaye-rescues-stunning-point-as-villa-mount-16-minute-three-goal-comeback",
-      "note": "第二來源（比分、16 分鐘反撲）；頁面日期未顯示，依比賽日"
-    },
-    {
       "title": "Third-choice GK Ulreich's heroics lift depleted Bayern against Paderborn",
       "publisher": "ESPN",
       "date": "2026-12-04",
@@ -467,6 +532,104 @@
       "date": "2026-12-04",
       "url": "https://www.goal.com/en/news/luis-enrique-hails-psg-ability-to-stay-focused-10-man-toulouse-win-aston-villa/blta305d7502fef9910",
       "note": "第二來源（比分、十連勝、下一場對 Aston Villa）；頁面日期未顯示，依比賽日"
+    },
+    {
+      "title": "Barcelona vs. Celta Vigo — match summary（ESPN API, event 401882783）",
+      "publisher": "ESPN",
+      "date": "2026-12-06",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882783",
+      "note": "終場 4-1、進球者與分鐘、紅黃牌、先發與換人、數據；ESPN 紀錄最後一筆 12 月 5 日 22:00Z（台灣 12 月 6 日 06:00）"
+    },
+    {
+      "title": "Barcelona vs. Celta Vigo — 比賽頁",
+      "publisher": "ESPN",
+      "date": "2026-12-06",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401882783/celta-vigo-barcelona",
+      "note": "比賽頁；戰報與賽後談話 06:05 時尚未出，未讀到內文"
+    },
+    {
+      "title": "ESPN 西甲 scoreboard（API）",
+      "publisher": "ESPN",
+      "date": "2026-12-06",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
+      "note": "當輪賽果核對：巴薩 4-1 塞爾塔，狀態 FT；12 月 6 日台灣 06:05 讀取"
+    },
+    {
+      "title": "Video: Gavi ends his goal drought with a stunning strike, his first since April 2025",
+      "publisher": "Goal",
+      "date": "2026-12-05",
+      "url": "https://www.goal.com/en/news/video-gavi-ends-his-goal-drought-with-a-stunning-strike-his-first-since-april-2025/bltf61a2a216071b09a",
+      "note": "加維進球（Goal 寫第 41 分鐘，ESPN 紀錄 42 分鐘）、本季第一球、上一球 2025 年 4 月 5 日；頁面只標相對時間"
+    },
+    {
+      "title": "Video: what a goal! Gordon extends Barcelona's lead",
+      "publisher": "Goal",
+      "date": "2026-12-05",
+      "url": "https://www.goal.com/en/news/video-a-dribble-and-an-unstoppable-strike-as-gordon-lights-up-camp-nou-with-a-stunning-goal/blt9d64eedfb4e4718d",
+      "note": "戈登進球經過（坎塞洛助攻）；頁面只標相對時間，未寫分鐘"
+    },
+    {
+      "title": "Big surprises in Barcelona's line-up to face Celta Vigo",
+      "publisher": "Goal",
+      "date": "2026-12-05",
+      "url": "https://www.goal.com/en/news/big-surprises-in-barcelona-s-line-up-to-face-celta-vigo/bltc5823a896da4510e",
+      "note": "先發陣容與佩德里、拉菲尼亞、赫拉爾・馬丁坐板凳；頁面只標相對時間"
+    },
+    {
+      "title": "Flick explains Pedri and Raphinha omissions, wary of Celta's second-half weapons",
+      "publisher": "Goal",
+      "date": "2026-12-05",
+      "url": "https://www.goal.com/en/news/flick-explains-pedri-and-raphinha-omissions-wary-of-celta-s-second-half-weapons/blta2ac6d6da2a3e84b",
+      "note": "弗里克賽前談輪休與塞爾塔；頁面最後更新 12 月 5 日 14:36（頁面時間）"
+    },
+    {
+      "title": "Frosinone 4-4 Inter! Chivu's side fight back from three goals down with Esposito's late equaliser",
+      "publisher": "Goal",
+      "date": "2026-12-05",
+      "url": "https://www.goal.com/en/news/frosinone-4-4-inter-chivu-s-side-fight-back-from-three-goals-down-with-esposito-s-late-equaliser/blt074cf8fcb01c8245",
+      "note": "第二來源（比分、進球者）；頁面日期未顯示，依比賽日"
+    },
+    {
+      "title": "Frosinone 4-4 Inter Milan（ESPN 比賽頁與 summary API）",
+      "publisher": "ESPN",
+      "date": "2026-12-05",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401875023",
+      "note": "進球者與分鐘取自 ESPN summary API（event 401875023）；Serie A 積分榜取自 ESPN standings API"
+    },
+    {
+      "title": "Brentford vs. Man City（ESPN 比賽頁與 summary API）",
+      "publisher": "ESPN",
+      "date": "2026-12-05",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401879214",
+      "note": "1-1、Haaland 45' 罰球、Igor Thiago 88'（ESPN summary API，event 401879214）；英超積分榜取自 ESPN standings API"
+    },
+    {
+      "title": "Brentford vs Man City LIVE! Premier League match updates, news and score",
+      "publisher": "Sky Sports",
+      "date": "2026-12-05",
+      "url": "https://www.skysports.com/football/live-blog/13619587/brentford-vs-man-city-live-premier-league-match-updates-news-and-score",
+      "note": "第二來源（比分）；頁面日期未顯示，依比賽日；只核對比分，未逐段讀"
+    },
+    {
+      "title": "Napoli vs. Lecce（ESPN 比賽頁與 summary API）",
+      "publisher": "ESPN",
+      "date": "2026-12-05",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401874788",
+      "note": "0-1、Geubbels 10'、Siebert 助攻（ESPN summary API，event 401874788）"
+    },
+    {
+      "title": "Napoli-Lecce 0-1, pagelle e tabellino",
+      "publisher": "Goal（義大利）",
+      "date": "2026-12-05",
+      "url": "https://www.goal.com/it/notizie/napoli-lecce-risultato-voti-pagelle-marcatori-tabellino-cronaca/blt5b0b4f90f3dfc439",
+      "note": "第二來源（比分、進球者）；義大利語，只讀到標題與搜尋摘要；頁面日期未顯示，依比賽日"
+    },
+    {
+      "title": "Pochettino seeks 'bridge' with Man United fans after day of protests, 1st win",
+      "publisher": "ESPN",
+      "date": "2026-12-05",
+      "url": "https://www.espn.com/soccer/story/_/id/50694959/man-united-fan-protests-mauricio-pochettino-coventry",
+      "note": "波切蒂諾賽後談話、警方說法、賽後傷兵；ESPN 新聞 API 時間 12-05T21:48Z"
     }
   ]
 }
