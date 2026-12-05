@@ -1,0 +1,228 @@
+{
+  "column": "news",
+  "date": "2026-12-06",
+  "title": "美軍 1945 年來首度用行刑隊，槍決福特胡德槍手",
+  "dek": "以色列組閣期限今天午夜到，巴基斯坦銅金礦遇襲，政府說 9 人死亡，台北今天可能熱破 12 月紀錄。",
+  "brief": "美國陸軍今天凌晨（台灣時間）槍決前軍醫哈桑，是美軍自 1945 年以來首次用行刑隊。以色列前參謀總長艾森科特的組閣授權今天午夜到期，他不申請延期，陣營還差 13 席才過半。巴基斯坦一座銅金礦遇襲，政府說 3 名外國員工、5 名當地人和 1 名士兵死亡。",
+  "topic_key": "news:2026-12-06",
+  "form": "list",
+  "voice": "wire",
+  "updated_at": "2026-12-06T05:24:28+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "body": [
+    {
+      "type": "p",
+      "text": "**美國陸軍今天凌晨 03:17（台灣時間）宣告前軍醫哈桑死亡**，他被行刑隊槍決。這是美軍自 1945 年以來第一次用行刑隊。"
+    },
+    {
+      "type": "news",
+      "title": "世界",
+      "items": [
+        {
+          "headline": "哈桑遭行刑隊槍決",
+          "summary": "**哈桑**2009 年在德州福特胡德基地開槍，13 人死亡、32 人受傷，2013 年被判死刑。司法部想把聯邦死刑方式擴大到行刑隊，接下來看是否成案。",
+          "source": "半島電視台、法國 24 電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/5/us-executes-fort-hood-gunman-nidal-hasan-by-firing-squad",
+          "when": "12 月 5 日（台灣時間 12 月 6 日 03:17），美國",
+          "place": "US"
+        },
+        {
+          "headline": "艾森科特組閣期限今天到",
+          "summary": "以色列前參謀總長**艾森科特**的組閣授權，今天午夜（以色列當地）到期，他不申請延期。國會過半要 61 席，他的陣營 48 席。他說下週交國會表決，即使沒過半。沒組成的話，總統可改交別人，看守總理納坦雅胡最可能。",
+          "source": "半島電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/5/december-6-deadline-looms-for-israels-government-where-do-things-stand",
+          "when": "12 月 5 日，以色列",
+          "place": "IL"
+        },
+        {
+          "headline": "巴基斯坦銅金礦遇襲",
+          "summary": "12 月 4 日深夜，武裝分子攻入西南部俾路支省的 **Reko Diq 銅金礦**並挾持人質。政府說行動週六晚上結束，3 名外國員工、5 名巴基斯坦人與 1 名士兵死亡。俾路支解放陣線宣稱犯案，政府指責印度支持，印度否認。",
+          "source": "半島電視台、法國 24 電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/5/armed-fighters-take-foreign-hostages-at-pakistans-barrick-copper-gold-mine",
+          "when": "12 月 4 至 5 日，巴基斯坦俾路支省",
+          "place": "PK"
+        },
+        {
+          "headline": "美軍 F-16 墜毀，各說各話",
+          "summary": "12 月 4 日，美軍一架 F-16 在荷莫茲海峽附近出事，飛行員彈射後獲救。美軍說原因在調查；伊朗說是被另一架美軍 F-16 擊落，川普說還不清楚。美國與伊朗在交戰，調查結果會影響美方怎麼回應。",
+          "source": "半島電視台、法國 24 電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/5/us-f-16-aircraft-downed-near-hormuz-what-happened-and-how",
+          "when": "12 月 4 至 5 日，荷莫茲海峽",
+          "place": "IR"
+        },
+        {
+          "headline": "福建隧道貨車起火 26 死",
+          "summary": "12 月 4 日 23:50 左右，福建寧德的吉坑隧道內一輛貨車起火，**26 人死亡**。央視說起因是輪胎起火，司機已被控制。陸委會說有 734 名國人登錄在福建，目前不清楚有沒有台灣人罹難。",
+          "source": "半島電視台、法國 24 電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/5/fire-breaks-out-in-chinese-traffic-tunnel-kills-26",
+          "when": "12 月 4 日深夜，中國福建",
+          "place": "CN"
+        }
+      ]
+    },
+    {
+      "type": "news",
+      "title": "台灣",
+      "items": [
+        {
+          "headline": "汽柴油下週價格不調整",
+          "summary": "中油說 12 月 7 日到 13 日汽、柴油價格不調整，理由是荷莫茲海峽再傳油輪觸雷，油價仍高。2 月 28 日起擴大吸收約 370.7 億元。接下來看 14 日起的價格。",
+          "source": "中央社",
+          "url": "https://www.cna.com.tw/news/ahel/202612050177.aspx",
+          "when": "12 月 5 日，台灣時間",
+          "place": "TW"
+        },
+        {
+          "headline": "台北今天可能熱破紀錄",
+          "summary": "氣象署說，台北昨天最高溫 30.3 度，今天預報約 32 度，可能打破 1934 年的 31.5 度。8 日鋒面接近，9 日起東北季風增強，北部高溫降到約 25 至 27 度，10 日起再降到 21 至 23 度。",
+          "source": "中央社、中央社焦點台灣",
+          "url": "https://www.cna.com.tw/news/ahel/202612050159.aspx",
+          "when": "12 月 5 日，台灣時間",
+          "place": "TW"
+        },
+        {
+          "headline": "明年教召 12/9 起上網查",
+          "summary": "國防部說，明年教育召集的資訊原應 12 月 1 日公布，預計 9 日起開放後備軍人上網查詢。外界傳明年 7 月北部教召延長到 20 天，國防部說沒有這個規劃。",
+          "source": "中央社",
+          "url": "https://www.cna.com.tw/news/aipl/202612050204.aspx",
+          "when": "12 月 5 日，台灣時間",
+          "place": "TW"
+        }
+      ]
+    },
+    {
+      "type": "timeline",
+      "title": "接下來的時間點",
+      "items": [
+        {
+          "when": "12.6",
+          "label": "艾森科特組閣授權到期（午夜）"
+        },
+        {
+          "when": "12.6",
+          "label": "台北可能打破 12 月最高溫紀錄"
+        },
+        {
+          "when": "12.7–12.13",
+          "label": "汽、柴油價格不調整"
+        },
+        {
+          "when": "12.8",
+          "label": "鋒面接近，大台北與宜蘭降雨機會增加"
+        },
+        {
+          "when": "12.9",
+          "label": "鋒面通過；國防部開放上網查明年教召"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "US executes Fort Hood gunman Nidal Hasan by firing squad",
+      "publisher": "半島電視台",
+      "date": "2026-12-05",
+      "url": "https://www.aljazeera.com/news/2026/12/5/us-executes-fort-hood-gunman-nidal-hasan-by-firing-squad",
+      "note": "行刑時間、行刑隊、1945／1961、2009 年傷亡"
+    },
+    {
+      "title": "US Army firing squad executes Nidal Hasan, 17 years after Fort Hood massacre",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-05",
+      "url": "https://www.france24.com/en/americas/20261205-us-army-firing-squad-set-to-execute-fort-hood-shooter-nidal-hasan",
+      "note": "第二來源：1:17 p.m. CST、川普核准、司法部"
+    },
+    {
+      "title": "December 6 deadline looms for Israel's government: Where do things stand?",
+      "publisher": "半島電視台",
+      "date": "2026-12-05",
+      "url": "https://www.aljazeera.com/news/2026/12/5/december-6-deadline-looms-for-israels-government-where-do-things-stand",
+      "note": "期限、席次、關鍵政黨、失敗後程序"
+    },
+    {
+      "title": "Eisenkot promises new Israel government next week, rejecting Netanyahu",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-04",
+      "url": "https://www.france24.com/en/live-news/20261204-eisenkot-promises-new-israel-government-next-week-rejecting-netanyahu",
+      "note": "艾森科特承諾下週組成政府"
+    },
+    {
+      "title": "Eight civilians killed after fighters take hostages at Pakistan mine",
+      "publisher": "半島電視台",
+      "date": "2026-12-05",
+      "url": "https://www.aljazeera.com/news/2026/12/5/armed-fighters-take-foreign-hostages-at-pakistans-barrick-copper-gold-mine",
+      "note": "傷亡、挾持、撤出人數、各方說法"
+    },
+    {
+      "title": "Eight killed, including three foreigners, in separatist attack on Pakistan's Reko Diq mine",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-05",
+      "url": "https://www.france24.com/en/asia-pacific/20261205-at-least-30-hostages-taken-at-canadian-run-reko-diq-copper-gold-mine-in-pakistan",
+      "note": "第二來源：政府聲明、外籍死者國籍、BLF"
+    },
+    {
+      "title": "US F-16 aircraft downed near Hormuz: What happened and how?",
+      "publisher": "半島電視台",
+      "date": "2026-12-05",
+      "url": "https://www.aljazeera.com/news/2026/12/5/us-f-16-aircraft-downed-near-hormuz-what-happened-and-how",
+      "note": "CENTCOM、伊朗、川普說法與戰事背景"
+    },
+    {
+      "title": "US rescues F-16 pilot off Oman as Iran says jet was hit by friendly fire",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-05",
+      "url": "https://www.france24.com/en/europe/20261205-us-rescues-f-16-pilot-off-oman-as-iran-says-jet-was-hit-by-friendly-fire",
+      "note": "第二來源：各方原話"
+    },
+    {
+      "title": "Truck driver arrested in China after traffic tunnel fire kills 26 people",
+      "publisher": "半島電視台",
+      "date": "2026-12-05",
+      "url": "https://www.aljazeera.com/news/2026/12/5/fire-breaks-out-in-chinese-traffic-tunnel-kills-26",
+      "note": "死亡人數、起火時間"
+    },
+    {
+      "title": "China tunnel fire kills 26, world's deadliest in years",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-05",
+      "url": "https://www.france24.com/en/live-news/20261205-china-tunnel-fire-kills-26-world-s-deadliest-in-years",
+      "note": "第二來源：央視說法、國務院督導"
+    },
+    {
+      "title": "Taiwan expresses condolences over Fujian tunnel fire that killed 26",
+      "publisher": "中央社焦點台灣",
+      "date": "2026-12-05",
+      "url": "https://focustaiwan.tw/politics/202612050008",
+      "note": "陸委會慰問、734 名國人登錄"
+    },
+    {
+      "title": "中油：12/7起汽柴油價格不調整 累計吸收逾370億元",
+      "publisher": "中央社",
+      "date": "2026-12-05",
+      "url": "https://www.cna.com.tw/news/ahel/202612050177.aspx",
+      "note": "不調整期間、牌價、累計吸收金額"
+    },
+    {
+      "title": "12/6台北測站挑戰12月最高溫 9日起東北季風南下北部轉涼",
+      "publisher": "中央社",
+      "date": "2026-12-05",
+      "url": "https://www.cna.com.tw/news/ahel/202612050159.aspx",
+      "note": "1934 年紀錄、預報高溫、9 日轉涼"
+    },
+    {
+      "title": "Taipei could hit record December high of 32°C Sunday",
+      "publisher": "中央社焦點台灣",
+      "date": "2026-12-05",
+      "url": "https://focustaiwan.tw/society/202612050015",
+      "note": "第二來源：氣象署預報員說法"
+    },
+    {
+      "title": "國防部：明年教召12/9開放上網查詢 無試行20天規劃",
+      "publisher": "中央社",
+      "date": "2026-12-05",
+      "url": "https://www.cna.com.tw/news/aipl/202612050204.aspx",
+      "note": "國防部說明、兵役法施行法第 27 條"
+    }
+  ]
+}
