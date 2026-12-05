@@ -3,9 +3,9 @@
  "date": "2026-12-06",
  "title": "《威風凜凜進行曲》：一首被逼著連奏三遍的進行曲",
  "dek": "畢業典禮上那段旋律，其實出自一首 1901 年的音樂會進行曲。",
- "brief": "艾爾加 1901 年寫的進行曲，在倫敦演出時，觀眾逼著指揮連奏了三遍。它中間那段旋律後來有了歌詞，成了英國人口中的「第二國歌」，在美國則變成畢業典禮的進退場曲。",
+ "brief": "艾爾加 1901 年寫的進行曲，在倫敦演出時，觀眾逼著指揮連奏了三遍。它中間那段旋律後來有了歌詞，伍德後來說，它成了英國的「第二國歌」，在美國則變成畢業典禮的進退場曲。",
  "topic_key": "music:elgar-op39",
- "updated_at": "2026-12-06T00:51:22+08:00",
+ "updated_at": "2026-12-06T00:55:30+08:00",
  "spoiler": null,
  "disclaimer": null,
  "form": "qa",
@@ -36,7 +36,7 @@
   },
   {
    "type": "p",
-   "text": "它的正式名字是**《威風凜凜進行曲》第 1 號**，英國作曲家**艾爾加**（Edward Elgar）1901 年寫的，整首約 6 分鐘。畢業典禮放的是它中間那一段。艾爾加當年寫的是音樂會用的進行曲，不是為畢業典禮寫的。"
+   "text": "它的正式名字是**《威風凜凜進行曲》第 1 號**，英國作曲家**艾爾加**（Edward Elgar）1901 年寫的，整首約 6 分鐘，英文原名叫 Pomp and Circumstance。進行曲通常是節奏分明的主體，中間換一段比較柔、可以唱的旋律，叫「中段」。畢業典禮放的就是這個中段。艾爾加當年寫的是音樂會用的進行曲，不是為畢業典禮寫的。"
   },
   {
    "type": "p",
@@ -59,10 +59,6 @@
    "text": "1901 年 5 月，朋友多拉・潘妮（Dora Penny）去艾爾加在馬爾文的家作客，後來回憶說，艾爾加提過一段他覺得很棒的通俗旋律：「I've got a tune that will knock 'em – knock 'em flat」，意思是我有一段旋律，會把他們打趴。這是潘妮事後的回憶。"
   },
   {
-   "type": "p",
-   "text": "曲子 6 月 3 日起草，7 月完成，8 月寄給出版商 Boosey。艾爾加學會（研究艾爾加的團體）的導讀推測，他是把這套進行曲當成能帶來收入的東西。"
-  },
-  {
    "type": "figure",
    "id": "f1",
    "kind": "photo",
@@ -75,7 +71,7 @@
    "license": "Public domain",
    "license_url": "",
    "source_url": "https://commons.wikimedia.org/wiki/File:Edward_Elgar_1857_-_1934.jpg",
-   "made": "不詳（刊於 1913 年出版的書）"
+   "made": "不詳（取自該書 1918 年重印本）"
   },
   {
    "type": "h",
@@ -89,7 +85,7 @@
    "type": "quote",
    "text": "觀眾直接站起來大叫。我只好再奏一次，結果一樣；他們不肯讓我繼續節目。（中略）我把進行曲奏了第三遍，只是為了讓場面靜下來。我得說，這是逍遙音樂會史上唯一一次，有管弦樂曲得到雙安可。",
    "original": "The people simply rose and yelled. I had to play it again – with the same result; in fact, they refused to let me go on with the programme. [...] Merely to restore order, I played the march a third time. And that, I may say, was the one and only time in the history of the Promenade concerts that an orchestral item was accorded a double encore.",
-   "cite": "亨利・伍德（Henry Wood）回憶 1901 年那一晚，《My Life of Music》（1938），經艾爾加學會導讀轉引；中文本文自譯，中略處為本文所加"
+   "cite": "亨利・伍德（Henry Wood）回憶 1901 年那一晚，《My Life of Music》；書名與年份據維基百科腳注，引文文字據艾爾加學會導讀；中文本文自譯，中略處為本文所加"
   },
   {
    "type": "p",
@@ -113,11 +109,11 @@
   },
   {
    "type": "p",
-   "text": "這段旋律還單獨成了一首歌。1902 年，歌手克拉拉・巴特（Clara Butt）想要一首像第 1 號那樣的歌，艾爾加對她說：「You shall have that one, my dear」，這首給你，親愛的。出版商覺得單獨發行成歌曲更划算，就請 Benson 改詞，由巴特演唱。"
+   "text": "這段旋律還單獨成了一首歌。1902 年，歌手克拉拉・巴特（Clara Butt）想要一首像第 1 號那樣的歌，艾爾加對她說：「You shall have that one, my dear」，這首給你，親愛的。單獨發行成歌曲更划算，於是由 Benson 改了詞，巴特演唱。"
   },
   {
    "type": "p",
-   "text": "歌的名字就是歌詞第一句：**〈Land of Hope and Glory〉**，希望與榮耀之地，自由之母。"
+   "text": "歌名取自副歌（也是《加冕頌》終曲）開頭那句：**〈Land of Hope and Glory〉**，希望與榮耀之地，自由之母。"
   },
   {
    "type": "h",
@@ -133,15 +129,15 @@
   },
   {
    "type": "h",
-   "text": "有人不愛它嗎？"
+   "text": "這首曲子有沒有陰影？"
   },
   {
    "type": "p",
-   "text": "有。艾爾加學會的導讀說，聽得細的話，這套曲子閃亮的表面底下有一種不安。這是學會的解讀。"
+   "text": "有人聽出了不同的味道。艾爾加學會的導讀說，把整套五首當組曲來聽，敏銳的聽者能在閃亮的表面底下聽出不安：另外三首比較焦躁、沒什麼把握，連第 1 號的中段，配器也帶著沉鬱，像退場而不像入場。這是學會的解讀。"
   },
   {
    "type": "p",
-   "text": "〈Land of Hope and Glory〉的歌詞帶著帝國色彩。維基百科寫，2020 年 BBC 一度宣布最後一夜不唱它，引來批評，後來改回來，兩首歌都演，只是合唱團和樂團縮小了規模。"
+   "text": "〈Land of Hope and Glory〉的歌詞帶著帝國色彩。維基百科寫，2020 年 BBC 一度決定最後一夜不安排這首和另一首〈Rule, Britannia!〉。BBC 說是疫情下的措施，也有人認為與歌詞的帝國、殖民色彩有關。決定引來批評，後來改回演唱，合唱團和樂團縮小了規模。"
   },
   {
    "type": "h",
@@ -157,7 +153,7 @@
   },
   {
    "type": "p",
-   "text": "錄音選的是約翰・巴比羅里爵士（Sir John Barbirolli）指揮愛樂管弦樂團的版本，Spotify 和唱片行都找得到。"
+   "text": "錄音選的是約翰・巴比羅里爵士（Sir John Barbirolli）指揮愛樂管弦樂團的版本，出自 EMI 的巴比羅里套裝。樂團名稱和錄音日期是依這套唱片的樂評所列，沒有逐首核對。"
   },
   {
    "type": "music",
