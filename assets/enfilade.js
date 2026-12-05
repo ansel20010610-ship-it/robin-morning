@@ -439,7 +439,7 @@ const pick = (slots, k) => (slots[k] ? k : slots.noon ? "noon" : Object.keys(slo
 const pairOf = (slots, mix) => { const a = pick(slots, mix.a), b = mix.t > 0.003 ? pick(slots, mix.b) : a; return a === b ? a : `${a}/${b}/${mix.t.toFixed(2)}`; };
 const PROBE = (() => { try { const q = new URLSearchParams(location.search); return { dbg: Number(q.get("dbg")) || 0, only: q.get("only") || "" }; } catch { return { dbg: 0, only: "" }; } })();
 
-// a picture that can be carried by its depth: a station's own (not a variant: those have no depth), or its wide one
+// a picture that can be carried by its depth: a station's own, the variant it shows today if that has its own depth, or its wide one
 function srcOf(id, wide) {
   const S = P.ST[id];
   if (!S) return null;
@@ -447,7 +447,12 @@ function srcOf(id, wide) {
     const v = (S.variants || []).find((x) => /^wide:/.test(x.when || ""));
     return v?.depth ? { key: id + "~wide", slots: v.slots, depth: v.depth, pose: poseOf(S), k: Number(v.when.slice(5)) || 1, opaque: !S.alpha } : null;
   }
-  if (!S.depth || slotsOf(id) !== S.slots) return null;
+  const sl = slotsOf(id);
+  if (sl !== S.slots) { // a variant shown (聖誕樹、白布…): by depth only with its own (its things stand elsewhere), else as before
+    const v = (S.variants || []).find((x) => x.slots === sl);
+    return v?.depth ? { key: `${id}~${v.key}`, slots: sl, depth: v.depth, pose: poseOf(S), k: 1, opaque: !S.alpha } : null;
+  }
+  if (!S.depth) return null;
   return { key: id, slots: S.slots, depth: S.depth, pose: poseOf(S), k: 1, opaque: !S.alpha };
 }
 // on the GPU, one a frame (the pictures drawn into a canvas at the hour, then uploaded): while nothing moves
@@ -873,6 +878,7 @@ function pageToward(ax, sg) {
   return Object.keys(P.ST).filter((id) => P.ST[id].kind === "page" && P.ST[id].axis === ax && ADDR[id] && Math.sign(dy(id)) === sg)
     .sort((a, b) => Math.abs(dy(a)) - Math.abs(dy(b)))[0] || null;
 }
+const alongWall = (id) => { const S = P.ST[id]; return Object.values(P.ST).some((e) => e.kind === "side" && e.room === S?.room && (e.yaw || 0) === (S?.yaw || 0)); };
 function stepBack(id) { // the entry before, if that is where it goes back to (so back and forth stay the browser's own), else a new one
   const h = ADDR[id];
   if (!h) return false;
@@ -885,6 +891,9 @@ function swipe(dx, dy, ms = 0) {
   if (!mounted() || live.moving || live.busy || live.root.classList.contains("moving")) return false;
   const S = P.ST[live.at], ax = Math.abs(dx), ay = Math.abs(dy);
   if (!S) return false;
+  // 同一面牆有好幾站（長廊畫廊 wall0…wall3，kind "side"）：牆面上的左右滑歸房間（rooms/galerie.js 沿牆走），引擎只收上下滑與
+  // 返回（12-05 一、3 定，共同底子/走路規格.md 第三節第 6 點；照 04 交件說明「到了牆面，左右滑歸畫廊模組」）
+  if (ax >= 60 && ax > 1.5 * ay && S.kind === "page" && alongWall(live.at)) return false;
   if (ax >= 60) {
     // across where the head can turn that way: a slow swipe (to 1.2 s) too (編輯部自訂). On a threshold only one more across than up
     // or down (|dx| > |dy|: up there is on into the next room, down back a room, as the spec has it); on a page a thumb's arc leaning
