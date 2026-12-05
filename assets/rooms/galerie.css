@@ -1,0 +1,23 @@
+/* 長廊畫廊 Galerie (宮殿穿堂, 派工 04): each work's frame cut from the hung pictures, the work on its velvet, the stretches
+   of wall along the gallery, the taps. In picture pixels inside .pl-box (enfilade.js); only
+   transform and opacity move. */
+.pl-galerie-w { left: 0; top: 0; width: 804px; height: 1748px; pointer-events: none; }
+.pl-galerie-f { position: absolute; overflow: hidden; }
+.pl-galerie-f > img { position: absolute; display: block; max-width: none; -webkit-user-drag: none; }
+/* the work on the frame's velvet: its own proportions, a shadow from the frame's lip along the top and left */
+.pl-galerie-p { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.pl-galerie-p > span { position: absolute; display: block; overflow: hidden; background: #2a0a10;
+  box-shadow: 0 0 0 1.5px rgba(205, 165, 92, .55), 0 0 0 3px rgba(40, 10, 4, .45); }
+.pl-galerie-p img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: contain; -webkit-user-drag: none; }
+/* a work far wider or taller than any frame: an ivory mount filling the sight, the work on it with a cut bevel */
+.pl-galerie-mount { position: absolute; inset: 0; display: block; background: #e9dfc9; box-shadow: inset 4px 6px 9px rgba(40, 24, 8, .32); }
+.pl-galerie-mount > i { position: absolute; inset: 0; }
+.pl-galerie-p i { position: absolute; inset: 0; box-shadow: inset 5px 7px 10px rgba(20, 6, 0, .42), inset -2px -2px 5px rgba(20, 6, 0, .2); }
+/* another stretch of the wall, over the station's own picture */
+.pl-galerie-side { position: absolute; inset: 0; }
+.pl-galerie-drape { overflow: hidden; will-change: transform, opacity; }
+.pl-galerie-drape > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; -webkit-user-drag: none; }
+/* the taps: over the palace's own (the back arrow keeps its) */
+.pl-galerie-tap { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 804 / 1748; pointer-events: none; z-index: 1; }
+.pl-galerie-tap a { position: absolute; display: block; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.pl.moving .pl-galerie-tap a { pointer-events: none; }

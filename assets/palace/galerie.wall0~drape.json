@@ -1,0 +1,69 @@
+{
+ "id": "galerie.wall0~drape",
+ "variant_of": "galerie.wall0",
+ "variant": "drape",
+ "when": "empty",
+ "room": "galerie",
+ "kind": "page",
+ "route": "#/museum",
+ "res": [
+  804,
+  1748
+ ],
+ "f_px": 1003.2,
+ "vp": [
+  402.0,
+  1080.0
+ ],
+ "camera": {
+  "loc": [
+   1.7999999999999998,
+   27.65,
+   1.6
+  ],
+  "yaw": 90.0
+ },
+ "alpha": false,
+ "slots": {
+  "sunrise": "galerie.wall0~drape/sunrise.142d828b.webp",
+  "morning": "galerie.wall0~drape/morning.79e6e59a.webp",
+  "noon": "galerie.wall0~drape/noon.b8dfbcc7.webp",
+  "afternoon": "galerie.wall0~drape/afternoon.4cde675f.webp",
+  "golden": "galerie.wall0~drape/golden.1186e892.webp",
+  "dusk": "galerie.wall0~drape/dusk.3931826f.webp",
+  "night": "galerie.wall0~drape/night.592073c5.webp"
+ },
+ "bytes": {
+  "sunrise": {
+   "bytes": 63728,
+   "quality": 86
+  },
+  "morning": {
+   "bytes": 83538,
+   "quality": 86
+  },
+  "noon": {
+   "bytes": 88266,
+   "quality": 86
+  },
+  "afternoon": {
+   "bytes": 83976,
+   "quality": 86
+  },
+  "golden": {
+   "bytes": 76984,
+   "quality": 86
+  },
+  "dusk": {
+   "bytes": 73212,
+   "quality": 86
+  },
+  "night": {
+   "bytes": 71880,
+   "quality": 86
+  }
+ },
+ "masks": null,
+ "anchors": [],
+ "hotspots": []
+}

@@ -4,8 +4,10 @@
 import * as bibliothek from "../rooms/bibliothek.js"; // 書房（派工 02）
 import * as musikzimmer from "../rooms/musikzimmer.js"; // 音樂廳（派工 03）
 import * as vorzimmer from "../rooms/vorzimmer.js";
+import * as galerie from "../rooms/galerie.js"; // 長廊畫廊（派工 04）
 export const ROOMS = {
   bibliothek,
   musikzimmer,
   vorzimmer,
+  galerie,
 };

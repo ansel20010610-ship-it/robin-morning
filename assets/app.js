@@ -473,6 +473,7 @@ const scenePage = (name, zh, back, scene) => `<div class="sc-page"><div class="s
 // 美術館 (#/museum, one of 收藏's corners; the owner, 2026-11-19): every 藝術 piece read hangs on the wall (museum.js).
 const museum = () => { const read = readSet(); return publishedIssues().flatMap((i) => i.articles.filter((a) => a.column === "artwork" && read.has(`${i.date}/artwork`)).map((a) => ({ date: i.date, a }))).sort((x, y) => y.date.localeCompare(x.date)); };
 function viewMuseum() {
+  if (efStation("#/museum")) { drawEnfilade(efStation("#/museum")); document.title = `美術館｜${S.cfg.title}`; return; } // 宮殿穿堂 (派工 04): the gallery's wall; the salon wall below stays for a palace without it
   const list = museum(), fresh = freshIn("museum", list);
   main.innerHTML = scenePage("Museum", "美術館", "#/saved", `<div class="sc-scene mu-wall museum-scene">${wallSilk}<i class="sc-lamp"></i>${list.length ? salonHtml(list) : '<p class="sc-empty">讀完一篇藝術，就會掛上一幅。</p>'}<i class="mu-rail" aria-hidden="true"></i></div>`);
   wireBack();
@@ -2515,7 +2516,7 @@ function drawEnfilade(at) {
   const DRAWERS = [["stamps", "郵票冊", st, st ? "張" : "還沒有郵票"], ["marks", "劃線本", n, n ? "處劃線" : "還沒有劃線"], ["world", "你讀過的世界", w, w ? "國" : "還沒出發"],
     ["museum", "美術館", mul, mul ? "件" : "還沒有作品"], ["poems", "詩箋", pol, pol ? "張" : "還沒有詩箋"], ["prints", "版畫冊", prl, prl ? "張" : "還沒有版畫"], ["medals", "紀念章", mdl, mdl ? "枚" : "還沒有紀念章"],
     ["records", "唱片櫃", rc, rc ? "張" : "還沒有唱片"], ["shelf", "我的書架", bk, bk ? "冊" : "還沒有讀完的書"], ["list", "收進來的", sv, sv ? "篇" : "還沒有收藏的文章"]];
-  const d = { drawers: DRAWERS, books, reading, records: rcl, bird: sonder(), at, enter: at === "vorzimmer.axis" && !efStation(cameFrom) };
+  const d = { drawers: DRAWERS, books, reading, records: rcl, museum: mu, fresh: { museum: freshIn("museum", mu) }, seen: { museum: saw("museum", mu) }, bird: sonder(), at, enter: at === "vorzimmer.axis" && !efStation(cameFrom) };
   main.innerHTML = `<div class="sammlung"><h1 class="sc-sr">收藏</h1>${enfiladeHtml(d)}</div>`;
   wireBack();
   wireEnfilade(main.querySelector(".pl"), d);
