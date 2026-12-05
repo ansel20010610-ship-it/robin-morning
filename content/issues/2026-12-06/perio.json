@@ -1,0 +1,271 @@
+{
+  "column": "perio",
+  "date": "2026-12-06",
+  "title": "刀法換了五種，菌斑回來照樣復發",
+  "dek": "同一個團隊、同一份五種手術清單，1976 年那批五種術式都治得好，1977 年這批五種都守不住。差別在術後有沒有人顧菌斑。",
+  "brief": "1977 年，Lindhe 團隊讓 25 位病人做五種牙周手術，術後不叫回來維護，五種同樣擋不住牙周病復發。前一年用同一份手術清單、術後每兩週專業潔牙，五種都治得好。歐洲牙周病學聯盟 2020 年的指引把這組對照當背景，寫成一條強建議：自己清潔做不到、維持不住的病人，不開牙周手術。",
+  "takeaway": "病人自己的菌斑控制還沒做到、做不穩，就先別開牙周手術。1977 年這篇 25 人、五種術式，術後不維護，菌斑回來後五種同樣擋不住復發；2020 年 EFP 指引把這件事寫成 A 級強建議。",
+  "chairside": "研究試過五種牙周手術，如果之後牙菌斑又堆回來、也沒有定期回來清潔，五種都擋不住牙周病再發作。所以我們會先把您每天自己的清潔練好、穩下來，再來談要不要開刀。",
+  "topic_key": "perio:doi:10.1111/j.1600-051x.1977.tb01896.x",
+  "form": "document",
+  "voice": "colleague",
+  "updated_at": "2026-12-05T22:46:49+08:00",
+  "spoiler": null,
+  "disclaimer": "醫學教學導讀，非個別診療建議。",
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/a/af/Post_plaque_disclosing.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "戴藍色手套的手指撐開上下嘴唇，露出咬合的上下前牙。牙齒靠近牙齦的邊緣和牙縫一帶染成紫色，幾顆牙的牙面上也有零星紫色斑塊。",
+    "caption": "用牙菌斑顯示劑染色後的前牙，紫色的地方就是菌斑。照片與 1977 年論文的受試者無關。",
+    "credit": "Ajeverett／Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Post_plaque_disclosing.jpg",
+    "made": "2015"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "先講結論：病人自己的菌斑還沒控制好、術後也沒排維護，就先別開囊袋的刀。試過的五種術式，附著都照樣再流失。"
+    },
+    {
+      "type": "p",
+      "text": "今天這篇是 **Nyman、Lindhe、Rosling** 1977 年的經典，Lindhe 當年是瑞典哥德堡大學的牙周科主任。歐洲牙周病學聯盟 EFP 2020 年的指引說，自己清潔做不到、維持不住的病人不開刀。這條點名的 1970 年代研究，就是這篇和前一年那篇。"
+    },
+    {
+      "type": "quote",
+      "text": "五種以手術消除囊袋的技術，在防止破壞性牙周炎復發上同樣無效。",
+      "original": "All five different techniques for surgical pocket elimination were equally ineffective in preventing recurrence of destructive periodontitis.",
+      "cite": "Nyman、Lindhe、Rosling，1977 年論文摘要末句，本文自譯"
+    },
+    {
+      "type": "h",
+      "text": "只教一次，術後不叫回來"
+    },
+    {
+      "type": "p",
+      "text": "25 位病人分五組，術前都學過怎麼清潔，但只教一次。每組做一種消除囊袋的手術，術後不排維護，只在 6、12、24 個月回來檢查。"
+    },
+    {
+      "type": "table",
+      "title": "五組病人各做的手術（兩篇摘要列的五種術式相同）",
+      "head": [
+        "組別",
+        "翻瓣或切除方式",
+        "骨缺損怎麼處理"
+      ],
+      "rows": [
+        [
+          "1",
+          "根向復位瓣（apically repositioned flap）",
+          "消除骨缺損（去骨）"
+        ],
+        [
+          "2",
+          "根向復位瓣",
+          "刮除骨缺損，不去骨"
+        ],
+        [
+          "3",
+          "Widman 翻瓣（\"Widman flap\" technique）",
+          "消除骨缺損（去骨）"
+        ],
+        [
+          "4",
+          "Widman 翻瓣",
+          "刮除骨缺損，不去骨"
+        ],
+        [
+          "5",
+          "牙齦切除術（gingivectomy）",
+          "刮除骨缺損，不去骨"
+        ]
+      ],
+      "caption": "依 Nyman 等人 1977 年與 Rosling 等人 1976 年的 PubMed 摘要整理，術式名稱照原文。"
+    },
+    {
+      "type": "quote",
+      "text": "結果顯示，病例說明加上只給一次的口腔衛生指導，只暫時改善了病人的口腔衛生習慣。",
+      "original": "The results showed that case presentation and oral hygiene instruction given once, only temporarily improved the patient's oral hygiene habits.",
+      "cite": "Nyman、Lindhe、Rosling，1977 年論文摘要，本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "開過刀的地方菌斑又堆回來，附著再度**顯著流失**。摘要只寫「significant」（顯著），沒給毫米數。"
+    },
+    {
+      "type": "h",
+      "text": "前一年同一份清單，結果相反"
+    },
+    {
+      "type": "p",
+      "text": "1976 年同團隊用同一份清單做 50 人，術後每 2 週專業潔牙，連做 2 年，五種都治得好。兩篇摘要看得到的差別，就在**術後有沒有人顧菌斑**。"
+    },
+    {
+      "type": "table",
+      "title": "同一份手術清單，兩種術後照顧",
+      "head": [
+        "",
+        "Rosling 等，1976 年 11 月",
+        "Nyman 等，1977 年 11 月"
+      ],
+      "rows": [
+        [
+          "病人",
+          "50 人，分五組",
+          "25 人，分五組"
+        ],
+        [
+          "術前",
+          "初次檢查與術前治療",
+          "初次檢查與術前治療，含病例說明與口腔衛生指導；指導只給一次"
+        ],
+        [
+          "手術",
+          "上表五種，一組一種",
+          "同樣五種，一組一種"
+        ],
+        [
+          "術後",
+          "每 2 週一次口腔衛生指導與專業潔牙，持續 2 年",
+          "不叫回來做維護；術後 6、12、24 個月回來檢查"
+        ],
+        [
+          "摘要的結論",
+          "不論哪一種術式，牙周病都能治好、避免進一步破壞；不去骨、齒槽骨完全被蓋住時癒合最好",
+          "開刀部位菌斑重新堆積，牙周病復發，附著再顯著流失；五種術式同樣無效"
+        ]
+      ],
+      "caption": "依兩篇論文的 PubMed 摘要整理；兩篇摘要都沒有給附著喪失的毫米數。"
+    },
+    {
+      "type": "timeline",
+      "title": "哥德堡這組研究，到歐洲指引",
+      "items": [
+        {
+          "when": "1969 年",
+          "label": "Lindhe 任哥德堡大學牙周科教授兼主任",
+          "note": "同年，他和 Nyman 的 75 人長期研究開始"
+        },
+        {
+          "when": "1975.4",
+          "label": "Lindhe、Nyman：75 名重度病人",
+          "note": "選的是能維持無菌斑牙列的人；結論是晚期牙周炎也治得好"
+        },
+        {
+          "when": "1976.2",
+          "label": "Rosling 等：24 人隨機分兩組",
+          "note": "都做改良式 Widman 翻瓣；每兩週潔牙的一組骨缺損全長回骨頭，一年回來一次的一組逐步惡化"
+        },
+        {
+          "when": "1976.11",
+          "label": "Rosling 等：50 人，五種手術",
+          "note": "術後每 2 週專業維護，不論術式都治好"
+        },
+        {
+          "when": "1977.11",
+          "label": "Nyman 等：25 人，同樣五種手術",
+          "note": "術後不維護，五種同樣守不住"
+        },
+        {
+          "when": "2020.7",
+          "label": "EFP S3 指引建議 3.6",
+          "note": "自我口腔衛生做不到、維持不住的病人，不做牙周手術與植體手術；背景點名 1976、1977 兩篇"
+        }
+      ],
+      "caption": "依各篇 PubMed 摘要、EFP S3 指引原文與 Osteology 基金會的 Lindhe 簡歷整理。"
+    },
+    {
+      "type": "h",
+      "text": "規模小，指引還是點名它"
+    },
+    {
+      "type": "p",
+      "text": "單看規模不硬：25 人和 50 人都不多，摘要也沒寫附著多掉幾毫米。換成今天的新研究，我不會靠它改做法。它站得住，是因為 2020 年 EFP 的 S3 指引點名這兩篇，叫它們原理驗證研究，也說多個隨機試驗看到菌斑控制越好，手術癒合越好。"
+    },
+    {
+      "type": "quote",
+      "text": "我們建議：病人若沒有達到並維持足夠的自我口腔衛生，不做牙周手術（包括植體手術）。",
+      "original": "We recommend not to perform periodontal (including implant) surgery in patients not achieving and maintaining adequate levels of self‐performed oral hygiene.",
+      "cite": "EFP S3 臨床指引（Sanz 等，2020）建議 3.6，A 級強建議、強共識，本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "這條是 **A 級強建議**，超過 95% 的專家同意。不過支持文獻欄寫的是專家意見，它是共識，不是統合分析算出來的。"
+    },
+    {
+      "type": "h",
+      "text": "開刀前先看菌斑分數"
+    },
+    {
+      "type": "p",
+      "text": "指引評估病人自我清潔的例子，是 **O'Leary 1972** 的菌斑控制紀錄。菌斑分數低於 20%–25%，一再和較好的手術結果連在一起。"
+    },
+    {
+      "type": "paper",
+      "citation": "Nyman S, Lindhe J, Rosling B. Periodontal surgery in plaque-infected dentitions. *J Clin Periodontol*. 1977;4(4):240–249.",
+      "doi": "10.1111/j.1600-051x.1977.tb01896.x",
+      "pmid": "340476",
+      "link": "https://doi.org/10.1111/j.1600-051x.1977.tb01896.x",
+      "access": "依 PubMed 摘要，對照同團隊 1975、1976 年論文摘要與 2020 年 EFP S3 指引全文整理",
+      "evidence": "公認經典・臨床試驗：25 人分五組，術後不維護，追蹤 24 個月",
+      "design": "臨床試驗：五組各做一種消除囊袋手術，口腔衛生指導只給一次，術後不安排維護，6、12、24 個月回來檢查",
+      "sample": "25 名病人，分成五組",
+      "question": "術後沒有維護、菌斑控制不好時，五種消除囊袋手術哪一種守得住？"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Periodontal surgery in plaque-infected dentitions（PubMed 340476）",
+      "publisher": "Journal of Clinical Periodontology 1977;4(4):240–249；National Library of Medicine",
+      "date": "1977-11",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/340476/",
+      "note": "Nyman、Lindhe、Rosling；依摘要全文（E-utilities efetch 取得），Crossref 核對卷期頁與作者全名"
+    },
+    {
+      "title": "The healing potential of the periodontal tissues following different techniques of periodontal surgery in plaque-free dentitions. A 2-year clinical study（PubMed 1069012）",
+      "publisher": "Journal of Clinical Periodontology 1976;3(4):233–250；National Library of Medicine",
+      "date": "1976-11",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1069012/",
+      "note": "Rosling、Nyman、Lindhe、Jern；依摘要"
+    },
+    {
+      "title": "The effect of plaque control and surgical pocket elimination on the establishment and maintenance of periodontal health. A longitudinal study of periodontal therapy in cases of advanced disease（PubMed 1055729）",
+      "publisher": "Journal of Clinical Periodontology 1975;2(2):67–79；National Library of Medicine",
+      "date": "1975-04",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1055729/",
+      "note": "Lindhe、Nyman；依摘要"
+    },
+    {
+      "title": "The effect of systematic plaque control on bone regeneration in infrabony pockets（PubMed 767366）",
+      "publisher": "Journal of Clinical Periodontology 1976;3(1):38–53；National Library of Medicine",
+      "date": "1976-02",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/767366/",
+      "note": "Rosling、Nyman、Lindhe；依摘要"
+    },
+    {
+      "title": "Treatment of stage I–III periodontitis—The EFP S3 level clinical practice guideline",
+      "publisher": "Journal of Clinical Periodontology 2020;47(Suppl 22):4–60（Sanz、Herrera、Kebschull、Chapple、Jepsen、Berglundh 等）",
+      "date": "2020-07-27",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7891343/",
+      "note": "讀全文（Europe PMC 全文 XML，CC BY-NC）：R3.6 建議與背景段、表 4 建議等級、表 5 共識強度、7.2 與 7.3 節的保守性與切除性翻瓣定義"
+    },
+    {
+      "title": "Jan Lindhe",
+      "publisher": "Osteology Foundation（Honorary Board）",
+      "date": "",
+      "url": "https://osteology.org/en/about/honorary-board/jan-lindhe",
+      "note": "簡歷：1969–2001 哥德堡大學牙周科教授兼主任，1977–1983、1990–1993 牙醫學院院長；查閱 2026-12-05"
+    },
+    {
+      "title": "Gingivectomy",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Gingivectomy",
+      "note": "只用首句定義；查閱 2026-12-05"
+    }
+  ]
+}
