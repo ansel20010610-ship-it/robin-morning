@@ -16,7 +16,7 @@ import { advent } from "./feasts.js";
 import { calm } from "./motion.js";
 import * as P from "./palace/suite.js";
 import { ROOMS } from "./palace/rooms.js"; // each room's own DOM on its pictures (assets/rooms/<key>.js), listed by the integration
-import { glReady, glView, glHas, glKeep, glStats, glDraw, glWarm, glAlive, glFree, depthOf, qAt } from "./palace/walkgl.js"; // moves by depth (WebGL2): the camera itself walks and turns
+import { glReady, glView, glHas, glKeep, glStats, glDraw, glWarm, glAlive, glFree, glEpoch, glStale, glWatch, depthOf, qAt } from "./palace/walkgl.js"; // moves by depth (WebGL2): the camera itself walks and turns
 
 const W = P.RES[0], H = P.RES[1], DIR = "assets/palace/";
 const f = (n) => (Math.round(n * 100) / 100).toString();
@@ -419,7 +419,10 @@ const ss5 = (x) => { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); }
 // an ease from slope m0 to slope m1 (cubic Hermite; the steps' own eases are its cases: both 0,0 · in 0,2 · out 2,0 · none 1,1)
 const herm3 = (a, m0, m1) => (a * a * a - 2 * a * a + a) * m0 + (3 * a * a - 2 * a * a * a) + (a * a * a - a * a) * m1;
 const herm5 = (a, m0) => clamp(m0 * (a - 6 * a ** 3 + 8 * a ** 4 - 3 * a ** 5) + ss5(a)); // from slope m0 to rest, no jolt
-const poseOf = (S) => [S.loc[0], S.loc[1], S.yaw || 0];
+// a pose: [x, y, yaw°, z] — z the eye's height (a room's page may stand lower than its threshold: a desk, a crate; the lens stays
+// level, the horizon at the vanishing point). A pose given without z (a probe's) is drawn at each picture's own height.
+const poseOf = (S) => [S.loc[0], S.loc[1], S.yaw || 0, S.loc[2]];
+const zAlong = (a, b, t) => (Number.isFinite(a) && Number.isFinite(b) ? a + (b - a) * t : a); // (the same height: a, exactly)
 const pick = (slots, k) => (slots[k] ? k : slots.noon ? "noon" : Object.keys(slots)[0]);
 // the picture a station shows at this hour, as one key: its slot (a station with noon only shows noon all day), or two and the fade
 const pairOf = (slots, mix) => { const a = pick(slots, mix.a), b = mix.t > 0.003 ? pick(slots, mix.b) : a; return a === b ? a : `${a}/${b}/${mix.t.toFixed(2)}`; };
@@ -457,8 +460,20 @@ async function viewsOf(list, mix) {
 }
 const GLR = new Map(), RIGS = new Map(); // a move's pictures on the GPU, by its stations and what they show at this hour → Promise<rig | null>; the rigs made
 let PENDING = 0;
+const MAKING = new Set(); // the GLR promises not settled yet
+const rigKey = (kind, A, B, mix) => { const sl = (id) => (srcOf(id) || P.ST[id]).slots; return `${kind}:${A}>${B}|${pairOf(sl(A), mix)}|${pairOf(sl(B), mix)}`; };
+const viewKeys = () => new Set([...RIGS.values()].flatMap((x) => [...x.path.flatMap((y) => [y.v.key, y.wv?.v.key]), x.wide?.key]).filter(Boolean));
+// the context as it is now (walkgl.js glReady: made anew if the GPU took it away). One made since the moves here were made: they are
+// let go (and each rig keeps the context it was made on, ep: one made on an older one is never drawn)
+let GL_EP = -1;
+function glNow() {
+  const g = glReady(W, H), e = glEpoch();
+  if (e !== GL_EP) { GL_EP = e; GLR.clear(); RIGS.clear(); if (HOLD) HOLD.key = ""; }
+  return g;
+}
 function glRig(kind, A, B, mix) {
-  const sl = (id) => (srcOf(id) || P.ST[id]).slots, base = `${kind}:${A}>${B}|`, key = `${base}${pairOf(sl(A), mix)}|${pairOf(sl(B), mix)}`;
+  glNow();
+  const base = `${kind}:${A}>${B}|`, key = rigKey(kind, A, B, mix), ep = glEpoch();
   let p = GLR.get(key);
   if (!p) {
     let stale = false; // the same move at an hour gone by: its pictures go once nothing is being made
@@ -466,12 +481,14 @@ function glRig(kind, A, B, mix) {
     PENDING++;
     let failed = false; // (a picture or a depth that would not load: not kept as "cannot", made again the next time it is wanted)
     p = (kind === "step" ? stepRig(A, B, mix) : turnRig(A, B, mix)).catch((e) => { console.warn("move by depth off:", e?.message); failed = true; return null; }).then((r) => {
-      PENDING--;
+      PENDING--; MAKING.delete(p);
+      if (r) r.ep = ep;
       if (r && GLR.get(key) === p) RIGS.set(key, r);
       if (!r && failed && GLR.get(key) === p) GLR.delete(key);
-      if (stale && !PENDING) glKeep(new Set([...RIGS.values()].flatMap((x) => [...x.path.flatMap((y) => [y.v.key, y.wv?.v.key]), x.wide?.key]).filter(Boolean)));
+      if (stale && !PENDING) glKeep(viewKeys());
       return r;
     });
+    MAKING.add(p);
     GLR.set(key, p);
   }
   return p;
@@ -537,17 +554,22 @@ function weightsAt(r, pose) {
 // 轉身路徑 (編輯部自訂, 11-30): the walk to the wall's place eases in and is done at 85% of the turn (smootherstep: no jolt at
 // either end); the yaw begins a beat later (5%) and settles at the end, so the last steps are the body squaring up to the
 // shelf. Met at speed from a step (m0), the walk keeps that speed on as it eases off. Back out, the same path in reverse.
+// The eye's height (編輯部自訂, 12-01): on a turn it goes with the walk (the same ease as the place, sig), so it has reached the page's
+// as the walk is done; on a step it stays (the thresholds stand at one height; were two not, it would go along the step evenly).
 function segPose(s, u) {
   const SA = P.ST[s.A];
-  if (s.kind === "step") { const e = herm3(u, s.m0, s.m1), m = s.L * (s.fw ? e : 1 - e); return [SA.loc[0], SA.loc[1] + m, SA.yaw || 0]; }
+  if (s.kind === "step") { const e = herm3(u, s.m0, s.m1), m = s.L * (s.fw ? e : 1 - e), SB = P.ST[s.B]; return [SA.loc[0], SA.loc[1] + m, SA.yaw || 0, zAlong(SA.loc[2], SB?.loc[2], s.L ? m / s.L : 0)]; }
   const SS = P.ST[s.S], v = s.out ? 1 - u : u, a = clamp(v / 0.85), sig = s.m0 ? herm5(a, s.m0) : ss5(a), phi = ss5((v - 0.05) / 0.95);
-  return [SA.loc[0] + (SS.loc[0] - SA.loc[0]) * smooth(sig), SA.loc[1] + (SS.loc[1] - SA.loc[1]) * sig, (SA.yaw || 0) + ((SS.yaw || 0) - (SA.yaw || 0)) * phi];
+  return [SA.loc[0] + (SS.loc[0] - SA.loc[0]) * smooth(sig), SA.loc[1] + (SS.loc[1] - SA.loc[1]) * sig, (SA.yaw || 0) + ((SS.yaw || 0) - (SA.yaw || 0)) * phi, zAlong(SA.loc[2], SS.loc[2], sig)];
 }
-// a plane d metres along the axis of the camera at pose ps, seen by the camera at pose pd: picture px → picture px (3×3, row-major)
+// a plane d metres along the axis of the camera at pose ps, seen by the camera at pose pd: picture px → picture px (3×3, row-major).
+// The eyes' heights (pose[3], when both have one): the plane's points move down on the picture by F·(zd − zs) / d as the eye rises
+// (walkgl.js does the same for every pixel).
 function homog(ps, pd, d) {
   const [cx, cy] = VP, Fp = F_PX, D = rad(ps[2] - pd[2]), c = Math.cos(D), s = Math.sin(D), cd = Math.cos(rad(pd[2])), sd = Math.sin(rad(pd[2]));
   const dx = ps[0] - pd[0], dy = ps[1] - pd[1], tx = (dx * cd + dy * sd) / d, tz = (-dx * sd + dy * cd) / d, wz = (-s * cx) / Fp + c + tz;
-  return [c + (cx * s) / Fp, 0, Fp * ((-c * cx) / Fp - s + tx) + cx * wz, (cy * s) / Fp, 1, -cy + cy * wz, s / Fp, 0, wz];
+  const ty = Number.isFinite(ps[3]) && Number.isFinite(pd[3]) ? (Fp * (pd[3] - ps[3])) / d : 0;
+  return [c + (cx * s) / Fp, 0, Fp * ((-c * cx) / Fp - s + tx) + cx * wz, (cy * s) / Fp, 1, -cy + cy * wz + ty, s / Fp, 0, wz];
 }
 // a wrapper's own box starts at x0, y0: T(−x0,−y0)·H·T(x0,y0), as CSS matrix3d
 function m3d(h, x0, y0) {
@@ -581,7 +603,8 @@ function fasten(L, q) {
 function carryLayer(L, pose, on) {
   if (!on) { if (L.on !== false) { L.o.style.opacity = "0"; L.on = false; } return; }
   if (L.on !== true) { L.o.style.opacity = ""; L.on = true; }
-  const same = Math.abs(pose[0] - L.pose[0]) < 1e-6 && Math.abs(pose[1] - L.pose[1]) < 1e-6 && Math.abs(pose[2] - L.pose[2]) < 1e-6, Hs = new Map();
+  const same = Math.abs(pose[0] - L.pose[0]) < 1e-6 && Math.abs(pose[1] - L.pose[1]) < 1e-6 && Math.abs(pose[2] - L.pose[2]) < 1e-6
+    && !(Math.abs(pose[3] - L.pose[3]) >= 1e-6), Hs = new Map(); // (a height missing on either: not told apart by it)
   for (const e of L.els) {
     let h = Hs.get(e.d);
     if (!h) { h = homog(L.pose, pose, e.d); Hs.set(e.d, h); }
@@ -599,15 +622,17 @@ function carryLayer(L, pose, on) {
 // way: the station drawn at once), false (it cannot be drawn so: draw it as before), null (another move took over)
 const WARM = new WeakSet(); // the rigs drawn once already (into the hidden target): the GPU has their pictures in hand
 function warm(r, kind) {
-  if (WARM.has(r)) return false;
+  if (WARM.has(r) || document.hidden) return false; // (not while the app is in the background: no work sent to the GPU then)
+  const g = glNow();
+  if (!g || r.ep !== glEpoch()) return false;
   const s = kind === "step" ? { kind, A: r.A, B: r.B, L: r.M, fw: true, m0: 0, m1: 0 } : { kind, A: r.A, S: r.S, m0: 0 }, pose = segPose(s, 0.5);
-  glWarm(glReady(W, H), pose, weightsAt(r, pose), { F: F_PX, c: VP });
+  glWarm(g, pose, weightsAt(r, pose), { F: F_PX, c: VP });
   WARM.add(r);
   return true;
 }
 async function glRun(segs, rigs, to, mix, last = true) {
-  const g = glReady(W, H), me = live, tone = toneNow();
-  if (!g || rigs.some((r) => !r) || !glAlive(g)) return false;
+  const g = glStale() ? null : glNow(), me = live, tone = toneNow();
+  if (!g || rigs.some((r) => !r || r.ep !== glEpoch()) || !glAlive(g)) return false;
   // a move tapped before its pictures were made ready (just come back to 收藏): drawn once while still standing, so the first
   // frames of the move do not wait for the GPU to take the pictures in
   if (rigs.map((r, i) => warm(r, segs[i].kind)).some(Boolean)) { await new Promise((r2) => requestAnimationFrame(() => r2())); if (!still(me) || live.at !== to) return null; }
@@ -625,7 +650,7 @@ async function glRun(segs, rigs, to, mix, last = true) {
   if (!still(me) || live.at !== to) return null;
   const wrap = document.createElement("div"); wrap.className = "pl-walk pl-glw";
   wrap.append(g.canvas, ...[...layers.values()].map((L) => L.o));
-  const at = (t) => { const p = parts.find((x) => t < x.t1) || parts[parts.length - 1]; const u0 = p.s.u0 || 0; return { p, pose: segPose(p.s, u0 + (1 - u0) * clamp((t - p.t0) / p.s.ms)) }; };
+  const at = (t) => { const p = parts.find((x) => t < x.t1) || parts[parts.length - 1]; return { p, pose: segPose(p.s, clamp((t - p.t0) / p.s.ms)) }; };
   const draw = (t) => {
     const { p, pose } = at(t);
     if (!glDraw(g, pose, weightsAt(p.r, pose), { F: F_PX, c: VP, dbg: PROBE.dbg, tone })) return false;
@@ -717,8 +742,6 @@ function go(to) {
   live.at = to; live.root.dataset.at = to; live.busy = true; live.queued = null;
   live.root.querySelector(".pl-hot").innerHTML = "";
   backLink(live.root.querySelector(".pl-back"), to);
-  const sc = live.scrub; live.scrub = null; let held = null; // (樣張 ?drag=1) a turn the finger took part of the way: it goes on from there
-  if (sc && sc.to === to && segs.length === 1 && segs[0].kind === "turn") { segs[0].u0 = sc.u; segs[0].ms = Math.max(180, TURN_MS * (1 - sc.u)); held = HOLD?.wrap || null; HOLD = null; }
   // drawn at once: 減少動態; or the browser's own swipe back (iOS, from the screen's edge) has slid the page in already (salon.js swiped)
   if (calm() || swiped() || i0 < 0 || i1 < 0) { live.box.innerHTML = stationHtml(to, live.data, live.mix || nowMix()); settle(); return true; }
   live.root.classList.add("moving");
@@ -733,7 +756,9 @@ function go(to) {
     // a move whose pictures are not on the GPU yet (收藏 just opened, still loading) is not waited for: drawn as before this
     // once, while they go on loading for the next
     const late = () => new Promise((r) => setTimeout(() => r(null), GL_WAIT));
-    const rigs = glReady(W, H) ? await Promise.all(segs.map((s) => Promise.race([glRig(s.kind, s.A, s.kind === "step" ? s.B : s.S, mix), late()]))) : segs.map(() => null);
+    // (the GPU's context lost and not yet made anew: not made now, as the move sets out — this move as before, the context made
+    // anew while standing, ready)
+    const rigs = !glStale() && glNow() ? await Promise.all(segs.map((s) => Promise.race([glRig(s.kind, s.A, s.kind === "step" ? s.B : s.S, mix), late()]))) : segs.map(() => null);
     if (!still(me) || live.at !== to) return;
     // each part by depth where it can be (else as before: no WebGL2, ?nogl=1, a variant shown, its pictures at different hours —
     // the layered step, the sliding turn); a part drawn as before starts and ends at rest, so its neighbours meet it at rest
@@ -755,7 +780,6 @@ function go(to) {
         k = j; continue;
       }
       const s = segs[k], last = k === segs.length - 1;
-      held?.remove(); held = null; // (樣張 ?drag=1) the finger's frame, where the turn goes on drawn as before
       if (s.kind === "turn") await (s.out ? turn(s.S, s.A, 850, last, s.first) : turn(s.A, s.S, 900, last, s.first));
       else await step(s.A, s.B, s.fw, s.ms, s.ease, last, s.first);
       k++;
@@ -791,14 +815,19 @@ function settle() {
   live.root.querySelector(".pl-hot").innerHTML = hotspots(live.at, live.data);
   nameAt(live.at);
   paint();
-  setTimeout(() => ready(live.at), 500);
+  setTimeout(() => { if (live) ready(live.at); }, 500); // (收藏 left meanwhile: live let go)
 }
 // the steps that can be taken from here (on and back), their canvases made while nothing moves
 // (by depth: the pictures of every move that can start here on the GPU — the steps on and back, the turns to the pages of
 // this room and of the rooms either side, so that a tap on the plan walks and turns without stopping — and each move drawn
 // once into a hidden target, so its first frame does not wait for the GPU; as before where a move cannot be drawn so)
+// Not while the app is in the background (no work sent to the GPU then): done when it is back (wireEnfilade's visibilitychange).
+// Done, the moves that do not start here (the rooms left behind) are let go, and their pictures on the GPU with them — not one still
+// being made (編輯部自訂: a tap on the plan meanwhile may be waiting for it).
 function ready(at) {
   if (!mounted() || live.at !== at || live.moving || live.busy) return;
+  if (document.hidden) { live.held = true; return; }
+  live.held = false;
   const ax = axisOf(at), i = P.ORDER.indexOf(ax), mix = live.mix || nowMix(); // at a room's page, the steps from its threshold
   for (const [id, e] of Object.entries(P.ST)) if (e.axis === at || id === P.ST[at]?.axis) mixImages(id, mix).catch(() => {}); // the room's pages, decoded
   const jobs = [];
@@ -808,12 +837,17 @@ function ready(at) {
   (async () => {
     for (const [k, A, B] of jobs) {
       if (!mounted() || live.at !== at) return;
+      if (document.hidden) { live.held = true; return; }
       const r = await glRig(k, A, B, mix);
       if (!mounted()) return;
       if (!r) { if (k === "step") rig(A, B, mix).catch(() => {}); continue; }
       if (live.moving || live.busy) continue;
       warm(r, k);
     }
+    if (!mounted() || live.at !== at || live.moving || live.busy) return;
+    const keep = new Set(jobs.map(([k, A, B]) => rigKey(k, A, B, mix)));
+    for (const [k, p] of [...GLR]) if (!keep.has(k) && !MAKING.has(p)) { GLR.delete(k); RIGS.delete(k); }
+    if (!PENDING) glKeep(viewKeys());
   })().catch(() => {});
 }
 
@@ -840,10 +874,12 @@ function swipe(dx, dy, ms = 0) {
   const S = P.ST[live.at], ax = Math.abs(dx), ay = Math.abs(dy);
   if (!S) return false;
   if (ax >= 60) {
-    // across where the head can turn that way: a thumb's arc leaning as far as 56° from level still turns, and a slow swipe (to
-    // 1.2 s) too (編輯部自訂); where it cannot, a level swipe does nothing and a leaning one is up or down, as before
+    // across where the head can turn that way: a slow swipe (to 1.2 s) too (編輯部自訂). On a threshold only one more across than up
+    // or down (|dx| > |dy|: up there is on into the next room, down back a room, as the spec has it); on a page a thumb's arc leaning
+    // as far as 56° from level still turns back (編輯部自訂). Where it cannot turn, a level swipe does nothing and a leaning one is up
+    // or down, as before
     const sg = Math.sign(dx), back = S.kind === "page" && Math.sign((P.ST[S.axis]?.yaw || 0) - (S.yaw || 0)) === sg, pg = S.kind === "page" ? null : pageToward(live.at, sg);
-    if ((back || pg) && 1.5 * ax > ay && ms <= 1200) { if (back) return stepBack(S.axis); location.hash = ADDR[pg]; return true; }
+    if ((back || pg) && (back ? 1.5 * ax > ay : ax > ay) && ms <= 1200) { if (back) return stepBack(S.axis); location.hash = ADDR[pg]; return true; }
     if (ax > 1.5 * ay) return false;
   }
   if (ay < 60 || ms > 700) return false;
@@ -851,68 +887,6 @@ function swipe(dx, dy, ms = 0) {
   const b = backOf(live.at);
   return Boolean(b) && stepBack(b);
 }
-
-// ——— 樣張專用（11-30 未決：「手指拖多少轉多少」還是「滑一下轉一整次」）。?drag=1 才有，預設照舊滑一下轉一整次 ———
-// On a threshold (or a page), a finger moved across turns the head as far as it has moved (DRAG_PX for the whole turn, the yaw
-// in step with the finger); let go past DRAG_ON of the way, or flicked, and the turn goes on from there to its end; short of
-// it, the head turns back. Drawn by depth only (no 2D drag): where the move cannot be drawn so, the swipe as before.
-const SAMPLE = (() => { try { const q = new URLSearchParams(location.search); return { drag: q.get("drag") === "1", mouse: q.get("mouse") === "1" }; } catch { return {}; } })();
-const DRAG_PX = 240, DRAG_ON = 0.35;
-let DRAG = null;
-const ss5inv = (y) => { let a = 0, b = 1; for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (ss5(m) < y) a = m; else b = m; } return (a + b) / 2; };
-// the turn's time u at which its yaw is w of the way (segPose: the yaw is ss5((v − 0.05) / 0.95), v = u in, 1 − u out)
-const uOfYaw = (w, out) => { const v = 0.05 + 0.95 * ss5inv(clamp(out ? 1 - w : w)); return out ? 1 - v : v; };
-function dragMove(dx, dy) {
-  if (!mounted() || ((live.moving || live.busy || live.root.classList.contains("moving")) && !DRAG)) return;
-  if (!DRAG) {
-    if (Math.abs(dx) < 12 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
-    const S = P.ST[live.at], sg = Math.sign(dx);
-    if (!S) return;
-    const t = S.kind === "page" ? (Math.sign((P.ST[S.axis]?.yaw || 0) - (S.yaw || 0)) === sg ? { A: S.axis, S: live.at, out: true } : null)
-      : ((pg) => (pg ? { A: live.at, S: pg, out: false } : null))(pageToward(live.at, sg));
-    const mix = live.mix || nowMix(), k = t && `turn:${t.A}>${t.S}|${pairOf((srcOf(t.A) || P.ST[t.A]).slots, mix)}|${pairOf((srcOf(t.S) || P.ST[t.S]).slots, mix)}`;
-    if (!t || !RIGS.get(k) || !glAlive(glReady(W, H))) return; // not drawn by depth (yet, or the GPU lost): the swipe as before
-    DRAG = { ...t, sg, w: 0, drawn: -1, busy: false, hist: [] };
-    // (the room's taps stay wired while the finger is down: a touch begun on one of them must go on reaching the palace; they are
-    // let go when the turn is taken, and wired again if the head turns back)
-    live.moving = -1; live.root.classList.add("moving");
-  }
-  DRAG.w = clamp((DRAG.sg * dx) / DRAG_PX);
-  DRAG.hist.push([performance.now(), DRAG.w]); if (DRAG.hist.length > 6) DRAG.hist.shift();
-  dragDraw();
-}
-async function dragDraw() {
-  const D = DRAG;
-  if (!D || D.busy || D.drawn === D.w) return;
-  D.busy = true;
-  const w = D.w, pose = segPose({ kind: "turn", A: D.A, S: D.S, m0: 0, out: D.out, ms: TURN_MS }, uOfYaw(w, D.out));
-  await hold("turn", D.A, D.S, pose).catch(() => null); // (a frame that could not be drawn: the drag still ends)
-  D.drawn = w; D.busy = false;
-  if (DRAG === D && D.w !== w) requestAnimationFrame(dragDraw);
-}
-function dragEnd() {
-  const D = DRAG;
-  if (!D) return;
-  const h = D.hist, v = h.length > 1 ? (h[h.length - 1][1] - h[0][1]) / Math.max(1, h[h.length - 1][0] - h[0][0]) : 0; // of the way per ms
-  if (!D.cancel && (D.w >= DRAG_ON || (D.w > 0.08 && v > 0.0015))) { // on to the end: the turn takes over from where the finger left it
-    D.done = true;
-    live.scrub = { to: D.out ? D.A : D.S, u: uOfYaw(D.w, D.out) };
-    live.moving = null; DRAG = null;
-    if (D.out) stepBack(D.A); else location.hash = ADDR[D.S];
-    return;
-  }
-  const w0 = D.w, t0 = performance.now(), ms = 120 + 260 * w0; // back: the head turns back the way it came
-  const back = (now) => {
-    if (DRAG !== D || !mounted()) return;
-    D.w = w0 * (1 - smooth(clamp((now - t0) / ms)));
-    dragDraw();
-    if (now - t0 < ms) requestAnimationFrame(back);
-    else { const fin = () => { if (DRAG !== D || !mounted()) return; if (D.busy) return requestAnimationFrame(fin); DRAG = null; holdEnd(); live.root.classList.remove("moving"); settle(); }; fin(); }
-  };
-  requestAnimationFrame(back);
-}
-// the touch taken away (the system took it, or a second finger came down): the head turns back, the turn not taken
-function dragCancel() { if (DRAG) { DRAG.cancel = true; dragEnd(); } }
 
 let BYE = false;
 // A palace no longer on screen (drawn again, or 收藏 left): what it holds let go — the room's own taps and watchers (its
@@ -926,9 +900,13 @@ function bye(L) {
   L.nameA?.cancel(); clearTimeout(L.nameT);
   L.off?.(); L.carry = null;
   if (HOLD?.wrap && !HOLD.wrap.isConnected) HOLD = null;
-  DRAG = null; // (樣張 ?drag=1) a drag the old palace still held: not carried over to the next
 }
 const freeGL = () => { glFree(); GLR.clear(); RIGS.clear(); };
+// 收藏 left: the GPU let go, and the palace itself (live: its tree, the 2D moves' canvases in live.rigs, not kept while away). These two
+// are made here, not in wireEnfilade: a function made there keeps that palace's whole scope (root…), and these stay for good — the
+// first palace drawn was kept so, as long as the page lived (12-01: Chromium heap snapshot)
+const leftPalace = () => setTimeout(() => { if (!mounted() && live && !live.gone) { bye(live); freeGL(); live = null; } }, 900);
+const glBack = () => { if (mounted() && !document.hidden && glStale()) ready(live.at); }; // the browser handing a lost context back: the moves from here made anew
 export function wireEnfilade(root, d) {
   if (!root) return;
   if (live && live.root !== root) { bye(live); freeGL(); } // the palace drawn before this one (left, or drawn again)
@@ -939,8 +917,10 @@ export function wireEnfilade(root, d) {
   fit(); addEventListener("resize", fit);
   paint();
   const tick = setInterval(() => { if (!root.isConnected) { clearInterval(tick); removeEventListener("resize", fit); return; } if (!document.hidden) paint(); }, 2 * 60 * 1000);
-  if (!BYE) { BYE = true; addEventListener("hashchange", () => setTimeout(() => { if (!mounted() && live && !live.gone) { bye(live); freeGL(); } }, 900)); } // left 收藏: the GPU let go
-  const vis = () => { if (!document.hidden && root.isConnected) paint(); };
+  if (!BYE) { BYE = true; addEventListener("hashchange", leftPalace); glWatch(glBack); }
+  // back from the background: the hour's light; and the moves from here made ready again if the GPU took the context away meanwhile, or
+  // if they were not made while the app was hidden (ready)
+  const vis = () => { if (document.hidden || !root.isConnected) return; paint(); if (live?.root === root && !live.gone && (glStale() || live.held)) ready(live.at); };
   document.addEventListener("visibilitychange", vis);
   live.off = () => { clearInterval(tick); removeEventListener("resize", fit); document.removeEventListener("visibilitychange", vis); };
   // the back arrow: the same step back as a swipe down (from a page its threshold, from a threshold the room before; the browser's
@@ -950,30 +930,20 @@ export function wireEnfilade(root, d) {
     const b = backOf(live.at);
     if (!b || !ADDR[b]) return;
     e.preventDefault();
-    if (!live.busy && !DRAG) stepBack(b);
+    if (!live.busy) stepBack(b);
   });
-  let x0 = 0, y0 = null, t0 = 0, noDrag = false;
-  // (樣張 ?drag=1) no drag begun in the 書房's close look: it keeps the touch's end to itself (rooms/bibliothek.js)
-  const gStart = (x, y, tg) => { x0 = x; y0 = y; t0 = Date.now(); noDrag = Boolean(tg?.closest?.(".pl-bibliothek-tap.close")); };
-  const gMove = (x, y) => { if (y0 != null && SAMPLE.drag && !noDrag) dragMove(x - x0, y - y0); };
+  let x0 = 0, y0 = null, t0 = 0;
+  const gStart = (x, y) => { x0 = x; y0 = y; t0 = Date.now(); };
   const gEnd = (x, y) => {
     if (y0 == null) return;
     const dx = x - x0, dy = y - y0, ms = Date.now() - t0; y0 = null;
-    if (DRAG) return dragEnd(dx);
     if (ms <= 1200) swipe(dx, dy, ms);
   };
   // a second finger down (a pinch, two fingers tapped): not a swipe; the system taking the touch (its swipe back from the edge, a
   // call): none either (編輯部自訂)
-  root.addEventListener("touchstart", (e) => { if (e.touches.length > 1) { y0 = null; dragCancel(); return; } gStart(e.touches[0].clientX, e.touches[0].clientY, e.target); }, { passive: true });
-  root.addEventListener("touchcancel", () => { y0 = null; dragCancel(); }, { passive: true });
-  if (SAMPLE.drag) root.addEventListener("touchmove", (e) => gMove(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+  root.addEventListener("touchstart", (e) => { if (e.touches.length > 1) { y0 = null; return; } gStart(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  root.addEventListener("touchcancel", () => { y0 = null; }, { passive: true });
   root.addEventListener("touchend", (e) => gEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY), { passive: true });
-  if (SAMPLE.mouse) { // 樣張專用：在 Mac 的預覽面板用滑鼠按住拖，當作手指滑
-    root.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") gStart(e.clientX, e.clientY, e.target); });
-    root.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" && e.buttons) gMove(e.clientX, e.clientY); });
-    root.addEventListener("pointerup", (e) => { if (e.pointerType === "mouse") gEnd(e.clientX, e.clientY); });
-    root.addEventListener("dragstart", (e) => e.preventDefault());
-  }
   settle();
   if (d.enter && !calm() && !swiped()) { // arriving from another tab: the camera settles a step forward as the light comes up (not after the browser's own swipe back: it slid the page in already)
     const st = box.querySelector(".pl-st"), vp = P.ST[d.at].vp;
@@ -983,7 +953,8 @@ export function wireEnfilade(root, d) {
 }
 
 // probe only (共同底子/工具): hold a move still (frames for the report). holdAt: the step from A to B at fraction p;
-// holdPose: the camera at any pose [x, y, yaw°] drawn by that step's or turn's pictures (to set beside a true rendering);
+// holdPose: the camera at any pose [x, y, yaw°, z] drawn by that step's or turn's pictures (to set beside a true rendering; z, the eye's
+// height, A's when not given);
 // holdTurn: the turn from threshold A to page S at u of its time (m0: met at speed, out: the way back). Each returns "gl" or "2d".
 let HOLD = null;
 async function hold(kind, A, B, pose) {
@@ -1014,9 +985,9 @@ async function hold(kind, A, B, pose) {
 }
 export async function holdAt(p, A = P.ORDER[0], B = P.ORDER[1]) {
   const SA = P.ST[A], SB = P.ST[B];
-  return hold("step", A, B, [SA.loc[0], SA.loc[1] + (SB.loc[1] - SA.loc[1]) * p, SA.yaw || 0]);
+  return hold("step", A, B, [SA.loc[0], SA.loc[1] + (SB.loc[1] - SA.loc[1]) * p, SA.yaw || 0, zAlong(SA.loc[2], SB.loc[2], p)]);
 }
-export const holdPose = (pose, kind = "turn", A = "bibliothek.axis", B = "bibliothek.shelf") => hold(kind, A, B, pose);
+export const holdPose = (pose, kind = "turn", A = "bibliothek.axis", B = "bibliothek.shelf") => hold(kind, A, B, pose.length > 3 ? pose : [...pose.slice(0, 3), P.ST[A]?.loc[2]]);
 export function holdTurn(u, A = "bibliothek.axis", S = "bibliothek.shelf", m0 = 0, out = false) {
   const pose = segPose({ kind: "turn", A, S, m0, out, ms: TURN_MS }, u);
   return hold("turn", A, S, pose).then((how) => ({ how, pose }));

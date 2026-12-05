@@ -1,8 +1,10 @@
 // 宮殿穿堂：走路與轉身照深度重投影（WebGL2，網格 DIBR；做法 A 完整版，2026-11-30）
 // 每一個來源視圖（一站的算圖，或路上的關鍵格）是一張格點網格：格點在深度圖的每一格（原圖 2×2 像素一格）。頂點著色器把格點
-// 照它的逆深度 q 反投影成世界裡的一點，再投到此刻的相機上（位置＋yaw，鏡頭水平不仰俯，眼高一樣，所以只有 x、z 兩軸混）：
+// 照它的逆深度 q 反投影成世界裡的一點，再投到此刻的相機上（位置＋yaw＋眼高，鏡頭水平不仰俯，所以 yaw 只混 x、z 兩軸）：
 //   來源相機座標 r = ((u−cx)·k/F, (cy−v)·k/F, 1)·d，q = 1/d；目標相機座標 X·q = R(Δ)·r/d·… 寫成齊次：
-//   Xq = (cosΔ·rx − sinΔ + q·tx,  ry,  sinΔ·rx + cosΔ + q·tz)，Δ = 來源 yaw − 目標 yaw，(tx, tz) 是來源相機在目標相機右／前軸上的位置。
+//   Xq = (cosΔ·rx − sinΔ + q·tx,  ry + q·ty,  sinΔ·rx + cosΔ + q·tz)，Δ = 來源 yaw − 目標 yaw，(tx, tz) 是來源相機在目標相機右／前軸上的位置，
+//   ty = 來源眼高 − 目標眼高（往上為正；換成往下為正就是在目標相機上加 zd − zs）。uTr = (tx, tz, ty)，單位公尺，跟 q（1/公尺）相乘。
+//   眼高一樣時 ty = 0，畫出來跟沒有這一項逐位元相同；天空（q = 0）照舊只轉不移，地平線留在 cy。
 // w = Xq.z：透視正確內插就是精確的單應；跑到相機後面的點（w < 0）由硬體裁掉；天空（q = 0）只轉不移。直走是 Δ = 0、tx = 0 的特例。
 // 四角深度差太多、而且在此刻的相機上真的會被拉開的格是「斷層格」（拉皮）：畫進自己的 FBO 時往後推，只拿來補所有視圖都看不到的洞。
 // 每個視圖畫到自己的 FBO（顏色＋輔助：此刻的逆深度 16 位元、權重 15 位元、是不是實的 1 位元）。最後一個全畫面 pass：
@@ -13,14 +15,15 @@ const VS_MESH = `#version 300 es
 precision highp float; precision highp int;
 layout(location = 0) in vec4 aQ;
 uniform ivec2 uG;
-uniform vec2 uImg, uC, uOut, uRot, uTr;
+uniform vec2 uImg, uC, uOut, uRot;
+uniform vec3 uTr;
 uniform float uStep, uK, uF, uQz, uTau;
 out vec2 vUv;
 flat out vec2 vBg;
 flat out float vConf;
 vec3 H(vec2 s, float q) {
   vec2 r = vec2((s.x - uC.x) * uK / uF, (uC.y - s.y) * uK / uF);
-  return vec3(uRot.x * r.x - uRot.y + q * uTr.x, r.y, uRot.y * r.x + uRot.x + q * uTr.y);
+  return vec3(uRot.x * r.x - uRot.y + q * uTr.x, r.y + q * uTr.z, uRot.y * r.x + uRot.x + q * uTr.y);
 }
 vec2 P(vec3 h) { return vec2(h.x, -h.y) * (uF / h.z); }
 void main() {
@@ -96,13 +99,14 @@ const VS_PTS = `#version 300 es
 precision highp float; precision highp int;
 layout(location = 0) in vec4 aQ;
 uniform ivec2 uG;
-uniform vec2 uImg, uC, uOut, uRot, uTr;
+uniform vec2 uImg, uC, uOut, uRot;
+uniform vec3 uTr;
 uniform float uStep, uK, uF, uQz, uTau;
 out vec2 vUv;
 flat out float vMag;
 vec3 H(vec2 s, float q) {
   vec2 r = vec2((s.x - uC.x) * uK / uF, (uC.y - s.y) * uK / uF);
-  return vec3(uRot.x * r.x - uRot.y + q * uTr.x, r.y, uRot.y * r.x + uRot.x + q * uTr.y);
+  return vec3(uRot.x * r.x - uRot.y + q * uTr.x, r.y + q * uTr.z, uRot.y * r.x + uRot.x + q * uTr.y);
 }
 vec2 P(vec3 h) { return vec2(h.x, -h.y) * (uF / h.z); }
 void main() {
@@ -220,7 +224,15 @@ void main() {`).replace("  if (s <= 0.0) { o = vec4(0.110", `  if (any == 0.0 &&
   }
   if (s <= 0.0) { o = vec4(0.110`);
 
-let G = null; // { gl, canvas, mesh, comp, ibo, nIdx, grid, fbo: [{fb, col, aux}], dep, warm, W, H, views: Map } | { dead: true }
+let G = null; // { gl, canvas, mesh, comp, ibo, nIdx, grid, fbo: [{fb, col, aux}] | null, dep, warm, W, H, views: Map, lost } | { dead: true }
+// A context the GPU took away (iOS does, the app sent to the background a while) is only marked lost; the next glReady() — or, in 收藏,
+// the browser handing it back (webglcontextrestored, enfilade.js glWatch) — lets its canvas go and makes a new one. EPOCH counts the
+// contexts made: what was made on an old one (enfilade.js's moves, their pictures) is no good on the next. Made again at most
+// REMAKE_MAX times in REMAKE_MS (編輯部自訂: a context that keeps being lost is let go, and moves are drawn as before until the page
+// is opened again); ?nogl=1 and no WebGL2 are off for good, as before.
+let EPOCH = 0, WATCH = null;
+const REMADE = [], REMAKE_MAX = 3, REMAKE_MS = 10 * 60 * 1000;
+const usable = (g) => Boolean(g && !g.dead && !g.lost && !g.gl.isContextLost());
 
 function compile(gl, vs, fs) {
   const p = gl.createProgram();
@@ -252,21 +264,40 @@ function target(gl, W, H, dep) {
   return { fb, col, aux };
 }
 
+// the views' targets and their one depth buffer (the views are drawn one after another): let go on leaving 收藏 (glFree), made
+// again here by the next glReady()
+function targets(g) {
+  const gl = g.gl;
+  g.dep = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, g.dep); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, g.W, g.H);
+  g.fbo = [0, 1, 2].map(() => target(gl, g.W, g.H, g.dep));
+  g.warm = target(gl, 4, 4, null);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+}
 // the one WebGL2 context of the page (made at the first move that can use it), or null: then moves are drawn as before
 export function glReady(W, H) {
-  if (G) return G.dead ? null : G;
+  if (G?.dead) return null;
+  if (usable(G)) {
+    if (G.fbo) return G;
+    try { targets(G); return G; } catch (e) { console.warn("walkgl off:", e.message); G = { dead: true }; return null; }
+  }
+  if (G) { // lost (or handed back: what was made on it is gone either way): its canvas let go, a new context made
+    G.canvas.remove();
+    const now = Date.now();
+    while (REMADE.length && now - REMADE[0] > REMAKE_MS) REMADE.shift();
+    if (REMADE.length >= REMAKE_MAX) { console.warn("walkgl off: the context was lost too often"); G = { dead: true }; return null; }
+    REMADE.push(now);
+  }
   try {
     if (/[?&]nogl=1/.test(location.search)) throw new Error("nogl");
     const canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H; canvas.className = "pl-gl";
     const gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: "high-performance" });
     if (!gl) throw new Error("no webgl2");
     const mesh = compile(gl, vsMesh(), fsMesh()), pts = compile(gl, VS_PTS, FS_PTS), comp = compile(gl, VS_FULL, GHOST === "b" ? FS_COMP_B : FS_COMP);
-    const dep = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, dep); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, W, H);
-    const fbo = [0, 1, 2].map(() => target(gl, W, H, dep)); // one depth buffer: the views are drawn one after another
-    const warm = target(gl, 4, 4, null);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    G = { gl, canvas, mesh, pts, comp, fbo, dep, warm, W, H, ibo: null, nIdx: 0, grid: null, views: new Map(), lost: false };
-    canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); const g = G; G = { dead: true }; if (g) g.lost = true; });
+    const g = { gl, canvas, mesh, pts, comp, fbo: null, dep: null, warm: null, W, H, ibo: null, nIdx: 0, grid: null, views: new Map(), lost: false };
+    targets(g);
+    canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); g.lost = true; }); // only marked: made anew when next wanted
+    canvas.addEventListener("webglcontextrestored", () => { if (G === g) WATCH?.(); }); // (handed back: still made anew, on a canvas of its own)
+    G = g; EPOCH++;
     return G;
   } catch (e) {
     console.warn("walkgl off:", e.message);
@@ -275,6 +306,9 @@ export function glReady(W, H) {
   }
 }
 export const glAlive = (g) => Boolean(g && G === g && !g.lost && !g.gl.isContextLost());
+export const glEpoch = () => EPOCH; // the contexts made so far (a move made on an older one cannot be drawn)
+export const glStale = () => Boolean(G && !G.dead && !usable(G)); // a context lost and not yet made anew
+export const glWatch = (fn) => { WATCH = fn; }; // called when the browser hands a lost context back
 // the grid's triangles, each quad's two ending at its lower-right corner (the provoking vertex that carries its tear)
 function grid(gw, gh) {
   const gl = G.gl;
@@ -327,7 +361,7 @@ function quadQ(u, dw, dh) {
 // one source view on the GPU: its picture (mipmapped: seen from behind it is drawn smaller) and its grid's depths. Kept by key
 // (a station at an hour) so the step and the turn that both start at a threshold share it; made while nothing moves.
 export function glView(key, v) {
-  const g = G && !G.dead ? G : null; // glReady first
+  const g = usable(G) ? G : null; // glReady first (not onto a context that is lost: the move is made again on the next)
   if (!g) return null;
   let r = g.views.get(key);
   if (r || !v.pic) return r || null;
@@ -358,21 +392,31 @@ export function glKeep(keys) {
   for (const [k, v] of G.views) if (!keys.has(k)) { gl.deleteTexture(v.t); gl.deleteBuffer(v.vbo); gl.deleteVertexArray(v.vao); G.views.delete(k); n++; }
   return n;
 }
-export const glStats = () => (G && !G.dead ? { views: G.views.size, keys: [...G.views.keys()] } : { views: 0, dead: Boolean(G?.dead) });
-// everything on the GPU let go (leaving 收藏): made again at the next walk
+export const glStats = () => (G && !G.dead ? { views: G.views.size, keys: [...G.views.keys()], targets: Boolean(G.fbo), epoch: EPOCH, lost: !usable(G) } : { views: 0, dead: Boolean(G?.dead), epoch: EPOCH });
+// everything on the GPU let go (leaving 收藏): the pictures, and the views' targets and their depth buffer (never loseContext: the
+// context stays, so coming back needs no new one); made again at the next walk (glReady, glView)
 export function glFree() {
   if (!G || G.dead) return;
   const gl = G.gl;
   for (const v of G.views.values()) { gl.deleteTexture(v.t); gl.deleteBuffer(v.vbo); gl.deleteVertexArray(v.vao); }
   G.views.clear();
+  if (G.fbo) {
+    for (const t of [...G.fbo, G.warm]) { gl.deleteFramebuffer(t.fb); gl.deleteTexture(t.col); gl.deleteTexture(t.aux); }
+    gl.deleteRenderbuffer(G.dep);
+    G.fbo = null; G.warm = null; G.dep = null;
+  }
   G.canvas.remove(); // out of the last move's DOM, which it would otherwise keep (a move puts it back in its own)
 }
 
 const rad = (d) => (d * Math.PI) / 180;
-// draw the views with weight > 0 (at most three) onto the camera at pose [x, y, yaw°]; views: [{ view (glView), w }]
+// (量測專用，預設關閉：?inv=0 不丟深度緩衝，跟預設比每秒格數用)
+const INV = (() => { try { return new URLSearchParams(location.search).get("inv") !== "0"; } catch { return true; } })();
+// the eye's height of the view above the camera's (metres, up positive), 0 when either has none (a pose given without it)
+const zUp = (a, b) => (Number.isFinite(a?.[3]) && Number.isFinite(b?.[3]) ? a[3] - b[3] : 0);
+// draw the views with weight > 0 (at most three) onto the camera at pose [x, y, yaw°, z (eye height, m)]; views: [{ view (glView), w }]
 // opt: { F (px focal), c ([cx, cy]), tau, tol, dbg }. Returns false if it cannot (the context is gone).
 export function glDraw(g, pose, list, opt) {
-  if (!glAlive(g)) return false;
+  if (!glAlive(g) || !g.fbo) return false;
   const gl = g.gl, use = list.filter((x) => x.w > 0 && x.view && g.views.get(x.view.key) === x.view).slice(0, 3);
   if (!use.length) return false;
   const [px, py, pyaw] = pose, cd = Math.cos(rad(pyaw)), sd = Math.sin(rad(pyaw));
@@ -386,22 +430,24 @@ export function glDraw(g, pose, list, opt) {
   }
   gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS);
   use.forEach(({ view: v, w }, i) => {
-    const f = g.fbo[i], [vx, vy, vyaw] = v.pose, D = rad(vyaw - pyaw), dx = vx - px, dy = vy - py;
+    const f = g.fbo[i], [vx, vy, vyaw] = v.pose, D = rad(vyaw - pyaw), dx = vx - px, dy = vy - py, dz = zUp(v.pose, pose);
     gl.bindFramebuffer(gl.FRAMEBUFFER, f.fb); gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]);
     gl.viewport(0, 0, g.W, g.H);
     gl.clearBufferfv(gl.COLOR, 0, [0, 0, 0, 0]); gl.clearBufferfv(gl.COLOR, 1, [0, 0, 0, 0]); gl.clearBufferfv(gl.DEPTH, 0, [1]);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, v.t);
-    const near = Math.hypot(dx, dy) < 1e-4 && Math.abs(D) < 1e-6; // drawn from where it was taken: its own edges are the screen's
+    const near = Math.hypot(dx, dy) < 1e-4 && Math.abs(dz) < 1e-4 && Math.abs(D) < 1e-6; // drawn from where it was taken: its own edges are the screen's
     gl.bindVertexArray(v.vao);
     for (const pr of [g.mesh, g.pts]) { // the mesh, then (only where a quad tears on this camera) its near corners as squares
       const U = pr.u; gl.useProgram(pr.p);
       gl.uniform2i(U.uG, v.dw, v.dh); gl.uniform2f(U.uImg, v.iw, v.ih); gl.uniform1f(U.uStep, v.step); gl.uniform1f(U.uK, v.k);
       gl.uniform2f(U.uRot, Math.cos(D), Math.sin(D));
-      gl.uniform2f(U.uTr, dx * cd + dy * sd, -dx * sd + dy * cd); // the source camera in this camera's right / forward axes
+      gl.uniform3f(U.uTr, dx * cd + dy * sd, -dx * sd + dy * cd, dz); // the source camera in this camera's right / forward / up axes
       gl.uniform1f(U.uFeather, near ? 0 : 48); gl.uniform1f(U.uBase, w); gl.uniform1f(U.uOpaque, v.opaque);
       if (pr === g.mesh) gl.drawElements(gl.TRIANGLES, g.nIdx, gl.UNSIGNED_INT, 0);
       else if (!near) gl.drawArrays(gl.POINTS, 0, v.dw * v.dh);
     }
+    // the depth is wanted only while this view is drawn (the next clears it): not written back to memory (a phone's tiled GPU)
+    if (INV) gl.invalidateFramebuffer(gl.FRAMEBUFFER, [gl.DEPTH_ATTACHMENT]);
   });
   gl.bindVertexArray(null);
   gl.disable(gl.DEPTH_TEST);

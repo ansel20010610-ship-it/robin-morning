@@ -3975,7 +3975,7 @@ html.room-in, html.room-in body { overflow-x: clip; } /* both: with the root's o
 @keyframes pl-breathe { 0%, 100% { opacity: .85; } 50% { opacity: 1; } }
 .pl-robin { position: absolute; height: auto; }
 .pl-hot { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 804 / 1748; }
-.pl-door { position: absolute; display: block; -webkit-tap-highlight-color: transparent; }
+.pl-door { position: absolute; display: block; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; } /* (a long press on a doorway: no iOS link menu) */
 .pl.moving .pl-hot, .pl.moving .pl-back { pointer-events: none; }
 .pl-walk { position: absolute; inset: 0; }
 .pl-walk canvas { position: absolute; left: 0; top: 0; width: 804px; height: 1748px; transform-origin: var(--vx) var(--vy); will-change: transform, opacity; }
