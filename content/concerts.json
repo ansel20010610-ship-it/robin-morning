@@ -2,35 +2,6 @@
   "checked": "2026-12-05",
   "events": [
     {
-      "id": "didonato-recital-2026",
-      "title": "狄杜娜朵冬日音樂會",
-      "kind": "聲樂",
-      "rating": 5,
-      "why": "次女高音狄杜娜朵來台灣開獨奏會，鋼琴是泰瑞，曲目是比才、羅西尼、聖桑的歌劇選段，加上爵士風格的義大利古歌曲。",
-      "who": "喬伊斯．狄杜娜朵（次女高音）、克雷格．泰瑞（鋼琴）",
-      "program": "比才、海頓清唱劇《納克索斯島的阿莉安娜》、羅西尼、聖桑的歌劇選段，及義大利古歌曲",
-      "shows": [
-        {
-          "date": "2026-12-05",
-          "time": "19:30",
-          "city": "台北",
-          "venue": "國家音樂廳",
-          "tickets": "https://www.opentix.life/program/2082425418452361217"
-        }
-      ],
-      "uids": [
-        "6a91c05c26b32434f4358075",
-        "ntch:31115"
-      ],
-      "sources": [
-        {
-          "title": "OPENTIX 節目頁",
-          "url": "https://www.opentix.life/program/2082425418452361217"
-        }
-      ],
-      "added": "2026-11-02"
-    },
-    {
       "id": "van-zweden-goerne-eso-2026",
       "title": "梵志登與葛納、長榮交響樂團",
       "kind": "交響樂",
@@ -1189,41 +1160,6 @@
           "url": "https://www.npac-ntt.org/program/events/c-WlZRMgyXcGS"
         }
       ]
-    },
-    {
-      "id": "chiang-wanderer-schubert-ntt-2026",
-      "title": "江苙萁鋼琴獨奏會《流浪者手冊》",
-      "kind": "獨奏",
-      "rating": 3,
-      "why": "重頭戲是舒伯特的《流浪者幻想曲》，旁邊排了兩首即興曲、李斯特改編的〈鱒魚〉〈聖母頌〉和德布西〈月光〉。江苙萁用一個星際旅人的故事把曲子串起來。",
-      "who": "江苙萁（鋼琴）",
-      "program": "舒伯特《流浪者幻想曲》D.760；拉威爾〈汪洋一孤舟〉；舒伯特《升C小調樂興之時》D.780之4、《降A大調即興曲》D.899之4、《降G大調即興曲》D.899之3；舒伯特／李斯特〈聖母頌〉〈鱒魚〉；德布西〈月光〉",
-      "price": "NT$500、1,500",
-      "note": "全長約100分鐘，含中場休息10分鐘；建議6歲以上",
-      "shows": [
-        {
-          "date": "2026-12-05",
-          "time": "14:30",
-          "city": "台中",
-          "venue": "臺中國家歌劇院小劇場",
-          "tickets": "https://www.opentix.life/event/2086719960504127489"
-        }
-      ],
-      "uids": [
-        "2086719960504127489",
-        "ntt:c-MujTm0C1Sdh"
-      ],
-      "sources": [
-        {
-          "title": "OPENTIX 節目頁",
-          "url": "https://www.opentix.life/event/2086719960504127489"
-        },
-        {
-          "title": "臺中國家歌劇院節目頁",
-          "url": "https://www.npac-ntt.org/program/events/c-MujTm0C1Sdh"
-        }
-      ],
-      "added": "2026-11-17"
     },
     {
       "id": "hsiao-yun-harpsichord-sizhu-2026",
