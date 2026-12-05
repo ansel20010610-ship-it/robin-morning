@@ -38,5 +38,12 @@
       "mystery"
     ],
     "note": "精簡：perio、document 文體；查事實改了 5 處（dek、chairside 範圍、表標題、顯著性斷言、維持）"
+  },
+  "concerts": {
+    "finished_at": "2026-12-06T05:35:37+08:00",
+    "missing": [
+      "concerts.json 未查核"
+    ],
+    "note": "新增 0、更新 0（無新候選）；補查今天不用；歷史上的今天 1917"
   }
 }
