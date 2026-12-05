@@ -169,8 +169,9 @@
     "fm-watch": {
       "group": "watch",
       "name": "足球經理的風吹草動",
-      "full": "Football Manager 新作有消息才刊：上市日期、新功能、試玩心得。沒動靜就靜默，不硬寫。",
-      "latin": "Ausguck"
+      "full": "已停刊。Football Manager 新作有消息才刊：上市日期、新功能、試玩心得。刊到 2026-12-05。",
+      "latin": "Ausguck",
+      "until": "2026-12-05"
     },
     "cosmere-watch": {
       "group": "watch",
