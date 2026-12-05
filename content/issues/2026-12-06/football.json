@@ -7,7 +7,7 @@
   "topic_key": "football:2026-12-06",
   "form": "timeline",
   "voice": "fan",
-  "updated_at": "2026-12-06T06:07:00+08:00",
+  "updated_at": "2026-12-06T06:16:00+08:00",
   "spoiler": null,
   "disclaimer": null,
   "next": {
@@ -34,7 +34,7 @@
   "body": [
     {
       "type": "p",
-      "text": "**巴薩 4 比 1 贏塞爾塔**。你睡醒的時候，這場在諾坎普的西甲第 15 輪已經踢完了，台灣時間凌晨 4 點開球，終場哨大約 6 點。進球的是加維、戈登，還有一個人兩球的拉菲尼亞；塞爾塔到 89 分鐘才由替補上場的 Williot Swedberg 打進安慰球。"
+      "text": "**巴薩 4 比 1 贏塞爾塔**。你睡醒的時候，這場在諾坎普的西甲第 15 輪已經踢完了，台灣時間 12 月 6 日凌晨 4 點開球，終場哨大約 6 點。進球的是加維、戈登，還有一個人兩球的拉菲尼亞；塞爾塔到 89 分鐘才由替補上場的 Williot Swedberg 打進安慰球。"
     },
     {
       "type": "p",
@@ -64,7 +64,7 @@
           "note": "Segunda RFEF 第二組，作客"
         },
         {
-          "when": "12.6 01:51",
+          "when": "12.6 約 01:40",
           "label": "穆里尼奧回話",
           "note": "ESPN 發稿，被問到 Deco 說的那句講稿"
         },
@@ -84,7 +84,7 @@
           "note": "諾坎普，西班牙時間 12 月 8 日 21:00"
         }
       ],
-      "caption": "台灣時間；西班牙時間減 7 小時換算。官網頁面只標相對時間的項目只寫日期。"
+      "caption": "台灣時間；西班牙時間加 7 小時換算。官網頁面只標相對時間的項目只寫日期。"
     },
     {
       "type": "h",
@@ -96,7 +96,7 @@
     },
     {
       "type": "p",
-      "text": "所以亞馬爾的右路，是阿德耶米補上。拉菲尼亞、佩德里、赫拉爾・馬丁三個人一開始坐板凳。賽前記者會上，弗里克講過一句話，Goal 引的是：「They always play games at high intensity and give us a lot of intensity, and we have to look after them.」Goal 把這三人坐板凳解讀成輪休。"
+      "text": "所以亞馬爾的右路，是阿德耶米補上。拉菲尼亞、佩德里、赫拉爾・馬丁三個人一開始坐板凳。賽前記者會上，弗里克談到佩德里和拉菲尼亞時講過一句話，Goal 引的是：「They always play games at high intensity and give us a lot of intensity, and we have to look after them.」Goal 把這三人坐板凳解讀成輪休。"
     },
     {
       "type": "p",
@@ -124,7 +124,7 @@
     },
     {
       "type": "p",
-      "text": "拉菲尼亞賽前聯賽進了 19 球（官網賽前稿），今天再進 2 球，照這樣加是**本季聯賽 21 球**。這個 21 是我自己加出來的，不是官方數字。"
+      "text": "拉菲尼亞賽前聯賽進了 19 球（官網賽前稿），今天再進 2 球，依此加起來約是**本季聯賽 21 球**，這不是官方數字。"
     },
     {
       "type": "p",
@@ -136,7 +136,7 @@
     },
     {
       "type": "p",
-      "text": "ESPN 的數字：巴薩控球 64.6%，射門 21 次對 8 次，射正 6 次對 5 次。射正差不多，但巴薩門將霍安・加西亞救了 4 球，Radu 救了 2 球。"
+      "text": "ESPN 的數字：巴薩控球約 64%，射門 21 次對 8 次，射正 6 次對 5 次。射正差不多，但巴薩門將霍安・加西亞救了 4 球，Radu 救了 2 球。"
     },
     {
       "type": "p",
@@ -144,7 +144,7 @@
     },
     {
       "type": "p",
-      "text": "ESPN 紀錄裡有一次 4 分鐘的 VAR 檢查，結果是「巴薩沒有點球」。是哪個動作，來源沒寫，我這邊就不亂說。賽中沒有任何一邊因為傷被換下，賽後的官方醫療報告還沒出。"
+      "text": "ESPN 紀錄裡，第 4 分鐘有一次 VAR 檢查，比賽中斷約 2 分鐘，結果是「巴薩沒有點球」。是哪個動作，來源沒寫，我這邊就不亂說。賽中沒有任何一邊因為傷被換下，賽後的官方醫療報告還沒出。"
     },
     {
       "type": "h",
@@ -219,7 +219,7 @@
           "13"
         ]
       ],
-      "caption": "拉利加官網積分榜，12 月 6 日台灣時間約 06:05 查閱，已含巴薩對塞爾塔。ESPN 積分榜 API 當時還沒更新（巴薩仍是 15 場 42 分），其餘球隊與官網一致，巴薩與塞爾塔的欄位自己用比分加總核對過。皇馬週日（12 月 6 日）才踢，巴薩多踢一場。第 15 名塞爾塔與瓦倫西亞、赫塔菲同為 13 分，塞爾塔得失球差 −5，另兩隊 −11、−13，所以排在前面。"
+      "caption": "拉利加官網積分榜，12 月 6 日台灣時間約 06:05 查閱，已含巴薩對塞爾塔。皇馬週日（12 月 6 日）才踢，巴薩多踢一場。第 15 名塞爾塔與瓦倫西亞、赫塔菲同為 13 分，塞爾塔得失球差 −5，另兩隊 −11、−13，所以排在前面。"
     },
     {
       "type": "p",
@@ -271,7 +271,7 @@
     },
     {
       "type": "p",
-      "text": "皇馬總教練穆里尼奧在週六的賽前記者會被問到 Deco，ESPN 在台灣時間 12 月 6 日凌晨 1:51 發稿。他說：「I don't know what [Deco] said, and I don't want to know. He does his job very well, in terms of sporting management. He is very happy with his work, and he is very happy about the work that he doesn't actually do himself, but which someone else does for him.」前面誇一句，後面那句意思是 Deco 很滿意那些不是他自己做、而是別人替他做好的事。"
+      "text": "皇馬總教練穆里尼奧在週六的賽前記者會被問到 Deco，ESPN 在台灣時間 12 月 6 日凌晨約 1:40 發稿。他說：「I don't know what [Deco] said, and I don't want to know. He does his job very well, in terms of sporting management. He is very happy with his work, and he is very happy about the work that he doesn't actually do himself, but which someone else does for him.」前面誇一句，後面那句意思是 Deco 很滿意那些不是他自己做、而是別人替他做好的事。"
     },
     {
       "type": "p",
@@ -283,7 +283,7 @@
     },
     {
       "type": "p",
-      "text": "巴薩二隊（Barça Atlètic）週六作客 Ebro，1 比 2 輸球。官網寫 Muñoz 22 分鐘先進，Àlex González 47 分鐘追平，Novials 90 分鐘又靠角球決勝；二隊 Isaac 罰球射飛，這是他們本季第三場敗仗。"
+      "text": "巴薩二隊（Barça Atlètic）週六作客 Ebro，1 比 2 輸球。官網寫 Muñoz 22 分鐘先進，Àlex González 47 分鐘追平，Novials 90 分鐘又靠角球決勝；Ebro 的 Isaac 罰球射高了。這是二隊本季第三場敗仗。"
     },
     {
       "type": "news",
@@ -294,15 +294,15 @@
           "summary": "英超，跟巴薩同一個時間開球。45 分鐘曼城前鋒 Haaland 罰球先進，88 分鐘 Brentford 的 Igor Thiago 近距離補進，1 比 1。曼城賽後 14 場 27 分，排第 2；他們就是巴薩下一場歐冠的對手。",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/match/_/gameId/401879214",
-          "when": "12 月 5 日（週六）晚間",
+          "when": "12 月 6 日凌晨 04:00",
           "place": "GB"
         },
         {
           "headline": "Inter 落後三球，Frosinone 4 比 4 追平",
-          "summary": "義大利甲級聯賽。Frosinone 是升班馬，上半場 4 比 1 領先，Inter（國際米蘭）只有 Thuram 一球。下半場 Esposito 73 分鐘進球，Luis Henrique 90 分鐘進球，Esposito 90+1 分鐘再用頭槌扳平，他進了兩球。Goal 稱 Inter 是從三球落後追平，Inter 賽後 33 分，排第 3。",
+          "summary": "義大利甲級聯賽。Frosinone 上半場 4 比 1 領先，Inter（國際米蘭）只有 Thuram 一球。下半場 Esposito 73 分鐘進球，Luis Henrique 90 分鐘進球，Esposito 90+1 分鐘再用頭槌扳平，他進了兩球。Goal 稱 Inter 是從三球落後追平，Inter 賽後 33 分，排第 3。",
           "source": "Goal",
           "url": "https://www.goal.com/en/news/frosinone-4-4-inter-chivu-s-side-fight-back-from-three-goals-down-with-esposito-s-late-equaliser/blt074cf8fcb01c8245",
-          "when": "12 月 5 日（週六）",
+          "when": "12 月 6 日凌晨 01:00",
           "place": "IT"
         },
         {
@@ -310,7 +310,7 @@
           "summary": "義大利甲級聯賽。Lecce 的 Geubbels 10 分鐘在禁區外右腳打進左下角，Siebert 助攻。Napoli 的總教練是 Allegri，Lecce 的是 Di Francesco。",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/match/_/gameId/401874788",
-          "when": "12 月 5 日（週六）晚間",
+          "when": "12 月 6 日凌晨 03:45",
           "place": "IT"
         },
         {
@@ -334,15 +334,15 @@
           "summary": "德甲，奧利塞 11 分鐘進球。拜仁缺了包括諾伊爾、凱恩在內 10 名主力，第三門將烏萊希（Sven Ulreich）一連串撲救把比分守住，拜仁暫時領先多特蒙德 2 分。總教練孔帕尼賽後說：「What Sven did today is what he does every day in training.」",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/story/_/id/50687523/ulreich-heroics-send-depleted-bayern-top-bundesliga",
-          "when": "12 月 4 日（週五）晚間",
+          "when": "12 月 5 日凌晨 03:30",
           "place": "DE"
         },
         {
           "headline": "PSG 2 比 0 Toulouse，法甲十連勝",
-          "summary": "法甲，15 分鐘 Toulouse 的 McKenzie 烏龍，30 分鐘費蘭・托雷斯再進，這是他本季第 6 球。Toulouse 的 Mayulu 64 分鐘第二張黃牌被罰下，PSG 領先第二名 9 分。接下來是歐冠對 Aston Villa。",
+          "summary": "法甲，15 分鐘 Toulouse 的 McKenzie 烏龍，30 分鐘費蘭・托雷斯再進，這是他本季第 6 球。PSG 的 Mayulu 64 分鐘吃第二張黃牌被罰下，PSG 少一人守住比分，目前領先第二名 Paris FC 8 分。接下來是歐冠對 Aston Villa。",
           "source": "ESPN",
           "url": "http://www.espn.com/soccer/report/_/gameId/401876378",
-          "when": "12 月 4 日（週五）晚間",
+          "when": "12 月 5 日凌晨 03:45",
           "place": "FR"
         },
         {
@@ -391,7 +391,7 @@
       "publisher": "ESPN",
       "date": "2026-12-05",
       "url": "https://www.espn.com/soccer/story/_/id/50693190/jose-mourinho-endrick-real-madrid-la-liga",
-      "note": "穆里尼奧週六賽前記者會（回應 Deco、Endrick）；ESPN 新聞 API 時間 12-05T17:51Z"
+      "note": "穆里尼奧週六賽前記者會（回應 Deco、Endrick）；ESPN 頁面發布時間 12-05T17:37Z"
     },
     {
       "title": "Cat's out the bag! Jose Mourinho aims sharp dig at former Porto pal Deco and spells out 'hidden cats' jibe",
