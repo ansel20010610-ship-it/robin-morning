@@ -1,0 +1,15 @@
+{
+  "column": {
+    "finished_at": "2026-12-05T22:47:10+08:00",
+    "missing": [
+      "football",
+      "news",
+      "music",
+      "devotion",
+      "literature",
+      "wildcard",
+      "mystery"
+    ],
+    "note": "精簡：perio、document 文體；查事實改了 5 處（dek、chairside 範圍、表標題、顯著性斷言、維持）"
+  }
+}
