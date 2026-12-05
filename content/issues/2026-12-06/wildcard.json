@@ -1,0 +1,143 @@
+{
+  "column": "wildcard",
+  "date": "2026-12-06",
+  "title": "一個沒有電腦就檢查不了的定理",
+  "dek": "四色定理的證明，連作者自己都說沒有電腦就檢查不了。那它算不算證明？",
+  "brief": "四色定理說，任何地圖只要四種顏色就夠。1976 年兩位數學家用了三部電腦共 1,200 小時才證完，證明裡有一部分沒人能用手檢查，數學界為此吵了很久：看不完的證明，算不算證明？後來有人重做、也有人請軟體逐行驗過，就目前所知，到今天沒有不靠電腦的證明。",
+  "topic_key": "wildcard:mathematics-four-color-theorem-computer-proof",
+  "form": "reverse",
+  "voice": "visitor",
+  "updated_at": "2026-12-06T02:47:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "hero",
+    "kind": "map",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/a/a9/World_map_colored_using_the_four_color_theorem_including_oceans.png",
+    "width": 1280,
+    "height": 704,
+    "alt": "世界地圖，各個國家和海洋都塗了顏色，只用四種顏色，相鄰的兩塊顏色不同。",
+    "caption": "用四種顏色塗好的世界地圖，海洋也算一塊。任何兩塊有共同邊界的地區顏色都不同，四色定理保證，只要每個區塊都連成一片，任何地圖都做得到。",
+    "credit": "Adam Iragaël",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:World_map_colored_using_the_four_color_theorem_including_oceans.png",
+    "made": "2014 年"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "有一個數學定理，就目前所知，**還沒有人拿得出不靠電腦的證明**。它是第一個主要靠電腦證完的大定理，逼得數學界得回答：沒有人能用手檢查的證明，算不算證明？1976 年 6 月，美國伊利諾大學的 **Kenneth Appel 和 Wolfgang Haken** 宣布證完了。他們自己在文章裡寫，沒有電腦，就沒辦法檢查這個證明對不對。"
+    },
+    {
+      "type": "p",
+      "text": "這個定理叫**四色定理**，講的是你小時候大概畫過的事：把一張地圖塗上顏色，有共同邊界的兩個地區不能同色，最少要幾種顏色？答案是四種就夠，只要每個地區都連成一整塊，任何一張地圖都一樣。兩個地區只碰到一個點，不算相鄰。我原本以為這種題目不可能難，多畫幾張就看出來了。難的是「任何一張」：地圖有無限多張，不能一張一張試。"
+    },
+    {
+      "type": "h",
+      "text": "兩個錯的證明，各站了十一年"
+    },
+    {
+      "type": "p",
+      "text": "這題的紀錄從 1852 年 10 月 23 日開始。Francis Guthrie 在塗英格蘭各郡的地圖，發現四種顏色就夠。他的弟弟 Frederick 是 Augustus De Morgan 教授的學生，就把這個問題帶去問老師。De Morgan 當天寫信給數學家 Hamilton，說有個學生問他一件事的理由，而他還不知道那算不算事實。三天後 Hamilton 回信，說他短期內不打算去碰這個題目。"
+    },
+    {
+      "type": "p",
+      "text": "1879 年，Alfred Kempe 在《Nature》雜誌宣布他證出來了，受到廣泛稱讚，大家以為這題解決了。1880 年 Peter Tait 也發表了另一個證明。1890 年，Percy Heawood 指出 Kempe 的證明有漏洞，Kempe 自己向倫敦數學會報告了這個錯，說補不起來。Tait 的證明則在 1891 年被 Julius Petersen 找出漏洞。兩個錯的證明，各自沒人發現地站了 11 年。Heawood 同一篇還證明了：五種顏色一定夠。"
+    },
+    {
+      "type": "h",
+      "text": "一份清單，加一台電腦"
+    },
+    {
+      "type": "p",
+      "text": "Appel 和 Haken 的做法，是先假設有一張四色塗不了的地圖，取其中最小的一張，再證明這種地圖不可能存在。第一步，列一份小圖案的清單，保證任何一張地圖裡，一定會出現清單上的某一個。數學上叫「不可避免」。第二步，一個一個檢查：清單上的圖案如果出現在那張最小的地圖裡，就能把它化簡成一張更小、而且塗得出四色的地圖，所以最小的反例裡不會有它。這叫「可約」。每個圖案都被排除，反例就不存在。"
+    },
+    {
+      "type": "svg",
+      "title": "清單加化簡：他們的證明怎麼走",
+      "svg": "<svg viewBox=\"0 0 520 380\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"四格由上往下的流程：假設有一張四色塗不了的地圖，取最小的一張；任何地圖一定含清單上某個小圖案；每個小圖案都可化簡，所以最小反例裡不可能有它；清單全被排除，反例不存在。\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"ink\"/></marker></defs><rect x=\"40\" y=\"10\" width=\"440\" height=\"70\" rx=\"8\" class=\"soft\"/><text x=\"260\" y=\"40\" text-anchor=\"middle\" class=\"ink\" font-size=\"17\">假設有一張四色塗不了的地圖</text><text x=\"260\" y=\"64\" text-anchor=\"middle\" class=\"muted\" font-size=\"15\">取其中最小的那一張</text><line x1=\"260\" y1=\"82\" x2=\"260\" y2=\"104\" class=\"ink\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"40\" y=\"106\" width=\"440\" height=\"70\" rx=\"8\" class=\"soft\"/><text x=\"260\" y=\"136\" text-anchor=\"middle\" class=\"ink\" font-size=\"17\">一份小圖案的清單</text><text x=\"260\" y=\"160\" text-anchor=\"middle\" class=\"muted\" font-size=\"15\">任何地圖一定含有其中至少一個（不可避免）</text><line x1=\"260\" y1=\"178\" x2=\"260\" y2=\"200\" class=\"ink\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"40\" y=\"202\" width=\"440\" height=\"70\" rx=\"8\" class=\"soft\"/><text x=\"260\" y=\"232\" text-anchor=\"middle\" class=\"ink\" font-size=\"17\">清單上每個圖案都能化簡成更小的地圖</text><text x=\"260\" y=\"256\" text-anchor=\"middle\" class=\"muted\" font-size=\"15\">更小的那張塗得出四色（可約），所以它不會出現在最小的反例裡</text><line x1=\"260\" y1=\"274\" x2=\"260\" y2=\"296\" class=\"ink\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"40\" y=\"298\" width=\"440\" height=\"70\" rx=\"8\" class=\"paper\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"260\" y=\"328\" text-anchor=\"middle\" class=\"accent\" font-size=\"17\">清單上的圖案全被排除</text><text x=\"260\" y=\"352\" text-anchor=\"middle\" class=\"ink\" font-size=\"15\">最小的反例不存在，四種顏色就夠</text></svg>",
+      "caption": "Appel 與 Haken 證明的邏輯，原創示意，依兩人 1977 年《Scientific American》的文章整理，不按比例。"
+    },
+    {
+      "type": "p",
+      "text": "Kempe 當年靠的是四個簡單的圖案。Appel 和 Haken 的清單有**約 1,500 個**複雜圖案，要逐個檢查能不能化簡。這些工作用掉三部電腦共 1,200 小時，另外還有約一萬個局部區域靠人手算。"
+    },
+    {
+      "type": "h",
+      "text": "沒人能檢查，算不算證明"
+    },
+    {
+      "type": "p",
+      "text": "消息出來以後，數學界分成兩邊。《紐約時報》起初不報，理由是先前那些證明反正都是錯的。Haken 回憶，有人問過他：電腦怎麼能是數學證明的一部分？1981 年，紐約一所學院的數學教授不准學生跟他們說話，怕學生的腦袋被「污染」。滑鐵盧大學的 William Tutte 倒是說，兩人打倒了海怪。"
+    },
+    {
+      "type": "p",
+      "text": "兩人自己在 1977 年的文章裡替反對的人說了話：許多在高速電腦出現以前受訓的數學家，不肯把電腦當成一般的數學工具，覺得論證只要有一部分不能用手算複核，就是弱的。我一開始站在這一邊，因為對我來說，證明的意思就是有個人讀得懂每一步。他們也回了一句：這麼長的證明，手算複核也不見得能把出錯的可能性窮盡。"
+    },
+    {
+      "type": "p",
+      "text": "後來真的有人去查。Ulrich Schmidt 在亞琛工業大學寫碩士論文，檢查了證明中「不可避免」那一半的約 40%，找到證明裡一道叫「放電」的程序有重大的錯。Appel 和 Haken 的 1989 年新書把那個錯改掉了，結論沒有變。"
+    },
+    {
+      "type": "h",
+      "text": "重做一遍，再請另一台電腦檢查"
+    },
+    {
+      "type": "p",
+      "text": "1996 年，Robertson、Sanders、Seymour、Thomas 四位數學家重做了一份證明，清單縮到 633 個圖案，規則從三百多條減到 32 條。他們的網頁說得很老實：Appel 和 Haken 那份證明有一部分用了電腦，無法用手驗證；理論上能用手查的那部分又極其繁瑣，據他們所知沒有人完整查過。他們自己那份，第二部分手查要幾個月，用電腦約 20 分鐘。整份太長，仍不是真的能手查。"
+    },
+    {
+      "type": "p",
+      "text": "2005 年，Werner 和 Gonthier 又把整個證明改寫成一種電腦能逐行檢查的形式，放進叫 Coq 的證明檢查軟體。之後要相信這個證明，只需要相信 Coq 最核心的那一小塊程式。"
+    },
+    {
+      "type": "p",
+      "text": "伊利諾大學數學系用過一枚郵資機的戳記，慶祝系上兩位教授解出四色問題。上面印的字是：**Four colors suffice**，四色就夠。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "The solution of the four-color-map problem",
+      "publisher": "Scientific American 237(4)，Kenneth Appel、Wolfgang Haken（Celebratio Mathematica 轉載）",
+      "date": "1977-10",
+      "url": "https://celebratio.org/Haken_W/article/794",
+      "note": "讀了全頁：1,200 小時三部電腦、約 1,500 個圖案、約一萬個鄰域、不可避免與可約、「沒有電腦就無法檢查」、反對者的看法與郵資機戳記。"
+    },
+    {
+      "title": "The four colour theorem",
+      "publisher": "MacTutor，聖安德魯斯大學",
+      "date": "",
+      "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/The_four_colour_theorem/",
+      "note": "讀了全頁：Guthrie 與 De Morgan 1852、Hamilton 的回信、Kempe 1879、Heawood 1890、五色定理。"
+    },
+    {
+      "title": "Four color theorem",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Four_color_theorem",
+      "note": "讀到約 100,000 字元：Tait 與 Petersen、Heesch、1976 年 6 月 21 日宣布、Schmidt 發現的錯誤、2005 年 Coq 形式化。"
+    },
+    {
+      "title": "The Four Color Theorem",
+      "publisher": "Robin Thomas，喬治亞理工學院數學系",
+      "date": "",
+      "url": "https://thomas.math.gatech.edu/FC/fourcolor.html",
+      "note": "讀了全頁：633 個圖案與 32 條規則、手查與電腦查的時間、對 Appel 與 Haken 證明的評語。"
+    },
+    {
+      "title": "Color controversy",
+      "publisher": "伊利諾大學文理學院（LAS）",
+      "date": "2009-04-01",
+      "url": "https://las.illinois.edu/news/2009-04-01/color-controversy",
+      "note": "讀了全頁：Haken 回憶有人問電腦怎麼能是證明的一部分、1981 年紐約教授不准學生與他們說話。"
+    },
+    {
+      "title": "How a Doodler's Problem Sparked a Controversy in Math",
+      "publisher": "Scientific American",
+      "date": "",
+      "url": "https://www.scientificamerican.com/article/how-a-doodlers-problem-sparked-a-controversy-in-math/",
+      "note": "讀了全頁：《紐約時報》起初不報、Tutte 的話、至今沒有不靠電腦的證明。"
+    }
+  ]
+}
