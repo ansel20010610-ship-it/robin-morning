@@ -10,6 +10,15 @@
     ],
     "note": "精簡：music；devotion 自寫；perio 先發班已完成"
   },
+  "2": {
+    "finished_at": "2026-12-06T02:13:44+08:00",
+    "missing": [
+      "football",
+      "news",
+      "wildcard"
+    ],
+    "note": "精簡：literature、mystery"
+  },
   "column": {
     "finished_at": "2026-12-05T22:47:10+08:00",
     "missing": [
