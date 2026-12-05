@@ -2527,7 +2527,7 @@ function drawEnfilade(at) {
 async function viewSaved(my) {
   if (S.book === undefined) { await loadBook(); if (my !== undefined && my !== routeSeq) return; }
   resetPrints();
-  if (!new URLSearchParams(location.search).has("salon")) { drawEnfilade("vorzimmer.axis"); if (sonder()) nestSeen(); return; } // 宮殿穿堂; ?salon shows the room as it is
+  if (!new URLSearchParams(location.search).has("salon")) { drawEnfilade(efStation(location.hash) || "vorzimmer.axis"); if (sonder()) nestSeen(); return; } // 宮殿穿堂; ?salon shows the room as it is; a cold #/saved/plan opens on the plan (前廳交件 收尾 5)
  // from 收藏 the 版畫冊 opens on all the prints laid out
   // 收藏 is the salon and nothing else (the owner, 2026-11-19): one screen, each corner a thing in the room (salon.js) —
   // the articles starred too, as the clippings in the letter rack (#/saved/list), and on a 特供版 phone the yard's robin.
