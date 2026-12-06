@@ -624,6 +624,12 @@
    "shift": "reserve",
    "usd": 0.071,
    "status": "success"
+  },
+  {
+   "at": "2026-12-06T22:47+08:00",
+   "shift": "column",
+   "usd": 5.305,
+   "status": "success"
   }
  ]
 }
