@@ -1,0 +1,294 @@
+{
+  "column": "concept",
+  "date": "2026-12-07",
+  "title": "8 杯茶全猜對，能證明她嚐得出來嗎？",
+  "dek": "牙周論文常見 p < 0.05，它到底在算什麼？費雪用一位女士和 8 杯茶，把這個數字從頭算了一遍。",
+  "brief": "P 值的算法，是先假設「全靠運氣」，再問運氣能做出眼前這種成績、甚至更好的機會有多大。費雪用一位女士分辨 8 杯茶的例子示範：全靠亂猜，全對的機會是 70 分之 1。這個數字不是「她嚐不出來」的機率，論文常用的那條門檻，也只是費雪自己說的「方便」的慣例。",
+  "topic_key": "concept:p-value",
+  "form": "qa",
+  "voice": "tutor",
+  "updated_at": "2026-12-07T01:57:03+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "f1",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/F_Yates_RA_Fisher_WG_Cochran_1952_%28PS%29.jpg/1280px-F_Yates_RA_Fisher_WG_Cochran_1952_%28PS%29.jpg",
+    "width": 1280,
+    "height": 1694,
+    "alt": "黑白照片，三位男子並排站在草地上，背後是灌木叢和一棟白色護牆板房子的窗戶。左邊的人戴眼鏡、穿白色短袖襯衫，雙手放在背後；中間的老人留著白色絡腮鬍、戴圓框眼鏡、打領帶，一手插腰，一手拿著一個小東西；右邊的人戴眼鏡、穿淺色短袖襯衫，雙手垂在身側。",
+    "caption": "1952 年夏天，美國北卡羅來納州阿什維爾（Asheville）一帶 Blue Ridge Assembly 的統計會議上：中間留白鬍子的是費雪，左邊是 Frank Yates，右邊是 William G. Cochran。",
+    "credit": "Barry Eagel 攝／Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:F_Yates_RA_Fisher_WG_Cochran_1952_(PS).jpg",
+    "made": "1952"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，你讀牙周論文，結果表上常跟著一個 **P 值**，摘要裡常寫「p < 0.05」「statistically significant」。可是它到底在算什麼？美國統計學家的專業學會「美國統計協會」，2016 年還特地發了聲明，說它常被誤用、誤讀。"
+    },
+    {
+      "type": "p",
+      "text": "故事從英國統計學家**費雪**講起。1919 年，他進了英國的羅森斯得試驗站，那是一座農業研究站。他在那裡發展實驗設計，也研究怎麼分析很少量的資料。論文裡 P 值小於 0.05 就算數，這條線最常被引用的出處，是他 1925 年的一本書。1935 年，他又在《實驗設計》裡用一個喝茶的例子，把整套想法算給讀者看。"
+    },
+    {
+      "type": "p",
+      "text": "費雪想處理的，就是你看論文時心裡會冒出來的那一句：這個結果，會不會只是運氣？他自己說過，實驗太小，就算全部做對，也可能只是運氣。P 值，就是把「運氣」算成一個數字的方法。"
+    },
+    {
+      "type": "h",
+      "text": "一位女士說她喝得出來"
+    },
+    {
+      "type": "p",
+      "text": "《實驗設計》第二章的第一句是：一位女士說，她喝一口加了牛奶的茶，就能分辨杯裡是先倒牛奶，還是先倒茶。"
+    },
+    {
+      "type": "p",
+      "text": "書裡沒寫她是誰，也沒寫實驗真的做過。據美國科學史研究所的雜誌《Distillations》2019 年一篇文章轉述，她是藻類生物學家 **Muriel Bristol**，費雪替她倒了一杯先放奶的茶，她不喝，說嚐得出差別；後來真的測了，她 8 杯全對。這些細節沒有明確出處，當故事聽就好。"
+    },
+    {
+      "type": "p",
+      "text": "書裡的設計是這樣：調 8 杯茶，4 杯先倒奶，4 杯先倒茶，用擲骰子、抽紙牌這類方法決定端上桌的順序。事先告訴她：一共 8 杯，每種 4 杯。她要做的，是把 8 杯分成兩組，每組 4 杯。"
+    },
+    {
+      "type": "h",
+      "text": "她 8 杯全對，能證明她嚐得出來嗎？"
+    },
+    {
+      "type": "p",
+      "text": "費雪不從「她嚐得出來」算起。他反過來先假設：她根本嚐不出來，全在亂猜。這個假設他取名叫**虛無假設**，意思就是「什麼事都沒有」。費雪說，「她有某種分辨能力」太模糊，拿它算不出機率；「她在亂猜」夠精確，才算得出來。"
+    },
+    {
+      "type": "p",
+      "text": "你可以把它想成法庭上的無罪推定：先假設被告沒做，再看證據跟這個假設有多不搭。這個比喻有一處不準：法官最後要判有罪無罪，P 值不下判決，它只告訴你資料跟「她在亂猜」有多不搭。"
+    },
+    {
+      "type": "p",
+      "text": "接著算。亂猜的話，從 8 杯裡挑 4 杯當「先倒奶」那一組，有幾種挑法？一杯一杯挑，第一杯有 8 個選擇，第二杯 7 個，再來 6 個、5 個，乘起來是 1680。可是同樣那 4 杯，不管先挑哪杯，都是同一組。4 杯的先後有 4×3×2×1 = 24 種排法，要除掉：1680 ÷ 24 = 70 種。"
+    },
+    {
+      "type": "p",
+      "text": "70 種裡，全對的只有 1 種。一個完全嚐不出來的人，8 杯全部分對的機會是 70 分之 1，大約 1.4%。"
+    },
+    {
+      "type": "p",
+      "text": "這個 1/70，就是這次實驗的 P 值。先停在這裡確認一件事：這個數字是站在「她在亂猜」那一邊算的。它回答的是：如果她全靠亂猜，猜得跟她一樣好的機會有多大？答案是很小，小到很難再說她只是運氣好。"
+    },
+    {
+      "type": "p",
+      "text": "那算證明了嗎？費雪自己說不算。他寫道，任何一次單獨的實驗，本身再顯著，也不足以證明一個自然現象，因為「百萬分之一的機會」一定會照它該有的頻率出現。"
+    },
+    {
+      "type": "h",
+      "text": "那如果錯了一對呢？"
+    },
+    {
+      "type": "p",
+      "text": "假設她把一杯先倒奶的放進先倒茶那組。那組只能放 4 杯，多了一杯，就得有一杯先倒茶的被擠到另一組。所以只要錯，就是兩杯一起錯，8 杯對 6 杯。"
+    },
+    {
+      "type": "p",
+      "text": "亂猜之下，對 6 杯有幾種挑法？她挑出來的 4 杯裡，3 杯對、1 杯錯。對的 3 杯從 4 杯先倒奶的裡挑，有 4 種；錯的 1 杯從 4 杯先倒茶的裡挑，也是 4 種。4×4 = 16 種。把 70 種全部攤開：全對 1 種，對 6 杯 16 種，對 4 杯 36 種，對 2 杯 16 種，全錯 1 種。"
+    },
+    {
+      "type": "svg",
+      "title": "8 杯茶，靠亂猜會猜對幾杯",
+      "svg": "<svg viewBox=\"0 0 640 400\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"長條圖：假設她完全嚐不出來，70 種挑法裡猜對 0、2、4、6、8 杯的各有 1、16、36、16、1 種；猜對 8 杯只有 1 種，猜對 6 杯以上共 17 種\"><text x=\"320\" y=\"26\" font-size=\"15\" text-anchor=\"middle\" class=\"ink\">假設她完全嚐不出來：70 種挑法，各猜對幾杯</text><line x1=\"40\" y1=\"300\" x2=\"610\" y2=\"300\" class=\"muted\" stroke-width=\"1.2\"/><rect x=\"70\" y=\"294\" width=\"64\" height=\"6\" class=\"soft\"/><text x=\"102\" y=\"286\" font-size=\"14\" text-anchor=\"middle\" class=\"ink\">1 種</text><text x=\"102\" y=\"322\" font-size=\"14\" text-anchor=\"middle\" class=\"ink\">0 杯</text><rect x=\"180\" y=\"204\" width=\"64\" height=\"96\" class=\"soft\"/><text x=\"212\" y=\"196\" font-size=\"14\" text-anchor=\"middle\" class=\"ink\">16 種</text><text x=\"212\" y=\"322\" font-size=\"14\" text-anchor=\"middle\" class=\"ink\">2 杯</text><rect x=\"290\" y=\"84\" width=\"64\" height=\"216\" class=\"soft\"/><text x=\"322\" y=\"76\" font-size=\"14\" text-anchor=\"middle\" class=\"ink\">36 種</text><text x=\"322\" y=\"322\" font-size=\"14\" text-anchor=\"middle\" class=\"ink\">4 杯</text><rect x=\"400\" y=\"204\" width=\"64\" height=\"96\" class=\"gold\"/><text x=\"432\" y=\"196\" font-size=\"14\" text-anchor=\"middle\" class=\"ink\">16 種</text><text x=\"432\" y=\"322\" font-size=\"14\" text-anchor=\"middle\" class=\"ink\">6 杯</text><rect x=\"510\" y=\"294\" width=\"64\" height=\"6\" class=\"accent\"/><text x=\"542\" y=\"286\" font-size=\"14\" text-anchor=\"middle\" class=\"ink\">1 種</text><text x=\"542\" y=\"322\" font-size=\"14\" text-anchor=\"middle\" class=\"ink\">8 杯</text><text x=\"320\" y=\"352\" font-size=\"13\" text-anchor=\"middle\" class=\"muted\">8 杯裡猜對幾杯（每猜錯一杯，另一組必定也錯一杯，所以只有偶數）</text><path d=\"M400 178 V170 H574 V178\" class=\"gold line\" stroke-width=\"1.5\"/><text x=\"487\" y=\"162\" font-size=\"13\" text-anchor=\"middle\" class=\"gold\">對 6 杯以上：17/70 ≈ 24%</text><text x=\"532\" y=\"264\" font-size=\"13\" text-anchor=\"middle\" class=\"accent\">全對：1/70 ≈ 1.4%</text><text x=\"40\" y=\"384\" font-size=\"12\" class=\"muted\">共 70 種：1 + 16 + 36 + 16 + 1</text></svg>",
+      "caption": "費雪《實驗設計》（1935）第二章的算法：8 杯裡挑 4 杯共有 70 種挑法。假設她完全嚐不出來，每一種挑法機會相同。全對只有 1 種；每種各錯一杯（8 杯對 6 杯）有 16 種，加上全對，「一樣好或更好」共 17 種。百分比為本文計算。",
+      "credit": "本報繪製，數字取自 Fisher, The Design of Experiments (1935)"
+    },
+    {
+      "type": "p",
+      "text": "下一步要放慢：算 P 值，要把**比她更好的結果**一起算進去。她對 6 杯，要問的是亂猜「對 6 杯或更好」的機會：16 種加上全對的 1 種，是 70 分之 17，大約 24%。費雪說這不能算顯著，光是對 6 杯，靠運氣就有 70 次裡 16 次，超過 20%。"
+    },
+    {
+      "type": "p",
+      "text": "為什麼更好的也要算？費雪說，光看「剛好對 6 杯」少不少見會看錯：假如亂猜很少剛好對 6 杯，卻常常全對，她對 6 杯就不稀奇。"
+    },
+    {
+      "type": "h",
+      "text": "0.05 這條線從哪來？"
+    },
+    {
+      "type": "p",
+      "text": "P 值要多小才算小？這條線最常被引用的出處，是費雪 1925 年的《研究工作者的統計方法》："
+    },
+    {
+      "type": "quote",
+      "text": "P = .05，也就是二十分之一，對應的值是 1.96，差不多是 2；拿這一點當界限，來判斷一個偏差算不算顯著，是方便的。",
+      "original": "The value for which P =.05, or 1 in 20, is 1.96 or nearly 2 ; it is convenient to take this point as a limit in judging whether a deviation is to be considered significant or not.",
+      "cite": "費雪《研究工作者的統計方法》（1925），第三章；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "同一本書後面，他說在 0.05 畫一條「慣例」的線，通常不會錯得太離譜。1935 年他又寫，實驗者通常把 5% 當作標準的顯著水準。他用的詞，是「方便」和「慣例」。"
+    },
+    {
+      "type": "p",
+      "text": "這裡的「顯著」是統計用語，只表示 P 值小於事先講好的門檻，不是「重大」。費雪也說，設計實驗時要先預想所有可能的結果，事先決定每一種怎麼解讀。照這個精神，門檻也該在端茶前定好。"
+    },
+    {
+      "type": "h",
+      "text": "P 值小，就代表藥有效、假說是對的嗎？"
+    },
+    {
+      "type": "p",
+      "text": "這一題要看美國統計協會 2016 年 3 月 7 日那份聲明。它專講 P 值，列了六條原則。會長 Jessica Utts 說，這是統計學界第一次由協會理事會代表，就這些問題發表聲明。"
+    },
+    {
+      "type": "p",
+      "text": "第一個常見誤解：p = 0.03，表示結果是運氣的機率只有 3%，或假說有 97% 的機會是對的。錯在 P 值是先假設全靠運氣才算出來的，它不能倒過來告訴你運氣或假說本身的機率。"
+    },
+    {
+      "type": "quote",
+      "text": "P 值量的不是所研究的假設為真的機率，也不是資料純粹由隨機機遇產生的機率。",
+      "original": "P-values do not measure the probability that the studied hypothesis is true, or the probability that the data were produced by random chance alone.",
+      "cite": "美國統計協會〈P 值聲明〉原則二（2016）；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "套回品茶：1/70 是「假設她嚐不出來，全對的機會」，不是「她嚐不出來的機率是 1/70」。法庭比喻不準的地方就在這裡，P 值不替她下判決。"
+    },
+    {
+      "type": "p",
+      "text": "第二個：P 值越小，效果越大、越重要。錯在 P 值根本不量效果大小。協會說，再小的效果，只要樣本夠大或量得夠準，也能得到很小的 P 值；很大的效果碰上樣本小，P 值也可能不起眼。"
+    },
+    {
+      "type": "p",
+      "text": "第三個：過了 0.05 就成立，沒過就不成立。錯在結論不會在線的這一邊突然變真、另一邊變假。協會執行長 Ron Wasserstein 說：P 值從來就不是要拿來取代科學推理的。"
+    },
+    {
+      "type": "h",
+      "text": "P 值大，就代表沒差別嗎？"
+    },
+    {
+      "type": "p",
+      "text": "2019 年 3 月，三位學者在《自然》期刊發表評論〈科學家起而反對統計顯著性〉。文章第一句就問：你上一次聽到講者因為差異「統計上不顯著」，就說兩組「沒有差別」，是什麼時候？"
+    },
+    {
+      "type": "p",
+      "text": "回到品茶。假如她 8 杯對 6 杯，P 值約 0.24，沒過 0.05。能不能就說她嚐不出來？不能。費雪寫得很清楚："
+    },
+    {
+      "type": "quote",
+      "text": "就任何實驗而言，我們可以把這個假設稱為「虛無假設」。要注意，虛無假設在實驗過程中從來不會被證明或確立，頂多可能被推翻。可以說，每一個實驗的存在，都只是為了給事實一個推翻虛無假設的機會。",
+      "original": "In relation to any experiment we may speak of this hypothesis as the “null hypothesis,” and it should be noted that the null hypothesis is never proved or established, but is possibly disproved, in the course of experimentation. Every experiment may be said to exist only in order to give the facts a chance of disproving the null hypothesis.",
+      "cite": "費雪《實驗設計》（1935），第二章第 8 節；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "法庭的比喻在這裡倒是準的：證據不夠定罪，不等於證明清白。美國統計協會也說，P 值比較大，不表示支持虛無假設，很多別的假設可能跟資料一樣合，甚至更合。"
+    },
+    {
+      "type": "p",
+      "text": "費雪的辦法是把實驗做大。她可能會說，自己偶爾會錯，但對的比錯的多。改成 12 杯、每種 6 杯：亂猜全對的機會是 924 分之 1；錯一對的挑法有 36 種，加上全對共 37 種。37 比 924 的二十分之一還小，所以 12 杯就算錯了一對，仍然算顯著。"
+    },
+    {
+      "type": "table",
+      "title": "杯子越多，越分得出來",
+      "head": [
+        "實驗規模",
+        "分成兩組的挑法",
+        "全對，靠運氣的機率",
+        "錯一對或更好，靠運氣的機率"
+      ],
+      "rows": [
+        [
+          "6 杯（每種 3 杯）",
+          "20 種",
+          "1/20 = 5%",
+          "10/20 = 50%"
+        ],
+        [
+          "8 杯（每種 4 杯）",
+          "70 種",
+          "1/70 ≈ 1.4%",
+          "17/70 ≈ 24%"
+        ],
+        [
+          "12 杯（每種 6 杯）",
+          "924 種",
+          "1/924 ≈ 0.11%",
+          "37/924 ≈ 4.0%"
+        ]
+      ],
+      "caption": "挑法數與 8 杯、12 杯的計數取自費雪《實驗設計》（1935）第二章第 6、7、11 節；6 杯錯一對的 10 種與所有百分比為本文依同一算法計算。「錯一對」指先倒奶的認錯一杯、先倒茶的也認錯一杯。"
+    },
+    {
+      "type": "h",
+      "text": "最後，正式的說法"
+    },
+    {
+      "type": "p",
+      "text": "美國統計協會給的非正式定義是：在一個指定的統計模型下，資料的某個摘要等於或比觀察值更極端的機率。套回品茶，模型是「她在亂猜」，摘要是「8 杯對幾杯」；她對 6 杯時，等於或更極端的機會是 17/70。"
+    },
+    {
+      "type": "callout",
+      "label": "用一句話說",
+      "items": [
+        "P 值是先假設她根本嚐不出來、全靠亂猜，再算亂猜能猜得跟她一樣好、甚至更好的機會有多大：8 杯全對是 70 分之 1，小到讓人很難再說她只是運氣好。"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Design of Experiments",
+      "publisher": "R. A. Fisher，Oliver and Boyd（愛丁堡）；Internet Archive 掃描本",
+      "date": "1935",
+      "url": "https://archive.org/details/in.ernet.dli.2015.502684",
+      "note": "第二章第 5–11 節（第 13–26 頁）：品茶實驗的設計、70 種挑法、16 與 17 種、5% 的標準顯著水準、虛無假設「never proved」、12 杯 924 種與 37 種、失敗結果都要算進去。引文對過掃描頁影像。"
+    },
+    {
+      "title": "Statistical Methods for Research Workers",
+      "publisher": "R. A. Fisher，Oliver and Boyd（愛丁堡）；York University「Classics in the History of Psychology」（Christopher D. Green 編）",
+      "date": "1925",
+      "url": "https://psychclassics.yorku.ca/Fisher/Methods/chap3.htm",
+      "note": "第三章第 47 頁：P = .05、1.96、「convenient to take this point as a limit」；第四章第 79 頁：「a conventional line at .05」（https://psychclassics.yorku.ca/Fisher/Methods/chap4.htm）"
+    },
+    {
+      "title": "The ASA's Statement on p-Values: Context, Process, and Purpose",
+      "publisher": "Ronald L. Wasserstein, Nicole A. Lazar，The American Statistician 70(2):129–133",
+      "date": "2016",
+      "url": "https://doi.org/10.1080/00031305.2016.1154108",
+      "note": "George Cobb 的兩組問答、P 值的非正式定義、六條原則與說明、結論「No single index should substitute for scientific reasoning」。出版社頁面擋自動抓取，讀的是加州大學柏克萊分校 David Aldous 課程網頁存的同文 PDF。"
+    },
+    {
+      "title": "American Statistical Association Releases Statement on Statistical Significance and P-Values",
+      "publisher": "American Statistical Association（新聞稿）",
+      "date": "2016-03-07",
+      "url": "https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf",
+      "note": "Ron Wasserstein「never intended to be a substitute for scientific reasoning」；Jessica Utts「the first time that the community of statisticians … has issued a statement」"
+    },
+    {
+      "title": "Ronald Fisher, a Bad Cup of Tea, and the Birth of Modern Statistics",
+      "publisher": "Sam Kean，Distillations（Science History Institute）",
+      "date": "2019-08-06",
+      "url": "https://www.sciencehistory.org/stories/magazine/ronald-fisher-a-bad-cup-of-tea-and-the-birth-of-modern-statistics/",
+      "note": "品茶真人真事的二手轉述：Muriel Bristol、William Roach、8 杯全對、端杯順序已無紀錄。文中未註明原始出處。"
+    },
+    {
+      "title": "Scientists rise up against statistical significance",
+      "publisher": "Valentin Amrhein, Sander Greenland, Blake McShane，Nature 567:305–307",
+      "date": "2019-03-20",
+      "url": "https://www.nature.com/articles/d41586-019-00857-9",
+      "note": "全文付費，只讀到標題、副標（800 多位連署者）與首句。印刷版標題為 Retire statistical significance。"
+    },
+    {
+      "title": "Ronald Aylmer Fisher",
+      "publisher": "J J O'Connor, E F Robertson，MacTutor History of Mathematics（University of St Andrews）",
+      "date": "2003-10",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Fisher/",
+      "note": "生卒日期與地點；1919 年進羅森斯得；1933 年高爾頓講座教授；1943 年劍橋。"
+    },
+    {
+      "title": "Surprising birthplace of modern data analysis celebrates 100 years",
+      "publisher": "Rothamsted Research",
+      "date": "2019",
+      "url": "https://www.rothamsted.ac.uk/news/surprising-birthplace-modern-data-analysis-celebrates-100-years",
+      "note": "1919 年統計部門在費雪主持下成立；費雪在此發展實驗設計與小樣本分析。頁面未標發布日期，依內文提到的 2019 年 7 月會議推定。"
+    }
+  ]
+}
