@@ -31,7 +31,7 @@ import { poemsHtml, wirePoems, toTop as letterOnTop } from "./poems.js";
 import { salonHtml, roomHtml, wireRoom, wallSilk } from "./museum.js";
 import { gamesHtml, wireGames, deskHtml } from "./games.js";
 import { salonRoom, wireSalon, redrawBird, roomMove, arrive } from "./salon.js";
-import { enfiladeHtml, wireEnfilade, walk as efWalk, station as efStation, mounted as efMounted } from "./enfilade.js"; // sample 丙 (宮殿穿堂)
+import { enfiladeHtml, wireEnfilade, walk as efWalk, station as efStation, mounted as efMounted, rushHome as efRushHome, homeFrom as efHomeFrom } from "./enfilade.js"; // sample 丙 (宮殿穿堂)
 
 const S = { cfg: null, index: null, articles: new Map() };
 const main = $("#main");
@@ -2529,7 +2529,11 @@ function drawEnfilade(at) {
 async function viewSaved(my) {
   if (S.book === undefined) { await loadBook(); if (my !== undefined && my !== routeSeq) return; }
   resetPrints();
-  if (!new URLSearchParams(location.search).has("salon")) { drawEnfilade(efStation(location.hash) || "vorzimmer.axis"); if (sonder()) nestSeen(); return; } // 宮殿穿堂; ?salon shows the room as it is; a cold #/saved/plan opens on the plan (前廳交件 收尾 5)
+  if (!new URLSearchParams(location.search).has("salon")) { // 宮殿穿堂; ?salon shows the room as it is; a cold #/saved/plan opens on the plan (前廳交件 收尾 5)
+    const home = efHomeFrom(); // 收藏 tapped on a room's page opened close (#/medals/box…): drawn at that room's station, then walked home fast (社長 12-06)
+    drawEnfilade(home || efStation(location.hash) || "vorzimmer.axis"); if (home) efWalk(location.hash);
+    if (sonder()) nestSeen(); return;
+  }
  // from 收藏 the 版畫冊 opens on all the prints laid out
   // 收藏 is the salon and nothing else (the owner, 2026-11-19): one screen, each corner a thing in the room (salon.js) —
   // the articles starred too, as the clippings in the letter rack (#/saved/list), and on a 特供版 phone the yard's robin.
@@ -3413,7 +3417,7 @@ async function boot() {
     } else if (here.startsWith("#/a/") && fromList && tabOf(fromList) === href) {
       e.preventDefault();
       history.go(-fromHops); // past every article read on from there, not one article back (audit c7)
-    } else navTap = true;
+    } else { navTap = true; if (href === "#/saved") efRushHome(here); } // 宮殿穿堂: from a room, its page or a page opened close, 收藏 walks home fast (社長 12-06「按收藏要退回前聽」)
   });
   main.addEventListener("click", (e) => { lastTapped = e.target.closest("a.lead, a.item, a.tile")?.querySelector("img") || null; }, true);
   // 朱彼特 (jupiter.js): a tap on the finish box's strip, or on its seal once the paper is read, plays the voices that

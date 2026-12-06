@@ -292,6 +292,12 @@ function wideOf(id) {
   const v = (P.ST[id]?.variants || []).find((x) => /^wide:/.test(x.when || ""));
   return v ? { k: Number(v.when.slice(5)) || 1, slots: v.slots } : null;
 }
+// the pictures a step drawn as before is made of, decoded (rig; 快速走 asks for them all at once, before making any canvas)
+function rigPics(A, B, mix) {
+  const SA = P.ST[A], SB = P.ST[B], wide = wideOf(B);
+  return Promise.all([mixImages(A, mix), mixImages(B, mix), image(DIR + SA.masks.room), image(DIR + SA.masks.near),
+    wide ? Promise.all([image(DIR + (wide.slots[mix.a] || wide.slots.noon)), image(DIR + (wide.slots[mix.b] || wide.slots.noon))]) : null, SB.masks?.room ? image(DIR + SB.masks.room) : null]);
+}
 // (when the move cannot be drawn by depth: no WebGL2, ?nogl=1, a variant shown, the pictures at different hours — see glRun)
 async function rig(A, B, mix) {
   const tone = toneNow(), key = `${A}>${B}>${mix.a}${mix.b}${mix.t.toFixed(2)}>${tone ? tone.map((v) => v.toFixed(4)).join() : ""}`;
@@ -302,8 +308,7 @@ async function rig(A, B, mix) {
     return r;
   };
   const SA = P.ST[A], SB = P.ST[B], wide = wideOf(B);
-  const [ia, ib, mr, mn, iw, mbr] = await Promise.all([mixImages(A, mix), mixImages(B, mix), image(DIR + SA.masks.room), image(DIR + SA.masks.near),
-    wide ? Promise.all([image(DIR + (wide.slots[mix.a] || wide.slots.noon)), image(DIR + (wide.slots[mix.b] || wide.slots.noon))]) : null, SB.masks?.room ? image(DIR + SB.masks.room) : null]);
+  const [ia, ib, mr, mn, iw, mbr] = await rigPics(A, B, mix);
   // the next picture in two depths when it has its room mask (the owner, 2026-11-30: 「退出的時候遠景會閃」): its room, scaled for its
   // far wall, and the rooms beyond its doorway, scaled for the wall after — one scale for both left the far rooms too small
   // early in the step and the picture behind them too large, two copies of the far doorways crossing as they faded
@@ -340,8 +345,8 @@ function ovOf(id, mix) {
 // `last`: the move that arrives draws the station; one that another move follows leaves its last frame (live.carry) for it;
 // `first`: called as its first frame is drawn (the room's name keeps time with the picture)
 const still = (me) => mounted() && live === me; // the palace this move began in is still the one on screen (not drawn again)
-async function step(A, B, fw, ms, ease, last = true, first = null) {
-  const me = live, mix = live.mix || nowMix(), r = await rig(A, B, mix);
+async function step(A, B, fw, ms, ease, last = true, first = null, pre = null) { // pre: its canvases made already (快速走)
+  const me = live, mix = live.mix || nowMix(), r = pre || await rig(A, B, mix);
   if (!still(me)) return;
   const wrap = document.createElement("div"); wrap.className = "pl-walk";
   wrap.style.cssText = `--vx:${f(r.vp[0])}px;--vy:${f(r.vp[1])}px`;
@@ -425,6 +430,7 @@ const F_PX = 1003.2; // the lens in picture pixels (共同底子/blender/palace/
 const VP = P.ST[P.ORDER[0]]?.vp || [W / 2, H * 0.618];
 const TURN_MS = 1400;
 const GL_WAIT = 300; // ms a swipe waits for a move's pictures to be on the GPU (else that move is drawn as before)
+const RUSH_PREP = 2500; // ms at most a fast walk (快速走) stands waiting for its pictures and canvases (編輯部自訂)
 const rad = (d) => (d * Math.PI) / 180;
 const ss5 = (x) => { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); };
 // an ease from slope m0 to slope m1 (cubic Hermite; the steps' own eases are its cases: both 0,0 · in 0,2 · out 2,0 · none 1,1)
@@ -712,8 +718,49 @@ async function glRun(segs, rigs, to, mix, last = true) {
   wrap.remove();
   return true;
 }
+// ——— 快速走（社長 12-06 21:2x「按收藏要退回前聽 以及按平面圖要快速進入房間 走路速度要很快」）———
+// 兩種「跳到別處」的走法整趟照下面的速度：在宮殿裡（房間、內頁站、子畫面）按下方導覽列的「收藏」走回前廳門檻（rushHome，app.js 呼叫），
+// 和在近看平面圖點一間房走進去（從 PLAN_AT 出發、有直走的那一趟）。一樣是一間一間走過去（直走、轉身照舊），只是快；平常一步一步
+// 滑著走、點門洞、返回箭頭的速度不動（另一種讀法「全部走路都加快」沒做）。
+// 速度樣張（編輯部自訂，社長挑完只留一種、拿掉開關）：網址 ?walk=甲｜乙｜丙，或 localStorage rm.palace.walk（預覽站驗收台切）；沒設是乙。
+//   甲：整趟約 1.2 秒，不論多遠。乙：整趟約 2 秒。丙：直走每公尺 60 ms，整趟上限 2.5 秒。
+//   轉身（轉回門檻、轉向那一間的內頁站）每次 turn ms，其餘給直走、照各段長短分；每一段都不比平常慢。
+const PLAN_AT = "vorzimmer.plan";
+const RUSH = { 甲: { total: 1200, turn: 250 }, 乙: { total: 2000, turn: 400 }, 丙: { perM: 60, cap: 2500, turn: 400 } };
+function rushPace() {
+  let k = "";
+  try { k = new URLSearchParams(location.search).get("walk") || localStorage.getItem("rm.palace.walk") || ""; } catch { /* storage off */ }
+  return RUSH[k] || RUSH.乙;
+}
+function rushTimes(segs) {
+  const p = rushPace(), st = segs.filter((s) => s.kind === "step"), nt = segs.length - st.length, L = st.reduce((a, s) => a + s.L, 0);
+  const tStep = !st.length ? 0 : p.total ? Math.max(p.total - nt * p.turn, p.total * 0.4) : L * p.perM, sum = tStep + nt * p.turn;
+  const k = p.cap && sum > p.cap ? p.cap / sum : 1;
+  for (const s of segs) {
+    const ms = Math.round(s.kind === "turn" ? p.turn * k : (tStep * k * s.L) / L);
+    s.ms = Math.min(s.ms, ms); // (as drawn before, a turn is 850 / 900 ms: s.ms2d)
+    if (s.kind === "turn") s.ms2d = Math.min(s.out ? 850 : 900, ms);
+  }
+}
+// 收藏 tapped on the bottom bar at `h` (app.js): a station of the palace, or a room's page opened close (#/medals/box, #/shelf/<book>…:
+// the station whose address it goes on from) — the walk home that follows is the fast one; from a room's page opened close, the palace
+// is drawn at that station first (homeFrom), then walked home from. At the antechamber's threshold, or not in the palace: nothing.
+let HOME = { t: 0, at: null };
+function stationAt(h) {
+  for (let x = String(h || "").replace(/\/+$/, ""); ; x = x.slice(0, x.lastIndexOf("/"))) { const id = station(x); if (id || x.lastIndexOf("/") <= 1) return id; }
+}
+export function rushHome(h) {
+  const at = stationAt(h);
+  HOME = at && at !== P.ORDER[0] ? { t: performance.now(), at } : { t: 0, at: null };
+  return Boolean(HOME.at);
+}
+const homeLive = () => HOME.at && performance.now() - HOME.t < 4000; // (4 s: 收藏 may wait for 我的書架's data before it is drawn)
+export const homeFrom = () => (homeLive() && !mounted() && station(location.hash) === P.ORDER[0] ? HOME.at : null);
+const takeHome = (to) => { const ok = to === P.ORDER[0] && homeLive(); if (to === P.ORDER[0]) HOME = { t: 0, at: null }; return Boolean(ok); };
+
 // the parts of a move from one station to another: turn back to the threshold, the steps, turn to the page
-function planOf(from, to) {
+// (rush: the fast walk above — every part shorter, none longer than it is now)
+function planOf(from, to, rush = false) {
   const a0 = axisOf(from), a1 = axisOf(to), i0 = P.ORDER.indexOf(a0), i1 = P.ORDER.indexOf(a1), fw = i1 > i0, hops = [];
   for (let i = i0; i !== i1; i += fw ? 1 : -1) hops.push(fw ? [P.ORDER[i], P.ORDER[i + 1]] : [P.ORDER[i - 1], P.ORDER[i]]);
   const turnOut = from !== a0, turnIn = to !== a1, n = hops.length, segs = [];
@@ -730,6 +777,7 @@ function planOf(from, to) {
     segs.push({ kind: "step", A, B, fw, L, ms, ease, k, n, m0d, m1d, m0l, m1l, m0: m0l, m1: m1l });
   });
   if (turnIn) segs.push({ kind: "turn", A: a1, S: to, out: false, ms: TURN_MS, m0: 0 });
+  if (rush) rushTimes(segs);
   for (let k = 0; k < segs.length; k++) { // a turn takes the step's speed on (or hands it on): the same metres per millisecond
     const s = segs[k];
     if (s.kind !== "turn") continue;
@@ -745,16 +793,17 @@ function planOf(from, to) {
 // several in one run when the plan is tapped), turn to the page.
 export function walk(h) { return go(station(h)); }
 export const walkTo = (id) => go(P.ST[id] ? id : null); // probe only: a station by its id (also one with no address: kind walk)
-function go(to) {
+function go(to, rushIn = false) {
   if (!to || !mounted()) return false;
+  const home = takeHome(to); // 收藏 just tapped (rushHome): this walk home is the fast one
   // A move under way, from the swipe that began it to its arrival (its first frame not yet drawn included): an address that
   // comes meanwhile (the bottom bar's 收藏, the browser's back or forward, the page drawn again by 下拉更新 or on coming back
   // to the app) is walked to once this move has arrived, from there — not begun from where this one is going (a jump to its
   // end and back), nor the palace drawn again under it (app.js draws the page when this says false)
-  if (live.busy) { live.queued = to; return true; }
+  if (live.busy) { live.queued = to; live.queuedRush = rushIn || home; return true; }
   if (live.at === to) return false;
-  const from = live.at, { segs, i0, i1 } = planOf(from, to), me = live;
-  live.at = to; live.root.dataset.at = to; live.busy = true; live.queued = null;
+  const from = live.at, rush = rushIn || home || (from === PLAN_AT && axisOf(from) !== axisOf(to)), { segs, i0, i1 } = planOf(from, to, rush), me = live;
+  live.at = to; live.root.dataset.at = to; live.busy = true; live.queued = null; live.queuedRush = false;
   live.root.querySelector(".pl-hot").innerHTML = "";
   backLink(live.root.querySelector(".pl-back"), to);
   // drawn at once: 減少動態; or the browser's own swipe back (iOS, from the screen's edge) has slid the page in already (salon.js swiped)
@@ -773,7 +822,28 @@ function go(to) {
     const late = () => new Promise((r) => setTimeout(() => r(null), GL_WAIT));
     // (the GPU's context lost and not yet made anew: not made now, as the move sets out — this move as before, the context made
     // anew while standing, ready)
-    const rigs = !glStale() && glNow() ? await Promise.all(segs.map((s) => Promise.race([glRig(s.kind, s.A, s.kind === "step" ? s.B : s.S, mix), late()]))) : segs.map(() => null);
+    const gl = !glStale() && glNow() ? segs.map((s) => glRig(s.kind, s.A, s.kind === "step" ? s.B : s.S, mix)) : segs.map(() => null);
+    // 快速走：一段只有零點幾秒，走到門口才備圖就會停住——先把整趟的圖解好、舊畫法那幾步的畫布做好，才出第一格（站在原地等，
+    // 不超過 RUSH_PREP；超過就照舊邊走邊備）。預抓（keepNear、ready）只留這一間和前後各兩間，從平面圖或錢幣陳列室跳到另一頭不夠，
+    // 所以在這裡補（編輯部自訂）。新畫法那幾步跟平常一樣，GPU 上的圖等 GL_WAIT。
+    // 圖一起解（解碼不在主執行緒）；畫布一格做一步（一步五張全尺寸畫布，一起做會讓站著的那一下停到 150 ms 以上）
+    const pre = segs.map(() => null), ks = (only) => segs.map((s, k) => k).filter((k) => segs[k].kind === "step" && only(k));
+    let halt = false; // (waited RUSH_PREP already: what is not made yet is made by the step itself, as before — not both)
+    const prep = async (only) => {
+      await Promise.all([...segs.filter((s) => s.kind === "turn").flatMap((s) => [mixImages(s.A, mix), mixImages(s.S, mix)]), ...ks(only).map((k) => rigPics(segs[k].A, segs[k].B, mix))]);
+      for (const k of ks(only)) {
+        if (halt || !still(me) || live.at !== to) return;
+        const t = performance.now();
+        pre[k] = await rig(segs[k].A, segs[k].B, mix);
+        if (performance.now() - t > 8) await new Promise((r) => requestAnimationFrame(() => r())); // (made, not kept from before: the next one a frame later)
+      }
+    };
+    const byDepth = (s) => s.kind === "step" && Boolean(srcOf(s.A) && srcOf(s.B));
+    const t0 = performance.now(), capped = (p) => Promise.race([p, new Promise((r) => setTimeout(r, Math.max(0, RUSH_PREP - (performance.now() - t0))))]);
+    if (rush) await capped(prep((k) => !byDepth(segs[k]))).catch(() => {});
+    const rigs = await Promise.all(gl.map((p) => (p ? Promise.race([p, late()]) : null)));
+    if (rush) await capped(prep((k) => !rigs[k] && !pre[k])).catch(() => {});
+    halt = true;
     if (!still(me) || live.at !== to) return;
     // each part by depth where it can be (else as before: no WebGL2, ?nogl=1, a variant shown, its pictures at different hours —
     // the layered step, the sliding turn); a part drawn as before starts and ends at rest, so its neighbours meet it at rest
@@ -795,8 +865,8 @@ function go(to) {
         k = j; continue;
       }
       const s = segs[k], last = k === segs.length - 1;
-      if (s.kind === "turn") await (s.out ? turn(s.S, s.A, 850, last, s.first) : turn(s.A, s.S, 900, last, s.first));
-      else await step(s.A, s.B, s.fw, s.ms, s.ease, last, s.first);
+      if (s.kind === "turn") await (s.out ? turn(s.S, s.A, s.ms2d || 850, last, s.first) : turn(s.A, s.S, s.ms2d || 900, last, s.first));
+      else await step(s.A, s.B, s.fw, s.ms, s.ease, last, s.first, pre[k]);
       k++;
     }
     if (!still(me) || live.at !== to) return;
@@ -816,8 +886,8 @@ function go(to) {
 // a move arrived: settled there, then the address that came on the way (if any) walked to from there
 function arrived() {
   settle();
-  const q = live.queued; live.queued = null;
-  if (q && q !== live.at) go(q);
+  const q = live.queued, qr = live.queuedRush; live.queued = null; live.queuedRush = false;
+  if (q && q !== live.at) go(q, qr);
 }
 // arrived: the doorways to tap, the hour's light, the next steps made ready
 function settle() {
