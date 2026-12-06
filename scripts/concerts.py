@@ -6,7 +6,8 @@ It is not part of any issue; the 演出資訊 routine keeps it current (editoria
                                                #   three national venues' programme lists and 巴赫靈感's (scripts/venues.py)
                                                #   → /tmp/robin/concert-candidates.md (+ .json for `close`); the same
                                                #   file ends with 「## 已列入演出的異動」 when the feed's or OPENTIX's
-                                               #   shows for a listed event differ from concerts.json (vanished, changed, new)
+                                               #   shows for a listed event differ from concerts.json (vanished, changed, new),
+                                               #   or the latest day its note names is already past (stale_notes)
   python3 scripts/concerts.py close [--reject UID=理由 ...] [--keep UID ...]
                                                # after rating: a candidate an event names is listed, one given a reason
                                                #   is rejected (title, shows and reason kept), the rest come back
@@ -699,6 +700,7 @@ def fetch(a):
         changed = listed_changes(data, feed_shows, day, end, ot, False)  # v6 J3: as on a morning the feed is unreadable
         print("注意：開放資料這次不完整（已列入的 %d 筆裡有 %d 筆整筆不在回應裡），不當作取消，異動段落略過這些；明天再比。"
               "新候選照常評分；這次算沒查完（結束碼 3）。" % (with_uids, len(gone)))
+    changed = add_notes(changed, stale_notes(data, day))  # after the recount above: gone and partial are the sources' alone
     if feed_err:
         print("來源讀不到：文化部開放資料（%s）" % feed_err)
     if not ot["ok"]:
@@ -747,7 +749,7 @@ def fetch(a):
         print("注意：判不收的 %d 筆裡有 %d 筆是照舊的評分規則判的（清單：python3 scripts/concerts.py blocked）。" % (len(rej), stale))
     if changed:
         lines += ["", "## 已列入演出的異動", "",
-                  "開放資料、OPENTIX 和 concerts.json 對不上的場次。先開該筆的售票頁確認，再改 shows／note；開放資料整筆消失不等於取消，以售票頁為準。", ""]
+                  "開放資料、OPENTIX 和 concerts.json 對不上的場次，以及說明裡的日子已過的演出。先開該筆的售票頁確認，再改 shows／note；開放資料整筆消失不等於取消，以售票頁為準。", ""]
         for e, notes in changed:
             lines.append("- `%s`｜%s" % (e["id"], e.get("title", "")))
             lines += ["  - " + n for n in notes]
@@ -1202,6 +1204,68 @@ def stale_sale_date(e, today_=None):
             break
     t = today_ or tw_now().date()
     return sale.isoformat() if sale < t else None
+
+
+# the days a note names, each as (year or "", month, day): 2027-01-04 or 2027/1/4; 2027 年 1 月 25 日 or 1 月 25 日;
+# 12/8 or 12／8 (the empty group: no year). One with digits or slashes on either side is part of something else.
+NOTE_DAYS = (re.compile(r"(?<![\d/／])(\d{4})\s*[-/／]\s*(\d{1,2})\s*[-/／]\s*(\d{1,2})(?![\d/／])"),
+             re.compile(r"(?:(\d{4})\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日"),
+             re.compile(r"(?<![\d/／])()(\d{1,2})\s*[/／]\s*(\d{1,2})(?![\d/／])"))
+
+
+def note_days(note, last):
+    """The dates a note names. One without a year gets the year (the last show's, the one before or after) that puts it
+    nearest the last show; one that does not exist (2/30) is left out."""
+    out = []
+    for pat in NOTE_DAYS:
+        for m in pat.finditer(note):
+            y, mo, d = m.group(1), int(m.group(2)), int(m.group(3))
+            got = []
+            for year in [int(y)] if y else [last.year - 1, last.year, last.year + 1]:
+                try:
+                    got.append(dt.date(year, mo, d))
+                except ValueError:
+                    pass
+            if got:
+                out.append(min(got, key=lambda c: abs((c - last).days)))
+    return out
+
+
+def stale_notes(data, day):
+    """[(event, [line])] for listed events not over yet whose note's latest day is behind `day` (fetch's, Taiwan): a note
+    is written once and never revisited, so 「12/8 中午全面開賣」 would stay on the card until the concert. The latest day
+    counts, so a start (「11/24 起」) never does while a later day in the note is still ahead; one of the event's own
+    show dates is not a deadline (「賀夫只在 1/7、1/10 兩場」). fetch puts the lines in 「已列入演出的異動」, which the
+    演出班 works through every morning (editorial/api-shifts/concerts.md)."""
+    out = []
+    for e in data.get("events") or []:
+        if not (isinstance(e, dict) and isinstance(e.get("id"), str) and isinstance(e.get("note"), str)):
+            continue
+        shows = e.get("shows") if isinstance(e.get("shows"), list) else []
+        dates = {s["date"] for s in shows if isinstance(s, dict) and is_day(s.get("date"))}
+        if not dates or max(dates) < day:
+            continue
+        got = note_days(e["note"], dt.date.fromisoformat(max(dates)))
+        if not got or max(got).isoformat() >= day or max(got).isoformat() in dates:
+            continue
+        last = max(got)
+        out.append((e, ["說明「%s」裡最晚的日子 %d/%d（%s）已經過了：開售票頁看現在的票況，改寫成現況（例如已開賣、已售完），"
+                        "或拿掉過期的那半句、其餘照留；改完的說明不要再留已過的日子。售票頁讀不到就只拿掉過期的那半句。"
+                        % (e["note"], last.month, last.day, last.isoformat())]))
+    return out
+
+
+def add_notes(changed, more):
+    """changed with more's lines added: an event already in it gets them after its own, the others come at the end."""
+    out = [(e, list(ns)) for e, ns in changed]
+    at = {e["id"]: ns for e, ns in out}
+    for e, ns in more:
+        if e["id"] in at:
+            at[e["id"]] += ns
+        else:
+            out.append((e, list(ns)))
+            at[e["id"]] = out[-1][1]
+    return out
 
 
 def check_data(data):
