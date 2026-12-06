@@ -3990,6 +3990,11 @@ html.room-in, html.room-in body { overflow-x: clip; } /* both: with the root's o
 .pl-name { position: absolute; left: 0; right: 0; bottom: 16px; z-index: 1; display: flex; flex-direction: column; align-items: center; pointer-events: none; will-change: opacity; transition: visibility 0s; }
 .pl-name:empty { display: none; }
 html.dock-on .pl-name { opacity: 0 !important; visibility: hidden; transition: visibility 0s .3s; }
+/* 房名只在門檻顯示（社長 12-06 在預覽站「房名位置」樣張挑丙；他的手機房名框在站圖 y 1332～1408，蓋住 07 的黃銅牌）：站種（suite.js ST[id].kind，
+   引擎寫在 .pl 的 data-kind）不是門檻 axis 就淡出藏起來，轉回門檻淡入。!important 蓋過引擎在名字上跑的淡入淡出；播放列那條照留。 */
+.pl:not([data-kind="axis"]) .pl-name { opacity: 0 !important; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
+.pl[data-kind="axis"] .pl-name { animation: pl-name-in .4s ease; }
+@keyframes pl-name-in { from { opacity: 0; } to { opacity: 1; } }
 .pl-name b { font: 600 19px/1 var(--serif); letter-spacing: .55em; margin-right: -.55em; color: #F2D896; white-space: nowrap;
   text-shadow: 0 1px 1px rgba(38, 20, 6, .85), 0 0 6px rgba(30, 16, 4, .7), 0 0 16px rgba(30, 16, 4, .45); }
 .pl-name i { display: flex; align-items: center; gap: 9px; margin: 7px -.3em 0 0; font: normal 600 12px/1 "Cormorant SC", var(--latin); letter-spacing: .3em; color: #EBCF8A; white-space: nowrap;

@@ -126,7 +126,7 @@ const emptyRooms = (d) => new Set(Object.entries(DRAWER).filter(([, k]) => d.dra
 export function enfiladeHtml(d) {
   EMPTY = emptyRooms(d);
   const mix = nowMix(), b = backOf(d.at);
-  return `<div class="pl" data-at="${d.at}" aria-label="收藏：宮殿穿堂">
+  return `<div class="pl" data-at="${d.at}" data-kind="${esc(P.ST[d.at]?.kind || "")}" aria-label="收藏：宮殿穿堂">
     <i class="pl-sky" aria-hidden="true"></i>
     <div class="pl-box">${stationHtml(d.at, d, mix)}</div>
     <div class="pl-hot">${hotspots(d.at, d)}</div>
@@ -805,6 +805,7 @@ function go(to, rushIn = false) {
   if (live.at === to) return false;
   const from = live.at, rush = rushIn || home || (from === PLAN_AT && axisOf(from) !== axisOf(to)), { segs, i0, i1 } = planOf(from, to, rush), me = live;
   live.at = to; live.root.dataset.at = to; live.busy = true; live.queued = null; live.queuedRush = false;
+  live.root.dataset.kind = P.ST[to]?.kind || ""; // 房名只在門檻顯示（社長 12-06 挑丙；style.css .pl[data-kind]）
   live.root.querySelector(".pl-hot").innerHTML = "";
   backLink(live.root.querySelector(".pl-back"), to);
   // drawn at once: 減少動態; or the browser's own swipe back (iOS, from the screen's edge) has slid the page in already (salon.js swiped)
