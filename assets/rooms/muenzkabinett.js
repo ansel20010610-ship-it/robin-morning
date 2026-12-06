@@ -51,21 +51,31 @@ function held(d) {
 }
 
 // ——— the boxes and the medals: pieces cut from the same camera, two pictures each (this hour's and the next, as the station's) ———
+// Each piece is a child of the overlay of its own, with its depth (data-d, metres: the anchor's, written into crops.js by the cut):
+// on a turn or a walk enfilade.js carries each child of the overlay by its own depth (layerOf), so a box goes with the box in the
+// picture, not with the glass in front of it. A year's medals go as one piece (their windows inside it): one depth, few layers.
 const pic = (L, k, y, kind, mix, style = "") => `<img src="${DIR + L.slots[mix[k]]}" data-y="${y}" data-c="${kind}" data-k="${k}" decoding="sync" alt="" style="${style}${k === "b" ? `opacity:${f(mix.t)}` : ""}">`;
+const dd = (L) => (Number(L?.d) > 0 ? ` data-d="${L.d}"` : "");
 function caseHtml(d, mix) {
   const { years, months } = held(d);
   let s = "";
   for (const y of years) { // a year's box (2026's is in the station's own picture)
     const L = BOXES[y]; if (!L) continue;
     const [x0, y0, x1, y1] = L.box;
-    s += `<div class="pl-muenzkabinett-box" style="left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px">${pic(L, "a", y, "box", mix)}${pic(L, "b", y, "box", mix)}</div>`;
+    s += `<div class="pl-muenzkabinett-box"${dd(L)} style="left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px">${pic(L, "a", y, "box", mix)}${pic(L, "b", y, "box", mix)}</div>`;
   }
-  for (const [y, mo] of months) { // each medal: the window of its hollow on that year's sheet of medals
-    const L = MEDALS[y], c = L?.cells[String(mo)]; if (!c) continue;
-    const [x0, y0, x1, y1] = c, [bx, by, bx1, by1] = L.box, off = `left:${bx - x0}px;top:${by - y0}px;width:${bx1 - bx}px;height:${by1 - by}px;`;
-    s += `<div class="pl-muenzkabinett-m" data-m="${y}-${mo}" style="left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px">${pic(L, "a", y, "med", mix, off)}${pic(L, "b", y, "med", mix, off)}</div>`;
+  for (const y of new Set(months.map(([y]) => y))) { // a year's medals: one piece the size of that year's sheet of medals
+    const L = MEDALS[y]; if (!L) continue;
+    const [bx, by, bx1, by1] = L.box;
+    let w = "";
+    for (const [yy, mo] of months) { // each medal: the window of its hollow on that year's sheet of medals
+      const c = yy === y && L.cells[String(mo)]; if (!c) continue;
+      const [x0, y0, x1, y1] = c, off = `left:${bx - x0}px;top:${by - y0}px;width:${bx1 - bx}px;height:${by1 - by}px;`;
+      w += `<div class="pl-muenzkabinett-m" data-m="${y}-${mo}" style="left:${x0 - bx}px;top:${y0 - by}px;width:${x1 - x0}px;height:${y1 - y0}px">${pic(L, "a", y, "med", mix, off)}${pic(L, "b", y, "med", mix, off)}</div>`;
+    }
+    if (w) s += `<div class="pl-muenzkabinett-mg"${dd(L)} style="left:${bx}px;top:${by}px;width:${bx1 - bx}px;height:${by1 - by}px">${w}</div>`;
   }
-  return s ? `<div class="pl-muenzkabinett-case">${s}</div>` : "";
+  return s;
 }
 const READY = new Map(); // pictures decoded ahead (on the way in), so they show with the station's from its first frame
 function preload(urls) {
@@ -95,18 +105,19 @@ function plateHtml(st, d, c) {
   const fit = (s, em, max) => Math.min(max, INNER / Math.max(1, [...s].length * em)); // em: a letter's advance, spacing included
   const body = n ? (() => { const t = `Medaillen · ${ROMAN(n)}`; return `<b style="font-size:${f(fit(t, 0.66, 34))}px">Medaillen<i> · </i>${esc(ROMAN(n))}</b>`; })()
     : (() => { const t = "還沒有紀念章"; return `<b class="pl-muenzkabinett-zh" style="font-size:${f(fit(t, 1.16, 40))}px">${t}</b>`; })();
-  return `<div class="pl-muenzkabinett-plate" style="--l:${l};transform:${c.quadMatrix(PW, PH, an.quad)}" aria-hidden="true">${body}</div>`;
+  return `<div class="pl-muenzkabinett-plate"${dd(an)} style="--l:${l};transform:${c.quadMatrix(PW, PH, an.quad)}" aria-hidden="true">${body}</div>`;
 }
 
 // ——— the dust sheet, for the one turn after the case was last seen empty: carried with the picture into the station, slid off on
 // arrival. Two pieces of the sheeted picture at this hour: the cloth, which slides down as it fades, and the bits round it where
 // the sheeted picture differs (the case's lamps are off under the sheet), which only fade ———
 const unveil = (d) => !empty(d) && store.get(K_EMPTY, 0) && !store.get(K_UNVEILED, 0);
+// Each its own child of the overlay with its own depth (the cloth hangs in front of the glass, the bits round it are on the brass).
 const pieceHtml = (L, cls, mix) => { const [x0, y0, x1, y1] = L.box;
-  return `<div class="pl-muenzkabinett-${cls}" style="left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px"><img src="${DIR + L.slots[mix.a]}" decoding="sync" alt=""><img src="${DIR + L.slots[mix.b]}" decoding="sync" style="opacity:${f(mix.t)}" alt=""></div>`; };
+  return `<div class="pl-muenzkabinett-${cls}"${dd(L)} style="left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px"><img src="${DIR + L.slots[mix.a]}" decoding="sync" alt=""><img src="${DIR + L.slots[mix.b]}" decoding="sync" style="opacity:${f(mix.t)}" alt=""></div>`; };
 function sheetsHtml(st, c) {
   if (!(st.variants || []).some((x) => x.when === "empty") || !SHEET.slots[c.mix.a] || !SHEET.slots[c.mix.b]) return "";
-  return `<div class="pl-muenzkabinett-drape">${pieceHtml(BARE, "bare", c.mix)}${pieceHtml(SHEET, "sheet", c.mix)}</div>`;
+  return pieceHtml(BARE, "bare", c.mix) + pieceHtml(SHEET, "sheet", c.mix);
 }
 
 export function overlay(id, d, c) {
@@ -162,19 +173,20 @@ export function wire(root, id, d, c) {
   const undo = () => { if (off) return; off = true; gone.forEach((g) => g()); };
   last = keep(undo);
   // the sheet carried in with the picture slides off, once, its pictures decoded first: the cloth down and away, round it a fade
-  const sh = root.querySelector(".pl-st .pl-muenzkabinett-drape");
-  if (sh) {
+  const cloth = root.querySelector(".pl-st .pl-muenzkabinett-sheet"), bare = root.querySelector(".pl-st .pl-muenzkabinett-bare");
+  const sh = [cloth, bare].filter(Boolean), drop = () => sh.forEach((e) => e.remove());
+  if (sh.length) {
     store.set(K_UNVEILED, 1);
-    if (calm()) sh.remove();
+    if (calm()) drop();
     else {
       const o = { duration: 2600, easing: "cubic-bezier(.45,0,.4,1)", fill: "forwards" };
-      Promise.all([...sh.querySelectorAll("img")].map((i) => (i.decode ? i.decode().catch(() => {}) : 0))).then(() => {
-        if (!sh.isConnected) return;
+      Promise.all(sh.flatMap((e) => [...e.querySelectorAll("img")]).map((i) => (i.decode ? i.decode().catch(() => {}) : 0))).then(() => {
+        if (!sh.every((e) => e.isConnected)) return;
         return Promise.all([
-          sh.querySelector(".pl-muenzkabinett-sheet")?.animate([{ transform: "translateY(0)", opacity: 1 }, { transform: "translateY(0)", opacity: 1, offset: 0.25 }, { transform: "translateY(26px)", opacity: 0 }], o).finished,
-          sh.querySelector(".pl-muenzkabinett-bare")?.animate([{ opacity: 1 }, { opacity: 1, offset: 0.25 }, { opacity: 0 }], o).finished,
+          cloth?.animate([{ transform: "translateY(0)", opacity: 1 }, { transform: "translateY(0)", opacity: 1, offset: 0.25 }, { transform: "translateY(26px)", opacity: 0 }], o).finished,
+          bare?.animate([{ opacity: 1 }, { opacity: 1, offset: 0.25 }, { opacity: 0 }], o).finished,
         ]);
-      }).catch(() => {}).then(() => sh.remove());
+      }).catch(() => {}).then(drop);
     }
   }
   // the tap: the case and the brass under it, one link
@@ -205,7 +217,7 @@ export function wire(root, id, d, c) {
     const [a, b] = ims(); const k = (im) => (String(im?.src || "").match(/\/([a-z]+)\.[0-9a-f]{8}\.webp/) || [])[1];
     const m = { a: k(a) || c.mix.a, b: k(b) || c.mix.b, t: Number(b?.style.opacity || 0) };
     const dec = new Map(); // one decode a picture (a year's medals all show pieces of one picture an hour)
-    for (const im of root.querySelectorAll(".pl-st .pl-muenzkabinett-case img")) {
+    for (const im of root.querySelectorAll(".pl-st .pl-muenzkabinett-box img, .pl-st .pl-muenzkabinett-mg img")) {
       const L = (im.dataset.c === "box" ? BOXES : MEDALS)[im.dataset.y], u = L && DIR + L.slots[m[im.dataset.k]];
       if (u && !im.src.endsWith(u)) { // decoded first, then swapped (no blank frame)
         if (!dec.has(u)) { const t = new Image(); t.src = u; dec.set(u, (t.decode ? t.decode() : Promise.resolve()).catch(() => {})); }
