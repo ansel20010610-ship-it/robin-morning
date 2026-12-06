@@ -30,6 +30,7 @@ import { printsHtml, wirePrints, resetPrints, toTop as printOnTop } from "./prin
 import { poemsHtml, wirePoems, toTop as letterOnTop } from "./poems.js";
 import { salonHtml, roomHtml, wireRoom, wallSilk } from "./museum.js";
 import { gamesHtml, wireGames, deskHtml } from "./games.js";
+import { frontOpening, fillOpening, openingPageHtml, wireOpening } from "./opening.js"; // 每日開局
 import { salonRoom, wireSalon, redrawBird, roomMove, arrive } from "./salon.js";
 
 const S = { cfg: null, index: null, articles: new Map() };
@@ -518,6 +519,13 @@ function viewMedals() {
   main.innerHTML = scenePage("Medaillen", "紀念章", "#/saved", `<div class="sc-scene sc-desk medals-scene"><i class="sc-lamp"></i>${medalsHtml(medals(), first, twNow().date)}</div>`);
   wireBack();
   document.title = `紀念章｜${S.cfg.title}`;
+}
+// 每日開局 (#/opening): the front page's card opens its three pages here — 走法, 想法, 陷阱 (opening.js).
+function viewOpening() {
+  main.innerHTML = scenePage("Eröffnung", "今日開局", "#/", `<div class="sc-scene sc-desk games-scene op-scene"><i class="sc-lamp"></i><div class="op-root">${openingPageHtml()}</div></div>`);
+  wireBack();
+  wireOpening(main.querySelector(".op-root"));
+  document.title = `今日開局｜${S.cfg.title}`;
 }
 // 遊戲桌 (#/games, a corner of 收藏; the owner's pick 2026-11-26): 明早開獎, 巴薩 and 西洋棋 (games.js).
 function viewGames() {
@@ -1145,6 +1153,7 @@ function viewFront(dateParam) {
     ${dateParam ? "" : wocheBox()}
     <div class="letters-slot" data-date="${esc(issue.date)}">${lettersBox(issue.date)}</div>
     ${dayBox(issue.date)}
+    ${dateParam ? "" : frontOpening()}
     ${dateParam ? "" : `<section class="gigs" id="gigs" aria-label="近期演出">${gigsSection()}</section>`}
     <footer class="colophon">
       <div class="ornament" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -1158,6 +1167,7 @@ function viewFront(dateParam) {
   wireDigest(issue);
   wireAdvent(main); // 降臨節月曆 (advent.js): 1–24 December, drawn above with the page, under 今日禱告
   fillReveal();
+  fillOpening(main); // 每日開局: only when no card is kept for this version (the first time, or the first front page after a deploy)
   fillWire();
   fillBoerse(main, S.cfg?.nest?.api); // 市場行情 under the wires (assets/boerse.js): drawn already, from the kept figures or empty; filled in place
   const wx = fillWeather(); // also on every redraw of the front page (refreshFront at 07:30, a visibility replay), which redraws the box
@@ -3300,6 +3310,7 @@ async function drawRoute(h, art, my) {
   else if (h.startsWith("#/records")) viewRecords();
   else if (h.startsWith("#/medals")) viewMedals();
   else if (h.startsWith("#/games")) viewGames();
+  else if (h.startsWith("#/opening")) viewOpening();
   else if (h.startsWith("#/prints")) viewPrints();
   else if (h.startsWith("#/poems")) viewPoems();
   else if ((m = h.match(/^#\/museum\/(\d{4}-\d{2}-\d{2})/))) viewMuseumWork(m[1]);

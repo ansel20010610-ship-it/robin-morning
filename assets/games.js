@@ -16,7 +16,7 @@ const OPEN = 9 * 60; // 09:00: a guess for a day is shut when that day's market 
 // 今日一課 turns its day at 07:30, with the morning paper (the owner 2026-12-05): before that it is still the day before — the next lesson, the 複習 and
 // 段考 due, and a sheet left open overnight all change then, not at midnight.
 const LESSON_TURN = 7 * 60 + 30;
-const lessonDay = () => { const n = twNow(); return n.minutes < LESSON_TURN ? iso(Date.parse(`${n.date}T00:00:00Z`) - DAY) : n.date; };
+export const lessonDay = () => { const n = twNow(); return n.minutes < LESSON_TURN ? iso(Date.parse(`${n.date}T00:00:00Z`) - DAY) : n.date; }; // 每日開局 (opening.js) turns with it too
 
 // ——— 明早開獎 ———
 // The closes seen so far, { date: change }, the last 40 market days: every read of market.json passes through here.
@@ -549,7 +549,7 @@ function fromFen(fen) {
   const P = { b, turn, castle: castle === "-" ? "" : castle, ep: ep && ep !== "-" ? uciSq(ep) : -1, half: 0 }; P.seen = [keyOf(P)];
   return P;
 }
-export const LESSON_ENGINE = { fromFen, legal, play, inCheck, uci, sqName, MOTIFS }; // for scripts/check_lessons.js and scripts/pick_puzzles.js
+export const LESSON_ENGINE = { fromFen, legal, play, inCheck, uci, sqName, MOTIFS, drawBoard }; // for scripts/check_lessons.js and scripts/pick_puzzles.js; drawBoard for 每日開局 (opening.js)
 // Open since the owner said 「上線」 (while closed, from 2026-11-28 15:3x 「明天做完再放第一課」, the tab said only 「明天開課」).
 // When it opens it starts from lesson 1 — what was done on the phone before that does not count: the record is kept under a new name (the old
 // rm.games.lesson is neither read nor removed; the owner 11-28: 開課從第 1 課重來).
