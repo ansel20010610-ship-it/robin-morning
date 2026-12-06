@@ -25,7 +25,7 @@ import { renderNest, renderNestSettings, renderNestAlbum, feedNest, syncNest, ne
 import { codaHtml, codaVoices, playCoda } from "./jupiter.js";
 import { shelf, shelved, shelve, markShown, shelfHtml, bookHtml, openBook, marksHtml } from "./shelf.js";
 import { crateHtml, wireCrate, deckHtml, fillPlate, playRecord, boxBusy, workName, spreadHtml, wireSpread, toFront } from "./records.js";
-import { medalMonths, medalsHtml } from "./medals.js";
+import { medalMonths, medalsHtml, wireMedals } from "./medals.js";
 import { printsHtml, wirePrints, resetPrints, toTop as printOnTop } from "./prints.js";
 import { poemsHtml, wirePoems, toTop as letterOnTop } from "./poems.js";
 import { salonHtml, roomHtml, wireRoom, wallSilk } from "./museum.js";
@@ -518,8 +518,10 @@ const medals = () => medalMonths(publishedIssues(), digestDone(), twNow().date);
 function viewMedals() {
   if (efStation(location.hash)) { drawEnfilade(efStation(location.hash)); document.title = `紀念章｜${S.cfg.title}`; return; } // 宮殿穿堂 (派工 07): #/medals is the coin room's case (muenzkabinett.case) once it is built; the page as it was is #/medals/box
   const first = publishedIssues().map((i) => i.date).sort()[0] || twNow().date;
-  main.innerHTML = scenePage("Medaillen", "紀念章", "#/saved", `<div class="sc-scene sc-desk medals-scene"><i class="sc-lamp"></i>${medalsHtml(medals(), first, twNow().date)}</div>`);
+  const earned = medals(), today = twNow().date; // 錢幣陳列室子畫面 (#/medals/box): the case seen close (medals.js), its own frame, not scenePage (its grain is a blend mode)
+  main.innerHTML = medalsHtml(earned, first, today);
   wireBack();
+  wireMedals(main.querySelector(".pl-muenzkabinett-mdb"), earned, first, today); // #/medals/box: years, a medal close, back (medals.js)
   document.title = `紀念章｜${S.cfg.title}`;
 }
 // 遊戲桌 (#/games, a corner of 收藏; the owner's pick 2026-11-26): 明早開獎, 巴薩 and 西洋棋 (games.js).
