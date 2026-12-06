@@ -1,0 +1,473 @@
+{
+ "column": "canon",
+ "date": "2026-12-07",
+ "title": "它不是第一齣歌劇，卻是最老還在演的一齣",
+ "dek": "1607 年，曼托瓦公爵府一個房間，演給一小群貴族看的戲。比它早的歌劇沒人演了，它憑什麼演到今天？",
+ "brief": "蒙台威爾第的《奧菲歐》1607 年在義大利曼托瓦首演，比它早的歌劇還有幾齣，它卻是最早一齣到今天還常常上演的。它第一次把當時音樂的全部本事拿來演戲，主角的歡喜、悲痛和哀求，都是音樂直接演出來的。總譜兩年後印成書，記下很多演出細節，後人才有辦法照著把它演回來。",
+ "topic_key": "canon:orfeo",
+ "updated_at": "2026-12-07T03:02:00+08:00",
+ "form": "walk",
+ "voice": "critic",
+ "spoiler": "本文談到《奧菲歐》第四幕與結局。",
+ "disclaimer": null,
+ "hero": {
+  "type": "figure",
+  "id": "hero",
+  "kind": "artwork",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Bernardo_Strozzi_-_Claudio_Monteverdi_%28c.1630%29.jpg/1280px-Bernardo_Strozzi_-_Claudio_Monteverdi_%28c.1630%29.jpg",
+  "width": 1280,
+  "height": 1600,
+  "alt": "油畫半身像：一個深色頭髮、留著長長灰白鬍子的男人，穿黑袍、白色翻領，身體側向右邊，轉頭看著畫外；兩手按在一本攤開、印著音符的書上，背景是暗褐色。",
+  "caption": "史特羅齊畫的蒙台威爾第，約 1630 年，那時他已經寫完《奧菲歐》二十多年。Commons 的說明指出，畫中人被認定是蒙台威爾第，是拿來和他唯一確定的肖像（1644 年悼念詩集的扉頁版畫）比對的結果。",
+  "credit": "貝爾納多．史特羅齊（Bernardo Strozzi），油彩、畫布，84 × 70.5 公分，因斯布魯克蒂羅爾邦立博物館（Tiroler Landesmuseum Ferdinandeum）藏，館藏號 Gem 503；經 Wikimedia Commons",
+  "license": "Public domain",
+  "license_url": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Bernardo_Strozzi_-_Claudio_Monteverdi_(c.1630).jpg",
+  "made": "約 1630 年"
+ },
+ "body": [
+  {
+   "type": "p",
+   "text": "社長，先講答案。比《奧菲歐》早的歌劇還有幾齣，今天幾乎沒人演；它是**最早一齣到現在還常常上演的歌劇**。它留得下來，是因為作曲家第一次把當時音樂所有的本事都拿來演戲，主角的歡喜、悲痛、哀求，都是音樂直接演給你聽的。另一個理由很實際：總譜 1609 年就印成書，記下很多演出細節，後人才能照著演回來。"
+  },
+  {
+   "type": "p",
+   "text": "**蒙台威爾第**是義大利作曲家，1567 年生，1643 年過世。寫這齣戲時，他在義大利北部曼托瓦的貢扎加公爵家當音樂總監。歌劇就是從頭唱到尾的戲，配上樂隊和舞台。《奧菲歐》講希臘神話：歌手奧菲歐的新娘尤麗狄絲被蛇咬死，他下到冥界，想把她帶回人間。1607 年 2 月 24 日，它在公爵府的一個房間首演，台下只有一小群貴族。"
+  },
+  {
+   "type": "p",
+   "text": "今天講它，是因為 1925 年 12 月 7 日，牛津大學歌劇社在英國第一次把它搬上舞台。當時的樂評 Hussey 說，這是近年最重要的大事之一。"
+  },
+  {
+   "type": "facts",
+   "title": "作品資料",
+   "items": [
+    [
+     "作品",
+     "《奧菲歐》（L'Orfeo），又稱 La favola d'Orfeo；1609 年總譜扉頁標為 favola in musica（音樂寓言劇）"
+    ],
+    [
+     "作曲",
+     "蒙台威爾第（Claudio Monteverdi，1567–1643），當時是曼托瓦貢扎加公爵宮廷的音樂總監"
+    ],
+    [
+     "劇本",
+     "斯特里吉奧（Alessandro Striggio，約 1573–1630），貢扎加宮廷的律師、外交官，也是魯特琴手"
+    ],
+    [
+     "首演",
+     "1607 年 2 月 24 日，曼托瓦公爵府裡的一個房間，狂歡節期間；王儲法蘭切斯科．貢扎加主辦"
+    ],
+    [
+     "出版",
+     "劇本 1607 年在曼托瓦印行；總譜 1609 年由威尼斯的 Ricciardo Amadino 出版，1615 年再版"
+    ],
+    [
+     "結構",
+     "開場號角曲、序幕、五幕；當時大概中間不停，一口氣演完"
+    ],
+    [
+     "地點",
+     "第一、二、五幕在色雷斯的原野，第三、四幕在冥界"
+    ]
+   ]
+  },
+  {
+   "type": "h",
+   "text": "佛羅倫斯人先起的頭"
+  },
+  {
+   "type": "p",
+   "text": "歌劇不是蒙台威爾第發明的。十六世紀末，佛羅倫斯的音樂家發明了一種像說話的唱法，叫宣敘調。現存最早的歌劇是佩里的《尤麗狄絲》，1600 年為法王亨利四世的婚禮演出，曼托瓦公爵就坐在台下。Vitali 在威尼斯鳳凰劇院的節目冊裡說，1600 到 1605 年那幾部幾乎是一長串宣敘調，只能算彩排。講到 1607 年，他用的詞是「大爆炸」。"
+  },
+  {
+   "type": "h",
+   "text": "每個角色都用唱的"
+  },
+  {
+   "type": "p",
+   "text": "首演前一天，宮廷官員馬尼奧寫信預告，說這場戲應該會很不尋常。他給的理由是："
+  },
+  {
+   "type": "quote",
+   "text": "因為所有角色都要用唱的來說話。",
+   "original": "posciaché tutti li interlocutori parleranno musicalmente",
+   "cite": "貢扎加宮廷官員馬尼奧（Carlo Magno）1607 年 2 月 23 日的信，預告隔晚的演出；義大利文片段據威尼斯鳳凰劇院 2017 年節目冊 Ellen Rosand 一文，寫信人與日期據英文維基百科；本文自譯"
+  },
+  {
+   "type": "p",
+   "text": "同一本節目冊裡，Ellen Rosand 點出一個難處：早期歌劇的角色一開口就唱，總得有個理由。奧菲歐本來就是神話裡的歌手，讓他用唱的說話，不但說得通，還非這樣不可。"
+  },
+  {
+   "type": "figure",
+   "id": "f1",
+   "kind": "illustration",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Mantova_Palazzo_Ducale_Refettorio_o_Galleria_dei_Fiumi.jpg/1280px-Mantova_Palazzo_Ducale_Refettorio_o_Galleria_dei_Fiumi.jpg",
+   "width": 1280,
+   "height": 1026,
+   "alt": "黑白木刻版畫：一間長長的拱頂大廳，天花板畫滿雲和花紋，垂著幾盞水晶吊燈；右側牆面是大幅壁畫，靠牆擺著一排小凳，盡頭有一座裝飾華麗的門。",
+   "caption": "曼托瓦公爵府的「河流廳」（Galleria dei Fiumi），畫的是這間廳 1899 年的樣子。首演在哪個房間沒有定論；劇場史學者 Ringer 認為可能是這一間，因為它的大小放得下舞台、樂隊和少數觀眾。",
+   "credit": "朱塞佩．巴爾貝里斯（Giuseppe Barberis）木刻，刊於 Gustavo Strafforello《La patria, geografia dell'Italia：Cremona 與 Mantova 省》（都靈，1899）；經 Wikimedia Commons",
+   "license": "Public domain",
+   "license_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Mantova_Palazzo_Ducale_Refettorio_o_Galleria_dei_Fiumi.jpg",
+   "made": "1899 年"
+  },
+  {
+   "type": "h",
+   "text": "從號角開始走一遍"
+  },
+  {
+   "type": "table",
+   "title": "前半段：從號角到冥河",
+   "head": [
+    "段落",
+    "地點",
+    "發生什麼",
+    "聽什麼"
+   ],
+   "rows": [
+    [
+     "觸技曲（Toccata）",
+     "幕還沒開",
+     "開場的號角曲，奏完再重複",
+     "以小號為主、像軍號；曼托瓦宮廷演出開場的慣例信號，也是向公爵致敬"
+    ],
+    [
+     "序幕",
+     "—",
+     "「音樂」這個角色（La Musica）出場，唱五段詩，介紹奧菲歐，最後請觀眾安靜",
+     "一段弦樂的利都奈羅（反覆出現的器樂段）夾在每段之間，唱完再完整奏一次"
+    ],
+    [
+     "第一幕",
+     "色雷斯的原野",
+     "奧菲歐和尤麗狄絲成婚的日子，仙女與牧羊人合唱",
+     "兩首合唱以相反的順序，排在情歌〈Rosa del ciel〉（天上的玫瑰）前後"
+    ],
+    [
+     "第二幕",
+     "色雷斯的原野",
+     "奧菲歐正唱著歡樂的歌，信使闖進來：尤麗狄絲採花時被蛇咬死；奧菲歐決定下冥界",
+     "信使開口那句〈Ahi caso acerbo〉（啊，殘酷的事）用刺耳的不和諧音；奧菲歐回〈Tu se' morta〉（你死了）；幕尾小提琴、管風琴、大鍵琴停下，換長號、短號、簧風琴接手"
+    ],
+    [
+     "第三幕",
+     "冥界",
+     "希望女神帶他到冥界門口，門上刻著但丁《神曲》的句子；擺渡人卡隆不肯載他；卡隆睡著，奧菲歐自己划船過河",
+     "〈Possente spirto〉（強大的神靈）：六段詩，前四段在同一條低音上變奏，段與段之間依次換小提琴、短號、雙排豎琴"
+    ]
+   ],
+   "caption": "依英文維基百科、鳳凰劇院 2017 年節目冊（Rosand 文與劇本導讀）整理。"
+  },
+  {
+   "type": "p",
+   "text": "序幕那段弦樂後面還會回來：第二幕末奧菲歐動身下冥界時一次，第五幕開頭又一次。Rosand 說，這是「音樂」在他最需要的時候陪著他。一段旋律固定帶著一個意思，就叫主導動機；這段弦樂被認為是歌劇最早的例子之一。"
+  },
+  {
+   "type": "p",
+   "text": "要找音樂在演戲的證據，看第二幕。奧菲歐正唱著婚禮的快樂歌，信使闖進來，第一句「啊，殘酷的事」就是刺耳的不和諧音。前一刻是歌，下一刻像有人在說話，Rosand 認為這可能是全劇最有力的一幕。奧菲歐接著唱：你死了，我的命，我卻還在呼吸？NPR 把這首叫做全劇的「暢銷單曲」。"
+  },
+  {
+   "type": "figure",
+   "id": "f2",
+   "kind": "document",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Orfeo_libretto_instruments_characters.jpg",
+   "width": 437,
+   "height": 600,
+   "alt": "印刷書頁，上下各一條花飾。左欄標題 PERSONAGGI，列出十一行角色；右欄標題 STROMENTI，列出十三行樂器。",
+   "caption": "1609 年總譜開頭的兩張清單：左邊是角色，右邊是樂器。右欄從兩架大鍵琴、十把提琴類樂器、四支長號、一架簧風琴，列到一支小號加三支加了弱音器的號。左欄的角色表裡沒有第二幕的信使。",
+   "credit": "蒙台威爾第《L'Orfeo》總譜（威尼斯：Ricciardo Amadino，1609）；掃描取自 Icking Music Archive，經 Wikimedia Commons",
+   "license": "Public domain",
+   "license_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Orfeo_libretto_instruments_characters.jpg",
+   "made": "1609 年"
+  },
+  {
+   "type": "p",
+   "text": "第三幕是我最想讓你聽的一段。擺渡人卡隆不肯載他過河，奧菲歐就唱**〈Possente spirto〉**求情。這首有六段，前四段在同一條低音上變奏，花腔一段比一段多，到最後字幾乎被音樂淹沒。Rosand 說，炫技沒打動卡隆；等奧菲歐收起花腔，像說話那樣直接對他開口，才成功。蒙台威爾第另外留了一個樸素版，歌手可以拿它自己編花腔。"
+  },
+  {
+   "type": "spoiler",
+   "text": "以下談到《奧菲歐》第四幕與兩種結局。"
+  },
+  {
+   "type": "table",
+   "title": "後半段：回頭之後",
+   "head": [
+    "段落",
+    "地點",
+    "發生什麼",
+    "聽什麼"
+   ],
+   "rows": [
+    [
+     "第四幕",
+     "冥界",
+     "冥后普洛塞庇娜替他求情，冥王普魯托答應放人，條件是一路不准回頭；奧菲歐走到半路起了疑心，被台後的聲響一驚，回頭，尤麗狄絲消失",
+     "普洛塞庇娜的歌聲帶來暖意；他一回頭，第三幕開頭那段冷冷的器樂曲（sinfonia）又響起"
+    ],
+    [
+     "第五幕（1609 年總譜）",
+     "色雷斯的原野",
+     "奧菲歐獨自哀嘆，台後的回聲重複他的句尾；阿波羅從雲中降下，帶他升天",
+     "序幕的利都奈羅最後一次回來；全劇以一段摩爾舞（moresca）收尾"
+    ],
+    [
+     "第五幕（1607 年劇本）",
+     "色雷斯的原野",
+     "打斷奧菲歐的不是阿波羅，是一群酒神女信徒，她們揚言要他付出代價，然後唱歌跳舞讚美酒神",
+     "總譜沒有印這個版本；1981 年 Siegfried Heinrich 的錄音借蒙台威爾第 1616 年的芭蕾《Tirsi e Clori》的音樂重建這一場"
+    ]
+   ],
+   "caption": "依英文維基百科與鳳凰劇院 2017 年節目冊整理。首演用的是哪一個結尾，學者看法不一。"
+  },
+  {
+   "type": "p",
+   "text": "第五幕有兩個版本：1609 年的總譜是阿波羅，1607 年印的劇本是一群酒神女信徒。首演唱哪一個，學者看法不一；Pirrotta 認為阿波羅本來就在計畫裡，是首演的小房間放不下讓他降下的機關，才換掉。"
+  },
+  {
+   "type": "figure",
+   "id": "f3",
+   "kind": "document",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Monteverdi_%27Orfeo%27_1607_libretto_title_page_%E2%80%93_Google_Books_e1rYOUTKJoYC.jpg/1280px-Monteverdi_%27Orfeo%27_1607_libretto_title_page_%E2%80%93_Google_Books_e1rYOUTKJoYC.jpg",
+   "width": 1280,
+   "height": 2107,
+   "alt": "泛黃的印刷扉頁，上方是大寫書名 LA FAVOLA D'ORFEO，中間是一枚戴冠的盾形紋章，左右各有雙頭鷹，下方印著 In Mantova, per Francesco Osanna, 1607，右下角有一枚圓形藏書章。",
+   "caption": "1607 年在曼托瓦印行的劇本扉頁，寫著「1607 年狂歡節以音樂演出，於曼托瓦的 Invaghiti 學會」。這本劇本的結尾是酒神女信徒，不是兩年後總譜裡的阿波羅。",
+   "credit": "斯特里吉奧《La favola d'Orfeo》劇本（曼托瓦：Francesco Osanna，1607）；掃描取自 Google Books，經 Wikimedia Commons",
+   "license": "Public domain",
+   "license_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Monteverdi_%27Orfeo%27_1607_libretto_title_page_%E2%80%93_Google_Books_e1rYOUTKJoYC.jpg",
+   "made": "1607 年"
+  },
+  {
+   "type": "quote",
+   "text": "在太陽裡，在星星裡，你會看見她美麗的容顏。",
+   "original": "Nel sole e ne le stelle\nveggherai le sue sembianze belle.",
+   "cite": "第五幕，阿波羅對奧菲歐唱；1609 年總譜的結尾。原文據威尼斯鳳凰劇院 2017 年節目冊劇本導讀，本文自譯"
+  },
+  {
+   "type": "h",
+   "text": "印成書的那本總譜"
+  },
+  {
+   "type": "p",
+   "text": "當時的總譜習慣只列樂器，不規定每段怎麼用，留給演奏者即興。這本總譜還是留了叮嚀：盡量簡單、準確地演，裝飾不要過頭，否則只剩一片混亂。Rosand 說，靠它記下的演出細節，我們才知道當年有八個角色、三組合唱。"
+  },
+  {
+   "type": "figure",
+   "id": "f4",
+   "kind": "document",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Orfeo_libretto_d%C3%A9dicace.jpg",
+   "width": 448,
+   "height": 600,
+   "alt": "印刷書頁，頂端一條花飾，標題是 SERENISSIMO SIGNORE MIO SIGNORE ET PATRONE COLENDISSIMO，下面一段內文以大寫花體字母 L 開頭，末尾署名 Claudio Monteuerdi。",
+   "caption": "1609 年總譜的獻詞，寫給王儲法蘭切斯科．貢扎加，落款 1609 年 8 月 22 日於曼托瓦。蒙台威爾第在這裡寫下，這部戲曾在狹小的舞台上演出，現在要登上「宇宙的大劇場」。",
+   "credit": "蒙台威爾第《L'Orfeo》總譜（威尼斯：Ricciardo Amadino，1609）；掃描取自 Icking Music Archive，經 Wikimedia Commons",
+   "license": "Public domain",
+   "license_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Orfeo_libretto_d%C3%A9dicace.jpg",
+   "made": "1609 年"
+  },
+  {
+   "type": "quote",
+   "text": "《奧菲歐》這部戲，曾在殿下的庇護下，於 Invaghiti 學會狹小的舞台上以音樂演出；如今它要登上宇宙的大劇場，讓所有人看見……我盼望，靠著殿下，它能和人類一代代一樣長久。",
+   "original": "La fauola d'Orfeo che già nell'Academia de gl'Inuaghiti sotto gl'auspitij di V. A. fù sopra angusta Scena musicalmente rappresentata, douendo hora comparire nel gran Teatro dell'vniuerso à far mostra di sè à tutti gl'huomini … la quale posso sperare, mercè dell'Altezza Vostra che sia per esser durabile al pari dell'humana generatione.",
+   "cite": "蒙台威爾第，1609 年總譜獻詞（1609 年 8 月 22 日，曼托瓦）；原文依總譜書頁掃描辨讀，保留原拼字，中間刪節以「…」標出；本文自譯"
+  },
+  {
+   "type": "h",
+   "text": "冷落了兩百多年"
+  },
+  {
+   "type": "p",
+   "text": "1637 年後威尼斯歌劇興起，蒙台威爾第挑來重演的是他的第二部歌劇《阿里安娜》。Vitali 推測是製作成本太高，它一直沒進公眾歌劇院的常備戲碼。蒙台威爾第死後，它幾乎被遺忘。1904 年作曲家丹第演出刪節版，是約兩個半世紀來第一次公開演出。"
+  },
+  {
+   "type": "timeline",
+   "title": "從曼托瓦的小房間到全世界的劇院",
+   "items": [
+    {
+     "when": "1600.10.6",
+     "label": "佩里《尤麗狄絲》在佛羅倫斯首演",
+     "note": "為法王亨利四世與瑪麗．德．麥地奇的婚禮而演；曼托瓦公爵文森佐在場。這是現存最早的歌劇"
+    },
+    {
+     "when": "1607.2.24",
+     "label": "《奧菲歐》在曼托瓦公爵府首演",
+     "note": "狂歡節期間，王儲法蘭切斯科主辦"
+    },
+    {
+     "when": "1607.3.1",
+     "label": "公爵下令再演一場",
+     "note": "原本還計畫為薩伏依公爵來訪加演，訪問取消，演出也取消"
+    },
+    {
+     "when": "1609 年",
+     "label": "總譜在威尼斯出版",
+     "note": "Ricciardo Amadino 印行，獻給法蘭切斯科；1615 年再版"
+    },
+    {
+     "when": "1643 年",
+     "label": "蒙台威爾第去世",
+     "note": "之後這部戲長年沒人演，幾乎被遺忘"
+    },
+    {
+     "when": "1881 年",
+     "label": "Eitner 在柏林出版刪節的研究用總譜",
+     "note": "供研究，不是為演出"
+    },
+    {
+     "when": "1904.2.25",
+     "label": "丹第在巴黎 Schola Cantorum 音樂會演出",
+     "note": "法文、刪節版；約兩個半世紀以來第一次公開演出"
+    },
+    {
+     "when": "1911.5.2",
+     "label": "巴黎 Théâtre Réjane 舞台演出",
+     "note": "維基百科稱為第一次現代舞台演出；鳳凰劇院節目冊則把這個「第一」歸給 1910 年 4 月 6 日的威尼斯"
+    },
+    {
+     "when": "1954 年",
+     "label": "辛德密特的復原版在維也納音樂節上演並錄音",
+     "note": "深深影響了年輕的哈農庫特"
+    },
+    {
+     "when": "1969 年",
+     "label": "哈農庫特與維也納古樂合奏團的錄音",
+     "note": "用古樂器，被稱讚讓這部戲聽起來接近作曲家的想像"
+    },
+    {
+     "when": "2007 年",
+     "label": "首演四百週年",
+     "note": "世界各地都有演出慶祝"
+    }
+   ],
+   "caption": "依英文維基百科、EBSCO Research Starters 與鳳凰劇院 2017 年節目冊整理。首演日期另有 2 月 27 日一說（EBSCO），這裡依兩封 2 月 23 日的信寫 24 日。"
+  },
+  {
+   "type": "h",
+   "text": "反對的人有個好理由"
+  },
+  {
+   "type": "p",
+   "text": "替反對的一方講一次。指揮哈農庫特說過，這些元素沒有一樣是蒙台威爾第發明的；學者 Donington 也說，總譜裡每個元素都有前例。那它憑什麼算祖師？"
+  },
+  {
+   "type": "p",
+   "text": "我還是站在開頭那個答案這邊，理由一樣是哈農庫特給的：蒙台威爾第把新的、舊的所有可能混成一個整體，這個整體確實是新的。英文維基百科也說，它重要在於第一次把當時音樂的全部資源用在剛出生的歌劇上。NPR 更說，它可以算是後來所有歌劇的源頭。"
+  },
+  {
+   "type": "p",
+   "text": "要聽，就從哈農庫特 1969 年那套古樂器錄音開始。先聽第二幕信使進門，再聽第三幕奧菲歐求卡隆。"
+  },
+  {
+   "type": "music",
+   "composer": "蒙台威爾第（Claudio Monteverdi）",
+   "work": "《奧菲歐》，音樂寓言劇，序幕與五幕",
+   "work_original": "L'Orfeo, favola in musica, SV 318",
+   "composed": "1607",
+   "performers": "哈農庫特 指揮 維也納古樂合奏團（Concentus Musicus Wien）",
+   "recording": "Teldec，1969 年",
+   "duration": "約兩小時",
+   "movements": [
+    "Toccata",
+    "Prologo",
+    "Atto primo",
+    "Atto secondo",
+    "Atto terzo",
+    "Atto quarto",
+    "Atto quinto"
+   ],
+   "spotify": {
+    "album": "",
+    "tracks": [],
+    "query": "Monteverdi L'Orfeo Harnoncourt Concentus Musicus Wien",
+    "artist_hint": "Harnoncourt",
+    "track_filter": [
+     "L'Orfeo"
+    ]
+   }
+  }
+ ],
+ "sources": [
+  {
+   "title": "L'Orfeo",
+   "publisher": "維基百科（英文版）",
+   "date": "2026-12-06（讀取日）",
+   "url": "https://en.wikipedia.org/wiki/L%27Orfeo",
+   "note": "讀了導言、歷史背景、劇本、作曲、配器、角色、劇情、原劇本結尾、首演與早期演出、二十世紀復演、音樂、錄音史、版本各節；條目轉引 Fenlon、Ringer、Pirrotta、Carter、Harnoncourt、Donington、Redlich、Whenham、Glover，正文引用時寫明是誰的看法"
+  },
+  {
+   "title": "The Root Of All Opera: Monteverdi's 'Orfeo'",
+   "publisher": "NPR（World of Opera）",
+   "date": "2010-01-08",
+   "url": "https://www.npr.org/2010/01/08/122328598/the-root-of-all-opera-monteverdi-s-orfeo",
+   "note": "未署名；「first opera that both survived the centuries and stuck in the repertory」「arguably the single work from which all other operas are descended」；斯卡拉劇院 Alessandrini 指揮的製作"
+  },
+  {
+   "title": "First Performance of Monteverdi's La Favola d'Orfeo",
+   "publisher": "EBSCO Research Starters（Luminita Florea 撰）",
+   "date": "2022-09-01",
+   "url": "https://ebsco.com/research-starters/history/first-performance-monteverdis-la-favola-dorfeo",
+   "note": "1597–1600 的早期歌劇、佛羅倫斯同好會、《尤麗狄絲》首演、首演歌手、3 月 1 日再演、1637 年威尼斯 San Cassiano 公眾劇院；首演日期寫 2 月 27 日、並說是為王儲婚禮而作，與其他來源不同"
+  },
+  {
+   "title": "Monteverdi 450（Stagione Lirica e Balletto 2016-2017 節目冊）",
+   "publisher": "Fondazione Teatro La Fenice（veneziamusica e dintorni）",
+   "date": "2017-06",
+   "url": "https://www.teatrolafenice.it/wp-content/uploads/2019/03/MONTEVERDI-450.pdf",
+   "note": "Ellen Rosand〈The Power of Monteverdi's Music〉英義兩版（宮廷官員「posciaché tutti li interlocutori parleranno musicalmente」、總譜記錄演出細節、Possente spirto 的六段與樂器、信使的不和諧音）；Carlo Vitali〈L'Orfeo in brief〉（出生證明、1910 年威尼斯舞台演出）；未署名〈Leggendo il libretto〉（斯特里吉奧生卒、但丁引句、阿波羅唱詞、兩種結尾的推測）"
+  },
+  {
+   "title": "File:Orfeo libretto dédicace.jpg（蒙台威爾第 1609 年總譜獻詞頁）",
+   "publisher": "Wikimedia Commons",
+   "date": "1609",
+   "url": "https://commons.wikimedia.org/wiki/File:Orfeo_libretto_d%C3%A9dicace.jpg",
+   "note": "一手：獻詞全文依掃描辨讀（angusta Scena、gran Teatro dell'vniuerso、durabile al pari dell'humana generatione、In Mantoua li 22. d'Agosto 1609）"
+  },
+  {
+   "title": "File:Orfeo libretto instruments characters.jpg（1609 年總譜角色與樂器表）",
+   "publisher": "Wikimedia Commons",
+   "date": "1609",
+   "url": "https://commons.wikimedia.org/wiki/File:Orfeo_libretto_instruments_characters.jpg",
+   "note": "一手：角色 11 行（無信使）、樂器 13 行，依掃描辨讀"
+  },
+  {
+   "title": "File:Monteverdi 'Orfeo' 1607 libretto title page – Google Books e1rYOUTKJoYC.jpg",
+   "publisher": "Wikimedia Commons（掃描自 Google Books）",
+   "date": "1607",
+   "url": "https://commons.wikimedia.org/wiki/File:Monteverdi_%27Orfeo%27_1607_libretto_title_page_%E2%80%93_Google_Books_e1rYOUTKJoYC.jpg",
+   "note": "一手：扉頁文字「Rappresentata in musica il Carnevale dell'anno MDCVII nell'Accademia de gl'Invaghiti di Mantova」、Francesco Osanna 印行"
+  },
+  {
+   "title": "File:Frontispiece of L'Orfeo.jpg（1609 年總譜扉頁）",
+   "publisher": "Wikimedia Commons",
+   "date": "1609",
+   "url": "https://commons.wikimedia.org/wiki/File:Frontispiece_of_L%27Orfeo.jpg",
+   "note": "一手：「L'Orfeo favola in musica … rappresentata in Mantova l'anno 1607 & novamente data in luce」、獻給 Francesco Gonzaga、In Venetia appresso Ricciardo Amadino MDCIX；僅作核對，不放圖"
+  },
+  {
+   "title": "File:Bernardo Strozzi - Claudio Monteverdi (c.1630).jpg",
+   "publisher": "Wikimedia Commons",
+   "date": "",
+   "url": "https://commons.wikimedia.org/wiki/File:Bernardo_Strozzi_-_Claudio_Monteverdi_(c.1630).jpg",
+   "note": "頭圖資料：油彩畫布、84 × 70.5 公分、蒂羅爾邦立博物館 Gem 503、1888 年遺贈；認定依據 Askew 1978（Burlington Magazine）；鳳凰劇院節目冊也以此畫為蒙台威爾第像"
+  },
+  {
+   "title": "File:Mantova Palazzo Ducale Refettorio o Galleria dei Fiumi.jpg",
+   "publisher": "Wikimedia Commons",
+   "date": "1899",
+   "url": "https://commons.wikimedia.org/wiki/File:Mantova_Palazzo_Ducale_Refettorio_o_Galleria_dei_Fiumi.jpg",
+   "note": "Giuseppe Barberis 木刻，出自 Strafforello《La patria》1899"
+  },
+  {
+   "title": "Orpheus in the Underworld",
+   "publisher": "維基百科（英文版）",
+   "date": "2026-12-06（讀取日）",
+   "url": "https://en.wikipedia.org/wiki/Orpheus_in_the_Underworld",
+   "note": "導言：奧芬巴哈 1858 年 10 月 21 日首演、諷刺葛路克《奧菲歐與尤麗狄絲》、〈地獄嘉洛普〉成為康康舞曲"
+  }
+ ]
+}
