@@ -1,4 +1,15 @@
 {
+  "1": {
+    "finished_at": "2026-12-07T00:59:10+08:00",
+    "missing": [
+      "football",
+      "news",
+      "artwork",
+      "canon",
+      "concept"
+    ],
+    "note": "精簡：music；devotion 羅馬書 5:1–5；perio 先發班已完成"
+  },
   "column": {
     "finished_at": "2026-12-06T22:47:19+08:00",
     "missing": [
