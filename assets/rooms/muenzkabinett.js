@@ -173,14 +173,14 @@ function stampPic(url) {
 }
 const N_FRAMES = 18; // the open spread's frames (3 × 3 a page)
 function warmStamps(d) { if (typeof Image !== "undefined") for (const x of drawn(d, N_FRAMES)) x.urls.forEach(stampPic); }
-// the light on a stamp: its frame's paper in the picture at this hour against the stamp's own paper, one colour laid over it
-// (a rough first go: one layer, never two stacked)
+// the light on a stamp: its frame's paper in the picture at this hour against the stamp's own paper — a dark tone of the paper's
+// colour in the picture laid over it, as much as brings the stamp's paper down to the frame's (a rough first go: one layer, never
+// two stacked; none where the frame's paper is the lighter)
 function shade(an, mix) {
   const L = an?.light; if (!L || !L[mix.a] || !L[mix.b]) return null;
-  const T = [0, 1, 2].map((i) => L[mix.a][i] * (1 - mix.t) + L[mix.b][i] * mix.t);
-  const lum = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2], a = Math.min(0.85, Math.max(0, 1 - lum(T) / lum(PAPER)));
-  if (a < 0.01) return null;
-  return { a, c: [0, 1, 2].map((i) => Math.round(Math.min(255, Math.max(0, (T[i] - (1 - a) * PAPER[i]) / a)))) };
+  const T = [0, 1, 2].map((i) => L[mix.a][i] * (1 - mix.t) + L[mix.b][i] * mix.t), C = T.map((v) => Math.round(v * 0.35));
+  const lum = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2], a = Math.min(0.85, Math.max(0, (lum(PAPER) - lum(T)) / Math.max(1, lum(PAPER) - lum(C))));
+  return a < 0.01 ? null : { a, c: C };
 }
 const shadeCss = (sh) => (sh ? `background:rgb(${sh.c.join(" ")});opacity:${f(sh.a)}` : "opacity:0");
 // the light laid inside the stamp's perforation (its .sp, which the stamp's mask cuts): just before the .sp closes
