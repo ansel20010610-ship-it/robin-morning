@@ -8,7 +8,7 @@
   "dek": "他寫過只有兩個音、要「持續很久」的曲子，也寫過整首只有一句話的曲子：畫一條直線，然後跟著它走。",
   "brief": "美國作曲家拉・蒙特・楊（La Monte Young）12 月 4 日週五晚上在紐約家中過世，享年 91 歲，他和妻子創辦的 MELA 基金會說死因是自然原因。他被視為最早的美國極簡主義作曲家之一，也是 drone（長時間不變的持續低音）音樂的先驅。他留下的東西今天還找得到：紐約的 Dream House、一套超過五小時的鋼琴錄音，還有一本可以免費下載的 1963 年作品集。",
   "topic_key": "obituary:young-2026",
-  "updated_at": "2026-12-07T05:31:11+08:00",
+  "updated_at": "2026-12-07T05:38:30+08:00",
   "spoiler": null,
   "disclaimer": null,
   "hero": {
@@ -17,7 +17,7 @@
     "src": "https://upload.wikimedia.org/wikipedia/commons/4/4e/The_Sundara_All_Star_Band.jpg",
     "width": 600,
     "height": 397,
-    "alt": "一個牆面打著洋紅色光的房間：牆上有兩團紫色的光斑，前方地板上坐著六個人，有人抱著吉他、有人拿著麥克風，右前方的人身前放著一面小鼓。",
+    "alt": "一個牆面打著洋紅色光的房間：牆上有兩團紫色的光斑，前方坐著六個人，有人抱著吉他、有人拿著麥克風，右前方的人身前放著一面小鼓。",
     "caption": "不是 La Monte Young 本人（Commons 沒有他的授權照片）：這是 2017 年 The Sundara All-Star Band 在紐約 MELA Dream House 演出 Jung Hee Choi 作品的照片。Dream House 是 Young 和 Zazeela 做的聲光空間；照片是 2017 年的樣子，不是今天。",
     "credit": "Erosika（Wikimedia Commons，自行拍攝）",
     "license": "CC BY-SA 4.0",
@@ -32,7 +32,7 @@
     },
     {
       "type": "p",
-      "text": "他的音樂不容易找到，影響卻很大。他最出名的做法，是讓一個音持續很久，久到你不再聽旋律，改聽聲音本身。這裡有兩個詞先講清楚。**極簡主義**是 1960 年代美國興起的音樂風格，用很少的材料、很慢的變化，讓人把注意力放在聲音上，Steve Reich、Philip Glass、Terry Riley 都是這一派，Young 通常排在最前面。**Drone** 是一個音（或幾個音）一直不變地持續下去，底下不換和弦；印度古典音樂裡的 tanpura 就是這樣。"
+      "text": "他的音樂不容易找到，影響卻很大。他最出名的做法，是讓一個音持續很久，久到你不再聽旋律，改聽聲音本身。例如他 1960 年的《Composition 1960 #7》，整首只有兩個音，B 和 F#，譜上只有一句「to be held for a long time」（要持續很久）。這裡有兩個詞先講清楚。**極簡主義**是 1960 年代美國興起的音樂風格，用很少的材料、很慢的變化，讓人把注意力放在聲音上，Steve Reich、Philip Glass、Terry Riley 都是這一派，Young 通常排在最前面。**Drone** 是一個音（或幾個音）一直不變地持續下去，底下不換和弦；印度古典音樂裡的 tanpura 就是這樣。"
     },
     {
       "type": "p",
@@ -69,8 +69,8 @@
         },
         {
           "when": "1981.10.25",
-          "label": "Gramavision 錄下這首鋼琴曲",
-          "note": "1987 年發行五張 CD"
+          "label": "在紐約錄下這首鋼琴曲",
+          "note": "1987 年由 Gramavision 發行"
         },
         {
           "when": "2024 年",
@@ -90,11 +90,11 @@
     },
     {
       "type": "p",
-      "text": "最直接的是 **Dream House**。它是 Young 和 Zazeela 做的長期聲光裝置：房間裡有一直不停的聲音（持續不變的純音，也就是正弦波），加上 Zazeela 做的洋紅色燈光，人在房間裡走動，聽到的聲音就跟著變。Pitchfork 寫它自 1993 年起一直在紐約 Tribeca 展出。地址是 **275 Church Street，3rd Floor，New York, NY 10013**，也是 MELA 的地址。官網公布的開放時間與票價請先確認；官網在訃告同一頁貼了 12 月 5 日休館的通知，之後怎麼運作，聲明沒有寫。Zazeela 曾說：「聲音和光合成一個經驗，需要一種新的、至少是不一樣的注意方式。」"
+      "text": "最直接的是 **Dream House**。它是 Young 和 Zazeela 做的長期聲光裝置：房間裡有一直不停的聲音（持續不變的純音，也就是正弦波），加上 Zazeela 做的洋紅色燈光，人在房間裡走動，聽到的聲音就跟著變。Pitchfork 寫它自 1993 年起一直在紐約 Tribeca 展出。地址是 **275 Church Street，3rd Floor，New York, NY 10013**，也是 MELA 的地址。官網公布的開放時間與票價請先確認；官網在訃告同一頁曾貼出 12 月 5 日休館的通知，之後怎麼運作，聲明沒有寫。Zazeela 曾說：「聲音和光合成一個經驗，需要一種新的、至少是不一樣的注意方式。」"
     },
     {
       "type": "p",
-      "text": "想在家聽，找 **《The Well-Tuned Piano》**（調律準確的鋼琴）。平常的鋼琴把一個八度平均分成十二份；他改用**純律**，音和音的距離按簡單的整數比來調，例如 3:2 的五度。MELA 的聲明說，在這類作品裡，調音、拉長的時間和環境，本身就成了作曲的材料。這首曲子他 1964 年動筆，1974 年帶到羅馬演出，之後又改了超過 25 年。Gramavision 公司 1981 年 10 月 25 日在紐約錄下它，1987 年出成五張 CD，超過五小時。MELA 網頁收錄了當年的樂評，Alan Rich 1987 年 7 月 27 日在 Newsweek 寫：「Its five hours seem remarkably short.」"
+      "text": "想在家聽，找 **《The Well-Tuned Piano》**（調律準確的鋼琴）。平常的鋼琴把一個八度平均分成十二份；他把整台鋼琴重新調過，改用**純律**，讓音和音之間的距離是簡單的比例。例如 3:2，就是一個音每振動 3 下，另一個剛好振動 2 下。MELA 的聲明說，在這類作品裡，調音、拉長的時間和環境，本身就成了作曲的材料。1987 年《紐約時報》樂評人 Robert Palmer 的說法（MELA 網頁收錄）是，從前的人聽到，一定會以為是「天體的音樂」（Music of the Spheres）顯現出來了。這首曲子他 1964 年動筆，1974 年帶到羅馬演出，之後又改了超過 25 年。1981 年 10 月 25 日在紐約錄音，1987 年由 Gramavision 發行，超過五小時。MELA 網頁收錄了當年的樂評，Alan Rich 1987 年 7 月 27 日在 Newsweek 寫：「Its five hours seem remarkably short.」"
     },
     {
       "type": "music",
@@ -103,7 +103,7 @@
       "work_original": "The Well-Tuned Piano (81 X 25)",
       "composed": "1964 年動筆，之後修改超過 25 年；1974 年在羅馬演出",
       "performers": "La Monte Young 鋼琴",
-      "recording": "Gramavision，1981 年 10 月 25 日錄音（紐約），1987 年發行五張 CD",
+      "recording": "1981 年 10 月 25 日錄於紐約；1987 年由 Gramavision 發行",
       "duration": "超過 5 小時",
       "movements": [],
       "spotify": {
@@ -118,11 +118,11 @@
     },
     {
       "type": "p",
-      "text": "他很少出唱片。2020 年他對《紐約時報》說：「I'm only interested in releasing masterpieces.」（我只對發行傑作有興趣。）Rolling Stone 也說，找他的音樂本來就得花功夫。"
+      "text": "他很少出唱片。Rolling Stone 引他 2020 年對《紐約時報》說的話：「I'm only interested in releasing masterpieces.」（我只對發行傑作有興趣。）Rolling Stone 也說，找他的音樂本來就得花功夫。"
     },
     {
       "type": "p",
-      "text": "另一個入口不用花錢：他 1963 年和 Jackson Mac Low 合編的 **《An Anthology of Chance Operations》**，UbuWeb 有免費 PDF（35 MB）。書裡收的是只有指示或圖表的作品，和他 1960 年寫的《Compositions 1960》是同一路。"
+      "text": "另一個入口不用花錢：他 1963 年編、和 Jackson Mac Low 共同出版的 **《An Anthology of Chance Operations》**，UbuWeb 有免費 PDF（35 MB）。書裡收的是只有指示或圖表的作品，和他 1960 年寫的《Compositions 1960》是同一路。"
     },
     {
       "type": "figure",
@@ -145,7 +145,7 @@
     },
     {
       "type": "p",
-      "text": "**2000 年**，一張叫《Inside the Dream Syndicate, Volume I: Day of Niagara (1965)》的唱片發行，內容是他的樂團 1965 年的錄音（外界也叫這個樂團 Dream Syndicate）。Young 沒有同意這張唱片發行。Pitchfork 寫，他手上有原始錄音，主張自己是這首曲子唯一的作曲者，也不滿意混音的品質和長度；Cale 與 Conrad 的立場是，這是大家一起演奏、即興出來的作品。三個人為作者歸屬爭了很久。他談起自己也不繞彎。2020 年他對《紐約時報》說：「I don't want to be overbearing, but I think I'm one of the greatest musicians who ever lived.」（我不想咄咄逼人，但我認為我是史上最偉大的音樂家之一。）"
+      "text": "**2000 年**，一張叫《Inside the Dream Syndicate, Volume I: Day of Niagara (1965)》的唱片發行，內容是他的樂團 1965 年的錄音。Young 沒有同意這張唱片發行，他主張自己是這首曲子唯一的作曲者；Cale 與 Conrad 的立場是，這是大家一起演奏、即興出來的作品。三個人為作者歸屬爭了很久。他談起自己也不繞彎。2020 年他對《紐約時報》說：「I don't want to be overbearing, but I think I'm one of the greatest musicians who ever lived.」（我不想咄咄逼人，但我認為我是史上最偉大的音樂家之一。）"
     },
     {
       "type": "p",
@@ -157,7 +157,7 @@
     },
     {
       "type": "p",
-      "text": "**1960 年**，他搬到紐約，進了 **Fluxus**：1960 年代一群做實驗藝術的人，作品常常是一句指示，不是成品。這一年 12 月，他在 Yoko Ono 的閣樓策劃了一系列音樂會。作曲家 Rhys Chatham 對 Vulture 說：「La Monte didn't need records out to be influential, because anybody who was anybody was going to those concerts. Yoko's loft was the internet.」（他不需要出唱片也有影響力，因為有頭有臉的人都去了那些音樂會。Yoko 的閣樓就是當年的網路。）同一年他寫了**《Compositions 1960》**，整套只有文字指示。《#7》只有兩個音，B 和 F#，寫成帶連結線的全音符，旁邊一句「to be held for a long time」。《#6》要你在表演場地放走一隻蝴蝶，或很多隻。另一首要人把一捆乾草和一桶水搬上舞台，給鋼琴吃和喝。"
+      "text": "**1960 年**，他搬到紐約，進了 **Fluxus**：1960 年代一群做實驗藝術的人，作品常常是一句指示，不是成品。這一年 12 月，他在 Yoko Ono 的閣樓策劃了一系列音樂會。作曲家 Rhys Chatham 對 Vulture 說：「La Monte didn't need records out to be influential, because anybody who was anybody was going to those concerts. Yoko's loft was the internet.」（他不需要出唱片也有影響力，因為有頭有臉的人都去了那些音樂會。Yoko 的閣樓就是當年的網路。）同一年他寫了**《Compositions 1960》**，整套只有文字指示。前面說的《#7》就是其中一首。《#5》要你在表演場地放走一隻蝴蝶，或很多隻。同一年的《Piano Piece for David Tudor #1》，指示是把一捆乾草和一桶水搬上舞台，給鋼琴吃和喝。"
     },
     {
       "type": "p",
@@ -174,7 +174,7 @@
       "publisher": "MELA Foundation（Jung Hee Choi 署名）",
       "date": "2026-12-05",
       "url": "https://www.melafoundation.org/",
-      "note": "全文讀過；官方死訊：2026-12-04 週五晚上、紐約家中、自然原因；頁面未標日期，同頁有 12-05 休館通知，推測 12-05 前後貼出"
+      "note": "全文讀過；官方死訊：2026-12-04 週五晚上、紐約家中、自然原因；頁面未標日期，同頁曾貼出 12-05 休館通知（現已註解掉），推測 12-05 前後貼出"
     },
     {
       "title": "La Monte Young Dies at 91",
