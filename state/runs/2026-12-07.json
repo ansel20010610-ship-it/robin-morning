@@ -38,5 +38,12 @@
       "concept"
     ],
     "note": "精簡：perio、dialogue 文體；查事實改 6 處、試讀改 3 處"
+  },
+  "concerts": {
+    "finished_at": "2026-12-07T05:36:25+08:00",
+    "missing": [
+      "concerts.json 未查核"
+    ],
+    "note": "新增 0、更新 0（移除過期 2 筆）；補查做完（udn 429、mna 只讀第 1 頁）；歷史上的今天 1941"
   }
 }
