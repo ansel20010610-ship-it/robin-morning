@@ -1,0 +1,235 @@
+{
+  "column": "news",
+  "date": "2026-12-07",
+  "title": "以色列艾森科特宣布組成新政府，還要過國會信任投票",
+  "dek": "細節還沒公布，接下來一週內，要看國會點不點頭。",
+  "brief": "以色列在野領袖艾森科特宣布已組成新政府，細節未公布，一週內要交國會做信任投票。以軍 12 月 6 日空襲加薩，說炸死哈瑪斯武裝部門最高領導人，當地醫院說有 6 人死亡。無人機擊中沙烏地首都利雅德的費薩利亞塔，聯軍說初步評估無人受傷，葉門的胡塞武裝說這是回應。",
+  "topic_key": "news:2026-12-07",
+  "form": "list",
+  "voice": "wire",
+  "updated_at": "2026-12-07T05:22:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "body": [
+    {
+      "type": "p",
+      "text": "以色列在野領袖**艾森科特**在 12 月 6 日（當地）期限內說，他已組成新政府，要接替看守總理納坦雅胡。接下來看國會一週內的信任投票。"
+    },
+    {
+      "type": "timeline",
+      "title": "以色列組閣經過",
+      "items": [
+        {
+          "when": "10.27",
+          "label": "大選",
+          "note": "總統赫佐格交他組閣"
+        },
+        {
+          "when": "12.4",
+          "label": "艾森科特表態",
+          "note": "擴不了聯盟就提前選舉"
+        },
+        {
+          "when": "12.6",
+          "label": "組閣期限",
+          "note": "午夜截止，他在期限內宣布"
+        },
+        {
+          "when": "一週內",
+          "label": "信任投票",
+          "note": "簡單多數即可"
+        }
+      ],
+      "caption": "日期為以色列當地"
+    },
+    {
+      "type": "news",
+      "title": "世界",
+      "items": [
+        {
+          "headline": "艾森科特宣布組成新政府",
+          "summary": "**艾森科特**是以色列前參謀總長、中間派政黨領袖。他在總統赫佐格給的期限內說新政府已組成，細節未公布。信任投票若過關，看守總理**納坦雅胡**的長期執政就結束，要看猶太教聯合黨與阿拉伯政黨支不支持。",
+          "source": "半島電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/6/eisenkot-secures-agreement-to-form-government-in-israel",
+          "when": "12 月 6 日，以色列",
+          "place": "IL"
+        },
+        {
+          "headline": "以軍炸死哈瑪斯軍事領袖",
+          "summary": "12 月 6 日清晨，以軍空襲加薩市一棟公寓，說炸死哈瑪斯武裝部門卡桑旅最高領導人 **Nafez Sabih**，哈瑪斯證實。希法醫院說 6 人死亡、9 人受傷。接下來看哈瑪斯怎麼回應。",
+          "source": "半島電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/6/israel-kills-fifth-hamas-chief-highlighting-gazas-ceasefire-trap-zone",
+          "when": "12 月 6 日清晨，加薩",
+          "place": [
+            "IL",
+            "PS"
+          ]
+        },
+        {
+          "headline": "無人機擊中利雅德地標",
+          "summary": "12 月 6 日，無人機擊中沙烏地首都利雅德的**費薩利亞塔**，聯軍說初步評估無人受傷。葉門武裝組織**胡塞**的發言人說，這是回應沙烏地攻擊首都沙那。報導沒提接下來的行動。",
+          "source": "半島電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/6/houthi-drone-strikes-iconic-riyadh-tower",
+          "when": "12 月 6 日，沙烏地阿拉伯",
+          "place": [
+            "SA",
+            "YE"
+          ]
+        },
+        {
+          "headline": "奈及利亞村莊遇襲",
+          "summary": "槍手攻擊奈及利亞中北部高原州的村莊。地方團體說至少 80 人死亡，國際特赦組織說 72 人，都未獨立查證。沒有人被指認為凶手，州長下令摩托車宵禁。",
+          "source": "法國 24 電視台",
+          "url": "https://www.france24.com/en/africa/20261206-scores-killed-in-north-central-nigeria-during-spate-of-violent-attacks",
+          "when": "12 月 3 至 4 日，奈及利亞",
+          "place": "NG"
+        },
+        {
+          "headline": "舒默：2028 年不再連任",
+          "summary": "**舒默**是美國參議院民主黨領袖。他在《紐約時報》專訪中說，2028 年不再競選連任，任期到 2029 年 1 月。他上週才在黨團領袖選舉勝出。",
+          "source": "半島電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/6/us-senator-chuck-schumer-announces-his-retirement-in-2029",
+          "when": "12 月 6 日，美國",
+          "place": "US"
+        }
+      ]
+    },
+    {
+      "type": "news",
+      "title": "台灣",
+      "items": [
+        {
+          "headline": "政院不副署普發 2 萬",
+          "summary": "行政院長卓榮泰 12 月 4 日說，行政院不副署，不在法案上簽名，擋下每人普發 2 萬元的條例，理由是要舉債、侵害預算編製權。行政院另提每人 1 萬元，國民黨團譴責。",
+          "source": "中央社",
+          "url": "https://www.cna.com.tw/news/aipl/202612040101.aspx",
+          "when": "12 月 4 日起，台灣時間",
+          "place": "TW"
+        },
+        {
+          "headline": "健保住院自付上限擬調高",
+          "summary": "衛福部預告，急性病房單次住院自付上限由 5.7 萬元調到 6.3 萬元，全年由 9.5 萬元調到 10.5 萬元，預計 2027 年 1 月 1 日上路。約 9,100 人受影響。",
+          "source": "中央社",
+          "url": "https://www.cna.com.tw/news/ahel/202612060066.aspx",
+          "when": "12 月 6 日，台灣時間",
+          "place": "TW"
+        },
+        {
+          "headline": "經濟部研議擴大晶片出口管制",
+          "summary": "經濟部說，正研議擴大高階晶片等高科技貨品出口管制，並關切高階 AI 伺服器經第三國非法轉運到中國，數案已進入司法調查。涵蓋哪些產品、何時實施，尚未公布。",
+          "source": "中央社",
+          "url": "https://www.cna.com.tw/news/afe/202612060178.aspx",
+          "when": "12 月 6 日，台灣時間",
+          "place": "TW"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eisenkot says Israel emergency government clinched, ousting Netanyahu",
+      "publisher": "半島電視台",
+      "date": "2026-12-06",
+      "url": "https://www.aljazeera.com/news/2026/12/6/eisenkot-secures-agreement-to-form-government-in-israel",
+      "note": "W1：宣布組閣、期限、席數、各方反應"
+    },
+    {
+      "title": "以色列艾森科特組閣 尋求國會信任投票",
+      "publisher": "中央社",
+      "date": "2026-12-07",
+      "url": "https://www.cna.com.tw/news/aopl/202612070007.aspx",
+      "note": "W1：信任投票、少數政府、提前選舉說法"
+    },
+    {
+      "title": "Eisenkot faces deadline to form a new Israeli government and unseat Netanyahu",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-06",
+      "url": "https://www.france24.com/en/eisenkot-faces-deadline-to-form-a-new-israeli-government-and-unseat-netanyahu",
+      "note": "W1：期限午夜、納坦雅胡任期最長"
+    },
+    {
+      "title": "Israel kills fifth Hamas chief, highlighting Gaza's 'ceasefire trap' zone",
+      "publisher": "半島電視台",
+      "date": "2026-12-06",
+      "url": "https://www.aljazeera.com/news/2026/12/6/israel-kills-fifth-hamas-chief-highlighting-gazas-ceasefire-trap-zone",
+      "note": "W2：空襲、死傷、卡桑旅第五位領袖、停火背景"
+    },
+    {
+      "title": "Israel kills Hamas military chief in Gaza",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-06",
+      "url": "https://www.france24.com/en/live-news/20261206-israel-kills-hamas-military-chief-in-gaza",
+      "note": "W2：哈瑪斯證實、納坦雅胡與卡茨聲明、國際穩定部隊"
+    },
+    {
+      "title": "Houthi drone strikes iconic Riyadh tower",
+      "publisher": "半島電視台",
+      "date": "2026-12-06",
+      "url": "https://www.aljazeera.com/news/2026/12/6/houthi-drone-strikes-iconic-riyadh-tower",
+      "note": "W3：攻擊、傷亡、胡塞說法、前後經過"
+    },
+    {
+      "title": "利雅德地標遇襲",
+      "publisher": "中央社",
+      "date": "2026-12-07",
+      "url": "https://www.cna.com.tw/news/aopl/202612070002.aspx",
+      "note": "W3：塔高與背景"
+    },
+    {
+      "title": "Scores killed in north-central Nigeria during spate of violent attacks",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-06",
+      "url": "https://www.france24.com/en/africa/20261206-scores-killed-in-north-central-nigeria-during-spate-of-violent-attacks",
+      "note": "W4：各方死亡數字、州長措施"
+    },
+    {
+      "title": "US Senator Chuck Schumer announces his retirement after 2028 election",
+      "publisher": "半島電視台",
+      "date": "2026-12-06",
+      "url": "https://www.aljazeera.com/news/2026/12/6/us-senator-chuck-schumer-announces-his-retirement-in-2029",
+      "note": "W5：宣布內容、背景"
+    },
+    {
+      "title": "舒默宣布不競選連任",
+      "publisher": "中央社",
+      "date": "2026-12-06",
+      "url": "https://www.cna.com.tw/news/aopl/202612060181.aspx",
+      "note": "W5：第二來源"
+    },
+    {
+      "title": "政院：普發2萬特別條例須舉債且侵害預算權 不予副署",
+      "publisher": "中央社",
+      "date": "2026-12-04",
+      "url": "https://www.cna.com.tw/news/aipl/202612040101.aspx",
+      "note": "T1：三個理由、金額、替代方案"
+    },
+    {
+      "title": "政院不副署普發2萬特別條例 藍：架空國會強烈譴責",
+      "publisher": "中央社",
+      "date": "2026-12-04",
+      "url": "https://www.cna.com.tw/news/aipl/202612040185.aspx",
+      "note": "T1：國民黨團說法"
+    },
+    {
+      "title": "政院不副署普發2萬元特別條例 蔣萬安：凌駕立法權",
+      "publisher": "中央社",
+      "date": "2026-12-06",
+      "url": "https://www.cna.com.tw/news/aipl/202612060055.aspx",
+      "note": "T1：蔣萬安說法"
+    },
+    {
+      "title": "健保住院自付額單次上限增至6.3萬、全年10.5萬 估元旦上路",
+      "publisher": "中央社",
+      "date": "2026-12-06",
+      "url": "https://www.cna.com.tw/news/ahel/202612060066.aspx",
+      "note": "T2：調整幅度、預告期、受影響人數"
+    },
+    {
+      "title": "經濟部：研議擴大高階晶片等出口管制配套作法",
+      "publisher": "中央社",
+      "date": "2026-12-06",
+      "url": "https://www.cna.com.tw/news/afe/202612060178.aspx",
+      "note": "T3：經濟部說法與背景"
+    }
+  ]
+}
