@@ -18,48 +18,48 @@
  "camera": {
   "loc": [
    0.0,
-   47.95,
+   42.65,
    1.6
   ],
   "yaw": 0.0
  },
  "alpha": true,
  "slots": {
-  "sunrise": "muenzkabinett.axis/sunrise.b1a7a1bd.webp",
-  "morning": "muenzkabinett.axis/morning.c4cc5002.webp",
-  "noon": "muenzkabinett.axis/noon.68962bb1.webp",
-  "afternoon": "muenzkabinett.axis/afternoon.35b44e76.webp",
-  "golden": "muenzkabinett.axis/golden.f72a168a.webp",
-  "dusk": "muenzkabinett.axis/dusk.71aadcfb.webp",
-  "night": "muenzkabinett.axis/night.674b3033.webp"
+  "sunrise": "muenzkabinett.axis/sunrise.36df7f67.webp",
+  "morning": "muenzkabinett.axis/morning.525f7686.webp",
+  "noon": "muenzkabinett.axis/noon.119f059a.webp",
+  "afternoon": "muenzkabinett.axis/afternoon.c48321a1.webp",
+  "golden": "muenzkabinett.axis/golden.9bc050ab.webp",
+  "dusk": "muenzkabinett.axis/dusk.f94ab34e.webp",
+  "night": "muenzkabinett.axis/night.58788a2f.webp"
  },
  "bytes": {
   "sunrise": {
-   "bytes": 139370,
+   "bytes": 184972,
    "quality": 86
   },
   "morning": {
-   "bytes": 138080,
+   "bytes": 180338,
    "quality": 86
   },
   "noon": {
-   "bytes": 137758,
+   "bytes": 180226,
    "quality": 86
   },
   "afternoon": {
-   "bytes": 138256,
+   "bytes": 180586,
    "quality": 86
   },
   "golden": {
-   "bytes": 150164,
+   "bytes": 187858,
    "quality": 86
   },
   "dusk": {
-   "bytes": 163974,
+   "bytes": 177296,
    "quality": 86
   },
   "night": {
-   "bytes": 174988,
+   "bytes": 173990,
    "quality": 86
   }
  },
@@ -72,7 +72,7 @@
  },
  "anchors": [
   {
-   "id": "door7.opening",
+   "id": "door6.opening",
    "kind": "opening",
    "quad": [
     [
@@ -105,7 +105,7 @@
    ]
   },
   {
-   "id": "door7.cartouche",
+   "id": "door6.cartouche",
    "kind": "cartouche",
    "quad": [
     [
@@ -332,7 +332,7 @@
    ]
   },
   {
-   "id": "door7.plaque",
+   "id": "door6.plaque",
    "kind": "plaque",
    "quad": [
     [
@@ -352,7 +352,7 @@
      652.09
     ]
    ],
-   "depth_m": 5.756,
+   "depth_m": 5.755,
    "visible": 1.0,
    "on_screen": 1.0,
    "route": "#/world",
@@ -365,44 +365,44 @@
    ],
    "light": {
     "sunrise": [
-     119,
-     63,
-     28
+     184,
+     106,
+     35
     ],
     "morning": [
-     108,
-     58,
-     27
+     170,
+     94,
+     30
     ],
     "noon": [
-     108,
-     58,
-     27
+     171,
+     94,
+     30
     ],
     "afternoon": [
-     108,
-     58,
-     27
+     172,
+     95,
+     30
     ],
     "golden": [
-     174,
-     98,
-     31
+     200,
+     125,
+     57
     ],
     "dusk": [
-     226,
-     174,
-     130
+     228,
+     178,
+     134
     ],
     "night": [
      234,
      195,
-     159
+     160
     ]
    }
   },
   {
-   "id": "door8.opening",
+   "id": "door7.opening",
    "kind": "opening",
    "quad": [
     [
@@ -435,7 +435,7 @@
    ]
   },
   {
-   "id": "door8.cartouche",
+   "id": "door7.cartouche",
    "kind": "cartouche",
    "quad": [
     [
@@ -662,7 +662,7 @@
    ]
   },
   {
-   "id": "door8.plaque",
+   "id": "door7.plaque",
    "kind": "plaque",
    "quad": [
     [
@@ -695,44 +695,44 @@
    ],
    "light": {
     "sunrise": [
-     82,
-     48,
+     88,
+     51,
      26
     ],
     "morning": [
-     116,
-     73,
-     29
-    ],
-    "noon": [
      119,
      74,
      29
     ],
+    "noon": [
+     122,
+     76,
+     29
+    ],
     "afternoon": [
-     116,
-     72,
+     121,
+     74,
      28
     ],
     "golden": [
-     154,
+     155,
      84,
      27
     ],
     "dusk": [
      218,
-     150,
-     91
+     148,
+     89
     ],
     "night": [
      230,
-     173,
-     126
+     172,
+     123
     ]
    }
   },
   {
-   "id": "door9.opening",
+   "id": "door8.opening",
    "kind": "opening",
    "quad": [
     [
@@ -765,7 +765,7 @@
    ]
   },
   {
-   "id": "door9.cartouche",
+   "id": "door8.cartouche",
    "kind": "cartouche",
    "quad": [
     [
@@ -992,7 +992,7 @@
    ]
   },
   {
-   "id": "door9.plaque",
+   "id": "door8.plaque",
    "kind": "plaque",
    "quad": [
     [
@@ -1025,14 +1025,14 @@
    ],
    "light": {
     "sunrise": [
-     89,
-     55,
-     30
+     90,
+     56,
+     31
     ],
     "morning": [
      126,
      84,
-     38
+     37
     ],
     "noon": [
      127,
@@ -1040,29 +1040,29 @@
      38
     ],
     "afternoon": [
-     126,
-     83,
+     125,
+     82,
      37
     ],
     "golden": [
-     136,
-     78,
+     135,
+     77,
      31
     ],
     "dusk": [
-     195,
-     116,
-     51
+     197,
+     118,
+     52
     ],
     "night": [
-     216,
-     144,
+     218,
+     145,
      86
     ]
    }
   },
   {
-   "id": "door10.opening",
+   "id": "door9.opening",
    "kind": "opening",
    "quad": [
     [
@@ -1095,7 +1095,7 @@
    ]
   },
   {
-   "id": "door10.cartouche",
+   "id": "door9.cartouche",
    "kind": "cartouche",
    "quad": [
     [
@@ -1322,7 +1322,7 @@
    ]
   },
   {
-   "id": "door10.plaque",
+   "id": "door9.plaque",
    "kind": "plaque",
    "quad": [
     [
@@ -1355,39 +1355,39 @@
    ],
    "light": {
     "sunrise": [
-     150,
-     104,
+     149,
+     103,
      53
     ],
     "morning": [
-     180,
-     148,
-     98
+     178,
+     146,
+     96
     ],
     "noon": [
-     180,
-     148,
-     99
+     178,
+     146,
+     96
     ],
     "afternoon": [
-     179,
-     144,
-     91
+     175,
+     140,
+     87
     ],
     "golden": [
-     179,
-     125,
-     63
+     174,
+     122,
+     59
     ],
     "dusk": [
-     197,
-     134,
-     82
+     196,
+     131,
+     78
     ],
     "night": [
-     214,
-     144,
-     84
+     215,
+     148,
+     91
     ]
    }
   },
@@ -1419,38 +1419,38 @@
    "label": "許願池",
    "light": {
     "sunrise": [
-     169,
-     133,
-     101
+     168,
+     134,
+     102
     ],
     "morning": [
-     184,
+     185,
      175,
      157
     ],
     "noon": [
-     173,
-     165,
-     149
+     175,
+     167,
+     151
     ],
     "afternoon": [
-     177,
-     165,
-     145
+     178,
+     167,
+     147
     ],
     "golden": [
-     159,
-     136,
-     104
+     161,
+     137,
+     106
     ],
     "dusk": [
      109,
      86,
-     76
+     77
     ],
     "night": [
-     109,
-     65,
+     108,
+     64,
      33
     ]
    }
@@ -1458,7 +1458,7 @@
  ],
  "hotspots": [
   {
-   "id": "door7.opening",
+   "id": "door6.opening",
    "quad": [
     [
      256.24,
@@ -1481,7 +1481,7 @@
    "label": "地圖室"
   },
   {
-   "id": "door8.opening",
+   "id": "door7.opening",
    "quad": [
     [
      336.66,
@@ -1504,7 +1504,7 @@
    "label": "遊戲室"
   },
   {
-   "id": "door9.opening",
+   "id": "door8.opening",
    "quad": [
     [
      357.7,
@@ -1527,7 +1527,7 @@
    "label": "舞廳"
   },
   {
-   "id": "door10.opening",
+   "id": "door9.opening",
    "quad": [
     [
      376.88,
@@ -1572,5 +1572,13 @@
    "route": "#/wish",
    "label": "許願池"
   }
- ]
+ ],
+ "depth": {
+  "file": "muenzkabinett.axis/depth.5f38903f.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 2.404296875
+ }
 }
