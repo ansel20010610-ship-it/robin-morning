@@ -1,6 +1,6 @@
 // 錢幣陳列室子畫面（#/medals/box 紀念章盒）的 WebKit 量測與截圖（pl.html?h=…&go=medalbox）。
 // ?mode=measure（預設）：A 照真的走：房間展櫃（#/medals）→ 點展櫃進來 → 點十一月那枚看近 → 往旁邊換到十月 → 點一下退回 → 停著
-//   → 換時段 → 返回展櫃 → 往上滑返回 → 從往期再開 #/medals/box；B 假資料（today 2028-06-15，2026-10 起每個月都有）：手指拖著換年份、按鍵換、
+//   → 換時段 → 返回展櫃 → 往上滑返回 → 從往期再開 #/medals/box；B 假資料（today 2028-06-15，2026-10 起每個月都有）：手指拖著換年份、直接換年（盒頁不收按鍵）、
 //   看近、近看時換下一枚、返回鍵退出近看；C 假資料（today 2029-03-01）：從上層第三盒換到下層第一盒（溶接）。每一段記 rAF 的每秒格數與最大停頓。
 // ?mode=shots&dir=…：截圖（真的資料與各種假資料：0、1、2 枚、跨年很多、放滿、2027-01-01、換年份中途、看近、播放列 130 px）。
 // ?medals=2（預設）把 11-30 也算讀完（十月、十一月兩枚）；?medals=1 只有十月。
@@ -66,7 +66,7 @@
     post(`LOG B: ${state()}`);
     await run("B finger drag → 2027", () => drag(200, 300), 1400);
     post(`LOG B drag: ${state()}`);
-    await run("B key ← → 2026", () => { document.querySelector(".pl-muenzkabinett-mdb").dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true })); }, 1200);
+    await run("B go → 2026", () => L().go(2026), 1200);
     post(`LOG B key: ${state()}`);
     await run("B drag short (let go, back)", () => drag(-50, 200), 900);
     await run("B finger fling → 2027", () => drag(-110, 120), 1300);
@@ -80,7 +80,7 @@
     await run("C draw: 2029-03-01, at 2029", () => draw(months("2026-10", "2029-02"), "2029-03-01"), 1200);
     await run("C drag → 2028 (dissolve to the upper shelf)", () => drag(220, 320), 1500);
     post(`LOG C: ${state()}`);
-    await run("C key → 2029 (back down)", () => { document.querySelector(".pl-muenzkabinett-mdb").dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })); }, 1300);
+    await run("C go → 2029 (back down)", () => L().go(2029), 1300);
     post(`LOG C2: ${state()}`);
     post(`END ${out.join("\n")}`);
     return;
