@@ -114,10 +114,12 @@ function pieces(R, s, years, got) {
 // Where the stage stands for year y: its box's middle (or point `at`) at (w/2, yc) on the screen, k·z CSS px a picture pixel.
 function placeOf(L, y, z = 1, at = null) { const c = at || BOX.years[y].c, k = L.k * z; return [L.w / 2 - k * c[0], L.yc - k * c[1], k]; }
 const tf = ([x, y, k]) => `translate(${f(x)}px,${f(y)}px) scale(${+k.toFixed(5)})`;
-// The frame w × h CSS px (it ends above the player and the tab bar); `top` the status bar. The box (462 px of the room's
-// picture tall) fits between them, in the middle.
+// The tallest box, picture pixels: read from the index (the case station's camera decides it; medalbox_cut.py writes it).
+const BOX_H = BOX ? Math.max(...Object.values(BOX.years).map(({ q }) => Math.max(...q.map((p) => p[1])) - Math.min(...q.map((p) => p[1])))) : 0;
+// The frame w × h CSS px (it ends above the player and the tab bar); `top` the status bar. The box fits between them, in the
+// middle. 804 is the station picture's width (camera.RES, whatever the camera): the page is BOX.k times the room's own size.
 function layoutOf(w, h, top) {
-  const clear = Math.max(240, h - 12 - top), boxH = 462 * BOX.k;
+  const clear = Math.max(240, h - 12 - top), boxH = BOX_H;
   const k = Math.min(0.75, w / 804, (clear - 8) / boxH);
   return { w, h, k, yc: top + clear / 2 };
 }
