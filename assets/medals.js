@@ -12,9 +12,12 @@
 //   it is one picture underneath, so the case itself slides. Between the shelves (the third year to the fourth) the view
 //   dissolves down to the other shelf. A year that has not come has no box: its place stands empty on its brass ledge, as in the room.
 // - One medal: tap it and the eye goes close, 3.3 times nearer (the medal rendered again from the same camera at 825 %, the box
-//   behind it darkened); tap, swipe down or the back key to step back; sideways while close, the next medal earned in that box.
+//   behind it darkened); tap, swipe up or the back key to step back; sideways while close, the next medal earned in that box.
 //   The lid the same way, 1.7 times nearer (rendered at 500 %): Medaillen and the year in Roman figures, too small to read otherwise.
-// - Back (the key bottom left, as in the rooms, or a swipe down): to the case in the room.
+// - Back (the key bottom left, as in the rooms, or a swipe up — 走路規格 第二節: 社長 12-05「退回上一個房間我要往上滑」, so up steps
+//   back everywhere in the palace, as the shelf's close look in 書房 does): to the case in the room. A swipe down is not this page's
+//   (pull.js's 下拉更新 still takes it here, as on every page outside the palace itself).
+// Leaving the page lets go of its pictures (the canvases, the sharp medal, the decoded pictures) and its listeners at once.
 // Only transform and opacity move, on canvases made before anything moves. Months before the first issue are blank (the
 // velvet there has no name pressed into it); each box's count is read out (aria). Nothing is stored.
 import { esc, twNow } from "./util.js";
@@ -206,13 +209,15 @@ export function wireMedals(root, earned, first, today) {
   const key = () => `${S.mix.a}/${S.mix.b}/${S.mix.t.toFixed(3)}`;
   const pend = new Map();
   const want = (y) => {
+    if (S.off) return Promise.resolve(null); // the page was left: nothing more is made
     const have = S.cv.get(y);
     if (have && have.dataset.mix === key()) return Promise.resolve(have);
     const k = `${y}|${key()}`;
     if (pend.has(k)) return pend.get(k);
     const p = viewCanvas(y, S.mix, years, got, scratch).then((cv) => {
       pend.delete(k);
-      if (S.off || cv.dataset.mix !== key()) return S.cv.get(y) || cv;
+      if (S.off) { cv.width = cv.height = 0; return null; } // made after the page was left: let it go
+      if (cv.dataset.mix !== key()) return S.cv.get(y) || cv;
       const old = S.cv.get(y); S.cv.set(y, cv);
       cv.style.opacity = y === S.y ? "1" : "0";
       if (old) old.replaceWith(cv); else st.prepend(cv);
@@ -262,7 +267,7 @@ export function wireMedals(root, earned, first, today) {
     requestAnimationFrame(step);
   }
   function go(to, s0 = 0, v = 0) { // on to year `to`, from s0 of the way
-    if (to === undefined || S.moving || S.near) return;
+    if (S.off || to === undefined || S.moving || S.near) return;
     if (!S.cv.get(to)) { want(to).then(() => go(to, s0, v)); return; }
     const ms = calm() ? 0 : Math.round(Math.max(200, Math.min(560, 560 * (1 - s0) / (1 + Math.abs(v)))));
     run(ms, (u) => pose(to, s0 + (1 - s0) * (1 - (1 - u) ** 3)), () => show(to));
@@ -386,7 +391,7 @@ export function wireMedals(root, earned, first, today) {
     swallow = true; setTimeout(() => { swallow = false; }, 0);
     if (q.mode === "none") return;
     const dx = e.clientX - q.x, dy = e.clientY - q.y;
-    if (q.mode === "y") { if (dy > 60 && !S.moving) { if (S.near) nearOut(); else setTimeout(() => root.querySelector("[data-back]")?.click(), 0); } return; } // after the click it swallows
+    if (q.mode === "y") { if (dy < -60 && !S.moving) { if (S.near) nearOut(); else setTimeout(() => root.querySelector("[data-back]")?.click(), 0); } return; } // up steps back (社長 12-05 退回改往上滑); after the click it swallows
     if (S.near) { if (Math.abs(dx) > 50) nearStep(dx < 0 ? 1 : -1); return; }
     if (S.moving) return;
     const fling = Math.abs(q.vx) > 0.35 && Math.sign(q.vx) === Math.sign(dx);
@@ -437,7 +442,14 @@ export function wireMedals(root, earned, first, today) {
   document.addEventListener("visibilitychange", onVis);
   const ro = typeof ResizeObserver === "function" ? new ResizeObserver(() => { if (!root.isConnected) { S.stop(); return; } if (S.moving || S.near) return; layout(); st.style.transform = rest(); }) : null;
   ro?.observe(root);
-  S.stop = () => { if (S.off) return; S.off = true; clearInterval(timer); document.removeEventListener("visibilitychange", onVis); ro?.disconnect(); if (live === S) live = null; };
+  // leaving (main drawn with another page): stop at once, not at the next tick of the timer
+  const gone = root.parentNode && typeof MutationObserver === "function" ? new MutationObserver(() => { if (!root.isConnected) S.stop(); }) : null;
+  gone?.observe(root.parentNode, { childList: true });
+  S.stop = () => {
+    if (S.off) return; S.off = true; clearInterval(timer); document.removeEventListener("visibilitychange", onVis); ro?.disconnect(); gone?.disconnect(); if (live === S) live = null;
+    for (const cv of S.cv.values()) { cv.width = cv.height = 0; cv.remove(); } // the pictures go with the page (an iPhone keeps a canvas's pixels until it is let go)
+    S.cv.clear(); big.innerHTML = ""; IMG.clear();
+  };
   S.go = go; S.nearIn = nearIn; S.nearOut = nearOut; S.nearStep = nearStep; S.repaint = repaint;
   root.focus({ preventScroll: true });
 }
