@@ -2521,9 +2521,8 @@ function drawEnfilade(at) {
   const DRAWERS = [["stamps", "郵票冊", st, st ? "張" : "還沒有郵票"], ["marks", "劃線本", n, n ? "處劃線" : "還沒有劃線"], ["world", "你讀過的世界", w, w ? "國" : "還沒出發"],
     ["museum", "美術館", mul, mul ? "件" : "還沒有作品"], ["poems", "詩箋", pol, pol ? "張" : "還沒有詩箋"], ["prints", "版畫冊", prl, prl ? "張" : "還沒有版畫"], ["medals", "紀念章", mdl, mdl ? "枚" : "還沒有紀念章"],
     ["records", "唱片櫃", rc, rc ? "張" : "還沒有唱片"], ["shelf", "我的書架", bk, bk ? "冊" : "書架空著"], ["list", "收進來的", sv, sv ? "篇" : "還沒有收藏的文章"]];
-  const d = { drawers: DRAWERS, medals: { earned: medals(), first: publishedIssues().map((i) => i.date).sort()[0] || twNow().date }, books, reading, records: rcl, museum: mu, fresh: { museum: freshIn("museum", mu) }, seen: { museum: saw("museum", mu) }, bird: sonder(), at, enter: at === "vorzimmer.axis" && !efStation(cameFrom),
-    // 郵票冊 in the coin room (一、7 粗版): the stamps earned, newest first, drawn as the album page draws them (the room's module does not import stamps.js)
-    stamps: { list: stl, html: (i) => stampHtml({ ...i, articles: sortArticles(i.articles || [], i.date) }, { earned: true, bird: birdsFound().has(i.date) }) } };
+  const d = { drawers: DRAWERS, medals: { earned: medals(), first: publishedIssues().map((i) => i.date).sort()[0] || twNow().date }, books, reading, records: rcl, museum: mu, fresh: { museum: freshIn("museum", mu) }, seen: { museum: saw("museum", mu) }, bird: sonder(), at, enter: at === "vorzimmer.axis" && !efStation(cameFrom) };
+  d.stamps = { list: stl, html: (i) => stampHtml({ ...i, articles: sortArticles(i.articles || [], i.date) }, { earned: true, bird: birdsFound().has(i.date) }) }; // 郵票冊 in the coin room (一、7 粗版): the stamps earned, newest first, drawn as the album page draws them (muenzkabinett.js does not import stamps.js)
   main.innerHTML = `<div class="sammlung"><h1 class="sc-sr">收藏</h1>${enfiladeHtml(d)}</div>`;
   wireBack();
   wireEnfilade(main.querySelector(".pl"), d);
