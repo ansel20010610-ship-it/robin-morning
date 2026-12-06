@@ -1067,7 +1067,7 @@ export function salonRoom(d) {
   const link = (k, href, label, inner) => { const [hx, hy, hw, hh] = SPOTS[k];
     return `<a class="sl-o${k === "records" ? " sl-rec" : k === "nest" ? " sl-bird nest" : ""}" data-k="${k}" href="${href}" style="left:${hx}px;top:${hy}px;width:${hw}px;height:${hh}px" aria-label="${esc(label)}">${inner}</a>`; };
   const box = (k, [x, y, w, h, html, turn]) => { const [hx, hy] = SPOTS[k]; return `<span class="sl-draw" style="left:${x - hx}px;top:${y - hy}px;width:${w}px;height:${h}px${turn ? `;transform:${turn}` : ""}">${html}</span>`; };
-  const obj = (k) => link(k, k === "list" ? "#/saved/list" : `#/${k}`, `${by[k]?.name || k}：${n(k)} ${u(k)}`, k === "records" ? crateCopy(d.records, n("records"), u("records"), fresh.records) : box(k, draw[k]));
+  const obj = (k) => link(k, k === "list" ? "#/saved/list" : k === "stamps" ? "#/stamps/album" : `#/${k}`, `${by[k]?.name || k}：${n(k)} ${u(k)}`, k === "records" ? crateCopy(d.records, n("records"), u("records"), fresh.records) : box(k, draw[k]));
   const deco = (x, y, w, h, html, cls = "") => `<b class="sl-deco${cls ? ` ${cls}` : ""}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${html}</b>`;
   const bird = () => { if (!d.bird) return ""; const rb = roomBird(), [bx, bt, bs] = BIRD; // its shadow on the sill, then the bird (nest.js roomBird)
     return deco(100, 292, 40, 10, svg(40, 10, `<ellipse cx="20" cy="5" rx="12" ry="2.2" fill="url(#sl-contact)"/><ellipse cx="27" cy="5.5" rx="13" ry="2.4" fill="rgba(30,14,4,.18)"/>`))
@@ -1102,7 +1102,7 @@ const SUBJECT = {
   shelf: { page: ".bcase" },
   poems: { page: ".po-leaf.cur .po-sheet, .po-sb" }, // the letters onto the letter read (not the unseen ones under it), the box's brass onto the brass under it
   list: { page: ".sammlung" },
-  stamps: { page: ".album .page", fit: "w" },
+  stamps: { page: ".pl-muenzkabinett-alb-book", fit: "w" }, // #/stamps/album (stamps.js): the album close, onto the one on the sill
   medals: { page: ".md-box" },
   prints: { page: ".pr-all" },
   marks: { page: ".marks", fit: "w", tl: true }, // the notebook's title onto the page's
