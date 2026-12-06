@@ -15,22 +15,22 @@
   const M = await import(new URL("assets/medals.js", location.href).href); // the app's own copy (same address as app.js's import)
   const main = document.getElementById("main");
   const L = () => M.medalsLive();
-  const state = () => { const r = document.querySelector(".mdb"), s = L(); return r ? `y=${r.dataset.y} near=${s?.near ? s.near.id : "-"} moving=${s?.moving} cvs=${[...r.querySelectorAll("canvas")].map((c) => `${c.dataset.y}:${c.style.opacity || 1}`).join(",")} cells=${[...r.querySelectorAll(".mdb-m")].map((b) => b.dataset.m).join(",")} label="${r.querySelector(".mdb-yr")?.getAttribute("aria-label")}" mix=${r.querySelector("canvas")?.dataset.mix}` : `no page (${location.hash}, pl=${Boolean(document.querySelector(".pl"))})`; };
+  const state = () => { const r = document.querySelector(".pl-muenzkabinett-mdb"), s = L(); return r ? `y=${r.dataset.y} near=${s?.near ? s.near.id : "-"} moving=${s?.moving} cvs=${[...r.querySelectorAll("canvas")].map((c) => `${c.dataset.y}:${c.style.opacity || 1}`).join(",")} cells=${[...r.querySelectorAll(".pl-muenzkabinett-mdb-m")].map((b) => b.dataset.m).join(",")} label="${r.querySelector(".pl-muenzkabinett-mdb-yr")?.getAttribute("aria-label")}" mix=${r.querySelector("canvas")?.dataset.mix}` : `no page (${location.hash}, pl=${Boolean(document.querySelector(".pl"))})`; };
   const months = (from, to, skip = []) => { const a = []; let [y, m] = from.split("-").map(Number); const [Y, Mo] = to.split("-").map(Number);
     while (y < Y || (y === Y && m <= Mo)) { const k = `${y}-${String(m).padStart(2, "0")}`; if (!skip.includes(k)) a.push({ month: k, days: 30 }); m++; if (m > 12) { m = 1; y++; } } return a; };
   const draw = async (earned, today, first = "2026-10-11") => { // as app.js viewMedals draws it, with made-up data
     if (location.hash !== "#/medals/box") { history.replaceState(null, "", "#/medals/box"); }
-    main.innerHTML = M.medalsHtml(earned, first, today); M.wireMedals(main.querySelector(".mdb"), earned, first, today);
+    main.innerHTML = M.medalsHtml(earned, first, today); M.wireMedals(main.querySelector(".pl-muenzkabinett-mdb"), earned, first, today);
     await L()?.shown; await sleep(300);
   };
   const drag = async (dx, ms = 320, dy = 0) => { // a finger: down, moved along in steps, up
-    const r = document.querySelector(".mdb"), b = r.getBoundingClientRect(), x0 = b.left + b.width / 2, y0 = b.top + b.height * 0.45, n = Math.max(6, Math.round(ms / 16));
+    const r = document.querySelector(".pl-muenzkabinett-mdb"), b = r.getBoundingClientRect(), x0 = b.left + b.width / 2, y0 = b.top + b.height * 0.45, n = Math.max(6, Math.round(ms / 16));
     const ev = (t, x, y) => r.dispatchEvent(new PointerEvent(t, { bubbles: true, cancelable: true, pointerId: 7, pointerType: "touch", isPrimary: true, clientX: x, clientY: y, button: 0, buttons: t === "pointerup" ? 0 : 1 }));
     ev("pointerdown", x0, y0);
     for (let i = 1; i <= n; i++) { await new Promise((res) => requestAnimationFrame(res)); ev("pointermove", x0 + (dx * i) / n, y0 + (dy * i) / n); }
     ev("pointerup", x0 + dx, y0 + dy);
   };
-  const tapMedal = (mo) => { const b = document.querySelector(`.mdb-m[data-m="${mo}"]`); if (!b) post(`LOG MISSING medal ${mo}`); b?.click(); };
+  const tapMedal = (mo) => { const b = document.querySelector(`.pl-muenzkabinett-mdb-m[data-m="${mo}"]`); if (!b) post(`LOG MISSING medal ${mo}`); b?.click(); };
   post(`LOG probe start mode=${mode} medals=${want} t=${window.__efMinutes ?? "now"}`);
 
   if (mode === "measure") {
@@ -43,7 +43,7 @@
     post(`LOG near: ${state()}`);
     await run("A near: sideways to October", () => drag(160, 260), 1100);
     post(`LOG step: ${state()}`);
-    await run("A near out: a tap", () => document.querySelector(".mdb").click(), 1100);
+    await run("A near out: a tap", () => document.querySelector(".pl-muenzkabinett-mdb").click(), 1100);
     post(`LOG out: ${state()}`);
     { const t0 = performance.now(); await sleep(2200); out.push(`${"A idle on the box (2 s)".padEnd(44)} ${window.__stat(t0, t0 + 2000)}`); }
     await run("A drag at the end of the case (gives, back)", () => drag(-120, 300), 1100);
@@ -52,9 +52,9 @@
       await run(`A the hour moves on (${m} min)`, () => { document.dispatchEvent(new Event("visibilitychange")); }, 1600);
       post(`LOG hour ${m}: ${state()}`);
     }
-    await run("A near again, then the back key (out)", async () => { tapMedal(10); await sleep(900); document.querySelector(".mdb [data-back]").click(); }, 1900);
+    await run("A near again, then the back key (out)", async () => { tapMedal(10); await sleep(900); document.querySelector(".pl-muenzkabinett-mdb [data-back]").click(); }, 1900);
     post(`LOG near+back: ${state()}`);
-    await run("A back → the case (room, drawn cold)", () => document.querySelector(".mdb [data-back]").click(), 2600);
+    await run("A back → the case (room, drawn cold)", () => document.querySelector(".pl-muenzkabinett-mdb [data-back]").click(), 2600);
     post(`LOG back: ${location.hash} at=${document.querySelector(".pl")?.dataset.at}`);
     await run("A swipe up on the box → back", async () => { location.hash = "#/medals/box"; await sleep(1600); await drag(0, 260, -140); }, 3200); // 社長 12-05 退回改往上滑
     post(`LOG swipe-up: ${location.hash} at=${document.querySelector(".pl")?.dataset.at}`);
@@ -66,7 +66,7 @@
     post(`LOG B: ${state()}`);
     await run("B finger drag → 2027", () => drag(200, 300), 1400);
     post(`LOG B drag: ${state()}`);
-    await run("B key ← → 2026", () => { document.querySelector(".mdb").dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true })); }, 1200);
+    await run("B key ← → 2026", () => { document.querySelector(".pl-muenzkabinett-mdb").dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true })); }, 1200);
     post(`LOG B key: ${state()}`);
     await run("B drag short (let go, back)", () => drag(-50, 200), 900);
     await run("B finger fling → 2027", () => drag(-110, 120), 1300);
@@ -74,13 +74,13 @@
     await run("B near: tap March 2027", () => tapMedal(3), 1300);
     await run("B near: sideways to the next", () => drag(-160, 260), 1100);
     post(`LOG B near: ${state()}`);
-    await run("B near out: back key", () => document.querySelector(".mdb [data-back]").click(), 1100);
+    await run("B near out: back key", () => document.querySelector(".pl-muenzkabinett-mdb [data-back]").click(), 1100);
     post(`LOG B out: ${state()}`);
     // ——— C: to the other shelf ———
     await run("C draw: 2029-03-01, at 2029", () => draw(months("2026-10", "2029-02"), "2029-03-01"), 1200);
     await run("C drag → 2028 (dissolve to the upper shelf)", () => drag(220, 320), 1500);
     post(`LOG C: ${state()}`);
-    await run("C key → 2029 (back down)", () => { document.querySelector(".mdb").dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })); }, 1300);
+    await run("C key → 2029 (back down)", () => { document.querySelector(".pl-muenzkabinett-mdb").dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })); }, 1300);
     post(`LOG C2: ${state()}`);
     post(`END ${out.join("\n")}`);
     return;
@@ -91,7 +91,7 @@
   location.hash = "#/medals/box"; await sleep(2500); await L()?.shown; await sleep(400);
   await shot("01_第一眼");
   tapMedal(11); await sleep(1400); await shot("02_看一枚章");
-  document.querySelector(".mdb").click(); await sleep(1100);
+  document.querySelector(".pl-muenzkabinett-mdb").click(); await sleep(1100);
   window.__efMinutes = 12 * 60; L()?.repaint(); await sleep(1500); await shot("03_第一眼_正午");
   window.__efMinutes = 22 * 60; L()?.repaint(); await sleep(1500); await shot("04_第一眼_夜晚");
   document.documentElement.style.setProperty("--dock-h", "130px"); await sleep(900); await shot("05_播放列130");
@@ -101,17 +101,17 @@
   await draw([], "2027-01-01"); await shot("08_2027-01-01");
   await draw(months("2026-10", "2028-05", ["2027-04", "2027-09"]), "2028-06-15"); await shot("09_很多枚_2028");
   { // halfway along to 2027
-    const r = document.querySelector(".mdb"), b = r.getBoundingClientRect(), x0 = b.left + b.width / 2, y0 = b.top + 300;
+    const r = document.querySelector(".pl-muenzkabinett-mdb"), b = r.getBoundingClientRect(), x0 = b.left + b.width / 2, y0 = b.top + 300;
     const ev = (t, x) => r.dispatchEvent(new PointerEvent(t, { bubbles: true, cancelable: true, pointerId: 9, pointerType: "touch", isPrimary: true, clientX: x, clientY: y0, button: 0, buttons: 1 }));
     ev("pointerdown", x0); for (let i = 1; i <= 10; i++) { await new Promise((res) => requestAnimationFrame(res)); ev("pointermove", x0 + 13 * i); }
     await sleep(300); await shot("10_換年份中途");
     ev("pointerup", x0 + 130); await sleep(1300);
   }
   await shot("11_很多枚_2027");
-  tapMedal(5); await sleep(1400); await shot("12_看一枚章_2027五月"); document.querySelector(".mdb").click(); await sleep(1000);
+  tapMedal(5); await sleep(1400); await shot("12_看一枚章_2027五月"); document.querySelector(".pl-muenzkabinett-mdb").click(); await sleep(1000);
   await draw(months("2026-10", "2031-12"), "2031-12-31"); await shot("13_放滿_2031");
   await draw(months("2026-10", "2029-02"), "2029-03-01");
-  { const r = document.querySelector(".mdb"), b = r.getBoundingClientRect(), x0 = b.left + b.width / 2, y0 = b.top + 300;
+  { const r = document.querySelector(".pl-muenzkabinett-mdb"), b = r.getBoundingClientRect(), x0 = b.left + b.width / 2, y0 = b.top + 300;
     const ev = (t, x) => r.dispatchEvent(new PointerEvent(t, { bubbles: true, cancelable: true, pointerId: 11, pointerType: "touch", isPrimary: true, clientX: x, clientY: y0, button: 0, buttons: 1 }));
     ev("pointerdown", x0); for (let i = 1; i <= 10; i++) { await new Promise((res) => requestAnimationFrame(res)); ev("pointermove", x0 + 13 * i); }
     await sleep(300); await shot("14_換層中途_2029到2028"); ev("pointerup", x0 + 130); await sleep(1500); await shot("15_2028_上層第三盒"); }

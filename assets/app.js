@@ -521,7 +521,7 @@ function viewMedals() {
   const earned = medals(), today = twNow().date; // 錢幣陳列室子畫面 (#/medals/box): the case seen close (medals.js), its own frame, not scenePage (its grain is a blend mode)
   main.innerHTML = medalsHtml(earned, first, today);
   wireBack();
-  wireMedals(main.querySelector(".mdb"), earned, first, today); // #/medals/box: years, a medal close, back (medals.js)
+  wireMedals(main.querySelector(".pl-muenzkabinett-mdb"), earned, first, today); // #/medals/box: years, a medal close, back (medals.js)
   document.title = `紀念章｜${S.cfg.title}`;
 }
 // 遊戲桌 (#/games, a corner of 收藏; the owner's pick 2026-11-26): 明早開獎, 巴薩 and 西洋棋 (games.js).

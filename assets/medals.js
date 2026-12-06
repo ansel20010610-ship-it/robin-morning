@@ -50,25 +50,26 @@ const BOX = {"dir":"assets/medals/","k":2.5,"zoom":3.3,"first":"2026-10","area":
 // BOX-END
 
 const STYLE = `
-.mdb { position: relative; overflow: hidden; outline: none; background: #120a07; touch-action: none; -webkit-user-select: none; user-select: none; contain: strict;
+.pl-muenzkabinett-mdb { position: relative; overflow: hidden; outline: none; background: #120a07; touch-action: none; -webkit-user-select: none; user-select: none; contain: strict;
   height: calc(100vh - var(--nav-h) - var(--dock-h) - env(safe-area-inset-bottom)); }
-@supports (height: 100svh) { .mdb { height: calc(100svh - var(--nav-h) - var(--dock-h) - env(safe-area-inset-bottom)); } }
-html:has(.mdb), html:has(.mdb) body { background: #120a07; }
-.mdb-st { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; transform: translate(calc(201px - var(--cx) * .5px), calc(418px - var(--cy) * .5px)) scale(.5); }
-.mdb-cv, .mdb-v { position: absolute; display: block; }
-.mdb-v i { position: absolute; overflow: hidden; }
-.mdb-v img, .mdb-big img { position: absolute; max-width: none; }
-.mdb-yr { position: absolute; left: 0; top: 0; }
-.mdb-m, .mdb-c, .mdb-lid { position: absolute; display: block; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; -webkit-tap-highlight-color: transparent; }
-.mdb-c { pointer-events: none; }
-.mdb-m:focus-visible, .mdb-lid:focus-visible { outline: 6px solid rgba(233, 198, 108, .85); outline-offset: 8px; }
-.mdb-dim { position: absolute; inset: 0; background: #0a0503; opacity: 0; pointer-events: none; }
-.mdb-lid { border-radius: 2px; }
-.mdb-big { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: hidden; opacity: 0; transform-origin: 0 0; pointer-events: none; }
-.mdb-back { z-index: 3; }
+@supports (height: 100svh) { .pl-muenzkabinett-mdb { height: calc(100svh - var(--nav-h) - var(--dock-h) - env(safe-area-inset-bottom)); } }
+html:has(.pl-muenzkabinett-mdb), html:has(.pl-muenzkabinett-mdb) body { background: #120a07; }
+.pl-muenzkabinett-mdb-st { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; transform: translate(calc(201px - var(--cx) * .5px), calc(418px - var(--cy) * .5px)) scale(.5); }
+.pl-muenzkabinett-mdb-cv, .pl-muenzkabinett-mdb-v { position: absolute; display: block; }
+.pl-muenzkabinett-mdb-v i { position: absolute; overflow: hidden; }
+.pl-muenzkabinett-mdb-v img, .pl-muenzkabinett-mdb-big img { position: absolute; max-width: none; }
+.pl-muenzkabinett-mdb-yr { position: absolute; left: 0; top: 0; }
+.pl-muenzkabinett-mdb-m, .pl-muenzkabinett-mdb-c, .pl-muenzkabinett-mdb-lid { position: absolute; display: block; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; -webkit-tap-highlight-color: transparent; }
+.pl-muenzkabinett-mdb-c { pointer-events: none; }
+.pl-muenzkabinett-mdb-m:focus-visible, .pl-muenzkabinett-mdb-lid:focus-visible { outline: 6px solid rgba(233, 198, 108, .85); outline-offset: 8px; }
+.pl-muenzkabinett-mdb-dim { position: absolute; inset: 0; background: #0a0503; opacity: 0; pointer-events: none; }
+.pl-muenzkabinett-mdb-lid { border-radius: 2px; }
+.pl-muenzkabinett-mdb-big { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: hidden; opacity: 0; transform-origin: 0 0; pointer-events: none; }
+.pl-muenzkabinett-mdb-back { z-index: 3; }
+.pl-muenzkabinett-mdb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 `;
-if (typeof document !== "undefined" && !document.querySelector("style[data-mdb]")) {
-  const s = document.createElement("style"); s.dataset.mdb = ""; s.textContent = STYLE; document.head.append(s);
+if (typeof document !== "undefined" && !document.querySelector("style[data-pl-muenzkabinett-mdb]")) {
+  const s = document.createElement("style"); s.setAttribute("data-pl-muenzkabinett-mdb", ""); s.textContent = STYLE; document.head.append(s);
 }
 
 // ——— the hour: the room's two pictures around the minute (enfilade.js slotMix), so the light is the room's ———
@@ -125,30 +126,30 @@ function cellsHtml(y, got) {
   const Y = BOX.years[y];
   const cells = Y.cells.map(([mo, cx, cy, rr, before]) => {
     const st = `left:${f(cx - rr)}px;top:${f(cy - rr)}px;width:${f(2 * rr)}px;height:${f(2 * rr)}px`;
-    return !before && got.has(mm(y, mo)) ? `<button class="mdb-m" type="button" data-m="${mo}" style="${st}" aria-label="${ZH[mo - 1]}月，收進一枚"></button>`
-      : `<span class="mdb-c" role="img" style="${st}" aria-label="${ZH[mo - 1]}月"></span>`;
+    return !before && got.has(mm(y, mo)) ? `<button class="pl-muenzkabinett-mdb-m" type="button" data-m="${mo}" style="${st}" aria-label="${ZH[mo - 1]}月，收進一枚"></button>`
+      : `<span class="pl-muenzkabinett-mdb-c" role="img" style="${st}" aria-label="${ZH[mo - 1]}月"></span>`;
   }).join("");
-  const L = Y.lid, lid = L ? `<button class="mdb-lid" type="button" style="left:${f(L.w[0])}px;top:${f(L.w[1])}px;width:${f(L.w[2] - L.w[0])}px;height:${f(L.w[3] - L.w[1])}px" aria-label="${y} 年的盒蓋"></button>` : "";
-  return `<div class="mdb-yr" data-y="${y}" role="group" aria-label="${y} 年的紀念章，${countIn(got, y)} 枚">${lid}${cells}</div>`;
+  const L = Y.lid, lid = L ? `<button class="pl-muenzkabinett-mdb-lid" type="button" style="left:${f(L.w[0])}px;top:${f(L.w[1])}px;width:${f(L.w[2] - L.w[0])}px;height:${f(L.w[3] - L.w[1])}px" aria-label="${y} 年的盒蓋"></button>` : "";
+  return `<div class="pl-muenzkabinett-mdb-yr" data-y="${y}" role="group" aria-label="${y} 年的紀念章，${countIn(got, y)} 枚">${lid}${cells}</div>`;
 }
 // The view as plain pictures (one hour): what shows if the page is drawn without wireMedals; wireMedals lays canvases instead.
 function plainHtml(y, s, years, got) {
   const R = regionOf(y);
-  return `<div class="mdb-v" style="left:${R[0]}px;top:${R[1]}px;width:${R[2] - R[0]}px;height:${R[3] - R[1]}px">${pieces(R, s, years, got)
+  return `<div class="pl-muenzkabinett-mdb-v" style="left:${R[0]}px;top:${R[1]}px;width:${R[2] - R[0]}px;height:${R[3] - R[1]}px">${pieces(R, s, years, got)
     .map(([u, sx, sy, w, h, dx, dy]) => `<i style="left:${dx}px;top:${dy}px;width:${w}px;height:${h}px"><img src="${esc(u)}" alt="" style="left:${-sx}px;top:${-sy}px"></i>`).join("")}</div>`;
 }
 
 // #/medals/box: `earned` medalMonths' list, `first` the first issue's date, `today` YYYY-MM-DD.
 export function medalsHtml(earned, first, today) {
-  const back = `<a class="sc-back mdb-back" data-back href="#/medals" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>`;
+  const back = `<a class="sc-back pl-muenzkabinett-mdb-back" data-back href="#/medals" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>`;
   const years = BOX ? yearsOf(first, today) : [];
-  if (!years.length) return `<div class="mdb mdb-none"><h1 class="sc-sr">紀念章</h1>${back}</div>`;
+  if (!years.length) return `<div class="pl-muenzkabinett-mdb pl-muenzkabinett-mdb-none"><h1 class="pl-muenzkabinett-mdb-sr">紀念章</h1>${back}</div>`;
   const got = new Set((earned || []).map((e) => e.month)), y = years[years.length - 1], c = BOX.years[y].c;
   const list = years.slice().reverse().map((x) => `<li>${x} 年的紀念章，${countIn(got, x)} 枚</li>`).join("");
-  return `<div class="mdb" data-y="${y}" tabindex="-1" aria-label="紀念章盒，左右滑換年份">
-    <h1 class="sc-sr">紀念章</h1><ol class="sc-sr">${list}</ol>
-    <div class="mdb-st" style="--cx:${f(c[0])};--cy:${f(c[1])}">${plainHtml(y, nowMix().a, years, got)}${cellsHtml(y, got)}</div>
-    <i class="mdb-dim" aria-hidden="true"></i><div class="mdb-big" aria-hidden="true"></div>${back}</div>`;
+  return `<div class="pl-muenzkabinett-mdb" data-y="${y}" tabindex="-1" aria-label="紀念章盒，左右滑換年份">
+    <h1 class="pl-muenzkabinett-mdb-sr">紀念章</h1><ol class="pl-muenzkabinett-mdb-sr">${list}</ol>
+    <div class="pl-muenzkabinett-mdb-st" style="--cx:${f(c[0])};--cy:${f(c[1])}">${plainHtml(y, nowMix().a, years, got)}${cellsHtml(y, got)}</div>
+    <i class="pl-muenzkabinett-mdb-dim" aria-hidden="true"></i><div class="pl-muenzkabinett-mdb-big" aria-hidden="true"></div>${back}</div>`;
 }
 
 // ——— pictures, decoded before they are wanted ———
@@ -170,7 +171,7 @@ async function viewCanvas(y, mix, years, got, scratch) {
   const R = regionOf(y), w = R[2] - R[0], h = R[3] - R[1];
   const pa = pieces(R, mix.a, years, got), pb = mix.t > 0.004 && mix.b !== mix.a ? pieces(R, mix.b, years, got) : [];
   const ims = await decoded(pa.concat(pb).map((p) => p[0]));
-  const cv = document.createElement("canvas"); cv.width = w; cv.height = h; cv.className = "mdb-cv";
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h; cv.className = "pl-muenzkabinett-mdb-cv";
   cv.style.cssText = `left:${R[0]}px;top:${R[1]}px;width:${w}px;height:${h}px`;
   const draw = (g, ps) => { for (const [u, sx, sy, sw, sh, dx, dy] of ps) { const im = ims.get(u); if (im) g.drawImage(im, sx, sy, sw, sh, dx, dy, sw, sh); } };
   const g = cv.getContext("2d");
@@ -191,12 +192,12 @@ let live = null; // the page on screen
 // the one document listener stop themselves, and the next wiring stops the last).
 export function wireMedals(root, earned, first, today) {
   live?.stop();
-  if (!root || !BOX || root.classList.contains("mdb-none")) return;
-  const years = yearsOf(first, today), got = new Set((earned || []).map((e) => e.month)), st = root.querySelector(".mdb-st");
-  const dim = root.querySelector(".mdb-dim"), big = root.querySelector(".mdb-big"), scratch = document.createElement("canvas");
+  if (!root || !BOX || root.classList.contains("pl-muenzkabinett-mdb-none")) return;
+  const years = yearsOf(first, today), got = new Set((earned || []).map((e) => e.month)), st = root.querySelector(".pl-muenzkabinett-mdb-st");
+  const dim = root.querySelector(".pl-muenzkabinett-mdb-dim"), big = root.querySelector(".pl-muenzkabinett-mdb-big"), scratch = document.createElement("canvas");
   const S = { root, y: Number(root.dataset.y), mix: nowMix(), L: null, cv: new Map(), moving: false, near: null, off: false, ready: false };
   live = S;
-  st.querySelector(".mdb-v")?.remove(); // canvases instead, shown when they are made (no picture coming in piece by piece)
+  st.querySelector(".pl-muenzkabinett-mdb-v")?.remove(); // canvases instead, shown when they are made (no picture coming in piece by piece)
   st.style.opacity = "0";
   const probe = document.createElement("i"); probe.style.cssText = "position:absolute;top:0;height:env(safe-area-inset-top);visibility:hidden";
   root.append(probe); const TOP = Math.max(64, probe.offsetHeight + 6); probe.remove();
@@ -233,7 +234,7 @@ export function wireMedals(root, earned, first, today) {
 
   // ——— another year ———
   const sameRow = (a, b) => Math.abs(BOX.years[a].c[1] - BOX.years[b].c[1]) < 60;
-  const setCells = (y) => { const t = document.createElement("div"); t.innerHTML = cellsHtml(y, got); st.querySelector(".mdb-yr").replaceWith(t.firstChild); };
+  const setCells = (y) => { const t = document.createElement("div"); t.innerHTML = cellsHtml(y, got); st.querySelector(".pl-muenzkabinett-mdb-yr").replaceWith(t.firstChild); };
   function show(y) { // at rest on year y
     for (const [x, cv] of S.cv) { cv.style.opacity = x === y ? "1" : "0"; cv.style.transform = ""; }
     S.y = y; root.dataset.y = y; layout(); st.style.transform = rest(y); setCells(y); keep(); // (the frame may have changed while moving: the player shown or put away)
@@ -326,7 +327,7 @@ export function wireMedals(root, earned, first, today) {
       if (was) { old = big.cloneNode(true); big.after(old); } // the one left behind slides away with the box
       big.innerHTML = g.html;
       big.style.cssText = `left:${f(g.x0)}px;top:${f(g.y0)}px;width:${f(g.w)}px;height:${f(g.h)}px`;
-      S.near = { id, at, z: t.z }; root.classList.add("near");
+      S.near = { id, at, z: t.z }; root.classList.add("pl-muenzkabinett-mdb-near");
       const an = [st.animate(fr, { duration: ms, easing: ease, fill: "forwards" }), big.animate(fb, { duration: ms, easing: ease, fill: "forwards" })];
       if (!was) an.push(dim.animate([{ opacity: 0 }, { opacity: DIM }], { duration: ms, easing: ease, fill: "forwards" }));
       if (old) {
@@ -352,7 +353,7 @@ export function wireMedals(root, earned, first, today) {
     Promise.all(an.map((x) => x.finished)).then(() => {
       if (S.off) return;
       layout(); st.style.transform = rest(); big.innerHTML = ""; big.style.opacity = "0"; dim.style.opacity = "0";
-      an.forEach((x) => x.cancel()); S.near = null; root.classList.remove("near"); S.moving = false;
+      an.forEach((x) => x.cancel()); S.near = null; root.classList.remove("pl-muenzkabinett-mdb-near"); S.moving = false;
     }, () => { S.moving = false; });
   }
   function nearStep(dir) { // sideways while close on a medal: the next medal earned in this box (reading order)
@@ -405,9 +406,9 @@ export function wireMedals(root, earned, first, today) {
     e.preventDefault();
     if (S.moving) return;
     if (S.near) { nearOut(); return; }
-    const m = e.target.closest(".mdb-m");
+    const m = e.target.closest(".pl-muenzkabinett-mdb-m");
     if (m) { nearIn(Number(m.dataset.m)); return; }
-    if (e.target.closest(".mdb-lid")) { nearIn("lid"); return; }
+    if (e.target.closest(".pl-muenzkabinett-mdb-lid")) { nearIn("lid"); return; }
     // a tap on the neighbouring box at either edge: that year
     const r = root.getBoundingClientRect(), x = e.clientX - r.left, i = years.indexOf(S.y), q = BOX.years[S.y].q.map((v) => v[0]), half = ((Math.max(...q) - Math.min(...q)) / 2) * S.L.k;
     if (x < S.L.w / 2 - half - 6 && years[i - 1] !== undefined) go(years[i - 1]);
