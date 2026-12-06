@@ -256,9 +256,10 @@ html:has(.${ALB}), html:has(.${ALB}) body, html:has(.${STP}), html:has(.${STP}) 
 .${ALB}-pic, .${STP}-pic { opacity: 0; }
 .${ALB}-pic.pl-muenzkabinett-in, .${STP}-pic.pl-muenzkabinett-in { opacity: 1; }
 /* #/stamp/<date>: the stamp held up over the stand, its card under it */
-.${STP}-stage { position: absolute; left: 0; right: 0; top: max(64px, calc(env(safe-area-inset-top) + 6px)); bottom: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
-  --w: min(74vw, 300px, calc((100vh - var(--nav-h) - var(--dock-h) - env(safe-area-inset-bottom) - max(64px, calc(env(safe-area-inset-top) + 6px)) - 246px) / 1.2)); }
-@supports (height: 100svh) { .${STP}-stage { --w: min(74vw, 300px, calc((100svh - var(--nav-h) - var(--dock-h) - env(safe-area-inset-bottom) - max(64px, calc(env(safe-area-inset-top) + 6px)) - 246px) / 1.2)); } }
+.${STP}-stage { position: absolute; left: 0; right: 0; top: max(64px, calc(env(safe-area-inset-top) + 6px)); bottom: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; --k: 262px;
+  --w: min(74vw, 300px, calc((100vh - var(--nav-h) - var(--dock-h) - env(safe-area-inset-bottom) - max(64px, calc(env(safe-area-inset-top) + 6px)) - var(--k)) / 1.2)); }
+@supports (height: 100svh) { .${STP}-stage { --w: min(74vw, 300px, calc((100svh - var(--nav-h) - var(--dock-h) - env(safe-area-inset-bottom) - max(64px, calc(env(safe-area-inset-top) + 6px)) - var(--k)) / 1.2)); } }
+.${STP}-credited .${STP}-stage { --k: 316px; } /* the card under the stamp (and the key under it) kept clear: a feast's picture credit is up to three lines more */
 .${STP}-lift { position: relative; flex: none; width: var(--w); }
 .${STP}-big { position: relative; }
 .${STP}-big::before { content: ""; position: absolute; left: 4%; right: 4%; top: 6%; bottom: -1%; z-index: 0; pointer-events: none; box-shadow: 0 22px 34px rgba(0, 0, 0, .55), 0 6px 10px rgba(0, 0, 0, .35); }
@@ -640,7 +641,7 @@ export function stampsCloseHtml(issue, date, { bird = false } = {}) {
   // 期數紀念郵票 and 紀念郵票 the same, the milestone ahead of a feast on its day, as on the stamp itself
   const erst = Number(issue.no) === 1, ms = milestoneOf(issue.no), fest = erst || ms ? null : feastOf(date), gala = erst || Boolean(fest || ms);
   const show = gala ? `<i class="${STP}-sun" aria-hidden="true"></i><i class="${STP}-ring" aria-hidden="true"></i>` : "";
-  return `<div class="${STP}${gala ? ` ${STP}-gala` : ""}" data-date="${esc(date)}">
+  return `<div class="${STP}${gala ? ` ${STP}-gala` : ""}${fest?.pic ? ` ${STP}-credited` : ""}" data-date="${esc(date)}">
     <h1 class="${ALB}-sr">郵票 ${esc(issueNr(issue.no))}</h1>
     <div class="${STP}-stage"><div class="${STP}-lift"><div class="${STP}-big">${show}${lazyPics(stampHtml(issue, { earned: true, bird }), `${STP}-pic`)}${gala ? `<i class="${STP}-glint" aria-hidden="true"><i></i></i>` : ""}</div></div>
       <div class="${STP}-card"><p class="${STP}-line"><b>${esc(issueNr(issue.no))}</b><span>${esc(fmtDate(date))}${fest || ms ? `・${esc((ms || fest).zh)}紀念郵票` : ""}</span><i>${esc(fmtDate(date, "de"))}</i></p>${fest?.pic ? `<p class="${STP}-credit">${esc(fest.pic.credit)}</p>` : ""}
