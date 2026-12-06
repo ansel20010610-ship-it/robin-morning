@@ -16,7 +16,7 @@
 //   The lid the same way, 1.7 times nearer (rendered at 500 %): Medaillen and the year in Roman figures, too small to read otherwise.
 // - Back (the key bottom left, as in the rooms, or a swipe up — 走路規格 第二節: 社長 12-05「退回上一個房間我要往上滑」, so up steps
 //   back everywhere in the palace, as the shelf's close look in 書房 does): to the case in the room. A swipe down does nothing here:
-//   the page is the palace's, so pull.js's 下拉更新 leaves it alone as it does the palace (b33124a).
+//   the page is the palace's, so no 下拉更新 (its touchstart stops at the page, before pull.js's listener on document).
 // Leaving the page lets go of its pictures (the canvases, the sharp medal, the decoded pictures) and its listeners at once.
 // Only transform and opacity move, on canvases made before anything moves. Months before the first issue are blank (the
 // velvet there has no name pressed into it); each box's count is read out (aria). Nothing is stored.
@@ -421,6 +421,9 @@ export function wireMedals(root, earned, first, today) {
   root.addEventListener("pointerup", onUp);
   root.addEventListener("pointercancel", onCancel);
   root.addEventListener("click", onClick, true); // no keydown (踩過的坑：不用 keydown（04）)
+  // A touch here goes no further up: pull.js listens on document (bubbling, no capture) and would take a swipe down for 下拉更新.
+  // The page is the palace's, which pull.js leaves alone; stopped here so pull.js itself is not touched. Pointer events go on.
+  root.addEventListener("touchstart", (e) => e.stopPropagation(), { passive: true });
 
   // ——— the hour: every two minutes (and on coming back to the page) the two pictures and the fade move on, as in the room ———
   const repaint = () => {

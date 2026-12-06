@@ -24,7 +24,6 @@ export function initPull(refresh) {
     // nor anywhere in 收藏's palace: a swipe down there walks on into the next room (社長 12-05 上下對調：往下滑前進、往上滑退回;
     // the antechamber too now) — the two at once cut the walk off and drew the palace again
     if (e.target.closest?.(".pl")) return;
-    if (e.target.closest?.(".pl-muenzkabinett-mdb")) return; // nor on 錢幣陳列室's box page (#/medals/box, medals.js): the palace's own, up steps back
     y0 = e.touches[0].clientY; x0 = e.touches[0].clientX;
   }, { passive: true });
   document.addEventListener("touchmove", (e) => {
