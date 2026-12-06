@@ -20,7 +20,7 @@
 // undone and nothing opens. The months come from app.js (drawEnfilade's d.medals: medals() as it is, and the first issue's
 // date): this module does not import medals.js and does not count medals itself (one thing in one place).
 //
-// 郵票冊 (一、7 粗版, 2026-12-06; the owner, 12-04: 「郵票紀念章合併」 — the 書信小間 is gone and its stamp album came here): on
+// 郵票冊 (一、7, 2026-12-06; the owner, 12-04: 「郵票紀念章合併」 — the 書信小間 is gone and its stamp album came here): on
 // the south wall, opposite the case, a mahogany stand with the green leather album of the 書信小間 open on it, larger (an
 // exhibition album, so that a stamp can be told on the phone), rendered (rooms/muenzkabinett.py album_stand). #/stamps is that
 // station (muenzkabinett.album; for now as #/medals is the case — 甲, the owner has not picked yet); a tap on the album (or the
@@ -30,12 +30,17 @@
 // written by the render from schreibkabinett_tex.CELLS: the left page row by row, then the right), the newest first; the other
 // frames are paper. Their pictures are put in only once the turn has arrived and they are decoded (the turn never waits for a
 // remote picture); the filters and the moving sheen of the album page's stamps are taken off (no filter in the palace); each stamp
-// takes the light of the paper under it as one colour laid over it (worked out from its anchor's light: a rough first go — one layer,
-// never two stacked). The brass says Briefmarken and the count in Roman figures, or 還沒有郵票; with none the album lies open, its
-// frames empty (shut is for the full version).
+// takes the light of the paper under it as one colour laid over it (worked out from its anchor's light, between this hour's and the
+// next as the pictures are: one layer, never two stacked, so nothing jumps where one hour hands over to the next). The brass says
+// Briefmarken and the count in Roman figures, or 還沒有郵票; with none the album lies shut (一、7 完整版): the station rendered with
+// the album closed, cut where it differs (muenzkabinett.crops.js SHUT, post/muenzkabinett_album.py), laid over the open album as
+// one piece with its depth, its two hours following the station's. From the first stamp on the album is open (no turn of the cover
+// yet: how the 0 → 1 moment should look is the owner's to say).
 import { esc, store, twNow } from "../util.js";
 import { calm } from "../motion.js";
-import { SHEET, BARE, BOXES, MEDALS } from "../palace/muenzkabinett.crops.js";
+import * as CROPS from "../palace/muenzkabinett.crops.js";
+const { SHEET, BARE, BOXES, MEDALS } = CROPS;
+const SHUT = CROPS.SHUT?.box && CROPS.SHUT.slots ? CROPS.SHUT : null; // the album shut (absent from an older crops.js: then it lies open)
 
 const DIR = "assets/palace/", CASE = "muenzkabinett.case", PAGE = "#/medals/box", ALBUM = "muenzkabinett.album", ALBUM_PAGE = "#/stamps/album";
 const K_EMPTY = "palace.muenzkabinett.sawEmpty", K_UNVEILED = "palace.muenzkabinett.unveiled"; // store adds "rm." (localStorage rm.palace.muenzkabinett.*)
@@ -107,6 +112,7 @@ function wanted(d, mix) { // the pieces this case will show at this hour
     for (const y of years) if (BOXES[y]) out.push(DIR + BOXES[y].slots[k]);
     for (const y of new Set(months.map(([y]) => y))) if (MEDALS[y]) out.push(DIR + MEDALS[y].slots[k]);
     if (unveil(d)) for (const L of [SHEET, BARE]) out.push(DIR + L.slots[k]);
+    if (shut(d)) out.push(DIR + SHUT.slots[k]);
   }
   return out;
 }
@@ -196,7 +202,15 @@ function albumHtml(d, c) {
       + list.map((x, i) => `<div class="pl-muenzkabinett-cell" data-i="${i}" style="transform:${c.quadMatrix(STAMP_W, STAMP_H, cells[i].quad.map(([x_, y_]) => [x_ - x0, y_ - y0]))}">${lay(x.html, shade(cells[i], c.mix))}</div>`).join("")
       + "</div>";
   }
-  return s + aplateHtml(st, d, c);
+  return s + (shut(d) ? shutHtml(c.mix) : "") + aplateHtml(st, d, c);
+}
+// no stamp yet: the album shut, laid over the open one (one piece, the cover's depth), the station's two hours
+const shut = (d) => Boolean(SHUT) && !countOf(d, "stamps");
+function shutHtml(mix) {
+  if (!SHUT.slots[mix.a] || !SHUT.slots[mix.b]) return "";
+  const [x0, y0, x1, y1] = SHUT.box;
+  return `<div class="pl-muenzkabinett-shut"${dd(SHUT)} style="left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px" aria-hidden="true">`
+    + `<img src="${DIR + SHUT.slots[mix.a]}" data-k="a" decoding="sync" alt=""><img src="${DIR + SHUT.slots[mix.b]}" data-k="b" decoding="sync" style="opacity:${f(mix.t)}" alt=""></div>`;
 }
 // the brass on the stand (300 × 40 mm): Briefmarken and the count in Roman figures between its screws, as the case's; or 還沒有郵票
 function aplateHtml(st, d, c) {
@@ -374,6 +388,11 @@ function wireAlbum(root, d, c) {
     for (const el of root.querySelectorAll(".pl-st .pl-muenzkabinett-cell")) {
       const sh = el.querySelector(".pl-muenzkabinett-shade"), an = cells[Number(el.dataset.i)];
       if (sh && an) sh.style.cssText = shadeCss(shade(an, m));
+    }
+    for (const im of root.querySelectorAll(".pl-st .pl-muenzkabinett-shut img")) { // the shut album: decoded first, then swapped
+      const u = SHUT && SHUT.slots[m[im.dataset.k]] && DIR + SHUT.slots[m[im.dataset.k]];
+      if (u && !im.src.endsWith(u)) { const t = new Image(); t.src = u; (t.decode ? t.decode() : Promise.resolve()).catch(() => {}).then(() => { if (im.isConnected) im.src = u; }); }
+      if (im.dataset.k === "b") im.style.opacity = f(m.t);
     }
     const el = root.querySelector(".pl-st .pl-muenzkabinett-aplate");
     if (el && ap) el.style.setProperty("--l", f(c.lit(ap, m)));

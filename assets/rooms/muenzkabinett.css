@@ -22,10 +22,10 @@
 .pl-muenzkabinett-tap { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 804 / 1748; pointer-events: none; z-index: 1; }
 .pl-muenzkabinett-tap a { position: absolute; display: block; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
 .pl.moving .pl-muenzkabinett-tap a { pointer-events: none; }
-/* 郵票冊（一、7 粗版）: the owner's stamps, app.js's stampHtml, each carried onto a printed frame of the open album (one piece the
+/* 郵票冊（一、7）: the owner's stamps, app.js's stampHtml, each carried onto a printed frame of the open album (one piece the
    size of the album, its depth in data-d), shown once their pictures are decoded. Their look is style.css's .stamp; here only what
    the palace may not have is taken off — the filters (the drop shadows, the pictures' tones) and the first issue's moving sheen —
-   and the hour's light laid over each, inside its perforation (one layer: rough). */
+   and the hour's light laid over each, inside its perforation (one layer, never two stacked). */
 .pl-muenzkabinett-stamps { position: absolute; pointer-events: none; opacity: 0; transition: opacity .45s ease; }
 .pl-muenzkabinett-stamps.pl-muenzkabinett-in { opacity: 1; }
 .pl-muenzkabinett-cell { position: absolute; left: 0; top: 0; width: 176px; transform-origin: 0 0; }
@@ -33,3 +33,6 @@
 .pl-muenzkabinett-stamps .stamp .sp.sp { animation: none; }
 .pl-muenzkabinett-shade { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .pl-muenzkabinett-stamps { transition: none; } }
+/* no stamp yet: the album shut (a piece of the station rendered with it closed), over the open one */
+.pl-muenzkabinett-shut { position: absolute; pointer-events: none; }
+.pl-muenzkabinett-shut > img { position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; max-width: none; -webkit-user-drag: none; }
