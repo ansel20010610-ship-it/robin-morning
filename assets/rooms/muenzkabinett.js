@@ -19,11 +19,25 @@
 // 2026-11-19: 「入口是很多的那個」, 2026-11-23: 「點進去要和原本一樣」), unless the palace was left meanwhile: then the step is
 // undone and nothing opens. The months come from app.js (drawEnfilade's d.medals: medals() as it is, and the first issue's
 // date): this module does not import medals.js and does not count medals itself (one thing in one place).
+//
+// 郵票冊 (一、7 粗版, 2026-12-06; the owner, 12-04: 「郵票紀念章合併」 — the 書信小間 is gone and its stamp album came here): on
+// the south wall, opposite the case, a mahogany stand with the green leather album of the 書信小間 open on it, larger (an
+// exhibition album, so that a stamp can be told on the phone), rendered (rooms/muenzkabinett.py album_stand). #/stamps is that
+// station (muenzkabinett.album; for now as #/medals is the case — 甲, the owner has not picked yet); a tap on the album (or the
+// brass under it) opens the album page as it was (#/stamps/album: app.js viewStamps, stamps.js untouched). The stamps on its pages
+// are the owner's own, drawn by app.js (drawEnfilade's d.stamps: the stamped issues newest first, and `html`, which is stampHtml as
+// the album page calls it — not imported here, not copied), one in each printed frame (the frames' anchors muenzkabinett.stamp00…17,
+// written by the render from schreibkabinett_tex.CELLS: the left page row by row, then the right), the newest first; the other
+// frames are paper. Their pictures are put in only once the turn has arrived and they are decoded (the turn never waits for a
+// remote picture); the filters and the moving sheen of the album page's stamps are taken off (no filter in the palace); each stamp
+// takes the light of the paper under it as one colour laid over it (worked out from its anchor's light: a rough first go — one layer,
+// never two stacked). The brass says Briefmarken and the count in Roman figures, or 還沒有郵票; with none the album lies open, its
+// frames empty (shut is for the full version).
 import { esc, store, twNow } from "../util.js";
 import { calm } from "../motion.js";
 import { SHEET, BARE, BOXES, MEDALS } from "../palace/muenzkabinett.crops.js";
 
-const DIR = "assets/palace/", CASE = "muenzkabinett.case", PAGE = "#/medals/box";
+const DIR = "assets/palace/", CASE = "muenzkabinett.case", PAGE = "#/medals/box", ALBUM = "muenzkabinett.album", ALBUM_PAGE = "#/stamps/album";
 const K_EMPTY = "palace.muenzkabinett.sawEmpty", K_UNVEILED = "palace.muenzkabinett.unveiled"; // store adds "rm." (localStorage rm.palace.muenzkabinett.*)
 const SAFE = [24, 130, 780, 1560]; // camera.SAFE: the status bar above, the tab bar below
 const YEARS = Object.keys(MEDALS).map(Number).sort((a, b) => a - b); // the six places the case was rendered with (2026…2031)
@@ -32,6 +46,7 @@ const item = (st, id) => (st?.items || []).find((a) => a.id === id) || null;
 const drawer = (d) => (d.drawers || []).find(([k]) => k === "medals");
 const empty = (d) => { const x = drawer(d); return Boolean(x) && !x[2]; };
 const count = (d) => drawer(d)?.[2] || 0;
+const countOf = (d, k) => (d.drawers || []).find(([x]) => x === k)?.[2] || 0;
 const bb = (q) => { const xs = q.map((p) => p[0]), ys = q.map((p) => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
 const ROMAN = (n) => [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]]
   .reduce((s, [v, r]) => { while (n >= v) { s += r; n -= v; } return s; }, "");
@@ -120,8 +135,84 @@ function sheetsHtml(st, c) {
   return pieceHtml(BARE, "bare", c.mix) + pieceHtml(SHEET, "sheet", c.mix);
 }
 
+// ——— 郵票冊: the owner's stamps in the album's printed frames ———
+const STAMP_W = 176, STAMP_H = 211.2; // a stamp laid out at four times its millimetres (44 × 52.8, the printed frame's), carried onto its frame
+const PAPER = [237, 229, 213]; // style.css .stamp --s-paper: the stamp's own paper, which the light laid over it is worked out against
+const cellsOf = (st) => (st?.items || []).filter((a) => /^muenzkabinett\.stamp\d\d$/.test(a.id)).sort((a, b) => (a.id < b.id ? -1 : 1));
+const unesc = (u) => u.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+// stampHtml's markup for an issue, drawn once per d.stamps (a new drawing of the palace brings a new one: a robin found since shows),
+// its pictures' addresses taken out (data-src, no lazy loading): they go in once the turn has arrived (wire)
+const DRAWN = new WeakMap();
+function drawn(d, n) {
+  const s = d.stamps;
+  if (!s || !Array.isArray(s.list) || typeof s.html !== "function") return [];
+  let m = DRAWN.get(s);
+  if (!m) DRAWN.set(s, (m = new Map()));
+  return s.list.slice(0, n).map((iss) => {
+    let x = m.get(iss.date);
+    if (!x) {
+      let h = ""; try { h = String(s.html(iss) || ""); } catch { /* drawn as nothing: the frame stays paper */ }
+      const urls = [...h.matchAll(/<img src="([^"]+)"/g)].map((r) => unesc(r[1]));
+      x = { date: iss.date, html: h.replace(/<img src="/g, '<img data-src="').replace(/\sloading="lazy"/g, ""), urls };
+      m.set(iss.date, x);
+    }
+    return x;
+  });
+}
+// the stamps' pictures fetched ahead at the threshold, as the album page fetches them (no referrer), and kept decoded
+const STAMP_PIC = new Map();
+function stampPic(url) {
+  let p = STAMP_PIC.get(url);
+  if (!p) {
+    const im = new Image(); im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.src = url;
+    p = (im.decode ? im.decode() : new Promise((r) => { im.onload = im.onerror = r; })).then(() => im, () => im);
+    STAMP_PIC.set(url, p);
+    if (STAMP_PIC.size > 48) STAMP_PIC.delete(STAMP_PIC.keys().next().value);
+  }
+  return p;
+}
+const N_FRAMES = 18; // the open spread's frames (3 × 3 a page)
+function warmStamps(d) { if (typeof Image !== "undefined") for (const x of drawn(d, N_FRAMES)) x.urls.forEach(stampPic); }
+// the light on a stamp: its frame's paper in the picture at this hour against the stamp's own paper, one colour laid over it
+// (a rough first go: one layer, never two stacked)
+function shade(an, mix) {
+  const L = an?.light; if (!L || !L[mix.a] || !L[mix.b]) return null;
+  const T = [0, 1, 2].map((i) => L[mix.a][i] * (1 - mix.t) + L[mix.b][i] * mix.t);
+  const lum = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2], a = Math.min(0.85, Math.max(0, 1 - lum(T) / lum(PAPER)));
+  if (a < 0.01) return null;
+  return { a, c: [0, 1, 2].map((i) => Math.round(Math.min(255, Math.max(0, (T[i] - (1 - a) * PAPER[i]) / a)))) };
+}
+const shadeCss = (sh) => (sh ? `background:rgb(${sh.c.join(" ")});opacity:${f(sh.a)}` : "opacity:0");
+// the light laid inside the stamp's perforation (its .sp, which the stamp's mask cuts): just before the .sp closes
+const lay = (h, sh) => h.replace(/<\/span><\/(span|a)>\s*$/, (end) => `<i class="pl-muenzkabinett-shade" style="${shadeCss(sh)}"></i>${end}`);
+const SEEN = new Set(); // the sets of stamps already shown once (their pictures decoded): those come in at once on arrival
+function albumHtml(d, c) {
+  const st = c.st, cells = cellsOf(st), al = item(st, ALBUM), list = drawn(d, cells.length);
+  let s = "";
+  if (al && list.length) { // one piece the size of the open album (its depth), each stamp carried onto its frame inside it
+    const [x0, y0, x1, y1] = bb(al.quad).map((v, i) => (i < 2 ? Math.floor(v) : Math.ceil(v)));
+    const k = list.map((x) => x.date).join(",");
+    s += `<div class="pl-muenzkabinett-stamps"${dd(al)} data-key="${esc(k)}" style="left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px" aria-hidden="true">`
+      + list.map((x, i) => `<div class="pl-muenzkabinett-cell" data-i="${i}" style="transform:${c.quadMatrix(STAMP_W, STAMP_H, cells[i].quad.map(([x_, y_]) => [x_ - x0, y_ - y0]))}">${lay(x.html, shade(cells[i], c.mix))}</div>`).join("")
+      + "</div>";
+  }
+  return s + aplateHtml(st, d, c);
+}
+// the brass on the stand (300 × 40 mm): Briefmarken and the count in Roman figures between its screws, as the case's; or 還沒有郵票
+function aplateHtml(st, d, c) {
+  const an = item(st, "muenzkabinett.album_plate");
+  if (!an) return "";
+  const n = countOf(d, "stamps"), w = Math.round((an.size_m?.[0] || 0.3) * 1000), h = Math.round((an.size_m?.[1] || 0.04) * 1000);
+  const sc = an.screws_m || [0.016, w / 1000 - 0.016], room = Math.max(40, (sc[1] - sc[0]) * 1000 - 28); // between the screws, less their heads and a margin
+  const fit = (t, em, max) => Math.min(max, room / Math.max(1, [...t].length * em));
+  const body = n ? `<b style="font-size:${f(fit(`Briefmarken · ${ROMAN(n)}`, 0.66, h * 0.56))}px">Briefmarken<i> · </i>${esc(ROMAN(n))}</b>`
+    : `<b class="pl-muenzkabinett-zh" style="font-size:${f(fit("還沒有郵票", 1.16, h * 0.62))}px">還沒有郵票</b>`;
+  return `<div class="pl-muenzkabinett-plate pl-muenzkabinett-aplate"${dd(an)} style="width:${w}px;height:${h}px;--l:${f(c.lit(an, c.mix))};transform:${c.quadMatrix(w, h, an.quad)}" aria-hidden="true">${body}</div>`;
+}
+
 export function overlay(id, d, c) {
-  if (id !== CASE) { preload(wanted(d, c.mix)); return ""; } // at the threshold (or stepping into it): the pieces made ready
+  if (id === ALBUM) return albumHtml(d, c);
+  if (id !== CASE) { preload(wanted(d, c.mix)); warmStamps(d); return ""; } // at the threshold (or stepping into it): the pieces and the stamps made ready
   if (empty(d)) return plateHtml(c.st, d, c); // under the sheet: the brass alone, outside the cloth
   return caseHtml(d, c.mix) + (unveil(d) ? sheetsHtml(c.st, c) : "") + plateHtml(c.st, d, c);
 }
@@ -132,7 +223,7 @@ export function overlay(id, d, c) {
 const LIFT_MS = 380, LIFT_K = 1.45;
 const pc = ([x, y, w, h]) => `left:${f((x / 804) * 100)}%;top:${f((y / 1748) * 100)}%;width:${f((w / 804) * 100)}%;height:${f((h / 1748) * 100)}%`;
 const inSafe = ([x0, y0, x1, y1]) => [Math.max(SAFE[0], x0), Math.max(SAFE[1], y0), Math.min(SAFE[2], x1), Math.min(SAFE[3], y1)];
-function lift(root, [px, py], href) { // returns what stops it (null once it cannot be stopped)
+function lift(root, [px, py], href, at = CASE) { // returns what stops it (null once it cannot be stopped)
   const s = root.querySelector(".pl-st"), from = location.hash;
   if (!s || calm()) { location.hash = href; return null; }
   root.classList.add("moving");
@@ -144,14 +235,14 @@ function lift(root, [px, py], href) { // returns what stops it (null once it can
   function stop() { // left before the page opened: no page, the picture as it was (and the walk, if one began, keeps its "moving")
     if (done) return;
     end(); undo();
-    if (root.dataset.at === CASE) root.classList.remove("moving");
+    if (root.dataset.at === at) root.classList.remove("moving");
   }
   function go() {
     if (done) return;
-    if (!(root.isConnected && root.dataset.at === CASE && location.hash === from)) { stop(); return; }
+    if (!(root.isConnected && root.dataset.at === at && location.hash === from)) { stop(); return; }
     end();
     location.hash = href; // the page is drawn in the palace's place (app.js), the step held as it is cross-faded away
-    setTimeout(() => { if (root.isConnected && root.dataset.at === CASE) { undo(); root.classList.remove("moving"); } }, 1500); // the palace still here after all
+    setTimeout(() => { if (root.isConnected && root.dataset.at === at) { undo(); root.classList.remove("moving"); } }, 1500); // the palace still here after all
   }
   addEventListener("hashchange", stop);
   timer = setTimeout(go, LIFT_MS + 250); // the page opens even if the animation's end never comes (a hidden tab)
@@ -166,8 +257,9 @@ const keep = (fn) => (typeof WeakRef === "function" ? new WeakRef(fn) : { deref:
 
 export function wire(root, id, d, c) {
   last?.deref()?.(); last = null;
+  if (id === ALBUM) return wireAlbum(root, d, c);
   const st = c.st, gone = [];
-  if (id !== CASE) { preload(wanted(d, c.mix)); return null; }
+  if (id !== CASE) { preload(wanted(d, c.mix)); warmStamps(d); return null; }
   if (empty(d)) { try { store.set(K_EMPTY, 1); } catch { /* private mode */ } } // the empty case seen (at the case, not from its threshold)
   let off = false;
   const undo = () => { if (off) return; off = true; gone.forEach((g) => g()); };
@@ -229,6 +321,64 @@ export function wire(root, id, d, c) {
     if (el && pl) el.style.setProperty("--l", f(c.lit(pl, m)));
   };
   const mo = new MutationObserver(sync); // on the station's own two pictures (inside the palace): nothing outside it is watched
+  ims().forEach((im) => mo.observe(im, { attributes: true, attributeFilter: ["src", "style"] }));
+  gone.push(() => mo.disconnect());
+  return undo;
+}
+
+// ——— at the album: its stamps' pictures put in now the turn is over, the tap, the hour ———
+function wireAlbum(root, d, c) {
+  const st = c.st, gone = [];
+  let off = false;
+  const undo = () => { if (off) return; off = true; gone.forEach((g) => g()); };
+  last = keep(undo);
+  // the pictures go in; the stamps come in once they are decoded (4 s at most), at once if this set was shown before
+  const box = root.querySelector(".pl-st .pl-muenzkabinett-stamps");
+  if (box) {
+    const ims = [...box.querySelectorAll("img[data-src]")];
+    for (const im of ims) { im.referrerPolicy = "no-referrer"; im.src = im.dataset.src; im.removeAttribute("data-src"); }
+    const show = () => { if (!box.isConnected) return; box.classList.add("pl-muenzkabinett-in"); SEEN.add(box.dataset.key); };
+    if (SEEN.has(box.dataset.key) || !ims.length || calm()) show();
+    else {
+      let t = 0;
+      Promise.race([Promise.all(ims.map((i) => (i.decode ? i.decode().catch(() => {}) : 0))), new Promise((r) => { t = setTimeout(r, 4000); })]).then(() => { clearTimeout(t); show(); });
+    }
+  }
+  // the tap: the album and the brass under it, one link
+  const al = item(st, ALBUM), ap = item(st, "muenzkabinett.album_plate");
+  if (al) {
+    const qs = [al.quad, ...(ap ? [ap.quad] : [])].map(bb);
+    const rect = inSafe([Math.min(...qs.map((q) => q[0])) - 6, Math.min(...qs.map((q) => q[1])) - 6, Math.max(...qs.map((q) => q[2])) + 6, Math.max(...qs.map((q) => q[3])) + 8]);
+    const taps = document.createElement("div"); taps.className = "pl-muenzkabinett-tap";
+    const n = countOf(d, "stamps"), label = n ? `郵票冊：${n} 張` : "郵票冊：還沒有郵票";
+    taps.innerHTML = `<a href="${ALBUM_PAGE}" style="${pc([rect[0], rect[1], rect[2] - rect[0], rect[3] - rect[1]])}" aria-label="${esc(label)}"></a>`;
+    let stopLift = null;
+    taps.querySelector("a").addEventListener("click", (e) => {
+      e.preventDefault();
+      if (root.classList.contains("moving") || !root.isConnected) return;
+      const b = root.getBoundingClientRect(), k = b.width / 804;
+      const p = e.detail && k > 0 ? [(e.clientX - b.left) / k, (e.clientY - b.top) / k] : null; // the point tapped (a key: the middle)
+      const inside = p && p[0] >= rect[0] && p[0] <= rect[2] && p[1] >= rect[1] && p[1] <= rect[3];
+      stopLift = lift(root, inside ? p : [(rect[0] + rect[2]) / 2, (rect[1] + rect[3]) / 2], ALBUM_PAGE, ALBUM);
+    });
+    root.querySelector(".pl-hot")?.after(taps);
+    gone.push(() => { stopLift?.(); taps.remove(); });
+  }
+  // the hour: when enfilade.js changes the station's two pictures, the light on each stamp and on the brass follows
+  const cells = cellsOf(st);
+  const ims = () => [...root.querySelectorAll(".pl-st .pl-im")];
+  const sync = () => {
+    if (!root.isConnected) { undo(); return; }
+    const [a, b] = ims(); const k = (im) => (String(im?.src || "").match(/\/([a-z]+)\.[0-9a-f]{8}\.webp/) || [])[1];
+    const m = { a: k(a) || c.mix.a, b: k(b) || c.mix.b, t: Number(b?.style.opacity || 0) };
+    for (const el of root.querySelectorAll(".pl-st .pl-muenzkabinett-cell")) {
+      const sh = el.querySelector(".pl-muenzkabinett-shade"), an = cells[Number(el.dataset.i)];
+      if (sh && an) sh.style.cssText = shadeCss(shade(an, m));
+    }
+    const el = root.querySelector(".pl-st .pl-muenzkabinett-aplate");
+    if (el && ap) el.style.setProperty("--l", f(c.lit(ap, m)));
+  };
+  const mo = new MutationObserver(sync);
   ims().forEach((im) => mo.observe(im, { attributes: true, attributeFilter: ["src", "style"] }));
   gone.push(() => mo.disconnect());
   return undo;

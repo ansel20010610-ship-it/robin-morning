@@ -2521,7 +2521,9 @@ function drawEnfilade(at) {
   const DRAWERS = [["stamps", "郵票冊", st, st ? "張" : "還沒有郵票"], ["marks", "劃線本", n, n ? "處劃線" : "還沒有劃線"], ["world", "你讀過的世界", w, w ? "國" : "還沒出發"],
     ["museum", "美術館", mul, mul ? "件" : "還沒有作品"], ["poems", "詩箋", pol, pol ? "張" : "還沒有詩箋"], ["prints", "版畫冊", prl, prl ? "張" : "還沒有版畫"], ["medals", "紀念章", mdl, mdl ? "枚" : "還沒有紀念章"],
     ["records", "唱片櫃", rc, rc ? "張" : "還沒有唱片"], ["shelf", "我的書架", bk, bk ? "冊" : "書架空著"], ["list", "收進來的", sv, sv ? "篇" : "還沒有收藏的文章"]];
-  const d = { drawers: DRAWERS, medals: { earned: medals(), first: publishedIssues().map((i) => i.date).sort()[0] || twNow().date }, books, reading, records: rcl, museum: mu, fresh: { museum: freshIn("museum", mu) }, seen: { museum: saw("museum", mu) }, bird: sonder(), at, enter: at === "vorzimmer.axis" && !efStation(cameFrom) };
+  const d = { drawers: DRAWERS, medals: { earned: medals(), first: publishedIssues().map((i) => i.date).sort()[0] || twNow().date }, books, reading, records: rcl, museum: mu, fresh: { museum: freshIn("museum", mu) }, seen: { museum: saw("museum", mu) }, bird: sonder(), at, enter: at === "vorzimmer.axis" && !efStation(cameFrom),
+    // 郵票冊 in the coin room (一、7 粗版): the stamps earned, newest first, drawn as the album page draws them (the room's module does not import stamps.js)
+    stamps: { list: stl, html: (i) => stampHtml({ ...i, articles: sortArticles(i.articles || [], i.date) }, { earned: true, bird: birdsFound().has(i.date) }) } };
   main.innerHTML = `<div class="sammlung"><h1 class="sc-sr">收藏</h1>${enfiladeHtml(d)}</div>`;
   wireBack();
   wireEnfilade(main.querySelector(".pl"), d);
@@ -2638,6 +2640,7 @@ function yearbook(pubs, done, read) {
   };
 }
 function viewStamps() {
+  if (efStation(location.hash)) { drawEnfilade(efStation(location.hash)); document.title = `郵票冊｜${S.cfg.title}`; return; } // 宮殿穿堂 (一、7 粗版, 甲 for now): #/stamps is the album in the coin room (muenzkabinett.album); the page as it was is #/stamps/album
   // "Today's" slot is the current issue, as on the front page and in streak(): before 07:30 that is yesterday's paper,
   // still to be read and stamped, not a day missed (audit 2026-11-09).
   const pubs = publishedIssues(), done = digestDone(), today = pubs[0]?.date;
@@ -2665,8 +2668,8 @@ function viewStamps() {
 // stamp across the page with its issue line under it and one quiet way into the issue itself. A detail page (back arrow).
 function viewStamp(date) {
   const issue = issueBy(date), done = digestDone().has(date);
-  const top = `<div class="topbar"><div class="in"><a class="icon-btn" data-back href="#/stamps" aria-label="返回">${ICON.back}</a><div class="title">郵票冊</div></div></div>`;
-  if (!issue || !isPublished(date) || !done) { main.innerHTML = `${top}<div class="wrap"><p class="empty">${emptyArt("stamp")}這一格還沒有郵票。<a href="#/stamps">回郵票冊</a></p></div>`; wireBack(); return; }
+  const top = `<div class="topbar"><div class="in"><a class="icon-btn" data-back href="#/stamps/album" aria-label="返回">${ICON.back}</a><div class="title">郵票冊</div></div></div>`;
+  if (!issue || !isPublished(date) || !done) { main.innerHTML = `${top}<div class="wrap"><p class="empty">${emptyArt("stamp")}這一格還沒有郵票。<a href="#/stamps/album">回郵票冊</a></p></div>`; wireBack(); return; }
   // 創刊紀念郵票 opens with a show (the owner, 2026-11-08: 點開來個特效): it turns in out of the dark like a coin, a glint
   // runs across it, a ring of light goes out, a sunburst wakes behind it and keeps turning, gold flakes fall (style.css
   // .stamp-page.erst-page, goldRain).
@@ -2681,7 +2684,7 @@ function viewStamp(date) {
   // A tap on the blank page (not the stamp, not a link) goes back to the album, as closing a thing held up to look at.
   main.querySelector(".stamp-page").addEventListener("click", (e) => {
     if (e.target.closest("a, button, .stamp")) return;
-    if (routed) history.back(); else location.hash = "#/stamps";
+    if (routed) history.back(); else location.hash = "#/stamps/album";
   });
   document.title = `郵票 ${issueNr(issue.no)}｜${S.cfg.title}`;
 }
