@@ -722,11 +722,12 @@ async function glRun(segs, rigs, to, mix, last = true) {
 // 兩種「跳到別處」的走法整趟照下面的速度：在宮殿裡（房間、內頁站、子畫面）按下方導覽列的「收藏」走回前廳門檻（rushHome，app.js 呼叫），
 // 和在近看平面圖點一間房走進去（從 PLAN_AT 出發、有直走的那一趟）。一樣是一間一間走過去（直走、轉身照舊），只是快；平常一步一步
 // 滑著走、點門洞、返回箭頭的速度不動（另一種讀法「全部走路都加快」沒做）。
-// 速度樣張（編輯部自訂，社長挑完只留一種、拿掉開關）：網址 ?walk=甲｜乙｜丙，或 localStorage rm.palace.walk（預覽站驗收台切）；沒設是乙。
-//   甲：整趟約 1.2 秒，不論多遠。乙：整趟約 2 秒。丙：直走每公尺 60 ms，整趟上限 2.5 秒。
-//   轉身（轉回門檻、轉向那一間的內頁站）每次 turn ms，其餘給直走、照各段長短分；每一段都不比平常慢。
+// 速度樣張（社長 12-06 又說「我說的走路要快但也不要太快」，三種照統籌改；社長挑完只留一種、拿掉開關）：網址 ?walk=甲｜乙｜丙，
+// 或 localStorage rm.palace.walk（預覽站驗收台切）；沒設是乙。
+//   甲：整趟約 2 秒，不論多遠。乙：整趟約 3 秒。丙：直走每公尺 90 ms，整趟上限 4 秒（前廳門檻到錢幣陳列室門檻約 3.5 秒）。
+//   轉身（轉回門檻、轉向那一間的內頁站）每次 turn ms（編輯部自訂），其餘給直走、照各段長短分；每一段都不比平常慢。
 const PLAN_AT = "vorzimmer.plan";
-const RUSH = { 甲: { total: 1200, turn: 250 }, 乙: { total: 2000, turn: 400 }, 丙: { perM: 60, cap: 2500, turn: 400 } };
+const RUSH = { 甲: { total: 2000, turn: 400 }, 乙: { total: 3000, turn: 500 }, 丙: { perM: 90, cap: 4000, turn: 500 } };
 function rushPace() {
   let k = "";
   try { k = new URLSearchParams(location.search).get("walk") || localStorage.getItem("rm.palace.walk") || ""; } catch { /* storage off */ }
