@@ -2,12 +2,12 @@
   "column": "football",
   "date": "2026-12-07",
   "title": "佩德里確定缺席曼城，皇馬卻只踢成 1 比 1",
-  "dek": "亞馬爾和佩德里都缺席週二的歐冠。皇馬同一晚少一人踢平，西甲差距是 8 分。",
+  "dek": "亞馬爾和佩德里都缺席週三凌晨的歐冠。皇馬同一晚少一人踢平，西甲差距是 8 分。",
   "brief": "佩德里確診右側輕微腹股溝傷，缺席台灣週三凌晨 4 點對曼城的歐冠，亞馬爾也不在。皇馬同一晚作客 Athletic 踢成 1 比 1，西甲仍差巴薩 8 分。英超昨晚公布 958 頁的曼城裁決，曼城說裁決有明顯錯誤、已經上訴。",
   "topic_key": "football:2026-12-07",
   "form": "compare",
   "voice": "fan",
-  "updated_at": "2026-12-07T02:51:00+08:00",
+  "updated_at": "2026-12-07T02:58:46+08:00",
   "spoiler": null,
   "disclaimer": null,
   "next": {
@@ -42,7 +42,7 @@
     },
     {
       "type": "p",
-      "text": "缺席的場次是 ESPN 列的：週二對曼城、12 月 12 日西甲對馬拉加、12 月 15 日國王盃對薩拉戈薩，他都不會上。要休多久，官網沒給數字。10 到 15 天這個說法，是 Goal 轉述西班牙《世界體育報》，說檢查顯示要這麼久。12 月 19 日對皇家社會，官網說沒有排除他能出賽，要看恢復的情況。那場是巴薩今年最後一場比賽，之後休息約兩週過聖誕。"
+      "text": "缺席的場次，ESPN 列了對曼城、西甲對馬拉加、國王盃對薩拉戈薩三場，他都不會上。日期照官網賽程：週二、12 月 12 日、12 月 15 日。要休多久，官網沒給數字。10 到 15 天這個說法，是 Goal 轉述西班牙《世界體育報》，說檢查顯示要這麼久。12 月 19 日對皇家社會，官網說沒有排除他能出賽，要看恢復的情況。那場是巴薩今年最後一場比賽，之後休息約兩週過聖誕。"
     },
     {
       "type": "h",
@@ -74,7 +74,7 @@
     },
     {
       "type": "p",
-      "text": "西甲積分榜現在是：巴薩 16 場 45 分，皇馬同樣 16 場 37 分，**差 8 分**。上一篇寫的是領先 9 分、巴薩多踢一場，現在場數一樣了。馬競 15 場 34 分，台灣今天凌晨 4 點主場對貝蒂斯，我寫稿的時候還沒開踢，結果下一篇補。Getafe 對 Valencia 台灣凌晨 1 點半開踢，我查的時候是 0 比 0，比賽進行中，終場比分也等下一篇。"
+      "text": "西甲積分榜現在是：巴薩 45 分，皇馬 37 分，兩隊都踢了 16 場，巴薩**領先 8 分**。馬競 15 場 34 分，台灣今天凌晨 4 點主場對貝蒂斯，截至台灣凌晨 2 點 45 分還沒開踢，結果下一篇補。Getafe 對 Valencia 台灣凌晨 1 點半開踢，截至凌晨 2 點 45 分是 0 比 0，比賽進行中，終場比分也等下一篇。"
     },
     {
       "type": "h",
@@ -127,7 +127,7 @@
     },
     {
       "type": "p",
-      "text": "巴薩這邊有三個人以前穿過曼城的球衣：Cancelo、Gabriel Jesus、Eric García。戈登在 Everton 和 Newcastle 的時候，對曼城踢過 13 場，1 勝 1 和 11 敗。曼城那邊，哈蘭德歐冠進了 62 球，再進 2 球就追平姆巴佩的 64 球，成為 27 歲以前歐冠進球第二多的人，第一是梅西的 67 球。"
+      "text": "巴薩這邊有四個人以前穿過曼城的球衣：Cancelo、Gabriel Jesus、Eric García，還有羅德里，他在曼城待了七年。戈登在 Everton 和 Newcastle 的時候，對曼城踢過 13 場，1 勝 1 和 11 敗。曼城那邊，哈蘭德歐冠進了 62 球，再進 2 球就追平姆巴佩的 64 球，成為 27 歲以前歐冠進球第二多的人，第一是梅西的 67 球。"
     },
     {
       "type": "p",
@@ -156,7 +156,7 @@
         {
           "headline": "英超公布曼城裁決全文：958 頁、九個球季，曼城說已經上訴",
           "summary": "英超 12 月 6 日公布獨立委員會對曼城案的完整裁決，核心裁決加 37 份附錄，共 958 頁，涵蓋九個球季。委員會判曼城所有嚴重違規項目有罪，大部分不合作項目也有罪。少量內容塗黑，部分是為了醫療隱私；9 月 29 日核心裁決裡大部分塗黑的內容這次已經解除。",
-          "source": "Premier League",
+          "source": "Premier League、ESPN、Sky Sports",
           "url": "https://www.premierleague.com/en/news/4787008/independent-commissions-full-decision-on-manchester-city-6-december-2026",
           "when": "12 月 6 日 23:57",
           "place": "GB"
@@ -179,7 +179,7 @@
         },
         {
           "headline": "Schalke 0 比 1 Dortmund，Dortmund 回到德甲第 1",
-          "summary": "魯爾區死對頭的德比，19 分鐘 Guirassy 在禁區內右腳進球，Maximilian Beier 助攻。Dortmund 12 場 27 分，Bayern 26 分、Leverkusen 25 分、Freiburg 24 分。Goal 的統計說 Schalke 本季主場已經 482 分鐘沒進球，是德甲首例。",
+          "summary": "魯爾區死對頭的德比，19 分鐘 Guirassy 在禁區內右腳進球，Maximilian Beier 助攻。Dortmund 12 場 27 分，Bayern 26 分、Leverkusen 25 分、Freiburg 24 分。Goal 的統計說 Schalke 本季主場已經 482 分鐘沒進球，是德甲的開季紀錄。",
           "source": "Goal",
           "url": "https://www.goal.com/en/news/borussia-dortmund-win-at-arch-rivals-schalke-04-as-hosts-set-unwanted-bundesliga-record/blte78c650d1ed73f0b",
           "when": "12 月 6 日 22:30 開球",
@@ -196,7 +196,7 @@
         {
           "headline": "2028 歐洲盃外圍賽抽籤：西班牙、法國要先踢八強賽",
           "summary": "UEFA 在貝爾法斯特抽出 54 隊的 12 個小組，12 組冠軍加 8 個最佳第二名，共 20 隊直接晉級，外圍賽 2027 年 3 月 26 日開打。西班牙和法國要先踢 2027 年 3 月的國家聯賽八強賽，勝者進 A 組（Czechia、Poland、Faroe Islands），敗者進 B 組（Ireland、North Macedonia、Armenia）。英格蘭先對 Norway，贏了進 E 組，輸了進 D 組。",
-          "source": "Goal",
+          "source": "UEFA、Goal",
           "url": "https://www.goal.com/en/news/spain-france-and-england-appear-to-land-favourable-euro-2028-qualifying-draws/blt512149945fa73189",
           "when": "12 月 7 日凌晨 01:00 抽籤",
           "place": [
