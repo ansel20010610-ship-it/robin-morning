@@ -19,6 +19,13 @@
     ],
     "note": "精簡：artwork（timeline，霍爾班《大使們》）、concept（qa，P 值）；查事實各抓 8／10 處已改；第 1 班已回報，無接手"
   },
+  "3": {
+    "finished_at": "2026-12-07T03:18:34+08:00",
+    "missing": [
+      "news"
+    ],
+    "note": "精簡：canon（歌劇《奧菲歐》，walk/critic）、football（compare/fan）；非比賽夜，football 照完整鏈試讀與查事實；未接第 1 班（三欄皆已存在）；已查事實、試讀、自己改各一次；validate 無機器腔 WARN"
+  },
   "column": {
     "finished_at": "2026-12-06T22:47:19+08:00",
     "missing": [
