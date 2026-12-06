@@ -1,0 +1,243 @@
+{
+  "column": "obituary",
+  "date": "2026-12-07",
+  "status": "update",
+  "form": "reverse",
+  "voice": "eulogist",
+  "title": "拉・蒙特・楊，91 歲：讓一個音響很久的人",
+  "dek": "他寫過只有兩個音、要「持續很久」的曲子，也寫過整首只有一句話的曲子：畫一條直線，然後跟著它走。",
+  "brief": "美國作曲家拉・蒙特・楊（La Monte Young）12 月 4 日週五晚上在紐約家中過世，享年 91 歲，他和妻子創辦的 MELA 基金會說死因是自然原因。他被視為最早的美國極簡主義作曲家之一，也是 drone（長時間不變的持續低音）音樂的先驅。他留下的東西今天還找得到：紐約的 Dream House、一套超過五小時的鋼琴錄音，還有一本可以免費下載的 1963 年作品集。",
+  "topic_key": "obituary:young-2026",
+  "updated_at": "2026-12-07T05:31:11+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "f0",
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/4/4e/The_Sundara_All_Star_Band.jpg",
+    "width": 600,
+    "height": 397,
+    "alt": "一個牆面打著洋紅色光的房間：牆上有兩團紫色的光斑，前方地板上坐著六個人，有人抱著吉他、有人拿著麥克風，右前方的人身前放著一面小鼓。",
+    "caption": "不是 La Monte Young 本人（Commons 沒有他的授權照片）：這是 2017 年 The Sundara All-Star Band 在紐約 MELA Dream House 演出 Jung Hee Choi 作品的照片。Dream House 是 Young 和 Zazeela 做的聲光空間；照片是 2017 年的樣子，不是今天。",
+    "credit": "Erosika（Wikimedia Commons，自行拍攝）",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Sundara_All_Star_Band.jpg",
+    "made": "2017（攝影）"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "**拉・蒙特・楊（La Monte Young）**是美國作曲家，12 月 4 日（週五晚上，紐約）在家中過世，91 歲。消息由 **MELA 基金會**宣布，這是他和妻子 Marian Zazeela 1985 年創辦的藝術組織，聲明由執行長 Jung Hee Choi 署名。聲明說他是在紐約的家中「安詳地」因自然原因過世，那間房子他自 1963 年起住了六十多年；Zazeela 已在 2024 年過世。聲明另外說，之後會有更完整的訃告。"
+    },
+    {
+      "type": "p",
+      "text": "他的音樂不容易找到，影響卻很大。他最出名的做法，是讓一個音持續很久，久到你不再聽旋律，改聽聲音本身。這裡有兩個詞先講清楚。**極簡主義**是 1960 年代美國興起的音樂風格，用很少的材料、很慢的變化，讓人把注意力放在聲音上，Steve Reich、Philip Glass、Terry Riley 都是這一派，Young 通常排在最前面。**Drone** 是一個音（或幾個音）一直不變地持續下去，底下不換和弦；印度古典音樂裡的 tanpura 就是這樣。"
+    },
+    {
+      "type": "p",
+      "text": "Brian Eno 稱他「The Daddy of Us All」，意思大概是「我們大家的老爸」。Rolling Stone 寫，他的實驗替 Reich 和 Glass 鋪了路。MELA 的聲明說，他的想法影響了 Fluxus、實驗音樂，以及環境音樂和 drone 一路的音樂。Pitchfork 和 Rolling Stone 都在 12 月 6 日刊出訃聞，兩家都說消息由 MELA 證實。"
+    },
+    {
+      "type": "timeline",
+      "title": "他的幾個年份",
+      "items": [
+        {
+          "when": "1958 年",
+          "label": "《Trio for Strings》",
+          "note": "只用長音與休止符寫成，MELA 說它被普遍視為第一首極簡主義作品"
+        },
+        {
+          "when": "1960 年",
+          "label": "搬到紐約，寫《Compositions 1960》",
+          "note": "一套只有文字指示的作品"
+        },
+        {
+          "when": "1962 年",
+          "label": "成立 Theatre of Eternal Music",
+          "note": "早期成員有 Tony Conrad 和 John Cale"
+        },
+        {
+          "when": "1966 年",
+          "label": "Dream House 第一次推出",
+          "note": "在他和 Marian Zazeela 位於 Church Street 的閣樓"
+        },
+        {
+          "when": "1974 年",
+          "label": "《The Well-Tuned Piano》在羅馬演出",
+          "note": "1964 年動筆，之後修改超過 25 年"
+        },
+        {
+          "when": "1981.10.25",
+          "label": "Gramavision 錄下這首鋼琴曲",
+          "note": "1987 年發行五張 CD"
+        },
+        {
+          "when": "2024 年",
+          "label": "Zazeela 過世",
+          "note": "MELA 聲明寫她生於 1940 年"
+        },
+        {
+          "when": "2026.12.4",
+          "label": "他在紐約家中過世，91 歲",
+          "note": "MELA 聲明：自然原因，週五晚上"
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "今天可以從哪裡遇見他"
+    },
+    {
+      "type": "p",
+      "text": "最直接的是 **Dream House**。它是 Young 和 Zazeela 做的長期聲光裝置：房間裡有一直不停的聲音（持續不變的純音，也就是正弦波），加上 Zazeela 做的洋紅色燈光，人在房間裡走動，聽到的聲音就跟著變。Pitchfork 寫它自 1993 年起一直在紐約 Tribeca 展出。地址是 **275 Church Street，3rd Floor，New York, NY 10013**，也是 MELA 的地址。官網公布的開放時間與票價請先確認；官網在訃告同一頁貼了 12 月 5 日休館的通知，之後怎麼運作，聲明沒有寫。Zazeela 曾說：「聲音和光合成一個經驗，需要一種新的、至少是不一樣的注意方式。」"
+    },
+    {
+      "type": "p",
+      "text": "想在家聽，找 **《The Well-Tuned Piano》**（調律準確的鋼琴）。平常的鋼琴把一個八度平均分成十二份；他改用**純律**，音和音的距離按簡單的整數比來調，例如 3:2 的五度。MELA 的聲明說，在這類作品裡，調音、拉長的時間和環境，本身就成了作曲的材料。這首曲子他 1964 年動筆，1974 年帶到羅馬演出，之後又改了超過 25 年。Gramavision 公司 1981 年 10 月 25 日在紐約錄下它，1987 年出成五張 CD，超過五小時。MELA 網頁收錄了當年的樂評，Alan Rich 1987 年 7 月 27 日在 Newsweek 寫：「Its five hours seem remarkably short.」"
+    },
+    {
+      "type": "music",
+      "composer": "拉・蒙特・楊（La Monte Young）",
+      "work": "《調律準確的鋼琴》，1981 年 10 月 25 日版（81 X 25）",
+      "work_original": "The Well-Tuned Piano (81 X 25)",
+      "composed": "1964 年動筆，之後修改超過 25 年；1974 年在羅馬演出",
+      "performers": "La Monte Young 鋼琴",
+      "recording": "Gramavision，1981 年 10 月 25 日錄音（紐約），1987 年發行五張 CD",
+      "duration": "超過 5 小時",
+      "movements": [],
+      "spotify": {
+        "album": "",
+        "tracks": [],
+        "query": "La Monte Young The Well-Tuned Piano 81 X 25",
+        "artist_hint": "La Monte Young",
+        "track_filter": [
+          "Well-Tuned Piano"
+        ]
+      }
+    },
+    {
+      "type": "p",
+      "text": "他很少出唱片。2020 年他對《紐約時報》說：「I'm only interested in releasing masterpieces.」（我只對發行傑作有興趣。）Rolling Stone 也說，找他的音樂本來就得花功夫。"
+    },
+    {
+      "type": "p",
+      "text": "另一個入口不用花錢：他 1963 年和 Jackson Mac Low 合編的 **《An Anthology of Chance Operations》**，UbuWeb 有免費 PDF（35 MB）。書裡收的是只有指示或圖表的作品，和他 1960 年寫的《Compositions 1960》是同一路。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "document",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/An_Anthology_of_Chance_Operations.jpg/1280px-An_Anthology_of_Chance_Operations.jpg",
+      "width": 1280,
+      "height": 1186,
+      "alt": "一本方形書的封面：黑底上用橘色的粗體大字塊拼成一整面，字有橫有直，可辨認的詞有 STORIES、Diagrams、MUSIC、POETRY、ESSAYS、Dance constructions、COMPOSITIONS。",
+      "caption": "《An Anthology of Chance Operations》封面，1963 年。UbuWeb 標明 La Monte Young 是這本書的編者（Commons 另列 Jackson Mac Low）；書裡收各種只有指示或圖表的作品。UbuWeb 提供這本書的免費 PDF。",
+      "credit": "La Monte Young、Jackson Mac Low 等編（經 UbuWeb 取得，Wikimedia Commons）",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:An_Anthology_of_Chance_Operations.jpg",
+      "made": "1963"
+    },
+    {
+      "type": "h",
+      "text": "往回走：幾個時刻"
+    },
+    {
+      "type": "p",
+      "text": "**2000 年**，一張叫《Inside the Dream Syndicate, Volume I: Day of Niagara (1965)》的唱片發行，內容是他的樂團 1965 年的錄音（外界也叫這個樂團 Dream Syndicate）。Young 沒有同意這張唱片發行。Pitchfork 寫，他手上有原始錄音，主張自己是這首曲子唯一的作曲者，也不滿意混音的品質和長度；Cale 與 Conrad 的立場是，這是大家一起演奏、即興出來的作品。三個人為作者歸屬爭了很久。他談起自己也不繞彎。2020 年他對《紐約時報》說：「I don't want to be overbearing, but I think I'm one of the greatest musicians who ever lived.」（我不想咄咄逼人，但我認為我是史上最偉大的音樂家之一。）"
+    },
+    {
+      "type": "p",
+      "text": "**1966 年**，他和 Zazeela 在紐約 Church Street 的閣樓第一次推出 Dream House。**1970 年前後**，他迷上印度聲樂家 **Pandit Pran Nath** 的錄音，和 Zazeela 去印度找他，拜他為師，後來又請他到美國。Pran Nath 住進他們的閣樓，一直住到 1996 年過世。"
+    },
+    {
+      "type": "p",
+      "text": "**1962 年**，他成立 **Theatre of Eternal Music**，用極大的音量長時間持續低音，聽起來像多出了幽靈般的音。早期成員有他、Zazeela、小提琴家 Tony Conrad，還有中提琴手 **John Cale**。Pitchfork 寫，Young 教 Cale 用擴音的中提琴拉持續低音。1965 年 Cale 離開，和 Lou Reed 組了 **Velvet Underground**，那是 1960 年代紐約的地下搖滾樂團。Cale 對 Rolling Stone 回憶：「When I ran into Lou [Reed] and I started playing electric viola, it all made a difference.」（我碰到 Lou，開始拉電中提琴，一切都不一樣了。）"
+    },
+    {
+      "type": "p",
+      "text": "**1960 年**，他搬到紐約，進了 **Fluxus**：1960 年代一群做實驗藝術的人，作品常常是一句指示，不是成品。這一年 12 月，他在 Yoko Ono 的閣樓策劃了一系列音樂會。作曲家 Rhys Chatham 對 Vulture 說：「La Monte didn't need records out to be influential, because anybody who was anybody was going to those concerts. Yoko's loft was the internet.」（他不需要出唱片也有影響力，因為有頭有臉的人都去了那些音樂會。Yoko 的閣樓就是當年的網路。）同一年他寫了**《Compositions 1960》**，整套只有文字指示。《#7》只有兩個音，B 和 F#，寫成帶連結線的全音符，旁邊一句「to be held for a long time」。《#6》要你在表演場地放走一隻蝴蝶，或很多隻。另一首要人把一捆乾草和一桶水搬上舞台，給鋼琴吃和喝。"
+    },
+    {
+      "type": "p",
+      "text": "**1958 年**，他寫了《Trio for Strings》（弦樂三重奏）。MELA 說這首曲子完全由長音和休止符構成，被普遍視為第一首極簡主義作品。再往前，他 1935 年 10 月 14 日生在愛達荷州，家裡是保守的摩門教徒，六歲時爸爸給他一支薩克斯風。他後來回憶，小時候會聽風吹過家裡的原木屋，也聽電線桿嗡嗡的電流聲。"
+    },
+    {
+      "type": "p",
+      "text": "MELA 的聲明用他自己的一首曲子收尾：「Across his life, Young followed the instruction of his Composition 1960 #10 (“Draw a straight line and follow it”) without deviation.」意思是，他這一輩子都照著《Composition 1960 #10》的指示走，沒有偏離。那首曲子全文就是這一句：畫一條直線，然後跟著它走。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "La Monte Young（官網訃告）",
+      "publisher": "MELA Foundation（Jung Hee Choi 署名）",
+      "date": "2026-12-05",
+      "url": "https://www.melafoundation.org/",
+      "note": "全文讀過；官方死訊：2026-12-04 週五晚上、紐約家中、自然原因；頁面未標日期，同頁有 12-05 休館通知，推測 12-05 前後貼出"
+    },
+    {
+      "title": "La Monte Young Dies at 91",
+      "publisher": "Pitchfork",
+      "date": "2026-12-06",
+      "url": "https://pitchfork.com/story/la-monte-young-dies-at-91/",
+      "note": "全文讀過；生平、Dream House、Well-Tuned Piano、Day of Niagara 爭議、引文"
+    },
+    {
+      "title": "La Monte Young, Avant Garde Pioneer of Minimalism, Dead at 91",
+      "publisher": "Rolling Stone",
+      "date": "2026-12-06",
+      "url": "https://www.rollingstone.com/music/music-news/la-monte-young-dead-obituary-1235500155/",
+      "note": "全文讀過（另核對 Yahoo 轉載頁）；生平年表、Cale 與 Chatham 引文、Gramavision 錄音日期"
+    },
+    {
+      "title": "È morto La Monte Young, compositore e pioniere del minimalismo",
+      "publisher": "Rumore",
+      "date": "2026-12-06",
+      "url": "https://rumoremag.com/2026/12/06/la-monte-young-morto-rip-minimalismo/",
+      "note": "全文讀過；轉述 MELA 聲明，並引出聲明全文；非獨立報導"
+    },
+    {
+      "title": "La Monte Young has died, the minimalism pioneer who influenced Velvet Underground and Brian Eno",
+      "publisher": "OndaRock",
+      "date": "2026-12-06",
+      "url": "https://ondarock.com/news/la-monte-young-dies-pioneer-of-minimalism-velvet-underground-brian-eno/",
+      "note": "全文讀過；轉述 MELA 聲明；Dream House 的描述、〈Venus In Furs〉"
+    },
+    {
+      "title": "Following a Straight Line: La Monte Young",
+      "publisher": "Dave Smith，JEMS 轉載（原刊 Contact，1977–78）",
+      "date": "1977",
+      "url": "https://uhra.herts.ac.uk/id/eprint/3205/1/smithyoung.htm",
+      "note": "讀了開頭與生平段；《Composition 1960 #7》譜面與指示、#10 全文；生前稿，經 Young 同意修訂，只作作品核對；日期填原刊年"
+    },
+    {
+      "title": "The Well-Tuned Piano 81 X 25 (Gramavision) Press Quotes",
+      "publisher": "MELA Foundation",
+      "date": "1987",
+      "url": "https://www.melafoundation.org/quotwtp.htm",
+      "note": "全文讀過；MELA 自己收錄的 1987 年樂評摘錄（Palmer、Rich、Gann），屬宣傳頁，轉引須寫明；日期填摘錄的刊期年"
+    },
+    {
+      "title": "Visit / Directions",
+      "publisher": "MELA Foundation",
+      "date": "2026-12-07",
+      "url": "https://www.melafoundation.org/directions.htm",
+      "note": "Dream House 地址 275 Church Street；開放時間與票價在官網首頁，兩處不一致，稿裡不寫確切時段；日期為查閱日"
+    },
+    {
+      "title": "La Monte Young（UbuWeb Historical）",
+      "publisher": "UbuWeb",
+      "date": "2026-12-07",
+      "url": "http://ubu.com/historical/young/",
+      "note": "《An Anthology of Chance Operations》（1963）免費 PDF 與編者標示；日期為查閱日"
+    },
+    {
+      "title": "You Have to See These Unusual Performances of La Monte Young's 'Compositions 1960'",
+      "publisher": "WNYC／Q2 Music",
+      "date": "2017-04-24",
+      "url": "https://wnyc.org/story/you-have-see-these-unsual-performances-la-monte-youngs-compositions-1960",
+      "note": "全文讀過；《Compositions 1960》裡只有 #7 指定具體的音"
+    }
+  ]
+}
