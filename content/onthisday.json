@@ -282,5 +282,13 @@
    "https://en.wikipedia.org/wiki/Finnish_Declaration_of_Independence",
    "https://en.wikipedia.org/wiki/December_6"
   ]
+ },
+ "2026-12-07": {
+  "year": 1941,
+  "text": "日本海軍的艦載機突襲夏威夷的美國珍珠港海軍基地，美軍死亡 2403 人。美國次日對日本宣戰，太平洋戰爭全面開打。",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Attack_on_Pearl_Harbor",
+   "https://www.archives.gov/milestone-documents/joint-address-to-congress-declaration-of-war-against-japan"
+  ]
  }
 }

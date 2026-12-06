@@ -1162,45 +1162,6 @@
       ]
     },
     {
-      "id": "hsiao-yun-harpsichord-sizhu-2026",
-      "title": "曉韵古樂團：大鍵琴與絲竹",
-      "kind": "室內樂",
-      "rating": 3,
-      "why": "大鍵琴和古箏、琵琶、笛簫同台，五首新作都是世界首演，其中一首出自國家文藝獎得主潘皇龍。中間穿插庫普蘭、巴赫的大鍵琴獨奏，和〈出水蓮〉〈鷓鴣飛〉幾首古曲。",
-      "who": "曉韵古樂團：蔡佳璇（大鍵琴）、郭靖沐（古箏）、黃立騰（琵琶）、熊仁岳（笛、簫）",
-      "program": "庫普蘭〈神秘的路障〉、佛可瑞〈朱彼得〉、巴赫聖詠〈醒來，聲音在呼喚著我們〉BWV 645（大鍵琴獨奏）；琵琶〈海青拿鶴〉、笛〈鷓鴣飛〉、箏〈出水蓮〉；瓦爾查克、潘皇龍、陳士惠、麥克盧爾、熊仁岳的新作（皆世界首演）",
-      "price": "NT$500、800",
-      "note": "全長約120分鐘，含中場休息15分鐘",
-      "shows": [
-        {
-          "date": "2026-12-06",
-          "time": "14:30",
-          "city": "台中",
-          "venue": "臺中國家歌劇院小劇場",
-          "tickets": "https://www.opentix.life/event/2089646348479619073"
-        }
-      ],
-      "uids": [
-        "2089646348479619073",
-        "ntt:c-fB7WXuJOVnT"
-      ],
-      "sources": [
-        {
-          "title": "OPENTIX 節目頁",
-          "url": "https://www.opentix.life/event/2089646348479619073"
-        },
-        {
-          "title": "臺中國家歌劇院節目頁",
-          "url": "https://www.npac-ntt.org/program/events/c-fB7WXuJOVnT"
-        },
-        {
-          "title": "中央社 2023-09-22 報導",
-          "url": "https://www.cna.com.tw/news/acul/202309220266.aspx"
-        }
-      ],
-      "added": "2026-11-17"
-    },
-    {
       "id": "liebreich-anderszewski-tso-2026",
       "title": "里柏瑞契、安德佐夫斯基與北市交",
       "kind": "協奏曲",
@@ -1679,44 +1640,6 @@
         {
           "title": "Wikipedia：Sergei Nakariakov",
           "url": "https://en.wikipedia.org/wiki/Sergei_Nakariakov"
-        }
-      ],
-      "added": "2026-11-17"
-    },
-    {
-      "id": "schoenbrunn-palace-orchestra-2026",
-      "title": "維也納美泉宮管弦樂團",
-      "kind": "交響樂",
-      "rating": 4,
-      "why": "維也納美泉宮管弦樂團來演海頓《時鐘》交響曲，四個樂章都演，下半場是《春之聲》《皇帝圓舞曲》和《藍色多瑙河》。這個團平常就在維也納美泉宮的橘園演莫札特和史特勞斯。",
-      "who": "Sándor Károlyi（指揮）、維也納美泉宮管弦樂團；Yoanna Ruseva（小提琴）、Maša Prebanda（單簧管）",
-      "program": "上半場：莫札特《費加洛婚禮》序曲、海頓《第101號交響曲「時鐘」》（終樂章排在上半場最後）、莫札特《單簧管協奏曲》第二樂章、貝多芬《第二號小提琴浪漫曲》；下半場：小約翰．史特勞斯《春之聲》《皇帝圓舞曲》《藍色多瑙河》與《雷鳴與閃電》《閒聊》等波卡、克萊斯勒《愛之悲》《愛之喜》",
-      "price": "NT$1,280–7,200；青年席 NT$300",
-      "note": "約 105 分鐘，含中場休息",
-      "shows": [
-        {
-          "date": "2026-12-06",
-          "time": "15:00",
-          "city": "台北",
-          "venue": "國家音樂廳",
-          "tickets": "https://tickets.udnfunlife.com/application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1AHW7XE"
-        }
-      ],
-      "uids": [
-        "ntch:29191"
-      ],
-      "sources": [
-        {
-          "title": "udn 售票網節目頁",
-          "url": "https://tickets.udnfunlife.com/application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1AHW7XE"
-        },
-        {
-          "title": "中央社訊息平台：主辦單位新聞稿",
-          "url": "https://www.cna.com.tw/postwrite/chi/440668"
-        },
-        {
-          "title": "Vienna Classic：美泉宮音樂會",
-          "url": "https://www.viennaclassic.com/en/vienna/schloss-sch%C3%B6nbrunn-konzerte-vienna"
         }
       ],
       "added": "2026-11-17"
