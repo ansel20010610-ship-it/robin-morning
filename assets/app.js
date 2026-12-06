@@ -15,7 +15,7 @@ import { skyLine, skyRow, eveningRain, ferienLine } from "./almanac.js";
 import { boerseBox, fillBoerse } from "./boerse.js";
 import { outdoorFront, closeOutdoor } from "./outdoor-card.js";
 import { rainBag, dropBag } from "./rainbag.js";
-import { stampHtml, milestoneOf, keepsakeOf } from "./stamps.js";
+import { stampHtml, milestoneOf, keepsakeOf, stampsAlbumHtml, wireStampsAlbum, stampsCloseHtml, wireStampsClose } from "./stamps.js";
 import { feastOf, churchSeason } from "./feasts.js";
 import { redDay, weekendDay, dayPart, topFit, carryOf, carried, goldOf, moonPhase, moonSvg, windowSun, lightWindow, creaseHtml, paperAge, tintPaper, paperTone } from "./masthead.js";
 import { adventHtml, wireAdvent } from "./advent.js";
@@ -2633,6 +2633,7 @@ function yearbook(pubs, done, read) {
   const stat = (k, v, u) => `<div class="stat"><span class="k">${k}</span><b>${v}</b><span class="u">${u}</span></div>`;
   const cols = [...perCol].map(([c, [r, t, d]]) => ({ c, r, t, name: col(c, d).name })).sort((a, b) => b.r - a.r || b.t - a.t);
   return {
+    nums: { read: n, time, best, fav }, cols, // the same, as data, for #/stamps/album's 閱讀年鑑 leaf (stamps.js)
     stats: `<div class="stats">${stat("讀完", n, "篇")}${stat("約", time[0], time[1])}${stat("最長連續", best, "天")}${stat("收藏", fav, "篇")}</div>`,
     bars: cols.length ? `<div class="sec-head"><h2>各欄</h2><span class="de">Rubriken</span><span class="note">讀過 / 刊出</span></div>
     <div class="colbars">${cols.map((x) => `<a class="cb" href="#/column/${esc(x.c)}" style="--p:${x.t ? (x.r / x.t).toFixed(3) : 0}"><span class="n">${esc(x.name)}</span><span class="c">${x.r} / ${x.t}</span><i class="bar"><b></b></i></a>`).join("")}</div>` : "",
@@ -2645,21 +2646,10 @@ function viewStamps() {
   const pubs = publishedIssues(), done = digestDone(), today = pubs[0]?.date;
   const got = stampsEarned().length, missed = pubs.filter((i) => !done.has(i.date) && i.date !== today).length;
   const yb = yearbook(pubs, done, readSet()), birds = birdsFound();
-  const months = new Map();
-  for (const i of pubs) months.set(i.date.slice(0, 7), [...(months.get(i.date.slice(0, 7)) || []), i]);
-  let n = 0;
-  const page = ([ym, list]) => `<div class="sec-head"><h2>${Number(ym.slice(5))} 月</h2><span class="de">${esc(monDe(ym))}</span><span class="note">${list.filter((i) => done.has(i.date)).length}／${list.length}</span></div>
-    <div class="page">${list.map((i) => stampHtml({ ...i, articles: sortArticles(i.articles || [], i.date) },
-      { earned: done.has(i.date), open: i.date === today, href: done.has(i.date) ? `#/stamp/${i.date}` : i.date === today ? `#/issue/${i.date}` : null, i: n++, bird: birds.has(i.date) })).join("")}</div>`;
-  main.innerHTML = `<div class="wrap album"><header class="page-title"><h1>郵票冊</h1><span class="de">Briefmarken</span></header>
-    <p class="col-note">每天把整份報紙讀完，就蓋出那天的郵票；錯過的日子就留一格空白。</p>
-    ${yb.stats}
-    ${got ? `<p class="tally">集了 <b>${got}</b> 張，缺 <b>${missed}</b> 格${birds.size ? `・找到 <b>${birds.size}</b> 隻知更鳥` : ""}</p>` : `<p class="empty">第一張郵票等你今天讀完。</p>`}
-    ${[...months].map(page).join("")}
-    ${yb.bars}</div>`;
-  // 郵票反光: the tap that opens a stamp is the moment an iPhone may be asked for its motion sensor (motion.js tiltGrant),
-  // so the stamp can lean with the hand from the first look, with no button on its page.
-  main.querySelector(".album")?.addEventListener("click", (e) => { if (e.target.closest('a[href^="#/stamp/"]')) tiltGrant(); });
+  // #/stamps/album (宮殿穿堂 一、7 完整版): the album on the stand taken up close, a leaf at a time, every published issue in its frame (stamps.js)
+  main.innerHTML = stampsAlbumHtml({ pubs, done, today, birds, got, missed, nums: yb.nums, cols: yb.cols, from: cameFrom, hash: location.hash, // #/stamps/album
+    issue: (i) => ({ ...i, articles: sortArticles(i.articles || [], i.date) }) }); // #/stamps/album: a day's stamp shows its issue's lead picture, as before
+  wireBack(); cleanup = wireStampsAlbum(main.querySelector(".pl-muenzkabinett-alb")); // #/stamps/album: turning, the stamps, back (stamps.js)
   document.title = `郵票冊｜${S.cfg.title}`;
 }
 
@@ -2667,24 +2657,12 @@ function viewStamps() {
 // stamp across the page with its issue line under it and one quiet way into the issue itself. A detail page (back arrow).
 function viewStamp(date) {
   const issue = issueBy(date), done = digestDone().has(date);
-  const top = `<div class="topbar"><div class="in"><a class="icon-btn" data-back href="#/stamps/album" aria-label="返回">${ICON.back}</a><div class="title">郵票冊</div></div></div>`;
-  if (!issue || !isPublished(date) || !done) { main.innerHTML = `${top}<div class="wrap"><p class="empty">${emptyArt("stamp")}這一格還沒有郵票。<a href="#/stamps/album">回郵票冊</a></p></div>`; wireBack(); return; }
-  // 創刊紀念郵票 opens with a show (the owner, 2026-11-08: 點開來個特效): it turns in out of the dark like a coin, a glint
-  // runs across it, a ring of light goes out, a sunburst wakes behind it and keeps turning, gold flakes fall (style.css
-  // .stamp-page.erst-page, goldRain).
-  // 期數紀念郵票 (stamps.js milestoneOf) open with it too, and outrank a feast on their day, as on the stamp itself.
-  const erst = Number(issue.no) === 1, ms = milestoneOf(issue.no), fest = erst || ms ? null : feastOf(date), gala = erst || Boolean(fest || ms); // 紀念郵票 open with the same show
-  main.innerHTML = `${top}<div class="wrap stamp-page${gala ? " gala" : ""}${fest ? ` fest-${esc(fest.key)}` : ""}"><div class="big">${gala ? `<i class="esun" aria-hidden="true"></i><i class="ring" aria-hidden="true"></i>` : ""}${stampHtml({ ...issue, articles: sortArticles(issue.articles || [], date) }, { earned: true, bird: birdsFound().has(date) })}</div>
-    <p class="line"><b>${esc(issueNr(issue.no))}</b><span>${esc(fmtDate(date))}${fest || ms ? `・${esc((ms || fest).zh)}紀念郵票` : ""}</span><i>${esc(fmtDate(date, "de"))}</i></p>${fest?.pic ? `<p class="credit">${esc(fest.pic.credit)}</p>` : ""}
-    <p class="btns"><a class="btn ghost" href="#/issue/${esc(date)}">看這一期</a></p></div>`;
-  if (gala) setTimeout(() => goldRain(main.querySelector(".stamp-page .big")), 1050);
-  wireBack();
-  cleanup = shine(main.querySelector(".stamp-page .big")); // 郵票反光 (motion.js): a finger across it, or the phone tilted
-  // A tap on the blank page (not the stamp, not a link) goes back to the album, as closing a thing held up to look at.
-  main.querySelector(".stamp-page").addEventListener("click", (e) => {
-    if (e.target.closest("a, button, .stamp")) return;
-    if (routed) history.back(); else location.hash = "#/stamps/album";
-  });
+  const stampsBack = () => (routed ? history.back() : (location.hash = "#/stamps/album")); // one step back: to the album, or to it when opened cold
+  if (!issue || !isPublished(date) || !done) { main.innerHTML = stampsCloseHtml(null, date); wireBack(); cleanup = wireStampsClose(main.querySelector(".pl-muenzkabinett-stp"), { back: stampsBack }); return; }
+  // #/stamp/<date> (宮殿穿堂 一、7 完整版, stamps.js): the stamp lifted off the album and held up over the stand, its card under it;
+  // 郵票反光, the show of 創刊, 期數 and 節日 stamps (the owner, 2026-11-08: 點開來個特效) and the ways back live in stamps.js (wireStampsClose)
+  main.innerHTML = stampsCloseHtml({ ...issue, articles: sortArticles(issue.articles || [], date) }, date, { bird: birdsFound().has(date) }); // #/stamps/album's stamp, close
+  wireBack(); cleanup = wireStampsClose(main.querySelector(".pl-muenzkabinett-stp"), { rain: goldRain, back: stampsBack }); // #/stamps/album's stamp: gold flakes for a gala one, as before
   document.title = `郵票 ${issueNr(issue.no)}｜${S.cfg.title}`;
 }
 
