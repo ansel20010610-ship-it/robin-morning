@@ -128,9 +128,10 @@ export function stampHtml(issue, { earned = false, open = false, href = null, i 
 // - What is where (編輯部自訂): the front leaves are the contents — 郵票冊, the one line on how a stamp is earned, the tally
 //   (集了…張，缺…格・找到…隻知更鳥) and a month index, the newest year first; then a leaf a nine days, every published issue in
 //   its frame as before (a day read through its stamp, today still open in gold dashes, a day missed an empty frame with its
-//   date), each month starting on a new leaf, the oldest first; at the back the 閱讀年鑑 (讀完, 約, 最長連續, 收藏) and 各欄.
-//   The album opens on the newest leaf; from the room's stand always, from a stamp just looked at on the leaf that holds it,
-//   back from elsewhere where it was left; #/stats on the 閱讀年鑑.
+//   date), each month starting on a new leaf, the newest first, as the old page and the room's album have them (turning on
+//   goes back in time); at the back the 閱讀年鑑 (讀完, 約, 最長連續, 收藏) and 各欄. The album opens on the newest leaf, the
+//   one after the contents (on the contents while there is no stamp yet): from the room's stand always, from a stamp just
+//   looked at on the leaf that holds it, back from elsewhere where it was left; #/stats on the 閱讀年鑑.
 // - Turning: a finger across the leaf turns it on its spine (left edge) as far as the finger goes, let go past a third (or
 //   flicked) and it goes over, else it falls back; to the right the leaf before comes back down. 目錄 (bottom right) riffles to
 //   the contents, a month there riffles to its first leaf, 最新 back to the newest. Up steps back (走路規格 第二節), the key
@@ -166,7 +167,8 @@ const STYLE = `
 @supports (height: 100svh) { .${ALB}, .${STP} { height: calc(100svh - var(--nav-h) - var(--dock-h) - env(safe-area-inset-bottom)); } }
 html:has(.${ALB}), html:has(.${ALB}) body, html:has(.${STP}), html:has(.${STP}) body { background: #1d0c05; }
 .${ALB}-sr { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.${ALB}-book { position: absolute; left: 0; top: 0; width: calc(var(--u) * 388); height: calc(var(--u) * 512); perspective: calc(var(--u) * 1500); perspective-origin: 50% 50%; }
+.${ALB}-book { position: absolute; left: 0; top: 0; width: calc(var(--u) * 388); height: calc(var(--u) * 512); }
+.${ALB}-leaves { position: absolute; inset: 0; perspective: calc(var(--u) * 1500); perspective-origin: 50% 50%; } /* the leaves' own parent, or their turn is drawn flat */
 .${ALB}-cover { position: absolute; inset: 0; border-radius: calc(var(--u) * 3);
   background: linear-gradient(90deg, rgba(18, 22, 6, .62), rgba(18, 22, 6, .16) calc(var(--u) * 9), rgba(18, 22, 6, 0) calc(var(--u) * 16)), linear-gradient(160deg, rgba(104, 114, 60, .76), rgba(68, 78, 34, .86) 60%, rgba(52, 60, 26, .9)), url(assets/shelf/leather.jpg) 0 0 / 260px auto, #4b5528;
   box-shadow: 0 calc(var(--u) * 14) calc(var(--u) * 30) rgba(0, 0, 0, .6), 0 calc(var(--u) * 3) calc(var(--u) * 6) rgba(0, 0, 0, .45); }
@@ -312,7 +314,7 @@ if (typeof document !== "undefined" && !document.querySelector(`style[data-${ALB
 // first), issue (an issue with its articles in the paper's order), from (the address left for this one), hash.
 function albumPages(m) {
   const months = [];
-  for (const i of m.pubs.slice().reverse()) { const ym = i.date.slice(0, 7), last = months[months.length - 1]; if (last?.ym === ym) last.list.push(i); else months.push({ ym, list: [i] }); }
+  for (const i of m.pubs) { const ym = i.date.slice(0, 7), last = months[months.length - 1]; if (last?.ym === ym) last.list.push(i); else months.push({ ym, list: [i] }); }
   for (const mo of months) mo.got = mo.list.filter((i) => m.done.has(i.date)).length;
   const years = [...new Set(months.map((x) => x.ym.slice(0, 4)))].reverse(), pages = [];
   pages.push({ kind: "toc", key: "toc:0", years: years.slice(0, 2), first: true });
@@ -378,7 +380,7 @@ function startAt(D) {
   const st = /^#\/stamp\/(\d{4}-\d{2}-\d{2})/.exec(from);
   if (st) { const k = pages.findIndex((p) => p.kind === "mon" && p.items.some((i) => i.date === st[1])); if (k >= 0) return k; }
   if (mem && from && from !== "#/stamps") { const k = pages.findIndex((p) => p.key === mem); if (k >= 0) return k; }
-  return D.newest;
+  return m.got ? D.newest : 0; // no stamp yet: the contents, which say how one is earned
 }
 
 // #/stamps/album: the album, open on startAt's leaf, that leaf and the one either side drawn
@@ -386,7 +388,7 @@ export function stampsAlbumHtml(m) {
   const pages = albumPages(m), byYm = new Map();
   pages.forEach((p, k) => { if (p.kind === "mon" && !byYm.has(p.mo.ym)) byYm.set(p.mo.ym, { at: k, got: p.mo.got, n: p.mo.list.length }); });
   const mons = pages.map((p, k) => (p.kind === "mon" ? k : -1)).filter((k) => k >= 0);
-  const D = { m, pages, byYm, newest: mons.length ? mons[mons.length - 1] : 0, yb: pages.findIndex((p) => p.kind === "yb") };
+  const D = { m, pages, byYm, newest: mons.length ? mons[0] : 0, yb: pages.findIndex((p) => p.kind === "yb") };
   D.at = startAt(D);
   drawn = D;
   const plate = m.got ? `Briefmarken<i> · </i>${ROMAN_N(m.got)}` : `<span class="${ALB}-zh">還沒有郵票</span>`;
