@@ -1,0 +1,285 @@
+{
+  "column": "perio",
+  "date": "2026-12-07",
+  "title": "咬太大力會毀牙周嗎？2017 年共識的判決",
+  "dek": "病人說磨牙才讓牙齦萎縮，修復科同事說那是 abfraction。挪威和瑞典的研究給過相反的答案，2017 年的世界研討會怎麼判？",
+  "brief": "牙齦退縮、楔狀缺損、牙周破壞，是不是咬太大力造成的？上個世紀挪威的 **Waerhaug** 看人的牙，說骨缺損跟著牙菌斑走；瑞典 **Lindhe** 團隊的狗實驗，答案要看有沒有發炎。2017 年世界研討會的共識報告判定：咬合力造成這些問題，在人身上都沒有證據。",
+  "takeaway": "2017 年共識報告：咬合力造成人的牙周附著喪失、牙齦退縮、楔狀缺損，都沒有證據。牙周破壞先處理牙菌斑；調咬合不能取代牙周治療，有牙齒動搖、咬了會痛等咬合創傷徵象時，再配合做。",
+  "chairside": "您的牙齦退縮，目前國際共識認為沒有證據是咬太大力造成的。如果合併牙周病，要先把清潔和牙周治療做好；如果牙齒會搖、咬東西會痛，我們再來看咬合。",
+  "topic_key": "perio:doi:10.1002/jper.17-0733",
+  "form": "dialogue",
+  "voice": "colleague",
+  "updated_at": "2026-12-06T22:46:00+08:00",
+  "spoiler": null,
+  "disclaimer": "醫學教學導讀，非個別診療建議。",
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Deviated_midline_2.JPG/1280px-Deviated_midline_2.JPG",
+    "width": 1280,
+    "height": 828,
+    "alt": "張嘴露齒的特寫，上下排牙齒咬在一起。上排門牙切緣平直、偏短，下排門牙的切端也被磨平，牙面偏黃，上下排的中線沒有對齊。",
+    "caption": "磨牙造成的前牙磨耗：上下門牙的切緣被磨平、變短。過度咬耗是 2017 年共識報告列出的創傷性咬合力徵象之一。臨床照片與本文引用的研究受試者無關。",
+    "credit": "DRosenbach（英文維基百科）／Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Deviated_midline_2.JPG"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，先講結論：**2017 年世界研討會**的共識報告說，咬合力造成人的附著喪失、牙齦退縮、楔狀缺損，都沒有證據。"
+    },
+    {
+      "type": "p",
+      "text": "研討會由美國和歐洲的牙周學會合辦，要改寫 1999 年的牙周病分類；報告 2018 年 6 月刊出。"
+    },
+    {
+      "type": "p",
+      "text": "診間常有人把牙齦萎縮怪到磨牙頭上。上世紀已有研究：挪威 Oslo 的 Waerhaug 看人的解剖材料，瑞典 Gothenburg 的 Lindhe 團隊拿米格魯犬做實驗。"
+    },
+    {
+      "type": "h",
+      "text": "兩邊的說法"
+    },
+    {
+      "type": "p",
+      "text": "**Jens Waerhaug** 的結論是：附著喪失一律跟著齦下菌斑走。"
+    },
+    {
+      "type": "quote",
+      "text": "在這批材料裡，找不到證據顯示功能性（創傷性）咬合力會是造成角形骨缺損的共同因素。事實上，這種缺損出現在「沒受創傷」與「受創傷」的牙旁邊，一樣常見。",
+      "original": "In the present material no evidence was found to indicate that functional (traumatic) forces can act as a co-factor in the causation of angular defects. In fact, such defects were found equally often adjacent to \"nontraumatized\" as to \"traumatized\" teeth.",
+      "cite": "Jens Waerhaug，J Clin Periodontol 1979 年論文摘要；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "**Jan Lindhe** 團隊的狗實驗：沒有發炎，咬合力弄不出漸進性破壞；有牙周炎，就不一定了。"
+    },
+    {
+      "type": "quote",
+      "text": "在狗身上，支持組織已明顯減少、但沒有發炎的部位，咬合創傷產生的力無法引發一段漸進性的牙周組織破壞。",
+      "original": "The experiments revealed that, in the dog, forces produced by occlusal trauma are unable to induce a phase of progressive destruction of the periodontal tissues in tooth regions where the supporting tissues are markedly reduced but non-inflammatory.",
+      "cite": "Ingvar Ericsson、Jan Lindhe，J Clin Periodontol 1977 年論文摘要；本文自譯"
+    },
+    {
+      "type": "quote",
+      "text": "實驗顯示，在狗身上，對同時有綁線誘發、牙菌斑相關邊緣性牙周炎的牙施加搖晃力，可能加快牙周組織破壞的速度。",
+      "original": "The experiment revealed that in the dog jiggling forces applied to teeth which ae also subjected to ligature-induced and plaque-associated marginal periodontitis, may enhance the rate of destruction of the periodontium.",
+      "cite": "Ingvar Ericsson、Jan Lindhe，J Clin Periodontol 1982 年論文摘要（原文「ae」照錄）；本文自譯"
+    },
+    {
+      "type": "timeline",
+      "title": "咬合創傷的爭論，從共同破壞到 2017 年共識",
+      "items": [
+        {
+          "when": "1962 年",
+          "label": "Glickman 與 Smulow",
+          "note": "主張咬合創傷會改變發炎擴散的路徑，兩者合併稱為「共同破壞」"
+        },
+        {
+          "when": "1974 年",
+          "label": "兩組動物實驗",
+          "note": "牙周炎加咬合創傷：美國 Eastman 團隊的松鼠猴，附著喪失和只有牙周炎一樣；Lindhe 團隊的米格魯犬則加速"
+        },
+        {
+          "when": "1977 年",
+          "label": "Ericsson 與 Lindhe",
+          "note": "15 隻狗中最後 5 隻加搖晃力：支持組織減少但沒有發炎時，咬合創傷引不起漸進性破壞"
+        },
+        {
+          "when": "1979 年",
+          "label": "Waerhaug",
+          "note": "64 套人類牙齒、106 個牙間區：角形骨缺損跟著齦下菌斑走"
+        },
+        {
+          "when": "1982 年",
+          "label": "Ericsson 與 Lindhe",
+          "note": "8 隻狗，牙周炎加搖晃力 300 天，破壞可能加快；另 6 隻狗拿掉搖晃力，動搖大減，附著喪失和對照一樣"
+        },
+        {
+          "when": "1992 年",
+          "label": "Burgett 等隨機試驗",
+          "note": "50 名病人，22 人調咬合、28 人不調，追蹤兩年：調咬合組附著獲得較多，囊袋深度沒有差別"
+        },
+        {
+          "when": "2017.11",
+          "label": "芝加哥世界研討會",
+          "note": "美國與歐洲的牙周學會合辦"
+        },
+        {
+          "when": "2018.6",
+          "label": "第 3 工作小組共識報告刊出",
+          "note": "咬合力造成人的附著喪失、牙頸部缺損、牙齦退縮，都沒有證據"
+        }
+      ],
+      "caption": "依 Fan 與 Caton 2018 年回顧、各論文 PubMed 摘要與 2017 世界研討會導論整理。Glickman 與 Smulow 的論文為 1962 與 1969 年，本文未讀原文，依 Fan 與 Caton 的轉述。"
+    },
+    {
+      "type": "h",
+      "text": "證據有多硬"
+    },
+    {
+      "type": "p",
+      "text": "老實說，不算硬。報告靠四篇回顧加專家意見，沒有做證據分級；咬合這節的回顧是 Fan 與 Caton 的**敘述性回顧**，人和動物研究混著整理。會不會加速惡化，報告說人身上沒證據；回顧把人和動物合看，說證據薄弱。"
+    },
+    {
+      "type": "table",
+      "title": "2017 年共識報告怎麼回答咬合的問題",
+      "head": [
+        "問題",
+        "共識報告的回答",
+        "原文用語"
+      ],
+      "rows": [
+        [
+          "咬合力會造成人的牙周附著喪失嗎",
+          "沒有證據",
+          "no evidence"
+        ],
+        [
+          "會讓牙周韌帶發炎嗎",
+          "人與動物研究有有限的證據",
+          "limited evidence"
+        ],
+        [
+          "會加速牙周炎惡化嗎",
+          "觀察性研究顯示可能和嚴重度有關，動物模型可能增加骨流失；人類沒有加速的證據",
+          "evidence from observational studies／no evidence"
+        ],
+        [
+          "會造成牙頸部非齲齒缺損嗎",
+          "沒有可信的證據",
+          "no credible evidence"
+        ],
+        [
+          "abfraction 存在嗎",
+          "目前證據不支持",
+          "not supported by current evidence"
+        ],
+        [
+          "會造成牙齦退縮嗎",
+          "觀察性研究顯示不會",
+          "evidence from observational studies"
+        ],
+        [
+          "減少動搖能改善治療結果嗎",
+          "一個隨機試驗顯示可能；消除咬合力徵象的效果，臨床證據不足",
+          "evidence from one randomized clinical trial／insufficient"
+        ]
+      ],
+      "caption": "依 Jepsen 等 2018 年共識報告全文「咬合創傷與創傷性咬合力」一節整理（J Periodontol 版 S244–S245）。共識報告沒有用 GRADE 分級，第三欄是它自己的證據用語。"
+    },
+    {
+      "type": "h",
+      "text": "順便複習"
+    },
+    {
+      "type": "p",
+      "text": "咬合創傷分兩種。牙周組織完整的牙受太大的力，叫原發性，搖到一定程度就穩定。支撐的骨頭和附著已經變少的牙，連正常的力都可能受傷，叫續發性，要看會不會**越搖越大**，得隔段時間再量。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "photo",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/4/42/Dental_abrasion_klinovidny_de207.jpg",
+      "width": 676,
+      "height": 410,
+      "alt": "嘴唇往上掀開的上排前牙近照。幾顆門牙與旁邊的牙在靠近牙齦的地方各有一道橫向凹陷，凹陷邊緣與牙齦緣一帶染成褐色。",
+      "caption": "牙頸部的楔狀缺損（非齲齒頸部病灶），2007 年攝於診所，前牙經過染色。上傳者把它標為 abfraction；2017 年共識報告說，咬合力造成這種缺損沒有可信證據。臨床照片與本文引用的研究受試者無關。",
+      "credit": "Финитор／Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Dental_abrasion_klinovidny_de207.jpg",
+      "made": "2007"
+    },
+    {
+      "type": "p",
+      "text": "所以看到退縮，別先怪咬合；牙周破壞先處理牙菌斑。調咬合不能取代牙周治療，有牙齒動搖、咬了會痛等徵象，再配合做。"
+    },
+    {
+      "type": "paper",
+      "citation": "Jepsen S, Caton JG, Albandar JM, et al. Periodontal manifestations of systemic diseases and developmental and acquired conditions: Consensus report of workgroup 3 of the 2017 World Workshop on the Classification of Periodontal and Peri-Implant Diseases and Conditions. *J Periodontol*. 2018;89(Suppl 1):S237–S248.",
+      "doi": "10.1002/JPER.17-0733",
+      "pmid": "29926943",
+      "link": "https://doi.org/10.1002/JPER.17-0733",
+      "evidence": "2017 世界研討會共識報告：依 4 篇背景回顧與與會專家意見；未做證據分級",
+      "design": "國際共識報告：美國牙周病學會與歐洲牙周病學聯盟合辦的 2017 世界研討會第 3 工作小組（25 名作者），依四篇背景回顧討論，訂出病例定義與分類；咬合一節的背景回顧是 Fan 與 Caton 2018 年的敘述性回顧",
+      "sample": "咬合一節的背景回顧收 93 篇文獻，人與動物研究都有，搜尋到 2017 年 2 月",
+      "question": "創傷性咬合力會不會造成附著喪失、牙頸部缺損、牙齦退縮？咬合創傷怎麼定義、怎麼分類？",
+      "access": "依共識報告全文（J Periodontol 版；同文同步刊於 J Clin Periodontol 2018;45 Suppl 20:S219–S229）與 Fan 與 Caton 2018 全文；1977–1992 年各研究依 PubMed 摘要"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Periodontal manifestations of systemic diseases and developmental and acquired conditions: Consensus report of workgroup 3 of the 2017 World Workshop on the Classification of Periodontal and Peri-Implant Diseases and Conditions",
+      "publisher": "Journal of Periodontology 2018;89(Suppl 1):S237–S248（Jepsen S、Caton JG 等 25 人）",
+      "date": "2018-06-21",
+      "url": "https://doi.org/10.1002/JPER.17-0733",
+      "note": "主角文獻。PMID 29926943（efetch 回查標題一致）。讀全文「Occlusal trauma and traumatic occlusal forces」一節與摘要。同文同步刊於 J Clin Periodontol 2018;45(Suppl 20):S219–S229，doi:10.1111/jcpe.12951，PMID 29926500。"
+    },
+    {
+      "title": "Occlusal trauma and excessive occlusal forces: Narrative review, case definitions, and diagnostic considerations",
+      "publisher": "Journal of Clinical Periodontology 2018;45(Suppl 20):S199–S206（Fan J、Caton JG）",
+      "date": "2018-06-20",
+      "url": "https://doi.org/10.1111/jcpe.12949",
+      "note": "共識報告咬合一節的背景回顧，讀全文：病例定義、歷史研究、動物研究、臨床研究、abfraction、牙齦退縮各節。PMID 29926498。"
+    },
+    {
+      "title": "The angular bone defect and its relationship to trauma from occlusion and downgrowth of subgingival plaque",
+      "publisher": "Journal of Clinical Periodontology 1979;6(2):61–82（Waerhaug J）",
+      "date": "1979-04",
+      "url": "https://doi.org/10.1111/j.1600-051x.1979.tb02185.x",
+      "note": "PMID 287677，只讀 PubMed 摘要。"
+    },
+    {
+      "title": "The infrabony pocket and its relationship to trauma from occlusion and subgingival plaque",
+      "publisher": "Journal of Periodontology 1979;50(7):355–365（Waerhaug J）",
+      "date": "1979-07",
+      "url": "https://doi.org/10.1902/jop.1979.50.7.355",
+      "note": "PMID 381633，只讀 PubMed 摘要。"
+    },
+    {
+      "title": "Lack of effect of trauma from occlusion on the recurrence of experimental periodontitis",
+      "publisher": "Journal of Clinical Periodontology 1977;4(2):115–127（Ericsson I、Lindhe J）",
+      "date": "1977-05",
+      "url": "https://doi.org/10.1111/j.1600-051x.1977.tb01891.x",
+      "note": "PMID 266504，只讀 PubMed 摘要。"
+    },
+    {
+      "title": "Effect of longstanding jiggling on experimental marginal periodontitis in the beagle dog",
+      "publisher": "Journal of Clinical Periodontology 1982;9(6):497–503（Ericsson I、Lindhe J）",
+      "date": "1982-11",
+      "url": "https://doi.org/10.1111/j.1600-051x.1982.tb02111.x",
+      "note": "PMID 6960025，只讀 PubMed 摘要；摘要原文作「which ae also」。"
+    },
+    {
+      "title": "The effect of elimination of jiggling forces on periodontally exposed teeth in the dog",
+      "publisher": "Journal of Periodontology 1982;53(9):562–567（Lindhe J、Ericsson I）",
+      "date": "1982-09",
+      "url": "https://doi.org/10.1902/jop.1982.53.9.562",
+      "note": "PMID 6957593，只讀 PubMed 摘要。"
+    },
+    {
+      "title": "A randomized trial of occlusal adjustment in the treatment of periodontitis patients",
+      "publisher": "Journal of Clinical Periodontology 1992;19(6):381–387（Burgett FG、Ramfjord SP 等）",
+      "date": "1992-07",
+      "url": "https://doi.org/10.1111/j.1600-051x.1992.tb00666.x",
+      "note": "PMID 1634627，只讀 PubMed 摘要；附著多改善 0.4 毫米依 Fan 與 Caton 2018 的轉述。"
+    },
+    {
+      "title": "A new classification scheme for periodontal and peri-implant diseases and conditions – Introduction and key changes from the 1999 classification",
+      "publisher": "Journal of Clinical Periodontology 2018;45(Suppl 20):S1–S8（Caton JG 等）",
+      "date": "2018-06-20",
+      "url": "https://doi.org/10.1111/jcpe.12935",
+      "note": "PMID 29926489，只讀摘要：研討會 2017 年 11 月 9–11 日於芝加哥舉行、AAP 與 EFP 合辦、19 篇回顧與 4 份共識報告。"
+    },
+    {
+      "title": "Utvider fagfeltet periodonti",
+      "publisher": "Den norske tannlegeforenings Tidende 2024;134(1):62–63（Kari Øverby）",
+      "date": "2024-01",
+      "url": "https://www.tannlegetidende.no/asset/journal/2024/01/Tidende-2024-01-62-3.pdf",
+      "note": "訪問 Oslo 大學的 Mario Romandini；Jens Wærhaug 受聘於 Oslo 大學牙醫學院、被視為牙周學先驅一句出自此。"
+    }
+  ]
+}
