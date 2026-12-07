@@ -130,43 +130,30 @@ async function slide(L, from, to) {
 // 沿牆走時引擎問房間的兩件事（enfilade.js walkAlong 的 along；兩站各自那一面由引擎照牆的平面帶著走）：
 //  px：畫框與作品整段走下來在畫面上移幾 px（畫心四角 q 在兩站的位置差，兩站都看得到的那幾格平均；框面比牆近幾公分，引擎拿它算平面的
 //      深度，畫框才不會在牆上滑）。
-//  each(t, a, b)：走到 t（0＝A、1＝B，照位置）時每一格用哪一站裁的那一塊。一站裁到畫面邊上的框缺一截（box 碰到 0 或 804），切口一走進
-//      畫面就破相：只在切口還在畫面外、或離邊 EDGE 以內時用它，其餘時間用另一站完整的那一塊；兩站都完整的在中段（30%～70%）交接
-//      （B 那層在上面淡入、A 那層跟著淡出）。兩頭各是那一站原本的樣子，出發與到站那一格不會跳。
-const EDGE = 60; // 編輯部自訂：切口離畫面邊 60 px（站圖像素，手機上 30 pt）以內，交接時看得到也只在邊上一瞬
+//  each(t, a, b)：每一格用哪一站裁的那一塊——出發那一格定好，走的當中不換。一站裁到畫面邊上的框缺一截（box 碰到 0 或 804），切口一走進
+//      畫面就破相：另一站那塊整段都完整，整段就用它（兩塊都完整用 B 那塊，到站那一格跟站上一樣）；兩塊都會破的，兩塊疊在同一個位置
+//      一起畫，缺的那截由另一塊補上。不淡入淡出：WebKit 上一層的透明度從 0 或 1 換到中間值，那一層要重畫，走到一半卡 88～109 ms；
+//      整段夾在中間值，2→3 那段整個停 2 秒（12-07 量的）。
 export function along(A, B, d) {
   const VA = VIEW[A], VB = VIEW[B];
   if (!VA || !VB) return {};
   const list = works(d).slice(0, CAP), dx = [];
   list.forEach((w, i) => { const k = shapeOf(w), a = VA.cells[i]?.[k]?.q, b = VB.cells[i]?.[k]?.q; if (a && b) a.forEach((p, j) => dx.push(b[j][0] - p[0])); });
-  const px = dx.length ? dx.reduce((s, v) => s + v, 0) / dx.length : 0, m = px ? Math.min(1, EDGE / Math.abs(px)) : 1;
+  const px = dx.length ? dx.reduce((s, v) => s + v, 0) / dx.length : 0;
   const cutL = (b) => Boolean(b) && b[0] <= 0.5, cutR = (b) => Boolean(b) && b[2] >= 803.5;
-  const ss = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
-  // 交接的格子整段都夾在 0.004～0.999 之間，看不出來：透明度剛好 0 的那一層 WebKit 先不畫、等淡入那一格才畫；剛好 1 和不到 1 之間一換，
-  // 那一層要重做——兩種都在走到一半卡一下（12-07 量到 88、109 ms）。只有一站畫了的格子整段不動（不透明）。
-  const op = (el, v) => { if (!el) return; const s = Math.min(0.999, Math.max(0.004, v)).toFixed(3); if (el.style.opacity !== s) el.style.opacity = s; };
-  let plan = null;
-  const schedule = (oa, ob) => {
-    const byI = (o) => new Map([...o.querySelectorAll(".pl-galerie-w[data-i]")].map((el) => [el.dataset.i, el]));
-    const ma = byI(oa), mb = byI(ob);
-    return [...new Set([...ma.keys(), ...mb.keys()])].map((i) => {
-      const a = ma.get(i) || null, b = mb.get(i) || null;
-      if (!a || !b) return { a, b, w: null }; // 只有一站畫了它：整段用那一塊（另一站看不到它，所以它的切口一直在畫面外）
-      const k = a.dataset.k, ba = VA.cells[i]?.[k]?.box, bb_ = VB.cells[i]?.[k]?.box;
-      // 牆往左移（往深處走，px < 0）：A 那塊右邊的切口會走進畫面、B 那塊左邊的切口要到最後才走出去；往回走反過來
-      const aEnd = px < 0 ? (cutR(ba) ? m : 1) : px > 0 ? (cutL(ba) ? m : 1) : 1;
-      const bStart = px < 0 ? (cutL(bb_) ? 1 - m : 0) : px > 0 ? (cutR(bb_) ? 1 - m : 0) : 0;
-      const w = aEnd >= 1 && bStart <= 0 ? [0.3, 0.7] : [Math.min(aEnd, bStart), Math.max(aEnd, bStart, Math.min(aEnd, bStart) + 0.02)];
-      a.style.willChange = b.style.willChange = "opacity"; // 每格改透明度只動它自己那一層，不重畫整面
-      return { a, b, w };
-    });
-  };
+  let set = false;
   return { px, each(t, oa, ob) {
-    if (!plan) plan = schedule(oa, ob);
-    for (const c of plan) {
-      if (!c.w) { for (const el of [c.a, c.b]) if (el?.style.opacity) el.style.opacity = ""; continue; }
-      const v = ss((t - c.w[0]) / (c.w[1] - c.w[0]));
-      op(c.a, 1 - v * v); op(c.b, v);
+    if (set) return;
+    set = true;
+    const byI = (o) => new Map([...o.querySelectorAll(".pl-galerie-w[data-i]")].map((el) => [el.dataset.i, el]));
+    const mb = byI(ob);
+    for (const [i, a] of byI(oa)) {
+      const b = mb.get(i);
+      if (!b) continue; // 只有一站畫了它：整段用那一塊（另一站看不到它，所以它的切口一直在畫面外）
+      const k = a.dataset.k, ba = VA.cells[i]?.[k]?.box, bb = VB.cells[i]?.[k]?.box;
+      // 牆往左移（往深處走，px < 0）：A 那塊右邊的切口會走進畫面、B 那塊左邊的切口要到最後才走出去；往回走反過來
+      const aOk = px < 0 ? !cutR(ba) : !cutL(ba), bOk = px < 0 ? !cutL(bb) : !cutR(bb);
+      if (bOk) a.style.visibility = "hidden"; else if (aOk) b.style.visibility = "hidden";
     }
   } };
 }
