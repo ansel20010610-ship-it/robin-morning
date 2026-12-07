@@ -42,6 +42,28 @@ console.log("1 同一支手機、同一天、同一個時辰重開一樣；不�
   ok(b.base === null && b.stirs.length === 0, `同一個時辰第二次打開不再給動靜（第一次 ${a.base} 處）`);
 }
 
+console.log("1b 同一個時辰、同一處動靜，天氣中途變了：引擎不替畫面記，第一次打開就要把抽到的存起來");
+{
+  // 種類是用「此刻的 ctx」抽的（天氣、氣溫、月相都進去）；seed 只固定隨機數，不固定 ctx。
+  // 所以同一個時辰裡先晴後雨再開一次，若畫面重抽，同一處動靜可能換成另一隻。v0 第 3 節要的是「重開看到同一個」→ 三、10 必須在第一次打開把抽到的存進存檔。
+  const roll = (date, cat) => {
+    const s = E.newState(0); s.got.zucker1 = { n: 0, via: "catch" };
+    const d = mkDay(date, 5);
+    E.beginDay(W, s, d, E.makeCtx(W, d, 450), fixed(0.5), null);
+    const ctx = { ...E.makeCtx(W, d, 1050, { musicKey: "debussy" }), cat };
+    const o = E.openAt(W, s, d, ctx, "dev-a");
+    return JSON.stringify(o.stirs.map((x) => E.drawStir(W, s, ctx, E.makeRng(E.slotSeed("dev-a", date, x.key)), x)));
+  };
+  let n = 0, same = true, diff = 0;
+  for (let k = 1; k <= 28; k++) {
+    const date = `2026-03-${String(k).padStart(2, "0")}`;
+    if (roll(date, "clear") !== roll(date, "clear")) same = false;
+    if (roll(date, "clear") !== "[]") { n++; if (roll(date, "clear") !== roll(date, "rain")) diff++; }
+  }
+  ok(same, "同一個 ctx 重抽兩次完全一樣（28 天）");
+  ok(n > 0 && diff > 0, `同一時辰晴→雨重抽：有動靜的 ${n} 天裡 ${diff} 天抽到不一樣的 → 不能靠重抽，畫面要在第一次打開存下來`);
+}
+
 console.log("2 catchProbability 手算值");
 {
   ok(near(E.catchProbability(W, { tier: "common", item: "bronze" }), 0.6), "常見銅鈴 0.6");

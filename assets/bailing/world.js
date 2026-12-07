@@ -21,6 +21,9 @@
 //   const enc = startEncounter(W, state, st, {nectar}, fx);
 //   while (...) { const item = pickItem(W, state, enc); const r = throwOnce(W, state, enc, {item, timing}, rng, fx); ... }
 //   finishEncounter(W, state, enc, caught, ctx, rng, fx);
+//   ※ 「重開同一個時辰看到同一個」（v0 第 3 節）：drawStir 用此刻的 ctx（天氣、氣溫、月相…）抽，seed 只固定隨機數、不固定 ctx；
+//     同一個時辰晴→雨再抽一次，同一處動靜多半會換成另一隻（world.test.mjs 1b：28 天裡 25 天不同）。
+//     所以三、10 的畫面要在**第一次打開**那一刻就把每一處動靜 drawStir 的結果（種、大小、異色…）存進存檔，之後只讀存檔、不重抽。
 //
 // ── dayWorld 的輸入 dayInput ──
 //   { date: "YYYY-MM-DD",          // 台灣日期（夜算傍晚那一天，rules.slots.nightDate）
