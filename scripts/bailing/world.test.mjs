@@ -1,0 +1,113 @@
+// 百靈誌規則引擎的確定性單元測（三、5，2026-12-08）。跑法：bun scripts/bailing/world.test.mjs（全過 exit 0）
+import { readFileSync } from "node:fs";
+import * as E from "../../assets/bailing/world.js";
+
+const here = decodeURIComponent(new URL(".", import.meta.url).pathname);
+const D = JSON.parse(readFileSync(here + "../../assets/bailing/species.json", "utf8"));
+const W = E.prepare(D);
+let fail = 0, pass = 0;
+function ok(cond, msg) { if (cond) { pass++; console.log("  ✓ " + msg); } else { fail++; console.log("  ✗ " + msg); } }
+const near = (a, b) => Math.abs(a - b) < 1e-9;
+const fixed = (v) => ({ random: () => v, int: () => 0, uniform: (a) => a, choice: (x) => x[0] });
+
+const hours = Array.from({ length: 72 }, (_, g) => ({ code: g % 24 >= 15 && g % 24 < 19 ? 61 : 1, temp: 20, precip: 0, visibility: 20000, cape: 0 }));
+const mkDay = (date, n) => E.dayWorld(W, { date, n, rise: 370, set: 1050, nextRise: 371, hours, rainDays3: [true, false, false] });
+
+console.log("1 同一支手機、同一天、同一個時辰重開一樣；不同手機不一樣");
+{
+  ok(E.slotSeed("dev-a", "2026-12-08", "dusk") === E.slotSeed("dev-a", "2026-12-08", "dusk"), "slotSeed 同輸入同值");
+  ok(E.slotSeed("dev-a", "2026-12-08", "dusk") !== E.slotSeed("dev-b", "2026-12-08", "dusk"), "slotSeed 不同手機不同值");
+  const roll = (dev, date, t) => {
+    const s = E.newState(0); s.got.zucker1 = { n: 0, via: "catch" };
+    const d = mkDay(date, 5);
+    E.beginDay(W, s, d, E.makeCtx(W, d, 450), fixed(0.5), null);
+    const ctx = E.makeCtx(W, d, t, { musicKey: "debussy" });
+    const o = E.openAt(W, s, d, ctx, dev);
+    return JSON.stringify([o.base, o.stirs.map((x) => E.drawStir(W, s, ctx, E.makeRng(E.slotSeed(dev, date, x.key)), x))]);
+  };
+  let same = true, diff = 0;
+  for (let k = 1; k <= 28; k++) {
+    const date = `2026-02-${String(k).padStart(2, "0")}`;
+    for (const t of [480, 700, 1050, 1300]) {
+      if (roll("dev-a", date, t) !== roll("dev-a", date, t)) same = false;
+      if (roll("dev-a", date, t) !== roll("dev-b", date, t)) diff++;
+    }
+  }
+  ok(same, "112 個（日×時辰）兩次重抽：處數與種類、異色、大小全一樣");
+  ok(diff > 40, `換一支手機，112 個裡有 ${diff} 個抽到的不一樣`);
+  const s = E.newState(0), d = mkDay("2026-02-03", 5);
+  E.beginDay(W, s, d, E.makeCtx(W, d, 450), fixed(0.5), null);
+  const c = E.makeCtx(W, d, 700);
+  const a = E.openAt(W, s, d, c, "dev-a"), b = E.openAt(W, s, d, E.makeCtx(W, d, 800), "dev-a");
+  ok(b.base === null && b.stirs.length === 0, `同一個時辰第二次打開不再給動靜（第一次 ${a.base} 處）`);
+}
+
+console.log("2 catchProbability 手算值");
+{
+  ok(near(E.catchProbability(W, { tier: "common", item: "bronze" }), 0.6), "常見銅鈴 0.6");
+  ok(near(E.catchProbability(W, { tier: "uncommon", item: "silver" }), 0.64), "少見銀環 0.4×1.6＝0.64");
+  ok(near(E.catchProbability(W, { tier: "rare", item: "gold", timing: true, nectar: 2 }), 0.2 * 2.5 * 1.2 * 1.2 * 1.3), "稀有金笛＋抓準時機＋兩口花蜜＝0.936（還沒到 cap）");
+  ok(near(E.catchProbability(W, { tier: "rare", item: "gold", timing: true, nectar: 5 }), 0.936), "花蜜超過 nectarMax 只算兩口");
+  ok(near(E.catchProbability(W, { tier: "uncommon", item: "gold", timing: true, nectar: 2 }), 0.95), "少見金笛＋時機＋兩口＝1.87，依 cap 0.95 封頂");
+  ok(near(E.catchProbability(W, { tier: "legendary", item: "bronze", meetIdx: 0 }), 0.05), "傳說初遇銅鈴 0.05");
+  ok(near(E.catchProbability(W, { tier: "legendary", item: "silver", meetIdx: 1 }), 0.24), "傳說第二次銀環 0.15×1.6＝0.24");
+  ok(E.catchProbability(W, { tier: "legendary", item: "gold", meetIdx: 2 }) === 1, "傳說第三次（留 2 個蹤跡）帶金笛＝1");
+  ok(near(E.fleeProbability(W, { party: ["linger"] }, "rare"), 0.48), "linger：稀有逃走 0.6×0.8");
+}
+
+console.log("3 進化 3／5 滴");
+{
+  const s = E.newState(0), d = mkDay("2026-04-10", 1);
+  E.beginDay(W, s, d, E.makeCtx(W, d, 450), fixed(0.5), null);
+  const ctx = E.makeCtx(W, d, 700), fx = [], r = fixed(0.99);
+  const f1 = W.byId.fuenfton1;
+  ok(f1.evolve.drops === 3 && W.byId.fuenfton2.evolve.drops === 5, "fuenfton 線：1→2 要 3 滴、2→3 要 5 滴（species.json）");
+  E.obtain(W, s, f1, "catch", ctx, r, fx, 1);
+  E.obtain(W, s, f1, "catch", ctx, r, fx, 1); E.obtain(W, s, f1, "catch", ctx, r, fx, 1);
+  ok(!s.got.fuenfton2 && s.drops.fuenfton === 2, "重複兩次：2 滴，還沒進化");
+  E.obtain(W, s, f1, "catch", ctx, r, fx, 1);
+  ok(!!s.got.fuenfton2 && s.got.fuenfton2.via === "evolve" && s.drops.fuenfton === 0, "第 3 滴：進化成 fuenfton2，靈露歸零");
+  for (let i = 0; i < 4; i++) E.obtain(W, s, f1, "catch", ctx, r, fx, 1);
+  ok(!s.got.fuenfton3, "再 4 滴：還沒到第三階");
+  E.obtain(W, s, f1, "catch", ctx, r, fx, 1);
+  ok(!!s.got.fuenfton3 && s.drops.fuenfton === 0, "第 5 滴：進化成 fuenfton3");
+  const s2 = E.newState(0); s2.got.fuenfton1 = { n: 0, via: "catch" }; s2.drops.fuenfton = 3;
+  const W2 = E.prepare(D, { autoEvolve: false });
+  ok(E.evolveReady(W2, s2, "fuenfton") === "fuenfton2", "app（長按進化）：evolveReady 回 fuenfton2");
+  ok(E.evolve(W2, s2, "fuenfton", ctx, r, [], 2) === "fuenfton2" && s2.drops.fuenfton === 0, "evolve() 進化一次、扣 3 滴");
+}
+
+console.log("4 傳說：第三次帶金笛必中；之前金笛留著");
+{
+  const s = E.newState(0), d = mkDay("2026-12-21", 1);
+  E.beginDay(W, s, d, E.makeCtx(W, d, 450), fixed(0.5), null);
+  const ctx = E.makeCtx(W, d, 1300);
+  s.items.gold = 1; s.items.silver = 1;
+  const e0 = E.startEncounter(W, s, { id: "alraune" }, ctx, {}, []);
+  ok(E.pickItem(W, s, e0) === "silver", "初遇（0 個蹤跡）：預設拿銀環，金笛留著（legendaryGold: sure）");
+  s.traces.alraune = 2;
+  const e2 = E.startEncounter(W, s, { id: "alraune" }, ctx, {}, []);
+  ok(e2.last && E.pickItem(W, s, e2) === "gold", "留了 2 個蹤跡：預設拿金笛");
+  ok(E.throwOnce(W, s, e2, { item: "gold", timing: false }, fixed(0.9999), []) === "caught" && s.items.gold === 0, "帶金笛那一拋：亂數再差也必中，金笛用掉");
+  const fx = [];
+  E.finishEncounter(W, s, { ...e0, id: "schwan" }, false, ctx, fixed(0.9), fx, 1);
+  ok(s.traces.schwan === 1, "逃走留一次蹤跡");
+  s.party = ["trail"];
+  E.finishEncounter(W, s, { ...e0, id: "schwan" }, false, ctx, fixed(0.9), fx, 1);
+  ok(s.traces.schwan === 3, "隨行有 trail：逃走多記一次");
+}
+
+console.log("5 存檔是普通物件、world.js 不碰瀏覽器與時鐘");
+{
+  const s = E.newState(0), d = mkDay("2026-06-01", 1);
+  E.beginDay(W, s, d, E.makeCtx(W, d, 450), fixed(0.5), null);
+  E.obtain(W, s, W.byId.fuenfton1, "catch", E.makeCtx(W, d, 700), fixed(0.5), [], 1);
+  ok(JSON.stringify(JSON.parse(JSON.stringify(s))) === JSON.stringify(s), "state JSON 來回一樣");
+  const src = readFileSync(here + "../../assets/bailing/world.js", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+  const bad = ["Math.random", "Date.now", "new Date", "localStorage", "document.", "window.", "fetch(", "require(", "process."].filter((x) => src.includes(x));
+  ok(bad.length === 0, "world.js 沒有 " + (bad.join("、") || "Math.random／Date.now／localStorage／document／fetch／require"));
+  ok(!/\d\.\d/.test(src.replace(/DEFAULTS = \{[\s\S]*?\n\};/, "").replace(/1779033703|3432918353|2246822507|3266489909|0x6d2b79f5|4294967296/g, "")), "除了 DEFAULTS（資料缺口），world.js 裡沒有寫死的小數規則值");
+}
+
+console.log(`\n${pass} 過、${fail} 沒過`);
+process.exit(fail ? 1 : 0);
