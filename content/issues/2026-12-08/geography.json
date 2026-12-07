@@ -3,7 +3,7 @@
   "date": "2026-12-08",
   "title": "大峽谷的石頭，比峽谷老三百倍",
   "dek": "崖壁上最老的石頭有十八億年，切開它的那道峽谷卻只有五、六百萬年。一條河，怎麼在一塊被抬高的平地上切出一點六公里深的溝？",
-  "brief": "美國亞利桑那州北部的大峽谷，最老的石頭約十八億年，峽谷本身卻是科羅拉多河最近五、六百萬年才切出來的。先是整塊地被板塊運動平平抬高，河要照原路往海裡流，只好一路往下切。氣候乾燥讓兩壁變寬得慢，才切成這道沿河 446 公里、平均 1.6 公里深的峽谷。",
+  "brief": "美國亞利桑那州北部的大峽谷，最老的石頭約十八億年，峽谷本身卻是科羅拉多河最近五、六百萬年才切出來的。先是整塊地被板塊運動平平抬高；約 550 萬年前河有了出海口，才一路往下切。氣候乾燥讓兩壁變寬得慢，最後切成這道沿河 446 公里、平均 1.6 公里深的峽谷。",
   "topic_key": "geography:landmark-namerica-grand-canyon",
   "form": "qa",
   "voice": "cartographer",
@@ -13,7 +13,7 @@
     "lon": -112.0963,
     "country": "US"
   },
-  "updated_at": "2026-12-08T01:52:00+08:00",
+  "updated_at": "2026-12-08T01:57:00+08:00",
   "spoiler": null,
   "disclaimer": null,
   "hero": {
@@ -99,7 +99,7 @@
     {
       "type": "svg",
       "title": "大峽谷怎麼來的：四個步驟",
-      "svg": "<svg viewBox=\"0 0 640 492\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"大峽谷形成的四個步驟示意：沉積、抬升、下切、變寬\">\n<text x=\"15\" y=\"26\" font-size=\"16\" font-weight=\"700\">① 沉積</text>\n<text x=\"73\" y=\"26\" font-size=\"13\" class=\"muted\">約 18 億～2.7 億年前</text>\n<rect class=\"paper\" x=\"15\" y=\"40\" width=\"300\" height=\"165\" stroke-width=\"1\"/>\n<rect class=\"muted\" x=\"15\" y=\"175\" width=\"300\" height=\"30\" fill-opacity=\"0.45\" stroke-width=\"0\"/>\n<rect class=\"gold\" x=\"15\" y=\"163\" width=\"300\" height=\"12\" fill-opacity=\"0.55\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"15\" y=\"151\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<rect class=\"accent\" x=\"15\" y=\"139\" width=\"300\" height=\"12\" fill-opacity=\"0.28\" stroke-width=\"0.6\"/>\n<rect class=\"gold\" x=\"15\" y=\"127\" width=\"300\" height=\"12\" fill-opacity=\"0.35\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"15\" y=\"115\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<path class=\"muted line\" d=\"M15 85 q 15 -6 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n<text x=\"23\" y=\"77\" font-size=\"12\" class=\"muted\">海面</text>\n<text x=\"15\" y=\"225\" font-size=\"13\">岩層在海底、海邊一層層平平疊起</text>\n<text x=\"325\" y=\"26\" font-size=\"16\" font-weight=\"700\">② 抬升</text>\n<text x=\"383\" y=\"26\" font-size=\"13\" class=\"muted\">約 7,000 萬～3,000 萬年前</text>\n<rect class=\"paper\" x=\"325\" y=\"40\" width=\"300\" height=\"165\" stroke-width=\"1\"/>\n<rect class=\"muted\" x=\"325\" y=\"130\" width=\"300\" height=\"75\" fill-opacity=\"0.45\" stroke-width=\"0\"/>\n<rect class=\"gold\" x=\"325\" y=\"118\" width=\"300\" height=\"12\" fill-opacity=\"0.55\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"325\" y=\"106\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<rect class=\"accent\" x=\"325\" y=\"94\" width=\"300\" height=\"12\" fill-opacity=\"0.28\" stroke-width=\"0.6\"/>\n<rect class=\"gold\" x=\"325\" y=\"82\" width=\"300\" height=\"12\" fill-opacity=\"0.35\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"325\" y=\"70\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<path class=\"accent line\" d=\"M385 199 L385 169 M379 177 L385 169 L391 177\" stroke-width=\"2\"/>\n<path class=\"accent line\" d=\"M475 199 L475 169 M469 177 L475 169 L481 177\" stroke-width=\"2\"/>\n<path class=\"accent line\" d=\"M565 199 L565 169 M559 177 L565 169 L571 177\" stroke-width=\"2\"/>\n<text x=\"325\" y=\"225\" font-size=\"13\">整塊地被抬高，岩層幾乎沒被擠歪</text>\n<text x=\"15\" y=\"256\" font-size=\"16\" font-weight=\"700\">③ 下切</text>\n<text x=\"73\" y=\"256\" font-size=\"13\" class=\"muted\">約 500～600 萬年前起</text>\n<rect class=\"paper\" x=\"15\" y=\"270\" width=\"300\" height=\"165\" stroke-width=\"1\"/>\n<rect class=\"muted\" x=\"15\" y=\"360\" width=\"300\" height=\"75\" fill-opacity=\"0.45\" stroke-width=\"0\"/>\n<rect class=\"gold\" x=\"15\" y=\"348\" width=\"300\" height=\"12\" fill-opacity=\"0.55\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"15\" y=\"336\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<rect class=\"accent\" x=\"15\" y=\"324\" width=\"300\" height=\"12\" fill-opacity=\"0.28\" stroke-width=\"0.6\"/>\n<rect class=\"gold\" x=\"15\" y=\"312\" width=\"300\" height=\"12\" fill-opacity=\"0.35\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"15\" y=\"300\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<path class=\"paper\" d=\"M149 300 L161 395 L169 395 L181 300 Z\" stroke-width=\"1.2\"/>\n<path class=\"accent\" d=\"M161 395 L169 395\" stroke-width=\"3\"/>\n<text x=\"175\" y=\"400\" font-size=\"12\" class=\"accent\">河</text>\n<text x=\"15\" y=\"455\" font-size=\"13\">科羅拉多河往下切，先切出窄溝</text>\n<text x=\"325\" y=\"256\" font-size=\"16\" font-weight=\"700\">④ 變寬</text>\n<text x=\"383\" y=\"256\" font-size=\"13\" class=\"muted\">到今天還在進行</text>\n<rect class=\"paper\" x=\"325\" y=\"270\" width=\"300\" height=\"165\" stroke-width=\"1\"/>\n<rect class=\"muted\" x=\"325\" y=\"360\" width=\"300\" height=\"75\" fill-opacity=\"0.45\" stroke-width=\"0\"/>\n<rect class=\"gold\" x=\"325\" y=\"348\" width=\"300\" height=\"12\" fill-opacity=\"0.55\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"325\" y=\"336\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<rect class=\"accent\" x=\"325\" y=\"324\" width=\"300\" height=\"12\" fill-opacity=\"0.28\" stroke-width=\"0.6\"/>\n<rect class=\"gold\" x=\"325\" y=\"312\" width=\"300\" height=\"12\" fill-opacity=\"0.35\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"325\" y=\"300\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<path class=\"paper\" d=\"M350 300 L357 312 L375 324 L379 336 L401 348 L405 360 L465 360 L470 400 L480 400 L485 360 L545 360 L549 348 L571 336 L575 324 L593 312 L600 300 Z\" stroke-width=\"1.2\"/>\n<path class=\"accent\" d=\"M470 400 L480 400\" stroke-width=\"3\"/>\n<text x=\"491\" y=\"390\" font-size=\"11\" class=\"muted\">最老的岩石露出來</text>\n<text x=\"325\" y=\"455\" font-size=\"13\">支流和風化把兩側往外啃，越來越寬</text>\n<text x=\"15\" y=\"486\" font-size=\"11\" class=\"muted\">示意，不按比例。依美國國家公園管理局（NPS）大峽谷地質說明。</text>\n</svg>",
+      "svg": "<svg viewBox=\"0 0 640 492\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"大峽谷形成的四個步驟示意：沉積、抬升、下切、侵蝕（變寬）\">\n<text x=\"15\" y=\"26\" font-size=\"16\" font-weight=\"700\">① 沉積</text>\n<text x=\"73\" y=\"26\" font-size=\"13\" class=\"muted\">約 18 億～2.7 億年前</text>\n<rect class=\"paper\" x=\"15\" y=\"40\" width=\"300\" height=\"165\" stroke-width=\"1\"/>\n<rect class=\"muted\" x=\"15\" y=\"175\" width=\"300\" height=\"30\" fill-opacity=\"0.45\" stroke-width=\"0\"/>\n<rect class=\"gold\" x=\"15\" y=\"163\" width=\"300\" height=\"12\" fill-opacity=\"0.55\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"15\" y=\"151\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<rect class=\"accent\" x=\"15\" y=\"139\" width=\"300\" height=\"12\" fill-opacity=\"0.28\" stroke-width=\"0.6\"/>\n<rect class=\"gold\" x=\"15\" y=\"127\" width=\"300\" height=\"12\" fill-opacity=\"0.35\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"15\" y=\"115\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<path class=\"muted line\" d=\"M15 85 q 15 -6 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n<text x=\"23\" y=\"77\" font-size=\"12\" class=\"muted\">海面</text>\n<text x=\"15\" y=\"225\" font-size=\"13\">岩層在海底、海邊一層層平平疊起</text>\n<text x=\"325\" y=\"26\" font-size=\"16\" font-weight=\"700\">② 抬升</text>\n<text x=\"383\" y=\"26\" font-size=\"13\" class=\"muted\">約 7,000 萬～3,000 萬年前</text>\n<rect class=\"paper\" x=\"325\" y=\"40\" width=\"300\" height=\"165\" stroke-width=\"1\"/>\n<rect class=\"muted\" x=\"325\" y=\"130\" width=\"300\" height=\"75\" fill-opacity=\"0.45\" stroke-width=\"0\"/>\n<rect class=\"gold\" x=\"325\" y=\"118\" width=\"300\" height=\"12\" fill-opacity=\"0.55\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"325\" y=\"106\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<rect class=\"accent\" x=\"325\" y=\"94\" width=\"300\" height=\"12\" fill-opacity=\"0.28\" stroke-width=\"0.6\"/>\n<rect class=\"gold\" x=\"325\" y=\"82\" width=\"300\" height=\"12\" fill-opacity=\"0.35\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"325\" y=\"70\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<path class=\"accent line\" d=\"M385 199 L385 169 M379 177 L385 169 L391 177\" stroke-width=\"2\"/>\n<path class=\"accent line\" d=\"M475 199 L475 169 M469 177 L475 169 L481 177\" stroke-width=\"2\"/>\n<path class=\"accent line\" d=\"M565 199 L565 169 M559 177 L565 169 L571 177\" stroke-width=\"2\"/>\n<text x=\"325\" y=\"225\" font-size=\"13\">整塊地被抬高，岩層幾乎沒被擠歪</text>\n<text x=\"15\" y=\"256\" font-size=\"16\" font-weight=\"700\">③ 下切</text>\n<text x=\"73\" y=\"256\" font-size=\"13\" class=\"muted\">約 500～600 萬年前起</text>\n<rect class=\"paper\" x=\"15\" y=\"270\" width=\"300\" height=\"165\" stroke-width=\"1\"/>\n<rect class=\"muted\" x=\"15\" y=\"360\" width=\"300\" height=\"75\" fill-opacity=\"0.45\" stroke-width=\"0\"/>\n<rect class=\"gold\" x=\"15\" y=\"348\" width=\"300\" height=\"12\" fill-opacity=\"0.55\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"15\" y=\"336\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<rect class=\"accent\" x=\"15\" y=\"324\" width=\"300\" height=\"12\" fill-opacity=\"0.28\" stroke-width=\"0.6\"/>\n<rect class=\"gold\" x=\"15\" y=\"312\" width=\"300\" height=\"12\" fill-opacity=\"0.35\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"15\" y=\"300\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<path class=\"paper\" d=\"M149 300 L161 395 L169 395 L181 300 Z\" stroke-width=\"1.2\"/>\n<path class=\"accent\" d=\"M161 395 L169 395\" stroke-width=\"3\"/>\n<text x=\"175\" y=\"400\" font-size=\"12\" class=\"accent\">河</text>\n<text x=\"15\" y=\"455\" font-size=\"13\">科羅拉多河往下切，先切出窄溝</text>\n<text x=\"325\" y=\"256\" font-size=\"16\" font-weight=\"700\">④ 侵蝕（變寬）</text>\n<text x=\"450\" y=\"256\" font-size=\"13\" class=\"muted\">到今天還在進行</text>\n<rect class=\"paper\" x=\"325\" y=\"270\" width=\"300\" height=\"165\" stroke-width=\"1\"/>\n<rect class=\"muted\" x=\"325\" y=\"360\" width=\"300\" height=\"75\" fill-opacity=\"0.45\" stroke-width=\"0\"/>\n<rect class=\"gold\" x=\"325\" y=\"348\" width=\"300\" height=\"12\" fill-opacity=\"0.55\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"325\" y=\"336\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<rect class=\"accent\" x=\"325\" y=\"324\" width=\"300\" height=\"12\" fill-opacity=\"0.28\" stroke-width=\"0.6\"/>\n<rect class=\"gold\" x=\"325\" y=\"312\" width=\"300\" height=\"12\" fill-opacity=\"0.35\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"325\" y=\"300\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<path class=\"paper\" d=\"M350 300 L357 312 L375 324 L379 336 L401 348 L405 360 L465 360 L470 400 L480 400 L485 360 L545 360 L549 348 L571 336 L575 324 L593 312 L600 300 Z\" stroke-width=\"1.2\"/>\n<path class=\"accent\" d=\"M470 400 L480 400\" stroke-width=\"3\"/>\n<text x=\"491\" y=\"390\" font-size=\"11\" class=\"muted\">最老的岩石露出來</text>\n<text x=\"325\" y=\"455\" font-size=\"13\">支流和風化把兩側往外啃，越來越寬</text>\n<text x=\"15\" y=\"486\" font-size=\"11\" class=\"muted\">示意，不按比例。依美國國家公園管理局（NPS）大峽谷地質說明。</text>\n</svg>",
       "caption": "示意，不按比例。NPS 用四個字母 DUDE 記：沉積（Deposition）、抬升（Uplift）、下切（Down cutting）、侵蝕（Erosion）。年代依 NPS 大峽谷地質說明；高原怎麼被平平抬起、河怎麼選了這條路，至今還在研究。",
       "credit": "本報原創示意，依美國國家公園管理局（NPS）〈Geology〉〈Geologic Formations〉"
     },
@@ -117,7 +117,7 @@
     },
     {
       "type": "p",
-      "text": "地面往上抬，河要照原路流下去，就只能一路把石頭切掉。"
+      "text": "地質學家的通則是：地面慢慢往上抬，河要守住原來的路，就得一路把石頭切掉。"
     },
     {
       "type": "figure",
@@ -173,8 +173,8 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Grand_Canyon_09_2017_5150.jpg/1280px-Grand_Canyon_09_2017_5150.jpg",
       "width": 1280,
       "height": 853,
-      "alt": "從高處往下看一層層的崖壁：上半部是淡紅色與灰褐色的斜坡和陡崖，中間一圈較深色的平台，再往下是陰影裡近乎黑色的陡峭岩壁；畫面右下陰影深處露出一小段綠色的河面；左下有一條細細的小路沿著谷底延伸。",
-      "caption": "從南緣亞瓦派點（Yavapai Point）往下看，2017 年 9 月 23 日拍攝。右下陰影深處那一小段綠色水面就是科羅拉多河，平均約 90 公尺寬，從崖頂看只剩一條縫。",
+      "alt": "從高處往下看一層層的崖壁：上半部是淡紅色與灰褐色的斜坡和陡崖，中間一圈較深色的平台，再往下是陰影裡近乎黑色的陡峭岩壁；畫面中間偏右的陰影深處露出一小段綠色的河面；左下有一條細細的小路沿著谷底延伸。",
+      "caption": "從南緣亞瓦派點（Yavapai Point）往下看，2017 年 9 月 23 日拍攝。畫面中間偏右的陰影深處，那一小段綠色水面就是科羅拉多河，平均約 90 公尺寬，從崖頂看只剩一條縫。",
       "credit": "Mariordo（Mario Roberto Durán Ortiz），Wikimedia Commons",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -187,7 +187,7 @@
     },
     {
       "type": "p",
-      "text": "還沒有。2012 年有兩位學者在《科學》期刊發表，認為西段大約 7,000 萬年前就已經切到接近今天的深度。2014 年另一組人在《自然地球科學》期刊量了其中四段，照摘要的說法，中間兩段比較老，頭尾兩段才是最近五、六百萬年切出來的。他們認為，是科羅拉多河在五、六百萬年前把幾段老峽谷串了起來。"
+      "text": "還沒有。2012 年有兩位學者在《科學》期刊發表，認為西段大約 7,000 萬年前就已經切到接近今天的深度。2014 年另一組人在《自然地球科學》期刊發表，他們把峽谷沿著河分成五段，量了其中四段的年代。照摘要的說法，中間有兩段比較老，頭尾兩段才是最近五、六百萬年切出來的。他們認為，是科羅拉多河在五、六百萬年前把幾段老峽谷串了起來。"
     },
     {
       "type": "p",
@@ -195,11 +195,11 @@
     },
     {
       "type": "h",
-      "text": "南北兩邊只隔 16 公里，為什麼要開 354 公里的車？"
+      "text": "這麼深一道溝，人怎麼跟它打交道？"
     },
     {
       "type": "p",
-      "text": "峽谷南北兩側的崖頂高地，叫南緣和北緣。兩邊直線只隔 16 公里，開車卻要繞 354 公里，差不多是台灣頭到台灣尾的九成。汽車要過河，整段只有一個地方，就是最上游那頭的納瓦荷橋，那裡峽谷還只有 122 公尺寬。"
+      "text": "峽谷南北兩側的崖頂高地，叫南緣和北緣。兩邊直線只隔 16 公里，開車卻要繞 354 公里，差不多是台灣頭到台灣尾的九成。汽車要過河，整段只有一個地方，就是最上游那頭的納瓦荷橋。"
     },
     {
       "type": "p",
@@ -211,7 +211,7 @@
     },
     {
       "type": "p",
-      "text": "1857 到 1858 年，美國陸軍中尉艾夫斯來探勘。管理局網站轉引他的報告，說這一帶「毫無價值」，還說他們會是第一支，大概也是最後一支來這裡的白人隊伍。後來是地質學家的研究，把大眾對這裡的看法，從「沒價值的地方」改成「人間最壯麗的景象」。"
+      "text": "1857 到 1858 年，美國陸軍中尉艾夫斯來探勘。管理局網站轉引他的報告，說這一帶「毫無價值」，還說他們會是第一支，想必也是最後一支來這裡的白人隊伍。後來是地質學家的研究，開始把大眾對這裡的看法，從「沒價值的地方」轉向「人間最壯麗的景象」。"
     }
   ],
   "sources": [
