@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "complete": true,
   "note": "",
   "incomplete_since": null,
@@ -61,6 +61,13 @@
       "shows": [
         "2027-04-17 台北",
         "2027-04-18 台北"
+      ],
+      "why": "戲劇類，標題沒有「音樂劇」或「歌劇」"
+    },
+    "ntch:30281": {
+      "title": "2027TIFA 提亞戈．羅提吉斯《心際效應》",
+      "shows": [
+        "2027-05-07 台北"
       ],
       "why": "戲劇類，標題沒有「音樂劇」或「歌劇」"
     },
@@ -142,6 +149,67 @@
       "why": "標題含「親子」"
     }
   },
+  "program_asked": {
+    "gilbert-ndr-elbphil-2027": "2026-12-08",
+    "zimerman-recital-2027": "2026-12-08",
+    "boecker-recital-2027": "2026-12-08"
+  },
+  "recheck": {
+    "sweep:newaspect:博赫丹盧茨小提琴": {
+      "title": "博赫丹盧茨小提琴",
+      "why": "尚未啟售，查不到日期與曲目，下次再看",
+      "from": "補查 newaspect",
+      "urls": [
+        "https://www.newaspect.org.tw"
+      ],
+      "seen": "2026-12-07",
+      "asked": "2026-12-08"
+    },
+    "sweep:newaspect:皮亞佐拉五重奏": {
+      "title": "2026皮亞佐拉五重奏",
+      "why": "查不到2027場次與日期，下次再看",
+      "from": "補查 newaspect",
+      "urls": [
+        "https://www.newaspect.org.tw"
+      ],
+      "seen": "2026-12-07",
+      "asked": "2026-12-08"
+    },
+    "sweep:news:MJ麥可傑克森百老匯音樂劇4台北": {
+      "title": "《MJ 麥可・傑克森》百老匯音樂劇 2027/4 台北",
+      "why": "原版百老匯可到 5 分，但場次日期尚未公布，等公布再收",
+      "from": "補查 news",
+      "urls": [],
+      "seen": "2026-12-05",
+      "asked": "2026-12-08"
+    },
+    "sweep:news:或有幸福結局來台": {
+      "title": "《或有幸福結局》來台",
+      "why": "查不到場次與日期，下次再看",
+      "from": "補查 news",
+      "urls": [],
+      "seen": "2026-12-07",
+      "asked": "2026-12-08"
+    },
+    "sweep:news:王羽佳5月訪台": {
+      "title": "王羽佳 5 月訪台",
+      "why": "搜尋結果沒有確切年份與日期，待查",
+      "from": "補查 news",
+      "urls": [],
+      "seen": "2026-12-05",
+      "asked": "2026-12-08"
+    },
+    "sweep:pbc:馬丁賈西亞賈西亞鋼琴獨奏會515台北": {
+      "title": "馬丁．賈西亞．賈西亞鋼琴獨奏會（2027/5/15 台北）",
+      "why": "查不到曲目與場次頁，未評分，留待下次",
+      "from": "補查 pbc",
+      "urls": [
+        "https://www.opentix.life/ticketpackage/2114997862611017729"
+      ],
+      "seen": "2026-12-07",
+      "asked": "2026-12-08"
+    }
+  },
   "sources": {
     "feed": {
       "ok": true,
@@ -150,10 +218,10 @@
     "opentix": {
       "ok": true,
       "note": "",
-      "new": 7,
-      "pages": 71,
+      "new": 9,
+      "pages": 75,
       "left": 0,
-      "newest": "2026-12-03"
+      "newest": "2026-12-07"
     },
     "venues": {
       "ok": true,
@@ -171,7 +239,7 @@
         },
         "ntt": {
           "ok": true,
-          "n": 39,
+          "n": 38,
           "note": ""
         },
         "bach": {
@@ -183,12 +251,6 @@
     }
   },
   "log": [
-    {
-      "date": "2026-11-24",
-      "feed": true,
-      "opentix": true,
-      "venues": true
-    },
     {
       "date": "2026-11-25",
       "feed": true,
@@ -266,22 +328,12 @@
       "feed": true,
       "opentix": true,
       "venues": true
-    }
-  ],
-  "recheck": {
-    "sweep:news:MJ麥可傑克森百老匯音樂劇4台北": {
-      "title": "《MJ 麥可・傑克森》百老匯音樂劇 2027/4 台北",
-      "why": "原版百老匯可到 5 分，但場次日期尚未公布，等公布再收",
-      "from": "補查 news",
-      "urls": [],
-      "seen": "2026-12-05"
     },
-    "sweep:news:王羽佳5月訪台": {
-      "title": "王羽佳 5 月訪台",
-      "why": "搜尋結果沒有確切年份與日期，待查",
-      "from": "補查 news",
-      "urls": [],
-      "seen": "2026-12-05"
+    {
+      "date": "2026-12-08",
+      "feed": true,
+      "opentix": true,
+      "venues": true
     }
-  }
+  ]
 }
