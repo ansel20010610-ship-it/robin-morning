@@ -25,11 +25,41 @@
  },
  "alpha": false,
  "slots": {
-  "noon": "turn.bibliothek.shelf.45/noon.1556f2c8.webp"
+  "sunrise": "turn.bibliothek.shelf.45/sunrise.9e50f13a.webp",
+  "morning": "turn.bibliothek.shelf.45/morning.f373ae24.webp",
+  "noon": "turn.bibliothek.shelf.45/noon.ea0098b6.webp",
+  "afternoon": "turn.bibliothek.shelf.45/afternoon.0043683a.webp",
+  "golden": "turn.bibliothek.shelf.45/golden.d6c89b50.webp",
+  "dusk": "turn.bibliothek.shelf.45/dusk.f43f57ef.webp",
+  "night": "turn.bibliothek.shelf.45/night.b1e7995a.webp"
  },
  "bytes": {
+  "sunrise": {
+   "bytes": 99688,
+   "quality": 86
+  },
+  "morning": {
+   "bytes": 122666,
+   "quality": 86
+  },
   "noon": {
-   "bytes": 127248,
+   "bytes": 127990,
+   "quality": 86
+  },
+  "afternoon": {
+   "bytes": 122224,
+   "quality": 86
+  },
+  "golden": {
+   "bytes": 110956,
+   "quality": 86
+  },
+  "dusk": {
+   "bytes": 101900,
+   "quality": 86
+  },
+  "night": {
+   "bytes": 106374,
    "quality": 86
   }
  },
@@ -84,17 +114,47 @@
     ]
    ],
    "light": {
+    "sunrise": [
+     43,
+     34,
+     26
+    ],
+    "morning": [
+     60,
+     39,
+     34
+    ],
     "noon": [
      63,
      40,
      35
+    ],
+    "afternoon": [
+     64,
+     39,
+     33
+    ],
+    "golden": [
+     60,
+     36,
+     27
+    ],
+    "dusk": [
+     79,
+     39,
+     26
+    ],
+    "night": [
+     99,
+     46,
+     26
     ]
    }
   }
  ],
  "hotspots": [],
  "depth": {
-  "file": "turn.bibliothek.shelf.45/depth.690ffe3d.bin",
+  "file": "turn.bibliothek.shelf.45/depth.b5853caf.bin",
   "step": 2,
   "w": 402,
   "h": 874,

@@ -1,0 +1,344 @@
+{
+ "id": "turn.bibliothek.shelf.67~drape",
+ "variant_of": "turn.bibliothek.shelf.67",
+ "variant": "drape",
+ "when": "empty",
+ "room": "bibliothek",
+ "kind": "walk",
+ "route": null,
+ "res": [
+  804,
+  1748
+ ],
+ "f_px": 1003.2,
+ "vp": [
+  402.0,
+  1080.0
+ ],
+ "camera": {
+  "loc": [
+   0.226,
+   12.472,
+   1.6
+  ],
+  "yaw": 67.5
+ },
+ "alpha": false,
+ "slots": {
+  "sunrise": "turn.bibliothek.shelf.67~drape/sunrise.9b167c66.webp",
+  "morning": "turn.bibliothek.shelf.67~drape/morning.e17dae2a.webp",
+  "noon": "turn.bibliothek.shelf.67~drape/noon.9d5bcd7a.webp",
+  "afternoon": "turn.bibliothek.shelf.67~drape/afternoon.1bcc9c7a.webp",
+  "golden": "turn.bibliothek.shelf.67~drape/golden.bbbe2337.webp",
+  "dusk": "turn.bibliothek.shelf.67~drape/dusk.30b0c29b.webp",
+  "night": "turn.bibliothek.shelf.67~drape/night.4076b989.webp"
+ },
+ "bytes": {
+  "sunrise": {
+   "bytes": 71490,
+   "quality": 86
+  },
+  "morning": {
+   "bytes": 75962,
+   "quality": 86
+  },
+  "noon": {
+   "bytes": 76144,
+   "quality": 86
+  },
+  "afternoon": {
+   "bytes": 76164,
+   "quality": 86
+  },
+  "golden": {
+   "bytes": 71816,
+   "quality": 86
+  },
+  "dusk": {
+   "bytes": 80098,
+   "quality": 86
+  },
+  "night": {
+   "bytes": 80452,
+   "quality": 86
+  }
+ },
+ "masks": null,
+ "anchors": [
+  {
+   "id": "bibliothek.plate",
+   "kind": "item",
+   "quad": [
+    [
+     -18.34,
+     645.18
+    ],
+    [
+     189.48,
+     676.97
+    ],
+    [
+     189.48,
+     709.49
+    ],
+    [
+     -18.34,
+     680.26
+    ]
+   ],
+   "depth_m": 2.824,
+   "visible": 0.0,
+   "on_screen": 1.0,
+   "route": null,
+   "label": "知更鳥藏書",
+   "world": [
+    [
+     -2.7195,
+     12.459999999999999,
+     2.7775
+    ],
+    [
+     -2.7195,
+     13.02,
+     2.7775
+    ],
+    [
+     -2.7195,
+     13.02,
+     2.6825
+    ],
+    [
+     -2.7195,
+     12.459999999999999,
+     2.6825
+    ]
+   ],
+   "size_m": [
+    0.56,
+    0.095
+   ],
+   "light": {
+    "sunrise": [
+     173,
+     156,
+     141
+    ],
+    "morning": [
+     195,
+     188,
+     177
+    ],
+    "noon": [
+     197,
+     190,
+     180
+    ],
+    "afternoon": [
+     194,
+     186,
+     172
+    ],
+    "golden": [
+     195,
+     171,
+     147
+    ],
+    "dusk": [
+     216,
+     187,
+     164
+    ],
+    "night": [
+     227,
+     197,
+     169
+    ]
+   }
+  },
+  {
+   "id": "bibliothek.row",
+   "kind": "item",
+   "quad": [
+    [
+     -115.0,
+     1096.5
+    ],
+    [
+     155.25,
+     1094.98
+    ],
+    [
+     155.25,
+     1197.12
+    ],
+    [
+     -115.0,
+     1208.99
+    ]
+   ],
+   "depth_m": 2.811,
+   "visible": 0.0,
+   "on_screen": 0.667,
+   "route": null,
+   "label": "讀完的書",
+   "world": [
+    [
+     -2.7735000000000003,
+     12.222,
+     1.556
+    ],
+    [
+     -2.7735000000000003,
+     12.93,
+     1.556
+    ],
+    [
+     -2.7735000000000003,
+     12.93,
+     1.256
+    ],
+    [
+     -2.7735000000000003,
+     12.222,
+     1.256
+    ]
+   ],
+   "n": 12,
+   "pitch_m": 0.059,
+   "w_m": 0.057,
+   "h_m": 0.3,
+   "light": {
+    "sunrise": [
+     195,
+     181,
+     166
+    ],
+    "morning": [
+     213,
+     209,
+     200
+    ],
+    "noon": [
+     215,
+     212,
+     203
+    ],
+    "afternoon": [
+     214,
+     209,
+     197
+    ],
+    "golden": [
+     207,
+     190,
+     169
+    ],
+    "dusk": [
+     201,
+     173,
+     159
+    ],
+    "night": [
+     215,
+     163,
+     119
+    ]
+   }
+  },
+  {
+   "id": "bibliothek.face",
+   "kind": "item",
+   "quad": [
+    [
+     186.31,
+     1092.39
+    ],
+    [
+     253.48,
+     1092.07
+    ],
+    [
+     258.03,
+     1187.49
+    ],
+    [
+     189.81,
+     1190.35
+    ]
+   ],
+   "depth_m": 3.089,
+   "visible": 0.0,
+   "on_screen": 1.0,
+   "route": null,
+   "label": "正在讀的書",
+   "world": [
+    [
+     -2.8682427406311035,
+     13.038000106811523,
+     1.5620286464691162
+    ],
+    [
+     -2.8682427406311035,
+     13.248000144958496,
+     1.5620286464691162
+    ],
+    [
+     -2.811000108718872,
+     13.248000144958496,
+     1.267540454864502
+    ],
+    [
+     -2.811000108718872,
+     13.038000106811523,
+     1.267540454864502
+    ]
+   ],
+   "light": {
+    "sunrise": [
+     193,
+     179,
+     164
+    ],
+    "morning": [
+     211,
+     207,
+     198
+    ],
+    "noon": [
+     214,
+     210,
+     202
+    ],
+    "afternoon": [
+     210,
+     205,
+     194
+    ],
+    "golden": [
+     205,
+     188,
+     167
+    ],
+    "dusk": [
+     196,
+     168,
+     156
+    ],
+    "night": [
+     210,
+     156,
+     109
+    ]
+   }
+  }
+ ],
+ "hotspots": [],
+ "depth": {
+  "file": "turn.bibliothek.shelf.67~drape/depth.69b43b05.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 1.55859375
+ }
+}

@@ -25,41 +25,41 @@
  },
  "alpha": false,
  "slots": {
-  "sunrise": "kupferstich.easel~drape/sunrise.95a02c3b.webp",
-  "morning": "kupferstich.easel~drape/morning.2daf7c58.webp",
-  "noon": "kupferstich.easel~drape/noon.973ac780.webp",
-  "afternoon": "kupferstich.easel~drape/afternoon.f4e1636d.webp",
-  "golden": "kupferstich.easel~drape/golden.68a8413c.webp",
-  "dusk": "kupferstich.easel~drape/dusk.5d6a7ec2.webp",
-  "night": "kupferstich.easel~drape/night.087c6eeb.webp"
+  "sunrise": "kupferstich.easel~drape/sunrise.4214bc75.webp",
+  "morning": "kupferstich.easel~drape/morning.0fee8682.webp",
+  "noon": "kupferstich.easel~drape/noon.ac9ab8e3.webp",
+  "afternoon": "kupferstich.easel~drape/afternoon.dcaf9f2f.webp",
+  "golden": "kupferstich.easel~drape/golden.5a10eaa7.webp",
+  "dusk": "kupferstich.easel~drape/dusk.30948dfe.webp",
+  "night": "kupferstich.easel~drape/night.98ba804e.webp"
  },
  "bytes": {
   "sunrise": {
-   "bytes": 76130,
+   "bytes": 75890,
    "quality": 86
   },
   "morning": {
-   "bytes": 77780,
+   "bytes": 78064,
    "quality": 86
   },
   "noon": {
-   "bytes": 77576,
+   "bytes": 77900,
    "quality": 86
   },
   "afternoon": {
-   "bytes": 77496,
+   "bytes": 78046,
    "quality": 86
   },
   "golden": {
-   "bytes": 77982,
+   "bytes": 78284,
    "quality": 86
   },
   "dusk": {
-   "bytes": 73136,
+   "bytes": 74228,
    "quality": 86
   },
   "night": {
-   "bytes": 62854,
+   "bytes": 61812,
    "quality": 86
   }
  },
@@ -125,7 +125,7 @@
     "sunrise": [
      191,
      171,
-     138
+     137
     ],
     "morning": [
      207,
@@ -150,11 +150,11 @@
     "dusk": [
      186,
      156,
-     118
+     117
     ],
     "night": [
-     142,
-     73,
+     139,
+     71,
      26
     ]
    }
@@ -214,41 +214,49 @@
    "light": {
     "sunrise": [
      194,
-     190,
+     189,
      180
     ],
     "morning": [
-     211,
-     208,
-     200
+     210,
+     207,
+     199
     ],
     "noon": [
-     212,
+     211,
      209,
-     201
+     200
     ],
     "afternoon": [
-     210,
+     209,
      206,
      198
     ],
     "golden": [
-     207,
+     206,
      200,
-     190
+     189
     ],
     "dusk": [
-     213,
-     193,
-     175
+     212,
+     192,
+     174
     ],
     "night": [
-     217,
-     179,
-     143
+     215,
+     176,
+     140
     ]
    }
   }
  ],
- "hotspots": []
+ "hotspots": [],
+ "depth": {
+  "file": "kupferstich.easel~drape/depth.d33af9ac.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 1.474609375
+ }
 }

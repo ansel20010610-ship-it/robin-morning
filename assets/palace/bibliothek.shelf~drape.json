@@ -25,41 +25,41 @@
  },
  "alpha": false,
  "slots": {
-  "sunrise": "bibliothek.shelf~drape/sunrise.bd57331a.webp",
-  "morning": "bibliothek.shelf~drape/morning.6216c0a3.webp",
-  "noon": "bibliothek.shelf~drape/noon.c7d05382.webp",
-  "afternoon": "bibliothek.shelf~drape/afternoon.d93492f4.webp",
-  "golden": "bibliothek.shelf~drape/golden.65d23d44.webp",
-  "dusk": "bibliothek.shelf~drape/dusk.26355dc2.webp",
-  "night": "bibliothek.shelf~drape/night.6c4cf050.webp"
+  "sunrise": "bibliothek.shelf~drape/sunrise.abc75d7f.webp",
+  "morning": "bibliothek.shelf~drape/morning.eeed686e.webp",
+  "noon": "bibliothek.shelf~drape/noon.809e1825.webp",
+  "afternoon": "bibliothek.shelf~drape/afternoon.85f3344f.webp",
+  "golden": "bibliothek.shelf~drape/golden.945bb26d.webp",
+  "dusk": "bibliothek.shelf~drape/dusk.654b5e0e.webp",
+  "night": "bibliothek.shelf~drape/night.cd92f2e6.webp"
  },
  "bytes": {
   "sunrise": {
-   "bytes": 66260,
+   "bytes": 66448,
    "quality": 86
   },
   "morning": {
-   "bytes": 66276,
+   "bytes": 65888,
    "quality": 86
   },
   "noon": {
-   "bytes": 65524,
+   "bytes": 65714,
    "quality": 86
   },
   "afternoon": {
-   "bytes": 66154,
+   "bytes": 66258,
    "quality": 86
   },
   "golden": {
-   "bytes": 66562,
+   "bytes": 66416,
    "quality": 86
   },
   "dusk": {
-   "bytes": 67782,
+   "bytes": 67668,
    "quality": 86
   },
   "night": {
-   "bytes": 67172,
+   "bytes": 63422,
    "quality": 86
   }
  },
@@ -382,7 +382,7 @@
    "light": {
     "sunrise": [
      196,
-     185,
+     184,
      170
     ],
     "morning": [
@@ -391,7 +391,7 @@
      205
     ],
     "noon": [
-     219,
+     218,
      215,
      207
     ],
@@ -418,5 +418,13 @@
    }
   }
  ],
- "hotspots": []
+ "hotspots": [],
+ "depth": {
+  "file": "bibliothek.shelf~drape/depth.ceb4e101.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 1.6474609375
+ }
 }

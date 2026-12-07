@@ -25,45 +25,53 @@
  },
  "alpha": false,
  "slots": {
-  "sunrise": "galerie.wall3/sunrise.34070a95.webp",
-  "morning": "galerie.wall3/morning.847f4c4b.webp",
-  "noon": "galerie.wall3/noon.739886f3.webp",
-  "afternoon": "galerie.wall3/afternoon.bbf6b6f8.webp",
-  "golden": "galerie.wall3/golden.fe50ef96.webp",
-  "dusk": "galerie.wall3/dusk.1698664d.webp",
-  "night": "galerie.wall3/night.0ad8863f.webp"
+  "sunrise": "galerie.wall3/sunrise.4e55758e.webp",
+  "morning": "galerie.wall3/morning.a87c3eaf.webp",
+  "noon": "galerie.wall3/noon.9db6b25a.webp",
+  "afternoon": "galerie.wall3/afternoon.51118d47.webp",
+  "golden": "galerie.wall3/golden.c086dbbb.webp",
+  "dusk": "galerie.wall3/dusk.75499705.webp",
+  "night": "galerie.wall3/night.33a0b834.webp"
  },
  "bytes": {
   "sunrise": {
-   "bytes": 65038,
+   "bytes": 66472,
    "quality": 86
   },
   "morning": {
-   "bytes": 88330,
+   "bytes": 93642,
    "quality": 86
   },
   "noon": {
-   "bytes": 92104,
+   "bytes": 93168,
    "quality": 86
   },
   "afternoon": {
-   "bytes": 87844,
+   "bytes": 89052,
    "quality": 86
   },
   "golden": {
-   "bytes": 76168,
+   "bytes": 81916,
    "quality": 86
   },
   "dusk": {
-   "bytes": 76762,
+   "bytes": 77892,
    "quality": 86
   },
   "night": {
-   "bytes": 74798,
+   "bytes": 75884,
    "quality": 86
   }
  },
  "masks": null,
  "anchors": [],
- "hotspots": []
+ "hotspots": [],
+ "depth": {
+  "file": "galerie.wall3/depth.a611a849.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 2.404296875
+ }
 }

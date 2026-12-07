@@ -25,41 +25,41 @@
  },
  "alpha": true,
  "slots": {
-  "sunrise": "muenzkabinett.axis/sunrise.36df7f67.webp",
-  "morning": "muenzkabinett.axis/morning.525f7686.webp",
-  "noon": "muenzkabinett.axis/noon.119f059a.webp",
-  "afternoon": "muenzkabinett.axis/afternoon.c48321a1.webp",
-  "golden": "muenzkabinett.axis/golden.9bc050ab.webp",
-  "dusk": "muenzkabinett.axis/dusk.f94ab34e.webp",
-  "night": "muenzkabinett.axis/night.58788a2f.webp"
+  "sunrise": "muenzkabinett.axis/sunrise.92be26f7.webp",
+  "morning": "muenzkabinett.axis/morning.52dd8d6e.webp",
+  "noon": "muenzkabinett.axis/noon.54f8d373.webp",
+  "afternoon": "muenzkabinett.axis/afternoon.cb71467d.webp",
+  "golden": "muenzkabinett.axis/golden.23e0b564.webp",
+  "dusk": "muenzkabinett.axis/dusk.1259a638.webp",
+  "night": "muenzkabinett.axis/night.49c13835.webp"
  },
  "bytes": {
   "sunrise": {
-   "bytes": 184972,
+   "bytes": 184686,
    "quality": 86
   },
   "morning": {
-   "bytes": 180338,
+   "bytes": 180498,
    "quality": 86
   },
   "noon": {
-   "bytes": 180226,
+   "bytes": 180380,
    "quality": 86
   },
   "afternoon": {
-   "bytes": 180586,
+   "bytes": 180872,
    "quality": 86
   },
   "golden": {
-   "bytes": 187858,
+   "bytes": 188188,
    "quality": 86
   },
   "dusk": {
-   "bytes": 177296,
+   "bytes": 177446,
    "quality": 86
   },
   "night": {
-   "bytes": 173990,
+   "bytes": 174176,
    "quality": 86
   }
  },
@@ -756,8 +756,8 @@
    "visible": 1.0,
    "on_screen": 1.0,
    "route": "#/ballsaal",
-   "label": "舞廳",
-   "de": "Ballsaal",
+   "label": "棕櫚溫室",
+   "de": "Palmenhaus",
    "room": "ballsaal",
    "size_m": [
     1.7,
@@ -789,8 +789,8 @@
    "visible": 0.667,
    "on_screen": 1.0,
    "route": "#/ballsaal",
-   "label": "舞廳",
-   "de": "Ballsaal",
+   "label": "棕櫚溫室",
+   "de": "Palmenhaus",
    "room": "ballsaal",
    "size_m": [
     1.3064,
@@ -1016,8 +1016,8 @@
    "visible": 1.0,
    "on_screen": 1.0,
    "route": "#/ballsaal",
-   "label": "舞廳",
-   "de": "Ballsaal",
+   "label": "棕櫚溫室",
+   "de": "Palmenhaus",
    "room": "ballsaal",
    "size_m": [
     0.6,
@@ -1367,7 +1367,7 @@
     "noon": [
      178,
      146,
-     96
+     97
     ],
     "afternoon": [
      175,
@@ -1524,7 +1524,7 @@
     ]
    ],
    "route": "#/ballsaal",
-   "label": "舞廳"
+   "label": "棕櫚溫室"
   },
   {
    "id": "door9.opening",

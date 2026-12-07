@@ -25,41 +25,41 @@
  },
  "alpha": false,
  "slots": {
-  "sunrise": "muenzkabinett.case~drape/sunrise.77ead040.webp",
-  "morning": "muenzkabinett.case~drape/morning.a717f8fd.webp",
-  "noon": "muenzkabinett.case~drape/noon.acae74a9.webp",
-  "afternoon": "muenzkabinett.case~drape/afternoon.f0835778.webp",
-  "golden": "muenzkabinett.case~drape/golden.fa873d02.webp",
-  "dusk": "muenzkabinett.case~drape/dusk.4690f437.webp",
-  "night": "muenzkabinett.case~drape/night.a11f9eb4.webp"
+  "sunrise": "muenzkabinett.case~drape/sunrise.95f9e2e0.webp",
+  "morning": "muenzkabinett.case~drape/morning.0dd50e8f.webp",
+  "noon": "muenzkabinett.case~drape/noon.6f74ff98.webp",
+  "afternoon": "muenzkabinett.case~drape/afternoon.14cb03bb.webp",
+  "golden": "muenzkabinett.case~drape/golden.302f5d4d.webp",
+  "dusk": "muenzkabinett.case~drape/dusk.d9c656cd.webp",
+  "night": "muenzkabinett.case~drape/night.156cee81.webp"
  },
  "bytes": {
   "sunrise": {
-   "bytes": 17304,
+   "bytes": 17422,
    "quality": 86
   },
   "morning": {
-   "bytes": 16228,
+   "bytes": 16232,
    "quality": 86
   },
   "noon": {
-   "bytes": 16250,
+   "bytes": 16266,
    "quality": 86
   },
   "afternoon": {
-   "bytes": 16178,
+   "bytes": 16290,
    "quality": 86
   },
   "golden": {
-   "bytes": 16494,
+   "bytes": 16448,
    "quality": 86
   },
   "dusk": {
-   "bytes": 31310,
+   "bytes": 31350,
    "quality": 86
   },
   "night": {
-   "bytes": 37594,
+   "bytes": 37658,
    "quality": 86
   }
  },
@@ -1500,7 +1500,7 @@
     "dusk": [
      231,
      208,
-     183
+     184
     ],
     "night": [
      207,

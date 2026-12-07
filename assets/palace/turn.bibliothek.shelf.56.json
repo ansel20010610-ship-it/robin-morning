@@ -25,11 +25,41 @@
  },
  "alpha": false,
  "slots": {
-  "noon": "turn.bibliothek.shelf.56/noon.672c4fd1.webp"
+  "sunrise": "turn.bibliothek.shelf.56/sunrise.ad543a25.webp",
+  "morning": "turn.bibliothek.shelf.56/morning.f91eb92e.webp",
+  "noon": "turn.bibliothek.shelf.56/noon.a42753ff.webp",
+  "afternoon": "turn.bibliothek.shelf.56/afternoon.1849a278.webp",
+  "golden": "turn.bibliothek.shelf.56/golden.a25f968c.webp",
+  "dusk": "turn.bibliothek.shelf.56/dusk.3af4d388.webp",
+  "night": "turn.bibliothek.shelf.56/night.0ff47790.webp"
  },
  "bytes": {
+  "sunrise": {
+   "bytes": 109900,
+   "quality": 86
+  },
+  "morning": {
+   "bytes": 129000,
+   "quality": 86
+  },
   "noon": {
-   "bytes": 134762,
+   "bytes": 135124,
+   "quality": 86
+  },
+  "afternoon": {
+   "bytes": 128850,
+   "quality": 86
+  },
+  "golden": {
+   "bytes": 118920,
+   "quality": 86
+  },
+  "dusk": {
+   "bytes": 111046,
+   "quality": 86
+  },
+  "night": {
+   "bytes": 116856,
    "quality": 86
   }
  },
@@ -88,10 +118,40 @@
     0.095
    ],
    "light": {
+    "sunrise": [
+     115,
+     84,
+     50
+    ],
+    "morning": [
+     137,
+     110,
+     76
+    ],
     "noon": [
      142,
      113,
      79
+    ],
+    "afternoon": [
+     130,
+     102,
+     68
+    ],
+    "golden": [
+     125,
+     87,
+     51
+    ],
+    "dusk": [
+     153,
+     100,
+     63
+    ],
+    "night": [
+     170,
+     108,
+     69
     ]
    }
   },
@@ -148,10 +208,40 @@
    "w_m": 0.057,
    "h_m": 0.3,
    "light": {
+    "sunrise": [
+     57,
+     38,
+     31
+    ],
+    "morning": [
+     88,
+     51,
+     46
+    ],
     "noon": [
      93,
      53,
      49
+    ],
+    "afternoon": [
+     86,
+     48,
+     43
+    ],
+    "golden": [
+     75,
+     42,
+     32
+    ],
+    "dusk": [
+     81,
+     39,
+     28
+    ],
+    "night": [
+     95,
+     42,
+     26
     ]
    }
   },
@@ -204,17 +294,47 @@
     ]
    ],
    "light": {
+    "sunrise": [
+     43,
+     33,
+     27
+    ],
+    "morning": [
+     61,
+     38,
+     35
+    ],
     "noon": [
      65,
      39,
      36
+    ],
+    "afternoon": [
+     65,
+     38,
+     33
+    ],
+    "golden": [
+     59,
+     36,
+     28
+    ],
+    "dusk": [
+     71,
+     37,
+     26
+    ],
+    "night": [
+     86,
+     41,
+     26
     ]
    }
   }
  ],
  "hotspots": [],
  "depth": {
-  "file": "turn.bibliothek.shelf.56/depth.29e60c00.bin",
+  "file": "turn.bibliothek.shelf.56/depth.7f830c5d.bin",
   "step": 2,
   "w": 402,
   "h": 874,

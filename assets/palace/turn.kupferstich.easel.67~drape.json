@@ -1,0 +1,262 @@
+{
+ "id": "turn.kupferstich.easel.67~drape",
+ "variant_of": "turn.kupferstich.easel.67",
+ "variant": "drape",
+ "when": "empty",
+ "room": "kupferstich",
+ "kind": "walk",
+ "route": null,
+ "res": [
+  804,
+  1748
+ ],
+ "f_px": 1003.2,
+ "vp": [
+  402.0,
+  1080.0
+ ],
+ "camera": {
+  "loc": [
+   -0.638,
+   40.327,
+   1.324
+  ],
+  "yaw": -67.5
+ },
+ "alpha": false,
+ "slots": {
+  "sunrise": "turn.kupferstich.easel.67~drape/sunrise.2f044212.webp",
+  "morning": "turn.kupferstich.easel.67~drape/morning.5a228023.webp",
+  "noon": "turn.kupferstich.easel.67~drape/noon.672948e5.webp",
+  "afternoon": "turn.kupferstich.easel.67~drape/afternoon.2e33a789.webp",
+  "golden": "turn.kupferstich.easel.67~drape/golden.bf760cbb.webp",
+  "dusk": "turn.kupferstich.easel.67~drape/dusk.082731f5.webp",
+  "night": "turn.kupferstich.easel.67~drape/night.3515697f.webp"
+ },
+ "bytes": {
+  "sunrise": {
+   "bytes": 95980,
+   "quality": 86
+  },
+  "morning": {
+   "bytes": 100694,
+   "quality": 86
+  },
+  "noon": {
+   "bytes": 101010,
+   "quality": 86
+  },
+  "afternoon": {
+   "bytes": 100872,
+   "quality": 86
+  },
+  "golden": {
+   "bytes": 99670,
+   "quality": 86
+  },
+  "dusk": {
+   "bytes": 93380,
+   "quality": 86
+  },
+  "night": {
+   "bytes": 80652,
+   "quality": 86
+  }
+ },
+ "masks": null,
+ "anchors": [
+  {
+   "id": "kupferstich.plate",
+   "kind": "item",
+   "quad": [
+    [
+     397.71,
+     1146.09
+    ],
+    [
+     700.12,
+     1148.36
+    ],
+    [
+     703.35,
+     1211.42
+    ],
+    [
+     395.7,
+     1206.98
+    ]
+   ],
+   "depth_m": 1.728,
+   "visible": 1.0,
+   "on_screen": 1.0,
+   "route": null,
+   "label": "版畫冊的黃銅牌",
+   "world": [
+    [
+     0.9962078332901001,
+     41.012107849121094,
+     1.2072670459747314
+    ],
+    [
+     1.139539361000061,
+     40.51225280761719,
+     1.2072670459747314
+    ],
+    [
+     1.1109236478805542,
+     40.504051208496094,
+     1.1034507751464844
+    ],
+    [
+     0.9675922393798828,
+     41.00390625,
+     1.1034507751464844
+    ]
+   ],
+   "size_m": [
+    0.52,
+    0.108
+   ],
+   "screws_m": [
+    0.035,
+    0.485
+   ],
+   "light": {
+    "sunrise": [
+     218,
+     205,
+     180
+    ],
+    "morning": [
+     228,
+     216,
+     197
+    ],
+    "noon": [
+     229,
+     217,
+     198
+    ],
+    "afternoon": [
+     228,
+     216,
+     196
+    ],
+    "golden": [
+     223,
+     211,
+     188
+    ],
+    "dusk": [
+     207,
+     190,
+     160
+    ],
+    "night": [
+     129,
+     65,
+     26
+    ]
+   }
+  },
+  {
+   "id": "kupferstich.folio",
+   "kind": "item",
+   "quad": [
+    [
+     378.96,
+     716.56
+    ],
+    [
+     707.17,
+     702.98
+    ],
+    [
+     727.38,
+     1126.1
+    ],
+    [
+     364.99,
+     1124.27
+    ]
+   ],
+   "depth_m": 1.858,
+   "visible": 0.0,
+   "on_screen": 1.0,
+   "route": null,
+   "label": "版畫冊",
+   "world": [
+    [
+     1.1792206764221191,
+     41.129085540771484,
+     2.043431520462036
+    ],
+    [
+     1.3534234762191772,
+     40.521568298339844,
+     2.043431520462036
+    ],
+    [
+     1.1761093139648438,
+     40.470726013183594,
+     1.244447946548462
+    ],
+    [
+     1.0019065141677856,
+     41.078243255615234,
+     1.244447946548462
+    ]
+   ],
+   "size_m": [
+    0.62,
+    0.82
+   ],
+   "light": {
+    "sunrise": [
+     193,
+     190,
+     180
+    ],
+    "morning": [
+     210,
+     208,
+     200
+    ],
+    "noon": [
+     212,
+     209,
+     201
+    ],
+    "afternoon": [
+     209,
+     207,
+     198
+    ],
+    "golden": [
+     206,
+     200,
+     190
+    ],
+    "dusk": [
+     212,
+     193,
+     174
+    ],
+    "night": [
+     214,
+     176,
+     140
+    ]
+   }
+  }
+ ],
+ "hotspots": [],
+ "depth": {
+  "file": "turn.kupferstich.easel.67~drape/depth.7c40ac13.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 1.548828125
+ }
+}

@@ -25,41 +25,41 @@
  },
  "alpha": false,
  "slots": {
-  "sunrise": "musikzimmer.crate/sunrise.9c4122fd.webp",
-  "morning": "musikzimmer.crate/morning.352d9f13.webp",
-  "noon": "musikzimmer.crate/noon.dbf15839.webp",
-  "afternoon": "musikzimmer.crate/afternoon.d52807f5.webp",
-  "golden": "musikzimmer.crate/golden.68f1165a.webp",
-  "dusk": "musikzimmer.crate/dusk.08d69c4c.webp",
-  "night": "musikzimmer.crate/night.21373420.webp"
+  "sunrise": "musikzimmer.crate/sunrise.6c48b43e.webp",
+  "morning": "musikzimmer.crate/morning.c096bc36.webp",
+  "noon": "musikzimmer.crate/noon.fc7fd4dc.webp",
+  "afternoon": "musikzimmer.crate/afternoon.dd0de0bf.webp",
+  "golden": "musikzimmer.crate/golden.0fac742a.webp",
+  "dusk": "musikzimmer.crate/dusk.61704ed5.webp",
+  "night": "musikzimmer.crate/night.0c755bf5.webp"
  },
  "bytes": {
   "sunrise": {
-   "bytes": 106928,
+   "bytes": 107040,
    "quality": 86
   },
   "morning": {
-   "bytes": 107104,
+   "bytes": 106784,
    "quality": 86
   },
   "noon": {
-   "bytes": 107182,
+   "bytes": 107400,
    "quality": 86
   },
   "afternoon": {
-   "bytes": 109396,
+   "bytes": 109398,
    "quality": 86
   },
   "golden": {
-   "bytes": 107790,
+   "bytes": 107960,
    "quality": 86
   },
   "dusk": {
-   "bytes": 102590,
+   "bytes": 102794,
    "quality": 86
   },
   "night": {
-   "bytes": 105310,
+   "bytes": 105512,
    "quality": 86
   }
  },
@@ -124,13 +124,13 @@
      32
     ],
     "morning": [
-     140,
-     72,
+     142,
+     73,
      51
     ],
     "noon": [
      143,
-     76,
+     75,
      55
     ],
     "afternoon": [
@@ -144,13 +144,13 @@
      32
     ],
     "dusk": [
-     133,
+     132,
      49,
      30
     ],
     "night": [
-     154,
-     57,
+     152,
+     56,
      26
     ]
    }
@@ -221,7 +221,7 @@
     ],
     "afternoon": [
      176,
-     140,
+     139,
      107
     ],
     "golden": [
@@ -231,7 +231,7 @@
     ],
     "dusk": [
      154,
-     99,
+     100,
      67
     ],
     "night": [
@@ -322,11 +322,19 @@
     ],
     "night": [
      128,
-     78,
+     79,
      46
     ]
    }
   }
  ],
- "hotspots": []
+ "hotspots": [],
+ "depth": {
+  "file": "musikzimmer.crate/depth.6bb79c9a.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 1.9541015625
+ }
 }

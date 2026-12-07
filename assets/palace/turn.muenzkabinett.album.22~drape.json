@@ -1,0 +1,77 @@
+{
+ "id": "turn.muenzkabinett.album.22~drape",
+ "variant_of": "turn.muenzkabinett.album.22",
+ "variant": "drape",
+ "when": "empty",
+ "room": "muenzkabinett",
+ "kind": "walk",
+ "route": null,
+ "res": [
+  804,
+  1748
+ ],
+ "f_px": 1003.2,
+ "vp": [
+  402.0,
+  1080.0
+ ],
+ "camera": {
+  "loc": [
+   0.757,
+   43.972,
+   1.464
+  ],
+  "yaw": -22.5
+ },
+ "alpha": false,
+ "slots": {
+  "sunrise": "turn.muenzkabinett.album.22~drape/sunrise.ff63808e.webp",
+  "morning": "turn.muenzkabinett.album.22~drape/morning.8d248093.webp",
+  "noon": "turn.muenzkabinett.album.22~drape/noon.44bc94db.webp",
+  "afternoon": "turn.muenzkabinett.album.22~drape/afternoon.9a0207e5.webp",
+  "golden": "turn.muenzkabinett.album.22~drape/golden.34aa851d.webp",
+  "dusk": "turn.muenzkabinett.album.22~drape/dusk.cc6ef716.webp",
+  "night": "turn.muenzkabinett.album.22~drape/night.aa3bd5f8.webp"
+ },
+ "bytes": {
+  "sunrise": {
+   "bytes": 74322,
+   "quality": 86
+  },
+  "morning": {
+   "bytes": 68358,
+   "quality": 86
+  },
+  "noon": {
+   "bytes": 68352,
+   "quality": 86
+  },
+  "afternoon": {
+   "bytes": 69032,
+   "quality": 86
+  },
+  "golden": {
+   "bytes": 72410,
+   "quality": 86
+  },
+  "dusk": {
+   "bytes": 70088,
+   "quality": 86
+  },
+  "night": {
+   "bytes": 76766,
+   "quality": 86
+  }
+ },
+ "masks": null,
+ "anchors": [],
+ "hotspots": [],
+ "depth": {
+  "file": "turn.muenzkabinett.album.22~drape/depth.21b340ba.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 2.201171875
+ }
+}

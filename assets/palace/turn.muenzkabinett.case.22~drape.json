@@ -1,0 +1,141 @@
+{
+ "id": "turn.muenzkabinett.case.22~drape",
+ "variant_of": "turn.muenzkabinett.case.22",
+ "variant": "drape",
+ "when": "empty",
+ "room": "muenzkabinett",
+ "kind": "walk",
+ "route": null,
+ "res": [
+  804,
+  1748
+ ],
+ "f_px": 1003.2,
+ "vp": [
+  402.0,
+  1080.0
+ ],
+ "camera": {
+  "loc": [
+   -0.546,
+   43.972,
+   1.502
+  ],
+  "yaw": 22.5
+ },
+ "alpha": false,
+ "slots": {
+  "sunrise": "turn.muenzkabinett.case.22~drape/sunrise.c90daf3b.webp",
+  "morning": "turn.muenzkabinett.case.22~drape/morning.d0f2d4d3.webp",
+  "noon": "turn.muenzkabinett.case.22~drape/noon.21c2cdde.webp",
+  "afternoon": "turn.muenzkabinett.case.22~drape/afternoon.565dcc7e.webp",
+  "golden": "turn.muenzkabinett.case.22~drape/golden.3f33a809.webp",
+  "dusk": "turn.muenzkabinett.case.22~drape/dusk.47c7f77d.webp",
+  "night": "turn.muenzkabinett.case.22~drape/night.56c4dd71.webp"
+ },
+ "bytes": {
+  "sunrise": {
+   "bytes": 126902,
+   "quality": 86
+  },
+  "morning": {
+   "bytes": 121400,
+   "quality": 86
+  },
+  "noon": {
+   "bytes": 121606,
+   "quality": 86
+  },
+  "afternoon": {
+   "bytes": 122202,
+   "quality": 86
+  },
+  "golden": {
+   "bytes": 124610,
+   "quality": 86
+  },
+  "dusk": {
+   "bytes": 110210,
+   "quality": 86
+  },
+  "night": {
+   "bytes": 98206,
+   "quality": 86
+  }
+ },
+ "masks": {
+  "d_wall": 3.974,
+  "d_next": 11.974,
+  "d_near": 2.3844,
+  "room": "turn.muenzkabinett.case.22~drape/room.dcdff64f.png",
+  "near": "turn.muenzkabinett.case.22~drape/near.940e3ab0.png"
+ },
+ "anchors": [
+  {
+   "id": "door6.opening",
+   "kind": "opening",
+   "quad": [
+    [
+     740.77,
+     497.16
+    ],
+    [
+     1232.94,
+     393.26
+    ],
+    [
+     1232.94,
+     1492.93
+    ],
+    [
+     740.77,
+     1430.45
+    ]
+   ],
+   "depth_m": 3.974,
+   "visible": 1.0,
+   "on_screen": 0.333,
+   "route": "#/world",
+   "label": "地圖室",
+   "de": "Kartenzimmer",
+   "room": "kartenzimmer",
+   "size_m": [
+    1.7,
+    4.0
+   ]
+  }
+ ],
+ "hotspots": [
+  {
+   "id": "door6.opening",
+   "quad": [
+    [
+     740.77,
+     497.16
+    ],
+    [
+     1232.94,
+     393.26
+    ],
+    [
+     1232.94,
+     1492.93
+    ],
+    [
+     740.77,
+     1430.45
+    ]
+   ],
+   "route": "#/world",
+   "label": "地圖室"
+  }
+ ],
+ "depth": {
+  "file": "turn.muenzkabinett.case.22~drape/depth.863059b1.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 2.2578125
+ }
+}

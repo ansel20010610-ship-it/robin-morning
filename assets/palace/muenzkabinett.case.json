@@ -25,41 +25,41 @@
  },
  "alpha": false,
  "slots": {
-  "sunrise": "muenzkabinett.case/sunrise.943e1c47.webp",
-  "morning": "muenzkabinett.case/morning.f4ba7083.webp",
-  "noon": "muenzkabinett.case/noon.1251f152.webp",
-  "afternoon": "muenzkabinett.case/afternoon.d0005558.webp",
-  "golden": "muenzkabinett.case/golden.670e5b2f.webp",
-  "dusk": "muenzkabinett.case/dusk.56f79991.webp",
-  "night": "muenzkabinett.case/night.69431395.webp"
+  "sunrise": "muenzkabinett.case/sunrise.b5bbb373.webp",
+  "morning": "muenzkabinett.case/morning.0262c87d.webp",
+  "noon": "muenzkabinett.case/noon.884d63c8.webp",
+  "afternoon": "muenzkabinett.case/afternoon.ad0e24b7.webp",
+  "golden": "muenzkabinett.case/golden.3a229e29.webp",
+  "dusk": "muenzkabinett.case/dusk.51077552.webp",
+  "night": "muenzkabinett.case/night.5292c9ee.webp"
  },
  "bytes": {
   "sunrise": {
-   "bytes": 62242,
+   "bytes": 62134,
    "quality": 86
   },
   "morning": {
-   "bytes": 59138,
+   "bytes": 58886,
    "quality": 86
   },
   "noon": {
-   "bytes": 59030,
+   "bytes": 59134,
    "quality": 86
   },
   "afternoon": {
-   "bytes": 59416,
+   "bytes": 59486,
    "quality": 86
   },
   "golden": {
-   "bytes": 61564,
+   "bytes": 61406,
    "quality": 86
   },
   "dusk": {
-   "bytes": 56174,
+   "bytes": 55956,
    "quality": 86
   },
   "night": {
-   "bytes": 55108,
+   "bytes": 54930,
    "quality": 86
   }
  },
@@ -124,7 +124,7 @@
    "light": {
     "sunrise": [
      211,
-     131,
+     130,
      63
     ],
     "morning": [
@@ -1308,7 +1308,7 @@
    "year": 2030,
    "light": {
     "sunrise": [
-     114,
+     113,
      43,
      48
     ],

@@ -25,41 +25,41 @@
  },
  "alpha": false,
  "slots": {
-  "sunrise": "kupferstich.easel/sunrise.3720cd35.webp",
-  "morning": "kupferstich.easel/morning.0ab4e92f.webp",
-  "noon": "kupferstich.easel/noon.02367adc.webp",
-  "afternoon": "kupferstich.easel/afternoon.384325b0.webp",
-  "golden": "kupferstich.easel/golden.965c0be2.webp",
-  "dusk": "kupferstich.easel/dusk.024ffa44.webp",
-  "night": "kupferstich.easel/night.09ac41c7.webp"
+  "sunrise": "kupferstich.easel/sunrise.f9d0a450.webp",
+  "morning": "kupferstich.easel/morning.9e9dd1b0.webp",
+  "noon": "kupferstich.easel/noon.6ea5474b.webp",
+  "afternoon": "kupferstich.easel/afternoon.7ad7630c.webp",
+  "golden": "kupferstich.easel/golden.e3e806c1.webp",
+  "dusk": "kupferstich.easel/dusk.fcdc8d60.webp",
+  "night": "kupferstich.easel/night.322c8eea.webp"
  },
  "bytes": {
   "sunrise": {
-   "bytes": 76472,
+   "bytes": 76720,
    "quality": 86
   },
   "morning": {
-   "bytes": 82454,
+   "bytes": 82244,
    "quality": 86
   },
   "noon": {
-   "bytes": 82608,
+   "bytes": 82624,
    "quality": 86
   },
   "afternoon": {
-   "bytes": 81824,
+   "bytes": 81958,
    "quality": 86
   },
   "golden": {
-   "bytes": 80430,
+   "bytes": 80618,
    "quality": 86
   },
   "dusk": {
-   "bytes": 75722,
+   "bytes": 75226,
    "quality": 86
   },
   "night": {
-   "bytes": 61786,
+   "bytes": 61376,
    "quality": 86
   }
  },
@@ -139,22 +139,22 @@
     ],
     "afternoon": [
      206,
-     189,
+     188,
      160
     ],
     "golden": [
-     200,
+     199,
      180,
      148
     ],
     "dusk": [
      186,
      156,
-     118
+     117
     ],
     "night": [
-     141,
-     72,
+     138,
+     71,
      26
     ]
    }
@@ -218,19 +218,19 @@
      55
     ],
     "morning": [
-     61,
+     60,
      66,
      75
     ],
     "noon": [
      62,
-     68,
-     78
+     67,
+     77
     ],
     "afternoon": [
-     60,
-     65,
-     74
+     59,
+     64,
+     73
     ],
     "golden": [
      58,
@@ -238,17 +238,25 @@
      63
     ],
     "dusk": [
-     72,
+     71,
      55,
-     49
+     48
     ],
     "night": [
-     80,
+     79,
      54,
      35
     ]
    }
   }
  ],
- "hotspots": []
+ "hotspots": [],
+ "depth": {
+  "file": "kupferstich.easel/depth.bdb79ba5.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 1.474609375
+ }
 }
