@@ -23,7 +23,7 @@ report — the weekly quota is gone — including Sundays, the owner, 2026-11-10
 Money: a "month" here is the credit cycle, the 13th to the 13th (see CYCLE_DAY), not the calendar month. Everything
 stops at MONTH_CAP; column and reserve already at SOFT_CAP, and the sweep too (sweep_room), so that the end of a cycle
 still has room for the rescues, concerts and the daily serial (the sweep takes that room too on the cycle's last day). The
-caps count the football's translations too (scripts/football.py; cycle_total). Their instructions are
+caps count the football's translations and the 號外's judging too (scripts/football.py, extra.py; cycle_total). Their instructions are
 editorial/api-shifts/<shift>.md. The repo is public: nothing secret is ever printed or written here.
 """
 import datetime as dt, json, math, os, subprocess, sys
@@ -65,6 +65,11 @@ TW = dt.timezone(dt.timedelta(hours=8))
 FOOTBALL_FROM = dt.datetime(2026, 11, 25, 18, tzinfo=dt.timezone.utc)  # 02:00 Taiwan time, before its first run
 FOOTBALL_PER_DAY = 0.35
 FOOTBALL_SANE = 30.0    # a total above this (football.py stops at its CYCLE_MAX, 20) is a broken file: counted as this
+# The 號外 (scripts/extra.py) asks Claude about the wires on the half-hourly deploys and keeps its total the same way, in
+# content/extra.json (EXTRA_JSON here); what it cannot show is counted at EXTRA_PER_DAY, the top of its estimated range.
+EXTRA_FROM = dt.datetime(2026, 12, 7, 6, 30, tzinfo=dt.timezone.utc)  # 12-07 14:30 Taiwan time, before its first run
+EXTRA_PER_DAY = 0.2
+EXTRA_SANE = 18.0       # extra.py stops at its CYCLE_MAX, 12
 
 
 def now():
@@ -110,14 +115,27 @@ def month_total(d=None, t=None):
 def football_spent(t=None):
     """(USD the football spent in the credit cycle of t (default: now), "" when its file says so, else why it is an
     estimate). An older cycle's total is not this cycle's: what was spent since this one began is estimated. Never raises."""
+    return rider_spent(os.environ.get("FOOTBALL_JSON") or os.path.join(ROOT, "content", "football.json"),
+                       FOOTBALL_FROM, FOOTBALL_PER_DAY, FOOTBALL_SANE, t)
+
+
+def extra_spent(t=None):
+    """(USD the 號外's judging spent in the credit cycle of t, "" or why it is an estimate), as football_spent."""
+    return rider_spent(os.environ.get("EXTRA_JSON") or os.path.join(ROOT, "content", "extra.json"),
+                       EXTRA_FROM, EXTRA_PER_DAY, EXTRA_SANE, t)
+
+
+def rider_spent(path, from_, per_day, sane, t=None):
+    """What a deploy script that spends the credits and keeps its own running total in its file ({"spend": {"cycle",
+    "usd"}, "updated"}) spent in the credit cycle of t: (USD, "" or why it is an estimate). Never raises."""
     t = (t or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc)  # cycle() needs UTC to find the 13th
     start = cycle(t)[0]
-    since = max(start, FOOTBALL_FROM)
+    since = max(start, from_)
 
     def guess(why, usd=0.0, at=since):
-        return round(usd + FOOTBALL_PER_DAY * max(0.0, (t - max(at, since)).total_seconds() / 86400), 2), why
+        return round(usd + per_day * max(0.0, (t - max(at, since)).total_seconds() / 86400), 2), why
     try:
-        with open(os.environ.get("FOOTBALL_JSON") or os.path.join(ROOT, "content", "football.json"), encoding="utf-8") as f:
+        with open(path, encoding="utf-8") as f:
             doc = json.load(f)
         usd, c = float(doc["spend"].get("usd") or 0), dt.datetime.fromisoformat(str(doc["spend"].get("cycle")))
     except FileNotFoundError:
@@ -128,8 +146,8 @@ def football_spent(t=None):
         return guess("unreadable")
     if c < start:
         return guess("an older cycle's file")
-    if usd > FOOTBALL_SANE:
-        return FOOTBALL_SANE, "over %.0f" % FOOTBALL_SANE
+    if usd > sane:
+        return sane, "over %.0f" % sane
     try:
         at = dt.datetime.fromisoformat(str(doc.get("updated")))
         at = at if at.tzinfo else at.replace(tzinfo=TW)
@@ -140,15 +158,17 @@ def football_spent(t=None):
 
 
 def cycle_total(d=None, t=None):
-    """(shifts + football, the shifts, the football, "" or why the football's part is an estimate) for the cycle of t:
-    what the caps are checked against."""
+    """(shifts + football + 號外, the shifts, the football, "" or why the football's part is an estimate, the 號外, "" or
+    why its part is an estimate) for the cycle of t: what the caps are checked against."""
     fb, why = football_spent(t)
+    ex, ex_why = extra_spent(t)
     shifts = month_total(d, t)
-    return round(shifts + fb, 2), shifts, fb, why
+    return round(shifts + fb + ex, 2), shifts, fb, why, ex, ex_why
 
 
-def spent_line(total, shifts, fb, why):
-    return "%s USD (shifts %s + football %s%s)" % (total, shifts, fb, ", estimated: " + why if why else "")
+def spent_line(total, shifts, fb, why, ex=0.0, ex_why=""):
+    return "%s USD (shifts %s + football %s%s + extra %s%s)" % (total, shifts, fb, ", estimated: " + why if why else "",
+                                                                 ex, ", estimated: " + ex_why if ex_why else "")
 
 
 def missing_of(cols, d):
@@ -385,8 +405,9 @@ def record(shift, path, budget=None):
     with open(SPEND, "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, indent=1)
         f.write("\n")
-    total, shifts, fb, est = cycle_total(d)
-    print(f"本期累計 {total} USD：班次 {shifts}＋足球 {fb}{'（足球是估計：' + est + '）' if est else ''}（這期額度 {cycle()[1]:%m-%d} 00:00 UTC 到期）")
+    total, shifts, fb, est, ex, ex_est = cycle_total(d)
+    print(f"本期累計 {total} USD：班次 {shifts}＋足球 {fb}{'（足球是估計：' + est + '）' if est else ''}"
+          f"＋號外 {ex}{'（號外是估計：' + ex_est + '）' if ex_est else ''}（這期額度 {cycle()[1]:%m-%d} 00:00 UTC 到期）")
 
 
 if __name__ == "__main__":

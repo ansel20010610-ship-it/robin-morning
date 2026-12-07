@@ -8,6 +8,7 @@ content/wire.json
 content/outdoor.json
 content/market.json
 content/football.json
+content/extra.json
 
 # the desktop app's preview launcher (local only)
 .claude/

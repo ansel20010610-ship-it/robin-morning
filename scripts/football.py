@@ -157,8 +157,9 @@ def may_spend(spent, state, now):
         month = api_shift.month_total(t=now)
     except Exception as e:  # noqa: BLE001 — a ledger that cannot be read is no reason to guess
         return "讀不到 API 班次的帳（%s）" % type(e).__name__
-    if month + spent >= api_shift.MONTH_CAP:
-        return "本期 API 班次 %.2f 加足球 %.2f 美元，到了 %.0f 的線" % (month, spent, api_shift.MONTH_CAP)
+    extra = api_shift.extra_spent(now)[0]  # the 號外's judging (scripts/extra.py) spends the same credits
+    if month + spent + extra >= api_shift.MONTH_CAP:
+        return "本期 API 班次 %.2f、足球 %.2f、號外 %.2f 美元，到了 %.0f 的線" % (month, spent, extra, api_shift.MONTH_CAP)
     if spent >= CYCLE_MAX:
         return "本期足球已花 %.2f 美元，到了 %.0f 的上限" % (spent, CYCLE_MAX)
     return None

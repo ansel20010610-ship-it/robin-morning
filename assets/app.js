@@ -47,6 +47,7 @@ async function loadData() {
     loadLate(),
     loadDays(),
     loadBook(), // content/serial.json (2.5 KB): the front page must know which installment is due today (serialDueOn)
+    loadExtra(), // content/extra.json: the 號外 band is drawn with the front page's first layout, never put in later
   ]);
   S.cfg = cfg;
   S.index = index;
@@ -782,6 +783,53 @@ function fillWeather() {
     return d;
   });
 }
+// 號外 (Extrablatt; scripts/extra.py, content/extra.json): on a day something big happened — Barça's big night, or news
+// of the kind there are a few of in a month — a wine band just above the 電訊 strip on the front page; never on an archive
+// issue, never pushed to the phone. The file is fetched with the index (loadData, loadIndex) and waited for like it, so
+// the band is in the front page's first layout — the morning's first open included, whatever the phone kept from the
+// night before — and in the 07:30 redraw. It is decided only when the front page is drawn: one that comes, or runs out,
+// while the page is open is not put in or taken out under the reader (the iPhone does not hold the place), but waits for
+// the next drawing (opened again, back from an article, 下拉更新, the 07:30 issue). Shown: the newest whose "until" is
+// still ahead (extra.py until_of: the next day's issue, a day later for one made in the night). Waited for at most EXTRA_WAIT, a little longer
+// than the service worker takes to answer from its kept copy (sw.js TIMEOUT); past that, the copy in memory stands.
+const EXTRA_WAIT = 5000;
+const loadExtra = () => Promise.race([
+  getJSON("content/extra.json", { fresh: true }).then((x) => { if (x && typeof x === "object" && Array.isArray(x.items)) S.extra = x; }),
+  new Promise((res) => setTimeout(res, EXTRA_WAIT)),
+]).catch(() => {});
+function extraOf() {
+  const now = Date.now();
+  return (Array.isArray(S.extra?.items) ? S.extra.items : [])
+    .filter((x) => x && typeof x.title === "string" && x.title.trim() && (x.kind === "barca" || x.kind === "news") && Date.parse(x.until) > now && !Number.isNaN(Date.parse(x.at)))
+    .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0] || null;
+}
+function extraBand() {
+  const x = extraOf();
+  if (!x) return "";
+  const url = /^https:\/\//.test(x.url || "") ? x.url : "";
+  return `<button type="button" class="xb" data-kind="${x.kind}"${url ? ` data-url="${esc(url)}"` : ""} aria-label="號外：${esc(x.title)}"><span class="in"><span class="k"><b>號外</b><i>Extrablatt</i></span><span class="h">${esc(x.title)}</span><span class="go" aria-hidden="true">›</span></span></button>`;
+}
+// A tap opens the 電訊 strip under it: Barça's on 足球, the news on 外電 scrolled to its wire, which glows a moment (left
+// open on 外電 when that wire is no longer in the list; the strip opened as it is when there is no football). What the
+// band was drawn with decides (its data- attributes), not a newer file come since.
+function wireExtra() {
+  const b = main.querySelector(".wrap > .xb");
+  if (!b) return;
+  b.addEventListener("click", () => {
+    const box = main.querySelector(".wrap > .wire");
+    if (!box || box.hidden || !lastWire) return;
+    const tk = box.querySelector(".tk"), url = b.dataset.url || "";
+    if (b.dataset.kind === "barca" && wireRows(lastFb).length) box.dataset.view = "fb";
+    else delete box.dataset.view;
+    tk.open = true;
+    drawWire(box, lastWire);
+    const li = url ? [...box.querySelectorAll("ol li")].find((l) => l.querySelector("a")?.getAttribute("href") === url) : null;
+    if (!li) return;
+    const r = li.getBoundingClientRect(), nav = $("#nav")?.getBoundingClientRect().top || innerHeight;
+    if (r.top < 0 || r.bottom > nav) window.scrollBy({ top: r.top - Math.round(innerHeight * 0.3), behavior: calm() ? "auto" : "smooth" });
+    if (!calm()) { li.classList.remove("xb-lit"); void li.offsetWidth; li.classList.add("xb-lit"); setTimeout(() => li.classList.remove("xb-lit"), 2600); }
+  });
+}
 // 外電 (Telegramme; scripts/wire.py, the owner 2026-11-07: the paper should not be finished once read): a thin bar under
 // the weather on the latest issue's front page, the newest wire on one line — 中央社 and 德國之聲 first, BBC 中文 and 法廣
 // filling in, all in Taiwan wording — and, opened, the last day's dozen with their leads. content/wire.json is rebuilt
@@ -1138,6 +1186,7 @@ function viewFront(dateParam) {
     ${adventHtml(issue.date)}
     ${erst ? inhaltBox(issue, arts) : ""}
     ${weatherBox(issue)}
+    ${dateParam ? "" : extraBand()}
     ${dateParam ? "" : wireBox()}
     ${dateParam ? "" : boerseBox()}
     ${revealBox(issue, arts, read)}
@@ -1172,6 +1221,7 @@ function viewFront(dateParam) {
   fillReveal();
   fillOpening(main); // 每日開局: only when no card is kept for this version (the first time, or the first front page after a deploy)
   fillWire();
+  wireExtra(); // 號外: drawn above with the page; only its tap is wired here
   fillBoerse(main, S.cfg?.nest?.api); // 市場行情 under the wires (assets/boerse.js): drawn already, from the kept figures or empty; filled in place
   const wx = fillWeather(); // also on every redraw of the front page (refreshFront at 07:30, a visibility replay), which redraws the box
   if (evening) letterForm(main.querySelector(".night-letter-slot"), true);
@@ -3466,7 +3516,7 @@ async function boot() {
     loadLetters();
     // config.json too: it is content, so a deploy that adds a column or moves the rotation reloads nothing, and an app
     // kept alive for days went on with the list it started with — a new column's pieces under their raw key (audit 2026-11-11).
-    await Promise.all([loadLate(), loadDays(), loadBook(), getJSON("content/config.json", { fresh: true }).then((c) => { if (c && typeof c === "object" && c.columns && c.title) S.cfg = c; }).catch(() => {})]);
+    await Promise.all([loadLate(), loadDays(), loadBook(), loadExtra(), getJSON("content/config.json", { fresh: true }).then((c) => { if (c && typeof c === "object" && c.columns && c.title) S.cfg = c; }).catch(() => {})]);
     try { S.index = await getJSON("content/index.json", { fresh: true }); fetchedAt = Date.now(); } catch { /* offline: still redraw the clock */ }
     syncDone(); // a newer index can finish a day or open it again; a finished day the Worker has not heard of goes again
   };

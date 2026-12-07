@@ -65,6 +65,30 @@ jobs:
             [ "$code" = 200 ] || rm -f "$f"
             echo "football.json on the site: HTTP $code"
           fi
+      # The 號外 (scripts/extra.py) spends the same credits and keeps its total in content/extra.json the same way: read
+      # only here, as the football's, and named in EXTRA_JSON (api_shift.py extra_spent; an estimate without either).
+      - name: Extra's spend, from the cache (號外)
+        continue-on-error: true
+        timeout-minutes: 1
+        uses: actions/cache/restore@v6
+        with:
+          path: content/extra.json
+          key: extra-read-${{ github.run_id }}
+          restore-keys: extra-
+      - name: Extra's spend, else from the site
+        continue-on-error: true
+        timeout-minutes: 1
+        run: |
+          f="$RUNNER_TEMP/extra.json"
+          echo "EXTRA_JSON=$f" >> "$GITHUB_ENV"
+          if [ -s content/extra.json ]; then
+            mv content/extra.json "$f"; echo "extra.json: the cache's copy"
+          else
+            rm -f content/extra.json   # an empty one from the cache: not left in the checkout, in any shift's way
+            code=$(curl -s --retry 2 --retry-all-errors -A "robin-morning/1.0" --max-time 15 -o "$f" -w '%{http_code}' "https://wiener-morgen-private.duckdns.org/content/extra.json?t=$(date +%s)") || code=000
+            [ "$code" = 200 ] || rm -f "$f"
+            echo "extra.json on the site: HTTP $code"
+          fi
       - name: Decide whether to spend
         id: go
         # pipefail: a decide that crashes (state/api/spend.json unreadable) fails the job. Without it tee's exit 0 left
