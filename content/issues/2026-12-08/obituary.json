@@ -1,0 +1,256 @@
+{
+  "column": "obituary",
+  "date": "2026-12-08",
+  "status": "update",
+  "form": "list",
+  "voice": "eulogist",
+  "title": "Margriet de Moor：四十多歲才出書，卻寫成了音樂",
+  "dek": "她原本學鋼琴和聲樂，怯場，轉去寫小說。德國電視上的一句稱讚，讓她的書在國外賣開。",
+  "brief": "荷蘭小說家 Margriet de Moor 在 12 月 4 日週五晚上過世，享年 85 歲，出版社代兩個女兒宣布。她學音樂出身，四十多歲才出第一本書，作品譯成二十多種語言。想認識她，可以從英譯的《The Virtuoso》和《The Kreutzer Sonata》讀起，後者的音樂背景是楊納捷克的第一號弦樂四重奏。",
+  "topic_key": "obituary:de-moor-2026",
+  "updated_at": "2026-12-08T05:26:16+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "f0",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Margriet_de_Moor.jpg/1280px-Margriet_de_Moor.jpg",
+    "width": 1280,
+    "height": 1707,
+    "alt": "一位紅色捲髮的女士低頭坐在小圓桌前，右手拿筆在一本書上簽名；桌上有兩個玻璃杯和一支戴藍色海綿套的麥克風，背景是灰牆與藍色橫條燈光。",
+    "caption": "Margriet de Moor 在 2011 年萊比錫書展簽書。桌上那本是她 2010 年長篇的德文版《Der Maler und das Mädchen》（書脊可見）。照片是 2011 年的樣子，不是近照。",
+    "credit": "Lesekreis（Wikimedia Commons，自行拍攝）",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Margriet_de_Moor.jpg",
+    "made": "2011-03-19（攝影）"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "**Margriet de Moor** 是荷蘭小說家，12 月 4 日週五晚上過世，85 歲。消息是她的出版社 **De Bezige Bij** 代她的兩個女兒 Marente 與 Lara 宣布的，出版社說：「文學失去了一位特別的說書人。我們會想念她的友誼、才華，和她自成一格的個性。」她四十多歲才出第一本書，作品後來譯成二十多種語言。"
+    },
+    {
+      "type": "p",
+      "text": "她一開始不是寫字的人。1960 年代初，她在海牙的皇家音樂院學**鋼琴和聲樂**。德國《Tagesspiegel》報導，她成了女高音，主要唱二十世紀前衛作曲家的歌，因為怯場，沒有走上大舞台。後來她改學藝術史與考古。她說，開始寫作之前，自己根本沒打算當作家。"
+    },
+    {
+      "type": "timeline",
+      "title": "她的幾個年份",
+      "items": [
+        {
+          "when": "1941.11.21",
+          "label": "生於荷蘭 Noordwijk",
+          "note": "本名 Margaretha Maria Antonetta Neefjes，教師家庭十個孩子裡的第四個"
+        },
+        {
+          "when": "1960 年代初",
+          "label": "在海牙皇家音樂院學鋼琴與聲樂",
+          "note": "NOS 寫「1960 年代初」，說當時「什麼都可以」"
+        },
+        {
+          "when": "1966 年",
+          "label": "嫁給雕塑家 Heppe de Moor",
+          "note": "兩個女兒：Lara（視覺藝術家）、Marente（作家）"
+        },
+        {
+          "when": "1988 年",
+          "label": "短篇集《Op de rug gezien》",
+          "note": "第一本書，她四十多歲"
+        },
+        {
+          "when": "1991 年",
+          "label": "第一部長篇《Eerst grijs dan wit dan blauw》",
+          "note": "寫一個太太不聲不響離家、兩年後回來的故事"
+        },
+        {
+          "when": "1992 年",
+          "label": "《Eerst grijs…》得 AKO 文學獎",
+          "note": "同一年丈夫 Heppe 過世，她繼續寫"
+        },
+        {
+          "when": "1993 年",
+          "label": "長篇《De virtuoos》",
+          "note": "英譯《The Virtuoso》；寫十八世紀那不勒斯的閹伶"
+        },
+        {
+          "when": "2001 年",
+          "label": "長篇《Kreutzersonate》",
+          "note": "英譯《The Kreutzer Sonata》，2005 年出版"
+        },
+        {
+          "when": "2010 年",
+          "label": "長篇《De schilder en het meisje》",
+          "note": "德文版《Der Maler und das Mädchen》"
+        },
+        {
+          "when": "2022 年",
+          "label": "短篇集《Meneer en mevrouw God》",
+          "note": "她的最後一本書"
+        },
+        {
+          "when": "2026.12.4",
+          "label": "週五晚上過世，85 歲",
+          "note": "出版社 De Bezige Bij 代女兒宣布；死因與地點未公布"
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "十個孩子的家，躲在書後面的那一個"
+    },
+    {
+      "type": "p",
+      "text": "她 1941 年 11 月 21 日生在荷蘭海邊的 Noordwijk，天主教教師家庭，十個孩子裡排第四。她對 NOS 說，家裡「繁忙而安全」，自己總是在看書：「我還看得到那時的自己，坐在那棟擠滿人的房子裡，屋裡永遠鬧哄哄，我縮在一本書裡。每個人都讓我清靜。」"
+    },
+    {
+      "type": "p",
+      "text": "1966 年她嫁給雕塑家 Heppe de Moor，生了兩個女兒。她後來看見，自己寫小說和丈夫做雕塑相通，都是在造畫面。**1988 年**，她出了第一本書，短篇集《Op de rug gezien》。她說，寫了之後就停不下來，「上了癮」。"
+    },
+    {
+      "type": "h",
+      "text": "1993 年聖誕節前，德國的電視上"
+    },
+    {
+      "type": "p",
+      "text": "**1991 年**，她出了第一部長篇《**Eerst grijs dan wit dan blauw**》，NOS 說她靠這本書成名。書裡的 Magda 是個太太，不吭一聲離開婚姻，兩年後回到丈夫身邊，沒有解釋，也看不出懊悔。故事輪流用第一、第三和第二人稱來講。這本書 **1992 年**得了荷蘭的 AKO 文學獎，同一年，丈夫 Heppe 過世，她繼續寫。"
+    },
+    {
+      "type": "p",
+      "text": "書到了德國，是另一個故事。**1993 年**聖誕節前，評論家 Marcel Reich-Ranicki 在電視文學節目《Das Literarische Quartett》上，稱這本書「magisch」「hochpoetisch」（神奇的、充滿詩意的）。據 Tagesspiegel，她就此成了德國的暢銷作家。NOS 轉引他的另一句話（NOS 轉引，中文是我自己翻的）：「她寫的是抒情的散文，能安靜而美得驚人地講述生命。」"
+    },
+    {
+      "type": "p",
+      "text": "《紐約時報》的 Michael Pye 也寫過類似的話（NOS 轉引，中文是我自己翻的）：「音樂性，和對激情的感覺。每一頁都有生命、愛和痛。」"
+    },
+    {
+      "type": "h",
+      "text": "今天可以從哪裡遇見她"
+    },
+    {
+      "type": "p",
+      "text": "荷語的書要被世界讀到，多半靠翻譯，所以她在德國和英語世界的讀者，讀的都是譯本。社長可以從三本找起。"
+    },
+    {
+      "type": "p",
+      "text": "**《The Virtuoso》**（荷文原書《De virtuoos》，1993 年）。故事在十八世紀的那不勒斯：貴族女孩 Carlotta 十歲時，聽到十一歲唱詩班男孩 Gasparo 的歌聲。她的父親在牌桌上，讓 Gasparo 的父親答應送兒子進歌劇界。這條路的第一步是一場手術，Gasparo 被閹成了**閹伶**，就是十八世紀歌劇裡，在變聲前被閹割、好保住高音的歌手。Carlotta 長大後，在那不勒斯的歌劇季再見到他，他已經是名角。Publishers Weekly 稱這是她的美國首部譯本，2000 年出版。Tagesspiegel 說，這也許是她最好的書之一。"
+    },
+    {
+      "type": "p",
+      "text": "**《The Kreutzer Sonata》**（荷文《Kreutzersonate》，2001 年）。一個瞎眼的樂評人 Marius，和年輕的小提琴家 Suzanna 結了婚，嫉妒與熱情就從這裡來。十年後，兩個男人相遇，故事才揭開。書名一路追上去：貝多芬寫了小提琴奏鳴曲，托爾斯泰拿它當書名寫了中篇小說，**楊納捷克**又以托爾斯泰那本為本，在 1923 年寫了第一號弦樂四重奏。de Moor 的小說，音樂背景就是這首。下面放一張錄音。"
+    },
+    {
+      "type": "music",
+      "composer": "雷奧什・楊納捷克（Leoš Janáček）",
+      "work": "第一號弦樂四重奏「克羅采奏鳴曲」",
+      "work_original": "String Quartet No. 1 \"Kreutzer Sonata\"",
+      "composed": "1923 年",
+      "performers": "Pavel Haas Quartet",
+      "recording": "Supraphon SU 3922-2，2007 年 9 月 27 日發行（錄音日期與地點未查到）",
+      "duration": "約 19 分鐘",
+      "movements": [],
+      "spotify": {
+        "album": "",
+        "tracks": [],
+        "query": "Janacek String Quartet No. 1 Kreutzer Sonata Pavel Haas Quartet",
+        "artist_hint": "Pavel Haas Quartet",
+        "track_filter": [
+          "String Quartet No. 1"
+        ]
+      }
+    },
+    {
+      "type": "p",
+      "text": "**《De schilder en het meisje》**（2010 年，德文版《Der Maler und das Mädchen》）。寫一個和林布蘭「接通」的女孩。本文頭圖裡，她在萊比錫書展簽的就是這本的德文版。"
+    },
+    {
+      "type": "p",
+      "text": "她的最後一部長篇是 2018 年的《Van vogels en mensen》，寫一個女人承認犯下自己沒犯的殺人罪。最後一本書是 **2022 年**的短篇集《Meneer en mevrouw God》，寫喪慟、愛戀和母職。"
+    },
+    {
+      "type": "h",
+      "text": "批評與她的回答"
+    },
+    {
+      "type": "p",
+      "text": "評價也有另一面。Tagesspiegel 寫到，有人說她的題材一再重複、風險太小，技藝高超的書有時越界成了手工藝。NOS 則說，有人誇她寫得像畫家，也有人說她寫得像作曲家。她自己說過，寫作時她一方面念咒般地寫，一方面清醒務實，這兩面讓她有膽量什麼都敢寫。Tagesspiegel 說她不為所動，吸引她的始終是人物。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "photo",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Margriet_de_Moor_auf_der_Frankfurter_Buchmesse_2016.jpg/1280px-Margriet_de_Moor_auf_der_Frankfurter_Buchmesse_2016.jpg",
+      "width": 1280,
+      "height": 853,
+      "alt": "一位紅棕色頭髮、穿白色針織上衣的年長女士的臉部特寫，臉微側、看向鏡頭右方，背景是淡色牆面。",
+      "caption": "Margriet de Moor 在 2016 年法蘭克福書展。這是十年前的樣子，不是近照。",
+      "credit": "Heike Huslage-Koch（Wikimedia Commons，自行拍攝）",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Margriet_de_Moor_auf_der_Frankfurter_Buchmesse_2016.jpg",
+      "made": "2016-10-21（攝影）"
+    },
+    {
+      "type": "p",
+      "text": "她自己怎麼說開始寫作這件事：「從那以後，我就沒停過，上了癮。」"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Margriet de Moor (85), voor wie schrijven een late roeping was, overleden",
+      "publisher": "NOS",
+      "date": "2026-12-05",
+      "url": "https://nos.nl/artikel/2642436-margriet-de-moor-85-voor-wie-schrijven-een-late-roeping-was-overleden",
+      "note": "全文讀過；出版社 De Bezige Bij 代女兒宣布、週五晚上過世；生平、她自己的話、Reich-Ranicki 與 Michael Pye 的評語（荷文轉引）；未寫地點與死因"
+    },
+    {
+      "title": "Schrijfster Margriet de Moor (85) overleden",
+      "publisher": "Reformatorisch Dagblad（ANP）",
+      "date": "2026-12-05",
+      "url": "https://www.rd.nl/artikel/schrijfster-margriet-de-moor-85-overleden",
+      "note": "全文讀過；ANP 通稿（nieuws.nl、WNL 同稿），與 NOS 各自成稿；出版社說她「prized for stylistic gifts」，音樂題材長篇書名、最後一本書"
+    },
+    {
+      "title": "Zum Tod der niederländischen Schriftstellerin Margriet de Moor: Die Liebes- und Schicksalsforscherin",
+      "publisher": "Tagesspiegel",
+      "date": "2026-12-07",
+      "url": "https://www.tagesspiegel.de/kultur/zum-tod-der-niederlandischen-schriftstellerin-margriet-de-moor-die-liebes-und-schicksalsforscherin-16376858.html",
+      "note": "全文讀過；德國獨立署名訃聞：德文版暢銷、Das Literarische Quartett 1993、《De virtuoos》《Kreutzersonate》與 Janáček 1923、批評她題材重複；本報編輯部自譯"
+    },
+    {
+      "title": "Niederländische Schriftstellerin Margriet de Moor ist tot",
+      "publisher": "trend magazin（瑞士）",
+      "date": "2026-12-07",
+      "url": "https://www.trendmagazin.ch/stars/star-news/1500789/niederlaendische-schriftstellerin-margriet-de-moor-ist-tot/",
+      "note": "全文讀過；轉述 NOS；補出生日 1941-11-21、德文書名、1966 年婚姻與丈夫 1992 年過世；非獨立報導"
+    },
+    {
+      "title": "The Virtuoso（書評）",
+      "publisher": "Publishers Weekly",
+      "date": "2000-03-20",
+      "url": "https://publishersweekly.com/9781585670031",
+      "note": "全文讀過；Overlook Press 英譯本，稱這是她的美國首部譯本；Carlotta 與閹伶 Gasparo 的情節"
+    },
+    {
+      "title": "First Gray, Then White, Then Blue（書評）",
+      "publisher": "Publishers Weekly",
+      "date": "2001-06-25",
+      "url": "https://publishersweekly.com/9781585671373",
+      "note": "全文讀過；Overlook 英譯本；Magda Rezková 兩年後返家、多人稱敘事"
+    },
+    {
+      "title": "The Kreutzer Sonata（書評）",
+      "publisher": "Kirkus Reviews",
+      "date": "2005-02-01",
+      "url": "https://www.kirkusreviews.com/book-reviews/margriet-de-moor/the-kreutzer-sonata/",
+      "note": "讀過；情節（瞎眼樂評人與小提琴家）與托爾斯泰、貝多芬、Janáček 的關係；Kirkus 把 Janáček 四重奏寫成 1927，與 Tagesspiegel 的 1923 不符，不採；日期為該頁標的 release date"
+    },
+    {
+      "title": "Leoš Janáček: String Quartet No. 1 / Pavel Haas: String Quartets Nos 1 & 3",
+      "publisher": "Pavel Haas Quartet 官網",
+      "date": "2007-09-27",
+      "url": "https://www.pavelhaasquartet.com/en/albums/leos-janacek-string-quartet-no-1-pavel-haas-string-quartets-nos-1-3/",
+      "note": "讀過；專輯、Supraphon SU3922-2、發行日；未寫錄音日期與地點"
+    }
+  ]
+}
