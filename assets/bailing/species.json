@@ -368,7 +368,7 @@
   },
   "letters": {
    "reward": "gold",
-   "_note": "每週一封學會委託信，完成給一枚金笛秘印（v0 晚加選）；本週那封從當季的信裡照週次輪"
+   "_note": "每週一封學會委託信，完成給一枚金笛秘印（v0 晚加選）；照一年的週次發：第 1 週 l01、第 52 週 l52，第 53 週再用 l52；信的 season 跟週次對得上（1–9 週冬、10–22 週春、23–35 週夏、36–48 週秋、49–52 週冬）"
   },
   "seal": {
    "members": "那一族的 18 種，不含傳說",
@@ -519,7 +519,7 @@
     "igel1"
    ],
    "de": "Wetterpropheten",
-   "line": "歐洲鄉下有幾句看天氣的老話：燕子貼著地飛、瓶裡的雨蛙待在梯子底下、蝸牛往牆上爬、松果合起鱗片，就是快下雨了。",
+   "line": "歐洲鄉下有幾句看天氣的老話：燕子貼著地飛、瓶裡的雨蛙待在梯子底下、蝸牛在雨前爬出來、松果合起鱗片，就是快下雨了。",
    "ref": "燕子低飛：德國氣象服務等說明低壓潮濕時昆蟲飛得低，燕子跟著低飛；Wetterfrosch：雨蛙養在玻璃罐配小木梯，爬上去晴、待底下壞天氣；蝸牛爬上植物或柱子預示下雨的民間說法；松果鱗片吸濕會合起、乾燥張開。https://www.wetterdienst.de/Deutschlandwetter/Thema_des_Tages/3401/wie-uns-tiere-das-wetter-ankuendigen ；https://www.thelocal.com/20191021/der-wetterfrosch ；https://legacy.geog.ucsb.edu/?p=12919 ；https://asknature.org/strategy/cone-scales-are-humidity-sensitive",
    "lamp": "一盞雨滴形的玻璃燈，燈芯旁放著一顆小松果。",
    "medal": "章面刻一只玻璃罐，罐裡架一把小木梯，雨蛙蹲在最底下那一階。"
@@ -2061,7 +2061,7 @@
    "de": "Der Puderzuckerkolibri",
    "latin": "Trochilus saccharatus",
    "look": "拇指大的身子，針一樣的長嘴；淡綠的羽毛上像撒了一層細白糖粉，光一照就閃。停在空中時翅膀快到只剩一團霧，尾巴一張一合。",
-   "source": "2004 年，德國的古生物學家發表了幾具只有 4 公分長的鳥骨化石，出土於德國南部的黏土坑，有三千多萬年了。從長嘴和肩膀的骨頭看，那是會停在空中振翅的蜂鳥；在那之前，這類蜂鳥的化石只在美洲找到過，今天的蜂鳥也只住在美洲。",
+   "source": "2004 年，德國的古生物學家發表了幾具只有拇指大小的鳥類骨架化石，出土於德國南部的黏土坑，有三千多萬年了。從細長的嘴和翅膀的骨頭看，那是會停在空中振翅的蜂鳥；在那之前，這類蜂鳥的化石只在美洲找到過，今天的蜂鳥也只住在美洲。",
    "ref": "G. Mayr (2004), 'Old World fossil record of modern-type hummingbirds', Science 304; Wikipedia 'Eurotrochilus' (E. inexpectatus, clay pit at Wiesloch-Frauenweiler, early Oligocene, about 30–32 million years); Science News 'Ancient Buzzing: German site yields early hummingbird fossils'",
    "scout": {
     "temper": "急性子，嘴甜",
@@ -2609,7 +2609,7 @@
     "temper": "端莊，不動如山",
     "likes": "春天無風的晴夜",
     "potential": 4.5,
-    "report": "牠不跑，整晚站在同一根草莖頂端，光從頭亮到尾。整個春天只要是晴夜都可能碰上，颳風下雨牠就不爬上去。燈一熄，那一晚就不必再找了。"
+    "report": "牠不跑，站在同一根草莖頂端，一亮就是大半夜。整個春天只要是晴夜都可能碰上，颳風下雨牠就不爬上去。燈一熄，那一晚就不必再找了。"
    },
    "trace": {
     "kind": "餘光",
@@ -3982,7 +3982,7 @@
    "de": "Die Perlbootschnecke",
    "latin": "Pluvihelix nautiloides",
    "look": "殼大一圈，盤得又扁又圓，像鸚鵡螺；白底的殼面上，一道道赤褐的放射紋從中心往外，越往外越寬。身體深灰帶細點，殼口有一圈珍珠光，一階那種尖尖的螺塔已經看不到了。",
-   "source": "瑞士數學家雅各布‧白努利交代，墓碑上要刻鸚鵡螺殼那種越轉越寬的螺線，再刻一句「縱使改變，我仍照原樣復起」。石匠刻錯了，刻成一圈圈等寬的螺線，那塊碑還在巴塞爾大教堂的迴廊裡。",
+   "source": "瑞士數學家雅各布‧白努利交代，墓碑上要刻一條越轉越寬的對數螺線，再刻一句「縱使改變，我仍照原樣復起」。石匠刻錯了，刻成一圈圈等寬的螺線，那塊碑還在巴塞爾大教堂的迴廊裡。",
    "ref": "Jacob Bernoulli's epitaph, cloister of Basel Münster: 'Eadem mutata resurgo', Archimedean spiral carved instead of logarithmic — MacTutor 'Jacob Bernoulli's tomb in Basel'; Wikipedia 'Logarithmic spiral'",
    "scout": {
     "temper": "沉穩，記性好",
@@ -4412,7 +4412,7 @@
     "temper": "捉摸不定",
     "likes": "颱風夜，雨大到看不見對面的屋頂",
     "potential": 5,
-    "report": "一年只有幾個晚上有機會，非得是真正的豪雨夜，雨小一點都不行。牠不靠近，只在雨幕後面露出一段背；等你看清楚，牠已經沉回去了。初次碰面幾乎留不住，可是每次走，都會丟下一樣東西。十一月到四月，連影子都別想。"
+    "report": "非得是真正的豪雨夜，雨小一點都不行，所以一年也就那幾個晚上。牠不靠近，只在雨幕後面露出一段背；等你看清楚，牠已經沉回去了。初次碰面幾乎留不住，可是每次走，都會丟下一樣東西。十一月到四月，連影子都別想。"
    },
    "trace": {
     "kind": "鱗片",
@@ -4499,7 +4499,7 @@
    "de": "Das Moosschöpfchen",
    "latin": "Bryosylva comata",
    "look": "拇指高、圓滾滾的小身子，顏色像濕泥土；頭頂一撮翠綠的苔，風一吹就倒向同一邊，苔底下露出兩點黑豆眼。這一階頭上只有苔，還沒開花，也還沒長角。",
-   "source": "德國民間故事裡有一種苔蘚人，個子跟小孩差不多，全身裹著苔，住在樹洞裡。夜裡有一隊幽靈騎馬打獵，專追他們；他們只要躲上樵夫刻了三個十字的樹樁，就安全了。",
+   "source": "德國民間故事裡有一種苔蘚人，個子大約像小孩，全身裹著苔，有的地方說他們住在樹洞裡。夜裡有一隊幽靈騎馬打獵，專追他們；他們只要躲上樵夫刻了三個十字的樹樁，就安全了。",
    "ref": "Wikipedia 'Moss people' (Moosleute; object of the Wild Hunt; safe on a stump marked with three crosses, Thuringia/Upper Palatinate), citing Grimm, Deutsche Mythologie (1844); Bechstein, Thüringer Sagenbuch (1858)",
    "scout": {
     "temper": "膽小，認了人就黏",
@@ -4753,7 +4753,7 @@
    "de": "Der Fliegenpilzgnom",
    "latin": "Mycogenius pileatus",
    "look": "矮壯的小地精，白色菌柄長成身子，腰間一圈菌環像短裙；頭戴紅底白點的大菌帽，帽簷寬過肩膀。前一階的白絲只剩腳底一把細根。",
-   "source": "「地精」這個字，是 16 世紀的瑞士醫生帕拉塞爾蘇斯造的。他寫過一本書講四種元素裡的精靈，說地精在土裡走動，就像人在空氣裡走路一樣容易。那本書在他死後才出版。",
+   "source": "「地精」這個字，一般認為是 16 世紀的瑞士醫生帕拉塞爾蘇斯最先用的。他寫過一本書講四種元素裡的精靈，說地精在土裡走動，就像人在空氣裡走路一樣容易。那本書在他死後才出版。",
    "ref": "Wikipedia 'Gnome': Renaissance Latin gnomus first appears in Paracelsus, Liber de Nymphis, Sylphis, Pygmaeis et Salamandris et de caeteris spiritibus (publ. posthumously, Nysa 1566); gnomes move through solid earth as easily as humans move through air",
    "scout": {
     "temper": "倔強，愛顯擺帽子",
@@ -5093,7 +5093,7 @@
    "de": "Der Fächerpalmengeist",
    "latin": "Vitreopalma flabellifera",
    "look": "矮棕櫚長成的身子，粗短樹幹披著褐色纖維，頂上一片大扇葉當頭，葉片一條條摺著，平常半闔，激動時整把打開。椰殼只剩腳底一圈碎片。",
-   "source": "1786 年秋天，德國詩人歌德在義大利帕多瓦的植物園看見一棵矮扇棕，葉子從下往上一片一片換了樣子。他把那一串葉子剪下來帶回威瑪，這個念頭後來寫進了他的《植物變形記》。那棵棕櫚 1585 年種下，到現在還在，叫歌德棕櫚。",
+   "source": "1786 年秋天，德國詩人歌德在義大利帕多瓦的植物園看見一棵矮扇棕，葉子從下往上一片一片換了樣子。這個念頭後來寫進了他的《植物變形記》。那棵棕櫚相傳 1585 年種下，到現在還在，叫歌德棕櫚。",
    "ref": "Friedrich-Schiller-Universität Jena, Goethe exhibition tour (goethe.uni-jena.de/en/242): Padua botanical garden, Sept 1786, dwarf fan palm, leaf sequence cut and taken to Weimar; Wikipedia 'Orto botanico di Padova': 'Goethe's palm' planted 1585; Metamorphosis of Plants publ. 1790",
    "scout": {
     "temper": "熱心過頭",
@@ -5527,7 +5527,7 @@
    "de": "Der Weiße Hirsch der Tagundnachtgleiche",
    "latin": "Leucocervus aequinoctialis",
    "look": "通體雪白的大雄鹿，四肢修長，身上的白毛細看是一層白樺樹皮似的薄片，晨光裡泛一點淡金；鹿角像兩株剛發芽的白樺，枝上冒著嫩葉。跟鹿角樹王不同，牠是真正四腳著地的鹿形。",
-   "source": "傳說聖休伯特年輕時愛打獵，連耶穌受難日的早上也上山。一頭雄鹿轉過身來，兩支角中間有一個十字架，有個聲音勸他歸向上帝。他後來做了列日的第一任主教，也成了獵人的主保聖人。",
+   "source": "傳說聖休伯特愛打獵，連耶穌受難日的早上也上山。一頭雄鹿轉過身來，兩支角中間有一個十字架，有個聲音勸他歸向上帝。這個故事其實是 15 世紀才從聖尤斯塔斯的傳說借過來的；休伯特本人後來當了主教，把主教座堂遷到列日，成了獵人的主保聖人。",
    "ref": "Wikipedia 'Hubertus': Good Friday hunt, stag with a crucifix between its antlers, voice warning him; founder and first bishop of Liège; d. 727; feast 3 November; patron of hunters; the stag story was borrowed from St Eustace and attached to Hubert in the 15th century",
    "scout": {
     "temper": "安靜，不讓人靠近",
@@ -6551,7 +6551,7 @@
    "de": "Die Siebengestirnmaus",
    "latin": "Pleiadomys sororius",
    "look": "七隻巴掌大的小鼠擠成一團，毛色淡藍帶銀，每隻額頭一顆小星；六隻的星很亮，第七隻的特別淡，總是半躲在別人後面。耳朵又圓又大，七條細尾巴常纏在一起。",
-   "source": "羅馬詩人奧維德說，昴宿星團叫「七姊妹」，平常卻只看得到六顆。他的解釋是，七姊妹裡的梅洛珀嫁給了凡人，覺得丟臉，所以躲起來。",
+   "source": "羅馬詩人奧維德說，昴宿星團叫「七姊妹」，平常卻只看得到六顆。他提了兩種解釋，其中一種是：七姊妹裡的梅洛珀嫁給了凡人，覺得丟臉，所以躲起來。",
    "ref": "Ovid, Fasti Book 4 (the Pleiades are called seven but are usually six; Merope, married to the mortal Sisyphus, hides in shame)",
    "scout": {
     "temper": "膽小，靠數量壯膽",
@@ -6739,7 +6739,7 @@
    "de": "Das Stimmgabelküken",
    "latin": "Diapasonella tinniens",
    "look": "圓滾滾的灰白雛鳥，背上豎著一支小小的銀色音叉，兩根叉齒像剛冒出來的翅芽，還短，也還沒變金；腳細，站不太穩。被碰一下，整隻會嗡嗡地抖上好一陣子。",
-   "source": "音叉是英國宮廷小號手約翰‧蕭爾發明的，作曲家韓德爾和普賽爾都替他寫過小號的段落。在那之前，樂手對音用的是木頭做的音笛，不太靠得住。",
+   "source": "音叉一般認為是英國宮廷小號手約翰‧蕭爾發明的，作曲家韓德爾和普賽爾都替他寫過小號的段落。",
    "ref": "Whipple Museum of the History of Science (Cambridge), 'Historical Notes: a Brief Chronicle of the Tuning Fork' (Shore, d. 1752, trumpeter to the English court; wooden pitch pipes unreliable); Wikipedia 'John Shore (trumpeter)' (parts written for him by Handel and Purcell)",
    "scout": {
     "temper": "膽小，一碰就響",
@@ -7097,7 +7097,7 @@
    "de": "Die Zahnradlarve",
    "latin": "Horocarabus dentatus",
    "look": "一串大小不一的黃銅小齒輪串成的幼蟲，一節咬著一節，爬的時候齒輪一格一格轉，發出細碎的喀喀聲；頭是最小的那顆齒輪，背上還沒有殼。",
-   "source": "作曲家海頓替一種會自己演奏的長笛鐘寫過小曲。做這些鐘的是埃斯特哈齊親王家的圖書館員尼梅茲神父，海頓就是在那個宮廷裡認識他的。",
+   "source": "作曲家海頓替一種會自己演奏的長笛鐘寫過小曲。這些鐘一般認為是埃斯特哈齊親王家的圖書館員尼梅茲神父做的，海頓就是在那個宮廷裡認識他的。",
    "ref": "Kunsthistorisches Museum Wien, 'Musical automaton (flute clock)', object 85137 (Primitivus Niemetz, librarian to the Esterházys from 1780, came into contact with Haydn; Haydn wrote original pieces for his clocks); Verlag der ÖAW, 'Joseph Haydn: Sämtliche Flötenuhren' (Hob. XIX)",
    "scout": {
     "temper": "勤快，停不下來",
@@ -7159,7 +7159,7 @@
    "de": "Der Taschenuhrkäfer",
    "latin": "Horocarabus aurichalceus",
    "look": "圓背的甲蟲，背甲是一只黃銅懷錶，錶蓋一開一闔就是牠的鞘翅，底下露出白色錶面和兩根指針；頭上一枚錶冠當角。比幼蟲短胖，六隻腳細得像錶鍊。",
-   "source": "法國作曲家拉威爾的獨幕歌劇《西班牙時光》，故事發生在西班牙托雷多一家鐘錶店。開場的音樂裡，三個節拍器用三種不同的速度一起滴答，像滿屋子各走各的鐘。",
+   "source": "法國作曲家拉威爾的獨幕歌劇《西班牙時光》，故事發生在西班牙托雷多一家鐘錶店。開場的音樂裡，三組滴答聲用三種速度一起走，最快的一分鐘 232 下，像滿屋子各走各的鐘。",
    "ref": "Wikipedia 'L'heure espagnole' (one act; Torquemada's clock workshop in Toledo; Opéra-Comique, 19 May 1911); interlude.hk 'Bizarre and Beautiful – Maurice Ravel's L'heure espagnole' (three metronomes set off at different speeds); Gramophone, 'Unravelling Maurice Ravel' (three tickings at 40, 100, 232)",
    "scout": {
     "temper": "準時，有點悶",
@@ -7793,7 +7793,7 @@
     "temper": "警醒，從不睡熟",
     "likes": "復活節的黎明",
     "potential": 5,
-    "report": "一年只在復活節的清晨露面，天剛亮，在高處啼一聲就走。四面八方哪裡有生靈留過蹤跡，牠最先知道。頭一回見面幾乎留不住，明年復活節再來等牠。"
+    "report": "復活節的清晨，天剛亮，牠在高處啼一聲就走，一年就這一回。四面八方哪裡有生靈留過蹤跡，牠最先知道。頭一回見面幾乎留不住，明年復活節再來等牠。"
    },
    "trace": {
     "kind": "金羽",
