@@ -772,7 +772,7 @@ const takeHome = (to) => { const ok = to === P.ORDER[0] && homeLive(); if (to ==
 //   別的路回平面圖（前廳門檻點平面圖、走開以後再返回）照舊走路、轉身；返回箭頭與往上滑在門檻是退回上一間，不變。
 // - 換的當中再點（瀏覽器返回、收藏、門洞）照走路的規矩：記在 queued，落地以後從那一站接著走（收藏照舊快走回前廳）。
 // - 內頁站只在門檻以外，沒有房名：換到內頁站（舊的歷史紀錄才會）只淡出，不飛字。
-const FLY = { ms: 900, stagger: 30, fade: 420, prep: 1200 };
+const FLY = { ms: 1000, stagger: 0, fade: 420, prep: 1200 };
 async function flyCut(from, to, me) {
   const back = to === PLAN_AT, at = back ? from : to, root = live.root, mix = live.mix || nowMix();
   const room = P.ST[at]?.room, words = P.NAMES?.[room], boxes = P.ST[at]?.kind === "axis" ? ROOMS[P.ST[PLAN_AT].room]?.planWords?.(room) : null;
