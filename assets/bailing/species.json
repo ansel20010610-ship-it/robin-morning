@@ -1,0 +1,7850 @@
+{
+ "_about": "百靈誌種類表：生靈、規則數字、套組、族印、學會委託信都只寫在這一個檔；引擎、圖鑑、溫室、verify_bailing.py、API 班都讀它（宮殿接力單 三、4，12-07 寫）。字一次寫定，不是每天的稿。",
+ "version": 1,
+ "families": {
+  "avis": {
+   "zh": "樂禽",
+   "de": "Singvögel",
+   "seal": {
+    "zh": "鳴羽印",
+    "text": "窗外每一聲鳥鳴，現在都叫得出是誰。",
+    "look": "圓形銅印，一根羽毛斜放在五線譜上。"
+   }
+  },
+  "lumina": {
+   "zh": "光蛾甲蟲",
+   "de": "Leuchtfalter und Käfer",
+   "seal": {
+    "zh": "螢火印",
+    "text": "夜裡窗外亮起來的那一點，從此都有名字。",
+    "look": "橢圓銅印，一隻張開翅膀的蛾，翅膀上兩個圓圓的眼紋。"
+   }
+  },
+  "pluvia": {
+   "zh": "雨水鱗靈",
+   "de": "Regenschupper",
+   "seal": {
+    "zh": "雨滴印",
+    "text": "雨天窗玻璃上爬過的、水窪裡游過的，都收在這幾頁了。",
+    "look": "水滴形銅印，裡面盤著一隻蠑螈，尾巴繞成一圈。"
+   }
+  },
+  "flora": {
+   "zh": "溫室花精",
+   "de": "Glashausgeister",
+   "seal": {
+    "zh": "棕櫚印",
+    "text": "溫室裡哪片葉子底下住著誰，翻這幾頁就知道。",
+    "look": "方形銅印，中間一株小棕櫚，四個角各伸出一片蕨葉。"
+   }
+  },
+  "astra": {
+   "zh": "星夜獸",
+   "de": "Sternennachttiere",
+   "seal": {
+    "zh": "星月印",
+    "text": "台中頭頂轉過的那幾座星座，每一座都有一隻收在這裡。",
+    "look": "八角銅印，一彎月牙，月牙裡蹲著一隻小狐。"
+   }
+  },
+  "aula": {
+   "zh": "宮廷器物精",
+   "de": "Hofgerätgeister",
+   "seal": {
+    "zh": "鑰匙印",
+    "text": "宮裡會自己走動的器物，一件一件都登記在冊。",
+    "look": "盾形銅印，一把鑰匙和一支音叉交叉擺著。"
+   }
+  }
+ },
+ "rules": {
+  "_note": "數字照《百靈誌_系統設計_v0》第 3、5–9 節（社長 12-05 定）；帶 \"editorial\" 的是編輯部自訂，三、5 的平衡模擬可以調，調了寫回這裡。",
+  "slots": {
+   "dawn": "日出前 30 分到 10:00",
+   "day": "10:00 到日落前 45 分",
+   "dusk": "日落前後各 45 分",
+   "night": "日落後 45 分到隔天日出前 30 分",
+   "_note": "照台中真的日出日落（wetter.js sunTimes）"
+  },
+  "seasons": {
+   "spring": [
+    3,
+    4,
+    5
+   ],
+   "summer": [
+    6,
+    7,
+    8
+   ],
+   "autumn": [
+    9,
+    10,
+    11
+   ],
+   "winter": [
+    12,
+    1,
+    2
+   ]
+  },
+  "weather": {
+   "clear": [
+    [
+     0,
+     1
+    ]
+   ],
+   "cloudy": [
+    [
+     2,
+     3
+    ]
+   ],
+   "fog": [
+    [
+     45,
+     48
+    ]
+   ],
+   "rain": [
+    [
+     51,
+     67
+    ],
+    [
+     80,
+     82
+    ]
+   ],
+   "storm": [
+    [
+     95,
+     99
+    ]
+   ],
+   "other": "cloudy",
+   "stormCountsAsRain": true,
+   "_note": "Open-Meteo 的 WMO 代碼（跟 wetter.js 同一份）；寫了 rain 的種類雷雨時也出得來；其他代碼當 cloudy。stormCountsAsRain 是 editorial"
+  },
+  "stirs": {
+   "perSlot": {
+    "0": 0.3,
+    "1": 0.45,
+    "2": 0.2,
+    "3": 0.05
+   },
+   "weatherChange": 1,
+   "_note": "每個時辰幾處動靜用抽的；晴轉雨、雨轉晴當下多一處；同一個時辰重開看到的一樣、每支手機不一樣（比例是編輯部自訂，v0 第 3 節）"
+  },
+  "migration": {
+   "days": [
+    "03-20",
+    "06-21",
+    "09-23",
+    "12-22"
+   ],
+   "perSlot": {
+    "2": 0.4,
+    "3": 0.4,
+    "4": 0.2
+   },
+   "migrantWeight": 3,
+   "editorial": [
+    "days",
+    "migrantWeight"
+   ],
+   "_note": "每季一天；那天每個時辰 2–4 處（v0 晚加選）；日子與 migrant 加權是編輯部自訂"
+  },
+  "tiers": {
+   "common": 0.8,
+   "uncommon": 0.17,
+   "rare": 0.03,
+   "fallback": "抽到的那一級這一刻沒有出得來的種類，就往下一級（稀有→少見→常見）",
+   "editorial": [
+    "fallback"
+   ]
+  },
+  "pick": {
+   "order": "先抽級，再從這一刻出得來的那一級裡照權重抽一種；棲地從牠的 habitat 裡抽一處",
+   "stage3Appear": 0.3,
+   "editorial": [
+    "order",
+    "stage3Appear"
+   ],
+   "_note": "第二、三階野外也遇得到（v0 沒寫，編輯部自訂）；第三階權重 0.3，多半靠進化"
+  },
+  "catch": {
+   "base": {
+    "common": 0.6,
+    "uncommon": 0.4,
+    "rare": 0.2,
+    "legendary": 0.05
+   },
+   "item": {
+    "bronze": 1,
+    "silver": 1.6,
+    "gold": 2.5
+   },
+   "timing": 1.3,
+   "nectar": 1.2,
+   "nectarMax": 2,
+   "cap": 0.95
+  },
+  "flee": {
+   "common": 0.15,
+   "uncommon": 0.35,
+   "rare": 0.6,
+   "legendary": 0.5
+  },
+  "evolve": {
+   "1to2": 3,
+   "2to3": 5,
+   "_note": "抓到已經有的種類，變成那條線的一滴靈露；在圖鑑那頁長按進化"
+  },
+  "silverRing": {
+   "shards": 3
+  },
+  "shiny": {
+   "rate": 0.008333333333333333,
+   "kinds": {
+    "moonwhite": "月光白",
+    "goldleaf": "金箔",
+    "blueware": "青花"
+   }
+  },
+  "legendary": {
+   "perMonth": [
+    2,
+    3
+   ],
+   "meetingCatch": [
+    0.05,
+    0.15,
+    0.35
+   ],
+   "thirdWithGold": 1.0,
+   "editorial": [
+    "meetingCatch"
+   ],
+   "_note": "初遇 5%；每留一次蹤跡下次往上加；第三次遇到帶金笛一定抓得到（v0 第 9 節）；第二、三次的數字是編輯部自訂。每個窗口的出現機會寫在各隻的 chance，三、5 調到一個月 2–3 次"
+  },
+  "individual": {
+   "giant": 0.03,
+   "palm": 0.03,
+   "editorial": [
+    "giant",
+    "palm"
+   ],
+   "_note": "大小偶爾「巨型」「掌心」；脾氣從那一種的 tempers 抽一句"
+  },
+  "star": {
+   "altitude": 45,
+   "lat": 24.1477,
+   "lon": 120.6736,
+   "editorial": [
+    "altitude"
+   ],
+   "_note": "帶 star 的種類，那個星座中心在台中的高度 ≥ 45° 才出得來"
+  },
+  "moon": {
+   "epochNewMoon": "2000-01-06T18:14:00Z",
+   "synodicDays": 29.530588853,
+   "newWithin": 1.5,
+   "fullWithin": 1.5,
+   "crescentAge": [
+    [
+     2,
+     6.5
+    ],
+    [
+     23,
+     27.5
+    ]
+   ],
+   "editorial": [
+    "newWithin",
+    "fullWithin",
+    "crescentAge"
+   ]
+  },
+  "afterRain": {
+   "hours": 2,
+   "editorial": [
+    "hours"
+   ],
+   "_note": "雨停（逐時天氣碼從雨變不是雨）後兩小時內"
+  },
+  "viennaHour": {
+   "minutes": 10,
+   "editorial": [
+    "minutes"
+   ],
+   "_note": "維也納時間每個整點後 10 分鐘內"
+  },
+  "music": {
+   "rule": "當天古典欄的曲子（topic_key 去掉 music: 後，比對各種類 music 裡的作曲家鍵，最長的前綴算數）招來對應的樂靈：夜的時辰有動靜時，其中一處先抽級，那一級裡有對得上的就是牠；那一級沒有就照常抽。不多加動靜，稀有度照舊。傳說不被曲子招來；牠不看平常的出沒條件，只看生態鏈。",
+   "fallback": [
+    "stimmgabel1",
+    "stimmgabel2",
+    "stimmgabel3"
+   ],
+   "editorial": [
+    "rule",
+    "fallback"
+   ],
+   "_note": "沒有種類對得上的作曲家，由音叉一線回應"
+  },
+  "eggs": {
+   "everyDays": 7,
+   "hatchAfterEncounters": 5,
+   "newWeight": 3,
+   "editorial": [
+    "everyDays",
+    "hatchAfterEncounters",
+    "newWeight"
+   ],
+   "_note": "隨行夥伴約一週推來一顆蛋，之後經歷五次遭遇孵化；從 egg 標記的第一階裡抽，沒收過的權重 ×3"
+  },
+  "amber": {
+   "perEncounter": 0.006666666666666667,
+   "reviveDays": 3,
+   "editorial": [
+    "perEncounter",
+    "reviveDays"
+   ],
+   "_note": "偶爾撿到琥珀，送去學會，三天後復原成 rarity=amber 的一種（沒收過的優先）"
+  },
+  "wander": {
+   "perDay": 0.2,
+   "editorial": [
+    "perDay"
+   ],
+   "_note": "溫室裡偶爾一隻溜到牠的 wander 那一間，點牠帶回"
+  },
+  "research": {
+   "items": [
+    "收到 3 隻（含重複）",
+    "在兩種不同的天氣遇過",
+    "看過牠的蹤跡",
+    "有形態的收齊形態"
+   ],
+   "editorial": [
+    "items"
+   ],
+   "_note": "圖鑑三階：只遇見＝鉛筆速寫頁；抓到＝銅版畫；研究滿＝手工上色典藏頁"
+  },
+  "skills": {
+   "soothe": {
+    "zh": "安撫同族",
+    "effect": "同族的生靈一開始就少一級緊張（收服 ×1.2）"
+   },
+   "nectar": {
+    "zh": "會採花蜜",
+    "effect": "每天帶回 1 滴雨露花蜜"
+   },
+   "shard": {
+    "zh": "會找碎片",
+    "effect": "每 3 天帶回 1 片銀環碎片"
+   },
+   "reveal": {
+    "zh": "雨夜現形",
+    "effect": "下雨的夜裡抽級時，少見與稀有各 ×1.5"
+   },
+   "linger": {
+    "zh": "留住",
+    "effect": "遭遇的生靈逃走機率 ×0.8"
+   },
+   "sense": {
+    "zh": "找新剪影",
+    "effect": "沒收過的種類抽中權重 ×1.5"
+   },
+   "trail": {
+    "zh": "循跡",
+    "effect": "傳說逃走時多記一次蹤跡"
+   },
+   "editorial": "all",
+   "_note": "專長名照 v0 第 10 節舉的例；數字是編輯部自訂。隨行三隻才算數"
+  },
+  "letters": {
+   "reward": "gold",
+   "_note": "每週一封學會委託信，完成給一枚金笛秘印（v0 晚加選）；本週那封從當季的信裡照週次輪"
+  },
+  "seal": {
+   "members": "那一族的 18 種，不含傳說",
+   "editorial": [
+    "members"
+   ]
+  },
+  "sets": {
+   "reward": "溫室多亮一盞燈、門上多一枚銅章"
+  },
+  "weekly": {
+   "newLineBoost": null,
+   "_note": "API 班每週一條新線；放出那週的加權在三、5 定（v0 晚加選）"
+  }
+ },
+ "stars": {
+  "Lyr": {
+   "zh": "天琴座",
+   "ra_h": 18.85,
+   "dec": 36.7
+  },
+  "Ori": {
+   "zh": "獵戶座",
+   "ra_h": 5.58,
+   "dec": 5.9
+  },
+  "Per": {
+   "zh": "英仙座",
+   "ra_h": 3.18,
+   "dec": 45.0
+  },
+  "Leo": {
+   "zh": "獅子座",
+   "ra_h": 10.67,
+   "dec": 13.1
+  },
+  "UMa": {
+   "zh": "大熊座",
+   "ra_h": 11.31,
+   "dec": 50.7
+  },
+  "Peg": {
+   "zh": "飛馬座",
+   "ra_h": 22.7,
+   "dec": 19.5
+  },
+  "Tau": {
+   "zh": "金牛座",
+   "ra_h": 4.7,
+   "dec": 14.9
+  }
+ },
+ "windows": {
+  "fullMoon": "滿月前後各 1.5 天的夜",
+  "newMoon": "新月前後各 1.5 天的夜",
+  "summerStorm": "6–9 月、雷雨的夜",
+  "coldWave": "12–2 月、氣溫 12°C 以下的夜或晨（寒流）",
+  "downpour": "5–10 月、雨或雷雨而且整晚每小時降雨機率 ≥ 90%（颱風、豪雨）",
+  "plumRain": "5–6 月、今天起連三天預報都是雨（梅雨）",
+  "meteor": "三大流星雨極大夜：1/3–1/4、8/12–8/13、12/13–12/14",
+  "equinox": "3/19–3/22 的晨與暮（春分前後）",
+  "solstice": "12/21–12/22 的夜（冬至）",
+  "christmasEve": "12/24 的暮到 12/25 的晨",
+  "easterDawn": "復活節（feasts.js easter()）的晨",
+  "newYear": "12/31 23:00 到 1/1 01:00"
+ },
+ "sets": [
+  {
+   "id": "pastorale",
+   "zh": "田園",
+   "members": [
+    "nacht2",
+    "wachtel",
+    "kuckuck2"
+   ],
+   "de": "Pastorale",
+   "line": "貝多芬《田園交響曲》第二樂章快結束時，長笛學夜鶯、雙簧管學鵪鶉、單簧管學杜鵑，三種鳥的名字他都寫進了總譜。",
+   "ref": "貝多芬第六號交響曲第二樂章〈溪畔景色〉末段的鳥鳴，總譜標 Nachtigall／Wachtel／Kuckuck 對長笛／雙簧管／單簧管。https://en.wikipedia.org/wiki/Symphony_No._6_(Beethoven) ；https://www.hollywoodbowl.com/musicdb/pieces/4034/symphony-no-6-in-f-major-op-68-pastoral",
+   "lamp": "一盞綠玻璃罩的油燈，燈罩上刻著一道溪水和三根羽毛。",
+   "medal": "章面刻一道小溪，岸邊站著夜鶯、鵪鶉、杜鵑三隻鳥。"
+  },
+  {
+   "id": "zauberfloete",
+   "zh": "魔笛",
+   "members": [
+    "fuenfton1",
+    "fuenfton3",
+    "sternfalter",
+    "natter2"
+   ],
+   "de": "Die Zauberflöte",
+   "line": "莫札特《魔笛》1791 年在維也納首演，幕一拉開，王子被一條大蛇追著跑，接著捕鳥人帕帕基諾吹著五個音的排笛上場，後來還有夜之后。",
+   "ref": "1791-09-30 維也納 Theater auf der Wieden 首演；第一幕開場 Tamino 被大蛇追、三侍女殺蛇，Papageno 上場；Papageno 的排笛是上行五音。https://en.wikipedia.org/wiki/The_Magic_Flute ；https://byustudies.byu.edu/article/die-zauberflte-whats-in-a-title ；https://www.lyricopera.org/schoolflute",
+   "lamp": "一盞做成鳥籠的黃銅燈，籠門半開。",
+   "medal": "章面刻一支五根管子的排笛，管子由短到長排開。"
+  },
+  {
+   "id": "jahreszeiten",
+   "zh": "四季",
+   "members": [
+    "lerche2",
+    "frosch3",
+    "igel2",
+    "schnee2"
+   ],
+   "de": "Die vier Jahreszeiten",
+   "line": "韋瓦第《四季》1725 年出版時，每首協奏曲前都附了一首十四行詩：春天有鳥唱，夏天有雷雨和冰雹，秋天慶收成，冬天在冰上走，這四隻各守一季。",
+   "ref": "Op. 8《和聲與創意的試驗》1725 年阿姆斯特丹出版，四首協奏曲附十四行詩；春：鳥歌、雷雨；夏：雷電冰雹打壞麥子；秋：農人慶收成、打獵；冬：冰雪、在冰上走跌倒。https://en.wikipedia.org/wiki/The_Four_Seasons_(Vivaldi)",
+   "lamp": "一盞四面玻璃的提燈，每一面畫一季的花草。",
+   "medal": "章面分成四格，刻一隻鳥、一道閃電、一串葡萄、一片薄冰。"
+  },
+  {
+   "id": "kaffeehaus",
+   "zh": "咖啡館",
+   "members": [
+    "zucker1",
+    "zucker2",
+    "silberfisch",
+    "tinte2"
+   ],
+   "de": "Wiener Kaffeehaus",
+   "line": "維也納的咖啡館從 1720 年起就擺報紙給客人看，客人點一杯米朗琪、丟一顆方糖，看報、寫字，一坐就是一下午。",
+   "ref": "奧地利聯合國教科文組織委員會非物質文化遺產名錄「維也納咖啡館文化」2011 年列入，說明寫 1720 年格拉本大街 Café Kramer 最早擺報紙給客人看，咖啡館是消費時間和空間、帳單上只有咖啡的地方。https://www.unesco.at/en/culture/intangible-cultural-heritage/inventory/element/viennese-coffee-house-culture",
+   "lamp": "一盞乳白玻璃的圓球吊燈，像老咖啡館天花板上垂下來的那種。",
+   "medal": "章面刻一只小托盤，盤上一杯咖啡、一杯水、一顆方糖。"
+  },
+  {
+   "id": "orion",
+   "zh": "獵人與七姊妹",
+   "members": [
+    "hund2",
+    "hund3",
+    "plejaden"
+   ],
+   "de": "Orion und die Plejaden",
+   "line": "希臘神話說，獵人追著七姊妹不放，宙斯把她們變成星星；到今天，獵戶座還是跟在七姊妹星團後面升起，大犬座和小犬座跟在他腳邊。",
+   "ref": "Orion 追 Pleiades、宙斯化為星，赫西俄德《工作與時日》已有 Pleiades 逃離 Orion 的說法；昴宿星團比獵戶座先升起；大犬座、小犬座視為獵人的兩隻獵犬。https://en.wikipedia.org/wiki/Orion_(mythology) ；https://en.wikipedia.org/wiki/Pleiades_(Greek_mythology)",
+   "lamp": "一盞深藍玻璃燈，燈罩上鑽了七個小孔，點亮時像七顆星。",
+   "medal": "章面刻獵戶座腰帶的三顆星，右上角一小簇七顆星。"
+  },
+  {
+   "id": "wetter",
+   "zh": "報雨",
+   "members": [
+    "schwalbe",
+    "frosch3",
+    "schnecke1",
+    "igel1"
+   ],
+   "de": "Wetterpropheten",
+   "line": "歐洲鄉下有幾句看天氣的老話：燕子貼著地飛、瓶裡的雨蛙待在梯子底下、蝸牛往牆上爬、松果合起鱗片，就是快下雨了。",
+   "ref": "燕子低飛：德國氣象服務等說明低壓潮濕時昆蟲飛得低，燕子跟著低飛；Wetterfrosch：雨蛙養在玻璃罐配小木梯，爬上去晴、待底下壞天氣；蝸牛爬上植物或柱子預示下雨的民間說法；松果鱗片吸濕會合起、乾燥張開。https://www.wetterdienst.de/Deutschlandwetter/Thema_des_Tages/3401/wie-uns-tiere-das-wetter-ankuendigen ；https://www.thelocal.com/20191021/der-wetterfrosch ；https://legacy.geog.ucsb.edu/?p=12919 ；https://asknature.org/strategy/cone-scales-are-humidity-sensitive",
+   "lamp": "一盞雨滴形的玻璃燈，燈芯旁放著一顆小松果。",
+   "medal": "章面刻一只玻璃罐，罐裡架一把小木梯，雨蛙蹲在最底下那一階。"
+  },
+  {
+   "id": "stunde",
+   "zh": "報時",
+   "members": [
+    "kuckuck2",
+    "uhr3",
+    "metronom",
+    "pummerin"
+   ],
+   "de": "Stundenschlag",
+   "line": "這四樣都替人報時：咕咕鐘裡探頭的杜鵑、維也納錨鐘中午出場的人偶、替樂譜打拍子的節拍器，還有新年零點在史蒂芬大教堂敲響的普默林大鐘。",
+   "ref": "Ankeruhr：Hoher Markt，Franz Matsch 設計，1911–1914，中午 12 點人偶全部出場；Pummerin：史蒂芬大教堂最大的鐘，跨年零點敲響並由 ORF 轉播，接著放《藍色多瑙河》；節拍器 Mälzel 1815 年取得專利。https://www.wien.info/en/sightseeing/sights/from-a-to-z/anker-clock-339092 ；https://en.wikipedia.org/wiki/Pummerin ；https://www.wien.info/en/music-stage/new-years-eve-358870 ；https://en.wikipedia.org/wiki/Metronome",
+   "lamp": "一盞圓形鐘面燈，十二點的位置嵌一顆金星。",
+   "medal": "章面刻一座鐘，兩根指針都指著十二點。"
+  },
+  {
+   "id": "nachtgarten",
+   "zh": "夜之花園",
+   "members": [
+    "koenigin_nacht",
+    "totenkopf",
+    "mondspinner3",
+    "fledermaus"
+   ],
+   "de": "Der Nachtgarten",
+   "line": "夜裡開的花多半是白的、很香，因為來找它的是天蛾和蝙蝠；曇花就是靠天蛾傳粉，開一夜就謝。",
+   "ref": "蛾媒花：白或淡色、傍晚或夜間開、香、花蜜藏得深；夜裡由蛾與蝙蝠接手授粉（USDA Forest Service、Harvard Arnold Arboretum）；曇花 Epiphyllum oxypetalum 的授粉者觀察到天蛾 Agrius cingulata。https://www.fs.usda.gov/wildflowers/pollinators/animals/moths.shtml ；https://arboretum.harvard.edu/stories/the-intertwined-attractions-of-plants-moths-and-people ；https://medwinpublishers.com/article/OAJBI/10.23880/oajbi-16000101/full",
+   "lamp": "一盞白瓷燈，做成一朵半開的曇花，只在夜裡亮。",
+   "medal": "章面刻一朵盛開的曇花，一隻天蛾正飛向花心。"
+  }
+ ],
+ "society": {
+  "zh": "維也納百靈博物學會",
+  "de": "Wiener Lerchengesellschaft für Naturkunde",
+  "secretaries": [
+   "芬克小姐 Klara Fink",
+   "阿姆澤爾博士 Dr. Anton Amsel"
+  ],
+  "_note": "虛構的學會與人，委託信的信頭用"
+ },
+ "letters": [
+  {
+   "id": "l01",
+   "season": "winter",
+   "text": "冬天的清晨，阿姆澤爾博士溫室的玻璃上常結一層霜。他想知道台中晴朗的冬天清晨，溫室花精是不是醒得比較早。麻煩您挑一個晴天的清晨，替他收一隻溫室花精。",
+   "goal": {
+    "family": "flora",
+    "weather": [
+     "clear"
+    ],
+    "slot": [
+     "dawn"
+    ]
+   }
+  },
+  {
+   "id": "l02",
+   "season": "winter",
+   "text": "維也納這陣子天天陰，學會的觀星組已經兩週沒看到星星。聽說台中冬天的夜晚常常是晴的。請您在晴朗的夜裡收一隻星夜獸，讓觀星組有一筆紀錄可以寫。",
+   "goal": {
+    "family": "astra",
+    "weather": [
+     "clear"
+    ],
+    "slot": [
+     "night"
+    ]
+   }
+  },
+  {
+   "id": "l03",
+   "season": "winter",
+   "text": "冬天會館只燒一個壁爐，大家都擠在那一間。爐邊那些舊器物這陣子特別愛動，學會祕書芬克小姐想拿台中的來比一比。這週請您收三隻宮廷器物精。",
+   "goal": {
+    "family": "aula",
+    "count": 3
+   }
+  },
+  {
+   "id": "l04",
+   "season": "winter",
+   "text": "學會有人擔心，台中冬天很少下雨，雨水鱗靈會找不到。一位老會員說霧也是水，陰天也夠濕，牠們照樣會出來。想請您在陰天或起霧的時候收一隻雨水鱗靈。",
+   "goal": {
+    "family": "pluvia",
+    "weather": [
+     "cloudy",
+     "fog"
+    ]
+   }
+  },
+  {
+   "id": "l05",
+   "season": "winter",
+   "text": "維也納冬天的清晨，窗外只剩烏鴉在叫。學會想知道台中冬天的清晨還有誰在唱。請您在清晨收一隻樂禽，芬克小姐會把牠記進冬季鳥鳴的名單。",
+   "goal": {
+    "family": "avis",
+    "slot": [
+     "dawn"
+    ]
+   }
+  },
+  {
+   "id": "l06",
+   "season": "winter",
+   "text": "阿姆澤爾博士的溫室今年冬天一朵花也沒開，他說想看看別人家的溫室有多熱鬧。這週麻煩您替他收一隻少見的溫室花精，他會把那一頁抄下來掛在溫室門口。",
+   "goal": {
+    "family": "flora",
+    "rarity": "uncommon"
+   }
+  },
+  {
+   "id": "l07",
+   "season": "winter",
+   "text": "學會的標本櫃裡，光蛾甲蟲的冬季那一格一直空著。冬天牠們很少露面，陰天反而比較肯出來。請您在陰天收一隻光蛾甲蟲，讓那一格終於有東西可放。",
+   "goal": {
+    "family": "lumina",
+    "weather": [
+     "cloudy"
+    ]
+   }
+  },
+  {
+   "id": "l08",
+   "season": "winter",
+   "text": "芬克小姐的姪女今年七歲，說想看全世界最小的生靈，學會答應了她。這週請您收一隻掌心大小的，哪一族都可以，我們會照著畫一張寄給她。",
+   "goal": {
+    "size": "palm"
+   }
+  },
+  {
+   "id": "l09",
+   "season": "winter",
+   "text": "會館的老懷錶一到半夜就自己走快，管研究的祕書阿姆澤爾博士懷疑屋裡住了什麼。他想拿別處的紀錄來對照。請您在夜裡收一隻少見的宮廷器物精。",
+   "goal": {
+    "family": "aula",
+    "rarity": "uncommon",
+    "slot": [
+     "night"
+    ]
+   }
+  },
+  {
+   "id": "l10",
+   "season": "spring",
+   "text": "春天一到，學會就開始整理晨間的鳥鳴紀錄，今年大家想多收一份遠方的。請您在晴朗的清晨收一隻樂禽，芬克小姐說要把牠排在名單的第一行。",
+   "goal": {
+    "family": "avis",
+    "weather": [
+     "clear"
+    ],
+    "slot": [
+     "dawn"
+    ]
+   }
+  },
+  {
+   "id": "l11",
+   "season": "spring",
+   "text": "台中的春雨細細的，一下就是好幾天，跟維也納的陣雨很不一樣。學會想比一比兩地雨裡出來的雨水鱗靈。這週請您趁下雨的時候，收兩隻雨水鱗靈。",
+   "goal": {
+    "family": "pluvia",
+    "weather": [
+     "rain"
+    ],
+    "count": 2
+   }
+  },
+  {
+   "id": "l12",
+   "season": "spring",
+   "text": "聽說台灣春天有螢火蟲季，學會裡一半的人沒見過螢火蟲。阿姆澤爾博士想畫一張會發光的生靈分布圖。請您在黃昏或夜裡收一隻光蛾甲蟲。",
+   "goal": {
+    "family": "lumina",
+    "slot": [
+     "dusk",
+     "night"
+    ]
+   }
+  },
+  {
+   "id": "l13",
+   "season": "spring",
+   "text": "學會有位會員是長笛手，想把少見的鳥鳴記成譜，月底在會館吹給大家聽。常見的那幾種他早就記過了。這週想請您收一隻少見的樂禽給他。",
+   "goal": {
+    "family": "avis",
+    "rarity": "uncommon"
+   }
+  },
+  {
+   "id": "l14",
+   "season": "spring",
+   "text": "春雨一來，溫室的玻璃頂整天滴水。阿姆澤爾博士說下雨時溫室花精最好找，因為牠們都躲到同幾片葉子底下。請您在下雨的時候收一隻溫室花精。",
+   "goal": {
+    "family": "flora",
+    "weather": [
+     "rain"
+    ]
+   }
+  },
+  {
+   "id": "l15",
+   "season": "spring",
+   "text": "會館的標本櫃最底層有一格特別大，空了好多年。芬克小姐說總該放點什麼進去。這週請您收一隻巨型的生靈，哪一族都可以，越大她越高興。",
+   "goal": {
+    "size": "giant"
+   }
+  },
+  {
+   "id": "l16",
+   "season": "spring",
+   "text": "學會的人早上不喝完一杯咖啡不肯開會。阿姆澤爾博士說宮廷器物精也一樣，早上桌邊最熱鬧。請您在清晨收一隻宮廷器物精，看看他說得準不準。",
+   "goal": {
+    "family": "aula",
+    "slot": [
+     "dawn"
+    ]
+   }
+  },
+  {
+   "id": "l17",
+   "season": "spring",
+   "text": "晴朗的晚上星夜獸出來不稀奇。學會想知道陰天看不到星星時，牠們還出不出門。觀星組陰天都待在家，這份紀錄一直沒人做。請您在陰天收一隻星夜獸。",
+   "goal": {
+    "family": "astra",
+    "weather": [
+     "cloudy"
+    ]
+   }
+  },
+  {
+   "id": "l18",
+   "season": "spring",
+   "text": "一位會員在多瑙河邊撿到一片琉璃色的翅膀，沒人認得出是誰的。學會想多收幾種少見的光蛾甲蟲來比對。這週請您收一隻少見的光蛾甲蟲。",
+   "goal": {
+    "family": "lumina",
+    "rarity": "uncommon"
+   }
+  },
+  {
+   "id": "l19",
+   "season": "spring",
+   "text": "春天的清晨，台中常常起霧。阿姆澤爾博士在寫一篇講霧的報告，春天那一章還空著。麻煩您在起霧的清晨收一隻雨水鱗靈，他好動筆。",
+   "goal": {
+    "family": "pluvia",
+    "weather": [
+     "fog"
+    ],
+    "slot": [
+     "dawn"
+    ]
+   }
+  },
+  {
+   "id": "l20",
+   "season": "spring",
+   "text": "學會這一季在數白天的樂禽，看春天哪一種最多。維也納的數字已經出來了，就差台中。這週請您在白天收三隻樂禽，芬克小姐會一隻一隻登記。",
+   "goal": {
+    "family": "avis",
+    "slot": [
+     "day"
+    ],
+    "count": 3
+   }
+  },
+  {
+   "id": "l21",
+   "season": "spring",
+   "text": "春天溫室裡什麼都在冒新葉。阿姆澤爾博士猜，少見的溫室花精起得比常見的早，他想拿紀錄來證明。請您在清晨收一隻少見的溫室花精。",
+   "goal": {
+    "family": "flora",
+    "rarity": "uncommon",
+    "slot": [
+     "dawn"
+    ]
+   }
+  },
+  {
+   "id": "l22",
+   "season": "spring",
+   "text": "晴天的白天，蝴蝶和蜻蜓都出來曬翅膀。學會有位畫家會員想畫光蛾甲蟲在太陽底下的樣子，缺一個模特兒。請您在晴天的白天收一隻光蛾甲蟲。",
+   "goal": {
+    "family": "lumina",
+    "weather": [
+     "clear"
+    ],
+    "slot": [
+     "day"
+    ]
+   }
+  },
+  {
+   "id": "l23",
+   "season": "summer",
+   "text": "台中夏天的午後雷陣雨，學會的人只在書上讀過。聽說雨一下，雨水鱗靈全都跑出來。請您在白天或黃昏下雨的時候，收一隻雨水鱗靈。",
+   "goal": {
+    "family": "pluvia",
+    "weather": [
+     "rain",
+     "storm"
+    ],
+    "slot": [
+     "day",
+     "dusk"
+    ]
+   }
+  },
+  {
+   "id": "l24",
+   "season": "summer",
+   "text": "夏天晴朗的夜裡，會館的窗戶一開，飛蛾就往燈上撞。阿姆澤爾博士想知道台中的夏夜是不是也這麼熱鬧。請您在晴朗的夜裡收一隻光蛾甲蟲。",
+   "goal": {
+    "family": "lumina",
+    "weather": [
+     "clear"
+    ],
+    "slot": [
+     "night"
+    ]
+   }
+  },
+  {
+   "id": "l25",
+   "season": "summer",
+   "text": "一位會員說，雷雨裡出來的生靈脾氣都比較大。學會裡有人信，有人不信，吵了一整個下午。請您在雷雨的時候收一隻，哪一族都可以，看看牠的脾氣怎麼寫。",
+   "goal": {
+    "weather": [
+     "storm"
+    ]
+   }
+  },
+  {
+   "id": "l26",
+   "season": "summer",
+   "text": "維也納的夏天，九點多天才暗，台中的黃昏來得早多了。學會想知道兩邊黃昏唱歌的是不是同一批樂禽。這週想請您在黃昏收一隻樂禽。",
+   "goal": {
+    "family": "avis",
+    "slot": [
+     "dusk"
+    ]
+   }
+  },
+  {
+   "id": "l27",
+   "season": "summer",
+   "text": "夏天大太陽底下，溫室裡悶得像蒸籠，阿姆澤爾博士自己都不想進去。他想知道這種天氣還有哪些溫室花精肯出來。請您在晴天的白天收一隻溫室花精。",
+   "goal": {
+    "family": "flora",
+    "weather": [
+     "clear"
+    ],
+    "slot": [
+     "day"
+    ]
+   }
+  },
+  {
+   "id": "l28",
+   "season": "summer",
+   "text": "夏天的夜很短，維也納的觀星組總嫌看不夠。台中比維也納南邊得多，夏天的夜長一些。這週請您在夜裡收兩隻星夜獸，替他們多看一點。",
+   "goal": {
+    "family": "astra",
+    "slot": [
+     "night"
+    ],
+    "count": 2
+   }
+  },
+  {
+   "id": "l29",
+   "season": "summer",
+   "text": "下雨天大家都待在屋裡，會館的器物也最熱鬧。芬克小姐說雨聲一大，牆上的鐘就走得特別響。請您在下雨或打雷的時候收一隻宮廷器物精。",
+   "goal": {
+    "family": "aula",
+    "weather": [
+     "rain",
+     "storm"
+    ]
+   }
+  },
+  {
+   "id": "l30",
+   "season": "summer",
+   "text": "學會的甲蟲標本裡，少見的那幾格最常被翻，紙都翻舊了。阿姆澤爾博士想換一批新的紀錄放進去。請您在晴天收一隻少見的光蛾甲蟲。",
+   "goal": {
+    "family": "lumina",
+    "rarity": "uncommon",
+    "weather": [
+     "clear"
+    ]
+   }
+  },
+  {
+   "id": "l31",
+   "season": "summer",
+   "text": "芬克小姐收到一個火柴盒大小的標本盒，捨不得讓它空著。她想放一份掌心大小的生靈的紀錄進去。這週請您在黃昏或夜裡收一隻掌心大小的。",
+   "goal": {
+    "size": "palm",
+    "slot": [
+     "dusk",
+     "night"
+    ]
+   }
+  },
+  {
+   "id": "l32",
+   "season": "summer",
+   "text": "學會的雨水鱗靈名冊上，少見的那幾種只記了維也納的。台中夏天雨多，正好補上。這週請您收一隻少見的雨水鱗靈，什麼天氣收到的都好。",
+   "goal": {
+    "family": "pluvia",
+    "rarity": "uncommon"
+   }
+  },
+  {
+   "id": "l33",
+   "season": "summer",
+   "text": "一位會員的兒子在寫暑假作業，題目是會發光的生靈。他寫信來問學會，我們手上的資料不夠。這週請您收三隻光蛾甲蟲，我們會把紀錄轉給他。",
+   "goal": {
+    "family": "lumina",
+    "count": 3
+   }
+  },
+  {
+   "id": "l34",
+   "season": "summer",
+   "text": "阿姆澤爾博士有個說法：少見的生靈怕大太陽，也怕大雨，最愛陰天。學會想替他驗一驗。請您在陰天收一隻少見的生靈，哪一族都可以。",
+   "goal": {
+    "rarity": "uncommon",
+    "weather": [
+     "cloudy"
+    ]
+   }
+  },
+  {
+   "id": "l35",
+   "season": "summer",
+   "text": "夏天清晨最涼，溫室的工人都趕在這時候澆水。芬克小姐說花精也一樣，天一熱就躲起來。學會想知道牠們夏天幾點起床。請您在清晨收一隻溫室花精。",
+   "goal": {
+    "family": "flora",
+    "slot": [
+     "dawn"
+    ]
+   }
+  },
+  {
+   "id": "l36",
+   "season": "autumn",
+   "text": "秋天的黃昏，維也納的天空常常一片灰，觀星組只好提早收工。他們想知道這種天色裡，星夜獸會不會提早出門。請您在陰天的黃昏收一隻星夜獸。",
+   "goal": {
+    "family": "astra",
+    "weather": [
+     "cloudy"
+    ],
+    "slot": [
+     "dusk"
+    ]
+   }
+  },
+  {
+   "id": "l37",
+   "season": "autumn",
+   "text": "秋天會館院子的葉子掉了一地。阿姆澤爾博士說，黃昏時溫室花精會出來撿落葉。請您在黃昏收一隻溫室花精，看看他是不是又在亂猜。",
+   "goal": {
+    "family": "flora",
+    "slot": [
+     "dusk"
+    ]
+   }
+  },
+  {
+   "id": "l38",
+   "season": "autumn",
+   "text": "台中的秋天很乾，幾乎天天放晴，學會的人聽了都很羨慕。芬克小姐想要一份晴天的樂禽紀錄，貼在會館的布告欄上。請您在晴天收一隻樂禽。",
+   "goal": {
+    "family": "avis",
+    "weather": [
+     "clear"
+    ]
+   }
+  },
+  {
+   "id": "l39",
+   "season": "autumn",
+   "text": "秋天白天還暖，少見的光蛾甲蟲會趁最後幾天好太陽出來。學會想趕在天冷以前多收一點紀錄，冬天就難找了。請您在白天收一隻少見的光蛾甲蟲。",
+   "goal": {
+    "family": "lumina",
+    "rarity": "uncommon",
+    "slot": [
+     "day"
+    ]
+   }
+  },
+  {
+   "id": "l40",
+   "season": "autumn",
+   "text": "維也納秋天的黃昏，咖啡館一家一家點燈。學會的人說宮廷器物精最愛在這時候出來。請您在黃昏收一隻宮廷器物精，看看台中是不是也一樣。",
+   "goal": {
+    "family": "aula",
+    "slot": [
+     "dusk"
+    ]
+   }
+  },
+  {
+   "id": "l41",
+   "season": "autumn",
+   "text": "秋天台中少雨，學會擔心雨水鱗靈都躲起來了。阿姆澤爾博士說陰天就夠，用不著真的下雨。請您在陰天收一隻雨水鱗靈，讓大家放心。",
+   "goal": {
+    "family": "pluvia",
+    "weather": [
+     "cloudy"
+    ]
+   }
+  },
+  {
+   "id": "l42",
+   "season": "autumn",
+   "text": "學會要辦秋季展覽，大廳正中間還空著一個位置。芬克小姐想放一隻巨型的生靈當主角。這週請您在清晨或白天收一隻巨型的，哪一族都可以。",
+   "goal": {
+    "size": "giant",
+    "slot": [
+     "dawn",
+     "day"
+    ]
+   }
+  },
+  {
+   "id": "l43",
+   "season": "autumn",
+   "text": "秋天的夜變長了，學會的夜間觀察組開始輪班，咖啡一壺一壺地煮。他們想多一份遠方的紀錄來對照。請您在夜裡收一隻少見的生靈，哪一族都可以。",
+   "goal": {
+    "rarity": "uncommon",
+    "slot": [
+     "night"
+    ]
+   }
+  },
+  {
+   "id": "l44",
+   "season": "autumn",
+   "text": "秋天溫室裡的花冠森靈會結漿果，這是阿姆澤爾博士最喜歡的季節。他想知道陰天時少見的溫室花精多不多。請您在陰天收一隻少見的溫室花精。",
+   "goal": {
+    "family": "flora",
+    "rarity": "uncommon",
+    "weather": [
+     "cloudy"
+    ]
+   }
+  },
+  {
+   "id": "l45",
+   "season": "autumn",
+   "text": "秋天候鳥往南飛，維也納的樹上一天比一天安靜。學會想知道台中這時候還留著多少樂禽。這週請您收三隻樂禽，芬克小姐會照收到的順序登記。",
+   "goal": {
+    "family": "avis",
+    "count": 3
+   }
+  },
+  {
+   "id": "l46",
+   "season": "autumn",
+   "text": "秋天的黃昏暗得快，光蛾甲蟲趁天還沒全黑就出門。學會想記下牠們出門的時刻。請您在黃昏收一隻光蛾甲蟲，郵戳上的時間我們會抄下來。",
+   "goal": {
+    "family": "lumina",
+    "slot": [
+     "dusk"
+    ]
+   }
+  },
+  {
+   "id": "l47",
+   "season": "autumn",
+   "text": "秋天的晴天，會館把窗戶全打開來曬書，書架上的宮廷器物精也跟著出來曬太陽。請您在晴天的白天收一隻宮廷器物精，看台中的是不是也愛曬。",
+   "goal": {
+    "family": "aula",
+    "weather": [
+     "clear"
+    ],
+    "slot": [
+     "day"
+    ]
+   }
+  },
+  {
+   "id": "l48",
+   "season": "autumn",
+   "text": "秋天的夜空最清楚，學會的觀星組想趁這幾週多記幾筆，可是人手不夠，有人已經連看了三晚。這週請您在黃昏或夜裡收三隻星夜獸，替他們分擔一點。",
+   "goal": {
+    "family": "astra",
+    "slot": [
+     "dusk",
+     "night"
+    ],
+    "count": 3
+   }
+  },
+  {
+   "id": "l49",
+   "season": "winter",
+   "text": "冬天的維也納快八點天才亮，學會的人起床時，清晨已經過了一半。台中天亮得早。這週請您在清晨收三隻生靈，哪一族都可以，替我們看看清晨有誰。",
+   "goal": {
+    "slot": [
+     "dawn"
+    ],
+    "count": 3
+   }
+  },
+  {
+   "id": "l50",
+   "season": "winter",
+   "text": "冬天的維也納四點多就天黑，學會的人下班時星星已經出來了。台中的黃昏晚一點。這週請您在黃昏收兩隻星夜獸，看看哪幾種最先出門。",
+   "goal": {
+    "family": "astra",
+    "slot": [
+     "dusk"
+    ],
+    "count": 2
+   }
+  },
+  {
+   "id": "l51",
+   "season": "winter",
+   "text": "一位老會員冬天生病在家，出不了門。芬克小姐想做一份晴天的鳥鳴紀錄寄給他聽。請您在晴天的白天收一隻樂禽，她會把牠排在第一首。",
+   "goal": {
+    "family": "avis",
+    "weather": [
+     "clear"
+    ],
+    "slot": [
+     "day"
+    ]
+   }
+  },
+  {
+   "id": "l52",
+   "season": "winter",
+   "text": "冬夜很長，溫室的燈要點到很晚。守夜的工人常聽到葉子底下有動靜，阿姆澤爾博士想知道是誰。請您在夜裡收一隻溫室花精，替他看一看。",
+   "goal": {
+    "family": "flora",
+    "slot": [
+     "night"
+    ]
+   }
+  }
+ ],
+ "species": [
+  {
+   "id": "fuenfton1",
+   "zh": "五音雛雀",
+   "family": "avis",
+   "rarity": "common",
+   "line": "fuenfton",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "eaves",
+     "edge"
+    ],
+    "slot": [
+     "dawn",
+     "day"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "music": [
+    "mussorgsky"
+   ],
+   "egg": 1,
+   "de": "Das Fünftonküken",
+   "latin": "Pentaphonus monotonus",
+   "look": "圓滾滾的一團淺褐絨毛，尾巴還沒長出來，嘴角一圈嫩黃。喉下只有一個小金點，是長大後胸前那排五個金點的第一個；頭頂光禿禿的，還沒有冠。",
+   "source": "莫札特的歌劇《魔笛》裡，捕鳥人帕帕基諾一出場就唱〈我是捕鳥人〉，唱一段就吹一下排笛，五個音一路往上。後來整齣戲，這五個音就是他的招牌。",
+   "ref": "Mozart, Die Zauberflöte K. 620, Act 1, Papageno's aria 'Der Vogelfänger bin ich ja' (panpipe: ascending five-note scale, his motif for the rest of the opera); Lyric Opera of Chicago learning resource 'The Magic Flute'; BYU Studies 'Die Zauberflöte: What's in a Title?'",
+   "scout": {
+    "temper": "膽小，但肯練",
+    "likes": "晴天清早，屋簷剛照到太陽",
+    "potential": 1.5,
+    "report": "只會一個音，那個音還常常吹不滿。天一亮牠就在同一段屋簷練，晴天陰天都不缺席，是肯下苦功的那種。被人盯著就縮成一團裝成落葉，這時候等多久都沒用。"
+   },
+   "trace": {
+    "kind": "絨毛",
+    "text": "屋簷下黏著一小撮淺褐色絨毛，蓬得像蒲公英的種子"
+   },
+   "tempers": [
+    "只會第一個音",
+    "一嚇就縮成球",
+    "天一亮就練"
+   ],
+   "length_cm": 9,
+   "skill": "soothe",
+   "perch": "花盆",
+   "rainHide": true,
+   "wander": "spielzimmer",
+   "evolve": {
+    "to": "fuenfton2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "fuenfton2",
+   "zh": "五音雀",
+   "family": "avis",
+   "rarity": "uncommon",
+   "line": "fuenfton",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "eaves",
+     "edge"
+    ],
+    "slot": [
+     "dawn",
+     "day",
+     "dusk"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "music": [
+    "prokofiev"
+   ],
+   "de": "Der Fünftonfink",
+   "latin": "Pentaphonus confusus",
+   "look": "燕雀般的身形，褐背、淺色的腹，胸前橫著五個由小到大的金點，像一排往上爬的音符。比雛雀瘦長，尾巴長齊了，頭頂還沒有金冠。",
+   "source": "1784 年，莫札特買了一隻椋鳥，在帳本上順手記下牠唱的曲子。那是他一個多月前剛寫完的第 17 號鋼琴協奏曲的主題，椋鳥卻唱錯一個音，還在不該停的地方停了一下。莫札特在旁邊寫：「真好聽！」",
+   "ref": "Wikipedia 'Mozart's starling' (expense-book entry 27 May 1784, 'That was beautiful!'; tune = opening of the 3rd movement of Piano Concerto No. 17 in G, K. 453, finished 12 April 1784; the bird added a fermata and sang G sharp for G)",
+   "scout": {
+    "temper": "熱心，記性差",
+    "likes": "陰天的午後，簷下沒人的時候",
+    "potential": 2.5,
+    "report": "五個音全會，就是排不好順序，第三個音老愛搶到最前面。牠自己毫不在意，唱錯了還會再唱一次給你聽。耳朵很靈，簷下聽過的聲音隔天就學得像，可是別指望牠照譜來。"
+   },
+   "trace": {
+    "kind": "爪印",
+    "text": "窗台積灰上一串小爪印，五步一組，順序卻跳來跳去"
+   },
+   "tempers": [
+    "老把順序唱錯",
+    "唱錯還得意",
+    "聽一次就學會"
+   ],
+   "length_cm": 13,
+   "skill": "sense",
+   "perch": "銅架",
+   "rainHide": true,
+   "wander": "musikzimmer",
+   "evolve": {
+    "to": "fuenfton3",
+    "drops": 5
+   },
+   "since": "launch"
+  },
+  {
+   "id": "fuenfton3",
+   "zh": "捕鳥人金冠雀",
+   "family": "avis",
+   "rarity": "rare",
+   "line": "fuenfton",
+   "stage": 3,
+   "where": {
+    "habitat": [
+     "eaves",
+     "edge",
+     "terrace"
+    ],
+    "slot": [
+     "dawn",
+     "day",
+     "dusk"
+    ],
+    "weather": [
+     "clear"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   },
+   "music": [
+    "mozart"
+   ],
+   "de": "Der Goldgekrönte Vogelfängerfink",
+   "latin": "Pentaphonus papagenoi",
+   "look": "比五音雀大一圈，頭頂一圈立起的金羽，整齊得像一頂小冠；翅膀綠褐相間，蓬鬆得像捕鳥人那身羽毛衣。胸前的五個金點連成了一道金線。",
+   "source": "莫札特的《魔笛》1791 年在維也納首演，寫劇本的席卡內德自己演捕鳥人帕帕基諾。後來他蓋了維也納河畔劇院，當年的建築只留下一道「帕帕基諾門」，門上雕的就是他扮成帕帕基諾的樣子，身邊圍著劇裡的三個童子。",
+   "ref": "Wikipedia 'Emanuel Schikaneder' (wrote the libretto, sang Papageno at the September 1791 premiere, Theater auf der Wieden); Wikipedia 'Theater an der Wien' (opened 1801; only the Papagenotor survives of the original building, showing Schikaneder as Papageno with the Three Boys)",
+   "scout": {
+    "temper": "自信，愛表演",
+    "likes": "晴朗的傍晚，露台有人的時候",
+    "potential": 4,
+    "report": "整條線裡最懂得怎麼站的一隻，總挑光線最好的那根欄杆，讓金冠對著太陽。牠一開唱，附近的鳥都會停下來聽，本來要走的也多待一會兒。天一陰就不見蹤影，沒有好光線的日子牠不登台。"
+   },
+   "trace": {
+    "kind": "金羽",
+    "text": "露台欄杆上一根短短的金羽，捲成半個圓，剛好是冠羽的弧度"
+   },
+   "tempers": [
+    "挑最亮處站",
+    "一開唱就停不下",
+    "愛有人看"
+   ],
+   "length_cm": 16,
+   "skill": "linger",
+   "perch": "棕櫚",
+   "rainHide": true,
+   "wander": "galerie",
+   "since": "launch"
+  },
+  {
+   "id": "nacht1",
+   "zh": "灰喉小鶯",
+   "family": "avis",
+   "rarity": "common",
+   "line": "nacht",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "eaves",
+     "edge"
+    ],
+    "slot": [
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "fog"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "music": [
+    "handel"
+   ],
+   "egg": 1,
+   "de": "Das Graukehlchen",
+   "latin": "Luscinia rudis",
+   "look": "小小一隻，背是灰撲撲的褐，喉嚨一塊鼠灰；尾巴還短，紅褐色只在尾尖露一點。站著常歪頭，像在聽自己的聲音。長成夜鶯以後，那條尾巴才整條轉紅。",
+   "source": "年輕的鳴禽不是生下來就會唱。牠們先小聲、零碎地亂哼，鳥類學家把這段時期比作嬰兒的牙牙學語；夜鶯就這樣一句一句學，長大後平均會唱 190 種曲調。",
+   "ref": "Wikipedia 'Bird vocalization' (sub-song, 'akin to babbling in human infants', then plastic song, then crystallized song); Wikipedia 'Common nightingale' (average repertoire about 190 song types, up to about 250); Hultsch & Todt 1989 on nightingale song learning",
+   "scout": {
+    "temper": "怕生，練得勤",
+    "likes": "起霧的黃昏，簷下最暗的角落",
+    "potential": 2,
+    "report": "嗓子還沒定型，十句裡有七句是含糊的哼哼。可是練得勤，同一個黃昏會把一小段來回試上幾十遍。一發現有人在看就閉嘴，縮回陰影裡；想聽牠唱，只能裝作沒在聽。"
+   },
+   "trace": {
+    "kind": "落羽",
+    "text": "簷下一根灰褐色的小絨羽，尖端帶一點紅褐，軟得幾乎看不出羽軸"
+   },
+   "tempers": [
+    "黃昏才試嗓",
+    "被看就閉嘴",
+    "一段練幾十遍"
+   ],
+   "length_cm": 12,
+   "skill": "soothe",
+   "perch": "花盆",
+   "rainHide": true,
+   "wander": "bibliothek",
+   "evolve": {
+    "to": "nacht2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "nacht2",
+   "zh": "夜鶯",
+   "family": "avis",
+   "rarity": "uncommon",
+   "line": "nacht",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "edge",
+     "terrace"
+    ],
+    "slot": [
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer"
+    ]
+   },
+   "music": [
+    "beethoven"
+   ],
+   "de": "Die Nachtigall",
+   "latin": "Luscinia pastoralis",
+   "look": "樸素的褐背、淺黃白的腹，紅褐色的尾巴整條長齊，比灰喉小鶯長出一截；眼睛又大又黑，外圈一道淡白。唱歌時喉嚨鼓得很明顯。",
+   "source": "貝多芬的《田園交響曲》第二樂章快結束時，讓長笛學夜鶯。真的夜鶯能一口氣唱上七、八個鐘頭；整夜唱個不停的，多半是還沒找到伴的雄鳥。",
+   "ref": "Beethoven, Symphony No. 6 in F, Op. 68, 2nd movement coda (score labels Nachtigall = flute), Wikipedia 'Symphony No. 6 (Beethoven)'; Wikipedia 'Common nightingale' (only unpaired males sing regularly at night; night-long sessions roughly 7–8 hours)",
+   "scout": {
+    "temper": "專注，耐力驚人",
+    "likes": "無風的春夜，林緣有月光",
+    "potential": 3,
+    "report": "耐力是這條線最好的，一開口就唱到天快亮，中間幾乎不歇。不愛露臉，總躲在最密的枝葉後面，聽得到卻很難看出牠站在哪。一旦找到伴，夜裡就安靜了，入夏以後的深夜不必再等牠。"
+   },
+   "trace": {
+    "kind": "落羽",
+    "text": "林緣矮樹叢下一根紅褐色的尾羽，整根乾乾淨淨，一點斑紋也沒有"
+   },
+   "tempers": [
+    "唱到天快亮",
+    "只躲著唱",
+    "有了伴就安靜"
+   ],
+   "length_cm": 16,
+   "skill": "linger",
+   "perch": "蕨叢",
+   "rainHide": true,
+   "wander": "musikzimmer",
+   "evolve": {
+    "to": "nacht3",
+    "drops": 5
+   },
+   "since": "launch"
+  },
+  {
+   "id": "nacht3",
+   "zh": "皇帝夜鶯",
+   "family": "avis",
+   "rarity": "rare",
+   "line": "nacht",
+   "stage": 3,
+   "where": {
+    "habitat": [
+     "edge",
+     "terrace"
+    ],
+    "slot": [
+     "night"
+    ],
+    "weather": [
+     "clear"
+    ],
+    "season": [
+     "spring",
+     "summer"
+    ]
+   },
+   "music": [
+    "stravinsky"
+   ],
+   "de": "Die Kaisernachtigall",
+   "latin": "Luscinia imperatoria",
+   "look": "身形跟夜鶯一樣小，羽色卻深得像夜裡的絲綢；頸後一圈極細的金紋，尾尖一點朱紅。除此之外沒有任何裝飾，比夜鶯還素。",
+   "source": "安徒生 1843 年的童話〈夜鶯〉裡，中國皇帝得到一隻鑲寶石的機器鳥，就冷落了真夜鶯。後來皇帝病危，機器鳥一聲不響，是真夜鶯飛回窗邊，把死神唱走了。俄國作曲家史特拉汶斯基的第一部歌劇，寫的就是這個故事。",
+   "ref": "H. C. Andersen, 'Nattergalen' (1843), Wikipedia 'The Nightingale (fairy tale)'; Stravinsky, The Nightingale / Le Rossignol, his first opera, premiered 26 May 1914, Palais Garnier, Wikipedia 'The Nightingale (opera)'",
+   "scout": {
+    "temper": "高傲，念舊",
+    "likes": "晴朗的深夜，窗開著的時候",
+    "potential": 4.5,
+    "report": "這一隻不跟人搶，也不跟機器比，只在自己想唱的時候開口。可是牠一唱，周圍的生靈都會安靜下來，再緊張的也慢慢鬆掉。牠記得誰冷落過牠，被晾過一次，要等很久才肯再來。"
+   },
+   "trace": {
+    "kind": "金線",
+    "text": "窗台上一縷極細的金線，纏在一根深色小羽的羽根上，像從絲綢上抽下來的"
+   },
+   "tempers": [
+    "只在想唱時唱",
+    "記得誰冷落牠",
+    "不跟機器比"
+   ],
+   "length_cm": 18,
+   "skill": "soothe",
+   "perch": "銅架",
+   "rainHide": true,
+   "wander": "vorzimmer",
+   "since": "launch"
+  },
+  {
+   "id": "lerche1",
+   "zh": "麥田雲雀雛",
+   "family": "avis",
+   "rarity": "common",
+   "line": "lerche",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "dawn",
+     "day"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   },
+   "music": [
+    "haydn"
+   ],
+   "egg": 1,
+   "de": "Das Weizenlerchenküken",
+   "latin": "Alauda segetalis",
+   "look": "一團帶黑斑的麥稈色絨毛，蹲下去就跟土塊分不出來；腿長、尾巴短，頭頂還沒有冠羽。張嘴時嘴裡一片鮮黃。",
+   "source": "雲雀把巢做在空曠田地的淺土窩裡。雛鳥 8 到 10 天大就離巢，那時還不會飛，只能散開躲進草叢，等爸媽送吃的；要到 18 天以後才飛得起來。",
+   "ref": "Wikipedia 'Eurasian skylark' (nest in a shallow depression on open ground; young leave the nest after 8–10 days, well before they can fly, hide in vegetation, fly at 18–20 days)",
+   "scout": {
+    "temper": "安靜，很會躲",
+    "likes": "晴天清晨，麥稈剛長高的田邊",
+    "potential": 1.5,
+    "report": "還飛不起來，本事全在躲：一動不動趴在草根間，連眼睛都瞇起來。真被逼急了，會突然直直往上衝，衝不到一人高又掉回草裡。這個階段牠還不會唱，嗓子留到下一階。"
+   },
+   "trace": {
+    "kind": "腳印",
+    "text": "田埂泥地上一排細長的三趾小腳印，走幾步就斷了，像原地蹲了下去"
+   },
+   "tempers": [
+    "趴著裝土塊",
+    "直直往上跳",
+    "等爸媽回來"
+   ],
+   "length_cm": 10,
+   "skill": "soothe",
+   "perch": "地面",
+   "rainHide": true,
+   "wander": "garten",
+   "evolve": {
+    "to": "lerche2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "lerche2",
+   "zh": "雲雀",
+   "family": "avis",
+   "rarity": "uncommon",
+   "line": "lerche",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "edge",
+     "terrace"
+    ],
+    "slot": [
+     "dawn",
+     "day"
+    ],
+    "weather": [
+     "clear"
+    ],
+    "season": [
+     "spring",
+     "summer"
+    ]
+   },
+   "music": [
+    "vivaldi",
+    "strauss-r",
+    "strauss-op",
+    "strauss-vier"
+   ],
+   "de": "Die Wolkenlerche",
+   "latin": "Alauda nubicola",
+   "look": "麥稈色的背帶深色縱紋，頭頂一小撮能豎起來的短冠；尾巴和翅膀後緣鑲白，飛走時看得到。翅膀比雛鳥長出一大截，懸在半空時拍得又快又急。",
+   "source": "德國作曲家理查・史特勞斯的《最後四首歌》，最後一首是〈在夕照中〉。歌裡一對夫妻手牽手走過許多苦和樂，停下來歇腳，天上只剩兩隻雲雀還在往上飛；樂團用兩支長笛學那兩隻雲雀。",
+   "ref": "Richard Strauss, Vier letzte Lieder, 'Im Abendrot' (text: Eichendorff), Wikipedia 'Four Last Songs'; Boston Symphony Orchestra programme note 'Four Last Songs' (two larks given to two flutes); Oxford Lieder 'Im Abendrot'",
+   "scout": {
+    "temper": "外向，停不下來",
+    "likes": "晴朗無風的春天早上",
+    "potential": 3,
+    "report": "邊飛邊唱，一離地就開口，一路爬升一路唱，到了半空還能懸停好幾分鐘。視野很好，田裡多了什麼新面孔，牠總是第一個發現。雲一多就不起飛，陰天的名單上不會有牠。"
+   },
+   "trace": {
+    "kind": "落羽",
+    "text": "田邊一根外緣純白的尾羽，白邊筆直，像用尺畫的"
+   },
+   "tempers": [
+    "邊飛邊唱",
+    "越唱越高",
+    "雲多就收聲"
+   ],
+   "length_cm": 18,
+   "skill": "sense",
+   "perch": "地面",
+   "rainHide": true,
+   "wander": "kartenzimmer",
+   "evolve": {
+    "to": "lerche3",
+    "drops": 5
+   },
+   "since": "launch"
+  },
+  {
+   "id": "lerche3",
+   "zh": "高飛雲雀",
+   "family": "avis",
+   "rarity": "rare",
+   "line": "lerche",
+   "stage": 3,
+   "where": {
+    "habitat": [
+     "terrace"
+    ],
+    "slot": [
+     "dawn",
+     "day"
+    ],
+    "weather": [
+     "clear"
+    ],
+    "season": [
+     "spring",
+     "summer"
+    ]
+   },
+   "music": [
+    "vaughan-williams"
+   ],
+   "de": "Die Aufsteigende Lerche",
+   "latin": "Alauda ascendens",
+   "look": "比雲雀修長，翅膀特別長，翼尖細得像兩片柳葉；背上的縱紋淡到幾乎看不見，整隻偏向天空的灰白。頭頂冠羽總是豎著。",
+   "source": "英國詩人梅瑞迪斯寫過一首詩〈雲雀高飛〉，寫雲雀一路往上，歌聲飄到聽不見。英國作曲家佛漢・威廉斯照著寫成同名的小提琴曲；曲子最後，樂團都停了，只剩小提琴自己往高處去。",
+   "ref": "George Meredith, 'The Lark Ascending' (1881); Vaughan Williams, The Lark Ascending (first performed with piano 15 Dec 1920, Marie Hall; orchestral 14 June 1921), Wikipedia 'The Lark Ascending (Vaughan Williams)'; uDiscoverMusic 'Vaughan Williams' The Lark Ascending: Masterpiece Guide' (ends with the solo violin alone)",
+   "scout": {
+    "temper": "孤高，不回頭",
+    "likes": "萬里無雲的早晨",
+    "potential": 4.5,
+    "report": "爬升能力在整個樂禽裡沒有對手，起飛幾下就成了天上一個點，歌聲卻一直傳下來。牠在高處看得到地面看不到的東西，別的生靈留下的痕跡，牠常比誰都早發現。天上只要有一絲雲，牠就待在地上不動。"
+   },
+   "trace": {
+    "kind": "羽絲",
+    "text": "露台欄杆上飄著一縷極輕的灰白羽絲，風一吹就往上走，從不往下掉"
+   },
+   "tempers": [
+    "飛到看不見",
+    "不肯在雲下唱",
+    "從不回頭"
+   ],
+   "length_cm": 20,
+   "skill": "trail",
+   "perch": "穹頂",
+   "rainHide": true,
+   "wander": "galerie",
+   "since": "launch"
+  },
+  {
+   "id": "kuckuck1",
+   "zh": "布穀幼雛",
+   "family": "avis",
+   "rarity": "common",
+   "line": "kuckuck",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "edge",
+     "eaves"
+    ],
+    "slot": [
+     "dawn",
+     "day"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "rain"
+    ],
+    "season": [
+     "spring",
+     "summer"
+    ]
+   },
+   "music": [
+    "saint-saens"
+   ],
+   "egg": 1,
+   "de": "Das Kuckucksküken",
+   "latin": "Cuculus alumnus",
+   "look": "灰褐帶細橫紋的大雛鳥，頭大嘴大，一張嘴就是一片橘紅；身形比旁邊的小鳥大上一倍，還硬擠在小小的巢裡。背中央一道淺淺的凹窩，喉下還沒有銅鈴。",
+   "source": "英國醫生詹納後來發明了牛痘疫苗，在那之前，他研究的是杜鵑。他在 1788 年的論文裡寫：剛孵出的杜鵑雛鳥背上有個凹窩，牠把養父母的蛋頂進凹窩，一顆一顆推出巢外。",
+   "ref": "Edward Jenner, 'Observations on the Natural History of the Cuckoo', Philosophical Transactions of the Royal Society 78 (1788); Wikipedia 'Edward Jenner'; Country Life 'The terrible truth about the cuckoo' (Jenner on the depression in the chick's back)",
+   "scout": {
+    "temper": "貪吃，臉皮厚",
+    "likes": "下過雨、蟲子多的早上",
+    "potential": 2,
+    "report": "個子已經比養牠的鳥大一倍，還是張著嘴等人餵，叫聲又急又尖。窩裡容不下第二個，旁邊有別的雛鳥就往外擠，這是天生的，教不改。還不會報時，那兩個音要等長大才有。"
+   },
+   "trace": {
+    "kind": "蛋殼",
+    "text": "樹下草地上幾片淺藍色的小蛋殼，都不是牠的，是被推出巢外摔破的"
+   },
+   "tempers": [
+    "永遠吃不飽",
+    "容不下別的雛",
+    "比養父母還大"
+   ],
+   "length_cm": 24,
+   "skill": "shard",
+   "perch": "花盆",
+   "rainHide": false,
+   "wander": "spielzimmer",
+   "evolve": {
+    "to": "kuckuck2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "kuckuck2",
+   "zh": "鐘聲杜鵑",
+   "family": "avis",
+   "rarity": "uncommon",
+   "line": "kuckuck",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "edge",
+     "eaves",
+     "terrace"
+    ],
+    "slot": [
+     "dawn",
+     "day"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer"
+    ]
+   },
+   "music": [
+    "beethoven",
+    "mahler"
+   ],
+   "de": "Der Glockenkuckuck",
+   "latin": "Cuculus horologii",
+   "look": "灰藍的背、白底細橫紋的胸，尾巴長而末端有白點；喉下掛一枚小銅鈴，叫的時候跟著晃。",
+   "source": "貝多芬《田園交響曲》第二樂章快結束時，三支木管輪流學鳥叫：長笛是夜鶯，雙簧管是鵪鶉，單簧管吹兩個音，是杜鵑。",
+   "ref": "Beethoven, Symphony No. 6 in F major, Op. 68, 2nd movement 'Szene am Bach', coda; the score labels Nachtigall (flute), Wachtel (oboe), Kuckuck (clarinet)",
+   "scout": {
+    "temper": "守時到有點固執",
+    "likes": "晴朗的春天早上",
+    "potential": 3.5,
+    "report": "時間感是全隊最好的，整點一到，叫聲不差一秒。會的只有兩個音，可是這兩個音沒人比牠穩。不跟別隻擠，常常先占好一根枝，再把原本站在那裡的趕走。"
+   },
+   "trace": {
+    "kind": "落羽",
+    "text": "窗簷下一根灰底橫紋的羽毛，像被鐘擺掃下來的"
+   },
+   "tempers": [
+    "整點才開口",
+    "只唱兩個音",
+    "愛占別人的位子"
+   ],
+   "length_cm": 33,
+   "skill": "soothe",
+   "perch": "棕櫚",
+   "rainHide": true,
+   "wander": "vorzimmer",
+   "since": "launch"
+  },
+  {
+   "id": "wiedehopf1",
+   "zh": "冠羽小戴勝",
+   "family": "avis",
+   "rarity": "common",
+   "line": "wiedehopf",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "edge",
+     "terrace"
+    ],
+    "slot": [
+     "day"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "egg": 1,
+   "de": "Der Kleine Schopfwiedehopf",
+   "latin": "Upupa fodiens",
+   "look": "淡橘褐的小身子，翅膀和尾巴是黑白相間的寬橫紋；頭頂冠羽還貼著後腦收成一條。嘴又細又長、微微下彎，長得跟身子不太相稱。",
+   "source": "戴勝的雛鳥不好惹。大約 6 天大起，有東西闖進巢裡，牠們會對著對方噴糞。母鳥孵蛋那陣子，尾脂腺還會分泌一種聞起來像腐肉的油。",
+   "ref": "Wikipedia 'Eurasian hoopoe' (from about six days old nestlings direct streams of faeces at intruders; in the breeding season the female's uropygial gland makes a secretion that smells like rotting meat); audubon.org/magazine/hoopoe-emissary-kings-secreter-stink",
+   "scout": {
+    "temper": "埋頭苦幹，脾氣沖",
+    "likes": "乾爽的白天，剛翻過的鬆土",
+    "potential": 2,
+    "report": "大部分時間都低著頭，拿那根長嘴一下一下往土裡探，探到東西才抬頭。看起來好欺負，其實逼近了會先嘶嘶叫，再不退就有更難聞的招。要看牠張開冠羽，得等下一階。"
+   },
+   "trace": {
+    "kind": "土洞",
+    "text": "鬆土上一排筆直的小洞，深淺一樣，間距差不多一個指節"
+   },
+   "tempers": [
+    "低頭翻土",
+    "惹了會嘶嘶叫",
+    "冠羽還不肯開"
+   ],
+   "length_cm": 20,
+   "skill": "shard",
+   "perch": "地面",
+   "rainHide": true,
+   "wander": "muenzkabinett",
+   "evolve": {
+    "to": "wiedehopf2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "wiedehopf2",
+   "zh": "王冠戴勝",
+   "family": "avis",
+   "rarity": "uncommon",
+   "line": "wiedehopf",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "edge",
+     "terrace"
+    ],
+    "slot": [
+     "day",
+     "dusk"
+    ],
+    "weather": [
+     "clear"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   },
+   "de": "Der Kronenwiedehopf",
+   "latin": "Upupa coronata",
+   "look": "橘褐的頭頸、黑白橫紋的翅膀，比小戴勝大一圈。一受驚，頭頂冠羽整片張開成半圓的扇，每根羽尖一點黑，像一圈王冠的尖齒；收起來又平平貼回後腦。",
+   "source": "羅馬詩人奧維德在《變形記》裡寫，色雷斯國王特雷烏斯最後變成一隻鳥：頭頂立著冠羽，長嘴往前伸得像一支長矛，看起來全副武裝。這隻鳥叫戴勝。",
+   "ref": "Ovid, Metamorphoses Book 6, end of the Tereus–Procne–Philomela episode: 'vertitur in volucrem, cui stant in vertice cristae, / prominet inmodicum pro longa cuspide rostrum; / nomen epops volucri, facies armata videtur' (text: The Latin Library, ovid.met6)",
+   "scout": {
+    "temper": "神經質，好面子",
+    "likes": "大晴天的午後到黃昏",
+    "potential": 3,
+    "report": "一點風吹草動，冠羽就整片張開；張開的那一下最好看，也是牠最想溜的時候。飛起來一頓一頓，像隻大蝴蝶，路線很難預判。天一陰牠就不出門。"
+   },
+   "trace": {
+    "kind": "冠羽",
+    "text": "露台石縫裡卡著一根橘色長羽，末端一截黑，像從王冠上折下來的一齒"
+   },
+   "tempers": [
+    "一驚就張冠",
+    "飛得一頓一頓",
+    "愛曬冠羽"
+   ],
+   "length_cm": 28,
+   "skill": "sense",
+   "perch": "博物桌",
+   "rainHide": true,
+   "wander": "kupferstich",
+   "since": "launch"
+  },
+  {
+   "id": "wachtel",
+   "zh": "田園鵪鶉",
+   "family": "avis",
+   "rarity": "common",
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "dawn",
+     "dusk"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   },
+   "music": [
+    "beethoven"
+   ],
+   "de": "Die Wiesenwachtel",
+   "latin": "Coturnix trisyllaba",
+   "look": "圓胖、幾乎沒有尾巴，土褐底上滿是淺色縱紋，頭頂中央一道奶油色細線；走路壓低身子，像一顆會走的小土丘。喉下一塊深色斑，叫的時候跟著抖。",
+   "source": "一首德國老詩〈鵪鶉的叫聲〉，把牠那三聲叫一段一段聽成「敬畏神」「讚美神」「感謝神」「信靠神」。貝多芬和舒伯特都替這首詩譜過歌；後來貝多芬寫《田園交響曲》，又讓雙簧管學了一次鵪鶉。",
+   "ref": "S. F. Sauter, 'Der Wachtelschlag' (publ. 1799; calls 'Fürchte Gott', 'Liebe Gott', 'Lobe Gott', 'Danke Gott', 'Bitte Gott', 'Traue Gott'); Beethoven WoO 129 (1803); Schubert D 742 (1822); LiederNet TextId=14336; Beethoven Symphony No. 6, 2nd movement coda (Wachtel = oboe)",
+   "scout": {
+    "temper": "低調，守規矩",
+    "likes": "清晨和黃昏，露水未乾的草地",
+    "potential": 2,
+    "report": "寧可用走的也不飛，一聽到聲音就整隻壓進草裡，只剩那三聲叫還在響。叫聲一輩子不改，很好認，循聲去找卻總撲空。正中午別去翻草，那時牠一聲都不出。"
+   },
+   "trace": {
+    "kind": "沙窩",
+    "text": "草地邊一個碗口大的淺沙窩，邊上落著兩三根帶縱紋的小羽"
+   },
+   "tempers": [
+    "叫聲只有三拍",
+    "寧走不飛",
+    "整隻壓進草裡"
+   ],
+   "length_cm": 17,
+   "skill": "soothe",
+   "perch": "地面",
+   "rainHide": true,
+   "wander": "bibliothek",
+   "since": "launch"
+  },
+  {
+   "id": "waldkauz",
+   "zh": "鐘樓灰林鴞",
+   "family": "avis",
+   "rarity": "uncommon",
+   "where": {
+    "habitat": [
+     "terrace",
+     "eaves"
+    ],
+    "slot": [
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "fog"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "drawnBy": [
+    "mondspinner1"
+   ],
+   "de": "Der Glockenturmkauz",
+   "latin": "Strix campanaria",
+   "look": "圓頭、沒有耳羽，臉盤是一圈圈灰褐的同心紋，中間一對深黑的大眼；全身樹皮色帶細縱紋，蹲著時像一截長了眼睛的木頭。翅尖一點銅綠，像在鐘樓裡蹭到的。",
+   "source": "英文把貓頭鷹的叫聲寫成「吐威吐呼」，可是那通常不是一隻鳥叫的。那是一對灰林鴞在對唱：母鳥尖聲叫「克威克」，公鳥用一長串「呼——」回牠。",
+   "ref": "BTO BirdFacts 'Tawny Owl' (female 'kee-wick' contact call, male hoots; pairs duet); Woodland Trust blog 'Owl calls' (2017); Walkhighlands 'Tawny twits and tawny twoos'",
+   "scout": {
+    "temper": "沉穩，有耐心",
+    "likes": "起霧的夜，鐘剛敲過以後",
+    "potential": 3.5,
+    "report": "夜裡的眼睛和耳朵都是全隊頂尖，鐘樓下飛過一隻蛾，牠連是哪一種都分得出來。盯上目標前一動不動，出手時一點聲音都沒有。白天別找牠，牠睡得比誰都沉。"
+   },
+   "trace": {
+    "kind": "食繭",
+    "text": "鐘樓台階上一顆灰色的小食繭，裡頭裹著蛾翅的碎鱗，一碰就散出銀粉"
+   },
+   "tempers": [
+    "鐘響才睜眼",
+    "一動不動",
+    "飛時無聲"
+   ],
+   "length_cm": 39,
+   "skill": "sense",
+   "perch": "銅架",
+   "rainHide": true,
+   "wander": "vorzimmer",
+   "since": "launch"
+  },
+  {
+   "id": "kolibri",
+   "zh": "糖霜蜂鳥",
+   "family": "avis",
+   "rarity": "uncommon",
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "day"
+    ],
+    "weather": [
+     "clear"
+    ],
+    "season": [
+     "spring",
+     "summer"
+    ]
+   },
+   "drawnBy": [
+    "sonnenblume"
+   ],
+   "de": "Der Puderzuckerkolibri",
+   "latin": "Trochilus saccharatus",
+   "look": "拇指大的身子，針一樣的長嘴；淡綠的羽毛上像撒了一層細白糖粉，光一照就閃。停在空中時翅膀快到只剩一團霧，尾巴一張一合。",
+   "source": "2004 年，德國的古生物學家發表了幾具只有 4 公分長的鳥骨化石，出土於德國南部的黏土坑，有三千多萬年了。從長嘴和肩膀的骨頭看，那是會停在空中振翅的蜂鳥；在那之前，這類蜂鳥的化石只在美洲找到過，今天的蜂鳥也只住在美洲。",
+   "ref": "G. Mayr (2004), 'Old World fossil record of modern-type hummingbirds', Science 304; Wikipedia 'Eurotrochilus' (E. inexpectatus, clay pit at Wiesloch-Frauenweiler, early Oligocene, about 30–32 million years); Science News 'Ancient Buzzing: German site yields early hummingbird fossils'",
+   "scout": {
+    "temper": "急性子，嘴甜",
+    "likes": "晴朗的白天，向日葵開滿的時候",
+    "potential": 3,
+    "report": "速度全隊第一，前進、後退、原地停都做得到，一朵花停不到兩秒就換下一朵。跟著向日葵來，也跟著向日葵走，花謝了就不見。體力撐不久，太陽一斜就找地方縮起來，傍晚以後別排牠。"
+   },
+   "trace": {
+    "kind": "糖粉",
+    "text": "向日葵花盤上沾著一點閃亮的白粉，湊近聞有一點甜"
+   },
+   "tempers": [
+    "停在半空吃",
+    "一朵花兩秒",
+    "太陽斜就睡"
+   ],
+   "length_cm": 8,
+   "skill": "nectar",
+   "perch": "花盆",
+   "rainHide": true,
+   "wander": "garten",
+   "since": "launch"
+  },
+  {
+   "id": "elster",
+   "zh": "銀匙喜鵲",
+   "family": "avis",
+   "rarity": "common",
+   "where": {
+    "habitat": [
+     "eaves",
+     "terrace"
+    ],
+    "slot": [
+     "dawn",
+     "day",
+     "dusk"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "music": [
+    "rossini"
+   ],
+   "de": "Die Silberlöffelelster",
+   "latin": "Pica furax",
+   "look": "黑白分明的大鳥，黑羽在光下泛藍綠的金屬光，尾巴長得幾乎跟身體一樣；嘴邊常叼著一根小銀匙，匙柄刻著細花紋。",
+   "source": "羅西尼的歌劇《鵲賊》1817 年在米蘭首演：女僕妮內塔被控偷了一支銀湯匙，差點上刑台，最後才在喜鵲窩裡找到失物。可是 2014 年英國艾希特大學的實驗發現，喜鵲其實不愛亮晶晶的東西，看到了反而有點怕。",
+   "ref": "Rossini, La gazza ladra (Teatro alla Scala, 31 May 1817), Wikipedia 'La gazza ladra'; Shephard, Lea & Hempel de Ibarra (2014), ''The thieving magpie'? No evidence for attraction to shiny objects', Animal Cognition; University of Exeter news, August 2014",
+   "scout": {
+    "temper": "精明，好奇又多疑",
+    "likes": "晴天的早晨，屋頂剛曬暖",
+    "potential": 2,
+    "report": "腦袋是這一族最靈光的，看一眼就記得哪個窗台放了什麼。名聲比本人糟：都說牠愛偷亮東西，可是真把銀器擺在牠面前，牠多半繞著走。一年四季都在，唯獨下雨天找不到牠。"
+   },
+   "trace": {
+    "kind": "藏物",
+    "text": "屋簷排水口塞著一枚瓶蓋和兩顆小石子，排得整整齊齊"
+   },
+   "tempers": [
+    "什麼都要看一眼",
+    "愛藏東西",
+    "見亮先繞路"
+   ],
+   "length_cm": 45,
+   "skill": "shard",
+   "perch": "博物桌",
+   "rainHide": true,
+   "wander": "muenzkabinett",
+   "since": "launch"
+  },
+  {
+   "id": "schwalbe",
+   "zh": "梅雨燕",
+   "family": "avis",
+   "rarity": "common",
+   "where": {
+    "habitat": [
+     "eaves"
+    ],
+    "slot": [
+     "day",
+     "dusk"
+    ],
+    "weather": [
+     "cloudy",
+     "rain"
+    ],
+    "season": [
+     "spring",
+     "summer"
+    ]
+   },
+   "music": [
+    "bizet"
+   ],
+   "migrant": true,
+   "de": "Die Regenschwalbe",
+   "latin": "Hirundo praesaga",
+   "look": "深藍發亮的背，額頭和喉嚨栗紅，肚子米白；尾巴分成兩根細長的叉，飛的時候剪來剪去。翅膀窄長，貼地掠過時幾乎擦到水窪。",
+   "source": "以前歐洲人以為燕子冬天不是飛走，而是沉到湖底睡覺。1555 年，瑞典的大主教奧勞斯・馬格努斯在書裡寫，漁夫冬天鑿冰撒網，有時會網起一團一團凍僵的燕子。",
+   "ref": "Olaus Magnus, Historia de gentibus septentrionalibus (Rome, 1555), on swallows wintering under water; secondary accounts: Irish Times 'Birds' strategy for surviving winter weather', grind.no 'Purkebolsvatnet'; Wikipedia 'Olaus Magnus' (Archbishop of Uppsala from 1544, in exile)",
+   "scout": {
+    "temper": "敏感，閒不下來",
+    "likes": "要下雨前的悶熱傍晚",
+    "potential": 2,
+    "report": "天一悶就壓低飛，貼著地面一圈一圈繞，比氣象預報還早告訴你要下雨。在簷下快得看不清，可是牠固定繞同一條路線，等上一兩圈就抓得到節奏。秋天一到就走，冬天的屋簷只剩一個空泥巢。"
+   },
+   "trace": {
+    "kind": "泥點",
+    "text": "屋簷下一排新黏上去的泥點，還濕著，混著一兩根草莖"
+   },
+   "tempers": [
+    "天悶就低飛",
+    "認得舊巢",
+    "雨前最忙"
+   ],
+   "length_cm": 18,
+   "skill": "reveal",
+   "perch": "穹頂",
+   "rainHide": false,
+   "wander": "kartenzimmer",
+   "since": "launch"
+  },
+  {
+   "id": "schwan",
+   "zh": "天鵝湖月鵝",
+   "family": "avis",
+   "rarity": "legendary",
+   "window": "fullMoon",
+   "music": [
+    "tchaikovsky"
+   ],
+   "de": "Der Mondschwan",
+   "latin": "Cygnus lunaris",
+   "look": "通體雪白的大天鵝，頸子彎成長長的 S；羽毛在月光下透出一層淡銀，像從裡面亮起來。嘴是淡金色，眼前一道細黑紋拉到嘴基。",
+   "source": "柴可夫斯基的芭蕾《天鵝湖》，1964 年在維也納國家歌劇院換上新版，由俄國舞者紐瑞耶夫重編。他自己跳王子，英國的瑪歌・芳婷跳天鵝公主。首演那晚觀眾不肯走，兩人謝幕謝了 89 次。",
+   "ref": "PBS Great Performances 'The Magic of Nureyev' (Nureyev's Swan Lake, Vienna State Opera, 15 Oct 1964, Nureyev as the Prince opposite Fonteyn; 89 curtain calls); EBSCO Research Starter on Nureyev and Fonteyn; C Major 'Magic Moments of Music – Rudolf Nureyev's Swan Lake'",
+   "scout": {
+    "temper": "高貴，難以親近",
+    "likes": "滿月的夜，露台上沒有風",
+    "potential": 5,
+    "report": "一年只露幾次臉，而且只挑滿月。牠一落在露台上，四周的生靈全都屏住氣，連要逃的也忘了逃。初見幾乎留不住，牠倒也不急著走，像是要等你看清楚。月亮一缺，就得等下一個滿月。"
+   },
+   "trace": {
+    "kind": "月羽",
+    "text": "一根比手掌還長的白羽，羽軸淡金，關了燈還透著一層銀光"
+   },
+   "tempers": [
+    "只在滿月現身",
+    "不疾不徐",
+    "看人一眼才走"
+   ],
+   "length_cm": 150,
+   "skill": "linger",
+   "perch": "水池",
+   "rainHide": false,
+   "wander": "musikzimmer",
+   "chance": 0.35,
+   "since": "launch"
+  },
+  {
+   "id": "feuervogel",
+   "zh": "火鳥",
+   "family": "avis",
+   "rarity": "legendary",
+   "window": "summerStorm",
+   "music": [
+    "stravinsky"
+   ],
+   "de": "Der Feuervogel",
+   "latin": "Pyrornis tempestatis",
+   "look": "孔雀般的長尾，一身由橘紅漸成金黃的羽毛，羽緣一直微微發光，像沒熄的炭；頭上三根細長冠羽，飛過時身後拖著一串火星。展翅幾乎跟天鵝一樣寬。",
+   "source": "俄國作曲家史特拉汶斯基的芭蕾《火鳥》，1910 年在巴黎首演，故事取自俄國民間傳說。王子伊凡夜裡在魔法花園抓住火鳥，又放了牠，牠留給他一根羽毛；後來王子落進魔王手裡，一揮那根羽毛，火鳥就來救他。",
+   "ref": "Stravinsky, The Firebird / L'Oiseau de feu (Ballets Russes, Paris Opéra, 25 June 1910), Wikipedia 'The Firebird'; Britannica 'The Firebird'; Berliner Philharmoniker programme note by Kerstin Schüssler-Bach",
+   "scout": {
+    "temper": "驕傲，來去如電",
+    "likes": "盛夏雷雨夜，閃電剛劈過的時候",
+    "potential": 5,
+    "report": "這隻不是等得到的，是撞見的：雷雨夜一道光從頭頂掠過，看清楚時牠已經在另一頭。初見幾乎不可能留住，可是牠掙開時總會掉下點什麼，像是故意留的。夏天一過、雷雨停了，就得等明年。"
+   },
+   "trace": {
+    "kind": "火羽",
+    "text": "一根橘紅漸成金黃的尾羽，握在手裡微微發燙，夜裡會自己亮"
+   },
+   "tempers": [
+    "跟著雷聲來",
+    "一閃就過",
+    "熱得不讓碰"
+   ],
+   "length_cm": 90,
+   "skill": "trail",
+   "perch": "棕櫚",
+   "rainHide": false,
+   "wander": "kupferstich",
+   "chance": 0.15,
+   "since": "launch"
+  },
+  {
+   "id": "mondspinner1",
+   "zh": "星塵幼蠶",
+   "family": "lumina",
+   "rarity": "common",
+   "line": "mondspinner",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "day",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "rain"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   },
+   "egg": 1,
+   "de": "Die Sternstaubraupe",
+   "latin": "Lunifila pulverulenta",
+   "look": "一條肉肉的淡灰色幼蟲，身體一節一節，背上撒滿銀白的細點，像剛從夜空爬下來；尾端翹著一根小肉角。這一階沒有翅膀，也還不會吐絲，剪影就是一條帶亮點的胖蟲。",
+   "source": "東羅馬史家普羅科匹厄斯記下一件事：查士丁尼皇帝在位時，幾個修士替他從東方帶回了蠶卵。卵埋在糞堆裡保溫，孵出來的蠶拿桑葉養大，羅馬帝國從此有了自己的絲。",
+   "ref": "Procopius, History of the Wars, Book VIII (= Gothic War IV), ch. 17: monks bring silkworm eggs to Justinian, eggs kept warm under dung, worms fed on mulberry leaves — Fordham Internet Medieval Sourcebook, sourcebooks.web.fordham.edu/source/550byzsilk.asp",
+   "scout": {
+    "temper": "埋頭吃，不太理人",
+    "likes": "暖和的黃昏，棕櫚剛抽新葉",
+    "potential": 2,
+    "report": "這隻的工作只有一件：吃。牠從葉緣啃起，啃出一排整齊的缺口才換下一片，身上的星點到黃昏最亮。別指望牠跑給你看，牠連轉個身都嫌麻煩。"
+   },
+   "trace": {
+    "kind": "啃痕",
+    "text": "棕櫚葉緣一排小小的半月形缺口，缺口邊沾著一點銀粉"
+   },
+   "tempers": [
+    "只吃新葉",
+    "一碰就縮頭",
+    "吃飽才睡"
+   ],
+   "length_cm": 5,
+   "skill": "soothe",
+   "perch": "棕櫚",
+   "rainHide": true,
+   "wander": "kartenzimmer",
+   "evolve": {
+    "to": "mondspinner2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "mondspinner2",
+   "zh": "金絲沉繭",
+   "family": "lumina",
+   "rarity": "uncommon",
+   "line": "mondspinner",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "dawn",
+     "day",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "fog",
+     "rain",
+     "storm"
+    ],
+    "season": [
+     "summer",
+     "autumn"
+    ]
+   },
+   "de": "Der Schlummernde Goldkokon",
+   "latin": "Lunifila sopita",
+   "look": "一顆橄欖大小的金色繭，靠一根細絲吊在梁下，絲一圈圈纏得很密，透光看得到裡面一團暗影。沒有腳也沒有頭，剪影就是一滴倒掛的金水珠，偶爾整顆抽動一下。",
+   "source": "1679 年，德國畫家梅里安在紐倫堡出了一本毛毛蟲的書，一共 50 張銅版畫。她把毛蟲畫在牠吃的那株植物上，旁邊是牠結的蛹和羽化後的蛾。那個年代，很多人還以為蟲是從爛泥裡自己長出來的。",
+   "ref": "Maria Sibylla Merian, Der Raupen wunderbare Verwandelung und sonderbare Blumennahrung, Teil 1 (Nürnberg 1679, 50 engraved plates) — University of Glasgow Archives & Special Collections, 'Birds, Bees and Blooms'; Duke University Libraries exhibit 'Heralding the Way to a New World' (Merian; spontaneous generation)",
+   "scout": {
+    "temper": "不動聲色，其實很醒",
+    "likes": "起霧的清晨，梁下沒有風",
+    "potential": 3,
+    "report": "整場都掛在梁下，不跑位也不搶球。你走近一步，牠就整顆抽一下；再走近，牠反而一動也不動了。裡面那一位什麼時候出來，牠自己一點也不急。"
+   },
+   "trace": {
+    "kind": "絲",
+    "text": "梁下垂著一根金線，風一吹就發亮，末端黏著半片蛻下來的皮"
+   },
+   "tempers": [
+    "半夜抽一下",
+    "愛掛高處",
+    "怕人敲梁"
+   ],
+   "length_cm": 6,
+   "skill": "linger",
+   "perch": "穹頂",
+   "rainHide": false,
+   "wander": "kupferstich",
+   "evolve": {
+    "to": "mondspinner3",
+    "drops": 5
+   },
+   "since": "launch"
+  },
+  {
+   "id": "mondspinner3",
+   "zh": "大教堂月神蛾",
+   "family": "lumina",
+   "rarity": "rare",
+   "line": "mondspinner",
+   "stage": 3,
+   "where": {
+    "habitat": [
+     "edge",
+     "terrace"
+    ],
+    "slot": [
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "summer",
+     "autumn"
+    ]
+   },
+   "de": "Der Kathedralmondspinner",
+   "latin": "Lunifila cathedralis",
+   "look": "淡綠色的大蛾，後翅拖著兩條長長的尾帶，飛起來像兩條緞帶跟在後面。四片翅膀各有一枚圓眼紋，眼紋裡一圈圈分成小格，像教堂的玫瑰窗；身體雪白毛茸，觸角是兩片小羽毛。",
+   "source": "1849 年，西班牙博物學家格拉埃爾斯發表了一種新的大蛾，把種名獻給當時的女王伊莎貝拉二世。牠就是西班牙月神蛾，住在西班牙和庇里牛斯山的高山松林，幼蟲吃松針。",
+   "ref": "Graells 1849, Saturnia isabelae, named for Queen Isabel II — Zobodat, Nota lepidopterologica 14: 131–143 (on the original spelling of Graellsia isabellae); MITECO species sheet 'Graellsia isabelae'; Wikipedia 'Graellsia isabellae' (Spain and Pyrenees; larvae on Pinus nigra and P. sylvestris)",
+   "scout": {
+    "temper": "有排場，只在夜裡出門",
+    "likes": "晴朗的夏夜，露台的燈剛熄",
+    "potential": 4.5,
+    "report": "全隊最有排場的一位，翅膀一張開，整個露台都安靜下來。牠飛得慢、轉彎大，看得出要往哪裡去，是少數讓人追得上的稀有種。下雨或起大霧的夜晚，牠不會出門。"
+   },
+   "trace": {
+    "kind": "粉",
+    "text": "露台欄杆上一抹淡綠的粉，旁邊一道細長的掃痕，像尾帶拖過"
+   },
+   "tempers": [
+    "只認一盞燈",
+    "飛得像散步",
+    "不吃不喝"
+   ],
+   "length_cm": 11,
+   "skill": "sense",
+   "perch": "棕櫚",
+   "rainHide": true,
+   "wander": "galerie",
+   "forms": [
+    {
+     "key": "summer",
+     "zh": "夏翅",
+     "when": {
+      "season": [
+       "summer"
+      ]
+     },
+     "text": "翅膀淡綠到快要透光，眼紋外圈帶粉紫，尾帶最長"
+    },
+    {
+     "key": "autumn",
+     "zh": "秋翅",
+     "when": {
+      "season": [
+       "autumn"
+      ]
+     },
+     "text": "綠裡泛出麥黃，翅緣和尾帶轉成鏽紅，眼紋顏色變深"
+    }
+   ],
+   "since": "launch"
+  },
+  {
+   "id": "gluehwurm1",
+   "zh": "微光螢幼",
+   "family": "lumina",
+   "rarity": "common",
+   "line": "gluehwurm",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "edge",
+     "eaves"
+    ],
+    "slot": [
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "cloudy",
+     "rain",
+     "fog"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "egg": 1,
+   "de": "Die Glimmlarve",
+   "latin": "Laternilux humicola",
+   "look": "扁長的黑褐色幼蟲，背上一片片小甲板疊起來，每片的兩角各一點淡黃；尾端兩顆綠白色的小光點，一明一暗。貼地爬，沒有翅膀，小小的頭常縮在第一片甲板底下。",
+   "source": "歐洲螢火蟲的幼蟲吃蝸牛。牠循著蝸牛爬過的黏液找過去，爬上殼，咬一口把消化液注進去。蝸牛很快就不能動，接著被牠慢慢吸乾。",
+   "ref": "Krämer, Hölker & Predel 2024, 'How to Overcome a Snail? Identification of Putative Neurotoxins of Snail-Feeding Firefly Larvae (Coleoptera: Lampyridae, Lampyris noctiluca)', Toxins 16(6): 272; Wikipedia 'Lampyris noctiluca'",
+   "scout": {
+    "temper": "膽小，吃起東西卻很兇",
+    "likes": "雨剛停的黃昏，地面還濕",
+    "potential": 2,
+    "report": "雨一停，牠就從落葉底下出來，貼著地面一路找蝸牛。尾巴的光一受驚就關掉，所以你常常只看到一閃。乾燥的晴夜不必等，牠那天不出門。"
+   },
+   "trace": {
+    "kind": "空殼",
+    "text": "濕地上一個被吸空的小蝸牛殼，殼口還留著一圈發亮的黏液"
+   },
+   "tempers": [
+    "雨後才出門",
+    "一碰就熄燈",
+    "追著黏液走"
+   ],
+   "length_cm": 2,
+   "skill": "reveal",
+   "perch": "蕨叢",
+   "rainHide": false,
+   "wander": "garten",
+   "evolve": {
+    "to": "gluehwurm2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "gluehwurm2",
+   "zh": "提燈螢",
+   "family": "lumina",
+   "rarity": "uncommon",
+   "line": "gluehwurm",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer"
+    ]
+   },
+   "music": [
+    "chopin"
+   ],
+   "de": "Der Laternenkäfer",
+   "latin": "Laternilux formosana",
+   "look": "小小的黑色螢火蟲，前胸一塊橘紅，翅鞘黑得發亮；腹部最後兩節是黃綠色的燈，一亮整截尾巴都透光。比幼蟲細瘦，有翅會飛，幾乎總是幾十隻一起出現。",
+   "source": "每年四、五月，台灣低海拔山區的黑翅螢最多。台大 2010 年一篇論文記錄台灣中部四月的夜晚：雄螢大約六點四十分開始暖身，七點到九點半最熱鬧，九點四十分以後就慢慢歇下來。",
+   "ref": "吳加雄，《黑翅螢之生物學與保育研究》，國立臺灣大學，2010，指導楊平世；摘要：雄蟲閃光暖身期 18:40–19:01、活動期 19:02–21:39、休息期 21:40–23:39 — tdr.lib.ntu.edu.tw/handle/123456789/10339",
+   "scout": {
+    "temper": "合群，準時上工",
+    "likes": "四月無風的晴夜，天剛暗",
+    "potential": 3,
+    "report": "團隊型球員，單獨一隻沒什麼看頭，幾十隻一起亮才是牠的本事。上工時間抓得很準，天一暗先熱身，九點半過後就一隻隻歇下。下雨、起風或燈太亮的晚上，牠都不來。"
+   },
+   "trace": {
+    "kind": "光點",
+    "text": "天剛暗時，草叢上方浮著幾點黃綠，一閃就熄，數一數間隔都一樣長"
+   },
+   "tempers": [
+    "天黑才開工",
+    "成群才肯亮",
+    "怕路燈"
+   ],
+   "length_cm": 1,
+   "skill": "soothe",
+   "perch": "棕櫚",
+   "rainHide": true,
+   "wander": "musikzimmer",
+   "evolve": {
+    "to": "gluehwurm3",
+    "drops": 5
+   },
+   "since": "launch"
+  },
+  {
+   "id": "gluehwurm3",
+   "zh": "聖燭螢后",
+   "family": "lumina",
+   "rarity": "rare",
+   "line": "gluehwurm",
+   "stage": 3,
+   "where": {
+    "habitat": [
+     "edge",
+     "terrace"
+    ],
+    "slot": [
+     "night"
+    ],
+    "weather": [
+     "clear"
+    ],
+    "season": [
+     "spring"
+    ]
+   },
+   "de": "Die Leuchterkönigin",
+   "latin": "Laternilux candelaria",
+   "look": "胖長的身體沒有翅膀，乍看像放大的幼蟲，可是後半截腹部整段發出金白色的光，亮到照得清楚旁邊的葉脈。牠站在草莖頂端，把發光的尾巴往上翹，整隻像一根點著的蠟燭。",
+   "source": "歐洲最常見的那種螢火蟲，雌蟲沒有翅膀，飛不起來。夏天夜裡，牠爬上草莖，把尾巴翹起來發光，等天上飛過的雄蟲看見。一找到伴，牠就把燈熄了。",
+   "ref": "Wikipedia 'Lampyris noctiluca' (females larviform and wingless; climb a plant stalk and glow about two hours a night; stop glowing once mated; glowing season June–August); Natural History Museum (London), 'The glimmering world of glow-worms'",
+   "scout": {
+    "temper": "端莊，不動如山",
+    "likes": "春天無風的晴夜",
+    "potential": 4.5,
+    "report": "牠不跑，整晚站在同一根草莖頂端，光從頭亮到尾。整個春天只要是晴夜都可能碰上，颳風下雨牠就不爬上去。燈一熄，那一晚就不必再找了。"
+   },
+   "trace": {
+    "kind": "餘光",
+    "text": "草莖頂端一圈淡金色的光暈，人走近了才慢慢暗下去"
+   },
+   "tempers": [
+    "只站最高處",
+    "整夜不換位",
+    "熄燈就回家"
+   ],
+   "length_cm": 4,
+   "skill": "trail",
+   "perch": "銅架",
+   "rainHide": true,
+   "wander": "bibliothek",
+   "since": "launch"
+  },
+  {
+   "id": "skarabaeus1",
+   "zh": "糞金龜幼",
+   "family": "lumina",
+   "rarity": "common",
+   "line": "skarabaeus",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "day"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "fog",
+     "rain",
+     "storm"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   },
+   "de": "Die Pillendreherlarve",
+   "latin": "Solicantharus pusillus",
+   "look": "白胖、彎成 C 字的幼蟲，頭是褐色硬殼，三對小腳擠在胸前；背上沾著土，前腳抱著一顆比自己小一點的泥球往前頂。沒有甲殼也沒有光澤，跟後兩階的金屬亮甲完全不像。",
+   "source": "法國昆蟲學家法布爾挖過上百個聖甲蟲的窩，發現母蟲做的不是圓球，是一顆梨子形的糞團。卵放在梨子細的那一頭，幼蟲孵出來就往裡面吃，在梨子裡長大、變成甲蟲。",
+   "ref": "J.-H. Fabre, Souvenirs entomologiques, Série V (1897), ch. 'La poire'; English: The Sacred Beetle and Others, trans. A. Teixeira de Mattos, ch. IV 'The Sacred Beetle: The Pear' and following — Project Gutenberg #66743",
+   "scout": {
+    "temper": "認真，有點死腦筋",
+    "likes": "晴天的上午，地面剛曬暖",
+    "potential": 1.5,
+    "report": "力氣跟體型不成比例，一顆泥球可以頂著走一整個上午。方向感差，撞到石頭就退一步再撞一次。颳風下雨都照樣出門，可是太陽一下山，就找不到牠了。"
+   },
+   "trace": {
+    "kind": "滾痕",
+    "text": "沙地上一道歪歪扭扭的細溝，溝的盡頭停著一顆比豌豆還小的泥球"
+   },
+   "tempers": [
+    "球不離身",
+    "撞了再撞",
+    "愛鑽土"
+   ],
+   "length_cm": 3,
+   "skill": "shard",
+   "perch": "地面",
+   "rainHide": true,
+   "wander": "garten",
+   "evolve": {
+    "to": "skarabaeus2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "skarabaeus2",
+   "zh": "黃金聖甲蟲",
+   "family": "lumina",
+   "rarity": "uncommon",
+   "line": "skarabaeus",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "edge",
+     "terrace"
+    ],
+    "slot": [
+     "day"
+    ],
+    "weather": [
+     "clear"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   },
+   "de": "Der Goldene Pillendreher",
+   "latin": "Solicantharus aureus",
+   "look": "圓背的甲蟲，全身是帶綠光的金色，像擦亮的黃銅；前腳扁寬、外緣一排鋸齒，頭前一片扇形的鏟。牠頭朝下倒著走，用後腳推一顆金色的球。",
+   "source": "推糞球的甲蟲會不時停下來，爬到球頂上原地轉一圈，再下來接著推。2012 年，瑞典和南非的研究者在南非做了實驗，認為這一轉是在對方向，好讓牠推著球走直線，盡快離開糞堆旁搶成一團的同類。",
+   "ref": "Baird, Byrne, Smolka, Warrant & Dacke 2012, 'The Dung Beetle Dance: An Orientation Behaviour?', PLoS ONE 7(1): e30211, doi:10.1371/journal.pone.0030211 (Scarabaeus nigroaeneus, North-West Province, South Africa)",
+   "scout": {
+    "temper": "專注，不跟人搶",
+    "likes": "大太陽的中午，地面發燙",
+    "potential": 3,
+    "report": "牠是直線型的跑者，方向一定好，誰擋路都繞過去再回到原線上。中途會停下來爬上球頂轉一圈，那幾秒是最好靠近的時候。陰天看不清天色，牠常常推到一半就放棄。"
+   },
+   "trace": {
+    "kind": "腳印",
+    "text": "沙地上一道筆直的淺溝，每隔一段就有一小圈原地轉過的腳印"
+   },
+   "tempers": [
+    "只走直線",
+    "愛爬上球頂",
+    "看天才動身"
+   ],
+   "length_cm": 3,
+   "skill": "shard",
+   "perch": "地面",
+   "rainHide": true,
+   "wander": "muenzkabinett",
+   "evolve": {
+    "to": "skarabaeus3",
+    "drops": 5
+   },
+   "since": "launch"
+  },
+  {
+   "id": "skarabaeus3",
+   "zh": "太陽聖甲蟲",
+   "family": "lumina",
+   "rarity": "rare",
+   "line": "skarabaeus",
+   "stage": 3,
+   "where": {
+    "habitat": [
+     "terrace"
+    ],
+    "slot": [
+     "day"
+    ],
+    "weather": [
+     "clear"
+    ],
+    "season": [
+     "summer"
+    ]
+   },
+   "de": "Der Sonnenskarabäus",
+   "latin": "Solicantharus matutinus",
+   "look": "大型甲蟲，深青銅色的殼上有放射狀的金紋，前腳高高舉著一枚發光的圓盤，幾乎跟身體一樣大。頭前的鏟片長成六齒的冠，逆光看像一圈光芒。",
+   "source": "古埃及人把早晨的太陽神叫凱布利，畫成一隻聖甲蟲。他們看甲蟲推著糞球滾過地面，就想像凱布利每天也這樣推著太陽過天空。他們還以為小甲蟲是從球裡憑空生出來的，就像太陽每天早上重新誕生一次。",
+   "ref": "Wikipedia 'Khepri' (god of the morning sun; the scarab pushing the sun as the beetle pushes a dung ball; young beetles thought to emerge from the ball, created from nothing)",
+   "scout": {
+    "temper": "莊重，不輕易露面",
+    "likes": "夏天正午，萬里無雲",
+    "potential": 4.5,
+    "report": "整個夏天，牠只挑最好的幾個晴天上場。牠出場時，你會先看到地上那團光，然後才看到牠。天上一有雲，牠就收工回去了。"
+   },
+   "trace": {
+    "kind": "熱印",
+    "text": "露台石板上一枚圓圓的熱印，摸起來還溫溫的，旁邊六點小爪痕"
+   },
+   "tempers": [
+    "只認大晴天",
+    "推得比誰都慢",
+    "正午才抬頭"
+   ],
+   "length_cm": 6,
+   "skill": "trail",
+   "perch": "穹頂",
+   "rainHide": true,
+   "wander": "vorzimmer",
+   "since": "launch"
+  },
+  {
+   "id": "hirschkaefer1",
+   "zh": "朽木幼蠐",
+   "family": "lumina",
+   "rarity": "common",
+   "line": "hirschkaefer",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "day",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "cloudy",
+     "rain"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "egg": 1,
+   "de": "Der Moderholzengerling",
+   "latin": "Cervilucanus lignivorus",
+   "look": "又白又胖的大幼蟲，身體彎成 C 字，半透明的皮底下看得到一節一節；頭是橘褐色的硬殼，大顎短而黑。比糞金龜幼大上好幾倍，身上總沾著潮濕的木屑。",
+   "source": "歐洲鍬形蟲的幼蟲住在地下的朽木裡，一吃就是好幾年。等牠終於變成甲蟲鑽出地面，通常只再活幾個星期。",
+   "ref": "Natural History Museum (London), 'Stag beetles' (larvae spend several years feeding on decaying wood; adults survive only a few weeks above ground)",
+   "scout": {
+    "temper": "慢，非常耐得住",
+    "likes": "陰雨天，木頭吸飽了水",
+    "potential": 2.5,
+    "report": "你三天沒去看牠，回來牠還在同一塊木頭裡。動作慢，啃起朽木卻從不停嘴。天氣一乾，牠就往木頭深處鑽，那幾天別想挖到牠。"
+   },
+   "trace": {
+    "kind": "木屑",
+    "text": "爛樹樁底下一小堆潮濕的褐色木屑，捏起來像咖啡渣"
+   },
+   "tempers": [
+    "一住好幾年",
+    "嫌光太亮",
+    "啃木不停嘴"
+   ],
+   "length_cm": 10,
+   "skill": "soothe",
+   "perch": "花盆",
+   "rainHide": false,
+   "wander": "bibliothek",
+   "evolve": {
+    "to": "hirschkaefer2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "hirschkaefer2",
+   "zh": "鍬形甲蟲",
+   "family": "lumina",
+   "rarity": "uncommon",
+   "line": "hirschkaefer",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "summer"
+    ]
+   },
+   "de": "Der Geweihkäfer",
+   "latin": "Cervilucanus bellator",
+   "look": "紅褐色的大甲蟲，頭前一對大顎又長又彎，分岔帶齒，像一副鹿角，長度快跟身體一樣。翅鞘是深栗色、有光澤；站著時頭抬高，大顎張開。",
+   "source": "雄鍬形蟲那對像鹿角的大顎，是拿來跟別的雄蟲角力、搶雌蟲用的。英國自然史博物館說，雌蟲的顎小得多，力氣反而比較大，真的會咬人。",
+   "ref": "Natural History Museum (London), 'Stag beetles' (males use antler-like jaws to battle each other for females; females' jaws are a bit stronger and capable of biting)",
+   "scout": {
+    "temper": "好鬥，只對同類",
+    "likes": "悶熱的夏天黃昏",
+    "potential": 3.5,
+    "report": "一對大顎看起來嚇人，其實是留給同類的，對人倒是客氣。黃昏起飛，飛得笨重，常一頭撞上燈罩。只要碰上另一隻雄的，牠就什麼都不管了。"
+   },
+   "trace": {
+    "kind": "夾痕",
+    "text": "樹幹上兩道對稱的淺刻痕，間距剛好一根手指寬"
+   },
+   "tempers": [
+    "見同類就夾",
+    "愛撞燈罩",
+    "頭抬得高高"
+   ],
+   "length_cm": 7,
+   "skill": "linger",
+   "perch": "棕櫚",
+   "rainHide": true,
+   "wander": "spielzimmer",
+   "evolve": {
+    "to": "hirschkaefer3",
+    "drops": 5
+   },
+   "since": "launch"
+  },
+  {
+   "id": "hirschkaefer3",
+   "zh": "宮廷鍬形將軍",
+   "family": "lumina",
+   "rarity": "rare",
+   "line": "hirschkaefer",
+   "stage": 3,
+   "where": {
+    "habitat": [
+     "edge",
+     "terrace"
+    ],
+    "slot": [
+     "dusk"
+    ],
+    "weather": [
+     "clear"
+    ],
+    "season": [
+     "summer"
+    ]
+   },
+   "de": "Der Höfische Hirschkäfergeneral",
+   "latin": "Cervilucanus dureri",
+   "look": "比二階大上一圈，殼的邊緣像鍍金的鎧甲，大顎長而彎，內側一排金齒。牠總是斜斜站著，頭和大顎高高舉起，身下拖著一道清楚的影子。",
+   "source": "1505 年，德國畫家杜勒用水彩畫了一隻鍬形蟲，大顎抬起，身體下面落著一道影子。那時候把一隻甲蟲單獨畫成一幅畫，幾乎沒有先例。",
+   "ref": "Albrecht Dürer, Stag Beetle, 1505, watercolor and gouache, 14.1 × 11.4 cm, J. Paul Getty Museum, Los Angeles, 83.GC.214; Getty Education sheet 'durer_beetle.pdf' (shadow cast by the body) and 'Explore Stag Beetle' (a beetle as sole subject unprecedented in 1505)",
+   "scout": {
+    "temper": "威嚴，愛擺姿勢",
+    "likes": "盛夏的黃昏，最後一道斜陽",
+    "potential": 4.5,
+    "report": "牠一上場就站定，不先出手，等你自己靠過去。黃昏那段最好看，斜陽把牠的影子拉得很長。天一黑牠就退場，夜裡別白跑。"
+   },
+   "trace": {
+    "kind": "墨影",
+    "text": "石階上一道斜斜的深色影子，太陽移走了還留在那裡，像墨水畫上去的"
+   },
+   "tempers": [
+    "站定不先動",
+    "斜陽才出門",
+    "愛讓人畫"
+   ],
+   "length_cm": 10,
+   "skill": "trail",
+   "perch": "銅架",
+   "rainHide": true,
+   "wander": "kupferstich",
+   "since": "launch"
+  },
+  {
+   "id": "libelle1",
+   "zh": "水蠆",
+   "family": "lumina",
+   "rarity": "common",
+   "line": "libelle",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "edge",
+     "eaves"
+    ],
+    "slot": [
+     "day"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "rain"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   },
+   "de": "Die Teichgrundlarve",
+   "latin": "Vitrilibella stagnicola",
+   "look": "灰綠色、扁扁胖胖的水中幼蟲，六隻腳短而有力，大眼睛長在頭兩側；臉下摺著一副可以彈出去的長下唇。背上兩小片翅芽，看得出將來會長成蜻蜓。",
+   "source": "蜻蜓的幼蟲住在水底，下唇變成一副會伸縮的夾子，平常摺在臉下面。小魚或蝌蚪一游近，牠一瞬間把下唇彈出去夾住。牠用直腸裡的鰓呼吸，受驚時把水用力往後一擠，就像噴射一樣衝出去。",
+   "ref": "Missouri Department of Conservation field guide 'Dragonfly Larvae'; Royal BC Museum, 'Watery World: Dragonfly Larvae' (hinged labium armed with pincers; rectal gills; escape by jet propulsion)",
+   "scout": {
+    "temper": "埋伏型，很能等",
+    "likes": "晴天上午，陽光照進池底",
+    "potential": 2,
+    "report": "牠趴在池底一動不動，你會以為那是一片爛葉子。出手卻比誰都快，你還沒看清楚，下唇已經縮回去了。受驚會噴水逃走，從正後方靠近最容易嚇跑牠。"
+   },
+   "trace": {
+    "kind": "泥渦",
+    "text": "池面忽然一小圈漣漪，底下的泥被攪起一縷，很快又沉下去"
+   },
+   "tempers": [
+    "趴著裝落葉",
+    "出手不打招呼",
+    "受驚就噴水"
+   ],
+   "length_cm": 4,
+   "skill": "shard",
+   "perch": "水池",
+   "rainHide": false,
+   "wander": "garten",
+   "evolve": {
+    "to": "libelle2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "libelle2",
+   "zh": "琉璃蜻蜓",
+   "family": "lumina",
+   "rarity": "uncommon",
+   "line": "libelle",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "edge",
+     "eaves"
+    ],
+    "slot": [
+     "day"
+    ],
+    "weather": [
+     "clear"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   },
+   "de": "Die Gläserne Libelle",
+   "latin": "Vitrilibella caerulea",
+   "look": "細長的蜻蜓，身體是琉璃藍，一節一節像串起來的玻璃珠；四片翅膀完全透明，翅脈是極細的銀線，陽光一照會反出彩光。停下來時翅膀平平攤開，大複眼佔掉半個頭。",
+   "source": "德文把蜻蜓叫 Libelle，水平儀裡那根小氣泡管也叫這個字。它來自拉丁文的「小天平」，大概是因為蜻蜓停在空中時，翅膀攤得又平又直。",
+   "ref": "Duden, 'Libelle' (Herkunft: lateinisch libella = kleine Waage, Wasserwaage); wissen.de / Wahrig, 'Libelle' (benannt nach dem Verweilen in der Luft mit waagerecht gespannten Flügeln)",
+   "scout": {
+    "temper": "敏感，看得很遠",
+    "likes": "晴天上午，風小、池面平",
+    "potential": 3.5,
+    "report": "視野是全隊最好的，你還沒走到池邊，牠已經看到你了。牠會一再回到同一根銅架，飛走也只是繞一圈。陰天起風的日子，守在池邊只是白等。"
+   },
+   "trace": {
+    "kind": "蛻殼",
+    "text": "池邊銅架上掛著一個空的褐色殼，背上裂開一道口，六隻腳還緊緊抓著"
+   },
+   "tempers": [
+    "只停同一處",
+    "翅膀攤得筆直",
+    "繞一圈就回來"
+   ],
+   "length_cm": 7,
+   "skill": "sense",
+   "perch": "銅架",
+   "rainHide": true,
+   "wander": "kartenzimmer",
+   "since": "launch"
+  },
+  {
+   "id": "totenkopf",
+   "zh": "鬼臉天蛾",
+   "family": "lumina",
+   "rarity": "uncommon",
+   "where": {
+    "habitat": [
+     "edge",
+     "terrace"
+    ],
+    "slot": [
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "summer",
+     "autumn"
+    ]
+   },
+   "drawnBy": [
+    "zucker1"
+   ],
+   "de": "Der Pfeifende Totenkopfschwärmer",
+   "latin": "Thanatosphinx stridens",
+   "look": "粗壯的大蛾，前翅暗褐帶斑，後翅黃底黑帶，腹部一節黃一節黑像蜂；胸背上一塊淡黃的骷髏紋，兩個黑點是眼窩。翅膀收起來是厚實的三角形，比本族其他蛾都厚重。",
+   "source": "鬼臉天蛾的學名取自希臘神話。屬名是冥界的阿刻戎河，種名是命運三女神裡剪斷生命之線的阿特羅波斯。牠會鑽進蜂巢偷蜜，受驚時還會吱吱叫，大部分的蛾都不出聲。",
+   "ref": "Wikipedia 'Acherontia atropos' (Acheron; Atropos; raids Apis mellifera colonies for honey; squeak produced from the pharynx); National Geographic 2015, nationalgeographic.com/animals/article/150811-insects-moths-science-animals-death-noises",
+   "scout": {
+    "temper": "膽大嘴饞",
+    "likes": "悶熱的夏夜，空氣裡有甜味",
+    "potential": 3,
+    "report": "桌上只要擺著一塊方糖，牠遲早會找上門。力氣大、飛得快，被抓住就吱吱叫，第一次聽到的人多半手一鬆。沒有甜味的晚上，牠連窗邊都不靠近。"
+   },
+   "trace": {
+    "kind": "蜜漬",
+    "text": "蜂箱口一道拖過的蜜漬，混著幾片暗褐色的鱗粉"
+   },
+   "tempers": [
+    "聞糖就來",
+    "被抓就吱吱叫",
+    "專偷蜂蜜"
+   ],
+   "length_cm": 6,
+   "skill": "nectar",
+   "perch": "博物桌",
+   "rainHide": true,
+   "wander": "galerie",
+   "since": "launch"
+  },
+  {
+   "id": "pfauenauge",
+   "zh": "孔雀蛺蝶",
+   "family": "lumina",
+   "rarity": "common",
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "day"
+    ],
+    "weather": [
+     "clear"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   },
+   "de": "Das Samtpfauenauge",
+   "latin": "Argopsyche quadriocellata",
+   "look": "鏽紅色的蝴蝶，四片翅膀各有一枚大眼紋，藍、黃、黑一圈圈，像孔雀尾羽上的眼；翅面像天鵝絨。翅膀一合，背面是近乎黑色的煙褐，像一片枯葉。",
+   "source": "孔雀蛺蝶躲在閣樓和樹洞裡過冬，冬天來吃牠的多半是老鼠。瑞典的研究者在全黑的房間裡做實驗：牠一被碰，就搧動翅膀發出嘶嘶聲，老鼠常常因此退開。把牠弄得發不出聲，老鼠就沒那麼怕了。",
+   "ref": "Olofsson, Jakobsson & Wiklund 2012, Behavioral Ecology and Sociobiology 66: 209–215, doi:10.1007/s00265-011-1268-1 (hissing peacock butterflies deter mice in darkness); Olofsson et al. 2011, winter predation on hibernating peacock and small tortoiseshell butterflies filmed with infrared cameras",
+   "scout": {
+    "temper": "愛曬太陽，受驚會亮招",
+    "likes": "春天第一個晴暖的午後",
+    "potential": 2,
+    "report": "曬太陽時翅膀全開，那四隻眼睛很搶戲。你一靠近，牠先合起翅膀裝成枯葉，再逼近一步，就猛地張開給你看。陰天不用找，牠都收起來了。"
+   },
+   "trace": {
+    "kind": "鱗粉",
+    "text": "窗台上一小撮鏽紅的粉，粉裡夾著一點亮藍"
+   },
+   "tempers": [
+    "一驚就開眼",
+    "冬天睡閣樓",
+    "愛曬翅膀"
+   ],
+   "length_cm": 3,
+   "skill": "nectar",
+   "perch": "花盆",
+   "rainHide": true,
+   "wander": "vorzimmer",
+   "since": "launch"
+  },
+  {
+   "id": "marienkaefer",
+   "zh": "七星瓢蟲",
+   "family": "lumina",
+   "rarity": "common",
+   "where": {
+    "habitat": [
+     "edge",
+     "eaves"
+    ],
+    "slot": [
+     "day"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "de": "Der Liebfrauenkäfer",
+   "latin": "Mariacoccinella septemguttata",
+   "look": "半顆豌豆大的圓頂甲蟲，紅亮的翅鞘上七個黑點，左右各三，領口正中一個；前胸黑底，兩角各一塊白斑。腳和觸角都很短，整隻像一顆上了漆的紅豆。",
+   "source": "德文把瓢蟲叫 Marienkäfer，意思是聖母馬利亞的甲蟲。中世紀的農夫把牠看成聖母送來的禮物，因為牠和牠的幼蟲會吃掉一大群一大群的蚜蟲，替他們保住收成。",
+   "ref": "NABU, 'Schwarzroter Glücksbringer – Der Siebenpunkt-Marienkäfer im Porträt' ('Für die Bauern im Mittelalter waren sie ein Geschenk der heiligen Maria; daher der Name'; Larven und Käfer vertilgen große Mengen an Blattläusen)",
+   "scout": {
+    "temper": "溫和，人見人愛",
+    "likes": "晴朗的春天早上，嫩芽上有蚜蟲",
+    "potential": 1.5,
+    "report": "常見歸常見，每一隊都想留一隻。牠停上手背就沿著手指往上爬，爬到指尖才張翅飛走。冬天暖和的午後也會出來曬太陽，雨天就躲在葉背不動。"
+   },
+   "trace": {
+    "kind": "葉痕",
+    "text": "玫瑰嫩芽上原本擠滿的蚜蟲，一夜之間少了一大片"
+   },
+   "tempers": [
+    "爬到指尖才飛",
+    "冬天也出門",
+    "愛停手背"
+   ],
+   "length_cm": 1,
+   "skill": "soothe",
+   "perch": "蕨叢",
+   "rainHide": true,
+   "wander": "spielzimmer",
+   "since": "launch"
+  },
+  {
+   "id": "bernsteinlibelle",
+   "zh": "琥珀古蜻",
+   "family": "lumina",
+   "rarity": "amber",
+   "de": "Die Bernsteinlibelle",
+   "latin": "Electrolibella heliadum",
+   "look": "蜻蜓的身形，整隻卻是半透明的蜜黃色，像一塊琥珀雕出來的；翅脈比現在的蜻蜓密，翅上封著幾個細小的氣泡。陽光穿過牠，地上落的是一道金色的影子。",
+   "source": "古羅馬詩人奧維德在《變形記》裡寫，太陽神的兒子法厄同駕日車失控，被雷打下來，掉進河裡死了。他的姊妹在河邊哭到變成白楊樹，眼淚從新長的枝上滴下來，被太陽曬硬，成了琥珀。",
+   "ref": "Ovid, Metamorphoses II.251–376 (Phaethon; the Heliades turned into poplars: 'inde fluunt lacrimae, stillataque sole rigescunt / de ramis electra novis'); Wikipedia 'Heliades'",
+   "scout": {
+    "temper": "老派，有點認生",
+    "likes": "乾燥的晴天，陽光斜照",
+    "potential": 4.5,
+    "report": "這一隻在琥珀裡睡了幾千萬年，醒來以後飛法還是老樣子，直進直出，不太會轉彎。牠常停在玻璃前面發呆，看得出對這個時代還有點陌生。潮濕的日子，牠一動也不動。"
+   },
+   "trace": {
+    "kind": "琥珀屑",
+    "text": "博物桌上一粒蜜黃色的碎屑，對著光看，裡面有一根細如髮絲的翅脈"
+   },
+   "tempers": [
+    "飛得很老派",
+    "盯著玻璃看",
+    "怕潮濕"
+   ],
+   "length_cm": 8,
+   "skill": "linger",
+   "perch": "博物桌",
+   "rainHide": true,
+   "wander": "muenzkabinett",
+   "since": "launch"
+  },
+  {
+   "id": "sternfalter",
+   "zh": "夜之后星蛾",
+   "family": "lumina",
+   "rarity": "legendary",
+   "window": "newMoon",
+   "music": [
+    "mozart"
+   ],
+   "de": "Der Sternflammende Nachtfalter",
+   "latin": "Astrophalaena noctiregina",
+   "look": "深藍近黑的大蛾，翅膀張開比手掌還寬，翅面撒滿銀白星點，兩片前翅中央各一枚彎月形銀斑。觸角是兩把銀色羽扇，飛過的地方落下一點星塵似的亮粉。",
+   "source": "莫札特的歌劇《魔笛》1791 年在維也納首演。劇裡的捕鳥人帕帕基諾說，他抓鳥是要獻給那位「星光燃燒的女王」，也就是夜之后。夜之后在第二幕唱的復仇詠嘆調，一路衝上高音 F。",
+   "ref": "Schikaneder, Die Zauberflöte, Libretto (Wien 1791), Akt I, Papageno: 'für die sternflammende Königin und ihre Jungfrauen' — Mozarteum, Digitale Libretti-Edition LV 421; Wikipedia 'The Magic Flute' (premiere 30 September 1791, Freihaus-Theater auf der Wieden); Wikipedia 'Der Hölle Rache kocht in meinem Herzen' (Act II, range F4–F6)",
+   "scout": {
+    "temper": "高傲，記仇",
+    "likes": "新月的夜，一點月光也沒有",
+    "potential": 5,
+    "report": "整本圖鑑最難等的一位，一個月只有新月前後那幾晚有機會。牠現身時先落下一陣星點，然後才看得到翅膀。第一次碰面就想帶走牠，八成落空；記住牠往哪個方向飛走，比較實在。"
+   },
+   "trace": {
+    "kind": "星鱗",
+    "text": "一片指甲大的深藍鱗片，對著燈慢慢轉，上面的銀點會一顆接一顆亮起來"
+   },
+   "tempers": [
+    "只在新月來",
+    "唱得比誰都高",
+    "記得每次逃走"
+   ],
+   "length_cm": 9,
+   "skill": "trail",
+   "perch": "穹頂",
+   "rainHide": true,
+   "wander": "musikzimmer",
+   "chance": 0.35,
+   "since": "launch"
+  },
+  {
+   "id": "sternschnuppe",
+   "zh": "流星螢",
+   "family": "lumina",
+   "rarity": "legendary",
+   "window": "meteor",
+   "de": "Der Sternschnuppenkäfer",
+   "latin": "Caducilux laurentii",
+   "look": "細長的螢火蟲，身體是暗金色，尾端是冷白的光，飛的時候拖出一道長長的光尾，像劃過天空的流星。翅鞘邊緣有一圈焦黑，像被火燒過。",
+   "source": "八月的英仙座流星雨，德語區民間叫它「勞倫斯的眼淚」。勞倫斯是羅馬教會的執事，258 年 8 月 10 日殉道，傳統說他是在鐵架上被火烤死的。流星最多的那幾夜，正好在他的紀念日前後。",
+   "ref": "Max-Planck-Gesellschaft, 'Sterne, die vom Himmel fallen' (Perseiden, im Volksmund Laurentiustränen; Laurentius am 10. August 258 in Rom verbrannt; Maximum 12./13. August); Wikipedia 'Saint Lawrence' (deacon of Rome; gridiron tradition; Perseids called the 'Tears of St Lawrence')",
+   "scout": {
+    "temper": "急性子，來去一瞬",
+    "likes": "流星雨最多的那一夜，天越黑越好",
+    "potential": 5,
+    "report": "一年只有三場流星雨的那幾夜有機會，而且牠在場上的時間短得像眨一下眼。看到天上一道光往溫室這邊落下來，就是牠到了。這一場錯過了，下一場流星雨牠還會再來。"
+   },
+   "trace": {
+    "kind": "落鞘",
+    "text": "一片焦了邊的暗金翅鞘，放在手心還是溫的，夜裡會透出一點白光"
+   },
+   "tempers": [
+    "一眨眼就走",
+    "跟著流星來",
+    "落地不出聲"
+   ],
+   "length_cm": 2,
+   "skill": "sense",
+   "perch": "水池",
+   "rainHide": true,
+   "wander": "garten",
+   "chance": 0.8,
+   "since": "launch"
+  },
+  {
+   "id": "molch1",
+   "zh": "雨滴蠑螈幼體",
+   "family": "pluvia",
+   "rarity": "common",
+   "line": "molch",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "eaves",
+     "edge"
+    ],
+    "slot": [
+     "dawn",
+     "day",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "rain",
+     "cloudy",
+     "fog"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "music": [
+    "chopin"
+   ],
+   "egg": 1,
+   "de": "Die Regenmolchlarve",
+   "latin": "Salamandra stillicidii",
+   "look": "半透明的深灰小身體，頭兩側各伸出三根羽毛狀的紅色外鰓，尾巴上下鑲一圈薄鰭，四肢還只是小芽。背上已經有兩排淡淡的赤點，長大後會連成二階那兩道赤紋。",
+   "source": "蕭邦有一組前奏曲，一部分是在西班牙的馬約卡島上寫的。其中第 15 號有一個音從頭響到尾，後人叫它〈雨滴〉。蕭邦自己卻不承認這首曲子在學雨聲。",
+   "ref": "Chopin, 24 Préludes Op. 28, No. 15 in D-flat major ('Raindrop', nickname not Chopin's; Sand, Histoire de ma vie: Chopin rejected 'imitative' reading); Wikipedia 'Prelude, Op. 28, No. 15 (Chopin)'",
+   "scout": {
+    "temper": "好動，不太怕人",
+    "likes": "下了一整天雨、簷溝積滿水的時候",
+    "potential": 2,
+    "report": "簷溝一積水就到，一天裡什麼時辰都可能碰上，是這條線最好找的一隻。游得快，停得也快，停下來時那幾根紅鰓一張一合。水一退就鑽回落葉底下，連晴兩三天以後就不用找了。"
+   },
+   "trace": {
+    "kind": "水紋",
+    "text": "簷溝積水上一圈一圈的小漣漪，水面不時冒上一顆細泡"
+   },
+   "tempers": [
+    "雨停就發呆",
+    "愛咬落葉邊",
+    "鰓搧個不停"
+   ],
+   "length_cm": 5,
+   "skill": "soothe",
+   "perch": "水池",
+   "rainHide": false,
+   "wander": "musikzimmer",
+   "evolve": {
+    "to": "molch2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "molch2",
+   "zh": "赤紋雨蠑螈",
+   "family": "pluvia",
+   "rarity": "uncommon",
+   "line": "molch",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "eaves",
+     "edge"
+    ],
+    "slot": [
+     "dawn",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "rain"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "de": "Der Rotgestreifte Regenmolch",
+   "latin": "Salamandra pluvialis",
+   "look": "黑亮的身體，背上兩道斷續的赤紋，從頸後一路到尾尖；頭扁、眼睛突，四肢短而外八。靜止時尾巴捲成半圈。",
+   "source": "老普林尼在《博物志》裡說，火蠑螈冷得能把火撲滅。後來有人猜，是牠躲在潮濕的柴堆裡，柴一丟進火爐，牠就從火裡爬了出來。",
+   "ref": "Pliny the Elder, Naturalis Historia, Book 10 (salamander so cold it puts out fire); the log-pile explanation: Wikipedia 'Salamander (legendary creature)'",
+   "scout": {
+    "temper": "沉得住氣，怕熱",
+    "likes": "細雨的黃昏，簷溝積水半指深",
+    "potential": 4,
+    "report": "雨一下，牠總是第一個到簷溝邊的。走得慢，一步也不浪費；被盯久了會停住，把那排赤紋轉過來對著你。乾季幾乎不出場，晴天別等牠。"
+   },
+   "trace": {
+    "kind": "水痕",
+    "text": "簷溝邊一道細細的濕痕，盡頭四個小趾印"
+   },
+   "tempers": [
+    "逢雨便出",
+    "愛躲苔下",
+    "看人不眨眼"
+   ],
+   "length_cm": 18,
+   "skill": "reveal",
+   "perch": "水池",
+   "rainHide": false,
+   "wander": "kupferstich",
+   "evolve": {
+    "to": "molch3",
+    "drops": 5
+   },
+   "since": "launch"
+  },
+  {
+   "id": "molch3",
+   "zh": "赤金冠蠑螈",
+   "family": "pluvia",
+   "rarity": "rare",
+   "line": "molch",
+   "stage": 3,
+   "where": {
+    "habitat": [
+     "eaves",
+     "edge",
+     "terrace"
+    ],
+    "slot": [
+     "dawn",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "rain",
+     "storm"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "de": "Der Rotgoldene Kronenmolch",
+   "latin": "Salamandra alchemica",
+   "look": "比二階粗壯一圈，通身黑得像上了漆；背上兩道赤紋變成赤金色，像熔開的銅。頭頂一圈赤金的疣粒排成冠，眼睛金黃。爬過的濕地會冒一縷白汽。",
+   "source": "17 世紀初，德國煉金術士邁爾出了一本畫冊《逃跑的阿塔蘭塔》，五十幅銅版畫，每一幅都配一首賦格。第 29 幅的題字是：蠑螈在火裡活著，煉金的石頭也一樣。",
+   "ref": "Michael Maier, Atalanta Fugiens (Oppenheim: J. T. de Bry, 1618 ed.; engravings by Matthäus Merian), Emblema XXIX 'Ut Salamandra vivit igne sic lapis' — Science History Institute, digital.sciencehistory.org/works/rv042t84c; 50 emblems each with a fugue: Wikipedia 'Atalanta Fugiens'",
+   "scout": {
+    "temper": "傲，不輕易露面",
+    "likes": "雷雨夜，雨大到簷溝溢出來",
+    "potential": 4.5,
+    "report": "這條線真正長成的樣子，一季見不到幾回。牠會先在簷下待很久，等雷聲過去才把頭上那圈冠轉向光；你看見牠的時候，牠多半已經看了你好一陣子。緊張起來不跑，只往暗處退半步。大白天和晴天，這張牌不會出。"
+   },
+   "trace": {
+    "kind": "焦痕",
+    "text": "簷下濕磚上一道淡淡的焦黃拖痕，摸上去卻是冰的"
+   },
+   "tempers": [
+    "打雷才抬頭",
+    "愛蹲在爐邊",
+    "冠一亮就走"
+   ],
+   "length_cm": 26,
+   "skill": "trail",
+   "perch": "地面",
+   "rainHide": false,
+   "wander": "kupferstich",
+   "since": "launch"
+  },
+  {
+   "id": "frosch1",
+   "zh": "青瓷蝌蚪",
+   "family": "pluvia",
+   "rarity": "common",
+   "line": "frosch",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "edge",
+     "eaves"
+    ],
+    "slot": [
+     "dawn",
+     "day",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "rain",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   },
+   "egg": 1,
+   "de": "Die Seladonkaulquappe",
+   "latin": "Hyla celadonica",
+   "look": "圓肚子、細長尾的蝌蚪，顏色是青瓷那種灰綠，身上帶一層釉似的光；肚皮透明，看得見捲成一圈的腸子。尾巴根已經冒出兩條小後腿。",
+   "source": "1688 年，荷蘭的顯微鏡先驅雷文霍克，用自己做的顯微鏡看蝌蚪透明的尾巴。他看見血球一顆一顆流過極細的血管，從動脈接進靜脈。",
+   "ref": "Leeuwenhoek, letter of 7 Sept 1688 (self-published) on blood circulation in tadpole-tail capillaries; UC Berkeley UCMP 'Antony van Leeuwenhoek (1632-1723)'; lensonleeuwenhoek.net",
+   "scout": {
+    "temper": "成群，膽小",
+    "likes": "春夏的雨天，積水曬得溫溫的時候",
+    "potential": 1.5,
+    "report": "一來就是一群，數不清，被看清楚的永遠是最慢的那一隻。轉向很急，可是沒耐性，一個地方待不到一分鐘。冬天整季缺席，十二月不必替牠留位子。"
+   },
+   "trace": {
+    "kind": "泥痕",
+    "text": "雨水坑邊一小片攪渾的泥水，泥上留著細細的尾巴劃痕"
+   },
+   "tempers": [
+    "跟著大夥游",
+    "一驚就鑽泥",
+    "肚子圓滾滾"
+   ],
+   "length_cm": 3,
+   "skill": "shard",
+   "perch": "水池",
+   "rainHide": false,
+   "wander": "garten",
+   "evolve": {
+    "to": "frosch2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "frosch2",
+   "zh": "青瓷雨蛙",
+   "family": "pluvia",
+   "rarity": "uncommon",
+   "line": "frosch",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "eaves",
+     "edge"
+    ],
+    "slot": [
+     "dawn",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "rain",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   },
+   "music": [
+    "dvorak"
+   ],
+   "de": "Der Seladonlaubfrosch",
+   "latin": "Hyla fenestralis",
+   "look": "指尖是圓圓的吸盤，常整隻貼在玻璃上，露出淺白的肚皮。背是青瓷綠，眼後一道深色線一路拉到後腿，喉下鼓著鳴囊。比蝌蚪多了四條腿，比三階小一號，背上沒有刻度紋。",
+   "source": "捷克作曲家德弗札克的交響詩《水妖》，取材自捷克詩人艾爾本的同名詩。詩一開頭，水妖傍晚坐在湖邊的白楊樹上，趁著月光縫靴子；後來他又替自己縫了一身綠衣裳，準備娶親。",
+   "ref": "Dvořák, Vodník (The Water Goblin) Op. 107, B. 195 (1896), after K. J. Erben, Kytice, 'Vodník' — cs.wikisource 'Kytice z pověstí národních/Vodník' ('Na topole nad jezerem…', 'Zelené šaty, botky rudé'); Wikipedia 'The Water Goblin'",
+   "scout": {
+    "temper": "黏人，愛貼窗",
+    "likes": "傍晚的小雨，玻璃起霧的時候",
+    "potential": 3,
+    "report": "牠的位置在玻璃上，四隻腳一貼，風再大也不掉。陰天顏色轉灰，很容易被看漏，第一眼認不出來的多半是牠。嗓門大，一隻開口，整片窗都聽得到。正午那一段不用白等。"
+   },
+   "trace": {
+    "kind": "指印",
+    "text": "起霧的窗玻璃上一串圓圓的小指印，一路往上爬"
+   },
+   "tempers": [
+    "貼窗不肯走",
+    "一叫就停不下",
+    "陰天變灰臉"
+   ],
+   "length_cm": 5,
+   "skill": "linger",
+   "perch": "穹頂",
+   "rainHide": false,
+   "wander": "galerie",
+   "forms": [
+    {
+     "key": "green",
+     "zh": "翠衣",
+     "when": {
+      "weather": [
+       "rain",
+       "storm"
+      ]
+     },
+     "text": "下雨時整身翠綠發亮，像剛上過釉，眼後那道深色線特別清楚。"
+    },
+    {
+     "key": "grey",
+     "zh": "灰衣",
+     "when": {
+      "weather": [
+       "cloudy"
+      ]
+     },
+     "text": "陰天轉成帶一點綠的灰，像還沒上釉的素坯，背上浮出幾塊暗斑。"
+    }
+   ],
+   "evolve": {
+    "to": "frosch3",
+    "drops": 5
+   },
+   "since": "launch"
+  },
+  {
+   "id": "frosch3",
+   "zh": "晴雨蛙卜",
+   "family": "pluvia",
+   "rarity": "rare",
+   "line": "frosch",
+   "stage": 3,
+   "where": {
+    "habitat": [
+     "eaves"
+    ],
+    "slot": [
+     "dawn",
+     "day",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "rain",
+     "storm",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer"
+    ]
+   },
+   "music": [
+    "vivaldi"
+   ],
+   "de": "Der Wetterfrosch",
+   "latin": "Hyla prognostica",
+   "look": "身形跟二階一樣，但大一圈，背上的綠更深更亮，幾道淡金橫紋排得像溫度計的刻度。常坐在一截小木梯的橫檔上，前腳搭著上一格，喉下的鳴囊是金色的。",
+   "source": "德國人從前把雨蛙養在玻璃瓶裡，瓶裡擱一把小梯子：蛙爬上去是要放晴，待在底下是要下雨。其實牠只是跟著蟲走，晴天蟲飛得高，牠就爬得高。",
+   "ref": "de.wikipedia 'Wetterfrosch' (Laubfrosch im Glas mit Leiter; steigt bei Sonne den höher fliegenden Insekten nach; keine echte Vorhersage)",
+   "scout": {
+    "temper": "老成，算得精",
+    "likes": "雷雨前悶熱的午後",
+    "potential": 4.5,
+    "report": "論看天，沒有誰比牠準。天要放晴，牠爬到簷下最高的那根橫桿；要下雨，牠先退到最底下，一動也不動。所以會碰上牠，多半是牠坐在最底下的時候。準不準，其實看那天的飛蟲。秋冬整整兩季，牠都不在名單上。"
+   },
+   "trace": {
+    "kind": "腳印",
+    "text": "簷下木梯的最低一格，四個濕濕的小腳印排得整整齊齊"
+   },
+   "tempers": [
+    "晴天才爬高",
+    "雨前先下梯",
+    "看天不看人"
+   ],
+   "length_cm": 7,
+   "skill": "reveal",
+   "perch": "銅架",
+   "rainHide": false,
+   "wander": "kartenzimmer",
+   "since": "launch"
+  },
+  {
+   "id": "qualle1",
+   "zh": "雨絲幼水母",
+   "family": "pluvia",
+   "rarity": "common",
+   "line": "qualle",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "eaves",
+     "terrace"
+    ],
+    "slot": [
+     "dawn",
+     "night"
+    ],
+    "weather": [
+     "rain",
+     "fog",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "de": "Das Nieselquällchen",
+   "latin": "Hygromedusa roscida",
+   "look": "指甲大的透明小傘，傘緣裂成八瓣，像一朵還沒開的花；傘心一點淡藍的光，底下拖幾根比雨絲還細的觸手。",
+   "source": "水母小時候是黏在石頭上的一根小肉柱。時候到了，柱身勒出一道道橫紋，一節一節脫落游走，每一節只有一兩公釐寬，就是一隻小水母。",
+   "ref": "Wikipedia 'Jellyfish', Life cycle: strobilation of the polyp, ephyrae 'usually only a millimeter or two across'",
+   "scout": {
+    "temper": "隨風，沒主見",
+    "likes": "清晨起霧，空氣濕得能擰出水",
+    "potential": 2,
+    "report": "幾乎沒有重量，風往哪吹就往哪漂，方向從來不是自己定的。碰上牠不難，難的是看清楚：霧一散，牠就淡得跟空氣一樣。白天和黃昏完全不出場，只認黎明和深夜。"
+   },
+   "trace": {
+    "kind": "水珠",
+    "text": "露台欄杆上一排細小的水珠，每一顆都閃著一點藍"
+   },
+   "tempers": [
+    "跟著風走",
+    "碰到就縮傘",
+    "愛在燈下轉"
+   ],
+   "length_cm": 2,
+   "skill": "nectar",
+   "perch": "蕨叢",
+   "rainHide": false,
+   "wander": "vorzimmer",
+   "evolve": {
+    "to": "qualle2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "qualle2",
+   "zh": "月光水母",
+   "family": "pluvia",
+   "rarity": "uncommon",
+   "line": "qualle",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "terrace",
+     "eaves"
+    ],
+    "slot": [
+     "night"
+    ],
+    "weather": [
+     "rain",
+     "fog"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "music": [
+    "saint-saens"
+   ],
+   "de": "Die Mondscheinqualle",
+   "latin": "Hygromedusa lunaris",
+   "look": "手掌大的圓傘，比一階大好幾倍，傘緣八瓣已經長成一圈平滑的邊；傘頂透出四個淡黃的半月形，像月亮的四種圓缺。夜裡整隻泛著乳白的光。",
+   "source": "法國作曲家聖桑的《動物狂歡節》裡有一首〈水族館〉，原譜用了一件很少見的樂器：玻璃琴。今天會彈的人不多，演出時多半換成鋼片琴。",
+   "ref": "Saint-Saëns, Le Carnaval des animaux (1886), VII 'Aquarium', scored for glass harmonica (often replaced by celesta or glockenspiel); Wikipedia 'The Carnival of the Animals'",
+   "scout": {
+    "temper": "安靜，慢",
+    "likes": "下著小雨的深夜，雲縫裡透一點月光",
+    "potential": 3.5,
+    "report": "只在夜裡出場，一出場就是整個露台最亮的東西。動作慢得像沒在動，靠近也不躲，只把觸手收短一點。霧天跟雨天看起來像兩隻不同的水母。天一亮，就當牠沒來過。"
+   },
+   "trace": {
+    "kind": "光斑",
+    "text": "露台地磚上一圈淡淡的乳白光，過好一會兒才慢慢退掉"
+   },
+   "tempers": [
+    "半夜才醒",
+    "靠近也不躲",
+    "愛停在燈罩上"
+   ],
+   "length_cm": 12,
+   "skill": "reveal",
+   "perch": "穹頂",
+   "rainHide": false,
+   "wander": "musikzimmer",
+   "forms": [
+    {
+     "key": "rain",
+     "zh": "雨珠",
+     "when": {
+      "weather": [
+       "rain"
+      ]
+     },
+     "text": "傘面沾滿細小的雨珠，每一顆都映著一點月光，觸手收得比平常短。"
+    },
+    {
+     "key": "fog",
+     "zh": "霧紗",
+     "when": {
+      "weather": [
+       "fog"
+      ]
+     },
+     "text": "傘外裹一層薄霧，邊緣糊成一片，只看得清傘頂那四個半月。"
+    }
+   ],
+   "evolve": {
+    "to": "qualle3",
+    "drops": 5
+   },
+   "since": "launch"
+  },
+  {
+   "id": "qualle3",
+   "zh": "霧海冠水母",
+   "family": "pluvia",
+   "rarity": "rare",
+   "line": "qualle",
+   "stage": 3,
+   "where": {
+    "habitat": [
+     "terrace"
+    ],
+    "slot": [
+     "dawn",
+     "day",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "fog"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "music": [
+    "debussy"
+   ],
+   "de": "Die Nebelkronenqualle",
+   "latin": "Hygromedusa nebulosa",
+   "look": "大而沉的傘，帶一點淡紫；傘腰一道深溝把傘分成上下兩層，下層排著一圈尖角，像王冠的齒。傘頂總罩著一團霧，觸手長得看不見盡頭，比二階大上三倍。",
+   "source": "法國作曲家德布西第二冊鋼琴《前奏曲》的第一首叫〈霧〉。他把每首的曲名印在曲子的最後面，彈完了才知道剛才彈的是什麼。",
+   "ref": "Debussy, Préludes, Book II (1912–13), No. 1 'Brouillards'; 'In the original editions, Debussy had the titles placed at the end of each work' — Wikipedia 'Préludes (Debussy)'",
+   "scout": {
+    "temper": "孤高，難捉摸",
+    "likes": "整天不散的大霧",
+    "potential": 4.5,
+    "report": "非得是真正的大霧不可，薄霧不算，下雨也不算。浮上來的時候很慢，先露出一圈尖角，然後才是整頂傘。身邊的霧會跟著牠移動，霧最濃的那一塊，多半就是牠。大霧本來就少，整季見不到也很正常。"
+   },
+   "trace": {
+    "kind": "霧痕",
+    "text": "露台玻璃上一圈怎麼擦都不乾的霧，形狀像一頂冠"
+   },
+   "tempers": [
+    "只認大霧",
+    "浮得很慢",
+    "冠尖朝著月"
+   ],
+   "length_cm": 40,
+   "skill": "sense",
+   "perch": "水池",
+   "rainHide": false,
+   "wander": "galerie",
+   "since": "launch"
+  },
+  {
+   "id": "schnecke1",
+   "zh": "螺紋小蝸",
+   "family": "pluvia",
+   "rarity": "common",
+   "line": "schnecke",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "eaves",
+     "edge"
+    ],
+    "slot": [
+     "dawn",
+     "day",
+     "dusk"
+    ],
+    "weather": [
+     "rain",
+     "cloudy",
+     "fog"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "music": [
+    "satie"
+   ],
+   "de": "Das Spiralschneckchen",
+   "latin": "Pluvihelix scandens",
+   "look": "小指甲大的蝸牛，殼是半透明的琥珀色，繞著一圈圈深褐細紋，像螺絲的紋路。兩對觸角，長的那對頂端是黑眼點；貼在玻璃上時，看得見腹足一波一波往前推。",
+   "source": "法國作曲家薩提留下一頁短曲〈煩惱〉，譜上附一句話：要連彈 840 次，最好事先做好準備。1963 年，美國作曲家凱吉找了十幾位鋼琴家在紐約輪流彈，一共彈了 18 個多小時。",
+   "ref": "Satie, Vexations (c. 1893–94), inscription on 840 repetitions; performance organized by John Cage, Pocket Theatre, New York, 9 Sept 1963, relay of pianists, over 18 hours — Wikipedia 'Vexations'",
+   "scout": {
+    "temper": "慢，耐磨",
+    "likes": "下雨的清晨，葉子還在滴水",
+    "potential": 1.5,
+    "report": "整族最慢，出場卻最勤，雨天、陰天、霧天都可能在玻璃上看到牠。爬一扇窗要大半天，中途不歇。天一黑就收工，夜裡找不到牠。"
+   },
+   "trace": {
+    "kind": "黏痕",
+    "text": "玻璃上一道銀亮的黏線，彎彎曲曲往上，乾了還會反光"
+   },
+   "tempers": [
+    "一步也不急",
+    "愛爬窗角",
+    "下雨就探頭"
+   ],
+   "length_cm": 1.5,
+   "skill": "nectar",
+   "perch": "花盆",
+   "rainHide": false,
+   "wander": "kupferstich",
+   "evolve": {
+    "to": "schnecke2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "schnecke2",
+   "zh": "鸚鵡螺蝸",
+   "family": "pluvia",
+   "rarity": "uncommon",
+   "line": "schnecke",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "eaves",
+     "edge"
+    ],
+    "slot": [
+     "dawn",
+     "dusk"
+    ],
+    "weather": [
+     "rain"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "de": "Die Perlbootschnecke",
+   "latin": "Pluvihelix nautiloides",
+   "look": "殼大一圈，盤得又扁又圓，像鸚鵡螺；白底的殼面上，一道道赤褐的放射紋從中心往外，越往外越寬。身體深灰帶細點，殼口有一圈珍珠光，一階那種尖尖的螺塔已經看不到了。",
+   "source": "瑞士數學家雅各布‧白努利交代，墓碑上要刻鸚鵡螺殼那種越轉越寬的螺線，再刻一句「縱使改變，我仍照原樣復起」。石匠刻錯了，刻成一圈圈等寬的螺線，那塊碑還在巴塞爾大教堂的迴廊裡。",
+   "ref": "Jacob Bernoulli's epitaph, cloister of Basel Münster: 'Eadem mutata resurgo', Archimedean spiral carved instead of logarithmic — MacTutor 'Jacob Bernoulli's tomb in Basel'; Wikipedia 'Logarithmic spiral'",
+   "scout": {
+    "temper": "沉穩，記性好",
+    "likes": "下雨的黎明與黃昏",
+    "potential": 3,
+    "report": "跟一階比，殼重了，腳步也穩了，走過的路會照原樣再走一次。只認真正的雨，陰天叫不出牠。雨一停就縮進殼裡，天乾了還會在殼口封一層薄膜，那時候等多久都沒用。"
+   },
+   "trace": {
+    "kind": "螺印",
+    "text": "花盆邊一圈螺旋形的濕印，從中心往外一圈比一圈寬"
+   },
+   "tempers": [
+    "原路走回去",
+    "天乾就封門",
+    "殼上愛沾露"
+   ],
+   "length_cm": 6,
+   "skill": "soothe",
+   "perch": "棕櫚",
+   "rainHide": false,
+   "wander": "bibliothek",
+   "since": "launch"
+  },
+  {
+   "id": "natter1",
+   "zh": "環頸小水蛇",
+   "family": "pluvia",
+   "rarity": "common",
+   "line": "natter",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "edge",
+     "eaves"
+    ],
+    "slot": [
+     "day",
+     "dusk"
+    ],
+    "weather": [
+     "rain",
+     "cloudy",
+     "clear"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   },
+   "drawnBy": [
+    "frosch1"
+   ],
+   "de": "Die Kleine Goldringnatter",
+   "latin": "Natrix batrachophaga",
+   "look": "細長的橄欖綠小蛇，鱗片濕亮；頭後一對鮮黃的半月斑，後面接兩塊黑斑，像戴了一圈項圈。肚皮黑白相間，頭圓圓的，比二階細得多。",
+   "source": "歐洲的游蛇被逼急了會裝死。牠全身一軟，翻成肚子朝天，嘴巴張開，有時嘴裡還滲出一點血。",
+   "ref": "de.wikipedia 'Ringelnatter' (Thanatose: vollkommen schlaff, mit geöffnetem Maul auf dem Rücken, manchmal etwas Blut); Wikipedia 'Grass snake'",
+   "scout": {
+    "temper": "機靈，愛演",
+    "likes": "雨後出太陽的午後，石頭曬得溫溫的",
+    "potential": 2,
+    "report": "蝌蚪多的地方就有牠，這條規律很少出錯。看到人第一個反應是溜，溜不掉就倒下來裝死，這一招騙過不少對手。冬天和入夜以後，牠都在睡。"
+   },
+   "trace": {
+    "kind": "蛻皮",
+    "text": "水邊石縫裡夾著一截半透明的蛻皮，頸後那一圈看得出兩個小半月"
+   },
+   "tempers": [
+    "一嚇就裝死",
+    "跟著蛙走",
+    "愛曬濕石頭"
+   ],
+   "length_cm": 35,
+   "skill": "shard",
+   "perch": "蕨叢",
+   "rainHide": true,
+   "wander": "garten",
+   "evolve": {
+    "to": "natter2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "natter2",
+   "zh": "王冠水蛇",
+   "family": "pluvia",
+   "rarity": "uncommon",
+   "line": "natter",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "dusk"
+    ],
+    "weather": [
+     "rain",
+     "cloudy"
+    ],
+    "season": [
+     "summer",
+     "autumn"
+    ]
+   },
+   "drawnBy": [
+    "frosch1"
+   ],
+   "music": [
+    "wagner"
+   ],
+   "de": "Der Natternkönig",
+   "latin": "Natrix regulus",
+   "look": "身長是一階的兩倍多，墨綠到發黑；頸後的黃斑長成一整圈金黃的冠，冠緣有細細的尖。昂起頭時，頸子像披了一條金帶。",
+   "source": "德國民間把游蛇頸後那兩塊黃斑看成一頂金冠。格林兄弟收過一則短故事：孤女在城牆邊鋪開一條藍絲巾，一條游蛇從牆腳爬出來，在巾上放了一頂小金冠。",
+   "ref": "Brüder Grimm, KHM 105 'Märchen von der Unke' (1. Aufl. Teil 2, 1815; Unke in Teil I–II = Ringelnatter) — de.wikisource 'Märchen von der Unke (1857)', de.wikipedia 'Märchen von der Unke'; de.wikipedia 'Ringelnatter' (gelbe Flecken als Krone gedeutet)",
+   "scout": {
+    "temper": "威嚴，不跟別人擠",
+    "likes": "夏秋的黃昏，雨將下未下",
+    "potential": 3.5,
+    "report": "出場的時間窗很窄：夏秋兩季、黃昏、水邊，少一樣都不來。牠一到，附近的小傢伙都安靜下來，連蛙都閉了嘴。不急著走，會昂著頭停一陣，像在等誰先行禮。冬春兩季，這位國王不上朝。"
+   },
+   "trace": {
+    "kind": "爬痕",
+    "text": "水邊泥地上一道粗而直的爬痕，盡頭擱著一小片金箔"
+   },
+   "tempers": [
+    "昂頭等人讓",
+    "愛藍色的布",
+    "不跟小蛇搶"
+   ],
+   "length_cm": 90,
+   "skill": "linger",
+   "perch": "銅架",
+   "rainHide": false,
+   "wander": "musikzimmer",
+   "since": "launch"
+  },
+  {
+   "id": "bernsteinechse",
+   "zh": "琥珀小蜥",
+   "family": "pluvia",
+   "rarity": "amber",
+   "de": "Die Bernsteinechse",
+   "latin": "Succinosaurus glaesarius",
+   "look": "蜂蜜色、半透明的小蜥蜴，像整隻還封在琥珀裡，身上看得見細小的氣泡和一兩根古老的草屑。趾端有扁扁的吸盤，尾巴細長，眼睛暗金。",
+   "source": "多明尼加出產的琥珀裡，封著 1500 萬到 2000 萬年前的安樂蜥。2015 年，科學家用斷層掃描量牠們的腳和四肢，發現那時島上的安樂蜥已經分成住樹冠、住樹幹、住細枝幾種，跟今天差不多。",
+   "ref": "Sherratt et al. 2015, 'Amber fossils demonstrate deep-time stability of Caribbean lizard communities', PNAS 112(32): 9961–9966 (Dominican amber Anolis, 15–20 Ma, micro-CT; trunk-crown, trunk-ground, trunk, twig ecomorphs)",
+   "scout": {
+    "temper": "老派，慢熱",
+    "likes": "乾爽的晴天，曬得到太陽的窗台",
+    "potential": 4,
+    "report": "在琥珀裡待了上千萬年，剛醒來動作還有點僵，頭幾天幾乎不挪窩。身子暖了就換一個樣，是天生的爬樹好手，腳底的吸盤貼得住任何一片葉子。怕潮，梅雨天牠只肯待在桌上。"
+   },
+   "trace": {
+    "kind": "樹脂",
+    "text": "窗台上一滴凝固的蜂蜜色樹脂，裡頭封著一個極小的腳印"
+   },
+   "tempers": [
+    "睡了很久",
+    "怕潮怕冷",
+    "愛曬窗台"
+   ],
+   "length_cm": 4,
+   "skill": "sense",
+   "perch": "博物桌",
+   "rainHide": true,
+   "wander": "muenzkabinett",
+   "since": "launch"
+  },
+  {
+   "id": "olm",
+   "zh": "洞螈",
+   "family": "pluvia",
+   "rarity": "rare",
+   "where": {
+    "habitat": [
+     "eaves",
+     "edge"
+    ],
+    "slot": [
+     "dawn",
+     "night"
+    ],
+    "weather": [
+     "fog",
+     "rain"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "drawnBy": [
+    "schnecke1"
+   ],
+   "de": "Der Drachenolm",
+   "latin": "Proteus draconigena",
+   "look": "細長的白身體帶一點肉粉，像泡在水裡的小手指；頭扁長，看不到眼睛，兩側各有三簇紅色外鰓。四肢細得可憐，前腳三趾、後腳兩趾。",
+   "source": "1689 年，學者瓦爾瓦索寫他的家鄉卡尼奧拉，就是今天的斯洛維尼亞。他記下：大雨過後，地底的水會把一種白色小動物沖出來，當地人說那是龍的幼崽。",
+   "ref": "J. W. Valvasor, Die Ehre dess Hertzogthums Crain (1689); Wikipedia 'Olm' (washed out by heavy rains, believed to be baby cave dragons)",
+   "scout": {
+    "temper": "冷靜，耐得住",
+    "likes": "大雨過後的深夜，地底的水往外冒",
+    "potential": 4,
+    "report": "看不見，可是聞得到，也感覺得到水裡極輕的動靜，在黑暗裡找路比誰都準。好幾年不吃東西也撐得住，拿什麼都引不動牠；牠會來，是因為蝸牛先來了。怕光，太陽一出來就往深處退。"
+   },
+   "trace": {
+    "kind": "趾印",
+    "text": "排水口邊一道細長的濕痕，兩旁各三個小點，是牠前腳的三趾"
+   },
+   "tempers": [
+    "見光就退",
+    "幾年不吃也行",
+    "聞水找路"
+   ],
+   "length_cm": 25,
+   "skill": "trail",
+   "perch": "水池",
+   "rainHide": false,
+   "wander": "bibliothek",
+   "since": "launch"
+  },
+  {
+   "id": "wasserlaeufer",
+   "zh": "雨池水黽",
+   "family": "pluvia",
+   "rarity": "common",
+   "where": {
+    "habitat": [
+     "eaves",
+     "edge"
+    ],
+    "slot": [
+     "day",
+     "dusk"
+    ],
+    "weather": [
+     "rain",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   },
+   "music": [
+    "smetana"
+   ],
+   "de": "Der Pfützenläufer",
+   "latin": "Gerris lacunarum",
+   "look": "細長的深褐身體，前腳短，中腳和後腳長得誇張，張開像四根細竹竿撐在水面；腳尖踩的地方，水面凹下一個小窩。",
+   "source": "捷克作曲家史麥塔納的交響詩〈莫爾道河〉，是從兩道小泉水寫起的，一道冷、一道暖。兩道水流著流著匯在一起，才成了一條大河。",
+   "ref": "Smetana, Má vlast, 'Vltava' (1874): programme begins with the two springs, the Cold and Warm Vltava, which join into one current — Wikipedia 'Má vlast'",
+   "scout": {
+    "temper": "輕快，神經質",
+    "likes": "雨剛停、水坑還沒乾的下午",
+    "potential": 2,
+    "report": "水坑一出現就到，起步快，一蹬就滑出好幾個身長。腳上滿是不沾水的細毛，雨點打下來也沉不了。水坑乾了牠就搬走，大太陽底下見不到牠。"
+   },
+   "trace": {
+    "kind": "水窩",
+    "text": "水坑上四個小凹窩排成一列，風吹過也不散"
+   },
+   "tempers": [
+    "一蹬三尺",
+    "雨點也躲",
+    "水坑就是家"
+   ],
+   "length_cm": 1.5,
+   "skill": "soothe",
+   "perch": "水池",
+   "rainHide": false,
+   "wander": "spielzimmer",
+   "since": "launch"
+  },
+  {
+   "id": "regenbogen",
+   "zh": "雨後虹鱗",
+   "family": "pluvia",
+   "rarity": "uncommon",
+   "where": {
+    "habitat": [
+     "eaves",
+     "terrace"
+    ],
+    "slot": [
+     "day",
+     "dusk"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "afterRain": true,
+   "music": [
+    "schubert"
+   ],
+   "de": "Der Sonnenregenfisch",
+   "latin": "Iridichthys serenatus",
+   "look": "比手指長一點的小魚，身側一條從頭到尾的虹帶，紅、橙、黃、綠、藍一路漸過去；鱗片細，一轉身就換一個顏色。",
+   "source": "奧地利作曲家舒伯特的歌曲〈鱒魚〉裡，鱒魚在清水裡游得飛快，漁夫怎麼也釣不到，最後把溪水攪渾，才把牠釣上來。後來舒伯特拿這段旋律，寫成《鱒魚五重奏》的第四樂章。",
+   "ref": "Schubert, 'Die Forelle' D 550 (1817), text C. F. D. Schubart ('Er macht das Bächlein tückisch trübe'); Trout Quintet D 667, 4th movement variations — Wikipedia 'Die Forelle'",
+   "scout": {
+    "temper": "害羞，挑時候",
+    "likes": "雨剛停、太陽從雲縫照下來的那幾分鐘",
+    "potential": 3.5,
+    "report": "標準的時機型，雨停後那一陣才上場，錯過了就得等下一場雨。水清的時候游得從容，水一混就躲，從不在渾水裡露面。白天和黃昏是兩副顏色，頭一回在黃昏見到牠，常被當成別的魚。"
+   },
+   "trace": {
+    "kind": "虹痕",
+    "text": "簷下水窪上一抹油彩似的虹光，風一吹就散"
+   },
+   "tempers": [
+    "只等雨停",
+    "水渾就躲",
+    "一轉身換色"
+   ],
+   "length_cm": 8,
+   "skill": "sense",
+   "perch": "水池",
+   "rainHide": true,
+   "wander": "garten",
+   "forms": [
+    {
+     "key": "day",
+     "zh": "晴光",
+     "when": {
+      "slot": [
+       "day"
+      ]
+     },
+     "text": "白天的光底下虹帶最鮮，七種顏色分得清清楚楚，鰭邊帶一道白光。"
+    },
+    {
+     "key": "dusk",
+     "zh": "晚霞",
+     "when": {
+      "slot": [
+       "dusk"
+      ]
+     },
+     "text": "黃昏時虹帶轉成橘紅和紫，藍綠幾乎看不見，整條魚像一小片晚霞。"
+    }
+   ],
+   "since": "launch"
+  },
+  {
+   "id": "kroete",
+   "zh": "寶石蟾蜍",
+   "family": "pluvia",
+   "rarity": "uncommon",
+   "where": {
+    "habitat": [
+     "edge",
+     "eaves"
+    ],
+    "slot": [
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "cloudy",
+     "rain"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "drawnBy": [
+    "wasserlaeufer"
+   ],
+   "de": "Die Edelsteinkröte",
+   "latin": "Bufo lapidifer",
+   "look": "矮胖、滿身疣粒的蟾蜍，土褐色的皮濕濕亮亮；眼睛銅金色，瞳孔是橫的。兩眼之間的額頭微微鼓起，皮底下透出一點寶石紅的光。",
+   "source": "中世紀的歐洲人相信，蟾蜍頭裡藏著一顆能解毒的寶石，珠寶匠還把它鑲進戒指。後來才知道，這些「蟾蜍石」其實是遠古一種魚的牙齒化石。",
+   "ref": "Wikipedia 'Toadstone' (bufonite; set in rings and amulets from medieval times to the 18th century; actually fossil teeth of Scheenstia, formerly Lepidotes)",
+   "scout": {
+    "temper": "慢吞吞，很能忍",
+    "likes": "陰天的夜裡，泥土還濕的時候",
+    "potential": 3,
+    "report": "外表普通，被看漏是常事；牠一出現，就表示水黽已經在這一帶待了一陣子。不怕人，被盯著也照樣坐著，只有額頭那點紅光會亮一下。一年四季都可能遇到，冬天也不例外。"
+   },
+   "trace": {
+    "kind": "坐痕",
+    "text": "濕泥上一個圓圓的坐痕，中間落著一粒紅色的小砂"
+   },
+   "tempers": [
+    "坐著不動",
+    "額頭會發亮",
+    "愛躲花盆下"
+   ],
+   "length_cm": 12,
+   "skill": "shard",
+   "perch": "地面",
+   "rainHide": false,
+   "wander": "muenzkabinett",
+   "since": "launch"
+  },
+  {
+   "id": "leviathan",
+   "zh": "暴雨利維坦",
+   "family": "pluvia",
+   "rarity": "legendary",
+   "window": "downpour",
+   "de": "Der Wolkenbruchleviathan",
+   "latin": "Pluviobelua procellosa",
+   "look": "看不見尾巴的巨大身軀，鱗片深灰帶銀，像一整片被雨打濕的瓦頂；背上一排鰭像翻起的浪頭，眼睛是兩盞昏黃的燈。總有一半身子藏在雨幕後面。",
+   "source": "舊約〈約伯記〉第 41 章整章在寫利維坦：誰能用魚鉤釣牠，誰能用繩子壓住牠的舌頭。中文和合本把這個名字譯成了「鱷魚」。",
+   "ref": "Job 41:1 (KJV 'Canst thou draw out leviathan with an hook?'); 和合本 約伯記 41:1「你能用魚鉤釣上鱷魚嗎？能用繩子壓下牠的舌頭嗎？」— BibleGateway CUVMPT",
+   "scout": {
+    "temper": "捉摸不定",
+    "likes": "颱風夜，雨大到看不見對面的屋頂",
+    "potential": 5,
+    "report": "一年只有幾個晚上有機會，非得是真正的豪雨夜，雨小一點都不行。牠不靠近，只在雨幕後面露出一段背；等你看清楚，牠已經沉回去了。初次碰面幾乎留不住，可是每次走，都會丟下一樣東西。十一月到四月，連影子都別想。"
+   },
+   "trace": {
+    "kind": "鱗片",
+    "text": "一片巴掌大的深灰鱗，邊緣泛銀，對著光看，裡頭像有雨一直在下"
+   },
+   "tempers": [
+    "雨越大越近",
+    "只露一段背",
+    "走時不回頭"
+   ],
+   "length_cm": 900,
+   "skill": "trail",
+   "perch": "水池",
+   "rainHide": false,
+   "wander": "galerie",
+   "chance": 0.5,
+   "since": "launch"
+  },
+  {
+   "id": "meiyu",
+   "zh": "梅霖白龍",
+   "family": "pluvia",
+   "rarity": "legendary",
+   "window": "plumRain",
+   "de": "Der Weiße Pflaumenregendrache",
+   "latin": "Nubidraco prunorum",
+   "look": "細長的白龍，鱗片是霧白色，邊緣帶一點梅子的青黃；兩根長鬚垂下來像雨絲。盤著的時候一圈一圈像雲，從不整隻露出來。",
+   "source": "德國老話說，6 月 27 日七眠者節那天的天氣，會一路管上七個禮拜，那天下雨，後面就是一長串雨天。七眠者是傳說裡七個躲進以弗所山洞、一睡將近兩百年的基督徒少年。",
+   "ref": "de.wikipedia 'Siebenschläfertag' (27. Juni; Bauernregel: Wetter am Siebenschläfer hält sieben Wochen; Sieben Schläfer von Ephesus, 195 Jahre geschlafen)",
+   "scout": {
+    "temper": "沉靜，有耐心",
+    "likes": "五六月綿綿不斷的雨",
+    "potential": 5,
+    "report": "牠要的是連續，一天的大雨叫不出牠，連下三天的細雨才行。出場時大半個身子在雲裡，只看得到幾圈白鱗和一截長鬚。性子不急，被看見也不躲，只是慢慢把自己收回雲裡。過了六月，就是明年的事了。"
+   },
+   "trace": {
+    "kind": "鬚",
+    "text": "一根細長的白鬚垂在簷下，摸起來像沾了雨的絲線，怎麼放都是濕的"
+   },
+   "tempers": [
+    "連雨才醒",
+    "盤著不下來",
+    "鬚上掛著雨"
+   ],
+   "length_cm": 600,
+   "skill": "trail",
+   "perch": "穹頂",
+   "rainHide": false,
+   "wander": "kartenzimmer",
+   "chance": 0.5,
+   "since": "launch"
+  },
+  {
+   "id": "moos1",
+   "zh": "苔芽小靈",
+   "family": "flora",
+   "rarity": "common",
+   "line": "moos",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "dawn",
+     "day",
+     "dusk"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "fog",
+     "rain",
+     "storm"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "egg": 1,
+   "de": "Das Moosschöpfchen",
+   "latin": "Bryosylva comata",
+   "look": "拇指高、圓滾滾的小身子，顏色像濕泥土；頭頂一撮翠綠的苔，風一吹就倒向同一邊，苔底下露出兩點黑豆眼。這一階頭上只有苔，還沒開花，也還沒長角。",
+   "source": "德國民間故事裡有一種苔蘚人，個子跟小孩差不多，全身裹著苔，住在樹洞裡。夜裡有一隊幽靈騎馬打獵，專追他們；他們只要躲上樵夫刻了三個十字的樹樁，就安全了。",
+   "ref": "Wikipedia 'Moss people' (Moosleute; object of the Wild Hunt; safe on a stump marked with three crosses, Thuringia/Upper Palatinate), citing Grimm, Deutsche Mythologie (1844); Bechstein, Thüringer Sagenbuch (1858)",
+   "scout": {
+    "temper": "膽小，認了人就黏",
+    "likes": "霧散前的清晨，石牆還濕",
+    "potential": 2,
+    "report": "第一次碰面，十次有九次是往石縫裡鑽。別追，蹲著等，牠自己會探出那撮苔來看你。個子太小，扛不起什麼場面，可是有牠在，同族的小傢伙都比較坐得住。天一黑就收工，夜裡別找牠。"
+   },
+   "trace": {
+    "kind": "苔屑",
+    "text": "石階縫裡一撮苔被拔起來又倒插回去，根朝上"
+   },
+   "tempers": [
+    "一驚就裝石頭",
+    "苔總是翹一邊",
+    "愛蹲在露水邊"
+   ],
+   "length_cm": 8,
+   "skill": "soothe",
+   "perch": "蕨叢",
+   "rainHide": false,
+   "wander": "spielzimmer",
+   "evolve": {
+    "to": "moos2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "moos2",
+   "zh": "花冠森靈",
+   "family": "flora",
+   "rarity": "uncommon",
+   "line": "moos",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "dawn",
+     "day"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "rain"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   },
+   "music": [
+    "mendelssohn"
+   ],
+   "de": "Die Blütenkranzelfe",
+   "latin": "Bryosylva coronata",
+   "look": "細瘦的小人形，四肢像嫩枝，皮膚苔綠帶一點樹皮褐，苔退到肩背上；頭上一圈小花冠，是這一階最醒目的地方。比第一階高出一倍多，還沒有角。",
+   "source": "莎士比亞的喜劇《仲夏夜之夢》裡，仙后和小精靈住在雅典城外的林子裡。孟德爾頌 17 歲替這齣戲寫了序曲，開頭是木管吹的四個和弦；十六年後他才寫完整套配樂，〈結婚進行曲〉就在裡面。",
+   "ref": "Wikipedia 'A Midsummer Night's Dream (Mendelssohn)': Overture Op. 21, finished 6 Aug 1826 at age 17, begins with four chords in the winds; incidental music Op. 61 (1842), incl. Wedding March",
+   "scout": {
+    "temper": "愛漂亮，有點愛現",
+    "likes": "雨停後的早晨，草葉還掛著水",
+    "potential": 3.5,
+    "report": "出場前一定先把頭上那圈花轉正，才肯看你。腳步輕快，跑起來像在跳舞，可是跳不遠，繞兩圈就回原地。秋天以後花冠換成果子，性子也跟著沉下來；冬天整季不見蹤影。"
+   },
+   "trace": {
+    "kind": "花環",
+    "text": "低枝上掛著一段編到一半的花環，最後一朵還沒綁緊"
+   },
+   "tempers": [
+    "先整理花冠",
+    "走路像在跳舞",
+    "看到鏡子就停"
+   ],
+   "length_cm": 22,
+   "skill": "nectar",
+   "perch": "花盆",
+   "rainHide": false,
+   "wander": "musikzimmer",
+   "forms": [
+    {
+     "key": "bloom",
+     "zh": "盛花",
+     "when": {
+      "season": [
+       "spring",
+       "summer"
+      ]
+     },
+     "text": "花冠全開，一圈白和淡粉的小花，花瓣邊緣透著光"
+    },
+    {
+     "key": "berry",
+     "zh": "結果",
+     "when": {
+      "season": [
+       "autumn"
+      ]
+     },
+     "text": "花謝了，頭上換成一圈紅亮的小漿果，四肢的嫩枝轉成銅褐色"
+    }
+   ],
+   "evolve": {
+    "to": "moos3",
+    "drops": 5
+   },
+   "since": "launch"
+  },
+  {
+   "id": "moos3",
+   "zh": "鹿角樹王",
+   "family": "flora",
+   "rarity": "rare",
+   "line": "moos",
+   "stage": 3,
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "dawn",
+     "dusk"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "fog"
+    ],
+    "season": [
+     "autumn",
+     "winter",
+     "spring"
+    ]
+   },
+   "de": "Der Geweihkönig",
+   "latin": "Bryosylva cervicornis",
+   "look": "挺直站著的老樹身形，樹皮厚裂、披滿苔，頭上兩支鹿角往上長成真正的枝椏，枝尖冒新葉。前一階的花冠只剩角根一圈小白花，剪影是一棵頂著鹿角的樹。",
+   "source": "鹿角是哺乳動物身上長得最快的骨頭。長的時候外面包著一層滿是血管的絨皮，長足了，絨皮就脫掉。溫帶的鹿每年掉一次角、再長一次，什麼時候掉，看的是白天的長短。",
+   "ref": "Wikipedia 'Antler': antlers grow faster than any other mammal bone; covered in velvet while growing, shed when full size; in temperate species growth and shedding is annual, controlled by day length",
+   "scout": {
+    "temper": "穩，慢熱",
+    "likes": "起霧的秋天清晨",
+    "potential": 4.5,
+    "report": "存在感強到不用介紹，牠一站出來，周圍的小傢伙都不急著跑了。轉個頭像在移一棵樹，慢得要命，但只要牠肯低頭讓你看角，這場就有機會。中午、雨天、整個夏天，都不用等牠。"
+   },
+   "trace": {
+    "kind": "磨痕",
+    "text": "老樹幹上一人高的地方磨掉一圈皮，白木頭上已經冒出新苔"
+   },
+   "tempers": [
+    "低頭才肯見人",
+    "角上總掛著霜",
+    "一站就是半天"
+   ],
+   "length_cm": 160,
+   "skill": "linger",
+   "perch": "地面",
+   "rainHide": true,
+   "wander": "galerie",
+   "since": "launch"
+  },
+  {
+   "id": "pilz1",
+   "zh": "菌絲小精",
+   "family": "flora",
+   "rarity": "common",
+   "line": "pilz",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "dawn",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "rain",
+     "cloudy",
+     "fog"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "egg": 1,
+   "de": "Der Myzelwicht",
+   "latin": "Mycogenius filamentosus",
+   "look": "一團白絲纏成的小身子，像一球鬆開的棉線，邊緣的細絲一直往外爬，兩點淺褐的眼睛埋在正中。這一階還沒有菌帽。",
+   "source": "美國奧勒岡州一座國家森林的地底下，有一片蜜環菌的菌絲連成同一個個體，鋪了大約 9 平方公里，常被說成地球上最大的生物。地面上看得到的蘑菇，只是它很小的一部分。",
+   "ref": "Wikipedia 'Armillaria ostoyae': colony in Malheur National Forest, Oregon, about 9.1 km² (2,200 acres); 'one of the largest organisms on Earth, if not the largest'",
+   "scout": {
+    "temper": "安靜，到處串門子",
+    "likes": "下了一夜雨的清晨",
+    "potential": 2,
+    "report": "單看牠本身沒什麼看頭：速度慢、個子小，也不太理人。可是牠的絲伸得很遠，哪裡埋了亮晶晶的東西，牠總比別人先摸到。大晴天找不到牠，牠只在陰濕的日子出門。"
+   },
+   "trace": {
+    "kind": "菌絲",
+    "text": "翻開落葉，底下一片白絲織得像蕾絲，還帶著土的潮味"
+   },
+   "tempers": [
+    "哪裡濕往哪裡鑽",
+    "絲總是纏到別人",
+    "一碰就縮成一團"
+   ],
+   "length_cm": 6,
+   "skill": "shard",
+   "perch": "博物桌",
+   "rainHide": false,
+   "wander": "kupferstich",
+   "evolve": {
+    "to": "pilz2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "pilz2",
+   "zh": "菌帽地精",
+   "family": "flora",
+   "rarity": "uncommon",
+   "line": "pilz",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "dawn",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "rain",
+     "fog",
+     "cloudy"
+    ],
+    "season": [
+     "autumn",
+     "winter",
+     "spring"
+    ]
+   },
+   "de": "Der Fliegenpilzgnom",
+   "latin": "Mycogenius pileatus",
+   "look": "矮壯的小地精，白色菌柄長成身子，腰間一圈菌環像短裙；頭戴紅底白點的大菌帽，帽簷寬過肩膀。前一階的白絲只剩腳底一把細根。",
+   "source": "「地精」這個字，是 16 世紀的瑞士醫生帕拉塞爾蘇斯造的。他寫過一本書講四種元素裡的精靈，說地精在土裡走動，就像人在空氣裡走路一樣容易。那本書在他死後才出版。",
+   "ref": "Wikipedia 'Gnome': Renaissance Latin gnomus first appears in Paracelsus, Liber de Nymphis, Sylphis, Pygmaeis et Salamandris et de caeteris spiritibus (publ. posthumously, Nysa 1566); gnomes move through solid earth as easily as humans move through air",
+   "scout": {
+    "temper": "倔強，愛顯擺帽子",
+    "likes": "霧濃的秋天傍晚",
+    "potential": 3,
+    "report": "脾氣比個子大得多，被盯著看會把帽簷壓低，站著不動跟你耗。在土裡來去自如，一不注意就從你腳邊的另一頭冒出來。夏天別等，那一季牠都待在地底下。"
+   },
+   "trace": {
+    "kind": "菌皮",
+    "text": "落葉上一小片紅色的菌皮，上面還黏著三顆白疣"
+   },
+   "tempers": [
+    "帽子歪了會生氣",
+    "從土裡打招呼",
+    "數不清自己幾歲"
+   ],
+   "length_cm": 20,
+   "skill": "reveal",
+   "perch": "蕨叢",
+   "rainHide": false,
+   "wander": "spielzimmer",
+   "evolve": {
+    "to": "pilz3",
+    "drops": 5
+   },
+   "since": "launch"
+  },
+  {
+   "id": "pilz3",
+   "zh": "仙女環菌王",
+   "family": "flora",
+   "rarity": "rare",
+   "line": "pilz",
+   "stage": 3,
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "night"
+    ],
+    "weather": [
+     "rain",
+     "fog"
+    ],
+    "season": [
+     "autumn"
+    ]
+   },
+   "music": [
+    "mendelssohn"
+   ],
+   "de": "Der Hexenringkönig",
+   "latin": "Mycogenius strigarum",
+   "look": "高瘦的菌王，灰褐色大菌帽像斗篷一樣罩到膝蓋，帽緣垂著一圈細絲；腳邊永遠圍著一圈小蘑菇，跟著牠移動。前一階的紅白點褪成帽頂幾點淡斑。",
+   "source": "德國老話說，女巫在 4 月 30 日的夜裡圍成一圈跳舞，草地上留下的那圈蘑菇就叫「女巫環」。其實是地底的菌絲從中心往外長，蘑菇只冒在最外圈。法國東北部貝爾福附近有一圈，半徑大約 300 公尺，估計已經長了 700 多年。",
+   "ref": "Wikipedia 'Fairy ring': German Hexenringe, thought to mark witches' dancing on Walpurgis Night; mycelium moves outward from the centre; ring near Belfort, France (Infundibulicybe geotropa), radius about 300 m, over 700 years old",
+   "scout": {
+    "temper": "孤高，只認自己的場子",
+    "likes": "秋天下雨的深夜",
+    "potential": 4.5,
+    "report": "出場條件是全族最嚴的：要秋天，要夜裡，還要下雨或起霧。牠從不自己走進來，總是先有那圈蘑菇，牠才從圈心站起來。被牠發現你在看，牠會繞著圈慢慢走，一圈比一圈遠。"
+   },
+   "trace": {
+    "kind": "菌圈",
+    "text": "草地上一圈顏色比較深的草，昨天還沒有，圈裡的露水全被踩乾"
+   },
+   "tempers": [
+    "只在圈裡跳舞",
+    "聽見琴聲才起身",
+    "繞著人走三圈"
+   ],
+   "length_cm": 45,
+   "skill": "trail",
+   "perch": "地面",
+   "rainHide": false,
+   "wander": "garten",
+   "since": "launch"
+  },
+  {
+   "id": "schnee1",
+   "zh": "雪鈴芽",
+   "family": "flora",
+   "rarity": "common",
+   "line": "schnee",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "edge",
+     "eaves"
+    ],
+    "slot": [
+     "dawn",
+     "day"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "fog"
+    ],
+    "season": [
+     "winter",
+     "spring"
+    ]
+   },
+   "egg": 1,
+   "de": "Der Schneespross",
+   "latin": "Nivicampana perforans",
+   "look": "一根白綠色的嫩芽從土裡探出半截，頂上兩片硬葉尖緊緊合著，包住一顆還沒打開的小白苞，底下一顆圓鱗莖當腳。這一階只有尖，還沒有花。",
+   "source": "雪花蓮的法文名字叫 perce-neige，意思是「鑽破雪」。它冬天冒出土的時候，葉尖先頂出來，把花苞護在中間往上推。",
+   "ref": "Wikipédia FR 'Galanthus nivalis' (nom vernaculaire Perce-neige); University of Wisconsin–Madison Extension, 'Snowdrops, Galanthus spp.' (hort.extension.wisc.edu): leaf tips protect the flower bud as they push up through the soil",
+   "scout": {
+    "temper": "倔，越冷越有精神",
+    "likes": "結霜的晴天早晨",
+    "potential": 2,
+    "report": "個頭最小，卻是冬天最早到場的一個，土還硬著牠就頂出來了。站得直，風吹不倒，但一碰就縮回土裡，別伸手。春天一過就不再出現，夏秋兩季別白等。"
+   },
+   "trace": {
+    "kind": "雪洞",
+    "text": "薄雪上一個筆尖大的小洞，洞底露出一點白綠"
+   },
+   "tempers": [
+    "土還硬就出門",
+    "葉尖朝天站好",
+    "怕人呵氣"
+   ],
+   "length_cm": 7,
+   "skill": "soothe",
+   "perch": "花盆",
+   "rainHide": true,
+   "wander": "kartenzimmer",
+   "evolve": {
+    "to": "schnee2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "schnee2",
+   "zh": "雪花蓮精",
+   "family": "flora",
+   "rarity": "uncommon",
+   "line": "schnee",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "dawn",
+     "day"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "fog"
+    ],
+    "season": [
+     "winter"
+    ]
+   },
+   "music": [
+    "vivaldi"
+   ],
+   "de": "Die Schneeglöckchenfee",
+   "latin": "Nivicampana tremula",
+   "look": "細長的綠莖身子，兩片窄葉像手臂垂在身側；頭是一朵低垂的白鈴花，三片外瓣張開像裙擺，裡面露出帶綠點的內瓣。走路時那朵鈴一直輕輕發抖。",
+   "source": "韋瓦第的小提琴協奏曲《四季》，每一首前面都附了一首十四行詩。〈冬〉第一樂章的詩句，寫人在冰冷的雪裡發抖，一直跺腳，冷到牙齒打顫。",
+   "ref": "Vivaldi, Le quattro stagioni, Op. 8 (Amsterdam 1725), 'L'inverno' RV 297, 1st mvt sonnet 'Agghiacciato tremar trà nevi algenti' (shivering, stamping feet, chattering teeth); Wikipedia 'The Four Seasons (Vivaldi)'",
+   "scout": {
+    "temper": "怕冷又愛出門",
+    "likes": "冬天起霧的早上",
+    "potential": 3,
+    "report": "整個冬天出勤紀錄最穩的一隻，只要不下雨，早上幾乎都在。牠一直在抖，那不是緊張，是天生這樣。天黑以後看不到，冬天一過也一樣。"
+   },
+   "trace": {
+    "kind": "雪印",
+    "text": "雪面上一串小小的凹點，間距一樣，每個旁邊都抖落一點雪粉"
+   },
+   "tempers": [
+    "一直輕輕發抖",
+    "低頭不看人",
+    "只挑冬天出門"
+   ],
+   "length_cm": 15,
+   "skill": "nectar",
+   "perch": "蕨叢",
+   "rainHide": true,
+   "wander": "musikzimmer",
+   "evolve": {
+    "to": "schnee3",
+    "drops": 5
+   },
+   "since": "launch"
+  },
+  {
+   "id": "schnee3",
+   "zh": "聖燭鈴后",
+   "family": "flora",
+   "rarity": "rare",
+   "line": "schnee",
+   "stage": 3,
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "dawn"
+    ],
+    "weather": [
+     "clear",
+     "fog"
+    ],
+    "season": [
+     "winter"
+    ]
+   },
+   "de": "Die Lichtmesskönigin",
+   "latin": "Nivicampana candelaria",
+   "look": "修長挺直的花莖身形，頭頂垂著三朵白鈴排成一頂小冠，每朵鈴心亮著一點燭火似的暖光；裙擺是層層白花瓣。比前一階高出一倍，剪影像一支點亮的燭台。",
+   "source": "英國人把雪花蓮叫「聖燭節的鈴」，因為它常在 2 月 2 日前後開。聖燭節記念馬利亞和約瑟抱著出生四十天的耶穌進聖殿，教會在那天祝福一整年要用的蠟燭。",
+   "ref": "Woodland Trust, 'Snowdrop (Galanthus nivalis)': alternative name Candlemas Bells; plant-lore.com: name reflects flowering around 2 February; Wikipedia 'Candlemas': 2 February, 40 days from 25 December, Presentation of Jesus at the Temple, candles blessed and used for the rest of the year",
+   "scout": {
+    "temper": "端莊，不好親近",
+    "likes": "霧剛散的冬天清晨",
+    "potential": 4,
+    "report": "冬天清晨的專屬球員，晴天或起霧才來，下雨就整天不見。牠出場不慌不忙，先把三朵鈴一朵一朵點亮，才肯抬頭。鈴沒全亮之前，什麼都別做。"
+   },
+   "trace": {
+    "kind": "燭淚",
+    "text": "窗台上一滴白蠟，蠟裡封著一片雪花蓮的花瓣"
+   },
+   "tempers": [
+    "先點燈才抬頭",
+    "等到二月才開口",
+    "走路不出聲"
+   ],
+   "length_cm": 30,
+   "skill": "sense",
+   "perch": "銅架",
+   "rainHide": true,
+   "wander": "vorzimmer",
+   "since": "launch"
+  },
+  {
+   "id": "palme1",
+   "zh": "椰殼小芽",
+   "family": "flora",
+   "rarity": "common",
+   "line": "palme",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "dawn",
+     "day",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "fog",
+     "rain",
+     "storm"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "de": "Der Kokoskeimling",
+   "latin": "Vitreopalma nucicola",
+   "look": "半顆棕色毛椰殼當身體，殼上三個圓眼，只睜開一個；從那個眼裡冒出一支摺扇似的嫩綠芽，走路時整個殼左右搖。",
+   "source": "椰子殼的一頭有三個「眼」，只有一個是軟的。椰子發芽的時候，芽就從那個軟的眼鑽出來。",
+   "ref": "Beveridge, Kalaipandian, Yang & Adkins, 'Fruit Biology of Coconut (Cocos nucifera L.)', Plants 11(23):3293 (2022), PMC9738799: three eyes, one soft; the embryonic shoot emerges through the soft eye, the 'germ pore'",
+   "scout": {
+    "temper": "好動，滾到哪睡到哪",
+    "likes": "悶熱的午後，玻璃上全是水氣",
+    "potential": 1.5,
+    "report": "溫室裡一年到頭都碰得到，是全族最不挑天氣的一隻。殼硬，摔了也不痛，所以常常自己滾下花台。現在還撐不起場面，殼裡那支芽要好幾季才長得開。"
+   },
+   "trace": {
+    "kind": "椰纖",
+    "text": "花盆邊一撮棕色的椰殼纖維，捲成一個小鳥巢的樣子"
+   },
+   "tempers": [
+    "滾著走比較快",
+    "睡覺不分晝夜",
+    "殼上沾滿土"
+   ],
+   "length_cm": 12,
+   "skill": "shard",
+   "perch": "水池",
+   "rainHide": false,
+   "wander": "kartenzimmer",
+   "evolve": {
+    "to": "palme2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "palme2",
+   "zh": "棕櫚扇精",
+   "family": "flora",
+   "rarity": "uncommon",
+   "line": "palme",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "dawn",
+     "day",
+     "dusk"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "fog",
+     "rain",
+     "storm"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "de": "Der Fächerpalmengeist",
+   "latin": "Vitreopalma flabellifera",
+   "look": "矮棕櫚長成的身子，粗短樹幹披著褐色纖維，頂上一片大扇葉當頭，葉片一條條摺著，平常半闔，激動時整把打開。椰殼只剩腳底一圈碎片。",
+   "source": "1786 年秋天，德國詩人歌德在義大利帕多瓦的植物園看見一棵矮扇棕，葉子從下往上一片一片換了樣子。他把那一串葉子剪下來帶回威瑪，這個念頭後來寫進了他的《植物變形記》。那棵棕櫚 1585 年種下，到現在還在，叫歌德棕櫚。",
+   "ref": "Friedrich-Schiller-Universität Jena, Goethe exhibition tour (goethe.uni-jena.de/en/242): Padua botanical garden, Sept 1786, dwarf fan palm, leaf sequence cut and taken to Weimar; Wikipedia 'Orto botanico di Padova': 'Goethe's palm' planted 1585; Metamorphosis of Plants publ. 1790",
+   "scout": {
+    "temper": "熱心過頭",
+    "likes": "暴雨前悶熱的那一刻",
+    "potential": 3,
+    "report": "勤快得有點過頭，誰熱了牠就過去搧，搧到對方捨不得走。颳風下雨照樣出場，只有夜裡會把扇子闔起來睡覺。給牠一點空間，牠整把扇子打開的那一下，場面就是牠的。"
+   },
+   "trace": {
+    "kind": "風跡",
+    "text": "一小片落葉全朝同一個方向倒，像剛有人在那裡搧過"
+   },
+   "tempers": [
+    "誰熱就替誰搧",
+    "闔起扇子生悶氣",
+    "颳風也不收工"
+   ],
+   "length_cm": 60,
+   "skill": "linger",
+   "perch": "棕櫚",
+   "rainHide": false,
+   "wander": "bibliothek",
+   "evolve": {
+    "to": "palme3",
+    "drops": 5
+   },
+   "since": "launch"
+  },
+  {
+   "id": "palme3",
+   "zh": "溫室棕櫚王",
+   "family": "flora",
+   "rarity": "rare",
+   "line": "palme",
+   "stage": 3,
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "day"
+    ],
+    "weather": [
+     "clear"
+    ],
+    "season": [
+     "summer"
+    ]
+   },
+   "de": "Der Palmenhauskönig",
+   "latin": "Vitreopalma schoenbrunnensis",
+   "look": "高到頂著玻璃穹頂的棕櫚王，樹幹筆直，一圈圈葉痕像鑄鐵環，半腰睜著兩隻琥珀色的眼；頂上一大蓬羽狀葉向四面垂下，葉尖碰著玻璃。前一階的扇子長成了一整頂葉冠。",
+   "source": "維也納美泉宮的棕櫚溫室 1882 年開幕，全是鐵架和玻璃，最高的地方有 25 公尺。溫室正中央的位置，一向留給全館最高的那棵樹。",
+   "ref": "Wikipedia 'Palmenhaus Schönbrunn': opened by Franz Joseph I on 19 June 1882; 111 m long, 28 m wide, 25 m high, wrought and cast iron; the centre has traditionally held the tallest plant (currently a Livistona chinensis planted 2008)",
+   "scout": {
+    "temper": "威嚴，怕冷",
+    "likes": "夏天正午，萬里無雲",
+    "potential": 4.5,
+    "report": "只在夏天晴朗的白天露面，條件窄得讓人心急，可是一出場就把整片天光都佔了。牠不動，你也拿牠沒辦法，比的是誰先沉不住氣。陰天、雨天、早晚，一律缺席。"
+   },
+   "trace": {
+    "kind": "刮痕",
+    "text": "穹頂玻璃內側一道新的細刮痕，高度剛好跟最高那片葉尖齊"
+   },
+   "tempers": [
+    "頭頂著玻璃睡",
+    "太陽一斜就閉眼",
+    "一百年才長一截"
+   ],
+   "length_cm": 320,
+   "skill": "sense",
+   "perch": "穹頂",
+   "rainHide": true,
+   "wander": "galerie",
+   "since": "launch"
+  },
+  {
+   "id": "igel1",
+   "zh": "松果小刺蝟",
+   "family": "flora",
+   "rarity": "common",
+   "line": "igel",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "edge",
+     "eaves"
+    ],
+    "slot": [
+     "dawn",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "fog"
+    ],
+    "season": [
+     "autumn",
+     "winter"
+    ]
+   },
+   "egg": 1,
+   "de": "Der Zapfenigel",
+   "latin": "Strobilerinaceus hygrometricus",
+   "look": "背上不是刺，是一片片木質的松果鱗，縮起來整隻就是一顆松果，只露出尖鼻和兩點黑眼；天乾鱗片張開，空氣一濕就一片片合攏。比栗殼刺蝟小一號，鱗是松果的褐。",
+   "source": "松果的鱗片，空氣一濕就慢慢合起來，乾了又張開。成熟的松果細胞早就死了，鱗片照樣會動；1997 年《自然》期刊上一篇短文說明了原因，是鱗片裡外兩層吸了水，脹得不一樣多。",
+   "ref": "C. Dawson, J. F. V. Vincent & A.-M. Rocca, 'How pine cones open', Nature 390:668 (1997), doi:10.1038/37745",
+   "scout": {
+    "temper": "謹慎，愛操心天氣",
+    "likes": "秋冬晴朗乾爽的傍晚",
+    "potential": 2,
+    "report": "最會看天的一隻，牠的鱗片一合，半天內多半要下雨。膽子小，聽到腳步聲就縮成一顆松果，在地上一躺十分鐘不動。雨天找不到牠，牠早就躲好了。"
+   },
+   "trace": {
+    "kind": "松果",
+    "text": "門檻邊一排松果的鱗片全合著，天卻還是晴的"
+   },
+   "tempers": [
+    "鱗片一合就躲",
+    "睡前先聞風",
+    "縮成一顆不理人"
+   ],
+   "length_cm": 10,
+   "skill": "shard",
+   "perch": "地面",
+   "rainHide": true,
+   "wander": "garten",
+   "forms": [
+    {
+     "key": "autumn",
+     "zh": "秋鱗",
+     "when": {
+      "season": [
+       "autumn"
+      ]
+     },
+     "text": "鱗片張開，顏色是新鮮的褐，縫裡卡著一兩片落葉"
+    },
+    {
+     "key": "winter",
+     "zh": "冬眠",
+     "when": {
+      "season": [
+       "winter"
+      ]
+     },
+     "text": "縮成緊緊的一顆，鱗片全合上，尖端結了一層白霜，只露出鼻尖"
+    }
+   ],
+   "evolve": {
+    "to": "igel2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "igel2",
+   "zh": "栗殼刺蝟",
+   "family": "flora",
+   "rarity": "uncommon",
+   "line": "igel",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "autumn",
+     "winter"
+    ]
+   },
+   "drawnBy": [
+    "marienkaefer"
+   ],
+   "music": [
+    "vivaldi"
+   ],
+   "de": "Der Kastanienigel",
+   "latin": "Strobilerinaceus castaneus",
+   "look": "背上一整片細密的綠褐長刺，像剛落地的栗子刺殼，刺縫裡露出栗紅色的毛；圓臉、濕亮的鼻頭，肚子底下抱著一顆油亮的栗子。比第一階大一圈，鱗片換成了真的尖刺。",
+   "source": "韋瓦第的小提琴協奏曲《四季》，〈秋〉的第一樂章是村民慶祝收成，喝到醉倒。第二樂章叫「睡著的醉漢」，配的詩說，這個季節讓大家都想好好睡上一覺。",
+   "ref": "Vivaldi, Le quattro stagioni, Op. 8, 'L'autunno' RV 293: 1st mvt harvest feast; 2nd mvt Adagio molto 'Ubriachi dormienti'; sonnet '...la Staggion ch'invita tanti e tanti d'un dolcissimo sonno al bel godere'; Wikipedia 'The Four Seasons (Vivaldi)'",
+   "scout": {
+    "temper": "貪吃，吃飽就睏",
+    "likes": "秋冬傍晚，街角飄著烤栗子香",
+    "potential": 3.5,
+    "report": "七星瓢蟲出現的地方，牠多半也會跟來，不必刻意找。刺看起來兇，其實最好說話，給牠時間把栗子吃完，牠就不急著走。清早和白天看不到牠，那時候牠正睡得沉。"
+   },
+   "trace": {
+    "kind": "栗殼",
+    "text": "落葉堆裡一個剝開的栗子刺殼，裡面乾乾淨淨，刺全朝同一邊理順"
+   },
+   "tempers": [
+    "吃飽就打盹",
+    "刺上插著落葉",
+    "抱著栗子不放"
+   ],
+   "length_cm": 18,
+   "skill": "soothe",
+   "perch": "博物桌",
+   "rainHide": true,
+   "wander": "spielzimmer",
+   "since": "launch"
+  },
+  {
+   "id": "steinschildkroete",
+   "zh": "苔蘚石龜",
+   "family": "flora",
+   "rarity": "common",
+   "where": {
+    "habitat": [
+     "edge",
+     "eaves"
+    ],
+    "slot": [
+     "dawn",
+     "day",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "rain",
+     "cloudy",
+     "fog"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "music": [
+    "saint-saens"
+   ],
+   "de": "Die Bemooste Steinschildkröte",
+   "latin": "Muscochelys lentissima",
+   "look": "龜殼是一塊圓灰石，石面長滿青苔和兩三株小蕨，縮著的時候看不出是活的；頭和四隻灰綠短腳伸出來，才認得是一隻龜。",
+   "source": "法國作曲家聖桑的《動物狂歡節》裡有一段〈烏龜〉：弦樂把奧芬巴哈輕歌劇《地獄中的奧菲斯》裡那首飛快的康康舞曲，拉得又慢又拖。聖桑生前不准這套曲子公開演出，只讓〈天鵝〉先出版。",
+   "ref": "Saint-Saëns, Le carnaval des animaux (Feb 1886), IV 'Tortues': strings play Offenbach's 'Galop infernal' (can-can) from Orphée aux enfers at a slow pace; only 'Le cygne' published in his lifetime (1887); Wikipedia 'The Carnival of the Animals'",
+   "scout": {
+    "temper": "慢，非常慢",
+    "likes": "下毛毛雨的陰天",
+    "potential": 2,
+    "report": "速度是全隊最後一名，這點不用討論。可是牠不怕人，你蹲在旁邊等，牠照樣慢慢啃牠的苔。雨天和霧天最常碰到；出太陽的日子，牠把頭縮回石頭裡，一整天不出來。"
+   },
+   "trace": {
+    "kind": "拖痕",
+    "text": "濕沙上兩道平行的淺溝，中間一條細線，旁邊掉了幾片苔"
+   },
+   "tempers": [
+    "一步要想很久",
+    "背上長了蕨",
+    "愛聽慢板"
+   ],
+   "length_cm": 14,
+   "skill": "reveal",
+   "perch": "水池",
+   "rainHide": false,
+   "wander": "muenzkabinett",
+   "since": "launch"
+  },
+  {
+   "id": "bernsteinbluete",
+   "zh": "琥珀古花",
+   "family": "flora",
+   "rarity": "amber",
+   "de": "Die Bernsteinblüte",
+   "latin": "Succinanthus aeternus",
+   "look": "一朵五瓣小花封在蜂蜜色的琥珀裡，琥珀底下長出兩根細細的金色根當腳，走起來像一顆會動的水滴。花心的雄蕊根根分明，光一照，整顆透出暖黃。",
+   "source": "波羅的海的琥珀裡封過一朵寬 2.8 公分的花，是琥珀裡找到最大的一朵，被樹脂包住超過三千三百萬年。它 1872 年就寫進了文獻；到了 2023 年，研究者取出它雄蕊裡的花粉，才發現當年把它歸錯了類。",
+   "ref": "E.-M. Sadowski & C.-C. Hofmann, 'The largest amber-preserved flower revisited', Scientific Reports 13 (2023), doi:10.1038/s41598-022-24549-z (Stewartia kowalewskii Caspary 1872 → Symplocos kowalewskii; 28 mm; Late Eocene Baltic amber, 38–33.9 Ma)",
+   "scout": {
+    "temper": "古老，有耐心",
+    "likes": "乾燥的晴天，陽光斜照進來",
+    "potential": 4,
+    "report": "不是野外遇上的，是學會一點一點從琥珀裡請出來的，所以溫室裡什麼對牠都陌生。動作很慢，一樣東西要看很久才肯靠近。怕潮，下雨天整天躲在葉子底下。"
+   },
+   "trace": {
+    "kind": "樹脂",
+    "text": "博物桌上一粒蜂蜜色的樹脂珠，對著光看，裡面有一根細細的花絲"
+   },
+   "tempers": [
+    "看光看很久",
+    "怕潮愛曬太陽",
+    "一動就叮一聲"
+   ],
+   "length_cm": 3,
+   "skill": "sense",
+   "perch": "博物桌",
+   "rainHide": true,
+   "wander": "muenzkabinett",
+   "since": "launch"
+  },
+  {
+   "id": "sonnenblume",
+   "zh": "日晷向日葵",
+   "family": "flora",
+   "rarity": "common",
+   "where": {
+    "habitat": [
+     "edge",
+     "terrace"
+    ],
+    "slot": [
+     "dawn",
+     "day"
+    ],
+    "weather": [
+     "clear"
+    ],
+    "season": [
+     "summer",
+     "autumn"
+    ]
+   },
+   "music": [
+    "grieg"
+   ],
+   "de": "Die Sonnenuhrblume",
+   "latin": "Gnomonanthus horarius",
+   "look": "及膝高的小向日葵，莖是身子，兩片大葉當手，花盤是臉，種子在中間排成螺旋，金黃花瓣像一圈鬃毛。腳下的影子像日晷的指針，跟著時辰挪位置。",
+   "source": "年輕的向日葵白天跟著太陽從東轉到西，夜裡再轉回東邊等日出。開了花以後就停下來，一直朝東。2016 年美國加州大學戴維斯分校的研究發現，朝東的花早上暖得比較快，招來的授粉昆蟲是朝西的五倍。",
+   "ref": "Atamian et al., 'Circadian regulation of sunflower heliotropism, floral orientation, and pollinator visits', Science 353:587 (2016); UC Davis news 'Sunflowers Move by the Clock' (4 Aug 2016): east-facing heads warm faster, five times as many pollinators",
+   "scout": {
+    "temper": "開朗，認死理",
+    "likes": "夏末晴朗的早上",
+    "potential": 2.5,
+    "report": "只認太陽，陰天雨天直接缺席。早上最好找，臉朝東站得筆直；傍晚以後就收工了。蜜多，身邊老是跟著幾隻蜂。"
+   },
+   "trace": {
+    "kind": "花粉",
+    "text": "東邊窗台上落了一層金黃的花粉，西邊那一半乾乾淨淨"
+   },
+   "tempers": [
+    "臉一直朝東",
+    "陰天就低頭",
+    "影子比人準時"
+   ],
+   "length_cm": 40,
+   "skill": "nectar",
+   "perch": "花盆",
+   "rainHide": true,
+   "wander": "vorzimmer",
+   "forms": [
+    {
+     "key": "east",
+     "zh": "朝東",
+     "when": {
+      "slot": [
+       "dawn"
+      ]
+     },
+     "text": "花盤低低朝向東邊，花瓣還半捲著，背面掛著露水"
+    },
+    {
+     "key": "noon",
+     "zh": "正午",
+     "when": {
+      "slot": [
+       "day"
+      ]
+     },
+     "text": "花盤抬到幾乎朝天，花瓣全開，腳下的影子縮到最短"
+    }
+   ],
+   "since": "launch"
+  },
+  {
+   "id": "koenigin_nacht",
+   "zh": "夜之后曇花",
+   "family": "flora",
+   "rarity": "rare",
+   "where": {
+    "habitat": [
+     "edge"
+    ],
+    "slot": [
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "summer"
+    ]
+   },
+   "de": "Die Königin der Nacht",
+   "latin": "Noctiregina semelflorens",
+   "look": "攀緣仙人掌的細長莖纏成修長的身形，莖上有細刺和氣根；頭頂一朵碗大的白花，外圈細長的金褐萼片往後翻，像一圈光。白天花是合著的，只有夜裡整朵打開。",
+   "source": "英國醫生桑頓從 1799 年起分冊出版一套花卉圖譜《花之神殿》，其中一張畫的是德文叫「夜之后」的大花蛇鞭柱。畫的背景是月光下的教堂，鐘樓的鐘指著十二點，他說那是這種花開得最滿的時刻。",
+   "ref": "R. J. Thornton, The Temple of Flora (1799–1807), plate 'The Night-Blowing Cereus' (flower by Philip Reinagle, moonlit background with clock tower by Abraham Pether, mezzotint dated 1800); Thornton: 'the turret-clock points XII, the hour at night when this flower is in its full expanse'; Univ. of Glasgow Library, Book of the Month, April 2000",
+   "scout": {
+    "temper": "高傲",
+    "likes": "夏天無雨的深夜",
+    "potential": 4,
+    "report": "夏天的夜裡才排得到牠，白天、雨天、其他季節全都不用想。開場前一點徵兆也沒有，香味一飄過來，牠已經站在那裡。天亮前一定謝場，看得到牠的就是這幾個鐘頭。"
+   },
+   "trace": {
+    "kind": "香味",
+    "text": "半夜忽然飄來一陣香草混著橙花的甜香，天亮前就散得一點不剩"
+   },
+   "tempers": [
+    "只開一夜",
+    "白天閉著眼",
+    "香味比人先到"
+   ],
+   "length_cm": 30,
+   "skill": "linger",
+   "perch": "銅架",
+   "rainHide": true,
+   "wander": "kupferstich",
+   "since": "launch"
+  },
+  {
+   "id": "hirsch",
+   "zh": "春分白鹿",
+   "family": "flora",
+   "rarity": "legendary",
+   "window": "equinox",
+   "de": "Der Weiße Hirsch der Tagundnachtgleiche",
+   "latin": "Leucocervus aequinoctialis",
+   "look": "通體雪白的大雄鹿，四肢修長，身上的白毛細看是一層白樺樹皮似的薄片，晨光裡泛一點淡金；鹿角像兩株剛發芽的白樺，枝上冒著嫩葉。跟鹿角樹王不同，牠是真正四腳著地的鹿形。",
+   "source": "傳說聖休伯特年輕時愛打獵，連耶穌受難日的早上也上山。一頭雄鹿轉過身來，兩支角中間有一個十字架，有個聲音勸他歸向上帝。他後來做了列日的第一任主教，也成了獵人的主保聖人。",
+   "ref": "Wikipedia 'Hubertus': Good Friday hunt, stag with a crucifix between its antlers, voice warning him; founder and first bishop of Liège; d. 727; feast 3 November; patron of hunters; the stag story was borrowed from St Eustace and attached to Hubert in the 15th century",
+   "scout": {
+    "temper": "安靜，不讓人靠近",
+    "likes": "春分前後的天剛亮",
+    "potential": 5,
+    "report": "春分前後那幾天的晨昏，牠會從林緣走過，走得不快，但從不停下。第一次碰面幾乎都只是遠遠一眼，牠就轉進樹後了。別追，追了反而什麼都留不下。"
+   },
+   "trace": {
+    "kind": "鹿角",
+    "text": "一截雪白的鹿角尖，斷口帶著一圈嫩綠的苔，握在手裡還有一點溫"
+   },
+   "tempers": [
+    "只走晨昏的路",
+    "回頭只看一次",
+    "不在泥上留印"
+   ],
+   "length_cm": 190,
+   "skill": "trail",
+   "perch": "地面",
+   "rainHide": true,
+   "wander": "garten",
+   "chance": 0.5,
+   "since": "launch"
+  },
+  {
+   "id": "alraune",
+   "zh": "曼德拉草王",
+   "family": "flora",
+   "rarity": "legendary",
+   "window": "solstice",
+   "de": "Der Alraunkönig",
+   "latin": "Clamoradix brumalis",
+   "look": "從花盆裡站起來的曼德拉草：褐色粗根分成兩腿兩手，根上的皺紋像一張老人的臉，頭頂一大叢深綠皺葉，葉心開著幾朵淡紫小鐘花。根鬚拖在地上，走過的地方留一道土痕。",
+   "source": "維也納的奧地利國家圖書館，收著一本大約 512 年畫成的藥草書。書前一張圖裡，代表「發現」的女子把曼德拉草根遞給古希臘醫生狄奧斯科里德斯，腳邊躺著一條快死的狗。老傳說講，曼德拉草拔出土時會尖叫，聽到的人會死，所以要綁在狗身上讓狗去拔。",
+   "ref": "Vienna Dioscurides, ÖNB Cod. med. gr. 1, fol. 4v (Heuresis hands Dioscurides a mandrake root, a dying dog at her feet): Universität Tübingen UB page on the Wiener Dioskurides (uni-tuebingen.de/en/74075); Wikipedia 'Vienna Dioscurides', 'Mandrake' (scream kills those who hear; dog used to pull the root, cf. Josephus)",
+   "scout": {
+    "temper": "孤僻，嗓門極大",
+    "likes": "一年最長的那一夜",
+    "potential": 5,
+    "report": "冬至那一兩夜才從盆裡站起來，其他日子都裝成一盆普通的草。牠不跑，可是一開口，周圍的生靈全都散了。第一次見面別硬來；牠肯留下一截根，就是還願意再見。"
+   },
+   "trace": {
+    "kind": "根鬚",
+    "text": "一截人形的細根，腰上纏著一圈紅絲線，像有人替牠綁過"
+   },
+   "tempers": [
+    "冬至才肯起身",
+    "一開口滿場散",
+    "嫌花盆太小"
+   ],
+   "length_cm": 35,
+   "skill": "trail",
+   "perch": "花盆",
+   "rainHide": false,
+   "wander": "bibliothek",
+   "chance": 1.0,
+   "since": "launch"
+  },
+  {
+   "id": "fuchs1",
+   "zh": "星砂小狐",
+   "family": "astra",
+   "rarity": "common",
+   "line": "fuchs",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "terrace",
+     "edge"
+    ],
+    "slot": [
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "egg": 1,
+   "de": "Der Sternsandfuchs",
+   "latin": "Astrovulpes harenosa",
+   "look": "小狐的身形，耳朵大得不成比例，口鼻短；深藍灰的毛，尾巴短而蓬，只有尾尖一截像沾了細沙，閃著碎碎的金白星點。後兩階的尾巴越長越銀，牠還只有尾尖那一點亮。",
+   "source": "捷克的研究人員看了八十多隻紅狐撲老鼠，發現牠們多半朝東北方跳，而且朝這個方向撲，抓中的比例最高。他們猜狐狸感覺得到地球的磁場。",
+   "ref": "Červený J., Begall S., Koubek P., Nováková P., Burda H. (2011) 'Directional preference may enhance hunting accuracy in foraging foxes', Biology Letters, doi:10.1098/rsbl.2010.1145",
+   "scout": {
+    "temper": "好奇大過膽小",
+    "likes": "雲剛散開的黃昏",
+    "potential": 2,
+    "report": "撲之前會歪著頭聽很久，聽準了才跳，所以出手少，落空也少。膽子不大，逃到一半常常停下來回頭看。陰天照樣出來，起霧就不見了。"
+   },
+   "trace": {
+    "kind": "小坑",
+    "text": "草地上一排淺淺的小坑，坑口全朝東北，坑邊黏著幾粒會亮的細沙"
+   },
+   "tempers": [
+    "跳前先歪頭",
+    "逃了又回頭",
+    "尾巴藏不住"
+   ],
+   "length_cm": 35,
+   "skill": "shard",
+   "perch": "蕨叢",
+   "rainHide": true,
+   "wander": "kartenzimmer",
+   "evolve": {
+    "to": "fuchs2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "fuchs2",
+   "zh": "銀尾狐",
+   "family": "astra",
+   "rarity": "uncommon",
+   "line": "fuchs",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "terrace",
+     "edge"
+    ],
+    "slot": [
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "music": [
+    "puccini"
+   ],
+   "de": "Der Silberschwanzfuchs",
+   "latin": "Astrovulpes argenticauda",
+   "look": "比星砂小狐高一截，腿長、臉尖，深藍灰的身體配一條整條銀色的大尾巴，長度跟身體差不多；尾毛裡的星點排成一圈一圈。銀色從尾尖一路長到了尾根，這是牠跟第一階最大的差別。",
+   "source": "義大利作曲家浦契尼的歌劇《杜蘭朵》第三幕，王子唱〈公主徹夜未眠〉。那一夜全城都不准睡，他在曲子最後要黑夜散去、星星落下，因為天一亮他就贏了。",
+   "ref": "Puccini, Turandot, Act III, aria 'Nessun dorma' (Calaf: night vanish, stars set, at dawn I will win); Wikipedia 'Nessun dorma'",
+   "scout": {
+    "temper": "沉著，有點驕傲",
+    "likes": "冬天沒有風的深夜",
+    "potential": 3,
+    "report": "整夜都在場上，天一亮就收工，多一分鐘都不肯。跑起來那條銀尾拖在後面，遠遠就看得到，所以牠很少真的躲起來，多半是走開。夏毛的時候腳步快，換上冬毛就懶得多動。"
+   },
+   "trace": {
+    "kind": "落毛",
+    "text": "欄杆縫裡夾著一撮銀白的長毛，摸起來涼涼的"
+   },
+   "tempers": [
+    "天亮就收工",
+    "愛把尾巴舔亮",
+    "走路不出聲"
+   ],
+   "length_cm": 58,
+   "skill": "sense",
+   "perch": "地面",
+   "rainHide": true,
+   "wander": "vorzimmer",
+   "forms": [
+    {
+     "key": "summer",
+     "zh": "夏毛",
+     "when": {
+      "season": [
+       "spring",
+       "summer",
+       "autumn"
+      ]
+     },
+     "text": "毛短而貼身，看得出瘦長的骨架，銀尾也細了一圈"
+    },
+    {
+     "key": "winter",
+     "zh": "冬毛",
+     "when": {
+      "season": [
+       "winter"
+      ]
+     },
+     "text": "全身蓬成一團，頸下多一圈白領，睡覺時用銀尾把鼻子和前腳整個蓋住"
+    }
+   ],
+   "evolve": {
+    "to": "fuchs3",
+    "drops": 5
+   },
+   "since": "launch"
+  },
+  {
+   "id": "fuchs3",
+   "zh": "天琴銀狐",
+   "family": "astra",
+   "rarity": "rare",
+   "line": "fuchs",
+   "stage": 3,
+   "where": {
+    "habitat": [
+     "terrace"
+    ],
+    "slot": [
+     "night"
+    ],
+    "weather": [
+     "clear"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "star": "Lyr",
+   "de": "Der Silberne Leierfuchs",
+   "latin": "Astrovulpes lyrica",
+   "look": "修長的狐，耳朵又尖又高，銀色的毛從尾巴蔓延到整條背脊；額頭一顆最亮的白星，背上四顆小星圍成一個小平行四邊形，就是天琴座的樣子。尾毛分成幾股細長的銀絲，像琴弦，這是前兩階都沒有的。",
+   "source": "希臘神話說，樂手奧菲斯一彈琴，連野獸都跟著他走。他死後，繆思女神把他的琴放上天，成了天琴座。",
+   "ref": "Ovid, Metamorphoses 11.1–2 (Orpheus draws trees, wild beasts and stones with his song); Hyginus, De Astronomia 2.7 (Lyra: the Muses set Orpheus' lyre among the stars, with Apollo's and Jupiter's assent)",
+   "scout": {
+    "temper": "安靜，不太理人",
+    "likes": "天琴座爬到頭頂的晴夜",
+    "potential": 4.5,
+    "report": "這是會挑觀眾的一隻。牠一站定，附近的生靈都慢下來，像在等牠先動。天琴座不在頭頂的晚上，天再晴也等不到。"
+   },
+   "trace": {
+    "kind": "銀絲",
+    "text": "欄杆上繞著一根極細的銀絲，兩頭各打一個結，像一截斷掉的琴弦"
+   },
+   "tempers": [
+    "聽見琴聲就停",
+    "只走直線",
+    "站定才肯看人"
+   ],
+   "length_cm": 75,
+   "skill": "linger",
+   "perch": "博物桌",
+   "rainHide": true,
+   "wander": "musikzimmer",
+   "since": "launch"
+  },
+  {
+   "id": "hund1",
+   "zh": "星點幼犬",
+   "family": "astra",
+   "rarity": "common",
+   "line": "hund",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "terrace",
+     "eaves"
+    ],
+    "slot": [
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "fog"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "music": [
+    "elgar"
+   ],
+   "egg": 1,
+   "de": "Der Sterngetupfte Welpe",
+   "latin": "Sidericanis punctatus",
+   "look": "圓滾滾的小狗，腿短、耳朵軟軟垂著，鼻頭大；深藍的毛上散著大小不一的白點，像隨手撒了一把星。後兩階的星會排成星座，牠的還是亂撒一身。",
+   "source": "英國作曲家艾爾加的管弦樂《謎語變奏曲》第十一段，寫的其實是朋友家的鬥牛犬丹。開頭幾小節是牠從陡岸摔進河裡，划水往上游找地方上岸，上岸後得意地叫一聲。",
+   "ref": "Elgar, Variations on an Original Theme 'Enigma', Op. 36, Var. XI 'G.R.S.' (G. R. Sinclair's bulldog Dan falls into the River Wye, paddles upstream, barks on landing; Elgar's own note); Wikipedia 'Enigma Variations'",
+   "scout": {
+    "temper": "熱心過頭",
+    "likes": "起霧的傍晚",
+    "potential": 2,
+    "report": "每次都是牠第一個衝過來，也常常是牠第一個絆倒。專心撐不過一分鐘，旁邊有東西一動就跑去追。霧大的晚上鼻子最靈，常常比大家先找到人。"
+   },
+   "trace": {
+    "kind": "腳印",
+    "text": "水窪邊一串小腳印，踩進去又踩出來，旁邊甩了一圈水點"
+   },
+   "tempers": [
+    "見水就跳",
+    "叫完才跑",
+    "跟誰都熟"
+   ],
+   "length_cm": 28,
+   "skill": "soothe",
+   "perch": "地面",
+   "rainHide": true,
+   "wander": "garten",
+   "evolve": {
+    "to": "hund2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "hund2",
+   "zh": "天狼星犬",
+   "family": "astra",
+   "rarity": "uncommon",
+   "line": "hund",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "terrace"
+    ],
+    "slot": [
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "autumn",
+     "winter"
+    ]
+   },
+   "music": [
+    "sibelius"
+   ],
+   "de": "Der Siriushund",
+   "latin": "Sidericanis caniculae",
+   "look": "瘦長的獵犬身形，耳朵立起，腿比幼犬長了一倍；胸口一顆白得刺眼的大星，把周圍的毛照成淡藍。其餘的星點變少了，順著背脊排成一列。",
+   "source": "古希臘詩人荷馬的史詩《伊利亞德》，寫英雄阿基里斯衝向特洛伊的赫克托，一身銅甲亮得像夜空最亮的那顆星，人家叫它「獵戶的狗」。荷馬也說，這顆星是凶兆，會帶來熱病。",
+   "ref": "Homer, Iliad, Book 22 (Achilles likened to the star men call 'Orion's dog': brightest, yet an evil sign that brings fever); Wikipedia 'Sirius (mythology)'",
+   "scout": {
+    "temper": "認真，很少搖尾巴",
+    "likes": "冷鋒過後、天空乾淨的晚上",
+    "potential": 3,
+    "report": "整片夜空最亮的就是牠，所以從來不躲，也躲不了。一站定就守著那個位置，到天亮都不挪。春天一過就難遇了，要等秋涼才回來。"
+   },
+   "trace": {
+    "kind": "爪痕",
+    "text": "露台東南角的石板上四道淺淺的爪痕，痕裡結著一層白白的薄霜"
+   },
+   "tempers": [
+    "守夜不打盹",
+    "朝東南坐",
+    "天熱就躲"
+   ],
+   "length_cm": 70,
+   "skill": "sense",
+   "perch": "蕨叢",
+   "rainHide": true,
+   "wander": "bibliothek",
+   "evolve": {
+    "to": "hund3",
+    "drops": 5
+   },
+   "since": "launch"
+  },
+  {
+   "id": "hund3",
+   "zh": "獵戶星犬",
+   "family": "astra",
+   "rarity": "rare",
+   "line": "hund",
+   "stage": 3,
+   "where": {
+    "habitat": [
+     "terrace"
+    ],
+    "slot": [
+     "night"
+    ],
+    "weather": [
+     "clear"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "star": "Ori",
+   "de": "Der Orionhund",
+   "latin": "Sidericanis orionis",
+   "look": "高大的獵犬，胸深腰細，全身深藍，身上的星點連成大犬座的形狀；頸上一圈三顆並排的亮星當項圈，跟獵戶腰帶那三顆一模一樣，像主人分給牠的。比天狼星犬再大一號，口鼻總是朝著前方。",
+   "source": "古羅馬作家希吉努斯寫星座的來歷，記下一個說法：大犬座是獵人奧利安的狗。奧利安愛打獵，所以狗也跟著他一起上了天。",
+   "ref": "Hyginus, De Astronomia 2.35 (Canis: others say it is Orion's dog, put with him among the stars because of his love of hunting); Mary Grant trans., topostext.org/work/207",
+   "scout": {
+    "temper": "專注，只聽一個主人",
+    "likes": "獵戶座正當頭的冬夜",
+    "potential": 4.5,
+    "report": "從不單獨出場，獵戶座一升到頭頂，牠就跟在後面來了。鼻子是全隊最好的，別的生靈留下的蹤跡，牠聞一下就知道往哪裡走。等獵戶座偏西，牠也收隊，那時候再找也沒用。"
+   },
+   "trace": {
+    "kind": "腳印",
+    "text": "露台上一串又深又大的腳印，步距一樣長，筆直朝西"
+   },
+   "tempers": [
+    "聞過就記得",
+    "跟定一個方向",
+    "出門先嗅風"
+   ],
+   "length_cm": 95,
+   "skill": "trail",
+   "perch": "地面",
+   "rainHide": true,
+   "wander": "kupferstich",
+   "since": "launch"
+  },
+  {
+   "id": "eule1",
+   "zh": "月牙雛梟",
+   "family": "astra",
+   "rarity": "common",
+   "line": "eule",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "terrace",
+     "eaves"
+    ],
+    "slot": [
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "fog"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "egg": 1,
+   "de": "Das Mondsichelkäuzchen",
+   "latin": "Selenostrix lunulata",
+   "look": "一團灰藍的絨毛球，翅膀還看不出形狀，腳爪特別大；兩眼上緣各有一彎淡金色的月牙紋，看起來像一直在瞇眼笑。還沒有耳羽，也還沒有星點，只有絨毛裡藏著幾粒亮屑。",
+   "source": "灰林鴞的雛鳥還不會飛就離巢，在樹枝間爬上爬下一兩個星期，靠嘴和爪子攀著走。親鳥照樣把吃的送到樹枝上來。",
+   "ref": "Sussex Wildlife Trust, 'Tawny owlets - branching out' (owlets leave the nest before they can fly, a week or two climbing in the treetops); GWCT, 'Ecology: tawny owl (Strix aluco)'",
+   "scout": {
+    "temper": "膽小，可是抓得很牢",
+    "likes": "有霧、沒有風的黃昏",
+    "potential": 1.5,
+    "report": "還不太會飛，大多用爬的，所以位置很好猜，總在低處的枝椏上。被盯著看會把頭轉開，爪子卻一點也不鬆。要牠換個位置得等很久，急性子的人會先放棄。"
+   },
+   "trace": {
+    "kind": "絨毛",
+    "text": "低枝上黏著一小撮灰藍絨毛，樹皮上兩道細細的爪痕"
+   },
+   "tempers": [
+    "爬比飛快",
+    "抓了不放",
+    "瞇眼裝睡"
+   ],
+   "length_cm": 14,
+   "skill": "soothe",
+   "perch": "棕櫚",
+   "rainHide": true,
+   "wander": "bibliothek",
+   "evolve": {
+    "to": "eule2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "eule2",
+   "zh": "弦月梟",
+   "family": "astra",
+   "rarity": "uncommon",
+   "line": "eule",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "terrace"
+    ],
+    "slot": [
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "moon": "crescent",
+   "music": [
+    "debussy"
+   ],
+   "de": "Die Halbmondeule",
+   "latin": "Selenostrix dichotoma",
+   "look": "中型的梟，臉盤一半銀白、一半深藍，分界筆直，像半個月亮；兩撮短短的耳羽，收起翅膀時，星點排成兩道弧。雛梟只有眼上的月牙，到牠這一階，亮的部分擴到半張臉。",
+   "source": "法國作曲家德布西的鋼琴前奏曲第二冊第 7 首，曲名照字面是「月光下接見訪客的露台」。這個曲名是從一段寫印度的文字借來的。",
+   "ref": "Debussy, Préludes, Livre II (1912–13), No. 7 'La terrasse des audiences du clair de lune'; title source per Henle preface: René Puaux in Le Temps (Dec. 1912) or Pierre Loti, L'Inde (sans les Anglais) — both about India",
+   "scout": {
+    "temper": "冷靜，自有一套時間表",
+    "likes": "上弦或下弦月的晴夜",
+    "potential": 3,
+    "report": "牠只挑月亮缺一半的那幾晚，滿月、新月都別想看到。落腳一定選露台最邊上，半張臉朝著月亮。動作不快，可是每一趟都算過，很少白飛。"
+   },
+   "trace": {
+    "kind": "落羽",
+    "text": "露台邊一根羽毛，一半銀白一半深藍，分界直得像用尺畫的"
+   },
+   "tempers": [
+    "半張臉朝月",
+    "停在最邊上",
+    "過了半夜才叫"
+   ],
+   "length_cm": 32,
+   "skill": "sense",
+   "perch": "銅架",
+   "rainHide": true,
+   "wander": "musikzimmer",
+   "forms": [
+    {
+     "key": "waxing",
+     "zh": "上弦",
+     "when": {
+      "moon": "waxing"
+     },
+     "text": "右半張臉銀白、左半深藍，胸前的星點也聚在右邊"
+    },
+    {
+     "key": "waning",
+     "zh": "下弦",
+     "when": {
+      "moon": "waning"
+     },
+     "text": "左半張臉銀白、右半深藍，羽色整體暗一點，眼睛半閉"
+    }
+   ],
+   "evolve": {
+    "to": "eule3",
+    "drops": 5
+   },
+   "since": "launch"
+  },
+  {
+   "id": "eule3",
+   "zh": "滿月大梟",
+   "family": "astra",
+   "rarity": "rare",
+   "line": "eule",
+   "stage": 3,
+   "where": {
+    "habitat": [
+     "terrace"
+    ],
+    "slot": [
+     "night"
+    ],
+    "weather": [
+     "clear"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "moon": "full",
+   "de": "Der Vollmonduhu",
+   "latin": "Selenostrix plenilunaris",
+   "look": "大型的梟，耳羽高高豎起，一對橘黃的大眼；喉下一塊雪白的圓斑，像一輪滿月，叫的時候才鼓出來。全身深褐帶藍，星點密得像銀河。月亮越圓，牠的身形越大、喉斑越亮，這是前兩階沒有的。",
+   "source": "西班牙的研究人員給鵰鴞戴上無線電發報器，追蹤了好幾年，發現月光越亮，牠們叫得越勤。鵰鴞喉下有一塊白羽，只有開口叫的時候才露出來，月光一照，遠遠就看得見。",
+   "ref": "Penteriani V., Delgado M.M., Campioni L., Lourenço R. (2010) 'Moonlight Makes Owls More Chatty', PLoS ONE 5(1): e8696",
+   "scout": {
+    "temper": "氣定神閒，壓得住場",
+    "likes": "滿月高掛、一絲雲也沒有的夜",
+    "potential": 4.5,
+    "report": "滿月那幾晚，牠挑露台最高的地方一站，喉下那塊白一亮，整片露台都安靜下來。月亮一缺，身形就縮，脾氣也跟著變差。雲一遮住月亮，牠不等雲散就走了。"
+   },
+   "trace": {
+    "kind": "食繭",
+    "text": "露台高處一顆灰色的食繭，裡頭裹著一粒會亮的星屑"
+   },
+   "tempers": [
+    "月不圓不叫",
+    "愛站最高處",
+    "一叫就鼓喉"
+   ],
+   "length_cm": 68,
+   "skill": "linger",
+   "perch": "穹頂",
+   "rainHide": true,
+   "wander": "galerie",
+   "since": "launch"
+  },
+  {
+   "id": "sternschlange1",
+   "zh": "星屑小蛇",
+   "family": "astra",
+   "rarity": "common",
+   "line": "sternschlange",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "terrace",
+     "edge"
+    ],
+    "slot": [
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn"
+    ]
+   },
+   "egg": 1,
+   "de": "Die Sternstaubnatter",
+   "latin": "Stellophis pulverulentus",
+   "look": "細細的小蛇，頭圓、眼睛大；深藍的鱗上沾著一點一點亮屑，月光下像撒了糖粉。快蛻皮時眼睛會變成霧霧的藍。下一階的星屑會聚成一條光尾，牠的還散著。",
+   "source": "蛇沒有眼皮，眼睛上蓋著一片透明的鱗。快蛻皮那幾天，這片鱗底下積了液體，眼睛看起來霧霧的、泛藍；蛻下來的皮連這片鱗一起，整條脫成一件。",
+   "ref": "PetMD, 'What To Do When Your Pet Snake's Shedding Skin' (blue, cloudy eyes before a shed; eye caps come off with the skin); Reptiles Magazine, 'Snake with retained spectacle'",
+   "scout": {
+    "temper": "安靜，不愛出頭",
+    "likes": "暖和的晴夜，石板還留著白天的熱",
+    "potential": 2,
+    "report": "白天曬過的石板是牠的地盤，天黑後順著餘溫出來。眼睛一變藍就是要蛻皮了，那幾天牠看不清楚，也不想見人。冬天完全不出場。"
+   },
+   "trace": {
+    "kind": "蛻皮",
+    "text": "石縫裡一條完整的薄皮，連眼睛上那兩片小圓鱗都在，摸過的手指會沾到亮屑"
+   },
+   "tempers": [
+    "愛貼暖石",
+    "蛻皮前躲著",
+    "吐信很慢"
+   ],
+   "length_cm": 35,
+   "skill": "shard",
+   "perch": "花盆",
+   "rainHide": true,
+   "wander": "kupferstich",
+   "evolve": {
+    "to": "sternschlange2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "sternschlange2",
+   "zh": "彗尾銀蛇",
+   "family": "astra",
+   "rarity": "uncommon",
+   "line": "sternschlange",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "terrace"
+    ],
+    "slot": [
+     "night"
+    ],
+    "weather": [
+     "clear"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "star": "Per",
+   "de": "Die Silberne Kometennatter",
+   "latin": "Stellophis gorgoneus",
+   "look": "長而細的銀蛇，前半身銀灰，越往後越淡，尾巴拖成一縷半透明的光，像彗星的尾巴；頭頂幾片鱗微微翹起，有點像髮絲。比星屑小蛇長一倍，散開的星屑在牠身上聚成了那條光尾。",
+   "source": "羅馬詩人奧維德的《變形記》寫，英雄柏修斯提著蛇髮女妖梅杜莎的頭飛過利比亞，血一滴滴落進沙裡，每一滴都變成一條蛇。奧維德說，利比亞蛇那麼多，就是這麼來的。",
+   "ref": "Ovid, Metamorphoses Book 4 (Perseus flies over Libya with Medusa's head; the drops of blood become snakes, hence Libya's many serpents)",
+   "scout": {
+    "temper": "冷，反應極快",
+    "likes": "英仙座升高的晴夜，有流星更好",
+    "potential": 3.5,
+    "report": "速度是這條線上最快的，常常只看得到那條光尾一閃。被盯住反而僵著不動，像在比誰先眨眼。英仙座低的季節不必等牠。"
+   },
+   "trace": {
+    "kind": "光痕",
+    "text": "沙地上一道彎彎的細痕，痕底微微發亮，到盡頭才慢慢暗掉"
+   },
+   "tempers": [
+    "一閃就沒",
+    "被盯就不動",
+    "愛鑽沙堆"
+   ],
+   "length_cm": 80,
+   "skill": "linger",
+   "perch": "銅架",
+   "rainHide": true,
+   "wander": "galerie",
+   "since": "launch"
+  },
+  {
+   "id": "loewe1",
+   "zh": "星鬃幼獅",
+   "family": "astra",
+   "rarity": "common",
+   "line": "loewe",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "terrace"
+    ],
+    "slot": [
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "egg": 1,
+   "de": "Der Junge Sternmähnenlöwe",
+   "latin": "Astroleo maculatus",
+   "look": "小獅子，頭大、腳掌粗，毛色沙金帶藍；身上還留著幼獅的斑點，每個斑點都是一顆會亮的星。頸邊只有一圈短短的絨鬃，鬃尖閃著細光。下一階斑點會褪光，換成一整圈星鬃。",
+   "source": "小獅子剛出生時，身上有一圈圈像花豹的斑點，長大後慢慢褪掉。有些獅子到成年，身上還留著淡淡的斑。",
+   "ref": "San Diego Zoo Wildlife Alliance Library, 'African and Asian Lions (Panthera leo) Fact Sheet: Physical Characteristics' (cubs born with spots that fade as they grow; some spots may persist into adulthood)",
+   "scout": {
+    "temper": "愛玩，什麼都要咬咬看",
+    "likes": "黃昏，地面還暖的時候",
+    "potential": 2.5,
+    "report": "力氣比看起來大，撲過來是在玩，被撲倒還是會痛。玩一陣子就累，常常就地睡著，下半夜幾乎看不到牠。剛吃飽的時候最懶，連跑都不想跑。"
+   },
+   "trace": {
+    "kind": "齒痕",
+    "text": "花盆邊一圈小小的齒痕，土上踩著幾個圓圓的肉球印"
+   },
+   "tempers": [
+    "什麼都要咬",
+    "玩累就睡",
+    "吼起來還是奶音"
+   ],
+   "length_cm": 45,
+   "skill": "soothe",
+   "perch": "地面",
+   "rainHide": true,
+   "wander": "vorzimmer",
+   "evolve": {
+    "to": "loewe2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "loewe2",
+   "zh": "軒轅獅",
+   "family": "astra",
+   "rarity": "uncommon",
+   "line": "loewe",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "terrace"
+    ],
+    "slot": [
+     "night"
+    ],
+    "weather": [
+     "clear"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "star": "Leo",
+   "de": "Der Reguluslöwe",
+   "latin": "Astroleo regulus",
+   "look": "成年的獅，鬃毛長而蓬，深金帶藍；胸口正中一顆特別亮的藍白色星，就是軒轅十四。鬃毛裡的星連成一個反過來的問號，從頭頂彎到胸口那顆星。幼獅的斑點到這一階全褪了。",
+   "source": "古羅馬作家希吉努斯說，獅子被放上天成為獅子座，是因為牠是百獸之王。也有人說，牠就是希臘大力士海克力士十二項任務裡的第一個對手，被他空手打死的那頭獅子。",
+   "ref": "Hyginus, De Astronomia 2.24 (Leo: placed among the stars as king of beasts; some add it was Hercules' first labour, killed unarmed)",
+   "scout": {
+    "temper": "威嚴，懶得理小事",
+    "likes": "獅子座正當頭的春夜",
+    "potential": 3.5,
+    "report": "牠來了不急著做什麼，先挑個高處趴下，把全場看一圈。一起身，整片露台的生靈都讓路。獅子座沉到西邊以後，牠也跟著不見。"
+   },
+   "trace": {
+    "kind": "鬃毛",
+    "text": "石階上一根很長的金鬃，末端亮著一點藍白的光"
+   },
+   "tempers": [
+    "先看一圈再坐",
+    "讓路給小的",
+    "只吼一聲"
+   ],
+   "length_cm": 170,
+   "skill": "soothe",
+   "perch": "地面",
+   "rainHide": true,
+   "wander": "muenzkabinett",
+   "since": "launch"
+  },
+  {
+   "id": "baer",
+   "zh": "北斗熊",
+   "family": "astra",
+   "rarity": "uncommon",
+   "where": {
+    "habitat": [
+     "terrace"
+    ],
+    "slot": [
+     "night"
+    ],
+    "weather": [
+     "clear"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "star": "UMa",
+   "de": "Der Siebensternbär",
+   "latin": "Heptarctus septentrionalis",
+   "look": "圓背的大熊，毛色深藍近黑；背上七顆亮星排成一把勺子。跟一般的熊不同，牠有一條長尾巴，勺柄的三顆星就排在尾巴上。腳掌寬，走路時頭低低的。",
+   "source": "羅馬詩人奧維德的《變形記》裡，林中仙女卡利斯托被天后朱諾變成熊，後來朱比特把她放上天，成了大熊座。朱諾不甘心，去求海神夫婦，不准這頭熊下到他們的海裡。",
+   "ref": "Ovid, Metamorphoses Book 2 (Callisto and Arcas made constellations; Juno asks Tethys and Oceanus to keep the Bears out of their waters, c. ll. 508–530)",
+   "scout": {
+    "temper": "穩，慢，記性好",
+    "likes": "北邊天空乾淨的晴夜",
+    "potential": 3.5,
+    "report": "動作慢，可是決定往哪裡走，誰也攔不住。牠從北方的低空繞一大圈才走，在場上待得比誰都久。天邊只要有雲，牠就不露臉。"
+   },
+   "trace": {
+    "kind": "蜜漬",
+    "text": "花盆邊一抹黏黏的蜜，蜜上壓著七個排成勺子的小點"
+   },
+   "tempers": [
+    "愛舔蜜",
+    "繞一圈才走",
+    "從不下水"
+   ],
+   "length_cm": 150,
+   "skill": "nectar",
+   "perch": "棕櫚",
+   "rainHide": true,
+   "wander": "kartenzimmer",
+   "since": "launch"
+  },
+  {
+   "id": "fledermaus",
+   "zh": "鐘樓蝙蝠",
+   "family": "astra",
+   "rarity": "common",
+   "where": {
+    "habitat": [
+     "terrace",
+     "eaves"
+    ],
+    "slot": [
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "fog",
+     "rain",
+     "storm"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "music": [
+    "strauss-ii"
+   ],
+   "de": "Die Glockenturmfledermaus",
+   "latin": "Campanycteris larvata",
+   "look": "小蝙蝠，翅膀深藍、半透明，透著星點；臉上天生一圈黑紋，像戴了半截面具；兩隻大耳朵的尖端各有一粒銅色亮點。倒掛時把翅膀裹成一口小鐘的形狀。",
+   "source": "奧地利作曲家小約翰・史特勞斯的輕歌劇《蝙蝠》，1874 年在維也納首演。戲裡的法爾克有一回扮成蝙蝠去化裝舞會，喝醉後被朋友丟在市中心，隔天穿著蝙蝠裝被人笑，整齣戲就是他的報仇。",
+   "ref": "Johann Strauss II, Die Fledermaus (premiere 5 April 1874, Theater an der Wien); backstory: Eisenstein left Falke drunk in a bat costume in the city centre, ridiculed next day (Wikipedia 'Die Fledermaus')",
+   "scout": {
+    "temper": "愛熱鬧，閒不下來",
+    "likes": "黃昏鐘響的時候，颳風下雨都照飛",
+    "potential": 1.5,
+    "report": "黃昏的鐘一響，牠們就成群從簷下飛出來，天氣再壞也一樣。數量多、好遇，可是轉彎太快，很難看清楚是哪一隻。天亮前一定回去倒掛，從沒遲過。"
+   },
+   "trace": {
+    "kind": "爪印",
+    "text": "鐘樓的鐵欄上一排倒掛留下的小爪印，底下落了一點花粉"
+   },
+   "tempers": [
+    "鐘響就出門",
+    "倒掛才睡得著",
+    "跳起舞停不下"
+   ],
+   "length_cm": 7,
+   "skill": "nectar",
+   "perch": "穹頂",
+   "rainHide": false,
+   "wander": "vorzimmer",
+   "since": "launch"
+  },
+  {
+   "id": "pegasus",
+   "zh": "飛馬星駒",
+   "family": "astra",
+   "rarity": "uncommon",
+   "where": {
+    "habitat": [
+     "terrace"
+    ],
+    "slot": [
+     "night"
+    ],
+    "weather": [
+     "clear"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "star": "Peg",
+   "music": [
+    "holst"
+   ],
+   "de": "Das Geflügelte Sternfohlen",
+   "latin": "Siderhippus pennatus",
+   "look": "小馬的身形，腿細長，毛色深藍；肩上一對收起來的白翅膀，翼羽末端各是一顆星；背上四顆亮星圍成一個大方框，就是飛馬座的四邊形。蹄子是銀的，踩過的地方留一點水光。",
+   "source": "希臘神話說，飛馬珀伽索斯在赫利孔山上用蹄子一踏，石頭裡就湧出一道泉水，叫「馬泉」。那是繆思女神的泉，後來的詩人把它當成靈感的來源。",
+   "ref": "Ovid, Metamorphoses Book 5 (Minerva visits the Muses on Helicon to see the spring struck by Pegasus' hoof); Wikipedia 'Hippocrene'",
+   "scout": {
+    "temper": "敏感，一驚就飛",
+    "likes": "雷雨剛過、天空洗乾淨的秋夜",
+    "potential": 3.5,
+    "report": "翅膀還不夠大，飛不遠，多半用跑的，跑到一半才拍幾下。牠走過的路會冒出一點水，特別好認。飛馬座沉下去以後就不出來，秋天晚上機會最大。"
+   },
+   "trace": {
+    "kind": "蹄印",
+    "text": "石板上一個小小的蹄印，印子裡積著一汪清水，太陽曬也不乾"
+   },
+   "tempers": [
+    "一驚就飛",
+    "踩到哪濕到哪",
+    "愛聽打雷"
+   ],
+   "length_cm": 120,
+   "skill": "reveal",
+   "perch": "水池",
+   "rainHide": false,
+   "wander": "garten",
+   "since": "launch"
+  },
+  {
+   "id": "plejaden",
+   "zh": "七姊妹星鼠",
+   "family": "astra",
+   "rarity": "common",
+   "where": {
+    "habitat": [
+     "terrace",
+     "eaves"
+    ],
+    "slot": [
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "star": "Tau",
+   "de": "Die Siebengestirnmaus",
+   "latin": "Pleiadomys sororius",
+   "look": "七隻巴掌大的小鼠擠成一團，毛色淡藍帶銀，每隻額頭一顆小星；六隻的星很亮，第七隻的特別淡，總是半躲在別人後面。耳朵又圓又大，七條細尾巴常纏在一起。",
+   "source": "羅馬詩人奧維德說，昴宿星團叫「七姊妹」，平常卻只看得到六顆。他的解釋是，七姊妹裡的梅洛珀嫁給了凡人，覺得丟臉，所以躲起來。",
+   "ref": "Ovid, Fasti Book 4 (the Pleiades are called seven but are usually six; Merope, married to the mortal Sisyphus, hides in shame)",
+   "scout": {
+    "temper": "膽小，靠數量壯膽",
+    "likes": "金牛座升起後的秋冬晴夜",
+    "potential": 2,
+    "report": "七隻永遠一起行動，一受驚卻往七個方向散。最難看到的是第七隻，可是有幾次其他六隻都跑了，只有牠留下。牠們一出現，附近的暗處常常多一雙金黃的眼睛。"
+   },
+   "trace": {
+    "kind": "腳印",
+    "text": "窗台的灰上七串小腳印並排走，其中一串特別淡，時有時無"
+   },
+   "tempers": [
+    "七隻擠一團",
+    "老七躲後面",
+    "搶同一粒米"
+   ],
+   "length_cm": 7,
+   "skill": "shard",
+   "perch": "花盆",
+   "rainHide": true,
+   "wander": "spielzimmer",
+   "since": "launch"
+  },
+  {
+   "id": "schwarze_katze",
+   "zh": "新月黑貓",
+   "family": "astra",
+   "rarity": "rare",
+   "where": {
+    "habitat": [
+     "terrace",
+     "eaves"
+    ],
+    "slot": [
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "fog",
+     "rain",
+     "storm"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "moon": "new",
+   "drawnBy": [
+    "plejaden"
+   ],
+   "music": [
+    "prokofiev"
+   ],
+   "de": "Die Schwarze Neumondkatze",
+   "latin": "Nyctofelis novilunaris",
+   "look": "細長的黑貓，黑得像從夜色剪下來的一塊；全身只有兩處會亮：一對金黃的眼睛，和尾巴尖一彎極細的新月形白毛。星點藏在黑毛底下，只有側光照到才看得見。耳朵常常一前一後。",
+   "source": "俄國作曲家普羅高菲夫寫給孩子聽的音樂童話《彼得與狼》，每個角色由一種樂器扮演，貓是單簧管。牠悄悄摸近想抓小鳥，小鳥被彼得一喊，飛上了大樹。",
+   "ref": "Prokofiev, Peter and the Wolf, Op. 67 (1936): the cat = clarinet (staccato, low register); the cat stalks the bird, which, warned by Peter, flies up a tree (Wikipedia 'Peter and the Wolf')",
+   "scout": {
+    "temper": "耐心，算準了才動",
+    "likes": "沒有月亮的夜，下不下雨都行",
+    "potential": 4,
+    "report": "牠多半跟著星鼠來，先在暗處蹲很久，蹲到連星鼠都忘了牠在。真正出手只有一下，沒中也不追第二次。月亮只要露一點臉，這一晚就不會有牠。"
+   },
+   "trace": {
+    "kind": "鬍鬚",
+    "text": "窗台上一根硬挺的黑鬍鬚，一頭微微捲成月牙"
+   },
+   "tempers": [
+    "只出手一次",
+    "蹲到人忘了",
+    "躲著月光走"
+   ],
+   "length_cm": 48,
+   "skill": "trail",
+   "perch": "博物桌",
+   "rainHide": true,
+   "wander": "spielzimmer",
+   "since": "launch"
+  },
+  {
+   "id": "einhorn",
+   "zh": "平安夜獨角獸",
+   "family": "astra",
+   "rarity": "legendary",
+   "window": "christmasEve",
+   "de": "Das Einhorn der Heiligen Nacht",
+   "latin": "Monocerops nativitatis",
+   "look": "修長的白色獨角獸，身形像小鹿多過像馬，蹄子分趾；一支螺旋紋的長角，螺紋裡嵌著細碎的星光。鬃毛和尾巴是極淡的銀藍，像結了一層霜。站著不動時，身上的星點會慢慢亮起又暗下。",
+   "source": "維也納皇家寶庫有一支兩公尺多長的「獨角獸角」，其實是一角鯨的牙，當年被看成基督的象徵。1564 年，哈布斯堡家三兄弟分家產，只有它和一只瑪瑙碗說好永遠不分出去。",
+   "ref": "KHM Weltliche Schatzkammer, 'Das Ainkhürn (Einhorn)', Inv. WS XIV 2, narwhal tusk, L. 243 cm (khm.at/en/object/100590); habsburger.net, 'The horn of a unicorn and the Holy Grail: the Habsburg treasure' (1564, Maximilian II, Ferdinand of Tyrol and Charles II declare it and the agate bowl inalienable)",
+   "scout": {
+    "temper": "溫和，可是誰也碰不到",
+    "likes": "平安夜，教堂的鐘停了以後",
+    "potential": 5,
+    "report": "一年只有一晚，平安夜的黃昏到聖誕節的早晨，牠會在露台站一會兒。不躲也不跑，可是總隔著一段走不過去的距離。天一亮，露台上只剩一層霜。"
+   },
+   "trace": {
+    "kind": "鬃毛",
+    "text": "一縷銀藍的長鬃，摸起來是冰的，握在手心也不化霜，對著燈看，裡頭有星光在流"
+   },
+   "tempers": [
+    "只待一晚",
+    "聽完鐘聲才走",
+    "不讓人靠近"
+   ],
+   "length_cm": 190,
+   "skill": "linger",
+   "perch": "蕨叢",
+   "rainHide": true,
+   "wander": "muenzkabinett",
+   "chance": 1.0,
+   "since": "launch"
+  },
+  {
+   "id": "frostwolf",
+   "zh": "北風霜狼",
+   "family": "astra",
+   "rarity": "legendary",
+   "window": "coldWave",
+   "de": "Der Frostwolf des Nordwinds",
+   "latin": "Cryolycus borealis",
+   "look": "高大的灰白狼，毛尖結著細霜，整身像蒙了一層白粉；冷白的星點從頸後排成一條線，一路拖到尾巴。眼睛淡藍，耳朵小而厚，呼出的氣一直是白的。",
+   "source": "狼在奧地利十九世紀就被打光了。2016 年，下奧地利阿倫施泰格軍事演習場裡的自動相機拍到一窩小狼，是一百多年來奧地利第一次有野狼生下小狼。",
+   "ref": "LCIE, 'First wolf reproduction in Austria since 19th century' (Aug 2016, camera trap, Allentsteig Natura 2000 site; wolves exterminated in Austria 1882); Land Tirol, 'Europäischer Wolf' (first pack 2016, Truppenübungsplatz Allentsteig)",
+   "scout": {
+    "temper": "孤傲，耐得住冷",
+    "likes": "寒流南下、氣溫掉到 12 度以下的夜",
+    "potential": 5,
+    "report": "寒流一到，牠才從北邊下來；氣溫回升，牠一天也不多留。第一次碰面，牠只停下來看清楚是誰，就轉身走了。沒人見過牠跑，牠只是走，可是誰也跟不上。"
+   },
+   "trace": {
+    "kind": "霜毛",
+    "text": "一撮灰白的狼毛，毛尖凝著霜，放進溫室一整個春天都沒化"
+   },
+   "tempers": [
+    "寒流才下山",
+    "呼氣成霜",
+    "走了不回頭"
+   ],
+   "length_cm": 160,
+   "skill": "trail",
+   "perch": "水池",
+   "rainHide": true,
+   "wander": "garten",
+   "chance": 0.4,
+   "since": "launch"
+  },
+  {
+   "id": "stimmgabel1",
+   "zh": "音叉幼雀",
+   "family": "aula",
+   "rarity": "common",
+   "line": "stimmgabel",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "eaves",
+     "terrace"
+    ],
+    "slot": [
+     "dawn",
+     "day",
+     "dusk"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "fog",
+     "rain",
+     "storm"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "egg": 1,
+   "de": "Das Stimmgabelküken",
+   "latin": "Diapasonella tinniens",
+   "look": "圓滾滾的灰白雛鳥，背上豎著一支小小的銀色音叉，兩根叉齒像剛冒出來的翅芽，還短，也還沒變金；腳細，站不太穩。被碰一下，整隻會嗡嗡地抖上好一陣子。",
+   "source": "音叉是英國宮廷小號手約翰‧蕭爾發明的，作曲家韓德爾和普賽爾都替他寫過小號的段落。在那之前，樂手對音用的是木頭做的音笛，不太靠得住。",
+   "ref": "Whipple Museum of the History of Science (Cambridge), 'Historical Notes: a Brief Chronicle of the Tuning Fork' (Shore, d. 1752, trumpeter to the English court; wooden pitch pipes unreliable); Wikipedia 'John Shore (trumpeter)' (parts written for him by Handel and Purcell)",
+   "scout": {
+    "temper": "膽小，一碰就響",
+    "likes": "清晨，屋簷還沒曬熱的時候",
+    "potential": 2,
+    "report": "簷下最常見的就是牠，晴天雨天都來報到。本事不大，可是牠一嗡起來，旁邊幾隻緊張的會慢慢安靜下來。雷雨一大，那點聲音就被蓋掉了，這種天別靠牠。"
+   },
+   "trace": {
+    "kind": "餘音",
+    "text": "簷下的鐵欄杆自己嗡嗡響，手指按上去才停"
+   },
+   "tempers": [
+    "一碰就嗡嗡響",
+    "愛站在欄杆上",
+    "怕打雷"
+   ],
+   "length_cm": 8,
+   "skill": "soothe",
+   "perch": "銅架",
+   "rainHide": true,
+   "wander": "musikzimmer",
+   "evolve": {
+    "to": "stimmgabel2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "stimmgabel2",
+   "zh": "音叉金雀",
+   "family": "aula",
+   "rarity": "uncommon",
+   "line": "stimmgabel",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "eaves",
+     "terrace"
+    ],
+    "slot": [
+     "dawn",
+     "day"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "music": [
+    "bach"
+   ],
+   "de": "Der Goldene Stimmgabelfink",
+   "latin": "Diapasonella aurata",
+   "look": "金黃色的小雀，背上那支音叉已經長開成一對翅膀，兩片翅膀就是兩根叉齒，收起來會碰出一聲清亮的長音；胸前還留一撮幼雀時的灰絨。比幼雀大一圈，站得穩了。",
+   "source": "有一支跟作曲家韓德爾有關的老音叉留了下來，敲出來的 A 音每秒振動約 422.5 次。今天的樂團多半調在 440 上下，比它高了一截。",
+   "ref": "Wikipedia 'Concert pitch' (a tuning fork associated with Handel, A = 422.5 Hz); J R Soc Med 1987, doi:10.1177/014107688708001215 'John Shore and his pitch fork' (says Handel left his fork at the Foundling Hospital in 1751)",
+   "scout": {
+    "temper": "愛現，站得筆直",
+    "likes": "晴天的上午，陽光斜照屋簷",
+    "potential": 3,
+    "report": "天一陰，牠就不見了，只在晴天和多雲的早上、白天出來。翅膀一收就是一個準準的音，旁邊的生靈聽了會放鬆。毛病是太愛站在亮處讓人看，一點風吹草動就飛走。"
+   },
+   "trace": {
+    "kind": "落羽",
+    "text": "簷下一根金黃的短羽，羽尖分成兩叉，用指甲一彈會響"
+   },
+   "tempers": [
+    "只在晴天唱",
+    "收翅就有聲",
+    "站得特別直"
+   ],
+   "length_cm": 14,
+   "skill": "soothe",
+   "perch": "棕櫚",
+   "rainHide": true,
+   "wander": "galerie",
+   "evolve": {
+    "to": "stimmgabel3",
+    "drops": 5
+   },
+   "since": "launch"
+  },
+  {
+   "id": "stimmgabel3",
+   "zh": "定音金雀",
+   "family": "aula",
+   "rarity": "rare",
+   "line": "stimmgabel",
+   "stage": 3,
+   "where": {
+    "habitat": [
+     "terrace"
+    ],
+    "slot": [
+     "day"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "music": [
+    "paganini",
+    "liszt"
+   ],
+   "de": "Der Kammertonfink",
+   "latin": "Diapasonella normalis",
+   "look": "全身亮金，像一支站起來的大音叉：兩翼收攏時正好合成叉身，尾羽併成音叉的柄，柄尾收成一顆小圓頭；頭頂一圈細細的刻度。比前兩階修長，站著幾乎不動。",
+   "source": "1885 年，歐洲好幾個國家派人到維也納開會，約好樂團調音用的 A 音每秒振動 435 次，跟法國早先定的一樣。今天常聽到的 440，是 1939 年另一場國際會議才建議的。",
+   "ref": "Wikipedia 'Concert pitch' (1885 Vienna conference adopts A = 435 Hz for Italy, Austria, Hungary, Russia, Prussia, Saxony, Sweden, Württemberg; French law of 16 Feb 1859; 1939 conference recommends 440 Hz); F. Gribenski 2020 (MPIWG, pure.mpg.de) on the French pitch chosen in Vienna 1885",
+   "scout": {
+    "temper": "一板一眼，不肯走音",
+    "likes": "無風的晴天中午",
+    "potential": 4.5,
+    "report": "一年四季都只在露台的白天出現，天晴或多雲才有，雨天找不到。牠一開口，場上每一隻的叫聲都往牠的音靠，連沒見過的生靈也會被那個音引出來。脾氣硬，腳步一亂牠就飛，不給第二次機會。"
+   },
+   "trace": {
+    "kind": "刻痕",
+    "text": "露台石欄上一道極細的直刻痕，旁邊刻著一個小小的 A"
+   },
+   "tempers": [
+    "一音不差",
+    "聽到走音就皺眉",
+    "中午才肯露面"
+   ],
+   "length_cm": 22,
+   "skill": "sense",
+   "perch": "穹頂",
+   "rainHide": true,
+   "wander": "kartenzimmer",
+   "since": "launch"
+  },
+  {
+   "id": "tinte1",
+   "zh": "墨滴小狐",
+   "family": "aula",
+   "rarity": "common",
+   "line": "tinte",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "eaves"
+    ],
+    "slot": [
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "fog",
+     "rain",
+     "storm"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "egg": 1,
+   "de": "Das Tintenfüchslein",
+   "latin": "Atramentivulpes guttata",
+   "look": "一滴墨水大小的小狐，全身烏黑發亮，像還沒乾；耳尖各墜著一顆墨珠，走過的地方留下小黑點。還沒有羽毛尾巴，尾巴只是一滴往下垂的墨。",
+   "source": "歐洲人用了好幾百年的鐵膽墨水，原料是橡樹上的蟲癭：癭蜂在橡樹上產卵，樹就長出一顆圓球把幼蟲包在裡面，磨碎了加上綠礬就是墨。作曲家巴哈的手稿也是用這種墨寫的，墨裡的酸到今天還在一點一點蛀紙。",
+   "ref": "British Library blog 'Preserving Bach's manuscripts' (iron sulphate and tannin inks eating the paper of the Well-Tempered Clavier II autograph); Bodleian Archives & Manuscripts blog 'The gall of it' (2023); Library of Congress Preservation 'Iron Gall Ink'",
+   "scout": {
+    "temper": "機靈，怕光",
+    "likes": "傍晚到深夜，什麼天氣都行",
+    "potential": 2,
+    "report": "傍晚以後才上場，晴雨不挑，所以常碰得到。個子小、動作快，專往牆角的陰影裡鑽，翻小東西的鼻子比看起來靈。白天幾乎見不到，燈開太亮牠也不肯出來。"
+   },
+   "trace": {
+    "kind": "墨點",
+    "text": "窗台上一串芝麻大的墨點，越走越小，最後一點還沒乾"
+   },
+   "tempers": [
+    "愛往影子裡鑽",
+    "走一步滴一點",
+    "一照燈就縮"
+   ],
+   "length_cm": 12,
+   "skill": "shard",
+   "perch": "蕨叢",
+   "rainHide": false,
+   "wander": "kupferstich",
+   "evolve": {
+    "to": "tinte2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "tinte2",
+   "zh": "墨水羽狐",
+   "family": "aula",
+   "rarity": "uncommon",
+   "line": "tinte",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "eaves",
+     "terrace"
+    ],
+    "slot": [
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "cloudy",
+     "rain",
+     "fog",
+     "clear"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "de": "Der Tintenfederfuchs",
+   "latin": "Atramentivulpes pennata",
+   "look": "身形拉長成一隻真正的狐狸，毛色從墨黑轉成深藍黑，尾巴換成一支長長的羽毛，羽尖永遠沾著一滴墨。坐下時把尾巴繞到身前，像握著一支筆。",
+   "source": "維也納作家彼得‧阿滕貝格沒有自己的公寓，多半住旅館，白天就泡在中央咖啡館。有人問他住址，他給的就是那家咖啡館。",
+   "ref": "Austria-Forum, Biographien 'Altenberg, Peter' (no flat of his own, simple hotel rooms; regular at Café Central); wien.info press article 'Das Wiener Kaffeehaus' and Café Central's own history (Altenberg gave the café as his postal address)",
+   "scout": {
+    "temper": "健談，坐得住",
+    "likes": "陰天的傍晚，有人翻報紙的時候",
+    "potential": 3.5,
+    "report": "牠會挑靠窗的位子坐下，一待就是整晚，跟方糖、米朗琪那幾隻最處得來。雨夜碰到牠的機會最大，暗處裡那支羽毛尾巴反而最顯眼。白天別找，那時候牠還在睡。"
+   },
+   "trace": {
+    "kind": "字跡",
+    "text": "舊報紙的邊上一行細細的藍黑小字，寫到一半就停了"
+   },
+   "tempers": [
+    "愛在報紙邊寫字",
+    "待到打烊才走",
+    "雨夜特別多話"
+   ],
+   "length_cm": 28,
+   "skill": "reveal",
+   "perch": "地面",
+   "rainHide": false,
+   "wander": "bibliothek",
+   "evolve": {
+    "to": "tinte3",
+    "drops": 5
+   },
+   "since": "launch"
+  },
+  {
+   "id": "tinte3",
+   "zh": "鵝毛筆狐",
+   "family": "aula",
+   "rarity": "rare",
+   "line": "tinte",
+   "stage": 3,
+   "where": {
+    "habitat": [
+     "eaves"
+    ],
+    "slot": [
+     "day",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "rain",
+     "cloudy",
+     "clear"
+    ],
+    "season": [
+     "autumn",
+     "winter"
+    ]
+   },
+   "de": "Der Gänsekielfuchs",
+   "latin": "Atramentivulpes epistolaris",
+   "look": "整隻像一支白色的鵝毛筆，身子是筆桿，蓬鬆的尾羽是筆羽，鼻尖削成筆尖，常年沾著黑墨。站起來比羽狐高，毛色反過來變成灰白，只剩鼻尖和四隻腳是黑的。",
+   "source": "1802 年 10 月，作曲家貝多芬在維也納城外的海利根施塔特寫了一封長信給兩個弟弟，寫他耳朵漸漸聽不見的絕望。這封信始終沒寄出，他 1827 年過世後，才在他的文件裡被人找到。",
+   "ref": "Wikipedia 'Heiligenstadt Testament' (dated 6 and 10 October 1802, to his brothers Carl and Johann; found among his papers in March 1827 by Schindler and Breuning); BnF catalogue, titre conventionnel 'Testament de Heiligenstadt'",
+   "scout": {
+    "temper": "沉默，心事重",
+    "likes": "秋冬的雨夜，窗邊有一盞燈",
+    "potential": 4.5,
+    "report": "秋天冬天才有，雨夜最好碰，牠會停在窗邊一筆一筆地寫，寫完之前不太理人。耐性是全族最好的，順著一道蹤跡能跟一整晚。春夏別白等，那時候牠根本不在這一帶。"
+   },
+   "trace": {
+    "kind": "信紙",
+    "text": "窗台上壓著一張摺好的信紙，字寫得很密，最後沒有署名"
+   },
+   "tempers": [
+    "寫完才肯走",
+    "從不署名",
+    "雨夜守在窗邊"
+   ],
+   "length_cm": 45,
+   "skill": "trail",
+   "perch": "穹頂",
+   "rainHide": false,
+   "wander": "muenzkabinett",
+   "since": "launch"
+  },
+  {
+   "id": "uhr1",
+   "zh": "齒輪幼蟲",
+   "family": "aula",
+   "rarity": "common",
+   "line": "uhr",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "terrace",
+     "eaves"
+    ],
+    "slot": [
+     "dawn",
+     "day",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "fog",
+     "rain",
+     "storm"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "music": [
+    "orff"
+   ],
+   "egg": 1,
+   "de": "Die Zahnradlarve",
+   "latin": "Horocarabus dentatus",
+   "look": "一串大小不一的黃銅小齒輪串成的幼蟲，一節咬著一節，爬的時候齒輪一格一格轉，發出細碎的喀喀聲；頭是最小的那顆齒輪，背上還沒有殼。",
+   "source": "作曲家海頓替一種會自己演奏的長笛鐘寫過小曲。做這些鐘的是埃斯特哈齊親王家的圖書館員尼梅茲神父，海頓就是在那個宮廷裡認識他的。",
+   "ref": "Kunsthistorisches Museum Wien, 'Musical automaton (flute clock)', object 85137 (Primitivus Niemetz, librarian to the Esterházys from 1780, came into contact with Haydn; Haydn wrote original pieces for his clocks); Verlag der ÖAW, 'Joseph Haydn: Sämtliche Flötenuhren' (Hob. XIX)",
+   "scout": {
+    "temper": "勤快，停不下來",
+    "likes": "什麼時辰都好，最愛晴天",
+    "potential": 1.5,
+    "report": "從早到晚、晴天雨天都在爬，是全族最好遇的一隻。爬得慢，可是從不停，常從花盆底下翻出亮晶晶的碎片。現在還沒什麼看頭，等牠長出背甲再來評。"
+   },
+   "trace": {
+    "kind": "齒痕",
+    "text": "泥地上一道細細的鋸齒印，一格一格，每格一樣寬"
+   },
+   "tempers": [
+    "一刻也不停",
+    "喀喀喀地爬",
+    "愛數東西"
+   ],
+   "length_cm": 4,
+   "skill": "shard",
+   "perch": "花盆",
+   "rainHide": true,
+   "wander": "spielzimmer",
+   "evolve": {
+    "to": "uhr2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "uhr2",
+   "zh": "懷錶甲蟲",
+   "family": "aula",
+   "rarity": "uncommon",
+   "line": "uhr",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "terrace"
+    ],
+    "slot": [
+     "dawn",
+     "day",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "music": [
+    "ravel"
+   ],
+   "de": "Der Taschenuhrkäfer",
+   "latin": "Horocarabus aurichalceus",
+   "look": "圓背的甲蟲，背甲是一只黃銅懷錶，錶蓋一開一闔就是牠的鞘翅，底下露出白色錶面和兩根指針；頭上一枚錶冠當角。比幼蟲短胖，六隻腳細得像錶鍊。",
+   "source": "法國作曲家拉威爾的獨幕歌劇《西班牙時光》，故事發生在西班牙托雷多一家鐘錶店。開場的音樂裡，三個節拍器用三種不同的速度一起滴答，像滿屋子各走各的鐘。",
+   "ref": "Wikipedia 'L'heure espagnole' (one act; Torquemada's clock workshop in Toledo; Opéra-Comique, 19 May 1911); interlude.hk 'Bizarre and Beautiful – Maurice Ravel's L'heure espagnole' (three metronomes set off at different speeds); Gramophone, 'Unravelling Maurice Ravel' (three tickings at 40, 100, 232)",
+   "scout": {
+    "temper": "準時，有點悶",
+    "likes": "晴天或多雲，整天都行",
+    "potential": 3,
+    "report": "露台是牠唯一的場地，一下雨就躲起來，天好的時候倒是整天都在。牠在場上，錶聲一響，別的生靈像被定住，比較不急著走。腳程慢，要牠去追什麼是強人所難。"
+   },
+   "trace": {
+    "kind": "滴答",
+    "text": "露台的石縫裡傳出很輕的滴答聲，找了半天找不到錶"
+   },
+   "tempers": [
+    "錶蓋開開闔闔",
+    "雨天就停擺",
+    "準時到不近人情"
+   ],
+   "length_cm": 6,
+   "skill": "linger",
+   "perch": "銅架",
+   "rainHide": true,
+   "wander": "vorzimmer",
+   "evolve": {
+    "to": "uhr3",
+    "drops": 5
+   },
+   "since": "launch"
+  },
+  {
+   "id": "uhr3",
+   "zh": "錨鐘甲蟲",
+   "family": "aula",
+   "rarity": "rare",
+   "line": "uhr",
+   "stage": 3,
+   "where": {
+    "habitat": [
+     "terrace"
+    ],
+    "slot": [
+     "day"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "viennaHour": true,
+   "de": "Der Ankeruhrkäfer",
+   "latin": "Horocarabus horarius",
+   "look": "大甲蟲，背甲撐開像一座銅綠色的小鐘樓，正面一個金色大鐘面，鐘面前有一排小人偶，整點一到就從左走到右；六條腿是鑄鐵的托架。比懷錶甲蟲大兩倍多，走起來穩穩的，背上的人偶一晃也不晃。",
+   "source": "維也納高市場廣場上的錨鐘，1911 到 1914 年間由畫家馬奇設計。十二個小時裡，十二組歷史人物輪流從鐘面上走過；每天中午，全部人偶一起出場，各配一段自己那個年代的音樂。",
+   "ref": "wien.info 'Anker Clock' (built 1911–1914 by Franz Matsch, commissioned by the insurer Der Anker; twelve historical figures or pairs over twelve hours; at noon all parade, each with music of its era); Austria-Forum 'Franz Matsch'",
+   "scout": {
+    "temper": "莊重，守著鐘點",
+    "likes": "晴天的中午，維也納整點",
+    "potential": 4.5,
+    "report": "牠只照維也納的鐘點出門，台中這邊的時間對牠不算數，整點一過就收工。出場那幾分鐘排場很大，人偶一個接一個走過；追別人留下的蹤跡，牠也有一套。雨天、夜裡和整點以外的時間，都不用等。"
+   },
+   "trace": {
+    "kind": "鐘樂",
+    "text": "整點前一刻，露台上響起一小段很遠的鐘樂，只響一句就停"
+   },
+   "tempers": [
+    "只認維也納時間",
+    "中午最愛熱鬧",
+    "整點一過就走"
+   ],
+   "length_cm": 15,
+   "skill": "trail",
+   "perch": "銅架",
+   "rainHide": true,
+   "wander": "vorzimmer",
+   "since": "launch"
+  },
+  {
+   "id": "kerze1",
+   "zh": "燭芯小蝶",
+   "family": "aula",
+   "rarity": "common",
+   "line": "kerze",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "eaves",
+     "terrace"
+    ],
+    "slot": [
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "fog",
+     "rain",
+     "storm"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "music": [
+    "chopin"
+   ],
+   "egg": 1,
+   "de": "Der Dochtfalter",
+   "latin": "Candelopsyche flammea",
+   "look": "小蝶，身體是一截白色的燭芯，兩片翅膀是一小朵燭焰，邊緣微微發抖，飛過的地方有一點熱氣。只有一對翅膀、一朵火，跟枝形燭台蝶那一大群火焰比起來很單薄。",
+   "source": "2024 年，一組研究人員用高速攝影拍夜裡繞燈飛的昆蟲，發現牠們習慣把背朝著最亮的地方。燈就在身旁，牠們只好一直側著身子，繞著燈打轉。",
+   "ref": "Fabian, Sondhi, Allen, Theobald & Lin, 'Why flying insects gather at artificial light', Nature Communications 15, 689 (2024), doi:10.1038/s41467-024-44785-3",
+   "scout": {
+    "temper": "輕飄，容易分心",
+    "likes": "黃昏到夜裡，有點風也不怕",
+    "potential": 2,
+    "report": "暮色一起就看得到，雨天照樣飛，只是翅膀壓得很低。牠一停到花上就忘了要逃，常帶一點花蜜回來。見了燈會繞著打轉，那時候反而最難接近。"
+   },
+   "trace": {
+    "kind": "蠟滴",
+    "text": "花盆邊緣幾滴剛凝的白蠟，摸起來還有一點溫"
+   },
+   "tempers": [
+    "見燈就打轉",
+    "怕風吹",
+    "愛停在花上"
+   ],
+   "length_cm": 7,
+   "skill": "nectar",
+   "perch": "花盆",
+   "rainHide": true,
+   "wander": "garten",
+   "forms": [
+    {
+     "key": "dusk",
+     "zh": "暮焰",
+     "when": {
+      "slot": [
+       "dusk"
+      ]
+     },
+     "text": "黃昏時燭焰又寬又暖，整片橘金色，翅尖帶一點紅"
+    },
+    {
+     "key": "night",
+     "zh": "夜焰",
+     "when": {
+      "slot": [
+       "night"
+      ]
+     },
+     "text": "夜裡火焰縮得又細又高，外圈淡藍、中心發白，翅膀幾乎看得穿"
+    }
+   ],
+   "evolve": {
+    "to": "kerze2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "kerze2",
+   "zh": "枝形燭台蝶",
+   "family": "aula",
+   "rarity": "uncommon",
+   "line": "kerze",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "terrace",
+     "eaves"
+    ],
+    "slot": [
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "autumn",
+     "winter"
+    ]
+   },
+   "de": "Der Kronleuchterfalter",
+   "latin": "Candelopsyche aulica",
+   "look": "大蝶，翅膀由幾十朵小燭焰排成好幾層，翅脈是鍍金的彎臂，翅緣掛著一串串玻璃墜子，飛起來叮叮響。從底下往上看，整隻像一盞倒掛的水晶吊燈。",
+   "source": "美泉宮大畫廊的正中掛著兩盞大吊燈，是鍍金的木雕，原本各插 72 支蠟燭。宮裡後來通了電，蠟燭才換成燈泡。",
+   "ref": "schoenbrunn.at, Tour of the palace, 'Great Gallery' (two large carved wooden and gilt chandeliers originally carried seventy-two candles; electricity installed 1898, 868 bulbs; the palace guidebook gives 1901)",
+   "scout": {
+    "temper": "雍容，不喜歡擠",
+    "likes": "秋冬晴朗的夜",
+    "potential": 3.5,
+    "report": "秋冬不下雨的夜裡才有的大場面，一出來就把整片露台照亮，躲在暗處的生靈也藏不住。飛得慢，玻璃墜子叮叮響，老遠就知道牠來了。春夏和雨夜都別找，牠不為誰破例。"
+   },
+   "trace": {
+    "kind": "玻璃",
+    "text": "露台地上一顆淚滴形的玻璃墜子，對著燈一轉，灑出一圈小彩光"
+   },
+   "tempers": [
+    "愛被仰著看",
+    "人一多就飛走",
+    "一飛就叮噹響"
+   ],
+   "length_cm": 40,
+   "skill": "reveal",
+   "perch": "穹頂",
+   "rainHide": true,
+   "wander": "galerie",
+   "since": "launch"
+  },
+  {
+   "id": "zucker1",
+   "zh": "方糖小靈",
+   "family": "aula",
+   "rarity": "common",
+   "line": "zucker",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "eaves"
+    ],
+    "slot": [
+     "dawn",
+     "day"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "fog",
+     "rain",
+     "storm"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "de": "Das Würfelzuckergeistchen",
+   "latin": "Melangius quadratus",
+   "look": "一顆方方正正的白方糖，表面是細細的砂糖顆粒，正面兩點咖啡色的小眼睛，跟米朗琪咖啡靈奶泡上那兩點一樣；底下伸出四隻火柴棒似的短腳。受潮的時候，四個角會微微化開。",
+   "source": "方糖是 1840 年代在奧地利帝國的摩拉維亞發明的。糖廠經理拉德的太太切大糖塊時割傷了自己，他就做了一台把糖壓成小方塊的機器，1843 年拿到專利。",
+   "ref": "Wikipedia 'Jakob Christof Rad' (sugar factory at Dačice, Moravia; his wife cut herself paring a sugar loaf; five-year patent granted 23 January 1843); DPMA 'Würfelzucker' (dates the invention to 1841); Goethe-Institut 'The sugar cube'",
+   "scout": {
+    "temper": "乖巧，怕濕",
+    "likes": "乾爽的早晨",
+    "potential": 2,
+    "report": "早上和白天常在簷下看到牠，下雨天也來，只是縮在最乾的角落不肯動。性子溫和，聞到甜味就跟著走，找花蜜的本事比外表強。等牠哪天跳進一杯咖啡，才會換成另一副樣子。"
+   },
+   "trace": {
+    "kind": "糖粒",
+    "text": "窗台上一小撮細砂糖，壓成一個方方正正的印子"
+   },
+   "tempers": [
+    "見杯子就想跳",
+    "下雨就縮成一角",
+    "聞到甜就跟"
+   ],
+   "length_cm": 3,
+   "skill": "nectar",
+   "perch": "博物桌",
+   "rainHide": true,
+   "wander": "spielzimmer",
+   "evolve": {
+    "to": "zucker2",
+    "drops": 3
+   },
+   "since": "launch"
+  },
+  {
+   "id": "zucker2",
+   "zh": "米朗琪咖啡靈",
+   "family": "aula",
+   "rarity": "uncommon",
+   "line": "zucker",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "eaves",
+     "terrace"
+    ],
+    "slot": [
+     "dawn",
+     "day"
+    ],
+    "weather": [
+     "cloudy",
+     "rain",
+     "fog"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "de": "Der Melangegeist",
+   "latin": "Melangius vindobonensis",
+   "look": "一隻小瓷杯的身形，杯口浮著一團奶泡當頭，奶泡上兩點咖啡色的眼睛；杯耳是牠的尾巴，走路時杯碟跟著碎步。",
+   "source": "2011 年，維也納咖啡館文化列進了奧地利的非物質文化遺產名錄。米朗琪是那裡的家常一杯：咖啡加熱牛奶，上面一層奶泡。",
+   "ref": "Österreichische UNESCO-Kommission, Nationales Verzeichnis des immateriellen Kulturerbes: 'Wiener Kaffeehauskultur' (aufgenommen 2011); Melange: Wikipedia 'Wiener Melange'",
+   "scout": {
+    "temper": "慢條斯理，一坐下就不想走",
+    "likes": "下雨的早上，窗玻璃起霧的時候",
+    "potential": 3,
+    "report": "天氣越差，牠在簷下待得越久，是標準的主場型。出場時間不長，可是牠在，別的生靈就比較不急著走。別催牠，牠的節奏是一杯咖啡的節奏。"
+   },
+   "trace": {
+    "kind": "杯痕",
+    "text": "窗台上一圈淡褐色的杯印，旁邊落了一點奶泡"
+   },
+   "tempers": [
+    "雨天賴著不走",
+    "奶泡總是太多",
+    "一坐就是一上午"
+   ],
+   "length_cm": 9,
+   "skill": "linger",
+   "perch": "博物桌",
+   "rainHide": false,
+   "wander": "bibliothek",
+   "since": "launch"
+  },
+  {
+   "id": "metronom",
+   "zh": "節拍器螳螂",
+   "family": "aula",
+   "rarity": "common",
+   "where": {
+    "habitat": [
+     "eaves",
+     "terrace"
+    ],
+    "slot": [
+     "dawn",
+     "day",
+     "dusk"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "fog",
+     "rain",
+     "storm"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "music": [
+    "beethoven"
+   ],
+   "de": "Die Taktanbeterin",
+   "latin": "Metronomantis oscillans",
+   "look": "身體是一座細長的木頭節拍器，三角形的胸，頂上一根擺桿當頭；兩隻鐮刀前肢一左一右照拍子擺，擺得越快走得越快。通身胡桃木色，腹部刻著一排刻度。",
+   "source": "1817 年底，作曲家貝多芬用問世不久的節拍器，替自己前八首交響曲的每個樂章訂好速度，登在萊比錫的音樂報上。那些速度有不少快得驚人，到今天指揮和學者還在爭。",
+   "ref": "Allgemeine musikalische Zeitung (Leipzig) 19, 17 Dec 1817, pp. 873–874, 'Die Tempo's sämmtlicher Sätze aller Symphonien des Hrn L. v. Beethoven'; Beethoven-Haus Bonn glossary 'Metronom'; Martín-Castro & Ucar, PLOS ONE 2020, doi:10.1371/journal.pone.0243616",
+   "scout": {
+    "temper": "嚴格，最恨拖拍",
+    "likes": "清晨到黃昏，下雨也照走",
+    "potential": 2.5,
+    "report": "拍子從來不亂，場上一緊張，牠前肢一擺，旁邊幾隻就跟著穩下來。晴雨都出來，夜裡一定收工。有時擺得太快，自己先累倒在一邊。"
+   },
+   "trace": {
+    "kind": "擺痕",
+    "text": "簷下的灰塵上一道扇形刮痕，左右對稱，像有東西來回擺了很久"
+   },
+   "tempers": [
+    "拍子亂了就停",
+    "前肢擺個不停",
+    "越急擺越快"
+   ],
+   "length_cm": 11,
+   "skill": "soothe",
+   "perch": "棕櫚",
+   "rainHide": true,
+   "wander": "musikzimmer",
+   "since": "launch"
+  },
+  {
+   "id": "silberfisch",
+   "zh": "樂譜蠹魚",
+   "family": "aula",
+   "rarity": "common",
+   "where": {
+    "habitat": [
+     "eaves"
+    ],
+    "slot": [
+     "dawn",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "cloudy",
+     "rain",
+     "fog"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "de": "Das Notenfischchen",
+   "latin": "Chartolepisma notivorum",
+   "look": "銀灰色、水滴形的扁身體，背上的鱗片排成五條細線，像一小段五線譜；頭上兩根長觸鬚，尾端三根細絲。爬得很快，一受驚就鑽進紙縫。",
+   "source": "蠹魚啃書，啃的其實是書背的膠、壁紙的漿糊這些含澱粉的東西。牠是少數長大了還會一直蛻皮的昆蟲，一輩子可以蛻上幾十次；有水喝的話，一年不吃也撐得下去。",
+   "ref": "Wikipedia 'Silverfish' (starch and dextrin in adhesives, book bindings, wallpaper paste; continues to moult after adulthood, 17–66 moults; can live a year or more without food if water is available); UF/IFAS EDIS IN1211 'Silverfish Lepisma saccharinum'",
+   "scout": {
+    "temper": "害羞，手腳快",
+    "likes": "陰雨的清晨與深夜",
+    "potential": 1.5,
+    "report": "晴天一隻也找不到，陰天、下雨、起霧才出來。身子扁，什麼縫都鑽得進去，舊紙堆裡掉的小東西常被牠翻出來。膽子小到一個影子就跑，別指望牠撐場面。"
+   },
+   "trace": {
+    "kind": "蛀痕",
+    "text": "舊報紙邊緣被啃出一排小缺口，高高低低，像一串音符"
+   },
+   "tempers": [
+    "專挑舊紙啃",
+    "一有影子就跑",
+    "愛鑽書縫"
+   ],
+   "length_cm": 2,
+   "skill": "shard",
+   "perch": "博物桌",
+   "rainHide": false,
+   "wander": "bibliothek",
+   "since": "launch"
+  },
+  {
+   "id": "horn",
+   "zh": "圓號蝸牛",
+   "family": "aula",
+   "rarity": "common",
+   "where": {
+    "habitat": [
+     "terrace",
+     "edge"
+    ],
+    "slot": [
+     "dawn",
+     "day"
+    ],
+    "weather": [
+     "clear",
+     "cloudy"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "music": [
+    "mozart"
+   ],
+   "de": "Die Waldhornschnecke",
+   "latin": "Cornucochlea leutgebi",
+   "look": "殼是一把盤成圓圈的黃銅圓號，喇叭口朝前張開，軟軟的身體就從喇叭口探出來，殼頂最細的那一圈是吹嘴；兩根觸角頂著小銅珠。爬過的地方亮亮的。",
+   "source": "莫札特有好幾首圓號協奏曲，是寫給老朋友、圓號手羅伊特格布的。其中一首的手稿上，莫札特開玩笑寫著：他可憐羅伊特格布這頭驢、這頭牛、這個傻瓜，1783 年，維也納。",
+   "ref": "G. Henle Verlag, preface to Mozart Horn Concerto K. 417 (HN 702/703); Breitkopf & Härtel PB 15129 Nachwort (K. 417 finished Vienna, 27 May 1783, mock dedication to Joseph Leutgeb); Wikipedia 'Horn Concerto No. 2 (Mozart)'",
+   "scout": {
+    "temper": "慢吞吞，很念舊",
+    "likes": "晴朗或多雲的早上",
+    "potential": 2,
+    "report": "全族跑最慢的就是牠，天氣好的早上和白天才在露台和溫室邊緣慢慢爬。可是牠會在一朵花上停很久，回來常沾了一身花蜜。要牠趕路，牠會整個縮回殼裡。"
+   },
+   "trace": {
+    "kind": "黏痕",
+    "text": "露台石板上一條閃亮的黏痕，繞了好幾圈，最後停在一朵花底下"
+   },
+   "tempers": [
+    "爬三步歇一下",
+    "殼裡有回音",
+    "怕人催"
+   ],
+   "length_cm": 6,
+   "skill": "nectar",
+   "perch": "蕨叢",
+   "rainHide": true,
+   "wander": "garten",
+   "since": "launch"
+  },
+  {
+   "id": "spieluhr",
+   "zh": "八音盒刺蝟",
+   "family": "aula",
+   "rarity": "uncommon",
+   "where": {
+    "habitat": [
+     "eaves"
+    ],
+    "slot": [
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "fog",
+     "rain",
+     "storm"
+    ],
+    "season": [
+     "autumn",
+     "winter"
+    ]
+   },
+   "drawnBy": [
+    "metronom"
+   ],
+   "music": [
+    "tchaikovsky"
+   ],
+   "de": "Der Spieluhrigel",
+   "latin": "Pectinerinaceus tinnulus",
+   "look": "胖嘟嘟的刺蝟，背上的刺換成八音盒的鋼片音梳，一排一排長短不齊；肚子裡藏著一個釘滿小凸點的銅滾筒，牠一走，滾筒就轉，背上叮叮咚咚響起一段小曲。鼻頭是一顆黑漆的發條鈕。",
+   "source": "俄國作曲家柴可夫斯基在巴黎發現剛發明不久的鋼片琴，寫信請出版商替他訂一台，還交代別讓同行林姆斯基－高沙可夫他們知道，免得被搶先用上。後來這種用琴槌敲鋼片的樂器，用在芭蕾舞劇《胡桃鉗》的〈糖梅仙子之舞〉。",
+   "ref": "Tchaikovsky to P. Jurgenson, Maidanovo, 3 (15) June 1891, in Modest Tchaikovsky, The Life & Letters of Peter Ilich Tchaikovsky, tr. Rosa Newmarch (Project Gutenberg #45259); Tchaikovsky Research, Letter 4459 (22 Aug/3 Sep 1891); Yamaha Musical Instrument Guide 'The origins of the Celesta' (Mustel, 1886)",
+   "scout": {
+    "temper": "溫吞，怕生",
+    "likes": "秋冬的黃昏到夜裡",
+    "potential": 3.5,
+    "report": "牠是跟著節拍器螳螂的拍子找來的，那隻不在，牠也不會露面，而且只在秋冬。一緊張就蜷成一顆球，背上的音梳自己響起來，旁邊的生靈聽了都會放軟。春夏翻遍簷下也找不到牠。"
+   },
+   "trace": {
+    "kind": "音片",
+    "text": "簷下地上一根斷掉的細鋼片，用指甲一撥，還響得出一個音"
+   },
+   "tempers": [
+    "唱到一半就睡",
+    "蜷成一顆球",
+    "跟著拍子走"
+   ],
+   "length_cm": 16,
+   "skill": "soothe",
+   "perch": "地面",
+   "rainHide": true,
+   "wander": "musikzimmer",
+   "since": "launch"
+  },
+  {
+   "id": "spiegelpfau",
+   "zh": "鏡廳孔雀",
+   "family": "aula",
+   "rarity": "rare",
+   "where": {
+    "habitat": [
+     "terrace",
+     "eaves"
+    ],
+    "slot": [
+     "day",
+     "dusk"
+    ],
+    "weather": [
+     "clear"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "drawnBy": [
+    "stimmgabel1"
+   ],
+   "music": [
+    "mozart"
+   ],
+   "de": "Der Spiegelsaalpfau",
+   "latin": "Speculipavo schoenbrunnensis",
+   "look": "白金色的孔雀，尾屏上每一個眼斑都是一面鑲金框的小圓鏡，開屏時整面映出四周的景色；頭冠是一排細細的燭台。走路昂著頭，拖著長長的鏡尾。",
+   "source": "1762 年 10 月，六歲的莫札特在美泉宮替瑪麗亞‧特蕾莎女皇演奏，宮裡相傳就在鏡廳。他父親寫信回薩爾斯堡說，孩子跳上女皇的膝頭，摟著她的脖子結結實實親了一下。",
+   "ref": "schoenbrunn.at 'Hall of Mirrors' / 'Spiegelsaal' (der Überlieferung nach the six-year-old Mozart's first concert before Maria Theresa, October 1762; the Mirrors Room page says this room or the adjoining Large Rosa Room); Leopold Mozart to Lorenz Hagenauer, Vienna, 16 Oct 1762 (Mozarteum, Digital Mozart Edition, Briefe)",
+   "scout": {
+    "temper": "驕傲，見光就開屏",
+    "likes": "大晴天的午後，太陽偏西之前",
+    "potential": 4,
+    "report": "只認大晴天，還得有音叉幼雀在附近，牠是聽著那個嗡聲找來的。一開屏，鏡子裡會映出旁邊還沒現身的生靈，這本事全族數一數二。雲一遮住太陽，牠馬上收屏走人。"
+   },
+   "trace": {
+    "kind": "反光",
+    "text": "露台牆上一小塊晃動的光斑，形狀像孔雀羽上的眼睛"
+   },
+   "tempers": [
+    "見光就開屏",
+    "愛照自己",
+    "昂著頭走路"
+   ],
+   "length_cm": 110,
+   "skill": "sense",
+   "perch": "水池",
+   "rainHide": true,
+   "wander": "galerie",
+   "since": "launch"
+  },
+  {
+   "id": "goldhahn",
+   "zh": "金雞",
+   "family": "aula",
+   "rarity": "legendary",
+   "window": "easterDawn",
+   "music": [
+    "rimsky-korsakov"
+   ],
+   "de": "Der Goldene Hahn",
+   "latin": "Chrysogallus vigilans",
+   "look": "通身金箔色的公雞，羽毛像一片片打薄的金片，雞冠是一頂小小的尖頂王冠；總站在一根細長的金桿頂端，身子隨風轉向。啼的時候，全身羽毛一起亮起來。",
+   "source": "《金雞》是俄國作曲家林姆斯基－高沙可夫的最後一部歌劇，取自俄國詩人普希金的童話詩：沙皇得到一隻金雞，平常不出聲，有敵人來才啼。審查官要他改歌詞，他不肯，這部戲拖到他過世後的 1909 年才首演。",
+   "ref": "Wikipedia 'The Golden Cockerel' (composed 1906–07; censors demanded libretto changes, he resisted; premiere 7 Oct [24 Sep O.S.] 1909, Zimin Opera, Solodovnikov Theatre, Moscow; last complete opera before his death in 1908); Wikipedia 'The Tale of the Golden Cockerel' (Pushkin, 1834)",
+   "scout": {
+    "temper": "警醒，從不睡熟",
+    "likes": "復活節的黎明",
+    "potential": 5,
+    "report": "一年只在復活節的清晨露面，天剛亮，在高處啼一聲就走。四面八方哪裡有生靈留過蹤跡，牠最先知道。頭一回見面幾乎留不住，明年復活節再來等牠。"
+   },
+   "trace": {
+    "kind": "金羽",
+    "text": "一根巴掌長的金色尾羽，對著晨光看，羽枝一層一層像打薄的金箔"
+   },
+   "tempers": [
+    "黎明才肯開口",
+    "站得越高越好",
+    "一啼就走"
+   ],
+   "length_cm": 45,
+   "skill": "trail",
+   "perch": "棕櫚",
+   "rainHide": true,
+   "wander": "kartenzimmer",
+   "chance": 1.0,
+   "since": "launch"
+  },
+  {
+   "id": "pummerin",
+   "zh": "普默林鐘靈",
+   "family": "aula",
+   "rarity": "legendary",
+   "window": "newYear",
+   "de": "Der Pummeringeist",
+   "latin": "Campanigenius stephanensis",
+   "look": "一口青黑色的大鐘，鐘身刻著浮雕，鐘口底下飄著一團淡淡的霧當身子；鐘舌是牠的心，晃一下，四周的空氣就跟著低低地震。沒有腳，總是浮在半空。",
+   "source": "維也納史蒂芬大教堂的大鐘普默林，最早是用 1683 年鄂圖曼大軍圍城留下的大砲鑄的，1945 年摔碎後又用碎片重鑄。每年新年一到，奧地利廣播電視台就播它的鐘聲，接著播〈藍色多瑙河〉。",
+   "ref": "Wikipedia 'Pummerin' (old bell from cannons captured in 1683; fell and broke 12 April 1945; new bell cast 5 Sept 1951 in St. Florian; rings at the New Year, broadcast on ORF, followed by The Blue Danube); Wiener Dommusik 'The bells: north tower'",
+   "scout": {
+    "temper": "沉穩，一年只醒一次",
+    "likes": "跨年的那一刻",
+    "potential": 5,
+    "report": "整年都在睡，只在舊年換新年的那一兩個小時醒來，晴雨都一樣。牠一響，四周的生靈全停下來聽，誰也不急著走。錯過這一次，就是再等一整年。"
+   },
+   "trace": {
+    "kind": "鐘銅",
+    "text": "一小片青黑色的鐘銅，邊緣留著半截浮雕，貼在耳邊像還有很低的嗡聲"
+   },
+   "tempers": [
+    "一年只響一回",
+    "聲音低得發抖",
+    "從不催人"
+   ],
+   "length_cm": 80,
+   "skill": "linger",
+   "perch": "穹頂",
+   "rainHide": false,
+   "wander": "vorzimmer",
+   "chance": 1.0,
+   "since": "launch"
+  }
+ ]
+}
