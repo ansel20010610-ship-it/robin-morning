@@ -64,7 +64,11 @@
    "day": "10:00 到日落前 45 分",
    "dusk": "日落前後各 45 分",
    "night": "日落後 45 分到隔天日出前 30 分",
-   "_note": "照台中真的日出日落（wetter.js sunTimes）"
+   "dawnStartMin": -30,
+   "dawnUntil": "10:00",
+   "duskHalfMin": 45,
+   "nightDate": "evening",
+   "_note": "照台中真的日出日落（wetter.js sunTimes）；dawnStartMin＝日出前 30 分，duskHalfMin＝日落前後各 45 分；跨午夜的夜算傍晚那一天（nightDate，editorial）"
   },
   "seasons": {
    "spring": [
@@ -227,7 +231,9 @@
    "editorial": [
     "meetingCatch"
    ],
-   "_note": "初遇 5%；每留一次蹤跡下次往上加；第三次遇到帶金笛一定抓得到（v0 第 9 節）；第二、三次的數字是編輯部自訂。每個窗口的出現機會寫在各隻的 chance，三、5 調到一個月 2–3 次"
+   "chanceUnit": "perWindowNight",
+   "appearAs": "extraStir",
+   "_note": "初遇 5%；每留一次蹤跡下次往上加；第三次遇到帶金笛一定抓得到（v0 第 9 節）；第二、三次的數字是編輯部自訂。各隻的 chance＝窗口裡的每一個夜（或那個窗口的每一個時辰段）第一次打開觀測鏡時抽一次，中了那一段多一處傳說的動靜，不占原本的動靜（editorial）；照現在的 chance 粗估一年約 35 次、一個月約 3 次（假設窗口那晚都有打開），三、5 模擬調到 2–3 次"
   },
   "individual": {
    "giant": 0.03,
@@ -422,18 +428,149 @@
   }
  },
  "windows": {
-  "fullMoon": "滿月前後各 1.5 天的夜",
-  "newMoon": "新月前後各 1.5 天的夜",
-  "summerStorm": "6–9 月、雷雨的夜",
-  "coldWave": "12–2 月、氣溫 12°C 以下的夜或晨（寒流）",
-  "downpour": "5–10 月、雨或雷雨而且整晚每小時降雨機率 ≥ 90%（颱風、豪雨）",
-  "plumRain": "5–6 月、今天起連三天預報都是雨（梅雨）",
-  "meteor": "三大流星雨極大夜：1/3–1/4、8/12–8/13、12/13–12/14",
-  "equinox": "3/19–3/22 的晨與暮（春分前後）",
-  "solstice": "12/21–12/22 的夜（冬至）",
-  "christmasEve": "12/24 的暮到 12/25 的晨",
-  "easterDawn": "復活節（feasts.js easter()）的晨",
-  "newYear": "12/31 23:00 到 1/1 01:00"
+  "fullMoon": {
+   "zh": "滿月前後各 1.5 天的夜",
+   "slot": [
+    "night"
+   ],
+   "moon": "full"
+  },
+  "newMoon": {
+   "zh": "新月前後各 1.5 天的夜",
+   "slot": [
+    "night"
+   ],
+   "moon": "new"
+  },
+  "summerStorm": {
+   "zh": "6–9 月、雷雨的夜",
+   "slot": [
+    "night"
+   ],
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "weather": [
+    "storm"
+   ]
+  },
+  "coldWave": {
+   "zh": "12–2 月、氣溫 12°C 以下的夜或晨（寒流）",
+   "slot": [
+    "night",
+    "dawn"
+   ],
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "tempMaxC": 12
+  },
+  "downpour": {
+   "zh": "5–10 月、雨或雷雨而且整晚每小時降雨機率 ≥ 90%（颱風、豪雨）",
+   "slot": [
+    "night"
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": [
+    "rain",
+    "storm"
+   ],
+   "precipProbMinAllNight": 90
+  },
+  "plumRain": {
+   "zh": "5–6 月、今天起連三天預報都是雨（梅雨）",
+   "slot": [
+    "night"
+   ],
+   "months": [
+    5,
+    6
+   ],
+   "rainDaysFromToday": 3
+  },
+  "meteor": {
+   "zh": "三大流星雨極大夜：1/3–1/4、8/12–8/13、12/13–12/14",
+   "slot": [
+    "night"
+   ],
+   "dates": [
+    [
+     "01-03",
+     "01-04"
+    ],
+    [
+     "08-12",
+     "08-13"
+    ],
+    [
+     "12-13",
+     "12-14"
+    ]
+   ]
+  },
+  "equinox": {
+   "zh": "3/19–3/22 的晨與暮（春分前後）",
+   "slot": [
+    "dawn",
+    "dusk"
+   ],
+   "dates": [
+    [
+     "03-19",
+     "03-22"
+    ]
+   ]
+  },
+  "solstice": {
+   "zh": "12/21–12/22 的夜（冬至）",
+   "slot": [
+    "night"
+   ],
+   "dates": [
+    [
+     "12-21",
+     "12-22"
+    ]
+   ]
+  },
+  "christmasEve": {
+   "zh": "12/24 的暮到 12/25 的晨",
+   "slotsByDate": {
+    "12-24": [
+     "dusk",
+     "night"
+    ],
+    "12-25": [
+     "dawn"
+    ]
+   }
+  },
+  "easterDawn": {
+   "zh": "復活節（feasts.js easter()）的晨",
+   "slot": [
+    "dawn"
+   ],
+   "easterOffsetDays": 0
+  },
+  "newYear": {
+   "zh": "12/31 23:00 到 1/1 01:00",
+   "time": [
+    "12-31T23:00",
+    "01-01T01:00"
+   ]
+  }
  },
  "sets": [
   {
@@ -1450,7 +1587,7 @@
     "temper": "專注，耐力驚人",
     "likes": "無風的春夜，林緣有月光",
     "potential": 3,
-    "report": "耐力是這條線最好的，一開口就唱到天快亮，中間幾乎不歇。不愛露臉，總躲在最密的枝葉後面，聽得到卻很難看出牠站在哪。一旦找到伴，夜裡就安靜了，入夏以後的深夜不必再等牠。"
+    "report": "耐力是這條線最好的，一開口就唱到天快亮，中間幾乎不歇。不愛露臉，總躲在最密的枝葉後面，聽得到卻很難看出牠站在哪。一旦找到伴，夜裡就安靜了，所以入夏以後越來越難等。"
    },
    "trace": {
     "kind": "落羽",
@@ -1618,7 +1755,7 @@
    "de": "Die Wolkenlerche",
    "latin": "Alauda nubicola",
    "look": "麥稈色的背帶深色縱紋，頭頂一小撮能豎起來的短冠；尾巴和翅膀後緣鑲白，飛走時看得到。翅膀比雛鳥長出一大截，懸在半空時拍得又快又急。",
-   "source": "德國作曲家理查・史特勞斯的《最後四首歌》，最後一首是〈在夕照中〉。歌裡一對夫妻手牽手走過許多苦和樂，停下來歇腳，天上只剩兩隻雲雀還在往上飛；樂團用兩支長笛學那兩隻雲雀。",
+   "source": "德國作曲家理查・史特勞斯的《最後四首歌》，最後一首是〈在夕照中〉。歌裡一對夫妻手牽手走過許多苦和樂，停下來歇腳，天上只剩兩隻雲雀還在往上飛；樂團用高音木管的顫音學那兩隻雲雀。",
    "ref": "Richard Strauss, Vier letzte Lieder, 'Im Abendrot' (text: Eichendorff), Wikipedia 'Four Last Songs'; Boston Symphony Orchestra programme note 'Four Last Songs' (two larks given to two flutes); Oxford Lieder 'Im Abendrot'",
    "scout": {
     "temper": "外向，停不下來",
@@ -2200,9 +2337,6 @@
    "family": "avis",
    "rarity": "legendary",
    "window": "fullMoon",
-   "music": [
-    "tchaikovsky"
-   ],
    "de": "Der Mondschwan",
    "latin": "Cygnus lunaris",
    "look": "通體雪白的大天鵝，頸子彎成長長的 S；羽毛在月光下透出一層淡銀，像從裡面亮起來。嘴是淡金色，眼前一道細黑紋拉到嘴基。",
@@ -2228,7 +2362,7 @@
    "perch": "水池",
    "rainHide": false,
    "wander": "musikzimmer",
-   "chance": 0.35,
+   "chance": 0.15,
    "since": "launch"
   },
   {
@@ -2237,9 +2371,6 @@
    "family": "avis",
    "rarity": "legendary",
    "window": "summerStorm",
-   "music": [
-    "stravinsky"
-   ],
    "de": "Der Feuervogel",
    "latin": "Pyrornis tempestatis",
    "look": "孔雀般的長尾，一身由橘紅漸成金黃的羽毛，羽緣一直微微發光，像沒熄的炭；頭上三根細長冠羽，飛過時身後拖著一串火星。展翅幾乎跟天鵝一樣寬。",
@@ -2265,7 +2396,7 @@
    "perch": "棕櫚",
    "rainHide": false,
    "wander": "kupferstich",
-   "chance": 0.15,
+   "chance": 0.1,
    "since": "launch"
   },
   {
@@ -3247,9 +3378,6 @@
    "family": "lumina",
    "rarity": "legendary",
    "window": "newMoon",
-   "music": [
-    "mozart"
-   ],
    "de": "Der Sternflammende Nachtfalter",
    "latin": "Astrophalaena noctiregina",
    "look": "深藍近黑的大蛾，翅膀張開比手掌還寬，翅面撒滿銀白星點，兩片前翅中央各一枚彎月形銀斑。觸角是兩把銀色羽扇，飛過的地方落下一點星塵似的亮粉。",
@@ -3259,7 +3387,7 @@
     "temper": "高傲，記仇",
     "likes": "新月的夜，一點月光也沒有",
     "potential": 5,
-    "report": "整本圖鑑最難等的一位，一個月只有新月前後那幾晚有機會。牠現身時先落下一陣星點，然後才看得到翅膀。第一次碰面就想帶走牠，八成落空；記住牠往哪個方向飛走，比較實在。"
+    "report": "一個月只有新月前後那幾晚有機會，那幾晚也多半落空。牠現身時先落下一陣星點，然後才看得到翅膀。第一次碰面就想帶走牠，八成落空；記住牠往哪個方向飛走，比較實在。"
    },
    "trace": {
     "kind": "星鱗",
@@ -3275,7 +3403,7 @@
    "perch": "穹頂",
    "rainHide": true,
    "wander": "musikzimmer",
-   "chance": 0.35,
+   "chance": 0.15,
    "since": "launch"
   },
   {
@@ -3309,7 +3437,7 @@
    "perch": "水池",
    "rainHide": true,
    "wander": "garten",
-   "chance": 0.8,
+   "chance": 0.5,
    "since": "launch"
   },
   {
@@ -3407,7 +3535,7 @@
    "de": "Der Rotgestreifte Regenmolch",
    "latin": "Salamandra pluvialis",
    "look": "黑亮的身體，背上兩道斷續的赤紋，從頸後一路到尾尖；頭扁、眼睛突，四肢短而外八。靜止時尾巴捲成半圈。",
-   "source": "老普林尼在《博物志》裡說，火蠑螈冷得能把火撲滅。後來有人猜，是牠躲在潮濕的柴堆裡，柴一丟進火爐，牠就從火裡爬了出來。",
+   "source": "老普林尼在《博物志》裡記下一個說法：火蠑螈冷得能把火撲滅。他自己並不全信。後來有人猜，是牠躲在潮濕的柴堆裡，柴一丟進火爐，牠就從火裡爬了出來。",
    "ref": "Pliny the Elder, Naturalis Historia, Book 10 (salamander so cold it puts out fire); the log-pile explanation: Wikipedia 'Salamander (legendary creature)'",
    "scout": {
     "temper": "沉得住氣，怕熱",
@@ -4462,7 +4590,7 @@
    "perch": "穹頂",
    "rainHide": false,
    "wander": "kartenzimmer",
-   "chance": 0.5,
+   "chance": 0.3,
    "since": "launch"
   },
   {
@@ -5341,7 +5469,7 @@
    "de": "Die Bemooste Steinschildkröte",
    "latin": "Muscochelys lentissima",
    "look": "龜殼是一塊圓灰石，石面長滿青苔和兩三株小蕨，縮著的時候看不出是活的；頭和四隻灰綠短腳伸出來，才認得是一隻龜。",
-   "source": "法國作曲家聖桑的《動物狂歡節》裡有一段〈烏龜〉：弦樂把奧芬巴哈輕歌劇《地獄中的奧菲斯》裡那首飛快的康康舞曲，拉得又慢又拖。聖桑生前不准這套曲子公開演出，只讓〈天鵝〉先出版。",
+   "source": "法國作曲家聖桑的《動物狂歡節》裡有一段〈烏龜〉：弦樂把奧芬巴哈輕歌劇《地獄中的奧菲斯》裡那首飛快的康康舞曲，拉得又慢又拖。聖桑生前幾乎不讓這套曲子公開演出，遺囑還要等他死後才能出版，只有〈天鵝〉例外，先出版了。",
    "ref": "Saint-Saëns, Le carnaval des animaux (Feb 1886), IV 'Tortues': strings play Offenbach's 'Galop infernal' (can-can) from Orphée aux enfers at a slow pace; only 'Le cygne' published in his lifetime (1887); Wikipedia 'The Carnival of the Animals'",
    "scout": {
     "temper": "慢，非常慢",
@@ -5879,7 +6007,7 @@
     "temper": "認真，很少搖尾巴",
     "likes": "冷鋒過後、天空乾淨的晚上",
     "potential": 3,
-    "report": "整片夜空最亮的就是牠，所以從來不躲，也躲不了。一站定就守著那個位置，到天亮都不挪。春天一過就難遇了，要等秋涼才回來。"
+    "report": "整片夜空最亮的就是牠，所以從來不躲，也躲不了。一站定就守著那個位置，到天亮都不挪。冬天一過就難遇了，要等秋涼才回來。"
    },
    "trace": {
     "kind": "爪痕",
@@ -7034,7 +7162,7 @@
    "de": "Der Gänsekielfuchs",
    "latin": "Atramentivulpes epistolaris",
    "look": "整隻像一支白色的鵝毛筆，身子是筆桿，蓬鬆的尾羽是筆羽，鼻尖削成筆尖，常年沾著黑墨。站起來比羽狐高，毛色反過來變成灰白，只剩鼻尖和四隻腳是黑的。",
-   "source": "1802 年 10 月，作曲家貝多芬在維也納城外的海利根施塔特寫了一封長信給兩個弟弟，寫他耳朵漸漸聽不見的絕望。這封信始終沒寄出，他 1827 年過世後，才在他的文件裡被人找到。",
+   "source": "1802 年 10 月，作曲家貝多芬在維也納城外的海利根施塔特寫了一封長信給兩個弟弟，寫他耳朵漸漸聽不見的絕望。這封信他生前沒給任何人看，1827 年他過世後，才在他的遺物裡被人找到。",
    "ref": "Wikipedia 'Heiligenstadt Testament' (dated 6 and 10 October 1802, to his brothers Carl and Johann; found among his papers in March 1827 by Schindler and Breuning); BnF catalogue, titre conventionnel 'Testament de Heiligenstadt'",
    "scout": {
     "temper": "沉默，心事重",
@@ -7781,9 +7909,6 @@
    "family": "aula",
    "rarity": "legendary",
    "window": "easterDawn",
-   "music": [
-    "rimsky-korsakov"
-   ],
    "de": "Der Goldene Hahn",
    "latin": "Chrysogallus vigilans",
    "look": "通身金箔色的公雞，羽毛像一片片打薄的金片，雞冠是一頂小小的尖頂王冠；總站在一根細長的金桿頂端，身子隨風轉向。啼的時候，全身羽毛一起亮起來。",
