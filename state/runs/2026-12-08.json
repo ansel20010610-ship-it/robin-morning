@@ -9,5 +9,14 @@
       "geography"
     ],
     "note": "精簡：devotion、music、perio（music=scene 蓋希文《藍色狂想曲》、perio=number 32%）；查事實共修 music 3 處、perio 7 處；validate 無 WARN"
+  },
+  "2": {
+    "finished_at": "2026-12-08T01:58:17+08:00",
+    "missing": [
+      "football",
+      "news",
+      "philosophy"
+    ],
+    "note": "精簡：architecture（泰姬陵，reverse，查事實修 6 處）、geography（大峽谷，qa，查事實修 5 處）；第 1 班正刊三欄齊全，無接手；validate 無 WARN"
   }
 }
