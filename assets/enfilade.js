@@ -733,9 +733,9 @@ async function glRun(segs, rigs, to, mix, last = true) {
   return true;
 }
 // ——— 快速走（社長 12-06 21:2x「按收藏要退回前聽 以及按平面圖要快速進入房間 走路速度要很快」）———
-// 兩種「跳到別處」的走法整趟照下面的速度：在宮殿裡（房間、內頁站、子畫面）按下方導覽列的「收藏」走回前廳門檻（rushHome，app.js 呼叫），
-// 和在近看平面圖點一間房走進去（從 PLAN_AT 出發、有直走的那一趟）。一樣是一間一間走過去（直走、轉身照舊），只是快；平常一步一步
-// 滑著走、點門洞、返回箭頭的速度不動（另一種讀法「全部走路都加快」沒做）。
+// 在宮殿裡（房間、內頁站、子畫面）按下方導覽列的「收藏」走回前廳門檻（rushHome，app.js 呼叫），整趟照下面的速度。一樣是一間一間
+// 走過去（直走、轉身照舊），只是快；平常一步一步滑著走、點門洞、返回箭頭的速度不動（另一種讀法「全部走路都加快」沒做）。
+// 近看平面圖點一間房，原本也是這樣快走進去；一、8 起不走了，直接換場、房名飛下來（社長 12-06 23:2x，見下面 flyCut）。
 // 速度：社長 12-06 又說「我說的走路要快但也不要太快」，預覽站給了三種樣張（甲 整趟約 2 秒／乙 約 3 秒／丙 照遠近），他 22:1x 挑「丙」，
 // 樣張開關（?walk=、localStorage rm.palace.walk）已拿掉。丙：直走每公尺 90 ms，整趟上限 4 秒（前廳門檻到錢幣陳列室門檻約 3.5 秒）。
 //   轉身（轉回門檻、轉向那一間的內頁站）每次 turn ms（編輯部自訂），其餘給直走、照各段長短分；每一段都不比平常慢。
@@ -755,8 +755,9 @@ function rushTimes(segs) {
 // the station whose address it goes on from) — the walk home that follows is the fast one; from a room's page opened close, the palace
 // is drawn at that station first (homeFrom), then walked home from. At the antechamber's threshold, or not in the palace: nothing.
 let HOME = { t: 0, at: null };
+// （單張郵票 #/stamp/<日期> 是郵票冊 #/stamps 翻開的一張，網址少一個 s：先當成 #/stamps/<日期>，削到 #/stamps＝郵票冊站；一、8）
 function stationAt(h) {
-  for (let x = String(h || "").replace(/\/+$/, ""); ; x = x.slice(0, x.lastIndexOf("/"))) { const id = station(x); if (id || x.lastIndexOf("/") <= 1) return id; }
+  for (let x = String(h || "").replace(/\/+$/, "").replace(/^#\/stamp\//, "#/stamps/"); ; x = x.slice(0, x.lastIndexOf("/"))) { const id = station(x); if (id || x.lastIndexOf("/") <= 1) return id; }
 }
 export function rushHome(h) {
   const at = stationAt(h);
@@ -766,6 +767,85 @@ export function rushHome(h) {
 const homeLive = () => HOME.at && performance.now() - HOME.t < 4000; // (4 s: 收藏 may wait for 我的書架's data before it is drawn)
 export const homeFrom = () => (homeLive() && !mounted() && station(location.hash) === P.ORDER[0] ? HOME.at : null);
 const takeHome = (to) => { const ok = to === P.ORDER[0] && homeLive(); if (to === P.ORDER[0]) HOME = { t: 0, at: null }; return Boolean(ok); };
+
+// ——— 點平面圖：直接換場，房名飛下來（一、8；社長 12-06 23:2x「我希望點平面圖快速進到房間是 字變大 變成下方房名 畫面直接轉換成那間房間。
+// 然後點平面圖之後不要進子畫面」）———
+// 近看平面圖點一間蓋好的房（rooms/vorzimmer.js 的熱區開那一間的門檻：#/saved/<key>，前廳 #/saved）：不走路，畫面直接換成那一間的門檻站。
+// 平面圖上那一間的中文刻在平面圖的圖裡（每個字的方框由 rooms/vorzimmer.js 的 planWords 給），由一份 DOM 接手：.pl-name 的複本（.pl-fly），
+// 中文一字一個 span，各自從刻字的地方、差不多的大小飛到畫面下方房名的位置，放大成房名；全部落地的那一格換成真的 .pl-name——複本跟真的
+// 同一套樣式、排在同一個位置，落地時兩邊一樣（不閃、不疊兩層）。只動 transform 與 opacity。以下編輯部自訂：
+// - 換畫面：短淡出，不硬切。那一間的門檻站先畫在平面圖底下，平面圖 FLY.fade 毫秒淡掉（字一離開平面圖，底下就是那一間）；硬切的話，
+//   字還貼在平面圖的位置背景就換了，像跳了一格。
+// - 飛字：整個詞一起飛 FLY.ms（1.0 秒），字距跟著放大；先慢慢離開平面圖、中段快、落地放慢。FLY.stagger 是一字晚幾毫秒出發：試過 30 ms，
+//   五個字在半路斜成一排、像散掉，定 0。頭一成淡入（刻在圖上的字在底下，跟著平面圖淡掉）。德文那一行（平面圖上在中文上面、房名在下面）
+//   不跟著飛，後半段淡入。
+// - 換之前先把那一間的圖解好（最多等 FLY.prep 毫秒，等不到照換：圖晚到就晚出現）；等的時候畫面不動（字還沒出現、真的房名藏著）。
+//   只解這一間，不預先解全部房間（iPhone 記憶體）。
+// - 播放列開著（html.dock-on，房名本來就藏著）：字照樣起飛，飛到一半（45%～80%）淡掉，不落地；德文不出現。倒回平面圖時不飛字、只淡出。
+// - 減少動態：go() 照舊直接換站，不飛字、不淡出。
+// - 回平面圖：換過去以後還沒走開（沒有走路、轉身）就按瀏覽器返回，倒著來一次——房名縮回平面圖上的字、在字上淡掉，那一間淡回平面圖。
+//   別的路回平面圖（前廳門檻點平面圖、走開以後再返回）照舊走路、轉身；返回箭頭與往上滑在門檻是退回上一間，不變。
+// - 換的當中再點（瀏覽器返回、收藏、門洞）照走路的規矩：記在 queued，落地以後從那一站接著走（收藏照舊快走回前廳）。
+// - 內頁站只在門檻以外，沒有房名：換到內頁站（舊的歷史紀錄才會）只淡出，不飛字。
+const FLY = { ms: 1000, stagger: 0, fade: 420, prep: 1200 };
+async function flyCut(from, to, me) {
+  const back = to === PLAN_AT, at = back ? from : to, root = live.root, mix = live.mix || nowMix();
+  const room = P.ST[at]?.room, words = P.NAMES?.[room], boxes = P.ST[at]?.kind === "axis" ? ROOMS[P.ST[PLAN_AT].room]?.planWords?.(room) : null;
+  const dock = document.documentElement.classList.contains("dock-on"), name = root.querySelector(".pl-name");
+  const flying = Boolean(name && words && boxes && [...words[0]].length === boxes.length && !(back && dock));
+  const anims = [], old = live.box.querySelector(".pl-st");
+  let el = null;
+  try {
+    live.nameA?.cancel(); clearTimeout(live.nameT); live.carry?.remove(); live.carry = null;
+    const tmp = document.createElement("div"); tmp.innerHTML = stationHtml(to, live.data, mix);
+    const st = tmp.firstElementChild;
+    live.box.insertBefore(st, old); // 畫在底下（上面的站蓋著，看不到），圖解好才開始淡出
+    if (old) anims.push(old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FLY.fade, easing: "ease-in-out", fill: "forwards" }));
+    // 往前：真的房名換好字、藏到落地（data-kind 剛換成門檻，style.css 的淡入在藏著的時候跑完）；往回：有複本接手才藏
+    if (name && !back) { name.style.visibility = "hidden"; name.dataset.room = room || ""; name.innerHTML = nameHtml(room); }
+    if (flying) { // 這一段同步做完（go() 換了 data-kind 的同一格）：真的房名立刻藏起來，複本擺在起點（往回：就在真的房名上）
+      el = document.createElement("div"); el.className = "pl-name pl-fly"; el.setAttribute("aria-hidden", "true");
+      el.innerHTML = `<b>${[...words[0]].map((c) => `<span>${esc(c)}</span>`).join("")}</b><i>${esc(words[1])}</i>`;
+      root.append(el);
+      name.style.visibility = "hidden";
+      const R = root.getBoundingClientRect(), k = root.clientWidth / W, b = el.querySelector("b"), fs = parseFloat(getComputedStyle(b).fontSize) || 19;
+      const spans = [...b.children], total = FLY.ms + FLY.stagger * (spans.length - 1), Z = "translate(0px, 0px) scale(1)";
+      spans.forEach((s, j) => {
+        const r = s.getBoundingClientRect(), [x, y, e] = boxes[j], sc = (e * k) / fs; // 字的方框（字級 e、圖的像素）→ 畫面上；span 的左緣與上下中心對上去
+        const A = `translate(${f(x * k - (r.left - R.left))}px, ${f(y * k + (e * k) / 2 - (r.top - R.top) - (sc * r.height) / 2)}px) scale(${sc.toFixed(4)})`;
+        const o = { duration: FLY.ms, delay: j * FLY.stagger, fill: "both" };
+        anims.push(s.animate([{ transform: back ? Z : A }, { transform: back ? A : Z }], { ...o, easing: back ? "cubic-bezier(.45, 0, .35, 1)" : "cubic-bezier(.5, 0, .18, 1)" }));
+        const op = back ? [[1, 0], [1, 0.8], [0, 1]] : dock ? [[0, 0], [1, 0.12], [1, 0.45], [0, 0.8], [0, 1]] : [[0, 0], [1, 0.12], [1, 1]];
+        anims.push(s.animate(op.map(([opacity, offset]) => ({ opacity, offset })), o));
+      });
+      const de = el.querySelector("i");
+      if (dock && !back) de.style.opacity = "0";
+      else anims.push(de.animate((back ? [[1, 0], [0, 0.35], [0, 1]] : [[0, 0], [0, 0.55], [1, 1]]).map(([opacity, offset]) => ({ opacity, offset })), { duration: total, fill: "both" }));
+    }
+    anims.forEach((a) => a.pause()); // 停在第一格（fill both），圖解好才一起走
+    await Promise.race([Promise.all([...st.querySelectorAll("img")].map((i) => (i.decode ? i.decode().catch(() => {}) : 0))), new Promise((r) => setTimeout(r, FLY.prep))]);
+    if (!still(me) || live.at !== to) return;
+    anims.forEach((a) => a.play());
+    // 保險：動畫該走完了還沒走完（頁面沒在畫——量測時視窗被蓋住碰過；不然宮殿一直 busy、什麼都點不動），直接跳到最後一格交棒
+    const stuck = setTimeout(() => anims.forEach((a) => { try { a.finish(); } catch { /* cancelled */ } }), FLY.ms * 3);
+    await Promise.all(anims.map((a) => a.finished.catch(() => {})));
+    clearTimeout(stuck);
+    if (!still(me) || live.at !== to) return;
+    // 交棒：同一格裡真的房名出來、複本拿掉、上一站拿掉（之後 settle 的 nameAt 照門檻／平面圖定房名的透明度）
+    name && (name.style.visibility = ""); el?.remove(); old?.remove();
+    live.flew = back ? null : to; live.root.classList.remove("moving");
+    arrived();
+  } catch (e) { // 出錯：那一站直接畫好、熱區回來（跟走路出錯一樣）
+    console.warn("cut off, drawn at once:", e?.message);
+    if (!still(me) || live.at !== to) return;
+    anims.forEach((a) => { try { a.cancel(); } catch { /* ignore */ } });
+    el?.remove(); if (name) name.style.visibility = "";
+    live.box.querySelectorAll(".pl-st, .pl-walk").forEach((x) => x.remove());
+    try { const t = document.createElement("div"); t.innerHTML = stationHtml(to, live.data, live.mix || nowMix()); live.box.append(t.firstElementChild); } catch { /* the taps at least */ }
+    live.root.classList.remove("moving");
+    arrived();
+  }
+}
 
 // the parts of a move from one station to another: turn back to the threshold, the steps, turn to the page
 // (rush: the fast walk above — every part shorter, none longer than it is now)
@@ -811,7 +891,12 @@ function go(to, rushIn = false) {
   // end and back), nor the palace drawn again under it (app.js draws the page when this says false)
   if (live.busy) { live.queued = to; live.queuedRush = rushIn || home; return true; }
   if (live.at === to) return false;
-  const from = live.at, rush = rushIn || home || (from === PLAN_AT && axisOf(from) !== axisOf(to)), { segs, i0, i1 } = planOf(from, to, rush), me = live;
+  // 點平面圖直接換場（flyCut，一、8）：從近看平面圖到別間，或點了平面圖上的前廳；和換過去以後還沒走開就回平面圖（瀏覽器返回；在前廳門檻
+  // 點平面圖不算，照舊轉身）。data-plan-tap：rooms/vorzimmer.js 點熱區時記的「時間 網址」，2 秒內、網址對得上才算；讀了就清
+  const [tt, th] = String(live.root.dataset.planTap || "").split(" "), tap = Date.now() - Number(tt) < 2000 ? th : null, flew = live.flew;
+  delete live.root.dataset.planTap; live.flew = null;
+  const from = live.at, cut = from === PLAN_AT ? axisOf(to) !== axisOf(from) || tap === ADDR[to] : to === PLAN_AT && flew === from && tap !== ADDR[to];
+  const rush = rushIn || home, { segs, i0, i1 } = planOf(from, to, rush), me = live;
   live.at = to; live.root.dataset.at = to; live.busy = true; live.queued = null; live.queuedRush = false;
   live.root.dataset.kind = P.ST[to]?.kind || ""; // 房名只在門檻顯示（社長 12-06 挑丙；style.css .pl[data-kind]）
   live.root.querySelector(".pl-hot").innerHTML = "";
@@ -820,6 +905,7 @@ function go(to, rushIn = false) {
   if (calm() || swiped() || i0 < 0 || i1 < 0) { live.box.innerHTML = stationHtml(to, live.data, live.mix || nowMix()); settle(); return true; }
   live.root.classList.add("moving");
   live.unwire?.(); live.unwire = null; // the room's taps and close look go as the move begins (they are drawn again on arriving)
+  if (cut) { flyCut(from, to, me); return true; }
   // the room's name, as each part's first frame is drawn (by depth or as before): a step's (nameStep, step k of n); a turn's
   // only when the move is that turn alone (nameTurn: to or from a station without the name). `ms`: how long it runs drawn so
   const n = segs.filter((s) => s.kind === "step").length;
