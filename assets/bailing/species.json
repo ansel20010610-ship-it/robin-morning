@@ -4333,8 +4333,6 @@
      "rain"
     ],
     "season": [
-     "spring",
-     "summer",
      "autumn",
      "winter"
     ]
@@ -7903,10 +7901,8 @@
      "clear"
     ],
     "season": [
-     "spring",
      "summer",
-     "autumn",
-     "winter"
+     "autumn"
     ]
    },
    "drawnBy": [
