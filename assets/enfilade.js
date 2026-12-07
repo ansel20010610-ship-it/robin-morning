@@ -762,8 +762,9 @@ const takeHome = (to) => { const ok = to === P.ORDER[0] && homeLive(); if (to ==
 // 同一套樣式、排在同一個位置，落地時兩邊一樣（不閃、不疊兩層）。只動 transform 與 opacity。以下編輯部自訂：
 // - 換畫面：短淡出，不硬切。那一間的門檻站先畫在平面圖底下，平面圖 FLY.fade 毫秒淡掉（字一離開平面圖，底下就是那一間）；硬切的話，
 //   字還貼在平面圖的位置背景就換了，像跳了一格。
-// - 飛字：每字 FLY.ms，一字晚 FLY.stagger 出發（五個字的錢幣陳列室共 1.02 秒、兩個字 0.93 秒）；先慢慢離開平面圖、中段快、落地放慢；
-//   頭一成淡入（刻在圖上的字在底下，跟著平面圖淡掉）。德文那一行（平面圖上在中文上面、房名在下面）不跟著飛，後半段淡入。
+// - 飛字：整個詞一起飛 FLY.ms（1.0 秒），字距跟著放大；先慢慢離開平面圖、中段快、落地放慢。FLY.stagger 是一字晚幾毫秒出發：試過 30 ms，
+//   五個字在半路斜成一排、像散掉，定 0。頭一成淡入（刻在圖上的字在底下，跟著平面圖淡掉）。德文那一行（平面圖上在中文上面、房名在下面）
+//   不跟著飛，後半段淡入。
 // - 換之前先把那一間的圖解好（最多等 FLY.prep 毫秒，等不到照換：圖晚到就晚出現）；等的時候畫面不動（字還沒出現、真的房名藏著）。
 //   只解這一間，不預先解全部房間（iPhone 記憶體）。
 // - 播放列開著（html.dock-on，房名本來就藏著）：字照樣起飛，飛到一半（45%～80%）淡掉，不落地；德文不出現。倒回平面圖時不飛字、只淡出。
@@ -786,12 +787,13 @@ async function flyCut(from, to, me) {
     const st = tmp.firstElementChild;
     live.box.insertBefore(st, old); // 畫在底下（上面的站蓋著，看不到），圖解好才開始淡出
     if (old) anims.push(old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FLY.fade, easing: "ease-in-out", fill: "forwards" }));
+    // 往前：真的房名換好字、藏到落地（data-kind 剛換成門檻，style.css 的淡入在藏著的時候跑完）；往回：有複本接手才藏
+    if (name && !back) { name.style.visibility = "hidden"; name.dataset.room = room || ""; name.innerHTML = nameHtml(room); }
     if (flying) { // 這一段同步做完（go() 換了 data-kind 的同一格）：真的房名立刻藏起來，複本擺在起點（往回：就在真的房名上）
       el = document.createElement("div"); el.className = "pl-name pl-fly"; el.setAttribute("aria-hidden", "true");
       el.innerHTML = `<b>${[...words[0]].map((c) => `<span>${esc(c)}</span>`).join("")}</b><i>${esc(words[1])}</i>`;
       root.append(el);
       name.style.visibility = "hidden";
-      if (!back) { name.dataset.room = room; name.innerHTML = nameHtml(room); } // 落地以後 nameAt 不用再換字
       const R = root.getBoundingClientRect(), k = root.clientWidth / W, b = el.querySelector("b"), fs = parseFloat(getComputedStyle(b).fontSize) || 19;
       const spans = [...b.children], total = FLY.ms + FLY.stagger * (spans.length - 1), Z = "translate(0px, 0px) scale(1)";
       spans.forEach((s, j) => {
