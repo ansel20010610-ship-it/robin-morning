@@ -42,7 +42,7 @@
 
   // ——— 量一段 ———
   const seg = async (label, fire, pair, target, { rest = 1300, max = 20000 } = {}) => {
-    const c0 = clock(), t0 = performance.now(), st = { fly: 0, run: 0, end: 0, walk: [], fade: 0, ats: [at()] };
+    const c0 = clock(), t0 = performance.now(), st = { fly: 0, run: 0, end: 0, walk: [], fade: 0, ats: [at()], sid: null };
     const id = setInterval(() => {
       const now = performance.now() - t0, fl = document.querySelector(".pl-fly"), w = document.querySelector(".pl-walk");
       if (fl && !st.fly) st.fly = now;
@@ -50,7 +50,8 @@
       if (!st.run && [...document.querySelectorAll(".pl-fly b > span, .pl-box > .pl-st")].some((e) => e.getAnimations().some((a) => a.playState === "running"))) st.run = now;
       if (w) { const k = w.classList.contains("pl-glw") ? "gl" : "2d"; if (!st.run) st.run = now; if (st.walk[st.walk.length - 1] !== k) st.walk.push(k); }
       if (at() && st.ats[st.ats.length - 1] !== at()) st.ats.push(at());
-      if ((st.fly || st.fade || st.walk.length) && !st.end && at() === target && quiet()) st.end = now;
+      if (!st.sid && document.querySelector(".pl-box > .pl-st")) st.sid = document.querySelector(".pl-box > .pl-st").dataset.id; // 宮殿一畫出來的那張站圖（data-at 在同一段程式裡就換成目的地了）
+      if ((st.fly || st.fade || st.walk.length || st.ats.length > 1) && !st.end && at() === target && quiet()) st.end = now; // （減少動態：沒有畫面在動，站一換、靜下來就算到）
     }, 4);
     fire();
     await until(() => st.end > 0, max);
@@ -115,7 +116,7 @@
       location.hash = `#/stamp/${date}`;
       await until(() => document.querySelector(".pl-muenzkabinett-stp") && !pl(), 10000); await sleep(1800);
       const s = await seg(`stamp home ${i}`, navSaved, `#/stamp/${date}→#/saved`, "vorzimmer.axis", { max: 25000 });
-      chk.push(`# 檢查 stamp home ${i}：宮殿畫出來的第一站 ${s.ats.filter(Boolean)[0] || "?"}，經過 ${s.ats.filter(Boolean).join(" → ")}；${s.walk.length ? "有走（" + s.walk.join(">") + "）" : "沒走"}`);
+      chk.push(`# 檢查 stamp home ${i}：宮殿畫出來的第一張站圖 ${s.sid || "?"}，data-at 經過 ${s.ats.filter(Boolean).join(" → ")}；${s.walk.length ? "有走（" + s.walk.join(">") + "）" : "沒走"}`);
     }
   } else if (mode === "checks") {
     const log = (s) => chk.push(`# ${s}`);
@@ -175,6 +176,27 @@
       history.back(); await until(() => still("vorzimmer.plan"), 8000); await sleep(400);
     }
     chk.push(`# align：${P.ORDER.length} 間，截圖 ${dir}/align_<房>.png`);
+  } else if (mode === "diag") { // 落地以後那一秒的長格在哪：每格時間戳，列出 > 40 ms 的格與它離落地多久；跟一般走路到站比
+    const frames = [], tick = (t) => { frames.push(t); if (frames.length < 20000) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    const watch = async (label, fire, target) => {
+      const t0 = performance.now(); let land = 0;
+      chk.push(`# diag ${label} 點之前：at ${at()} hash ${location.hash} 熱區 ${[...document.querySelectorAll(".pl-vorzimmer-hot a")].map((x) => x.getAttribute("href")).join(",")}`);
+      fire();
+      await until(() => { if (!land && at() === target && quiet()) land = performance.now(); return land > 0; }, 20000);
+      await sleep(1500);
+      const fs = frames.filter((t) => t >= t0 && t <= land + 1500), g = [];
+      for (let k = 1; k < fs.length; k++) if (fs[k] - fs[k - 1] > 40) g.push(`${(fs[k - 1] - land).toFixed(0)}ms 起停 ${(fs[k] - fs[k - 1]).toFixed(0)}ms`);
+      const state = () => `at ${at()} hash ${location.hash} 站圖 ${[...sts()].map((x) => x.dataset.id).join(",")} walk ${document.querySelectorAll(".pl-walk").length} fly ${document.querySelectorAll(".pl-fly").length} moving ${Boolean(document.querySelector(".pl.moving"))} anims ${[...document.querySelectorAll(".pl-fly b > span, .pl-box > .pl-st")].flatMap((e) => e.getAnimations()).map((a) => a.playState).join(",") || "-"}`;
+      chk.push(`# diag ${label}：${land ? `點到落地 ${(land - t0).toFixed(0)} ms` : `沒落地（${state()}）`}；長格（相對落地）：${g.join("、") || "無"}`);
+    };
+    location.hash = "#/saved"; await until(() => still("vorzimmer.axis"), 20000); await sleep(2500);
+    await watch("一般走路 前廳→書房（冷）", () => ef.walkTo("bibliothek.axis"), "bibliothek.axis");
+    await sleep(500); await watch("一般走路 書房→前廳", () => ef.walkTo("vorzimmer.axis"), "vorzimmer.axis");
+    await toPlan(); await sleep(2500);
+    await watch("平面圖點書房", () => tapLink("#/saved/bibliothek"), "bibliothek.axis");
+    await sleep(500); await watch("返回平面圖", () => history.back(), "vorzimmer.plan");
+    await sleep(2500); await watch("平面圖點書房（第二次）", () => tapLink("#/saved/bibliothek"), "bibliothek.axis");
   } else if (mode === "shots") {
     const pre = `${dir}/${slot}${dock ? "_dock" : ""}`;
     await grab(`${pre}_0_plan.png`);
