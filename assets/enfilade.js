@@ -1091,10 +1091,13 @@ export function walkAlong(A, B) {
     return false;
   });
 }
-// 房間站定在牆的某一段（rooms/galerie.js near）：往兩邊走的那兩段先備好（圖上 GPU、先畫一次到看不見的地方），這面牆別的段放掉
+// 房間站定在牆的某一段（rooms/galerie.js near）：往兩邊走的那兩段先備好（圖上 GPU、先畫一次到看不見的地方）。這面牆走過的段留著
+// （同一個時段）：再走回來不用重備——重備那一下主執行緒停過 0.9 秒（12-07 量到）；別間、別的時段的放掉
 export function alongReady(A, near) {
   if (!mounted() || !P.ST[A] || live.moving || live.busy || document.hidden || calm() || glStale() || !glNow()) return;
-  const mix = live.mix || nowMix(), want = new Set(), me = live;
+  const mix = live.mix || nowMix(), want = new Set(), me = live, SA = P.ST[A];
+  const line = Object.keys(P.ST).filter((s) => P.ST[s].room === SA.room && (P.ST[s].yaw || 0) === (SA.yaw || 0) && P.ST[s].loc[0] === SA.loc[0]).sort((a, b) => P.ST[a].loc[1] - P.ST[b].loc[1]);
+  const kept = new Set(line.slice(1).map((s, j) => rigKey("wall", line[j], s, mix)));
   for (const B of near) {
     if (!P.ST[B] || B === A) continue;
     const [lo, hi] = yOrder(A, B);
@@ -1102,7 +1105,7 @@ export function alongReady(A, near) {
     glRig("wall", lo, hi, mix).then((r) => { if (r && still(me) && !live.moving && !live.busy) warm(r, "wall"); }, () => {});
   }
   let freed = false;
-  for (const [k, p] of [...GLR]) if (k.startsWith("wall:") && !want.has(k) && !MAKING.has(p)) { GLR.delete(k); RIGS.delete(k); freed = true; }
+  for (const [k, p] of [...GLR]) if (k.startsWith("wall:") && !want.has(k) && !kept.has(k) && !MAKING.has(p)) { GLR.delete(k); RIGS.delete(k); freed = true; }
   if (freed && !PENDING) glKeep(viewKeys());
 }
 
