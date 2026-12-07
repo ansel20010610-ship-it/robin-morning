@@ -502,7 +502,7 @@ function glRig(kind, A, B, mix) {
     for (const k of [...GLR.keys()]) if (k.startsWith(base)) { GLR.delete(k); RIGS.delete(k); stale = true; }
     PENDING++;
     let failed = false; // (a picture or a depth that would not load: not kept as "cannot", made again the next time it is wanted)
-    p = (kind === "step" ? stepRig(A, B, mix) : turnRig(A, B, mix)).catch((e) => { console.warn("move by depth off:", e?.message); failed = true; return null; }).then((r) => {
+    p = (kind === "step" ? stepRig(A, B, mix) : kind === "wall" ? wallRig(A, B, mix) : turnRig(A, B, mix)).catch((e) => { console.warn("move by depth off:", e?.message); failed = true; return null; }).then((r) => {
       PENDING--; MAKING.delete(p);
       if (r) r.ep = ep;
       if (r && GLR.get(key) === p) RIGS.set(key, r);
@@ -543,6 +543,13 @@ async function turnRig(A, S, mix) {
   const all = await viewsOf(ws ? [...list, { id: A + "~wide", src: ws, wide: true }] : list, mix);
   return all && { kind: "turn", A, S, path: all.filter((x) => !x.wide), wide: all.find((x) => x.wide)?.v || null, wideId: A + "~wide", L, dw, lam };
 }
+// 沿牆走（一、8）：同一面牆上的兩站（長廊畫廊 wall0…wall3），A 在前、B 在深處（loc[1] 小的在前；往回走用同一副，方向在走的那一段）。
+// 只有兩張站圖，沒有路上的關鍵格與廣角圖：兩站 1.9 m、牆在 5 m，兩張各看得到 4 m 寬的牆，走到一半畫面上每一點至少有一張看得到。
+async function wallRig(A, B, mix) {
+  if (!glReady(W, H)) return null;
+  const all = await viewsOf([{ id: A, src: srcOf(A), m: 0 }, { id: B, src: srcOf(B), m: 1 }], mix);
+  return all && { kind: "wall", A, B, path: all };
+}
 // how much each picture is believed at a pose: the two on either side of it along the move (each wholly itself at its own
 // pose), and on a step the next threshold's wide look a little, to fill what neither sees (walkgl.js: a picture only counts
 // where it sees the nearest surface; one that is sharper there counts for more)
@@ -560,6 +567,9 @@ function weightsAt(r, pose) {
     // the wide look rendered where the next (else this) look stands, a little, inside the stretch between the two (none at either end)
     const [a, b] = l.map((x) => r.path.find((y) => y.id === x.id)), wv = b.wv || a.wv;
     if (wv) { const t = l[1].w; l.push({ view: wv.v, w: 0.05 * clamp(t / 0.15) * clamp((1 - t) / 0.1), id: wv.id }); }
+  } else if (r.kind === "wall") { // 沿牆走：照走到哪裡，兩站各信多少（各在自己那一站時全信自己）
+    const ya = P.ST[r.A].loc[1], yb = P.ST[r.B].loc[1];
+    l = bracket(r.path, "m", clamp((pose[1] - ya) / (yb - ya || 1)));
   } else {
     const lam = r.lam({ loc: pose, yaw: pose[2] });
     l = bracket(r.path, "lam", lam);
@@ -578,6 +588,8 @@ function weightsAt(r, pose) {
 // as the walk is done; on a step it stays (the thresholds stand at one height; were two not, it would go along the step evenly).
 function segPose(s, u) {
   const SA = P.ST[s.A];
+  // 沿牆走（一、8）：從 A 側移到 B（不轉頭；兩頭緩＝走一間的 "both"），眼高照走的比例
+  if (s.kind === "wall") { const SB = P.ST[s.B], e = herm3(u, 0, 0); return [SA.loc[0] + (SB.loc[0] - SA.loc[0]) * e, SA.loc[1] + (SB.loc[1] - SA.loc[1]) * e, SA.yaw || 0, zAlong(SA.loc[2], SB.loc[2], e)]; }
   if (s.kind === "step") { const e = herm3(u, s.m0, s.m1), m = s.L * (s.fw ? e : 1 - e), SB = P.ST[s.B]; return [SA.loc[0], SA.loc[1] + m, SA.yaw || 0, zAlong(SA.loc[2], SB?.loc[2], s.L ? m / s.L : 0)]; }
   const SS = P.ST[s.S], v = s.out ? 1 - u : u, a = clamp(v / 0.85), sig = s.m0 ? herm5(a, s.m0) : ss5(a), phi = ss5((v - 0.05) / 0.95);
   return [SA.loc[0] + (SS.loc[0] - SA.loc[0]) * smooth(sig), SA.loc[1] + (SS.loc[1] - SA.loc[1]) * sig, (SA.yaw || 0) + ((SS.yaw || 0) - (SA.yaw || 0)) * phi, zAlong(SA.loc[2], SS.loc[2], sig)];
@@ -645,7 +657,7 @@ function warm(r, kind) {
   if (WARM.has(r) || document.hidden) return false; // (not while the app is in the background: no work sent to the GPU then)
   const g = glNow();
   if (!g || r.ep !== glEpoch()) return false;
-  const s = kind === "step" ? { kind, A: r.A, B: r.B, L: r.M, fw: true, m0: 0, m1: 0 } : { kind, A: r.A, S: r.S, m0: 0 }, pose = segPose(s, 0.5);
+  const s = kind === "step" ? { kind, A: r.A, B: r.B, L: r.M, fw: true, m0: 0, m1: 0 } : kind === "wall" ? { kind, A: r.A, B: r.B } : { kind, A: r.A, S: r.S, m0: 0 }, pose = segPose(s, 0.5);
   glWarm(g, pose, weightsAt(r, pose), { F: F_PX, c: VP });
   WARM.add(r);
   return true;
@@ -892,7 +904,7 @@ function settle() {
   live.carry?.remove(); live.carry = null;
   live.unwire?.(); live.unwire = null;
   const R = ROOMS[P.ST[live.at]?.room];
-  if (R?.wire) live.unwire = R.wire(live.root, live.at, live.data, { mix: live.mix || nowMix(), quadMatrix, bbox, lit, W, H, st: P.ST[live.at] }) || null;
+  if (R?.wire) live.unwire = R.wire(live.root, live.at, live.data, { mix: live.mix || nowMix(), quadMatrix, bbox, lit, W, H, st: P.ST[live.at], walkAlong, alongReady }) || null; // 沿牆走兩支交給房間（一、8；房間不 import 這個模組：版本化後會載成兩份）
   live.root.querySelector(".pl-hot").innerHTML = hotspots(live.at, live.data);
   nameAt(live.at);
   paint();
@@ -928,6 +940,7 @@ function ready(at) {
     }
     if (!mounted() || live.at !== at || live.moving || live.busy) return;
     const keep = new Set(jobs.map(([k, A, B]) => rigKey(k, A, B, mix)));
+    if (alongWall(at)) for (const k of GLR.keys()) if (k.startsWith("wall:")) keep.add(k); // 站在有好幾站的牆前：沿牆走的（房間要的，alongReady）留著
     for (const [k, p] of [...GLR]) if (!keep.has(k) && !MAKING.has(p)) { GLR.delete(k); RIGS.delete(k); }
     if (!PENDING) glKeep(viewKeys());
   })().catch(() => {});
@@ -973,6 +986,124 @@ function swipe(dx, dy, ms = 0) {
   if (dy > 0) { const door = (S.hot || []).find(isDoor); if (door) location.hash = doorTo(door); return Boolean(door); }
   const b = backOf(live.at);
   return Boolean(b) && stepBack(b);
+}
+
+// ——— 沿牆走（一、8；社長 11-30「我要彷彿真的在走」）———
+// 同一面牆有好幾站（長廊畫廊 wall0…wall3，共同底子/走路規格.md 第三節第 6 點）：牆面上的左右滑歸房間（rooms/galerie.js slide()），
+// 房間叫 walkAlong(A, B)，相機照深度從這一站側移到那一站（不轉頭）。引擎只記門檻與內頁站（live.at 一直是 wall0），走到牆的第幾段由
+// 房間記，這裡不改 live.at、不改網址。
+// 疊在圖上的 DOM：兩站各自那一面（房間的 overlay，跟站上畫的同一份）各成一層，照牆的平面（單應性；正對著牆側移就是平移）跟著走。
+// 房間模組可以 export along(A, B, d) → { px, each }：px＝它的東西整段走下來在畫面上移幾 px（引擎拿來算那個平面的深度；沒給就用 A
+// 的深度檔畫面中段那面牆）；each(t, a, b)＝走到 t（0＝A、1＝B，照位置）時兩層裡各顯示什麼（例：畫框在一站被畫面邊切掉一截，就用另一站的）。
+// 時間照走一間的規則：每公尺 230 ms、最少 650 ms、兩頭緩（社長 12-05「走路速度加快一點」那一套；沿牆一段 1.9 m＝650 ms），編輯部自訂。
+// 回傳 Promise：false＝走不了、畫面沒動（沒有 WebGL2、?nogl=1、減少動態、正在走、圖等 GL_WAIT 還沒上 GPU、第一格前出錯、走到一半繪圖
+// 環境掉了）→ 房間照舊直接換圖；null＝走的當中宮殿重畫或離開，或走完時有排隊的網址（按收藏、瀏覽器返回…）由引擎從這一格接著走 →
+// 房間什麼都不做；函式 end＝走到了：最後一格（就是 B 站原本的樣子）留在最上面，房間把 B 那一面擺好、解碼、顯示後叫 end() 拿掉它。
+// 走的當中（含等圖那 GL_WAIT）busy＋.moving：再滑、返回箭頭、點畫都不收，跟引擎自己的走路一樣；網址照 go() 排隊。
+const ALONG = { perM: 230, min: 650, hold: 2000 }; // hold：走到了、end() 一直沒來（解碼卡住）時最多擋手勢這麼久（編輯部自訂）
+let ALONG_N = 0; // 開始過的沿牆走（只有最後一次的收 .moving）
+const yOrder = (A, B) => (P.ST[A].loc[1] <= P.ST[B].loc[1] ? [A, B] : [B, A]); // GPU 上那一副：前面那站在前（來回共用）
+function wallD(q, dp) { // 一張深度檔在畫面中段（站圖 x 100～700、y 300～1100）的中位數：正對的那面牆
+  const v = [];
+  for (let y = 300; y <= 1100; y += 100) for (let x = 100; x <= 700; x += 100) { const k = qAt(q, dp.w, dp.h, dp.step, x, y); if (k > 0) v.push(1 / k); }
+  v.sort((a, b) => a - b);
+  return v.length ? v[v.length >> 1] : 0;
+}
+// 一段沿牆走備好：GPU 上的兩張圖（wait ms 內等不到就 null）、兩站的 DOM 層（圖解碼好）、平面的深度；draw(u) 畫時間比例 u 那一格
+async function alongMake(A, B, mix, wait = 0) {
+  const SA = P.ST[A], SB = P.ST[B], [lo, hi] = yOrder(A, B), p = glRig("wall", lo, hi, mix);
+  const r = await (wait ? Promise.race([p, new Promise((res) => setTimeout(() => res(null), wait))]) : p);
+  if (!r || r.ep !== glEpoch() || !mounted()) return null;
+  const L = Math.hypot(SB.loc[0] - SA.loc[0], SB.loc[1] - SA.loc[1]), seg = { kind: "wall", A, B, ms: Math.max(ALONG.min, L * ALONG.perM) };
+  const own = ROOMS[SA.room]?.along?.(A, B, live.data) || {}, LA = layerOf(A, mix), LB = layerOf(B, mix);
+  let d = own.px ? (F_PX * L) / Math.abs(own.px) : 0;
+  if (!(d > 0) && SA.depth) { const q = await depthOf(DIR + SA.depth.file).catch(() => null); if (q) d = wallD(q, SA.depth); }
+  if (!(d > 0)) d = SA.masks?.d_wall || 4;
+  for (const X of [LA, LB]) { X.o.style.transformOrigin = "0 0"; X.tf = ""; }
+  await Promise.all([LA, LB].flatMap((X) => [...X.o.querySelectorAll("img")].map((i) => (i.decode ? i.decode().catch(() => {}) : 0))));
+  const g = glNow(), dy = SB.loc[1] - SA.loc[1];
+  const draw = (u, tone) => { // false：畫不出來（繪圖環境掉了）
+    const pose = segPose(seg, u);
+    if (!g || !glDraw(g, pose, weightsAt(r, pose), { F: F_PX, c: VP, dbg: PROBE.dbg, tone })) return false;
+    for (const X of [LA, LB]) { const tf = m3d(homog(X.pose, pose, d), 0, 0); if (tf !== X.tf) { X.o.style.transform = tf; X.tf = tf; } }
+    own.each?.(clamp(dy ? (pose[1] - SA.loc[1]) / dy : u), LA.o, LB.o);
+    live.pose = pose;
+    return true;
+  };
+  return { r, seg, LA, LB, d, g, draw };
+}
+export function walkAlong(A, B) {
+  const SA = P.ST[A], SB = P.ST[B];
+  if (!mounted() || !SA || !SB || A === B || SA.room !== SB.room || (SA.yaw || 0) !== (SB.yaw || 0) || P.ST[live.at]?.room !== SA.room) return Promise.resolve(false);
+  if (live.moving || live.busy || calm() || swiped() || glStale() || !glNow()) return Promise.resolve(false);
+  const me = live, at = live.at, mix = live.mix || nowMix(), n = ++ALONG_N, root = live.root;
+  live.busy = true; root.classList.add("moving");
+  const free = () => { if (still(me)) { live.busy = false; live.moving = null; if (n === ALONG_N) root.classList.remove("moving"); } };
+  let wrap = null, hid = [];
+  return (async () => {
+    const m = await alongMake(A, B, mix, GL_WAIT);
+    if (!still(me) || live.at !== at) return null;
+    if (!m) { free(); return false; }
+    const tone = toneNow();
+    if (warm(m.r, "wall")) { await new Promise((r2) => requestAnimationFrame(() => r2())); if (!still(me) || live.at !== at) return null; }
+    wrap = document.createElement("div"); wrap.className = "pl-walk pl-glw pl-along";
+    wrap.append(m.g.canvas, m.LA.o, m.LB.o);
+    live.box.append(wrap);
+    if (!m.draw(0, tone)) { wrap.remove(); free(); return false; }
+    live.carry?.remove(); live.carry = null;
+    live.box.querySelectorAll(".pl-walk").forEach((w) => { if (w !== wrap) w.remove(); }); // 上一步留下的最後一格
+    hid = [...live.box.children].filter((e) => e !== wrap && e.style.visibility !== "hidden"); // 站上那一面（.pl-st，或房間疊的那一段牆）走的時候不畫
+    hid.forEach((e) => { e.style.visibility = "hidden"; });
+    const T = m.seg.ms;
+    const done = await new Promise((fin) => {
+      let t0 = null;
+      const late = setTimeout(() => fin(still(me) ? "late" : null), T + 1500); // 時鐘停了（App 到背景；宮殿被拿掉時 bye 取消了下一格）
+      const tick = (now) => {
+        if (!still(me) || live.at !== at) { clearTimeout(late); return fin(null); }
+        if (t0 === null) t0 = now;
+        const t = Math.min(T, now - t0);
+        if (!m.draw(t / T, tone)) { clearTimeout(late); return fin(false); }
+        if (t < T) live.moving = requestAnimationFrame(tick); else { clearTimeout(late); fin(true); }
+      };
+      live.moving = requestAnimationFrame(tick);
+    });
+    if (!still(me) || live.at !== at) return null;
+    if (done === false) { wrap.remove(); hid.forEach((e) => { e.style.visibility = ""; }); free(); return false; }
+    if (done === "late") { if (live.moving > 0) cancelAnimationFrame(live.moving); m.draw(1, tone); }
+    live.carry = wrap; live.busy = false; live.moving = null; // 最後一格留著，房間的 end（或下一步）接手
+    const q = live.queued, qr = live.queuedRush; live.queued = null; live.queuedRush = false;
+    if (q && q !== live.at) { root.classList.remove("moving"); go(q, qr); return null; }
+    let ended = false;
+    const hold = setTimeout(() => { if (n === ALONG_N && still(me) && !live.busy && !ended) root.classList.remove("moving"); }, ALONG.hold);
+    return () => {
+      if (ended) return;
+      ended = true; clearTimeout(hold);
+      wrap.remove();
+      if (live === me && live.carry === wrap) live.carry = null;
+      if (n === ALONG_N && still(me) && !live.busy) root.classList.remove("moving");
+    };
+  })().catch((e) => {
+    console.warn("walk along off, drawn at once:", e?.message);
+    if (!still(me) || live.at !== at) return null;
+    wrap?.remove(); hid.forEach((x) => { x.style.visibility = ""; });
+    if (live.moving > 0) cancelAnimationFrame(live.moving);
+    free();
+    return false;
+  });
+}
+// 房間站定在牆的某一段（rooms/galerie.js near）：往兩邊走的那兩段先備好（圖上 GPU、先畫一次到看不見的地方），這面牆別的段放掉
+export function alongReady(A, near) {
+  if (!mounted() || !P.ST[A] || live.moving || live.busy || document.hidden || calm() || glStale() || !glNow()) return;
+  const mix = live.mix || nowMix(), want = new Set(), me = live;
+  for (const B of near) {
+    if (!P.ST[B] || B === A) continue;
+    const [lo, hi] = yOrder(A, B);
+    want.add(rigKey("wall", lo, hi, mix));
+    glRig("wall", lo, hi, mix).then((r) => { if (r && still(me) && !live.moving && !live.busy) warm(r, "wall"); }, () => {});
+  }
+  let freed = false;
+  for (const [k, p] of [...GLR]) if (k.startsWith("wall:") && !want.has(k) && !MAKING.has(p)) { GLR.delete(k); RIGS.delete(k); freed = true; }
+  if (freed && !PENDING) glKeep(viewKeys());
 }
 
 let BYE = false;
@@ -1086,6 +1217,19 @@ export function planPoses(from, to, dt = 50) {
   for (const s of segs) { for (let t = 0; t < s.ms; t += dt) out.push([T + t, s.kind, ...segPose(s, t / s.ms).map((v) => +v.toFixed(4))]); T += s.ms; }
   const s = segs[segs.length - 1]; if (s) out.push([T, s.kind, ...segPose(s, 1).map((v) => +v.toFixed(4))]);
   return out;
+}
+// probe only（一、8）：沿牆走停在 u（時間的比例）那一格：GPU 的畫面加兩站的 DOM 層，跟走的時候同一個 draw（房間的 each 也照跑）。
+// 站上那一面藏起來；holdEnd() 收掉（房間疊的那一段牆要重畫才回來，探針之後換頁或重載）
+export async function holdAlong(u, A = "galerie.wall0", B = "galerie.wall1") {
+  if (!mounted()) return null;
+  const m = await alongMake(A, B, live.mix || nowMix());
+  if (!m) return { how: "none" };
+  HOLD?.wrap.remove(); HOLD = null; live.box.querySelectorAll(".pl-walk").forEach((w) => w.remove());
+  const wrap = document.createElement("div"); wrap.className = "pl-walk pl-glw pl-along";
+  wrap.append(m.g.canvas, m.LA.o, m.LB.o); live.box.append(wrap);
+  [...live.box.children].forEach((e) => { if (e !== wrap) e.style.visibility = "hidden"; });
+  const ok = m.draw(u, toneNow());
+  return { how: ok ? "gl" : "lost", pose: live.pose, d: m.d, ms: m.seg.ms };
 }
 export const glInfo = () => ({ rigs: [...GLR.keys()], pose: live?.pose || null, gpu: glStats() });
 export function holdEnd() { HOLD?.wrap.remove(); HOLD = null; live?.box.querySelectorAll(".pl-walk").forEach((w) => w.remove()); const st = live?.box.querySelector(".pl-st"); if (st) st.style.visibility = ""; }
