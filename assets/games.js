@@ -1,181 +1,15 @@
-// 遊戲桌 (#/games, a corner of 收藏; the owner's pick 2026-11-26, sample 甲 「牆角遊戲桌」): two things on one table —
-// 明早開獎, a guess at the next 台股 close (收紅 or 收黑), settled by the close the paper's own quote board reads
-// (content/market.json, written at every deploy: boerse.js hands each read to noteTaiex), and 西洋棋 against the phone,
-// three levels, worked out here on the phone (no API, no Worker). Everything is kept on this phone (localStorage).
+// 遊戲桌 (#/games, a corner of 收藏; the owner's pick 2026-11-26, sample 甲 「牆角遊戲桌」): 西洋棋 against the phone, three levels, worked out
+// here on the phone (no API, no Worker), and 今日一課. Everything is kept on this phone (localStorage).
+// 明早開獎 and 巴薩 were taken off on 2026-12-07 (the owner asked); their tab now holds the openings (opening.js, drawn by app.js).
 import { store, twNow } from "./util.js";
-import { fetchMarket } from "./market.js";
 import { TOTAL, WRITTEN, HINT, stageOf, chunkOf, lessonOf, loadLessons } from "./lessons.js";
 
 const DAY = 864e5;
 const iso = (t) => new Date(t).toISOString().slice(0, 10);
-const isWeekday = (d) => ![0, 6].includes(new Date(`${d}T00:00:00Z`).getUTCDay());
-const nextWeekday = (d) => { let t = Date.parse(`${d}T00:00:00Z`) + DAY; while (!isWeekday(iso(t))) t += DAY; return iso(t); };
-const WD = "日一二三四五六";
-const md = (d) => `${Number(d.slice(5, 7))} 月 ${Number(d.slice(8, 10))} 日（${WD[new Date(`${d}T00:00:00Z`).getUTCDay()]}）`;
-const OPEN = 9 * 60; // 09:00: a guess for a day is shut when that day's market opens
 // 今日一課 turns its day at 07:30, with the morning paper (the owner 2026-12-05): before that it is still the day before — the next lesson, the 複習 and
 // 段考 due, and a sheet left open overnight all change then, not at midnight.
 const LESSON_TURN = 7 * 60 + 30;
 export const lessonDay = () => { const n = twNow(); return n.minutes < LESSON_TURN ? iso(Date.parse(`${n.date}T00:00:00Z`) - DAY) : n.date; }; // 每日開局 (opening.js) turns with it too
-
-// ——— 明早開獎 ———
-// The closes seen so far, { date: change }, the last 40 market days: every read of market.json passes through here.
-export function noteTaiex(items) {
-  try {
-    const i = (items || []).find((x) => x && x.key === "taiex" && x.ok === true && typeof x.change === "number" && Number.isFinite(x.change));
-    const d = String(i?.asof || "").slice(0, 10);
-    if (!i || !/^\d{4}-\d\d-\d\d$/.test(d) || i.stale === true) return;
-    const c = store.get("games.closes", {});
-    if (c[d] === i.change) return;
-    c[d] = i.change;
-    store.set("games.closes", Object.fromEntries(Object.entries(c).sort().slice(-40)));
-  } catch { /* the guess waits for another read */ }
-}
-// The day a guess made now is for: today before 09:00 on a weekday, else the next weekday (a holiday is found out later).
-const target = (now = twNow()) => (isWeekday(now.date) && now.minutes < OPEN ? now.date : nextWeekday(now.date));
-// Each guess with its outcome: win true/false, void (休市, or a flat close), or still to come.
-function settled() {
-  const picks = store.get("games.picks", []), closes = store.get("games.closes", {});
-  const seen = Object.keys(closes).sort(), lastSeen = seen.at(-1) || "";
-  return picks.map((p) => {
-    const ch = closes[p.date];
-    if (typeof ch === "number") return { ...p, change: ch, void: ch === 0, win: ch !== 0 && Math.sign(ch) === p.pick };
-    if (lastSeen > p.date) return { ...p, void: true, closed: true }; // a later close is in and this day's never came: no market that day
-    return { ...p, open: true };
-  });
-}
-const signed = (x) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x).toFixed(2)}`;
-function slipHtml() {
-  const all = settled(), t = target(), mine = all.find((p) => p.date === t);
-  // 「禮拜五要改成下週開獎」 (the owner 2026-11-27): a guess for a day more than one ahead (Friday after the open, Saturday) is for next week.
-  const head = Date.parse(`${t}T00:00:00Z`) - Date.parse(`${twNow().date}T00:00:00Z`) > DAY ? "下週開獎" : "明早開獎";
-  const done = all.filter((p) => !p.open && !p.void).sort((a, b) => a.date.localeCompare(b.date));
-  let streak = 0; for (let k = done.length - 1; k >= 0 && done[k].win; k--) streak++;
-  const hits = done.filter((p) => p.win).length;
-  const last = all.filter((p) => !p.open && p.date < t).sort((a, b) => b.date.localeCompare(a.date))[0];
-  const lastLine = !last ? "" : last.void
-    ? `<p class="gm-last">${md(last.date)}${last.closed ? "休市，這張不算" : "平盤，這張不算"}</p>`
-    : `<p class="gm-last ${last.win ? "win" : "lose"}">${md(last.date)}　猜${last.pick > 0 ? "收紅" : "收黑"}，開出 <b>${signed(last.change)}</b>　${last.win ? "猜中" : "沒中"}</p>`;
-  const btn = (v, label) => `<button type="button" class="gm-pick${v > 0 ? " up" : " down"}" data-pick="${v}" aria-pressed="${mine?.pick === v}">${label}</button>`;
-  return `<div class="gm-slip gm-tw" role="group" aria-label="${head}">
-    <p class="gm-head">${head}</p>
-    <p class="gm-q">${md(t)}　台股收盤</p>
-    <div class="gm-picks">${btn(1, "▲ 收紅")}${btn(-1, "▼ 收黑")}</div>
-    <p class="gm-shut">${mine ? "已押好，" : ""}開盤前都能改</p>
-    ${lastLine}
-    <p class="gm-tally">連勝 <b>${streak}</b>　共猜中 <b>${hits}</b> / ${done.length}</p>
-  </div>`;
-}
-function wireSlip(root) {
-  root.querySelector(".gm-tw .gm-picks")?.addEventListener("click", (ev) => { // .gm-tw, not the first slip: 今日一課 and 巴薩 are slips too
-    const b = ev.target.closest("[data-pick]"); if (!b) return;
-    const t = target(), v = Number(b.dataset.pick);
-    const picks = store.get("games.picks", []).filter((p) => p.date !== t);
-    picks.push({ date: t, pick: v });
-    store.set("games.picks", picks.sort((a, b) => a.date.localeCompare(b.date)).slice(-120));
-    const slip = root.querySelector(".gm-tw"); slip.outerHTML = slipHtml(); wireSlip(root);
-  });
-}
-
-// ——— 巴薩 (the owner, 2026-11-26: 「比賽猜巴薩就好」, 「用 ESPN 那份公開資料」) ———
-// The next Barça match from ESPN's public site API (CORS open, not an official service: it may change its shape one day,
-// the owner was told); a score guessed before kick-off, settled from that league's scoreboard on the match's date.
-// 全中 = the exact score; 猜中勝負 = the right winner (or a draw); the streak counts the right 勝負.
-const ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer";
-const BAR = "83";
-const ZH = { "Real Madrid": "皇馬", "Atlético Madrid": "馬競", "Atletico Madrid": "馬競", "Athletic Club": "畢爾包", "Real Sociedad": "皇家社會", "Villarreal": "比利亞雷亞爾",
-  "Real Betis": "貝提斯", "Sevilla": "塞維亞", "Valencia": "瓦倫西亞", "Celta Vigo": "塞爾塔", "Getafe": "赫塔費", "Osasuna": "奧薩蘇納", "Girona": "赫羅納",
-  "Rayo Vallecano": "巴列卡諾", "Mallorca": "馬略卡", "Alavés": "阿拉維斯", "Espanyol": "西班牙人", "Elche": "埃爾切", "Levante": "萊萬特", "Deportivo": "拉科魯尼亞",
-  "Real Oviedo": "奧維耶多", "Manchester City": "曼城", "Sporting CP": "葡萄牙體育", "Como": "科莫", "Bayern Munich": "拜仁", "Paris Saint-Germain": "巴黎聖日耳曼", "Internazionale": "國際米蘭", "Liverpool": "利物浦", "Arsenal": "兵工廠", "Chelsea": "切爾西", "Juventus": "尤文圖斯", "Borussia Dortmund": "多特蒙德", "AC Milan": "AC 米蘭", "Benfica": "本菲卡", "Napoli": "拿坡里", "Manchester United": "曼聯", "Tottenham Hotspur": "熱刺", "Atalanta": "亞特蘭大", "Bayer Leverkusen": "勒沃庫森", "Newcastle United": "紐卡索", "Aston Villa": "阿斯頓維拉", "Porto": "波爾圖", "Club Brugge": "布魯日", "Racing Santander": "桑坦德競技", "Las Palmas": "拉斯帕爾馬斯", "Leganés": "雷加內斯", "Valladolid": "瓦拉多利德" };
-const zh = (n) => ZH[n] || n;
-const COMP = { "esp.1": "西甲", "uefa.champions": "歐冠", "esp.super_cup": "超級盃", "esp.copa_del_rey": "國王盃", "club.friendly": "友誼賽" };
-const twTime = (iso) => { const d = new Date(Date.parse(iso) + 8 * 36e5); return { date: d.toISOString().slice(0, 10), hm: d.toISOString().slice(11, 16) }; };
-const getJ = async (u) => { try { const r = await fetch(u, { cache: "no-store" }); return r.ok ? await r.json() : null; } catch { return null; } };
-function matchOf(e) {
-  const c = e?.competitions?.[0], t = c?.competitors || [], me = t.find((x) => x.team?.id === BAR), them = t.find((x) => x.team?.id !== BAR);
-  if (!me || !them || !e.date) return null;
-  return { id: String(e.id), at: e.date, slug: e.league?.slug || "esp.1", comp: COMP[e.league?.slug] || "", home: me.homeAway === "home", name: zh(them.team.displayName || them.team.name || "") };
-}
-// The match on the card is the first one not yet over: from kick-off to full time it stays there, shut (「比賽踢著，結束後開獎」),
-// and only then the next one comes (2026-11-29); one the feed still calls under way 4 h after kick-off is dropped all the same.
-const OVER = 4 * 36e5;
-const notOver = (e) => e?.competitions?.[0]?.status?.type?.state !== "post" && Date.parse(e?.date) + OVER > Date.now();
-async function nextMatch() {
-  const d = await getJ(`${ESPN}/all/teams/${BAR}/schedule?fixture=true`);
-  const list = (d?.events || []).filter(notOver).map(matchOf).filter(Boolean).sort((a, b) => a.at.localeCompare(b.at));
-  if (list[0]) store.set("games.barca.next", list[0]);
-  return list[0] || null;
-}
-// Each guess past its kick-off and not yet settled: its league's scoreboard on the day (UTC, then the day before). A match put off keeps its id
-// and gets a new date, and its old day's scoreboard no longer lists it: then the match is asked for by its id, and the guess goes with it to the
-// new date (2026-11-30, 甲). Only a match called off is no guess; one put off, stopped or not yet given a new date is waited for.
-async function settleBarca() {
-  const picks = store.get("games.barca.picks", []), upd = {};
-  for (const p of picks) {
-    if (p.done || Date.parse(p.at) + 105 * 6e4 > Date.now()) continue; // no match is over sooner than 90 minutes and the half-time, so the result is there when the card moves on
-    let c = null;
-    for (const day of [p.at.slice(0, 10), new Date(Date.parse(p.at) - 864e5).toISOString().slice(0, 10)]) {
-      const d = await getJ(`${ESPN}/${p.slug}/scoreboard?dates=${day.replace(/-/g, "")}`), e = (d?.events || []).find((x) => String(x.id) === p.id);
-      if (e) { c = { ...e.competitions?.[0], date: e.competitions?.[0]?.date || e.date }; break; }
-    }
-    if (!c) c = (await getJ(`${ESPN}/${p.slug}/summary?event=${p.id}`))?.header?.competitions?.[0] || null;
-    if (!c) continue;
-    const st = c.status?.type || {}, name = st.name || "";
-    if (/CANCELED/.test(name)) upd[p.id] = { done: { void: true } };
-    else if (/POSTPONED|SUSPENDED|ABANDONED|DELAYED/.test(name)) { if (c.date && c.date !== p.at) upd[p.id] = { at: c.date }; }
-    else if (st.completed) {
-      const t = c.competitors || [], me = t.find((x) => x.team?.id === BAR), them = t.find((x) => x.team?.id !== BAR);
-      const a = Number(me?.score), b = Number(them?.score);
-      if (Number.isFinite(a) && Number.isFinite(b)) upd[p.id] = { done: { bar: a, opp: b }, ...(c.date && c.date !== p.at ? { at: c.date } : {}) };
-    } else if (c.date && c.date !== p.at) upd[p.id] = { at: c.date }; // given a new date: wait for it
-  }
-  if (!Object.keys(upd).length) return false;
-  // read again before writing, so a guess made while the scores were being fetched is kept
-  const now = store.get("games.barca.picks", []).map((p) => (upd[p.id] && !p.done ? { ...p, ...upd[p.id] } : p));
-  store.set("games.barca.picks", now.sort((a, b) => a.at.localeCompare(b.at)));
-  return true;
-}
-const sgn = (x) => Math.sign(x);
-function barcaHtml() {
-  const m = store.get("games.barca.next", null), picks = store.get("games.barca.picks", []);
-  const done = picks.filter((p) => p.done && !p.done.void);
-  const hit = (p) => sgn(p.bar - p.opp) === sgn(p.done.bar - p.done.opp), exact = (p) => p.bar === p.done.bar && p.opp === p.done.opp;
-  let streak = 0; for (let k = done.length - 1; k >= 0 && hit(done[k]); k--) streak++;
-  const last = picks.filter((p) => p.done).at(-1);
-  const vs = (x, a, b) => x.home ? `巴薩 <b>${a}</b> : <b>${b}</b> ${x.name}` : `${x.name} <b>${b}</b> : <b>${a}</b> 巴薩`;
-  const lastLine = !last ? "" : last.done.void ? `<p class="gm-last">${last.name} 那場延期，這張不算</p>`
-    : `<p class="gm-last ${hit(last) ? "win" : "lose"}">${vs(last, last.done.bar, last.done.opp)}　你猜 ${last.home ? `${last.bar}:${last.opp}` : `${last.opp}:${last.bar}`}　${exact(last) ? "全中" : hit(last) ? "猜中勝負" : "沒中"}</p>`;
-  const tally = `<p class="gm-tally">連勝 <b>${streak}</b>　全中 <b>${done.filter(exact).length}</b>　猜中勝負 <b>${done.filter(hit).length}</b> / ${done.length}</p>`;
-  if (!m || Date.parse(m.at) <= Date.now()) return `<div class="gm-slip gm-barca" role="group" aria-label="巴薩"><i class="gm-stub" aria-hidden="true">BARÇA</i><p class="gm-head">巴薩</p><p class="gm-shut">${m ? "比賽踢著，結束後開獎" : "賽程還沒讀到"}</p>${lastLine}${tally}</div>`;
-  const mine = picks.find((p) => p.id === m.id), t = twTime(m.at), g = mine || { bar: 1, opp: 1 };
-  const side = (k, label, v) => `<span class="gm-side"><span class="gm-team">${label}</span><span class="gm-step"><button type="button" data-step="${k}" data-d="-1" aria-label="${label}少一球">−</button><b data-v="${k}">${v}</b><button type="button" data-step="${k}" data-d="1" aria-label="${label}多一球">+</button></span></span>`;
-  const sides = m.home ? side("bar", "巴薩", g.bar) + `<span class="gm-colon">:</span>` + side("opp", m.name, g.opp) : side("opp", m.name, g.opp) + `<span class="gm-colon">:</span>` + side("bar", "巴薩", g.bar);
-  return `<div class="gm-slip gm-barca" role="group" aria-label="巴薩" data-id="${m.id}">
-    <i class="gm-stub" aria-hidden="true">BARÇA</i><p class="gm-head">巴薩${m.comp ? `<span class="gm-comp">${m.comp}</span>` : ""}</p>
-    <p class="gm-q">${md(t.date)} ${t.hm}　${m.home ? "主場" : "客場"}</p>
-    <div class="gm-score">${sides}</div>
-    <div class="gm-picks${mine ? " gm-betted" : ""}"><button type="button" class="gm-pick up" data-bet aria-pressed="${Boolean(mine)}">押這個比分</button><span class="gm-seal" aria-hidden="true">已押</span></div>
-    <p class="gm-shut">開賽前都能改</p>
-    ${lastLine}${tally}
-  </div>`;
-}
-function wireBarca(root) {
-  const box = root.querySelector(".gm-barca"); if (!box) return;
-  const redraw = () => { box.outerHTML = barcaHtml(); wireBarca(root); };
-  box.onclick = (ev) => {
-    const m = store.get("games.barca.next", null); if (!m || Date.parse(m.at) <= Date.now()) return;
-    const st = ev.target.closest("[data-step]"), bet = ev.target.closest("[data-bet]");
-    if (st) { const v = box.querySelector(`[data-v="${st.dataset.step}"]`); v.textContent = Math.max(0, Math.min(9, Number(v.textContent) + Number(st.dataset.d)));
-      box.querySelector("[data-bet]").setAttribute("aria-pressed", "false"); box.querySelector(".gm-picks").classList.remove("gm-betted"); return; }
-    if (!bet) return;
-    const picks = store.get("games.barca.picks", []).filter((p) => p.id !== m.id);
-    picks.push({ ...m, bar: Number(box.querySelector('[data-v="bar"]').textContent), opp: Number(box.querySelector('[data-v="opp"]').textContent) });
-    store.set("games.barca.picks", picks.sort((a, b) => a.at.localeCompare(b.at)).slice(-80)); redraw();
-  };
-  if (!root.dataset.asked) { root.dataset.asked = "1"; // once per page: the schedule, then any result due
-    Promise.all([nextMatch(), settleBarca()]).then(() => { const b = root.isConnected && root.querySelector(".gm-barca"); if (b) { b.outerHTML = barcaHtml(); wireBarca(root); } }).catch(() => {});
-  }
-}
 
 // ——— 西洋棋 ——— (the owner 2026-11-26 「換掉五子棋」; 「誰先手要隨機」: each new game you draw white or black, white moves first). The board turns so your side is at the bottom. Squares 0..63, 0 = a8, 63 = h1.
 // Moves are kept as a list ([from, to, promo]) and the position replayed from it, so undo is dropping the last two.
@@ -702,7 +536,7 @@ function wakeLesson(root) {
   });
   ROOT = root;
 }
-// 今日一課 drawn so that whatever goes wrong in it (a record or a lesson file of a shape it does not expect) stays in its own box: 對局 and 開獎・巴薩 are drawn as ever.
+// 今日一課 drawn so that whatever goes wrong in it (a record or a lesson file of a shape it does not expect) stays in its own box: 對局 and 開局 are drawn as ever.
 function lessonSheet() {
   DRAWN = lessonDay();
   try { return lessonHtml(); } catch { L = null; return sheetOf("今日一課暫時打不開"); }
@@ -818,24 +652,23 @@ const CORNER = `<svg viewBox="0 0 44 44" aria-hidden="true"><defs><linearGradien
 export function deskHtml() {
   return `<i class="gd-panel" aria-hidden="true">${[1, 2, 3, 4].map((k) => `<b class="gd-c gd-c${k}">${CORNER}</b>`).join("")}</i>`;
 }
-export function gamesHtml() {
+export function gamesHtml(openHtml = "") {
   if (!G) { const k = store.get("games.chess", null); G = k && Array.isArray(k.moves) ? { level: k.level || "mid", moves: k.moves, over: k.over || null, you: k.you === "b" ? "b" : "w" } : fresh(); save(); }
   G.busy = false; SEL = -1;
   if (!G.over && compTurn()) { G.moves.push(think(G.moves, G.level)); finish(); save(); } // the phone's turn: left while it was thinking, or it opens as white
   // The page in three tabs (the owner 2026-11-28 「美化編排一下整個遊戲頁面」, his pick 乙 分頁): 對局 first and the default (西洋棋在最上面，社長 2026-11-27),
-  // 今日一課, 開獎・巴薩; the tab last open is kept on the phone.
+  // 今日一課, 開局 (the openings, 2026-12-07: in the tab 開獎・巴薩 had; its html comes from app.js, opening.js); the tab last open is kept on the phone.
   // The men's gradients and light, once and never hidden: a board inside a hidden tab would otherwise hold the first copy, and url(#gc-ivory) on the
   // shown board would find that one and paint nothing.
   const defs = `<svg class="gc-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>${PIECE_DEFS}</defs></svg>`;
   const sec = (k, html) => `<section class="gp-sec" id="gp-${k}" data-sec="${k}" role="tabpanel">${html}</section>`;
-  const tabs = [["go", "對局"], ["lesson", "今日一課"], ["bet", "開獎・巴薩"]], kept = store.get("games.tab", "go"), tab = tabs.some(([k]) => k === kept) ? kept : "go";
+  const tabs = [["go", "對局"], ["lesson", "今日一課"], ["open", "開局"]], kept = store.get("games.tab", "go"), tab = tabs.some(([k]) => k === kept) ? kept : "go";
   return `${defs}<nav class="gp-tabs" role="tablist">${tabs.map(([k, n]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${tab === k}">${n}</button>`).join("")}</nav>
-    <div class="gm-table gp-b" data-tab="${tab}">${sec("go", goHtml())}${sec("lesson", lessonSheet())}${sec("bet", slipHtml() + barcaHtml())}</div>`;
+    <div class="gm-table gp-b" data-tab="${tab}">${sec("go", goHtml())}${sec("lesson", lessonSheet())}${sec("open", openHtml)}</div>`;
 }
 export function wireGames(root) {
   if (!root) return;
-  noteTaiex(store.get("market.last", null)?.items);
-  wireSlip(root); wireBarca(root); wireGo(root);
+  wireGo(root);
   try { wireLesson(root); } catch { /* the sheet stays as drawn; the tabs and the other boxes are wired below */ }
   wakeLesson(root);
   const scene = root.parentElement;
@@ -843,9 +676,4 @@ export function wireGames(root) {
     const b = ev.target.closest("[data-tab]"); if (!b) return; store.set("games.tab", b.dataset.tab);
     root.dataset.tab = b.dataset.tab; scene.querySelectorAll(".gp-tabs [data-tab]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
   });
-  fetchMarket().then((d) => { // the file as it stands now: a close that came in since the front page was read settles here too
-    if (!d || !root.isConnected) return;
-    noteTaiex(d.items);
-    const slip = root.querySelector(".gm-tw"); if (slip) { slip.outerHTML = slipHtml(); wireSlip(root); } // the 台股 slip only (11-28: 「今日一課有台股」 — the first .gm-slip is the lesson sheet)
-  }).catch(() => {});
 }

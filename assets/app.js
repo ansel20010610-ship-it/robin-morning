@@ -30,7 +30,7 @@ import { printsHtml, wirePrints, resetPrints, toTop as printOnTop } from "./prin
 import { poemsHtml, wirePoems, toTop as letterOnTop } from "./poems.js";
 import { salonHtml, roomHtml, wireRoom, wallSilk } from "./museum.js";
 import { gamesHtml, wireGames, deskHtml } from "./games.js";
-import { frontOpening, fillOpening, openingPageHtml, wireOpening } from "./opening.js"; // 每日開局
+import { frontOpening, fillOpening, openingPageHtml, wireOpening, openingListHtml, wireOpeningList } from "./opening.js"; // 每日開局
 import { salonRoom, wireSalon, redrawBird, roomMove, arrive } from "./salon.js";
 
 const S = { cfg: null, index: null, articles: new Map() };
@@ -520,18 +520,21 @@ function viewMedals() {
   wireBack();
   document.title = `紀念章｜${S.cfg.title}`;
 }
-// 每日開局 (#/opening): the front page's card opens its three pages here — 走法, 想法, 陷阱 (opening.js).
+// 每日開局 (#/opening): the front page's card opens its three pages here — 走法, 想法, 陷阱 (opening.js). #/opening/<n>: opening n, picked from
+// the list in the game table's tab 開局 (back to the table).
 function viewOpening() {
-  main.innerHTML = scenePage("Eröffnung", "今日開局", "#/", `<div class="sc-scene sc-desk games-scene op-scene"><i class="sc-lamp"></i><div class="op-root">${openingPageHtml()}</div></div>`);
+  const n = Number((location.hash.match(/^#\/opening\/(\d+)/) || [])[1]) || 0, zh = n ? "開局" : "今日開局";
+  main.innerHTML = scenePage("Eröffnung", zh, n ? "#/games" : "#/", `<div class="sc-scene sc-desk games-scene op-scene"><i class="sc-lamp"></i><div class="op-root">${openingPageHtml(n)}</div></div>`);
   wireBack();
-  wireOpening(main.querySelector(".op-root"));
-  document.title = `今日開局｜${S.cfg.title}`;
+  wireOpening(main.querySelector(".op-root"), n);
+  document.title = `${zh}｜${S.cfg.title}`;
 }
-// 遊戲桌 (#/games, a corner of 收藏; the owner's pick 2026-11-26): 明早開獎, 巴薩 and 西洋棋 (games.js).
+// 遊戲桌 (#/games, a corner of 收藏; the owner's pick 2026-11-26): 西洋棋, 今日一課 (games.js) and the openings' list (opening.js).
 function viewGames() {
-  main.innerHTML = scenePage("Spiele", "遊戲桌", "#/saved", `<div class="sc-scene sc-desk games-scene"><i class="sc-lamp"></i>${deskHtml()}${gamesHtml()}</div>`);
+  main.innerHTML = scenePage("Spiele", "遊戲桌", "#/saved", `<div class="sc-scene sc-desk games-scene"><i class="sc-lamp"></i>${deskHtml()}${gamesHtml(openingListHtml())}</div>`);
   wireBack();
   wireGames(main.querySelector(".gm-table"));
+  wireOpeningList(main.querySelector("#gp-open"));
   document.title = `遊戲桌｜${S.cfg.title}`;
 }
 // 唱片櫃 (#/records, one of 收藏's corners; the owner, 2026-11-19): every 古典音樂 piece read is a record (records.js).
@@ -3192,7 +3195,7 @@ let landMark = null; // 劃線本: the id of the mark tapped there, for viewArti
 let landHit = null; // 往期's search: the words of the query, when a full-text hit was tapped, for viewArticle to light
 let turnDir = null, turnLean = 0, turnMs = 0; // 翻頁: the way the page turns on the route about to fire (turnTo, openContents), how far the finger carried it, how long the slide takes
 // The bottom-bar tab a page belongs to.
-const tabOf = (h) => h.startsWith("#/serial") || h.startsWith("#/column/serial") ? "#/serial" : h.startsWith("#/archive") || h.startsWith("#/issue") || h.startsWith("#/column") || h.startsWith("#/random") || h.startsWith("#/chronik") ? "#/archive" : h.startsWith("#/saved") || h.startsWith("#/nest") || h.startsWith("#/marks") || h.startsWith("#/gallery") || h.startsWith("#/stamp") || h.startsWith("#/shelf") || h.startsWith("#/records") || h.startsWith("#/medals") || h.startsWith("#/games") || h.startsWith("#/prints") || h.startsWith("#/poems") || h.startsWith("#/museum") || h.startsWith("#/stats") || h.startsWith("#/world") || h.startsWith("#/stamps") || h.startsWith("#/world") ? "#/saved" : h.startsWith("#/music") ? "#/archive" : h.startsWith("#/settings") || h.startsWith("#/press") ? "#/settings" : "#/";
+const tabOf = (h) => h.startsWith("#/serial") || h.startsWith("#/column/serial") ? "#/serial" : h.startsWith("#/archive") || h.startsWith("#/issue") || h.startsWith("#/column") || h.startsWith("#/random") || h.startsWith("#/chronik") ? "#/archive" : h.startsWith("#/saved") || h.startsWith("#/opening/") || h.startsWith("#/nest") || h.startsWith("#/marks") || h.startsWith("#/gallery") || h.startsWith("#/stamp") || h.startsWith("#/shelf") || h.startsWith("#/records") || h.startsWith("#/medals") || h.startsWith("#/games") || h.startsWith("#/prints") || h.startsWith("#/poems") || h.startsWith("#/museum") || h.startsWith("#/stats") || h.startsWith("#/world") || h.startsWith("#/stamps") || h.startsWith("#/world") ? "#/saved" : h.startsWith("#/music") ? "#/archive" : h.startsWith("#/settings") || h.startsWith("#/press") ? "#/settings" : "#/";
 
 let enteredFront = false; // this draw of the front page came from another page (route), not from a redraw in place
 let cameFrom = ""; // the hash the reader left for this one

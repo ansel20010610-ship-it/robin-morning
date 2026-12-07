@@ -133,20 +133,22 @@ export function fillOpening(main) {
   loadOpenings().then(() => { if (!slot.isConnected) return; const s = cardOf(record().c); if (s) slot.innerHTML = cardHtml(s); }).catch(() => { if (slot.isConnected) slot.innerHTML = `<a class="op-card op-off" href="#/opening"><div class="lbl"><b>今日開局</b><span class="de">Eröffnung</span></div><p class="op-line">開局本要連上網才翻得開，連上網再回來看。</p></a>`; });
 }
 let PAGE_DAY = "";
-export function openingPageHtml() {
+// n: an opening picked from the list on the game table (#/opening/<n>, 1..N); none: today's. A picked one counts as opened only when it is today's.
+const picked = (n) => (BOOK && Number.isInteger(n) && n >= 1 && n <= BOOK.length ? n - 1 : null);
+export function openingPageHtml(n = 0) {
   PAGE_DAY = lessonDay();
   if (!BOOK) return word("翻開開局本……");
   try {
     const defs = `<svg class="gc-defs" width="0" height="0" aria-hidden="true" focusable="false">${E.drawBoard(E.fromFen(START), null, -1, false, "").match(/<defs>[\s\S]*?<\/defs>/)[0]}</svg>`;
-    return defs + bookHtml(record().c);
+    return defs + bookHtml(picked(n) ?? record().c);
   } catch { return word("今日開局暫時打不開"); }
 }
-export function wireOpening(root) {
+export function wireOpening(root, n = 0) {
   if (!root) return;
-  const draw = () => { root.innerHTML = openingPageHtml(); settle(); };
+  const draw = () => { root.innerHTML = openingPageHtml(n); settle(); };
   const settle = () => {
     if (!BOOK) loadOpenings().then(() => { if (root.isConnected) draw(); }, () => { if (root.isConnected) root.innerHTML = word("開局本要連上網才翻得開"); });
-    else { markSeen(record().c); try { cardOf(record().c); } catch {} }
+    else { const c = record().c, i = picked(n); if (i === null || i === c % BOOK.length) markSeen(c); try { cardOf(c); } catch {} }
   };
   root.addEventListener("click", (ev) => {
     if (PAGE_DAY !== lessonDay()) { draw(); return; } // left open past 07:30: a tap brings today's
@@ -154,4 +156,34 @@ export function wireOpening(root) {
     draw(); if (r === "top") (root.querySelector(".op-tabs") || root).scrollIntoView({ block: "start" });
   });
   settle();
+}
+
+// ——— the list: 遊戲桌's third tab, 開局 (2026-12-07, in the place 明早開獎 and 巴薩 had) ———
+// All the openings, one row each with its board where the card's line stops (the owner's pick of three samples, 丙); each row opens its three pages
+// (#/opening/<n>); today's is marked, those the daily pace has not reached yet are paler and open all the same. Drawn by app.js into games.js's tab
+// (opening.js already takes the engine from games.js, so games.js does not take this). The file is fetched only once the tab is shown.
+const listWord = (w) => `<div class="gm-slip op-list op-wait"><p class="gm-head">開局</p><p>${w}</p></div>`;
+function rowHtml(o, today, later) {
+  const mv = o.main.moves.slice(0, o.card.at).map((m) => m[0]);
+  const mini = `<span class="op-lb">${board(o.side, mv, mv.length, `${esc(o.zh)}的棋盤`).replace(/<defs>[\s\S]*?<\/defs>/, "")}</span>`; // the page's one .gc-defs paints the men
+  return `<a class="op-li${later ? " later" : ""}${today ? " today" : ""}" href="#/opening/${o.n}" aria-label="${esc(o.zh)}${today ? "（今天）" : ""}">${mini}
+    <span class="op-lw"><span class="op-ln"><b class="op-no">${o.n}</b><b class="op-nm">${esc(o.zh)}</b>${today ? `<i class="op-td">今天</i>` : ""}<span class="op-eco">${esc(o.eco)}</span></span>
+      <span class="op-lt">${esc(o.card.line)}</span></span></a>`;
+}
+export function openingListHtml() {
+  if (!BOOK) return listWord("翻開開局本……");
+  try {
+    const N = BOOK.length, c = record().c, reached = c >= N ? N : c + 1, today = c % N;
+    return `<div class="gm-slip op-list"><p class="gm-head">開局</p>${BOOK.map((o, i) => rowHtml(o, i === today, i >= reached)).join("")}</div>`;
+  } catch { return listWord("開局本暫時打不開"); }
+}
+export function wireOpeningList(sec) {
+  if (!sec) return;
+  const scene = sec.closest(".games-scene");
+  const fill = () => {
+    if (BOOK) return;
+    loadOpenings().then(() => { if (sec.isConnected) sec.innerHTML = openingListHtml(); }, () => { if (sec.isConnected) sec.innerHTML = listWord("開局本要連上網才翻得開"); });
+  };
+  if (store.get("games.tab", "go") === "open") fill();
+  scene?.querySelector(".gp-tabs")?.addEventListener("click", (ev) => { if (ev.target.closest('[data-tab="open"]')) fill(); });
 }

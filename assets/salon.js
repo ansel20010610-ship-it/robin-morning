@@ -1076,7 +1076,7 @@ export function salonRoom(d) {
       <i class="sl-wall"></i><i class="sl-floor"></i>${deco(0, 0, W, H, WALL(lit.view))}${deco(0, 0, W, H, lit.light, "sl-light")}
       ${obj("museum")}${deco(12, FLOOR, 180, 12, FEET())}${obj("records")}${obj("world")}${obj("shelf")}${obj("poems")}${obj("list")}
       ${deco(281, 506, 104, 100, VITRINE_IN())}${obj("medals")}${deco(281, 506, 104, 100, VITRINE_GLASS())}${deco(22, 296, 72, 10, STAND())}${obj("stamps")}
-      ${deco(4, 572, 108, 219, EASEL())}${deco(278, 626, 124, 165, ARMCHAIR())}${obj("prints")}${obj("marks")}${link("games", "#/games", "遊戲桌：明早開獎、西洋棋", box("games", [136, 662, GW, GH, gameTable()]))}${bird()}
+      ${deco(4, 572, 108, 219, EASEL())}${deco(278, 626, 124, 165, ARMCHAIR())}${obj("prints")}${obj("marks")}${link("games", "#/games", "遊戲桌：西洋棋", box("games", [136, 662, GW, GH, gameTable()]))}${bird()}
       ${deco(0, 0, W, 830, svg(W, 830, `<rect width="${W}" height="830" fill="url(#sl-aoR)" opacity=".35"/><rect y="700" width="${W}" height="130" fill="url(#sl-aoUp)" opacity=".7"/>`))}
       ${deco(0, 0, W, H, lit.tone, `sl-tone${lamp ? " lamp" : ""}`)}<i class="sl-vig"></i></div></div></section>`);
 }
@@ -1107,7 +1107,7 @@ const SUBJECT = {
   prints: { page: ".pr-all" },
   marks: { page: ".marks", fit: "w", tl: true }, // the notebook's title onto the page's
   nest: { page: ".yard .bird", fit: "w" },
-  games: { page: ".gc-board, .gp-sec[data-sec=\"bet\"] .gm-slip" }, // whichever tab is open: its board, or the two slips (hidden ones have no box and are left out)
+  games: { page: ".gc-board, .gp-sec[data-sec=\"open\"] .op-list" }, // whichever tab is open: its board, or the openings' list (hidden ones have no box and are left out)
 };
 const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const smooth = (t) => t * t * (3 - 2 * t);
