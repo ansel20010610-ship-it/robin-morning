@@ -142,7 +142,8 @@ export function along(A, B, d) {
   const px = dx.length ? dx.reduce((s, v) => s + v, 0) / dx.length : 0, m = px ? Math.min(1, EDGE / Math.abs(px)) : 1;
   const cutL = (b) => Boolean(b) && b[0] <= 0.5, cutR = (b) => Boolean(b) && b[2] >= 803.5;
   const ss = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
-  const op = (el, v) => { if (!el) return; const s = v >= 0.999 ? "" : v <= 0.001 ? "0" : v.toFixed(3); if (el.style.opacity !== s) el.style.opacity = s; };
+  // （淡出到底也留 0.004，看不見：透明度 0 的那一層 WebKit 先不畫，等它淡入的那一格才畫，走到一半卡一下——12-07 量到 88 ms）
+  const op = (el, v) => { if (!el) return; const s = v >= 0.999 ? "" : Math.max(0.004, v).toFixed(3); if (el.style.opacity !== s) el.style.opacity = s; };
   let plan = null;
   const schedule = (oa, ob) => {
     const byI = (o) => new Map([...o.querySelectorAll(".pl-galerie-w[data-i]")].map((el) => [el.dataset.i, el]));
