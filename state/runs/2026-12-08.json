@@ -18,5 +18,12 @@
       "philosophy"
     ],
     "note": "精簡：architecture（泰姬陵，reverse，查事實修 6 處）、geography（大峽谷，qa，查事實修 5 處）；第 1 班正刊三欄齊全，無接手；validate 無 WARN"
+  },
+  "3": {
+    "finished_at": "2026-12-08T03:07:43+08:00",
+    "missing": [
+      "news"
+    ],
+    "note": "精簡：philosophy、football（非比賽夜；football 初稿含查事實與試讀）"
   }
 }
