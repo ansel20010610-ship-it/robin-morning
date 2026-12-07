@@ -9,6 +9,8 @@ It is not part of any issue; the 演出資訊 routine keeps it current (editoria
                                                #   shows for a listed event differ from concerts.json (vanished, changed, new),
                                                #   or the latest day its note names is already past (stale_notes),
                                                #   or its programme is still empty (program_due, once a week);
+                                               #   before it, 「## 被擋演出待再查」: turned-away shows marked 下次再看
+                                               #   (recheck_due, once a week);
                                                #   no new candidate: concerts.json's checked set to today (mark_checked)
   python3 scripts/concerts.py close [--reject UID=理由 ...] [--keep UID ...]
                                                # after rating: a candidate an event names is listed, one given a reason
@@ -47,6 +49,15 @@ FILE = os.path.join(CONTENT, "concerts.json")
 SEEN = os.path.join(ROOT, "state", "concerts", "seen.json")
 FETCHED = os.path.join(ROOT, "state", "concerts", "fetch.json")  # the last fetch: was the feed whole, what the filters dropped
 PROGRAM_EVERY = 7  # days: a listed event not over yet without a programme is named again this often (program_due; the owner's 甲, 2026-12-07)
+# A turned-away show whose reason says it was not judged yet (no date or programme found, not on sale yet: 下次再看) is named
+# again once a week (recheck_due; the owner's pick, 2026-12-07); one rated and turned away is not. The words are the ones
+# the 演出班 has written (sweep evidence 11-29..12-07); 「查不到」 alone is not one (「2 分：查不到職業紀錄」 is a rating).
+RECHECK = re.compile(r"下次再看|留待|日後再看|再查|待查|未評分|無[法從]評分|暫不判|尚未啟售|尚未公布|等公布|公布後再收")
+OVER = re.compile(r"已演完|已演出|已演畢|已過|已結束")  # a reason saying the show is over: not named
+GENERIC = re.compile(r"鋼琴|小提琴|大提琴|中提琴|長笛|獨奏會|獨唱會|音樂劇|四重奏|五重奏|室內樂|交響樂團|管弦樂團|來台|訪台|國家音樂廳|國家戲劇院|台北|臺北|台中|臺中|高雄|新北")
+RECHECK_EVERY = 7  # days
+RECHECK_MAX = 6  # named a morning at most, the longest waiting first; the rest the next mornings (編輯部自訂: a page or a search each)
+RECHECK_KEEP = 45  # days: a sweep item no sweep has marked for this long leaves the diary (one still waiting is marked every second day)
 # OPENTIX, the second source (the owner, 2026-11-14): {"known": [ids dealt with], "pending": {id: the day it first became a
 # candidate}, "ends": {pending id: its last show}, "tries": {id: the first day its page was unreadable or without shows},
 # "later": {id: the day to read it again}, "since": day}. A new programme is an id in the sitemap in none of them; the
@@ -210,17 +221,19 @@ def rules_version():
     return hashlib.sha1(re.sub(r"\s+", "", m.group(0) if m else text).encode("utf-8")).hexdigest()[:8]
 
 
-def note_fetch(day, problem, dropped=None, sources=None, whole=True, asked=None):
+def note_fetch(day, problem, dropped=None, sources=None, whole=True, asked=None, recheck=None):
     """Writes fetch.json: `complete` (false with the reason in `note`; `incomplete_since` is the first day of a run of
     such fetches) and `dropped`, what the title filters kept from being rated (left as it was when the feed failed);
     `sources`, whether each source could be read today, and `log`, a line a day for the last LOG_DAYS days (feed: read
     and whole; opentix: read; venues: all three and 巴赫靈感 read, left out when they were not read: ok null);
-    `program_asked`, {id: the day program_due last named it} (left as it was when the fetch failed: 查核失敗)."""
+    `program_asked`, {id: the day program_due last named it}, and `recheck`, recheck_due's diary (both left as they
+    were when the fetch failed: 查核失敗)."""
     old = load(FETCHED, {})
     rec = {"date": day, "complete": not problem, "note": problem,
            "incomplete_since": (old.get("incomplete_since") or day) if problem else None,
            "dropped": old.get("dropped", {}) if dropped is None else dropped,
-           "program_asked": old.get("program_asked", {}) if asked is None else asked}
+           "program_asked": old.get("program_asked", {}) if asked is None else asked,
+           "recheck": old.get("recheck", {}) if recheck is None else recheck}
     if sources is not None:
         cut = (dt.date.fromisoformat(day) - dt.timedelta(days=LOG_DAYS)).isoformat()
         log = [x for x in old.get("log") or [] if isinstance(x, dict) and cut < x.get("date", "") < day]
@@ -709,6 +722,17 @@ def fetch(a):
     got = load(FETCHED, {})
     due, asked = program_due(data, day, got.get("program_asked") if isinstance(got, dict) else None)
     changed = add_notes(changed, due)
+    try:
+        sweep = load(SWEEP, {})
+    except ValueError:  # the 演出班 writes it: a broken file names no sweep item today
+        sweep = {}
+    sweep = sweep if isinstance(sweep, dict) else {}
+    try:
+        recheck, diary, waits = recheck_due(data, day, seen, dropped, sweep, got.get("recheck") if isinstance(got, dict) else None,
+                                            record=not partial)  # 開放資料這次不完整: named, the day not recorded (as program_due)
+    except Exception as e:  # noqa: BLE001 — the roll call never stops the fetch: no section today, the diary as it was
+        recheck, diary, waits = [], None, 0
+        print("注意：被擋演出待再查這次沒列（%s: %s），點名日記照舊；明天再列。" % (type(e).__name__, e))
     if feed_err:
         print("來源讀不到：文化部開放資料（%s）" % feed_err)
     if not ot["ok"]:
@@ -750,12 +774,22 @@ def fetch(a):
     sources = {"feed": {"ok": not feed_err, "note": feed_err},
                "opentix": {k: ot[k] for k in ("ok", "note", "new", "pages", "left", "newest")}, "venues": vsrc}
     # 開放資料這次不完整: concerts.md step 2 lets the shift skip the listed events that morning, so the roll call is not recorded
-    note_fetch(day, "；".join(problem), dropped, sources, whole=not partial, asked=None if partial else asked)
+    note_fetch(day, "；".join(problem), dropped, sources, whole=not partial, asked=None if partial else asked, recheck=diary)
     rules = rules_version()
     rej = [v for v in seen.values() if v.get("v") == "rejected"]
     stale = sum(1 for v in rej if v.get("rules") != rules)
     if stale:
         print("注意：判不收的 %d 筆裡有 %d 筆是照舊的評分規則判的（清單：python3 scripts/concerts.py blocked）。" % (len(rej), stale))
+    if recheck:
+        lines += ["", "## 被擋演出待再查", "",
+                  "之前判「下次再看」的（查不到日期或曲目、尚未啟售），每筆每 %d 天點名一次%s。逐筆開它的頁面，沒有就用標題搜尋一次："
+                  "查到台灣的場次與日期，就照收錄門檻評分，要收的照補查的寫法加進 concerts.json（uids 用空陣列，added 寫今天）；"
+                  "評分判不收來的（附 UID）查到了就跑 python3 scripts/concerts.py reopen <UID>，明天回到候選照常評分；"
+                  "補查來的查到了但不收，下一次補查照常寫進證據檔（分數與理由）；仍查不到就不用記，%d 天後會再點名。"
+                  % (RECHECK_EVERY, "（今天列 %d 筆，另 %d 筆留到之後幾天）" % (len(recheck), waits) if waits else "", RECHECK_EVERY), ""]
+        for k, v in recheck:
+            lines.append("- %s｜%s｜上次理由：%s（%s）" % (v["title"], v["from"] + ("，%s" % k if not k.startswith("sweep:") else ""), v["why"], v["seen"]))
+            lines.append("  - 開：%s" % (" 和 ".join(v["urls"]) or "沒有現成的頁面，用標題搜尋一次"))
     if changed:
         lines += ["", "## 已列入演出的異動", "",
                   "開放資料、OPENTIX 和 concerts.json 對不上的場次，以及說明裡的日子已過的演出。先開該筆的售票頁確認，再改 shows／note；開放資料整筆消失不等於取消，以售票頁為準。"
@@ -766,9 +800,10 @@ def fetch(a):
     with open(CANDS + ".md", "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     by = {k: sum(1 for c in cands if any(s["city"] == k for s in c["shows"])) for k in CITY_ORDER}
-    print("新候選 %d 筆（%s）；%s已看過 %d 筆；標題過濾擋下 %d 筆%s；OPENTIX 新節目 %d 個、讀了 %d 頁、留到下次 %d 個。清單：%s.md" % (
+    print("新候選 %d 筆（%s）；%s已看過 %d 筆；標題過濾擋下 %d 筆%s%s；OPENTIX 新節目 %d 個、讀了 %d 頁、留到下次 %d 個。清單：%s.md" % (
         len(cands), "、".join("%s %d" % kv for kv in by.items()), "還有 %d 筆留到下次；" % waiting if waiting else "",
-        known, filtered, "；已列入有異動 %d 筆（見清單末段）" % len(changed) if changed else "", ot["new"], ot["pages"], ot["left"], CANDS))
+        known, filtered, "；被擋演出待再查 %d 筆" % len(recheck) if recheck else "",
+        "；已列入有異動 %d 筆（見清單末段）" % len(changed) if changed else "", ot["new"], ot["pages"], ot["left"], CANDS))
     if not cands:  # 「查核失敗」 returned above and never gets here; a source down (exit 3) is checked as close would check it
         try:
             marked = mark_checked(day)
@@ -1350,6 +1385,105 @@ def add_notes(changed, more):
             out.append((e, list(ns)))
             at[e["id"]] = out[-1][1]
     return out
+
+
+def same_title(a, b):
+    """Two titles of one show as the 演出班 writes them (「2026皮亞佐拉五重奏」「皮亞佐拉五重奏」)."""
+    a, b = norm_title(a or ""), norm_title(b or "")
+    ga, gb = GENERIC.sub("", a), GENERIC.sub("", b)  # 「郎朗鋼琴獨奏會」 is not 「陳必先鋼琴獨奏會」
+    return bool(a and b) and (a in b or b in a or bool(ga and gb) and difflib.SequenceMatcher(None, ga, gb).ratio() >= 0.6)
+
+
+def recheck_pages(u):
+    """The pages a turned-away UID is read on: its OPENTIX page, its 衛武營, 臺中歌劇院 or 巴赫靈感 page; [] for the feed's."""
+    if opentix.ID.match(u):
+        return [opentix.PAGE % u]
+    k, item = venues.of(u), {"wwy": venues.WWY_PAGE, "ntt": venues.NTT_PAGE}
+    return [item[k] % u.split(":", 1)[1]] if k in item else [venues.BACH] if k == "bach" else []
+
+
+def recheck_due(data, day, seen, dropped, sweep, diary, record=True):
+    """([(key, item)] to name today, the new diary, how many more were due) for turned-away shows whose reason says they
+    were not judged yet (RECHECK; one saying it is over, OVER, or whose title's days are all past, is not: a day without
+    a year is put nearest 90 days ahead, so 「6/12」 in December is next June),
+    from the three places `blocked` prints: seen.json's rejections (key: the UID), this fetch's title filters (the UID)
+    and the sweep evidence (sweep.json; key 「sweep:<source>:<title>」). sweep.json keeps the last evidence alone and
+    the 演出班 names a show differently every time, so the diary (fetch.json's recheck) carries a sweep item, its title,
+    reason, source and pages, until a later sweep has read its source and not marked it (judged, or under a new name:
+    it comes back with that name and its last day named), sees it with another verdict, or concerts.json lists it; the
+    news searches are never read the same way twice, so a news item stays until one of the last two. Any sweep item no
+    sweep has marked for RECHECK_KEEP days leaves (編輯部自訂: the way out for one nobody judges). One is named when
+    never named, named today (a second fetch the same morning names the same ones first) or RECHECK_EVERY days back or
+    more, RECHECK_MAX a morning; the day is recorded when `record`. A fetch that fails (查核失敗) never gets here."""
+    old = diary if isinstance(diary, dict) else {}
+    on = dt.date.fromisoformat(day)
+    events = [e for e in data.get("events") or [] if isinstance(e, dict)]
+    uids = {u for e in events for u in e.get("uids") or [] if isinstance(u, str)}
+
+    def over(title, why, last=""):  # the title's days are the show's; the reason's may be a sale date (「12/1 啟售」)
+        ends = [x.isoformat() for x in note_days(title, on + dt.timedelta(days=90))] + ([last] if is_day(last) else [])
+        return bool(OVER.search("%s %s" % (title, why))) or bool(ends) and max(ends) < day
+
+    def listed(t):
+        return any(same_title(t, e.get("title") or "") for e in events)
+    items = {}
+    for src, name in ((seen, "評分判不收"), (dropped or {}, "標題過濾")):
+        for u, v in src.items():
+            why = v.get("why") if isinstance(v, dict) else None
+            if isinstance(why, str) and RECHECK.search(why) and (name == "標題過濾" or v.get("v") == "rejected") and u not in uids:
+                t = str(v.get("title") or u)
+                if not over(t, why, seen_end(v)):
+                    items[u] = {"title": t, "why": why, "from": name, "urls": recheck_pages(u), "seen": v.get("seen") or day}
+    ev = sweep.get("sources") if isinstance(sweep, dict) and isinstance(sweep.get("sources"), dict) else {}
+    sday = sweep.get("date") if is_day(sweep.get("date")) else ""
+    read, judged = set(), []
+    for k, s in ev.items():
+        xs = s.get("seen") if isinstance(s, dict) else None
+        if not isinstance(xs, list):
+            continue
+        if not s.get("error"):
+            read.add(k)
+        for x in xs:
+            if not (isinstance(x, dict) and isinstance(x.get("title"), str)):
+                continue
+            why = x.get("why") if isinstance(x.get("why"), str) else ""
+            if x.get("verdict") in ("收", "已列入") or not RECHECK.search(why):
+                judged.append(x["title"])
+            elif not over(x["title"], why) and not listed(x["title"]):
+                urls = [u for u in s.get("urls") if isinstance(u, str) and re.match(r"^https?://", u)][:2] \
+                    if k != "news" and isinstance(s.get("urls"), list) else []  # news: every search's pages, not this show's
+                items["sweep:%s:%s" % (k, norm_title(x["title"]) or x["title"])] = {
+                    "title": x["title"], "why": why, "from": "補查 %s" % k, "urls": urls, "seen": sday or day}
+    for key, v in old.items():  # the sweep items of earlier evidence
+        if key in items or not key.startswith("sweep:") or not isinstance(v, dict):
+            continue
+        k, t, why = key.split(":")[1], str(v.get("title") or ""), str(v.get("why") or "")
+        if not t or over(t, why) or listed(t) or any(same_title(t, j) for j in judged) or k != "news" and k in read and sday > str(v.get("seen") or "") \
+                or any(same_title(t, x["title"]) for kk, x in items.items() if kk.startswith("sweep:%s:" % k)):  # seen again, under a new name
+            continue
+        items[key] = {"title": t, "why": why, "from": v["from"] if isinstance(v.get("from"), str) else "補查 %s" % k,
+                      "urls": [u for u in v["urls"] if isinstance(u, str)] if isinstance(v.get("urls"), list) else [],
+                      "seen": str(v.get("seen") or "")}
+    cut = (on - dt.timedelta(days=RECHECK_KEEP)).isoformat()  # no sweep has marked it for RECHECK_KEEP days: let go
+    items = {k: v for k, v in items.items() if not k.startswith("sweep:") or v["seen"] >= cut}
+    for key, v in items.items():  # the day last named: its own, else (a new name) that of the same show from the same source
+        was = old.get(key)
+        if not isinstance(was, dict) and key.startswith("sweep:"):
+            was = next((o for kk, o in old.items() if kk.startswith("sweep:%s:" % key.split(":")[1]) and isinstance(o, dict)
+                        and same_title(str(o.get("title") or ""), v["title"])), None)
+        v.pop("asked", None)
+        if isinstance(was, dict) and is_day(was.get("asked")):
+            v["asked"] = was["asked"]
+
+    def wait(v):
+        return (on - dt.date.fromisoformat(v["asked"])).days if "asked" in v else None
+    due = [k for k, v in items.items() if wait(v) is None or wait(v) == 0 or wait(v) >= RECHECK_EVERY]
+    due.sort(key=lambda k: (wait(items[k]) != 0, wait(items[k]) is not None, -(wait(items[k]) or 0), items[k]["title"]))
+    named = due[:RECHECK_MAX]
+    if record:
+        for k in named:
+            items[k]["asked"] = day
+    return [(k, items[k]) for k in named], dict(sorted(items.items())), len(due) - len(named)
 
 
 def check_data(data):
