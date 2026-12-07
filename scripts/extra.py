@@ -1004,5 +1004,179 @@ def main():
     return 0
 
 
+# ——— 比賽日穿球衣 (app.js masthead, masthead.js trikotOf): Barça's matches near now, for the masthead's stripes and postmark ———
+# Every competition and the friendlies, out of the same ESPN lists: the fixtures (…/schedule?fixture=true, seen
+# 2026-12-07 with every match to May, the ones whose time is not set yet with timeValid false) and the results
+# (…/schedule, with the friendlies: club.friendly, esp.joan_gamper), merged by id, the results' copy first. Read after
+# main() has written the file, and only then (a run that writes nothing writes nothing here either), into one field of
+# its own:
+#   "trikot": {"read": "...+08:00", "matches": [{"id", "slug", "at" (ESPN's, UTC), "opp" (ESPN's name), "name" (the
+#              club's own, NATIVE), "tbd" (no kick-off time yet), "st" (pre | in | post | off: put off, called off,
+#              abandoned), and when over: "a", "b" (Barça's goals, the other side's), "pens" ([Barça's, theirs] or null),
+#              "won"}]}
+# The matches from TRIKOT_BACK before now to AHEAD after. When the lists cannot be had, the previous field stays as it
+# was (main() keeps only its own fields, so it is read before main() runs). Who wins is decided here, once: Barça's
+# goals more; level, on the shoot-out's scores, or with no scores on ESPN's winner where there was a shoot-out (FINAL_PEN).
+# The app decides when the masthead wears it (the eve from 18:00 for a match before 07:30, the score kept to the next
+# morning's issue) — by the clock, between deploys.
+TRIKOT_BACK = dt.timedelta(days=2)   # a match's last morning is 07:30 the day after its Taiwan date: 31.5 hours at most
+TRIKOT_BUDGET = 8.0                  # seconds for its two requests (ESPN_EACH each), after main()'s own ESPN_BUDGET
+OFF = re.compile(r"POSTPONED|CANCELED|CANCELLED|ABANDONED")
+# The clubs' own names for the postmark (the owner's choice, 2026-12-07), keyed by ESPN's displayName, accents and case
+# aside (trikot_key). La Liga's twenty of 2026-27 and its recent ones, the Copa del Rey's usual ones and the Champions
+# League's: where ESPN's English name is the club's own already, it is listed all the same, to say it was looked at.
+# Clubs written in another script (Greek, Cyrillic, Arabic) keep the Latin form the club uses abroad: the postmark's
+# Cormorant has Latin letters only. Each one fits the postmark's arc whole (masthead.js arcName shortens only a name
+# not here): the long ones in the short form the club goes by at home (Frankfurt, Union SG). A club not here keeps ESPN's name.
+NATIVE = {
+    # La Liga 2026-27
+    "Real Madrid": "Real Madrid", "Atlético Madrid": "Atlético de Madrid", "Athletic Club": "Athletic Club",
+    "Real Sociedad": "Real Sociedad", "Villarreal": "Villarreal", "Real Betis": "Real Betis", "Sevilla": "Sevilla",
+    "Valencia": "Valencia", "Celta Vigo": "Celta de Vigo", "Osasuna": "Osasuna", "Getafe": "Getafe",
+    "Rayo Vallecano": "Rayo Vallecano", "Espanyol": "Espanyol", "Alavés": "Alavés", "Elche": "Elche", "Levante": "Levante",
+    "Málaga": "Málaga", "Deportivo": "Deportivo", "Deportivo La Coruña": "Deportivo", "Racing Santander": "Racing Santander",
+    # La Liga of late, the Segunda and the Copa del Rey
+    "Mallorca": "Mallorca", "Girona": "Girona", "Las Palmas": "Las Palmas", "Leganés": "Leganés",
+    "Real Valladolid": "Real Valladolid", "Real Oviedo": "Real Oviedo", "Cádiz": "Cádiz", "Granada": "Granada",
+    "Almería": "Almería", "Real Zaragoza": "Real Zaragoza", "Sporting Gijón": "Sporting de Gijón", "Eibar": "Eibar",
+    "Huesca": "Huesca", "Tenerife": "Tenerife", "Córdoba": "Córdoba", "Albacete": "Albacete", "Burgos": "Burgos",
+    "Mirandés": "Mirandés", "Castellón": "Castellón", "Andorra": "FC Andorra", "Racing Ferrol": "Racing de Ferrol",
+    # the Champions League's
+    "Bayern Munich": "Bayern München", "Borussia Dortmund": "Borussia Dortmund", "Bayer Leverkusen": "Bayer Leverkusen",
+    "RB Leipzig": "RB Leipzig", "Eintracht Frankfurt": "Frankfurt", "VfB Stuttgart": "VfB Stuttgart",
+    "Internazionale": "Inter", "AC Milan": "Milan", "Juventus": "Juventus", "Napoli": "Napoli", "Atalanta": "Atalanta",
+    "AS Roma": "Roma", "Lazio": "Lazio", "Como": "Como", "Paris Saint-Germain": "Paris Saint-Germain", "AS Monaco": "AS Monaco",
+    "Monaco": "AS Monaco", "Marseille": "Marseille", "Lyon": "Lyon", "Lille": "LOSC Lille",
+    "Brest": "Stade Brestois", "Benfica": "Benfica", "Porto": "FC Porto", "FC Porto": "FC Porto", "Sporting CP": "Sporting CP",
+    "Braga": "SC Braga", "Ajax Amsterdam": "Ajax", "Ajax": "Ajax", "PSV Eindhoven": "PSV", "Feyenoord Rotterdam": "Feyenoord",
+    "Feyenoord": "Feyenoord", "Club Brugge": "Club Brugge", "Union St.-Gilloise": "Union SG",
+    "Galatasaray": "Galatasaray", "Fenerbahce": "Fenerbahçe", "Besiktas": "Beşiktaş", "Olympiacos": "Olympiakos",
+    "Shakhtar Donetsk": "Shakhtar Donetsk", "Red Bull Salzburg": "Red Bull Salzburg", "Sturm Graz": "Sturm Graz",
+    "Young Boys": "Young Boys", "Slavia Prague": "Slavia Praha", "Sparta Prague": "Sparta Praha",
+    "Dinamo Zagreb": "Dinamo Zagreb", "Red Star Belgrade": "Crvena zvezda", "Crvena Zvezda": "Crvena zvezda",
+    "FC Copenhagen": "FC København", "Bodo/Glimt": "Bodø/Glimt", "Qarabag": "Qarabağ", "Kairat Almaty": "Kairat",
+    "Sabah FK": "Sabah", "Celtic": "Celtic", "Rangers": "Rangers", "Manchester City": "Manchester City",
+    "Manchester United": "Manchester United", "Liverpool": "Liverpool", "Arsenal": "Arsenal", "Chelsea": "Chelsea",
+    "Tottenham Hotspur": "Tottenham Hotspur", "Aston Villa": "Aston Villa", "Newcastle United": "Newcastle United",
+}
+
+
+def trikot_key(name):
+    """A club's name without accents, case or spaces at its ends: ESPN writes Atletico and Atlético on different lists."""
+    import unicodedata
+    s = unicodedata.normalize("NFKD", str(name or ""))
+    return "".join(ch for ch in s if not unicodedata.combining(ch)).strip().lower()
+
+
+NATIVE_BY_KEY = {trikot_key(k): v for k, v in NATIVE.items()}
+
+
+def trikot_clean(x):
+    """A name as one plain line: runs of spaces, newlines, tabs and other control characters become one space."""
+    return re.sub(r"[\s\x00-\x1f\x7f-\x9f]+", " ", str(x)).strip()
+
+
+def trikot_row(e):
+    """A schedule event (either list) as a match of the field, or None."""
+    if not isinstance(e, dict) or not e.get("id") or not when(e.get("date")):
+        return None
+    c = (e.get("competitions") or [None])[0]
+    c = c if isinstance(c, dict) else {}
+    me, them = sides(c)
+    if not me or not them:
+        return None
+    team = them.get("team") or {}
+    opp = trikot_clean(team.get("displayName") or team.get("name") or "")   # one line, never a command line of the runner's log
+    st_type = (c.get("status") or {}).get("type") or {}
+    name, state = str(st_type.get("name") or ""), str(st_type.get("state") or "")
+    st = "off" if OFF.search(name) else "post" if st_type.get("completed") is True else state if state in ("pre", "in") else "pre"
+    row = {"id": str(e["id"]), "slug": trikot_clean((e.get("league") or {}).get("slug") or ""), "at": str(c.get("date") or e["date"]),
+           "opp": opp, "name": NATIVE_BY_KEY.get(trikot_key(opp), opp),
+           "tbd": c.get("timeValid", e.get("timeValid")) is False, "st": st}
+    if st == "post":
+        a, b = score_of(me), score_of(them)
+        if a is None or b is None:
+            row["st"] = "in"   # over, but no score yet: as if still on (no stamp), read again at the next deploy
+            return row
+        # the shoot-out's scores: on the side, as the scoreboard has them, or inside its score, as the schedule lists
+        # have them (2026-07-31, Birmingham 2:2, 3–2 on penalties)
+        so = lambda x: x.get("shootoutScore", (x.get("score") or {}).get("shootoutScore") if isinstance(x.get("score"), dict) else None)
+        pa, pb = score_of({"score": so(me)}), score_of({"score": so(them)})
+        pens = [pa, pb] if a == b and pa is not None and pb is not None and pa != pb else None   # the match itself level; a tie lost on penalties after a win on the day is no penalty stamp
+        won = a > b if a != b else pens[0] > pens[1] if pens else "PEN" in name and flag(me, them, "winner") is True
+        row.update({"a": a, "b": b, "pens": pens, "won": bool(won)})
+    return row
+
+
+def trikot(prev, now):
+    """(the field after this run, a line for the log). prev: the field as the previous file had it."""
+    old = prev if isinstance(prev, dict) and isinstance(prev.get("matches"), list) else {"read": "", "matches": []}
+    ESPN_UNTIL[0] = time.monotonic() + TRIKOT_BUDGET
+    try:
+        lists = [get_json("%s/all/teams/%s/schedule%s" % (ESPN, BAR, q)) for q in ("?fixture=true", "")]
+    except Exception as e:  # noqa: BLE001 — the last copy stands; the next deploy reads them again
+        return old, "球衣：賽程讀不到（%s），用上一份" % type(e).__name__
+    try:
+        if not any(isinstance(d, dict) and d.get("events") for d in lists):
+            return old, "球衣：兩份清單都是空的，用上一份"
+        rows, skipped, readable = {}, [], 0
+        for d in lists:   # the fixtures first, so that a match on both lists is the results' copy
+            evs = d.get("events") if isinstance(d, dict) else None
+            if evs is not None and not isinstance(evs, list):
+                raise TypeError("events")
+            for e in evs or []:
+                try:   # one odd match is left out, the others are read as ever
+                    if not isinstance(e, dict):
+                        raise TypeError("event")
+                    r = trikot_row(e)
+                    near = bool(r) and -TRIKOT_BACK <= when(r["at"]) - now <= AHEAD   # (a date that cannot be compared raises: skipped)
+                    readable += bool(r)   # read through, near now or not
+                    if near:
+                        rows[r["id"]] = r
+                except Exception as x:  # noqa: BLE001
+                    skipped.append(type(x).__name__)
+        if skipped and not readable:
+            return old, "球衣：跳過 %d 場（%s），一場都讀不出，用上一份" % (len(skipped), "、".join(sorted(set(skipped))))
+        matches = sorted(rows.values(), key=lambda r: r["at"])
+        line = "球衣：%d 場（%s）" % (len(matches), "、".join(
+            "%s %s%s" % (when(r["at"]).astimezone(TW).strftime("%m-%d %H:%M"), r["name"],
+                         " %d:%d%s" % (r["a"], r["b"], " 贏" if r["won"] else "") if r["st"] == "post" else "" if r["st"] == "pre" else " " + r["st"])
+            for r in matches) or "沒有")
+        if skipped:
+            line += "\n球衣：跳過一場（%s）" % "、".join(sorted(set(skipped))) if len(skipped) == 1 else "\n球衣：跳過 %d 場（%s）" % (len(skipped), "、".join(sorted(set(skipped))))
+    except Exception as e:  # noqa: BLE001 — a shape ESPN has not had before: the last copy stands
+        return old, "球衣：清單的樣子不對（%s），用上一份" % type(e).__name__
+    return {"read": stamp(now), "matches": matches}, line
+
+
+def with_trikot(run):
+    """main(), then the "trikot" field added to the file it wrote — only when it wrote one (os.replace: a new file).
+    Nothing here stops a deploy: a failure leaves main()'s file as it is."""
+    def seen():
+        try:
+            s = os.stat(OUT)
+            return s.st_ino, s.st_mtime_ns
+        except OSError:
+            return None
+    before, (prev, _) = seen(), load_prev()
+    rc = run()
+    try:
+        if seen() is None or seen() == before:
+            print("球衣：號外這次沒寫檔，不加")
+            return rc
+        with open(OUT, encoding="utf-8") as f:
+            data = json.load(f)
+        data["trikot"], line = trikot(field(prev, "trikot", dict), utcnow())
+        print(line)
+        tmp = OUT + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+        os.replace(tmp, OUT)
+    except Exception as e:  # noqa: BLE001
+        print("::warning::球衣：沒加上（%s: %s）" % (type(e).__name__, str(e)[:200]))
+    return rc
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(with_trikot(main))

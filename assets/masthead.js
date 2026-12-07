@@ -10,7 +10,8 @@
 //   紙放一天    the paper warms from 07:30 to 22:00 and its two top corners crease; the next morning's paper is new
 //   金光守節    the title's gold sweep is dark and slow in Holy Week, and brighter on Easter morning
 //   真的月亮    the evening moon beside the crest is tonight's phase
-import { twNow, esc } from "./util.js";
+//   比賽日球衣  a Barça match: the two checker bands turn garnet and blue, a postmark left of the crest (trikotOf)
+import { twNow, esc, roman } from "./util.js";
 import { churchDay, holyWeek, easter } from "./feasts.js";
 import { keptWeather } from "./wetter.js";
 
@@ -218,4 +219,82 @@ export function creaseHtml(date) {
     const seg = (o) => `M${(p[0] + nx * o).toFixed(2)} ${(p[1] + ny * o).toFixed(2)}L${(q[0] + nx * o).toFixed(2)} ${(q[1] + ny * o).toFixed(2)}`;
     return `<svg class="crease ${mx > 0 ? "l" : "r"}" viewBox="0 0 13 13" aria-hidden="true"><path class="hi" d="${seg(-0.25)}"/><path class="sh" d="${seg(0.25)}"/></svg>`;
   }).join("");
+}
+
+// ——— 比賽日球衣 (the owner picked 甲, 2026-12-07; scripts/extra.py trikot, content/extra.json "trikot") ———
+// On a Barça match day the masthead's two checker bands turn to blue and garnet upright stripes on the same 8 pt
+// (style.css .masthead.tk), and a round postmark in ink stands left of the crest: the club's own name round the top
+// (extra.py NATIVE), the kick-off in Taiwan time on the bridge, the match's Taiwan date round the bottom (9 · XII · 26).
+// No crest of anyone's. Won, a square score stamp is struck over it (ENDSTAND 3:1, Barça's goals first; won on penalties,
+// i. E. 4:3 under the score); lost or level, none, the postmark alone. Every competition and the friendlies.
+// Worn by the clock (Taiwan time), for a match on Taiwan date D: from the issue at publish time on D — or, a match that
+// kicks off before the issue (the night's), from 18:00 the evening before (the owner's choice) — to the issue at
+// publish time on D + 1. A 04:00 match is so worn from 18:00, through the night and its morning's paper, score and all,
+// the whole day, two issues; a 21:00 one from that morning's paper to the next. A match put off ("off"), or with no kick-off
+// time yet on ESPN ("tbd"), is not worn; moved, it is worn by its new date (the file has it at the next deploy).
+// Like the rest of this file it is decided as the masthead is drawn, in its markup (the stripes in place of the checker
+// bands' own pattern, the postmark placed absolutely), so it changes no height. A page left open changes it only by
+// being drawn again: app.js frontKey carries trikotOf's key, so refreshFront draws the front page afresh on the minute
+// it changes — at 18:00, at the score's coming (a won match only: lost, nothing changes), at the issue — as at 07:30.
+const TK_EVE = 18 * 60, TK_H = 3600e3;
+// One match's span [from, to) in ms, its kick-off's Taiwan clock and day, or null for one not worn.
+function trikotSpan(m, pub) {
+  const k = m && typeof m.at === "string" && typeof m.id === "string" ? Date.parse(m.at) : NaN;
+  if (!Number.isFinite(k) || m.tbd === true || m.st === "off") return null;
+  const t = new Date(k + 8 * TK_H), km = t.getUTCHours() * 60 + t.getUTCMinutes();
+  const d0 = Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()) - 8 * TK_H; // 00:00 of D, Taiwan time
+  return { from: km < pub ? d0 - (24 * 60 - TK_EVE) * 60e3 : d0 + pub * 60e3, to: d0 + 24 * TK_H + pub * 60e3, t, km };
+}
+// The match the masthead wears at `ms` (the latest begun of those whose span holds it), or null: { id, name (in
+// capitals), kick ("04:00"), day ("9 · XII · 26"), won ({a, b, pens} or null), key (what app.js frontKey compares) }.
+// pub: the issue's minute of the day (config.json publish_time).
+export function trikotOf(extra, ms = Date.now(), pub = 7 * 60 + 30) {
+  const list = Array.isArray(extra?.trikot?.matches) ? extra.trikot.matches : [];
+  let best = null;
+  for (const m of list) {
+    const s = trikotSpan(m, pub), name = String(m?.name || m?.opp || "").trim();
+    if (s && name && s.from <= ms && ms < s.to && (!best || s.from > best.s.from)) best = { m, s, name };
+  }
+  if (!best) return null;
+  const { m, s, name } = best, int = (x) => Number.isInteger(x) && x >= 0;
+  const won = m.st === "post" && m.won === true && int(m.a) && int(m.b)
+    ? { a: m.a, b: m.b, pens: Array.isArray(m.pens) && m.pens.length === 2 && m.pens.every(int) ? m.pens : null } : null;
+  const two = (n) => String(n).padStart(2, "0");
+  return { id: m.id, name: name.toUpperCase(), kick: `${two(Math.floor(s.km / 60))}:${two(s.km % 60)}`,
+    day: `${s.t.getUTCDate()} · ${roman(s.t.getUTCMonth() + 1)} · ${two(s.t.getUTCFullYear() % 100)}`, won,
+    key: `${m.id}${won ? `:${won.a}:${won.b}` : ""}` };
+}
+// The name round the top of the postmark keeps to the arc above the bridge (its baseline 20.5 units from the centre, the
+// bridge's top line 6.5 under it: about 48 of the stamp's 60 units, tracking included, clear of the line). Set at 7 units
+// for a short name (OSASUNA), REAL MADRID at 6.2, a longer one smaller and its tracking taken in, never under 4.3. Widths
+// of Cormorant Garamond 600 capitals in em (WebKit, 2026-12-07; a letter not here 0.66), so it is settled as the
+// postmark is drawn, whichever font is in yet; the stamp's box is fixed either way.
+const TK_EM = Object.fromEntries([..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((c, i) => [c, [71, 58, 68, 70, 55, 52, 72, 76, 34, 33, 65, 54, 85, 73, 77, 55, 77, 69, 51, 64, 70, 66, 92, 65, 62, 60][i] / 100])
+  .concat([["Ø", 0.78], ["Ğ", 0.78], ["Ş", 0.56], [" ", 0.23], ["-", 0.32], [".", 0.2], ["·", 0.2], ["/", 0.35], ["'", 0.15]]));
+const tkWidth = (s, ls) => [...s].reduce((w, c) => w + (TK_EM[c] ?? TK_EM[c.normalize("NFD")[0]] ?? 0.66) + ls, -ls);
+function arcFit(name) {
+  for (const [ls, least] of [[0.14, 6.2], [0.1, 5.6], [0.06, 5], [0.03, -Infinity]]) {
+    const size = Math.min(7, 48 / tkWidth(name, ls));
+    if (size >= least) return { size: Math.max(4.3, size).toFixed(2), ls };
+  }
+}
+// A name too long for the arc even at 4.3 (50 units: PARIS SAINT-GERMAIN, 49.1, clears the line by 0.6) loses words from the front, and a particle
+// left leading with them (OLYMPIQUE DE MARSEILLE → MARSEILLE), down to its last word.
+function arcName(name) {
+  let w = name.split(" ");
+  while (w.length > 1 && 4.3 * tkWidth(w.join(" "), 0.03) > 50) { w = w.slice(1); while (w.length > 1 && /^(DE|DEL|DA|DO|DI|LA|LE|EL|VON|VAN|DER|OF)$/.test(w[0])) w = w.slice(1); }
+  return w.join(" ");
+}
+// The score stamp: ENDSTAND over the score; won on penalties, the shoot-out on a third line under the match's score
+// (ENDSTAND 1:1 i. E. 4:2, im Elfmeterschießen), so that stamp is one small line (about 7 px) taller.
+export function trikotHtml(tk) {
+  const name = arcName(tk.name), fit = arcFit(name), w = tk.won;
+  const ft = w ? `<i class="tk-ft" aria-hidden="true"><small>Endstand</small><b>${w.a}:${w.b}</b>${w.pens ? `<small class="pk">i. E. ${w.pens[0]}:${w.pens[1]}</small>` : ""}</i>` : "";
+  return `<span class="tk-mark${w ? " won" : ""}" aria-hidden="true"><svg class="tk-pm" viewBox="0 0 60 60">
+    <defs><path id="tkTop" d="M9.5 30 A20.5 20.5 0 0 1 50.5 30"/><path id="tkBot" d="M8.5 30 A21.5 21.5 0 0 0 51.5 30"/></defs>
+    <circle cx="30" cy="30" r="27" class="r1"/><circle cx="30" cy="30" r="25.6" class="r2"/>
+    <text class="arc" style="font-size:${fit.size}px;letter-spacing:${fit.ls}em"><textPath href="#tkTop" startOffset="50%" text-anchor="middle">${esc(name)}</textPath></text>
+    <line x1="6" y1="23.5" x2="54" y2="23.5"/><line x1="6" y1="36.5" x2="54" y2="36.5"/>
+    <text x="30" y="33.6" class="mid" text-anchor="middle">${esc(tk.kick)}</text>
+    <text class="arc s"><textPath href="#tkBot" startOffset="50%" text-anchor="middle">${esc(tk.day)}</textPath></text></svg>${ft}</span>`;
 }

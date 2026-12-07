@@ -17,7 +17,7 @@ import { outdoorFront, closeOutdoor } from "./outdoor-card.js";
 import { rainBag, dropBag } from "./rainbag.js";
 import { stampHtml, milestoneOf, keepsakeOf } from "./stamps.js";
 import { feastOf, churchSeason } from "./feasts.js";
-import { redDay, weekendDay, dayPart, topFit, carryOf, carried, goldOf, moonPhase, moonSvg, windowSun, lightWindow, creaseHtml, paperAge, tintPaper, paperTone } from "./masthead.js";
+import { redDay, weekendDay, dayPart, topFit, carryOf, carried, goldOf, moonPhase, moonSvg, windowSun, lightWindow, creaseHtml, paperAge, tintPaper, paperTone, trikotOf, trikotHtml } from "./masthead.js";
 import { adventHtml, wireAdvent } from "./advent.js";
 import { yuelingHtml } from "./yueling.js";
 import { napCat } from "./cat.js"; // 報上的貓
@@ -716,7 +716,8 @@ function masthead(issue, fresh = false, front = false, ferien = "") {
   const ms = milestoneOf(issue?.no);
   const now = twNow(), gold = goldOf(date, now), sun = front ? windowSun(now) : null;
   const day = fmtDate(date, "de").split(",")[0] + (front && todays(issue) ? dayPart(now.minutes) : "");
-  return `<header class="masthead${fresh ? " fresh" : ""}${erst ? " erst" : ""}${ms ? " ms" : ""}${gold ? ` ${gold}` : ""}">${sun ? `<i class="sunwin" data-el="${sun.el.toFixed(1)}" aria-hidden="true"></i>` : ""}${front && !erst ? creaseHtml(date) : ""}<div class="wrap">
+  const tk = front && !erst ? trikotOf(S.extra, now.ms, publishMin()) : null; // 比賽日球衣 (masthead.js): the front page only, by the clock
+  return `<header class="masthead${fresh ? " fresh" : ""}${erst ? " erst" : ""}${ms ? " ms" : ""}${gold ? ` ${gold}` : ""}${tk ? " tk" : ""}">${sun ? `<i class="sunwin" data-el="${sun.el.toFixed(1)}" aria-hidden="true"></i>` : ""}${front && !erst ? creaseHtml(date) : ""}<div class="wrap">
     ${fresh ? `<i class="roller" aria-hidden="true"></i>` : ""}
     ${erst ? `<i class="esun" aria-hidden="true"></i><div class="erst-band">${LAUREL}<span>創刊號</span>${LAUREL.replace('class="laurel"', 'class="laurel r"')}<i>Erstausgabe · Nummer 1 · MMXXVI</i></div><i class="ecorn tl"></i><i class="ecorn tr"></i><i class="ecorn bl"></i><i class="ecorn br"></i>`
       : ms ? `<div class="wkend ms-band"><span>Jubiläumsausgabe</span></div>`
@@ -724,7 +725,7 @@ function masthead(issue, fresh = false, front = false, ferien = "") {
     <div class="topline"><span>${topFit("Wien · Taipei")}</span><span>${issue ? esc(issueNr(issue.no)) : ""}</span><span>${topFit(day)}</span></div>
     ${fresh ? `<i class="stamp-date" aria-hidden="true"><b>Druckfrisch</b><span>No. ${esc(issue.no)}</span><span>${d}. ${roman(m)}. ${y}</span><i class="echo"></i></i>` : ""}
     <div class="checker" aria-hidden="true"></div>
-    <div class="crest">${carried(EMBLEM, carryOf(date))}${front && nightHours() ? moonSvg(moonPhase(now.ms)) : ""}<i class="burst" aria-hidden="true"></i><i class="wave" aria-hidden="true"></i><i class="wave w2" aria-hidden="true"></i></div>
+    <div class="crest">${carried(EMBLEM, carryOf(date))}${front && nightHours() ? moonSvg(moonPhase(now.ms)) : ""}${tk ? trikotHtml(tk) : ""}<i class="burst" aria-hidden="true"></i><i class="wave" aria-hidden="true"></i><i class="wave w2" aria-hidden="true"></i></div>
     <h1>${esc(S.cfg.title)}</h1>
     <div class="latin">${esc(S.cfg.subtitle)}</div>${ms ? `<div class="ms-big" aria-hidden="true">${LAUREL}<b>${ms.no}</b>${LAUREL.replace('class="laurel"', 'class="laurel r"')}</div>` : ""}
     <div class="dateline${redDay(date) ? " rot" : ""}${ferien ? " has-fe" : ""}">${esc(fmtDate(date))}${issue ? `・${ms ? `<b class="ms-no">${esc(issueNo(issue.no))}</b>` : esc(issueNo(issue.no))}` : ""}・${esc(S.cfg.publish_time)} 出刊</div>${ferien ? `<div class="ferien">${esc(ferien)}</div>` : ""}
@@ -1094,7 +1095,8 @@ const nightHours = () => {
   if (q === "1" || q === "0") return q === "1";
   const m = twNow().minutes; return m >= 21 * 60 || m < 5 * 60;
 };
-const frontKey = (issue) => JSON.stringify([twNow().date, Boolean(issue) && issueOpen(issue.date), issue || null, nightHours()]);
+// 比賽日球衣 (masthead.js trikotOf) too: put on at 18:00 or the issue, the score struck, taken off at the issue — drawn afresh, as at 07:30.
+const frontKey = (issue) => JSON.stringify([twNow().date, Boolean(issue) && issueOpen(issue.date), issue || null, nightHours(), trikotOf(S.extra, Date.now(), publishMin())?.key || ""]);
 const frontState = () => [frontKey(publishedIssues()[0]), frontStatus()];
 // The masthead drawn at 11:59 holds until noon only. On the minute tick (refreshFront) what goes by the hour is put right
 // in place, none of it moving anything: the time word after the day (at 12:00 and 18:00), the window light (it only ever

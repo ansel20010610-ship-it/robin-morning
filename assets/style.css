@@ -255,6 +255,29 @@ button { font: inherit; color: inherit; }
 .masthead .ear-at { position: relative; height: 0; z-index: 3; }
 .masthead .ear { position: absolute; left: 0; top: -13px; height: 18px; box-sizing: border-box; display: flex; align-items: center; justify-content: center;
   width: max-content; white-space: nowrap; background: var(--paper); font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: .16em; text-indent: .16em; line-height: 1; color: var(--gold-ink); }
+/* 比賽日球衣 (masthead.js trikotOf; the owner picked 甲, 2026-12-07): the two checker bands as blue and garnet upright
+   stripes, 4 pt each, side by side, drawn 6 pt high in the band's 8; a round postmark in ink left of the crest (the evening
+   moon is on its right, the Druckfrisch stamp at the top right), and, won, the score stamp struck over it. Nothing here
+   changes the masthead's height: the stripes are the bands' own background, the postmark is placed absolutely. The blue
+   is darker than the garnet (L 25 / 40), so the two part by lightness too, not by hue alone; at night both are lifted. */
+:root { --tk-blau: #1E3A75; --tk-grana: #AD2E52; --tk-ink: #4A433A; --tk-win: #9E2A4B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tk-blau: #7596D8; --tk-grana: #A9425F; --tk-ink: #CDC2AF; --tk-win: #D9718D; } }
+:root[data-theme="dark"] { --tk-blau: #7596D8; --tk-grana: #A9425F; --tk-ink: #CDC2AF; --tk-win: #D9718D; }
+.masthead.tk .checker { background: linear-gradient(90deg, var(--tk-blau) 0 4px, var(--tk-grana) 4px 8px) 0 1px / 8px 6px repeat-x; }
+.crest .tk-mark { position: absolute; right: calc(100% + 16px); top: -1px; width: 50px; height: 50px; z-index: 2; transform: rotate(-8deg); pointer-events: none; }
+.crest .tk-pm { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; opacity: .82; }
+.crest .tk-mark.won .tk-pm { opacity: .7; }
+.tk-pm :is(circle, line) { fill: none; stroke: var(--tk-ink); }
+.tk-pm .r1 { stroke-width: 1.4; } .tk-pm .r2 { stroke-width: .5; } .tk-pm line { stroke-width: .7; }
+.tk-pm text { fill: var(--tk-ink); font-family: var(--latin); font-weight: 600; font-variant-numeric: lining-nums; }
+.tk-pm .arc { font-size: 7px; letter-spacing: .14em; } /* the name's size and tracking are set on it (masthead.js arcFit) */
+.tk-pm .arc.s { font-size: 6px; letter-spacing: .1em; }
+.tk-pm .mid { font-size: 10.5px; letter-spacing: .06em; }
+.crest .tk-ft { position: absolute; left: 34%; top: 60%; transform: translateX(-50%) rotate(14deg); display: flex; flex-direction: column; align-items: center; font-style: normal;
+  padding: 1.5px 4px; border: 2.5px double currentColor; background: color-mix(in srgb, var(--paper) 70%, transparent); color: var(--tk-win); line-height: 1; white-space: nowrap; z-index: 2; }
+.crest .tk-ft small { font-family: var(--latin); font-weight: 600; font-size: 5.5px; letter-spacing: .2em; padding-left: .2em; text-transform: uppercase; margin-bottom: 1px; }
+.crest .tk-ft small.pk { text-transform: none; letter-spacing: .1em; padding-left: .1em; margin: 1px 0 0; } /* i. E. 4:3, as written, under the score */
+.crest .tk-ft b { font-family: var(--latin); font-weight: 600; font-variant-numeric: lining-nums; font-size: 14.5px; letter-spacing: .04em; }
 /* 今日氣象 (app.js weatherBox/fillWeather, assets/wetter.js): the forecast on the front page, in the row 接著上次 used to
    hold above 正刊 — its label set like that row's, then a hairline glyph, the range, the condition, the rain and the
    sunrise, and under them the morning, noon and evening readings, the figures in Cormorant. Hidden until the forecast
