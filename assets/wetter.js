@@ -64,7 +64,9 @@ const GLYPH = {
 const GLYPH_OF = { 晴: "sun", 大致晴: "sunCloud", 多雲時晴: "sunCloud", 多雲: "cloud", 有霧: "fog", 毛毛雨: "rain", 有雨: "rain", 陣雨: "rain", 下雪: "snow", 雷雨: "storm" };
 
 // The day's figures, for the two lines below and for the 出門前 card (outdoor-card.js): the glyph, the range, the
-// condition — the daily code's word, or 「早轉午」 when the 08:00 and 14:00 hourly codes give different words — the
+// condition — the daily code's word, or 「早轉午」 when the 08:00 and 14:00 hourly codes give different words; the glyph
+// is the condition's, so on a 「早轉午」 day it is the afternoon's, not the daily code's (a night's fog drew 霧 over
+// 晴轉多雲時晴: the owner picked 甲 from three samples, 2026-12-07) — the
 // chance of rain (NaN when not a number), the sunrise ("" when none) and the 08, 14 and 20 o'clock readings ([] unless
 // all three are numbers). `date` ("YYYY-MM-DD") picks the day out of the answer's three — the first, today, when none
 // is given — and its readings are that day's own hours. null when the answer has no such day (a copy kept while it was
@@ -83,11 +85,11 @@ export function weatherFacts(d, date) {
     if (Number.isNaN(lo) || Number.isNaN(hi)) return null;
     const codes = Array.isArray(h.weather_code) ? h.weather_code : [];
     const word = wmoWord(day.weather_code?.[k]), w1 = codes[am] == null ? word : wmoWord(codes[am]), w2 = codes[pm] == null ? word : wmoWord(codes[pm]);
-    const cond = w1 !== w2 ? `${w1}轉${w2}` : word;
+    const cond = w1 !== w2 ? `${w1}轉${w2}` : word, gw = w1 !== w2 ? w2 : word;
     const rain = num(day.precipitation_probability_max?.[k]);
     const rise = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(day.sunrise?.[k] || "") ? day.sunrise[k].slice(11, 16) : "";
     const temps = Array.isArray(h.temperature_2m) ? [am, pm, eve].map((i) => num(h.temperature_2m[i])) : [];
-    return { glyph: GLYPH[GLYPH_OF[word]] || GLYPH.cloud, lo, hi, cond, rain, rise, temps: temps.length === 3 && !temps.some(Number.isNaN) ? temps : [] };
+    return { glyph: GLYPH[GLYPH_OF[gw]] || GLYPH.cloud, lo, hi, cond, rain, rise, temps: temps.length === 3 && !temps.some(Number.isNaN) ? temps : [] };
   } catch { return null; }
 }
 
