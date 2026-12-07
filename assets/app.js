@@ -20,6 +20,7 @@ import { feastOf, churchSeason } from "./feasts.js";
 import { redDay, weekendDay, dayPart, topFit, carryOf, carried, goldOf, moonPhase, moonSvg, windowSun, lightWindow, creaseHtml, paperAge, tintPaper, paperTone } from "./masthead.js";
 import { adventHtml, wireAdvent } from "./advent.js";
 import { yuelingHtml } from "./yueling.js";
+import { napCat } from "./cat.js"; // 報上的貓
 import { worldState, drawGlobe } from "./world.js";
 import { renderNest, renderNestSettings, renderNestAlbum, feedNest, syncNest, nestUnseen, nestSeen, liveBird, scrollFlyer, nest, setLookup, nestState, feedNotice } from "./nest.js";
 import { codaHtml, codaVoices, playCoda } from "./jupiter.js";
@@ -1226,6 +1227,7 @@ function viewFront(dateParam) {
   const wx = fillWeather(); // also on every redraw of the front page (refreshFront at 07:30, a visibility replay), which redraws the box
   if (evening) letterForm(main.querySelector(".night-letter-slot"), true);
   fitEar(main);
+  if (!dateParam && !isPreview()) napCat(main, issue.date); // 報上的貓 (cat.js): now and then asleep on one card, drawn with the page
   if (fresh) pressRun(main.querySelector(".masthead")); else mastheadShow(main.querySelector(".masthead"));
   // 雨天套袋 (rainbag.js): today's paper, on a rainy morning, comes in a plastic bag once a day; asked here on each draw
   // with the forecast fillWeather is already fetching (rainbag.js keeps its own mark, not `fresh`), and before the 出門前

@@ -3983,3 +3983,50 @@ html.room-in, html.room-in body { overflow-x: clip; } /* both: with the root's o
 .op-li .op-eco { margin-left: auto; flex: none; font: italic 13px/1 var(--latin); color: var(--ink-2); }
 .op-li .op-lt { display: block; margin-top: 5px; font: 14px/1.65 "Noto Serif TC", serif; color: var(--ink-2); }
 .op-li.later { opacity: .55; }
+
+/* 報上的貓 (cat.js): a zero-height box right after the card the cat lies on, so it takes no room and moves nothing; the cat
+   on the card's bottom rule at its right-hand end, over the card and outside its link. The clip reaches the screen's right
+   edge (the gutter), so the cat walks off without widening the page. Only the cat's body takes a touch. Drawn in the
+   theme's paper and ink (甲, copperplate): light lines on the dark paper at night. */
+.cat-at { position: relative; height: 0; z-index: 1; pointer-events: none; -webkit-tap-highlight-color: transparent; }
+.cat-at .cat-clip { position: absolute; right: calc(-1 * var(--gutter)); bottom: 0; width: 240px; height: 96px; overflow: hidden; pointer-events: none; }
+.cat-at .cat { --cat-fill: var(--paper); position: absolute; bottom: 1px; right: calc(var(--gutter) + var(--cat-r, 2px)); line-height: 0; pointer-events: none; }
+.cat-at .cat.pose-stretch { --cat-r: -8px; }
+.cat-at .cat.pose-walk { --cat-r: -4px; }
+.serial-card + .cat-at .cat { --cat-fill: var(--paper-2); } /* the serial's framed card is a shade darker */
+.cat-at svg { display: block; overflow: visible; pointer-events: none; transform-origin: 50% 100%; }
+.cat-at .c-fill { fill: var(--cat-fill); pointer-events: visiblePainted; cursor: pointer; }
+.cat-at .c-hatch { fill: none; stroke: var(--ink); stroke-linecap: round; }
+.cat-at .c-line { fill: none; stroke: var(--ink); stroke-width: .85; stroke-linejoin: round; }
+.cat-at .c-inner { fill: none; stroke: var(--ink); stroke-width: .6; stroke-linecap: round; }
+.cat-at .c-eye { fill: none; stroke: var(--ink); stroke-width: .9; stroke-linecap: round; }
+.cat-at .c-nose { fill: var(--ink); }
+.cat-at .c-mouth { fill: none; stroke: var(--ink); stroke-width: .45; stroke-linecap: round; }
+.cat-at .c-wh { fill: none; stroke: var(--ink-2); stroke-width: .35; stroke-linecap: round; }
+.cat-at .c-iris { fill: var(--cat-fill); stroke: var(--ink); stroke-width: .6; }
+.cat-at .c-slit { fill: var(--ink); }
+.cat-at .c-hi { fill: var(--cat-fill); }
+/* touched: the stretch comes up over the sleeping cat, then the walk over the stretch and off to the right; under
+   reduced motion the sleeping cat only fades (cat.js) */
+.cat-at .cat.down { animation: cat-down .3s ease-in forwards; }
+.cat-at .cat.up svg { animation: cat-up .5s ease-out both; }
+.cat-at .cat.walking { animation: cat-walk 1.7s cubic-bezier(.45, 0, .7, 1) forwards; }
+.cat-at .cat.walking svg { animation: cat-up .25s ease-out both; }
+@keyframes cat-down { to { opacity: 0; } }
+@keyframes cat-up { from { opacity: 0; transform: translateY(2px) scaleY(.96); } to { opacity: 1; transform: none; } }
+@keyframes cat-walk { 0%, 70% { opacity: 1; } 100% { transform: translateX(150px); opacity: 0; } }
+/* the legs' four steps (cat.js STEP), one at a time: the first stands for the still drawing; walking, each in turn for .15s */
+.cat-at .c-step:not(.s0) { visibility: hidden; }
+.cat-at .cat.walking .c-step { animation: cat-step .6s step-end infinite; }
+.cat-at .cat.walking .c-step.s1 { animation-delay: -.45s; }
+.cat-at .cat.walking .c-step.s2 { animation-delay: -.3s; }
+.cat-at .cat.walking .c-step.s3 { animation-delay: -.15s; }
+@keyframes cat-step { 0% { visibility: visible; } 25%, 100% { visibility: hidden; } }
+/* with its card: hidden while the card waits to rise into place (motion.js reveal), and in after it has (the card's own
+   stagger is at most 490ms); not to be touched while it cannot be seen */
+@media (prefers-reduced-motion: no-preference) {
+  .rv:not(.in) + .cat-at { opacity: 0; visibility: hidden; }
+  .rv.in + .cat-at { transition: opacity .6s .7s ease, visibility 0s .7s; }
+}
+/* 副刊 set three across: a box between the cards would take a cell of the grid */
+@media (min-width: 720px) { .feuilleton > .cat-at { display: none; } }
