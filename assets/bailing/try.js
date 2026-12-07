@@ -30,8 +30,8 @@ const READY = {
 };
 const STYLES = ["kupfer", "oel"]; // 甲、乙
 const KEY = "rm.bailing.try.style";
-const VIEWS = [["sketch", "速寫"], ["engraving", "銅版"], ["plate", "典藏"], ["shiny", "異色"]];
-const SHINY = [["shiny-moon", "#EEF0F4"], ["shiny-gold", "#D9A93C"], ["shiny-blue", "#2F5597"]]; // 月光白→金箔→青花
+export const VIEWS = [["sketch", "速寫"], ["engraving", "銅版"], ["plate", "典藏"], ["shiny", "異色"]];
+export const SHINY = [["shiny-moon", "#EEF0F4"], ["shiny-gold", "#D9A93C"], ["shiny-blue", "#2F5597"]]; // 月光白→金箔→青花
 
 // 版面（舞台座標：寬 402、從頁頂安全區往下算；社長的 iPhone 是 402×874、上 62／下 34）。
 // 可點的東西都在舞台 y 638 以上（＝畫面 CSS y 700，留給播放列與 home 條），避開左下 x 4～48。
@@ -49,14 +49,14 @@ const NEED_H = 748; // 舞台要放得下的高度
 const SHEET = { x: 15, y: 46, w: 372 };
 const AGAIN = { w: 168, h: 30, y: 608 };
 // 蠑螈那一框下緣三樣東西的位置（相對 creature 框：蠟印中心離左邊、身長脾氣離左邊、郵戳左上角離右下角）
-const UNDER = { kupfer: { seal: 38.2, cap: 75, pm: [-66, -51] }, oel: { seal: 16, cap: 52, pm: [-68, -62] } };
+export const UNDER = { kupfer: { seal: 38.2, cap: 75, pm: [-66, -51] }, oel: { seal: 16, cap: 52, pm: [-68, -62] } };
 
 const RM = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // ——— 小工具 ———
 const rnd = (a, b) => a + Math.random() * (b - a);
 const f1 = (v) => Math.round(v * 10) / 10;
-function twToday() { // 台灣時間今天，2026.12.07
+export function twToday() { // 台灣時間今天，2026.12.07
   const d = new Date(Date.now() + 8 * 3600e3);
   const p = (n) => String(n).padStart(2, "0");
   return `${d.getUTCFullYear()}.${p(d.getUTCMonth() + 1)}.${p(d.getUTCDate())}`;
@@ -79,7 +79,7 @@ const polar = (cx, cy, r, a) => [f1(cx + r * Math.cos(a)), f1(cy + r * Math.sin(
 
 // ——— 器物（自己用 SVG 畫；兩種畫法共用同一套） ———
 // 共用的漸層：放在頁面裡一個不佔位的 <svg>，其他行內 SVG 用 url(#bl-…) 指過去。
-function defsSvg() {
+export function defsSvg() {
   const st = (o, c, a = 1) => `<stop offset="${o}" stop-color="${c}"${a < 1 ? ` stop-opacity="${a}"` : ""}/>`;
   return `<svg class="bl-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="bl-brassA" x1="0" y1="0" x2="1" y2="1">${st(0, "#3b2608")}${st(0.14, "#7d571c")}${st(0.27, "#cfa14a")}${st(0.35, "#f8e3a0")}${st(0.42, "#dcb05a")}${st(0.56, "#7a531a")}${st(0.68, "#a87b30")}${st(0.8, "#ecc979")}${st(0.9, "#9a6d26")}${st(1, "#3a2507")}</linearGradient>
@@ -278,7 +278,7 @@ const ringGlowSvg = `<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="1
 // 細金星（四角星＋光芒）
 const starSvg = `<svg viewBox="-30 -30 60 60" aria-hidden="true"><circle r="16" fill="url(#bl-star)"/><path d="M0 -29L3 -3L29 0L3 3L0 29L-3 3L-29 0L-3 -3Z" fill="#f8e2a8"/><path d="M0 -20L1.4 -1.4L20 0L1.4 1.4L0 20L-1.4 1.4L-20 0L-1.4 -1.4Z" fill="#fffaf0"/><path d="M0 -14L1.2 -1.2L14 0L1.2 1.2L0 14L-1.2 1.2L-14 0L-1.2 -1.2Z" fill="#fff" transform="rotate(45)"/></svg>`;
 // 深紅蠟印（120×120）：不規則的蠟緣、厚度、壓下去的凹面、珠邊、水滴裡盤著一隻蠑螈（雨滴印，sp4 families.pluvia.seal.look）
-function sealSvg(id) {
+export function sealSvg(id) {
   const outer = blobPath(60, 60, 53, 34, 3.4, 11), lip = blobPath(60, 61.6, 51.6, 34, 3.2, 11);
   let pearls = ""; for (let i = 0; i < 40; i++) { const [x, y] = polar(60, 60, 33.6, (i / 40) * Math.PI * 2); pearls += `<circle cx="${x}" cy="${y}" r="1.25"/>`; }
   const drop = "M60 33C66 44 77 55 77 68C77 79.4 69.4 87 60 87C50.6 87 43 79.4 43 68C43 55 54 44 60 33Z";
@@ -300,7 +300,7 @@ ${emb(drop, 2.2)}${emb(newt, 3.4)}${emb(legs, 1.6)}<circle cx="61.4" cy="47.4" r
 </svg>`;
 }
 // 郵戳（日期、台中・微雨、首次收錄；照 brief 的格式 2026.12.07・台中・微雨・首次收錄）
-function postmarkSvg(date) {
+export function postmarkSvg(date) {
   return `<svg class="bl-pm-svg" viewBox="0 0 120 120" role="img" aria-label="${date}・台中・微雨・首次收錄"><defs>
 <path id="bl-pmTop" d="M24 62A36 36 0 0 1 96 62"/><path id="bl-pmBot" d="M22 60A38 38 0 0 0 98 60"/></defs>
 <g filter="url(#bl-ink)" fill="#2b2440" stroke="#2b2440">
@@ -336,7 +336,7 @@ const stylePlateSvg = `<svg class="bl-sp-svg" viewBox="0 0 78 34" aria-hidden="t
 <g class="bl-sp-o"><text x="57.5" y="23.4" text-anchor="middle" font-family="'Shippori Mincho B1', 'Noto Serif TC', serif" font-weight="700" font-size="16" fill="#fff3c8" opacity=".5">乙</text><text class="bl-sp-t" x="57.5" y="22.6" text-anchor="middle" font-family="'Shippori Mincho B1', 'Noto Serif TC', serif" font-weight="700" font-size="16">乙</text></g>
 </svg>`;
 // 關閉：圓銅鈕、刻一個 ✕
-const closeSvg = `<svg class="bl-x-svg" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17.6" cy="18.6" r="15" fill="#120804" opacity=".5"/><circle cx="17" cy="17" r="15" fill="url(#bl-brassA)"/><circle cx="17" cy="17" r="15" fill="none" stroke="url(#bl-bevel)" stroke-width="1.1"/><circle cx="17" cy="17" r="11.2" fill="url(#bl-brassD)" opacity=".55"/><circle cx="17" cy="17" r="11.2" fill="none" stroke="#fff3c8" stroke-opacity=".4" stroke-width=".5"/>
+export const closeSvg = `<svg class="bl-x-svg" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17.6" cy="18.6" r="15" fill="#120804" opacity=".5"/><circle cx="17" cy="17" r="15" fill="url(#bl-brassA)"/><circle cx="17" cy="17" r="15" fill="none" stroke="url(#bl-bevel)" stroke-width="1.1"/><circle cx="17" cy="17" r="11.2" fill="url(#bl-brassD)" opacity=".55"/><circle cx="17" cy="17" r="11.2" fill="none" stroke="#fff3c8" stroke-opacity=".4" stroke-width=".5"/>
 <path d="M12.4 12.4L21.6 21.6M21.6 12.4L12.4 21.6" stroke="#fff3c8" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round" transform="translate(.4 .6)"/><path d="M12.4 12.4L21.6 21.6M21.6 12.4L12.4 21.6" stroke="#2a1704" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 
 // ——— 維也納的流金（brief「維也納的流金感」）：金是錘紋金箔，光從邊緣流過去。流光是預先畫好的一條光帶，
@@ -367,7 +367,7 @@ ${leaf(28, 54.6, -64, 8, 2.8)}${leaf(28.6, 55.4, -112, 7, 2.6)}${leaf(52, 54.6, 
 </svg>`;
 }
 // 蠟印旁的金飾：分離派會館圓頂那種金月桂，兩枝從下方繞上來、底下一個小結（150×150，圓心 75,75 對蠟印中心）
-function laurelSvg() {
+export function laurelSvg() {
   let leaves = "";
   for (const side of [-1, 1]) {
     for (let i = 0; i < 9; i++) {
@@ -382,7 +382,7 @@ function laurelSvg() {
 }
 
 // 書桌：深金褐的木紋（靜態，一張圖）
-const WOOD = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="402" height="874" viewBox="0 0 402 874"><filter id="w" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .09" numOctaves="4" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 .1  0 0 0 0 .05  0 0 0 0 .02  1.6 -.6 0 0 -.18"/></filter><filter id="v" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0025 .012" numOctaves="2" seed="21"/><feColorMatrix type="matrix" values="0 0 0 0 .55  0 0 0 0 .3  0 0 0 0 .12  0 0 0 1.4 -.55"/></filter><filter id="p" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .03" numOctaves="2" seed="3"/><feColorMatrix type="matrix" values="0 0 0 0 .03  0 0 0 0 .01  0 0 0 0 0  0 0 0 1 -.4"/></filter><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".06"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient><rect width="402" height="874" fill="#3b2411"/><rect width="402" height="874" filter="url(#v)"/><rect width="402" height="874" filter="url(#w)"/><rect width="402" height="874" filter="url(#p)"/><g><rect y="0" width="402" height="218" fill="url(#s)"/><rect y="218" width="402" height="218" fill="url(#s)"/><rect y="436" width="402" height="218" fill="url(#s)"/><rect y="654" width="402" height="220" fill="url(#s)"/></g><path d="M0 218.5H402M0 436.5H402M0 654.5H402" stroke="#120802" stroke-width="1.4" opacity=".8"/><path d="M0 220H402M0 438H402M0 656H402" stroke="#c99a5a" stroke-width=".6" opacity=".22"/></svg>`);
+export const WOOD = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="402" height="874" viewBox="0 0 402 874"><filter id="w" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .09" numOctaves="4" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 .1  0 0 0 0 .05  0 0 0 0 .02  1.6 -.6 0 0 -.18"/></filter><filter id="v" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0025 .012" numOctaves="2" seed="21"/><feColorMatrix type="matrix" values="0 0 0 0 .55  0 0 0 0 .3  0 0 0 0 .12  0 0 0 1.4 -.55"/></filter><filter id="p" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .03" numOctaves="2" seed="3"/><feColorMatrix type="matrix" values="0 0 0 0 .03  0 0 0 0 .01  0 0 0 0 0  0 0 0 1 -.4"/></filter><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".06"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient><rect width="402" height="874" fill="#3b2411"/><rect width="402" height="874" filter="url(#v)"/><rect width="402" height="874" filter="url(#w)"/><rect width="402" height="874" filter="url(#p)"/><g><rect y="0" width="402" height="218" fill="url(#s)"/><rect y="218" width="402" height="218" fill="url(#s)"/><rect y="436" width="402" height="218" fill="url(#s)"/><rect y="654" width="402" height="220" fill="url(#s)"/></g><path d="M0 218.5H402M0 436.5H402M0 654.5H402" stroke="#120802" stroke-width="1.4" opacity=".8"/><path d="M0 220H402M0 438H402M0 656H402" stroke="#c99a5a" stroke-width=".6" opacity=".22"/></svg>`);
 
 // ——— 聲音：Web Audio 合成，第一次點擊後才開 ———
 function makeAudio() {
