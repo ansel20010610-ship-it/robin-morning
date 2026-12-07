@@ -5,7 +5,7 @@
   "dek": "他本來以沒時間為由推掉了委託，名字卻先上了報。首演那天，鋼琴獨奏還沒寫完，他得用下巴點一下，叫樂團接回來。",
   "brief": "1924 年 1 月初，報紙先登出蓋希文在寫爵士協奏曲，離首演只剩約五週。他在火車上想好結構，首演時獨奏還沒寫完，靠下巴一點讓樂團接回來。這首《藍色狂想曲》，你大概在伍迪・艾倫的《曼哈頓》開場聽過。",
   "topic_key": "music:gershwin-rhapsody-in-blue",
-  "updated_at": "2026-12-08T00:52:38+08:00",
+  "updated_at": "2026-12-08T00:58:21+08:00",
   "spoiler": null,
   "disclaimer": null,
   "form": "scene",
@@ -28,7 +28,7 @@
   "body": [
     {
       "type": "p",
-      "text": "1924 年 1 月初，紐約 52 街和百老匯路口的 Ambassador 撞球間。**蓋希文**（George Gershwin）正跟朋友 Buddy DeSylva 打球，哥哥伊拉（Ira Gershwin）讀到報上一則消息：《紐約論壇報》有一篇沒署名的短文，說「George Gershwin is at work on a jazz concerto」。意思是，蓋希文正在寫一首爵士協奏曲。"
+      "text": "1924 年 1 月初，紐約 52 街和百老匯路口的 Ambassador 撞球間。**蓋希文**（George Gershwin）正跟朋友 Buddy DeSylva 打球，哥哥伊拉（Ira Gershwin）讀到報上一則消息：《紐約論壇報》有一篇沒署名的短文，說「George Gershwin is at work on a jazz concerto」。意思是，蓋希文正在寫一首爵士協奏曲，也就是後來的《藍色狂想曲》。"
     },
     {
       "type": "p",
@@ -36,7 +36,7 @@
     },
     {
       "type": "p",
-      "text": "報上同一則還寫了音樂會的日子：2 月 12 日。離首演大約五週，他的名字先登出來了。Whiteman 隔天打電話來，說對手 Vincent Lopez 可能要偷這個點子，一點時間都不能浪費。"
+      "text": "報上同一則還寫了音樂會的日子：2 月 12 日。離首演大約五週，他的名字先登出來了。隔天兩人通了電話，Whiteman 說對手 Vincent Lopez 可能要偷這個點子，一點時間都不能浪費。"
     },
     {
       "type": "facts",
@@ -74,11 +74,11 @@
     },
     {
       "type": "p",
-      "text": "整首的結構，是他在去波士頓的火車上想出來的。他後來對傳記作者說：「It was on the train, with its steely rhythms, its rattle-ty bang」。火車的鋼鐵節奏、哐啷哐啷的聲響，他形容成「a sort of musical kaleidoscope of America」，一個美國的音樂萬花筒。開頭單簧管的那段音型，來自他自己的筆記本；中段那個抒情的大旋律，是回紐約後在一場聚會上對著鋼琴即興時想到的。"
+      "text": "整首的結構，是他在去波士頓的火車上想出來的。他後來對傳記作者說：「It was on the train, with its steely rhythms, its rattle-ty bang」。火車的鋼鐵節奏、哐啷哐啷的聲響裡，他在腦中聽見了整首的構造。他形容那個想法是「a sort of musical kaleidoscope of America」，一個美國的音樂萬花筒。開頭單簧管的那段音型，來自他自己的筆記本；中段那個抒情的大旋律，是回紐約後在一場聚會上對著鋼琴即興時想到的。"
     },
     {
       "type": "p",
-      "text": "他交出來的是雙鋼琴的短譜。把它變成樂團聲音的，是 Whiteman 樂團的編曲者 **Ferde Grofé**。這個工作叫配器：旋律、節奏都有了，由他決定哪一段交給哪些樂器。研究手稿的學者說，旋律和節奏全是蓋希文的，但絕大部分鋼琴以外的聲部是 Grofé 選的。Grofé 在 2 月 4 日配完，離首演八天。"
+      "text": "他交出來的是一份給兩台鋼琴彈的譜，共 56 頁。把它變成樂團聲音的，是 Whiteman 樂團的編曲者 **Ferde Grofé**。這個工作叫配器：旋律、節奏都有了，由他決定哪一段交給哪些樂器。研究手稿的學者說，旋律和節奏全是蓋希文的，但絕大部分鋼琴以外的聲部是 Grofé 選的。Grofé 在 2 月 4 日配完，離首演八天。"
     },
     {
       "type": "p",
@@ -271,7 +271,7 @@
       "publisher": "維基百科（Wikipedia）",
       "date": "未註明",
       "url": "https://en.wikipedia.org/wiki/Aeolian_Building_(42nd_Street)",
-      "note": "音樂廳在艾奧利安樓裡、約 1,100 座、1912 年啟用；只讀搜尋摘要；2026-12-08 查閱"
+      "note": "音樂廳在艾奧利安樓裡、約 1,100 座、1912 年啟用；已讀全文；2026-12-08 查閱"
     },
     {
       "title": "Jazz Classics Bernstein",
