@@ -198,7 +198,7 @@ html.bl-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播放
 .bl-try[data-style="oel"] .bl-la { font-size: 13px; }
 .bl-try[data-style="oel"] .bl-fam { font-size: 10.5px; margin-top: 1px; }
 .bl-try[data-style="oel"] .bl-famde { font-size: 12px; }
-.bl-src { font-size: 12px; line-height: 1.62; letter-spacing: .02em; color: var(--bl-ink-b); text-align: justify; overflow: hidden; overflow: clip; }
+.bl-src { font-size: 12px; line-height: 1.62; letter-spacing: .02em; color: var(--bl-ink-b); text-align: justify; overflow: visible; } /* 不切：WebKit 會把行尾的「。」掛到行外 */
 .bl-next { overflow: hidden; overflow: clip; }
 .bl-next-q { transform: translateX(-50%); font-size: 11px; letter-spacing: .3em; padding-left: .3em; color: var(--bl-ink-b); line-height: 1; white-space: nowrap; }
 .bl-try .bl-again { position: absolute; left: 50%; z-index: 1; will-change: transform, opacity; }

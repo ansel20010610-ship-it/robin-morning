@@ -44,9 +44,12 @@ const SLOT_S = { x: 292, y: 604 }; // 銀響環收在托上的位置
 const BELL_SIDE = { x: 344, y: 612 }; // 換上銀環時，鈴退到托的右邊
 const HOVER = { x: 201, y: LENS.y + 96 }; // 拋出去的鈴懸在哪
 const NEED_H = 748; // 舞台要放得下的高度
-// 圖鑑頁：畫師的紙（1200×1800）縮成寬 380 的一張卡，放在頁頂銅牌下面；「再來一次」銅牌釘在卡的下緣
-const SHEET = { x: 11, y: 46, w: 380 };
-const AGAIN = { w: 168, h: 30, y: 610 };
+// 圖鑑頁：畫師的紙（1200×1800）縮成寬 372 的一張卡（底在 y 604），放在頁頂銅牌下面；「再來一次」銅牌整塊放在卡的下面
+// （608～638，仍在舞台 y 640＝畫面 CSS y 702 以上）
+const SHEET = { x: 15, y: 46, w: 372 };
+const AGAIN = { w: 168, h: 30, y: 608 };
+// 蠑螈那一框下緣三樣東西的位置（相對 creature 框：蠟印中心離左邊、身長脾氣離左邊、郵戳左上角離右下角）
+const UNDER = { kupfer: { seal: 38.2, cap: 75, pm: [-66, -51] }, oel: { seal: 16, cap: 52, pm: [-68, -62] } };
 
 const RM = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -546,6 +549,9 @@ export function mountTry() {
   const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); if (!dead) fn(); }, ms); timers.add(id); return id; };
   const wait = (ms) => new Promise((res) => later(res, RM ? Math.min(ms, 120) : ms));
   const raf = (fn) => { const id = requestAnimationFrame((t) => { frames.delete(id); if (!dead) fn(t); }); frames.add(id); return id; };
+  // 動畫跑完：自己把最後一格的值寫進 style 再拿掉動畫。不用 commitStyles()——WebKit（iPhone Safari）上它有時不報錯、
+  // 卻寫回動畫開始前的值（圖鑑頁的身長脾氣、出處那段就這樣停在 opacity 0）。
+  const KF_SKIP = new Set(["offset", "easing", "composite"]);
   function play(el, kf, opt) {
     if (!el || dead) return Promise.resolve();
     const o = typeof opt === "number" ? { duration: opt } : { ...opt };
@@ -554,7 +560,13 @@ export function mountTry() {
     let a;
     try { a = el.animate(kf, o); } catch { return Promise.resolve(); }
     anims.add(a);
-    return a.finished.then(() => { anims.delete(a); if (dead) return; try { a.commitStyles(); } catch { /* not rendered: keep the fill */ return; } a.cancel(); }, () => { anims.delete(a); });
+    const end = Array.isArray(kf) ? kf[kf.length - 1] : null; // 這頁的動畫都用陣列寫
+    return a.finished.then(() => {
+      anims.delete(a); if (dead) return;
+      if (!end) return; // 不是陣列：留著 fill
+      for (const p in end) if (!KF_SKIP.has(p)) el.style[p] = String(end[p]);
+      a.cancel();
+    }, () => { anims.delete(a); });
   }
   const set = (el, tf, op) => { if (tf != null) el.style.transform = tf; if (op != null) el.style.opacity = String(op); };
 
@@ -660,11 +672,16 @@ export function mountTry() {
     const rx = R(pm.text, { x: 190, y: 1250, w: 520, h: 380 }), rn = R(pm.next, { x: 776, y: 1300, w: 240, h: 180 });
     const box = (el, r) => { el.style.left = `${f1(r.x)}px`; el.style.top = `${f1(r.y)}px`; el.style.width = `${f1(r.w)}px`; el.style.height = `${f1(r.h)}px`; };
     sheet.style.left = `${SHEET.x}px`; sheet.style.width = `${SHEET.w}px`; sheet.style.height = `${f1(pvb[1] * ps)}px`;
-    box($(".bl-plate"), rc); box($(".bl-ttl"), rt); box($(".bl-src"), rx); box($(".bl-next"), rn);
+    box($(".bl-plate"), rc); box($(".bl-ttl"), rt); box($(".bl-next"), rn);
     const tabs = $(".bl-tabs"); tabs.style.left = `${f1(rc.x)}px`; tabs.style.width = `${f1(rc.w)}px`; tabs.style.top = `${f1(rc.y + 8)}px`;
-    const cap = $(".bl-cap"); cap.style.left = `${f1(rc.x + 52)}px`; cap.style.top = `${f1(rc.y + rc.h - 40)}px`;
-    const pmk = $(".bl-pm"); pmk.style.left = `${f1(rc.x + rc.w - 68)}px`; pmk.style.top = `${f1(rc.y + rc.h - 62)}px`;
-    const psl = $(".bl-pseal"); psl.style.left = `${f1(rc.x + 16 - 25)}px`; psl.style.top = `${f1(rc.y + rc.h - 16 - 25)}px`;
+    // 甲：蠟印（含月桂，半徑約 31）整塊收在內框線（frame.inner）裡、身長脾氣讓到它右邊、郵戳往下讓開後腳；
+    // 出處那段的下緣停在內框左下角的角花上面（角花約 62 單位見方）。乙照原本。
+    const fi = pick(pm.frame?.inner, 4), U = UNDER[fi ? "kupfer" : "oel"];
+    if (fi) rx.h = Math.min(rx.h, (fi[3] - 62) * ps - rx.y);
+    box($(".bl-src"), rx);
+    const cap = $(".bl-cap"); cap.style.left = `${f1(rc.x + U.cap)}px`; cap.style.top = `${f1(rc.y + rc.h - 40)}px`;
+    const pmk = $(".bl-pm"); pmk.style.left = `${f1(rc.x + rc.w + U.pm[0])}px`; pmk.style.top = `${f1(rc.y + rc.h + U.pm[1])}px`;
+    const psl = $(".bl-pseal"); psl.style.left = `${f1(rc.x + U.seal - 25)}px`; psl.style.top = `${f1(rc.y + rc.h - 16 - 25)}px`;
     const nf = pm.next?.frame, q = $(".bl-next-q");
     q.style.left = `${f1(nf && Number.isFinite(nf.cx) ? nf.cx * ps : rn.x + rn.w / 2)}px`;
     q.style.top = `${f1(nf && Number.isFinite(nf.cy + nf.ry) ? (nf.cy + nf.ry) * ps + 5 : rn.y + rn.h + 6)}px`;
