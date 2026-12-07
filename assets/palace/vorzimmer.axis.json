@@ -25,41 +25,41 @@
  },
  "alpha": true,
  "slots": {
-  "sunrise": "vorzimmer.axis/sunrise.e3f92c7b.webp",
-  "morning": "vorzimmer.axis/morning.ac7c1f46.webp",
-  "noon": "vorzimmer.axis/noon.7df2b137.webp",
-  "afternoon": "vorzimmer.axis/afternoon.c5239bec.webp",
-  "golden": "vorzimmer.axis/golden.3ebba844.webp",
-  "dusk": "vorzimmer.axis/dusk.f0c6aeb3.webp",
-  "night": "vorzimmer.axis/night.ee8c62de.webp"
+  "sunrise": "vorzimmer.axis/sunrise.3e38c306.webp",
+  "morning": "vorzimmer.axis/morning.a368052f.webp",
+  "noon": "vorzimmer.axis/noon.7cfaf34a.webp",
+  "afternoon": "vorzimmer.axis/afternoon.bdfc182d.webp",
+  "golden": "vorzimmer.axis/golden.3d5934db.webp",
+  "dusk": "vorzimmer.axis/dusk.e38e3f41.webp",
+  "night": "vorzimmer.axis/night.9466b960.webp"
  },
  "bytes": {
   "sunrise": {
-   "bytes": 182222,
+   "bytes": 182216,
    "quality": 86
   },
   "morning": {
-   "bytes": 178324,
+   "bytes": 178296,
    "quality": 86
   },
   "noon": {
-   "bytes": 179292,
+   "bytes": 179340,
    "quality": 86
   },
   "afternoon": {
-   "bytes": 180846,
+   "bytes": 180756,
    "quality": 86
   },
   "golden": {
-   "bytes": 182556,
+   "bytes": 182766,
    "quality": 86
   },
   "dusk": {
-   "bytes": 177752,
+   "bytes": 177590,
    "quality": 86
   },
   "night": {
-   "bytes": 172984,
+   "bytes": 169622,
    "quality": 86
   }
  },
@@ -2346,7 +2346,7 @@
    "light": {
     "sunrise": [
      105,
-     65,
+     64,
      29
     ],
     "morning": [
@@ -3089,7 +3089,7 @@
      159
     ],
     "golden": [
-     176,
+     177,
      150,
      120
     ],
@@ -3166,7 +3166,7 @@
     ],
     "noon": [
      197,
-     193,
+     192,
      181
     ],
     "afternoon": [
@@ -3266,7 +3266,7 @@
      89
     ],
     "dusk": [
-     109,
+     108,
      87,
      75
     ],
@@ -3353,11 +3353,11 @@
     ],
     "dusk": [
      111,
-     91,
+     92,
      79
     ],
     "night": [
-     69,
+     68,
      40,
      26
     ]
@@ -3439,7 +3439,7 @@
     ],
     "dusk": [
      107,
-     89,
+     88,
      79
     ],
     "night": [
@@ -4303,7 +4303,7 @@
      34
     ],
     "night": [
-     174,
+     173,
      58,
      27
     ]
@@ -4359,7 +4359,7 @@
    ],
    "light": {
     "sunrise": [
-     95,
+     94,
      54,
      38
     ],
@@ -4445,39 +4445,39 @@
    ],
    "light": {
     "sunrise": [
-     92,
-     53,
-     35
+     85,
+     47,
+     33
     ],
     "morning": [
-     121,
-     72,
-     52
+     114,
+     63,
+     47
     ],
     "noon": [
-     124,
-     73,
-     54
+     117,
+     65,
+     49
     ],
     "afternoon": [
-     126,
-     72,
-     50
+     120,
+     64,
+     45
     ],
     "golden": [
-     135,
-     68,
-     39
+     128,
+     60,
+     35
     ],
     "dusk": [
-     195,
-     95,
-     63
+     192,
+     87,
+     56
     ],
     "night": [
      218,
-     115,
-     77
+     109,
+     72
     ]
    }
   },
@@ -4563,7 +4563,7 @@
     "night": [
      108,
      47,
-     29
+     30
     ]
    }
   },
@@ -4740,7 +4740,7 @@
     "night": [
      167,
      39,
-     26
+     27
     ]
    }
   },
@@ -5075,7 +5075,7 @@
      195
     ],
     "afternoon": [
-     214,
+     213,
      207,
      193
     ],
@@ -5617,7 +5617,7 @@
     "afternoon": [
      196,
      185,
-     169
+     168
     ],
     "golden": [
      182,
@@ -5886,7 +5886,7 @@
     "noon": [
      156,
      130,
-     102
+     103
     ],
     "afternoon": [
      144,
@@ -6174,7 +6174,7 @@
      43
     ],
     "night": [
-     89,
+     88,
      47,
      26
     ]
@@ -6264,7 +6264,7 @@
      43
     ],
     "night": [
-     89,
+     88,
      47,
      26
     ]
@@ -6354,7 +6354,7 @@
      43
     ],
     "night": [
-     89,
+     88,
      47,
      26
     ]
@@ -6984,7 +6984,7 @@
      43
     ],
     "night": [
-     89,
+     88,
      47,
      26
     ]
@@ -7074,7 +7074,7 @@
      43
     ],
     "night": [
-     89,
+     88,
      47,
      26
     ]
@@ -7159,12 +7159,12 @@
      41
     ],
     "dusk": [
-     60,
+     59,
      39,
      35
     ],
     "night": [
-     68,
+     67,
      37,
      26
     ]
@@ -7320,13 +7320,13 @@
     ],
     "morning": [
      142,
-     125,
+     126,
      108
     ],
     "noon": [
      150,
      132,
-     116
+     115
     ],
     "afternoon": [
      131,
@@ -7410,13 +7410,13 @@
     ],
     "morning": [
      142,
-     125,
+     126,
      108
     ],
     "noon": [
      150,
      132,
-     116
+     115
     ],
     "afternoon": [
      131,

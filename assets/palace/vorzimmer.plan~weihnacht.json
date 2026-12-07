@@ -25,41 +25,41 @@
  },
  "alpha": false,
  "slots": {
-  "sunrise": "vorzimmer.plan~weihnacht/sunrise.80605cdb.webp",
-  "morning": "vorzimmer.plan~weihnacht/morning.dfb4311c.webp",
-  "noon": "vorzimmer.plan~weihnacht/noon.459b19a9.webp",
-  "afternoon": "vorzimmer.plan~weihnacht/afternoon.5a40f07c.webp",
-  "golden": "vorzimmer.plan~weihnacht/golden.22f7c0be.webp",
-  "dusk": "vorzimmer.plan~weihnacht/dusk.bdf49736.webp",
-  "night": "vorzimmer.plan~weihnacht/night.83289f32.webp"
+  "sunrise": "vorzimmer.plan~weihnacht/sunrise.3da8c857.webp",
+  "morning": "vorzimmer.plan~weihnacht/morning.4043a1af.webp",
+  "noon": "vorzimmer.plan~weihnacht/noon.141881e4.webp",
+  "afternoon": "vorzimmer.plan~weihnacht/afternoon.a21ef3ff.webp",
+  "golden": "vorzimmer.plan~weihnacht/golden.bf407e93.webp",
+  "dusk": "vorzimmer.plan~weihnacht/dusk.0d5bcafa.webp",
+  "night": "vorzimmer.plan~weihnacht/night.7a10b1f8.webp"
  },
  "bytes": {
   "sunrise": {
-   "bytes": 126760,
+   "bytes": 127420,
    "quality": 86
   },
   "morning": {
-   "bytes": 135510,
+   "bytes": 136548,
    "quality": 86
   },
   "noon": {
-   "bytes": 136536,
+   "bytes": 137266,
    "quality": 86
   },
   "afternoon": {
-   "bytes": 137476,
+   "bytes": 137936,
    "quality": 86
   },
   "golden": {
-   "bytes": 139652,
+   "bytes": 140558,
    "quality": 86
   },
   "dusk": {
-   "bytes": 133732,
+   "bytes": 134732,
    "quality": 86
   },
   "night": {
-   "bytes": 123700,
+   "bytes": 124532,
    "quality": 86
   }
  },
@@ -1705,7 +1705,7 @@
     ],
     "dusk": [
      135,
-     100,
+     99,
      77
     ],
     "night": [
@@ -2734,7 +2734,7 @@
    "light": {
     "sunrise": [
      74,
-     37,
+     38,
      30
     ],
     "morning": [
@@ -3593,39 +3593,39 @@
    ],
    "light": {
     "sunrise": [
-     81,
-     47,
-     32
+     78,
+     44,
+     31
     ],
     "morning": [
-     105,
-     58,
-     45
+     101,
+     54,
+     43
     ],
     "noon": [
-     108,
-     59,
-     47
+     105,
+     55,
+     44
     ],
     "afternoon": [
-     111,
-     59,
-     44
+     107,
+     54,
+     41
     ],
     "golden": [
-     136,
-     66,
-     44
+     133,
+     61,
+     40
     ],
     "dusk": [
-     213,
-     120,
-     82
+     212,
+     115,
+     77
     ],
     "night": [
-     229,
-     149,
-     114
+     228,
+     146,
+     110
     ]
    }
   },
@@ -4661,7 +4661,7 @@
    ],
    "light": {
     "sunrise": [
-     73,
+     72,
      37,
      30
     ],
@@ -4691,7 +4691,7 @@
      29
     ],
     "night": [
-     83,
+     84,
      35,
      26
     ]
@@ -5775,7 +5775,7 @@
      27
     ],
     "night": [
-     63,
+     64,
      33,
      26
     ]
@@ -5865,7 +5865,7 @@
      27
     ],
     "night": [
-     63,
+     64,
      33,
      26
     ]

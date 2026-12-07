@@ -25,41 +25,41 @@
  },
  "alpha": false,
  "slots": {
-  "sunrise": "vorzimmer.plan/sunrise.8f900560.webp",
-  "morning": "vorzimmer.plan/morning.e2abc773.webp",
-  "noon": "vorzimmer.plan/noon.eb94e30a.webp",
-  "afternoon": "vorzimmer.plan/afternoon.a31c0145.webp",
-  "golden": "vorzimmer.plan/golden.e59652c7.webp",
-  "dusk": "vorzimmer.plan/dusk.f7da74c6.webp",
-  "night": "vorzimmer.plan/night.ea0f760e.webp"
+  "sunrise": "vorzimmer.plan/sunrise.83f6ce68.webp",
+  "morning": "vorzimmer.plan/morning.3eff682b.webp",
+  "noon": "vorzimmer.plan/noon.4cb4ca97.webp",
+  "afternoon": "vorzimmer.plan/afternoon.79612179.webp",
+  "golden": "vorzimmer.plan/golden.4a4a46c3.webp",
+  "dusk": "vorzimmer.plan/dusk.c102ee7a.webp",
+  "night": "vorzimmer.plan/night.ff33f8bb.webp"
  },
  "bytes": {
   "sunrise": {
-   "bytes": 126914,
+   "bytes": 127506,
    "quality": 86
   },
   "morning": {
-   "bytes": 135694,
+   "bytes": 136460,
    "quality": 86
   },
   "noon": {
-   "bytes": 136548,
+   "bytes": 136948,
    "quality": 86
   },
   "afternoon": {
-   "bytes": 137424,
+   "bytes": 137784,
    "quality": 86
   },
   "golden": {
-   "bytes": 139502,
+   "bytes": 139956,
    "quality": 86
   },
   "dusk": {
-   "bytes": 132248,
+   "bytes": 133532,
    "quality": 86
   },
   "night": {
-   "bytes": 121158,
+   "bytes": 121944,
    "quality": 86
   }
  },
@@ -3593,39 +3593,39 @@
    ],
    "light": {
     "sunrise": [
-     82,
-     47,
-     32
+     78,
+     44,
+     31
     ],
     "morning": [
-     105,
-     58,
-     45
+     101,
+     54,
+     43
     ],
     "noon": [
-     109,
-     60,
-     47
+     105,
+     55,
+     44
     ],
     "afternoon": [
-     111,
-     59,
-     44
+     107,
+     54,
+     41
     ],
     "golden": [
-     136,
-     66,
-     44
+     132,
+     61,
+     40
     ],
     "dusk": [
-     213,
-     119,
-     82
+     212,
+     115,
+     77
     ],
     "night": [
-     229,
-     149,
-     114
+     228,
+     146,
+     110
     ]
    }
   },
@@ -4571,7 +4571,7 @@
    ],
    "light": {
     "sunrise": [
-     93,
+     94,
      50,
      32
     ],
@@ -5215,7 +5215,7 @@
      32
     ],
     "noon": [
-     82,
+     81,
      34,
      33
     ],
@@ -5305,7 +5305,7 @@
      32
     ],
     "noon": [
-     82,
+     81,
      34,
      33
     ],
@@ -5500,7 +5500,7 @@
      26
     ],
     "dusk": [
-     60,
+     61,
      33,
      27
     ],
@@ -5590,7 +5590,7 @@
      26
     ],
     "dusk": [
-     60,
+     61,
      33,
      27
     ],
@@ -5765,7 +5765,7 @@
      32
     ],
     "golden": [
-     71,
+     70,
      33,
      27
     ],
@@ -5855,7 +5855,7 @@
      32
     ],
     "golden": [
-     71,
+     70,
      33,
      27
     ],

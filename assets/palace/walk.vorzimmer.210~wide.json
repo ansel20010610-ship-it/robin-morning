@@ -25,41 +25,41 @@
  },
  "alpha": false,
  "slots": {
-  "sunrise": "walk.vorzimmer.210~wide/sunrise.7952554f.webp",
-  "morning": "walk.vorzimmer.210~wide/morning.b2113b32.webp",
-  "noon": "walk.vorzimmer.210~wide/noon.aacc022d.webp",
-  "afternoon": "walk.vorzimmer.210~wide/afternoon.a9416198.webp",
-  "golden": "walk.vorzimmer.210~wide/golden.784f78dd.webp",
-  "dusk": "walk.vorzimmer.210~wide/dusk.a41b7e62.webp",
-  "night": "walk.vorzimmer.210~wide/night.65f425ac.webp"
+  "sunrise": "walk.vorzimmer.210~wide/sunrise.204e558f.webp",
+  "morning": "walk.vorzimmer.210~wide/morning.5a2981e3.webp",
+  "noon": "walk.vorzimmer.210~wide/noon.038ea56d.webp",
+  "afternoon": "walk.vorzimmer.210~wide/afternoon.a07a5800.webp",
+  "golden": "walk.vorzimmer.210~wide/golden.ddb3f8f9.webp",
+  "dusk": "walk.vorzimmer.210~wide/dusk.728d0428.webp",
+  "night": "walk.vorzimmer.210~wide/night.0347e9de.webp"
  },
  "bytes": {
   "sunrise": {
-   "bytes": 167530,
+   "bytes": 167490,
    "quality": 86
   },
   "morning": {
-   "bytes": 166228,
+   "bytes": 166536,
    "quality": 86
   },
   "noon": {
-   "bytes": 165738,
+   "bytes": 165792,
    "quality": 86
   },
   "afternoon": {
-   "bytes": 169592,
+   "bytes": 169864,
    "quality": 86
   },
   "golden": {
-   "bytes": 169822,
+   "bytes": 169606,
    "quality": 86
   },
   "dusk": {
-   "bytes": 163194,
+   "bytes": 163250,
    "quality": 86
   },
   "night": {
-   "bytes": 155920,
+   "bytes": 156000,
    "quality": 86
   }
  },
@@ -1365,7 +1365,7 @@
      132
     ],
     "noon": [
-     190,
+     191,
      166,
      133
     ],
@@ -1707,7 +1707,7 @@
     "golden": [
      171,
      138,
-     109
+     108
     ],
     "dusk": [
      180,
@@ -3035,9 +3035,9 @@
      87
     ],
     "night": [
-     190,
-     116,
-     53
+     189,
+     114,
+     51
     ]
    }
   },
@@ -3099,7 +3099,7 @@
      91
     ],
     "night": [
-     117,
+     118,
      67,
      31
     ]
@@ -3329,7 +3329,7 @@
     "sunrise": [
      166,
      150,
-     130
+     129
     ],
     "morning": [
      188,
@@ -3347,7 +3347,7 @@
      169
     ],
     "golden": [
-     180,
+     181,
      161,
      133
     ],
@@ -4111,7 +4111,7 @@
      50
     ],
     "noon": [
-     123,
+     122,
      67,
      53
     ],
@@ -4204,7 +4204,7 @@
     "afternoon": [
      134,
      75,
-     55
+     56
     ],
     "golden": [
      124,
@@ -4295,7 +4295,7 @@
     "golden": [
      120,
      56,
-     34
+     35
     ],
     "dusk": [
      157,
@@ -4359,39 +4359,39 @@
    ],
    "light": {
     "sunrise": [
-     88,
-     50,
-     34
+     84,
+     46,
+     33
     ],
     "morning": [
-     117,
-     68,
-     49
+     112,
+     62,
+     46
     ],
     "noon": [
-     120,
-     70,
-     51
-    ],
-    "afternoon": [
-     122,
-     68,
+     115,
+     63,
      47
     ],
+    "afternoon": [
+     117,
+     61,
+     44
+    ],
     "golden": [
-     131,
-     64,
-     36
+     125,
+     57,
+     33
     ],
     "dusk": [
-     192,
-     92,
-     61
+     188,
+     83,
+     52
     ],
     "night": [
-     215,
-     109,
-     75
+     214,
+     101,
+     66
     ]
    }
   },
@@ -4455,7 +4455,7 @@
      68
     ],
     "noon": [
-     127,
+     128,
      87,
      70
     ],
@@ -4476,7 +4476,7 @@
     ],
     "night": [
      108,
-     46,
+     47,
      29
     ]
    }
@@ -4904,7 +4904,7 @@
      182
     ],
     "golden": [
-     202,
+     201,
      179,
      149
     ],
@@ -5158,7 +5158,7 @@
     "noon": [
      213,
      206,
-     188
+     189
     ],
     "afternoon": [
      219,
@@ -5168,7 +5168,7 @@
     "golden": [
      209,
      185,
-     155
+     154
     ],
     "dusk": [
      155,
@@ -5247,7 +5247,7 @@
     "morning": [
      175,
      162,
-     150
+     149
     ],
     "noon": [
      177,
@@ -5530,7 +5530,7 @@
     ],
     "afternoon": [
      212,
-     189,
+     190,
      162
     ],
     "golden": [
@@ -5613,7 +5613,7 @@
      94
     ],
     "morning": [
-     207,
+     208,
      174,
      137
     ],
@@ -5910,7 +5910,7 @@
     "night": [
      188,
      104,
-     33
+     34
     ]
    }
   },
@@ -6000,7 +6000,7 @@
     "night": [
      188,
      104,
-     33
+     34
     ]
    }
   },
@@ -6173,7 +6173,7 @@
      77
     ],
     "dusk": [
-     157,
+     158,
      97,
      62
     ],
@@ -6263,7 +6263,7 @@
      77
     ],
     "dusk": [
-     157,
+     158,
      97,
      62
     ],
@@ -6533,7 +6533,7 @@
      76
     ],
     "dusk": [
-     152,
+     153,
      95,
      62
     ],
@@ -6630,7 +6630,7 @@
     "night": [
      188,
      104,
-     33
+     34
     ]
    }
   },
@@ -6720,7 +6720,7 @@
     "night": [
      188,
      104,
-     33
+     34
     ]
    }
   },
@@ -6810,7 +6810,7 @@
     "night": [
      188,
      104,
-     33
+     34
     ]
    }
   },
@@ -6893,7 +6893,7 @@
      77
     ],
     "dusk": [
-     157,
+     158,
      97,
      62
     ],
@@ -6983,7 +6983,7 @@
      77
     ],
     "dusk": [
-     157,
+     158,
      97,
      62
     ],
@@ -7073,7 +7073,7 @@
      77
     ],
     "dusk": [
-     157,
+     158,
      97,
      62
     ],
@@ -7163,7 +7163,7 @@
      76
     ],
     "dusk": [
-     152,
+     153,
      95,
      62
     ],
@@ -7253,7 +7253,7 @@
      76
     ],
     "dusk": [
-     152,
+     153,
      95,
      62
     ],
@@ -7343,7 +7343,7 @@
      76
     ],
     "dusk": [
-     152,
+     153,
      95,
      62
     ],
