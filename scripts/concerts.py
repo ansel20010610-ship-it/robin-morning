@@ -7,7 +7,8 @@ It is not part of any issue; the 演出資訊 routine keeps it current (editoria
                                                #   → /tmp/robin/concert-candidates.md (+ .json for `close`); the same
                                                #   file ends with 「## 已列入演出的異動」 when the feed's or OPENTIX's
                                                #   shows for a listed event differ from concerts.json (vanished, changed, new),
-                                               #   or the latest day its note names is already past (stale_notes)
+                                               #   or the latest day its note names is already past (stale_notes);
+                                               #   no new candidate: concerts.json's checked set to today (mark_checked)
   python3 scripts/concerts.py close [--reject UID=理由 ...] [--keep UID ...]
                                                # after rating: a candidate an event names is listed, one given a reason
                                                #   is rejected (title, shows and reason kept), the rest come back
@@ -759,7 +760,27 @@ def fetch(a):
     print("新候選 %d 筆（%s）；%s已看過 %d 筆；標題過濾擋下 %d 筆%s；OPENTIX 新節目 %d 個、讀了 %d 頁、留到下次 %d 個。清單：%s.md" % (
         len(cands), "、".join("%s %d" % kv for kv in by.items()), "還有 %d 筆留到下次；" % waiting if waiting else "",
         known, filtered, "；已列入有異動 %d 筆（見清單末段）" % len(changed) if changed else "", ot["new"], ot["pages"], ot["left"], CANDS))
+    if not cands:  # 「查核失敗」 returned above and never gets here; a source down (exit 3) is checked as close would check it
+        try:
+            marked = mark_checked(day)
+        except (OSError, ValueError):
+            marked = False
+        print("沒有新候選：已記下今天查過（checked），這次不用跑 close" if marked else "沒有新候選，但今天查過沒能記下：照常跑 close")
     return 3 if partial or problem else 0
+
+
+def mark_checked(day):
+    """A fetch with no new candidate checks the list all the same: `checked` (the app's 新 and report_run's
+    「concerts.json 未查核」 go by it) becomes day as close would make it, without close, which the shift skips on such
+    mornings (11-15..17, 12-06, 12-07). The file is read again and that one field changed; nothing is written when it
+    already says day, nor when there is no file. True when `checked` is day."""
+    data = load(FILE, None)
+    if not isinstance(data, dict):
+        return False
+    if data.get("checked") != day:
+        data["checked"] = day
+        save(FILE, data)
+    return True
 
 
 def listed_changes(data, feed_shows, day, end, ot=None, feed_ok=True):
