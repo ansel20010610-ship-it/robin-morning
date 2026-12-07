@@ -26,7 +26,6 @@
 | 清倉班 | 18:30，API（`sweep`） | — | 這一期 API 額度快到期的那幾天，多譯幾回連載 |
 | 週日補刊 | 週日 15:07、17:07，雲端排程 | — | 只在週日凌晨額度用完、刊期沒出齊時動工（見下方「週日補刊」） |
 | 地圖班 | 週三 16:37，雲端排程 | — | 後院的明信片快沒有新城市時畫一個（見 `columns/postcards.md`） |
-| 每週品質稽核 | 週日 19:07，雲端排程 | — | 抽查過去七期、加更正、記教訓（見下方「每週品質稽核」） |
 
 - API 班由 `wire.yml` 的半小時接力在表上的時刻啟動 `api-shift.yml`，指令是 `editorial/api-shifts/<班>.md`。
 - API 班這一次要不要動工、寫哪幾欄，由 `scripts/api_shift.py` 決定（條件寫在它的檔頭）。
@@ -285,39 +284,15 @@
 - 然後只補它列為「不足」的欄位（正刊每欄 2 篇、副刊每欄 1 篇），從庫存最少的開始，每次最多寫 2 篇，全部達標且沒有需修正才直接回報結束。
 - 流程同上，驗證改用 `python3 scripts/validate.py --reserve --check-urls`，推送訊息用「備稿 <欄位>：<標題>」。
 
-## 每週品質稽核
-
-0. 先跑 `python3 scripts/late.py status --date <今天>`。
-   印出「需要補刊」（當天還在補刊、或沒標記完成）時，當天那期**不抽查**、不等它：抽其他六期，在回報寫「當天補刊未完成，未抽查」，下週把那一天一起抽。
-   順手跑 `python3 scripts/serial.py horizon`，印出 ⚠ 或「下一本待定」就在回報裡告知社長。
-1. 讀過去 7 期的全部稿件；派審稿子代理（可平行，每個子代理負責幾篇，`model: sonnet`、`effort: high`），以懷疑的態度抽查關鍵事實、引文、圖片授權與規格。
-   過去 7 期指 `content/issues/` 裡**日期 ≤ 今天**的最近 7 個日期：連載班提前譯好的未來資料夾不算一期；serial 跳過。
-2. **事實錯誤**：
-   - 還沒刊出的稿件（刊期在明天以後，或今天 07:30 以前）直接改正正文、補上來源，不加更正框——讀者第一次讀到就該是對的。
-   - 已刊出的稿件不改寫原文，在該篇 `body` 末尾加一個 `callout` 區塊，`label` 為「更正（<稽核日期>）」，寫明哪裡錯、正確內容與來源。
-     並在 `sources` 補上來源、在頂層填 `corrected_at`（稽核時間，+08:00）。
-   - **`updated_at` 不動**——它是這篇的新聞截稿時間，巴薩晨報下一期的時間窗從它起算（App 靠 `corrected_at` 重新下載、在卡片標「已更正」）。
-   - 「已刊出」的定義：刊期在今天 07:30 以前，而且 `content/late.json` 當天不是補刊中（補刊完成前讀者還沒讀到）。
-   - 跑 `python3 scripts/validate.py <該日期> --column <欄位>` 確認沒有 ERROR。
-3. **反覆出現的問題**（兩篇以上、或同一欄連續出現）：寫進 `editorial/LESSONS.md`，一條一個問題，只寫規則、做法與點名的毛病；出現位置（哪一期、哪一欄、第幾段、幾處）寫進 `state/audit/<稽核日期>.md`，不寫進教訓檔。
-   - **同時在 `editorial/LESSONS-short.md` 加或改同號、同標題的一行**，改標題或合併舊條目時兩份一起改。
-   - **寫手版每週不得變長**（社長 2026-11-15 同意）。口頭禪只留「舊口頭禪」「本週新口頭禪」兩條，編號不變、只改標題的日期：上週那一條併進舊的（由舊到新排），再寫本週的，舊詞這一週還在出現的也移到本週那一條；本週的優先，放不下就從舊的那一條前面拿掉詞，拿光還放不下才縮短本週的。稽核版這兩條照樣併，只列詞；寫手版拿掉的，稽核版留著，稽核版放不下時最舊的詞移到稽核紀錄。
-   - 其他新教訓：加一條就併掉或縮短長度相當的舊條（兩條口頭禪除外），不整條移除；做不到就不加，寫進稽核紀錄。沒放進去的詞與教訓，回報第一行寫「放不下，未加入：<哪些>」。
-   - 存檔前跑 `python3 scripts/lessons.py check --no-growth` 與 `python3 scripts/health.py --check`，沒過就把這一週加的字退到都過為止（本週那一條口頭禪最後才退）；開工時體檢就沒過的，照體檢那一行回報，這一週只做不讓教訓檔變長的修改。除了上面的併掉、縮短，不刪這一週以前的規則。
-4. **古典欄清單**：跑 `python3 scripts/ledger.py --column music` 對照 `editorial/music-canon.md`。
-   清單只剩不到 10 首沒寫時，照該檔末段的說明補上下一輪（由主流到進階，不要太冷門），在回報裡告知社長。
-5. 推送，訊息用「品質稽核 <日期>：更正 N 篇、新增教訓 M 條」，最後做班次回報（`--group audit`）。
-
 ## 不可以做的事
 
 - 不修改 `index.html`、`assets/`、`scripts/`、`editorial/`、`.github/`、`oauth/`。
-  - 例外：每週品質稽核可以寫 `editorial/LESSONS.md` 與 `editorial/LESSONS-short.md`，並在古典欄清單快寫完時於 `editorial/music-canon.md` 補下一輪。
   - 只寫 `content/issues/`、`content/reserve/`、`content/rejected/`（只有備稿補位會寫）與 `state/`（但 `state/push/` 是出刊通知的裝置名單，不要動）。
   - 近期演出班只寫 `content/concerts.json`、`content/onthisday.json`、`state/concerts/` 與班次回報 `state/runs/`，製刊各班不碰前三處。
   - 連載班只寫 `content/issues/<日期>/serial.json`（可以是未來日期）、`state/serial/` 與班次回報 `state/runs/`。
-  - 製刊各班、備稿補位與每週稽核都不碰 `serial.json`（稽核抽查時跳過 serial）。
+  - 製刊各班與備稿補位都不碰 `serial.json`。
 - 不刪除或改寫過去日期的稿件。
-  若發現過去稿件有事實錯誤，在該篇文末加「更正」區塊並填 `corrected_at`（見「每週品質稽核」第 2 步），並在回報中提出。
+  若發現過去稿件有事實錯誤，在該篇 `body` 末尾加 `callout`，`label` 為「更正（YYYY-MM-DD）」（日期寫加更正那天），寫明哪裡錯、正確內容與來源，`sources` 補上來源，頂層填 `corrected_at`（`updated_at` 不動，見 `SCHEMA.md`），並在回報中提出；改完跑 `python3 scripts/validate.py <該日期> --column <欄位>`。
 - 改 `content/config.json`（開欄、停刊、輪值）之後跑 `python3 scripts/validate.py --config`。
   排漏、排錯、日期不合法都會列出來；plan_day 遇到設定錯誤會停下，publish.yml 的驗證步驟也會報。
 - 不讀取、不推測讀者的私人生活；不使用讀者自己的小說設定。

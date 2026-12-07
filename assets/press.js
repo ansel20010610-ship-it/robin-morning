@@ -184,24 +184,10 @@ function fortnight(issues, now) {
     <p class="legend">✓ 有回報・· 沒回報・空白是還沒到時間，或那天沒有這一班</p>`;
 }
 
-// 稽核: the newest issue that carries the Sunday audit's report, and under its note the articles that audit corrected —
-// every entry whose `corrected` (build_index.py, the newest 「更正（日期）」 callout's date) is the audit's day, as links,
-// each with its day, its column and what was wrong (finding 32: the press room used to carry one sentence and no list).
-function audit(issues, col) {
-  const i = issues.find((x) => x.press?.audit);
-  if (!i) return "";
-  const a = i.press.audit;
-  const fixed = issues.flatMap((x) => (x.articles || []).filter((e) => e.corrected === i.date).map((e) => ({ date: x.date, e })))
-    .sort((p, q) => q.date.localeCompare(p.date) || p.e.column.localeCompare(q.e.column));
-  const list = fixed.length ? `<div class="sec-head small"><h3>這次更正的</h3><span class="note">${fixed.length} 篇</span></div><ol class="fixes">${fixed.map(({ date, e }) => `<li><a href="#/a/${esc(date)}/${esc(e.column)}"><span class="m"><span class="k">${esc(col(e.column, date).name)}</span><span class="d">${esc(fmtDate(date, "short"))}</span></span><b>${esc(e.title)}</b>${e.correction ? `<span class="what">${esc(e.correction)}</span>` : ""}</a></li>`).join("")}</ol>` : "";
-  return `<div class="sec-head"><h2>稽核</h2><span class="de">Revision</span><span class="note">${esc(fmtDate(i.date, "short"))} ${esc(a.at || "")}</span></div>
-    <p class="audit">${esc(a.note) || "未留備註。"}</p>${list}`;
-}
-
 export function pressHtml(cfg, index, col, now = twNow()) {
   const issues = Array.isArray(index?.issues) ? index.issues : [];
   const stamp = twStamp(index?.generated_at); // the wall clock's day, not the issue's
   return `<header class="page-title"><h1>印務室</h1><span class="de">Druckerei</span></header>
-    <p class="col-note">今天這一期怎麼做出來：哪一班幾點交稿、有沒有缺稿、備稿還剩多少、每週稽核改了哪幾篇。資料隨每次推送更新${stamp ? `，上次更新 ${stamp}` : ""}。</p>
-    ${morning(issues[0], col, now)}${stockHtml(cfg, index?.stock, col)}${fortnight(issues, now)}${audit(issues, col)}`;
+    <p class="col-note">今天這一期怎麼做出來：哪一班幾點交稿、有沒有缺稿、備稿還剩多少。資料隨每次推送更新${stamp ? `，上次更新 ${stamp}` : ""}。</p>
+    ${morning(issues[0], col, now)}${stockHtml(cfg, index?.stock, col)}${fortnight(issues, now)}`;
 }

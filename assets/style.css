@@ -2169,19 +2169,7 @@ mark.pencil { color: inherit; background: url("data:image/svg+xml,<svg xmlns='ht
 .pr .d i { font-style: normal; font-family: var(--sans); font-size: 11px; letter-spacing: .04em; color: var(--muted); }
 .pr .c0, .pr .c1 { font-family: var(--sans); font-size: 14px; line-height: 1.2; color: var(--muted); }
 .pr .c1 { color: var(--gold-ink); }
-.press .legend { font-family: var(--sans); font-size: 11.5px; letter-spacing: .03em; color: var(--muted); margin: 8px 0 0; }
-.press .audit { font-family: var(--sans); font-size: 13.5px; line-height: 1.7; color: var(--ink-2); margin: 8px 0 24px; }
-/* The articles the last audit corrected (press.js audit): a small head, then rows like the saved list's — column and
-   day in spaced small type, the title, and the correction's first sentence under it. */
-.press .sec-head.small { margin: 0 0 4px; border-bottom-color: var(--rule); }
-.press .sec-head.small h3 { font-size: 15px; font-weight: 600; margin: 0; }
-.press .fixes { list-style: none; margin: 0 0 24px; padding: 0; }
-.press .fixes li { border-bottom: 1px solid var(--rule); }
-.press .fixes a { display: block; padding: 10px 0 11px; text-decoration: none; color: inherit; }
-.press .fixes .m { display: flex; gap: 8px; font-family: var(--sans); font-size: 10.5px; letter-spacing: .14em; line-height: 1.5; color: var(--gold-ink); white-space: nowrap; }
-.press .fixes .m .d { color: var(--muted); }
-.press .fixes b { display: block; margin-top: 2px; font-size: 15.5px; line-height: 1.45; font-weight: 600; }
-.press .fixes .what { display: block; margin-top: 3px; font-family: var(--sans); font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+.press .legend { font-family: var(--sans); font-size: 11.5px; letter-spacing: .03em; color: var(--muted); margin: 8px 0 24px; }
 
 /* ——— 畫廊 (Galerie; app.js viewGallery): the opening pictures of the art, architecture and photo columns, hung as a wall ——— */
 /* Set like a lookbook. A row of tabs with a gold underline under the one chosen and its German in italic; the newest

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""體檢：流程有沒有又變胖、把關有沒有在起作用。每週印一張表（建議每週稽核收尾時跑一次並加 --save）。
+"""體檢：流程有沒有又變胖、把關有沒有在起作用。每週印一張表（建議每週跑一次並加 --save）。
 
 只讀版本庫、不連網、只用標準函式庫；只有 --save 會寫一個檔：state/health/<日期>.json（下次體檢拿它來比）。
 
@@ -35,6 +35,7 @@ DAILY = ["1", "2", "3", "4", "5", "reserve", "concerts", "serial"]           # �
 GROUP_ZH = {"reserve": "備稿班", "concerts": "演出班", "serial": "連載班", "audit": "每週稽核"}
 OLD_DAYS = 14                                                                # 備稿放超過這麼多天，算「寫了沒用過」
 AUDIT_WARN = "有更正框"   # validate 的這條 WARN 是稽核事後加更正框才有的，不是帶著出刊的：不算進 WARN 數
+AUDIT_END = "2026-11-29"  # 最後一次每週稽核（社長 2026-12-04 停掉）：之後的週日不期待稽核回報，之後的週沒有人抽查，刊後更正印「—」不印 0
 TW = dt.timezone(dt.timedelta(hours=8))
 
 
@@ -221,7 +222,7 @@ def gate(root, asof, weeks, full_day):
     missing = {}
     day = dt.date.fromisoformat(mondays[0])
     while day <= end and (full_day or day < end):
-        for g in DAILY + (["audit"] if day.weekday() == 6 else []):
+        for g in DAILY + (["audit"] if day.weekday() == 6 and str(day) <= AUDIT_END else []):
             if ran.get(g) and min(ran[g]) <= str(day) and str(day) not in ran[g]:
                 missing.setdefault(g, []).append(str(day)[5:])
         day += dt.timedelta(days=1)
@@ -256,8 +257,10 @@ def delta(now, before):
 
 
 def audited(snap):
-    """最近一個稽核過的完整週：(被更正, 稿數)。"""
+    """最近一個稽核過的完整週：(被更正, 稿數)；最近的完整週在稽核停掉以後就是 None（沒有人查，不是 0）。"""
     done = [w for w in snap["gate"]["weeks"] if not w.get("partial") and w["n"]]
+    if done and done[-1]["week"] > AUDIT_END:
+        return None
     return (done[-1]["corrected"], done[-1]["n"]) if done else (0, 0)
 
 
@@ -281,17 +284,21 @@ def report(snap, prev, history, src):
     P("\n二、把關成績（最近 %d 個完整週%s；連載不算）" % (sum(not w["partial"] for w in g["weeks"]), "＋本週" if any(w["partial"] for w in g["weeks"]) else ""))
     P("  週一起算   稿數  刊後更正  比例   帶 WARN 的稿  WARN 數")
     for w in g["weeks"]:
-        P("  %s  %4d  %6d  %5s  %9d  %7d%s" % (w["week"][5:], w["n"], w["corrected"], pct(w["corrected"], w["n"]), w["warn_articles"], w["warns"],
-                                              "  ← 本週還沒稽核" if w["partial"] else ""))
+        done = w["week"] <= AUDIT_END
+        P("  %s  %4d  %6s  %5s  %9d  %7d%s" % (w["week"][5:], w["n"], w["corrected"] if done or w["corrected"] else "—", pct(w["corrected"], w["n"]) if done else "—",
+                                              w["warn_articles"], w["warns"], "  ← 本週還沒稽核" if w["partial"] and done else ""))
     P("  （WARN 是用現在的 validate.py 回頭驗的；出刊當下帶著幾個，沒有留紀錄。稽核事後加更正框才有的「有更正框…沒有 corrected_at」不算在內，另有 %d 條。）"
       % sum(w.get("audit_warns", 0) for w in g["weeks"]))
-    cols = sorted(g["by_col"].items(), key=lambda kv: -sum(k for _, k in kv[1].values()) / max(1, sum(n for n, _ in kv[1].values())))
-    P("  每欄刊後更正（" + "｜".join(w["week"][5:] for w in g["weeks"]) + "｜合計）：")
-    for c, per in cols:
-        n, k = sum(x[0] for x in per.values()), sum(x[1] for x in per.values())
-        if k:
-            P("  　%-14s %s｜%d/%d %s" % (c, "｜".join("%d/%d" % (per.get(w["week"], (0, 0))[1], per.get(w["week"], (0, 0))[0]) for w in g["weeks"]), k, n, pct(k, n)))
-    P("  　其餘 %d 欄沒有被更正。" % sum(1 for _, per in cols if not sum(x[1] for x in per.values())))
+    aw = [w for w in g["weeks"] if w["week"] <= AUDIT_END or w["corrected"]]   # 稽核停掉以後的週，有更正才列
+    by_col = {c: {m: v for m, v in per.items() if m in {w["week"] for w in aw}} for c, per in g["by_col"].items()}
+    cols = sorted(by_col.items(), key=lambda kv: -sum(k for _, k in kv[1].values()) / max(1, sum(n for n, _ in kv[1].values())))
+    if aw:
+        P("  每欄刊後更正（" + "｜".join(w["week"][5:] for w in aw) + "｜合計）：")
+        for c, per in cols:
+            n, k = sum(x[0] for x in per.values()), sum(x[1] for x in per.values())
+            if k:
+                P("  　%-14s %s｜%d/%d %s" % (c, "｜".join("%d/%d" % (per.get(w["week"], (0, 0))[1], per.get(w["week"], (0, 0))[0]) for w in aw), k, n, pct(k, n)))
+        P("  　其餘 %d 欄沒有被更正。" % sum(1 for _, per in cols if not sum(x[1] for x in per.values())))
     P("  最常帶著出刊的 WARN：" + ("；".join("%s ×%d" % kv for kv in sorted(g["warn_kinds"].items(), key=lambda kv: -kv[1])[:6]) or "沒有"))
     P("  備稿補位：這段期間 %d 天、%d 篇%s；創刊以來 %d 篇。" % (len(g["fills"]), sum(g["fills"].values()),
                                                  "（" + "、".join("%s %d 篇" % (d[5:], n) for d, n in sorted(g["fills"].items())) + "）" if g["fills"] else "", g["fills_all"]))
@@ -325,13 +332,16 @@ def report(snap, prev, history, src):
         P("\n四、趨勢（state/health/ 裡的歷次體檢＋這一次）")
         P("  日期        規則位元組  檔數  validate行  詞表  寫手最重  剛稽核那週的更正")
         for s in line[-8:]:
-            k, n = audited(s)
-            P("  %s  %9s  %4d  %9s  %4d  %8s  %d/%d %s" % (s["date"], format(s["rules"]["rules_bytes"], ","), s["rules"]["files"],
-                                                         format(s["rules"]["validate_lines"], ","), s["rules"]["list_words"], format(s["writer_max"], ","), k, n, pct(k, n)))
+            k, n = audited(s) or (0, 0)
+            P("  %s  %9s  %4d  %9s  %4d  %8s  %s" % (s["date"], format(s["rules"]["rules_bytes"], ","), s["rules"]["files"],
+                                                   format(s["rules"]["validate_lines"], ","), s["rules"]["list_words"], format(s["writer_max"], ","),
+                                                   "%d/%d %s" % (k, n, pct(k, n)) if audited(s) else "—"))
         a, b = line[0], line[-1]
-        (k0, n0), (k1, n1) = audited(a), audited(b)
+        (k0, n0), (k1, n1) = audited(a) or (0, 0), audited(b) or (0, 0)
         grew = b["rules"]["rules_bytes"] - a["rules"]["rules_bytes"]
-        if n0 and n1:
+        if not audited(b):
+            P("  從 %s 到 %s：規則 %+d%%（%s 位元組）。" % (a["date"], b["date"], round(100 * grew / max(1, a["rules"]["rules_bytes"])), format(grew, "+,")))
+        elif n0 and n1:
             r0, r1 = k0 / n0, k1 / n1
             verdict = "規則一直長、更正率沒降：多出來的規則沒有換到更少的更正。" if grew > 0 and r1 >= r0 else \
                       "規則變多，更正率有降。" if grew > 0 else "規則沒有變多。" if r1 >= r0 else "規則沒有變多，更正率也降了。"

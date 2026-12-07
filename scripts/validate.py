@@ -898,8 +898,8 @@ def check_article(cfg, d, col, art, check_urls, used_images, used_topics, E, W):
 
 
 def correction_labels(art):
-    """The labels of the article's 更正 callouts (editorial/README.md 每週品質稽核 step 2: a correction is a callout at the
-    end of body labelled 更正（<稽核日期>）; the original text stays as the reader read it)."""
+    """The labels of the article's 更正 callouts (editorial/README.md 不可以做的事: a correction is a callout at the
+    end of body labelled 更正（<日期>）; the original text stays as the reader read it)."""
     return [b["label"] for b in art.get("body") or []
             if isinstance(b, dict) and b.get("type") == "callout" and isinstance(b.get("label"), str) and b["label"].startswith("更正（")]
 
@@ -918,7 +918,7 @@ def check_corrected_at(art, d, updated, E, W):
         made = re.match(r"更正（(\d{4}-\d{2}-\d{2})", labels[-1]) if labels else None
         newest = max(m.group(1) for m in (re.match(r"更正（(\d{4}-\d{2}-\d{2})", lab) for lab in labels) if m) if made else None
         if labels and str(d) != "reserve" and not (made and newest <= "2026-11-08"):
-            W("有更正框「%s」但沒有 corrected_at：稽核加更正時填 corrected_at（更正時刻，ISO、+08:00），updated_at 不動（SCHEMA.md）" % labels[-1])
+            W("有更正框「%s」但沒有 corrected_at：加更正時填 corrected_at（更正時刻，ISO、+08:00），updated_at 不動（SCHEMA.md）" % labels[-1])
         return
     if not isinstance(ca, str) or not TIMESTAMP.match(ca):
         E("corrected_at 需含時區，例如 2026-11-08T15:59:00+08:00（目前：%s）" % (ca if isinstance(ca, str) else jtype(ca)))
