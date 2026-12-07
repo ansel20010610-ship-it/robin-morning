@@ -1,0 +1,13 @@
+{
+  "1": {
+    "finished_at": "2026-12-08T01:04:31+08:00",
+    "missing": [
+      "football",
+      "news",
+      "architecture",
+      "philosophy",
+      "geography"
+    ],
+    "note": "精簡：devotion、music、perio（music=scene 蓋希文《藍色狂想曲》、perio=number 32%）；查事實共修 music 3 處、perio 7 處；validate 無 WARN"
+  }
+}
