@@ -1,0 +1,187 @@
+{
+  "column": "perio",
+  "date": "2026-12-08",
+  "title": "深囊袋只刮不翻瓣，拔下來看只有 32% 根面乾淨",
+  "dek": "把剛刮完的牙拔下來，放到顯微鏡底下數。深於 6 毫米的囊袋，只刮的話，完全乾淨的根面只有 32%。翻了瓣呢？一半。",
+  "brief": "1986 年 Caffesse 等人找來本來就要拔牙的病人，刮完把牙拔下來看根面。深於 6 毫米的囊袋只刮，完全沒有牙結石的根面只有 32%，翻瓣後再刮也只有一半。歐洲牙周指引同樣寫明深囊袋難刮乾淨，刮完要再評估，殘留的深囊袋考慮翻瓣或再刮一次。",
+  "takeaway": "深於 6 毫米的囊袋只刮不翻瓣，拔下來看只有 32% 的根面完全沒有牙結石，翻瓣也才 50%。第二步做完一定要再評估：2020 年歐洲指引建議殘留 6 毫米以上考慮翻瓣，4–5 毫米再刮一次。",
+  "chairside": "您牙齦底下比較深的地方，就算仔細清，也很難把牙根上的牙結石完全清乾淨。所以清完之後我們會再量一次深度；還是很深的地方，可能要再清一次，或是把牙齦掀開、直接看著牙根清。",
+  "topic_key": "perio:doi:10.1111/j.1600-051x.1986.tb01461.x",
+  "form": "number",
+  "voice": "colleague",
+  "updated_at": "2026-12-08T00:55:00+08:00",
+  "spoiler": null,
+  "disclaimer": "醫學教學導讀，非個別診療建議。",
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/X-ray_of_dental_calculus.jpg/1280px-X-ray_of_dental_calculus.jpg",
+    "width": 1280,
+    "height": 857,
+    "alt": "黑白的牙科根尖 X 光片，橫向排著幾顆牙。牙冠上緣有一條很亮的白色材料連續跨過多顆牙；牙與牙之間的骨頭高度偏低，幾處牙縫靠近牙頸的地方有小塊白色影。",
+    "caption": "根尖 X 光片，上傳者說明拍到的是牙結石的鈣化影像。2023 年上傳 Wikimedia Commons，與 1986 年論文的受試者無關。",
+    "credit": "Jmarchn／Wikimedia Commons",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:X-ray_of_dental_calculus.jpg",
+    "made": "2023 年上傳"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "先給你一個數字：**32%**。深於 6 毫米的囊袋，只刮、不翻瓣，刮完把牙拔下來放到顯微鏡底下看，根面完全沒有牙結石的只有三成出頭。先翻瓣再刮，也才 50%。"
+    },
+    {
+      "type": "p",
+      "text": "這是 **Caffesse**、Sweeney、Smith 1986 年刊在 Journal of Clinical Periodontology 的研究。老文章了，可是 2020 年替歐洲牙周病學聯盟指引做的系統性回顧，講深囊袋閉著刮有極限，引的還是它。深的地方到底刮乾淨了沒，這篇是真的把牙拔下來看。"
+    },
+    {
+      "type": "p",
+      "text": "先講好，這篇我只讀到 PubMed 上的摘要，全文要付費。每組幾顆牙、用什麼器械、誰刮的，摘要沒寫，我也不替它補。"
+    },
+    {
+      "type": "h",
+      "text": "21 個本來就要拔牙的人"
+    },
+    {
+      "type": "p",
+      "text": "找 21 位本來就要拔好幾顆牙的病人，每人 2 顆只刮，2 顆翻瓣再刮，2 顆不動當對照，有打局部麻醉。拔下來後，在立體顯微鏡下算齦下根面完全沒有牙結石的比例。"
+    },
+    {
+      "type": "p",
+      "text": "算法沿用 Rabbani 1981 年那篇，Caffesse 也是作者之一。那篇看了 25 人、199 顆牙，結論是囊袋越深越刮不乾淨。1986 年這篇多加了翻瓣組，看打開來刮能補回多少。"
+    },
+    {
+      "type": "svg",
+      "title": "刮完拔下來看：根面完全沒有牙結石的比例",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 370\" role=\"img\" aria-label=\"三組囊袋深度下，只刮與翻瓣後再刮，根面完全沒有牙結石的百分比長條圖\"><rect class=\"paper\" x=\"0\" y=\"0\" width=\"640\" height=\"370\"/><line class=\"muted line\" x1=\"70\" y1=\"300\" x2=\"600\" y2=\"300\" stroke-width=\"1.5\"/><text class=\"muted\" x=\"62\" y=\"305\" font-size=\"14\" text-anchor=\"end\">0%</text><line class=\"muted line\" x1=\"70\" y1=\"180\" x2=\"600\" y2=\"180\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><text class=\"muted\" x=\"62\" y=\"185\" font-size=\"14\" text-anchor=\"end\">50%</text><line class=\"muted line\" x1=\"70\" y1=\"60\" x2=\"600\" y2=\"60\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><text class=\"muted\" x=\"62\" y=\"65\" font-size=\"14\" text-anchor=\"end\">100%</text><rect class=\"accent\" x=\"120\" y=\"93.6\" width=\"46\" height=\"206.4\"/><rect class=\"soft\" x=\"174\" y=\"93.6\" width=\"46\" height=\"206.4\" stroke-width=\"1.5\"/><text class=\"ink\" x=\"143\" y=\"85.6\" text-anchor=\"middle\" font-size=\"16\">86%</text><text class=\"ink\" x=\"197\" y=\"85.6\" text-anchor=\"middle\" font-size=\"16\">86%</text><text class=\"ink\" x=\"170\" y=\"326\" text-anchor=\"middle\" font-size=\"16\">1–3 毫米</text><rect class=\"accent\" x=\"280\" y=\"196.8\" width=\"46\" height=\"103.2\"/><rect class=\"soft\" x=\"334\" y=\"117.6\" width=\"46\" height=\"182.4\" stroke-width=\"1.5\"/><text class=\"ink\" x=\"303\" y=\"188.8\" text-anchor=\"middle\" font-size=\"16\">43%</text><text class=\"ink\" x=\"357\" y=\"109.6\" text-anchor=\"middle\" font-size=\"16\">76%</text><text class=\"ink\" x=\"330\" y=\"326\" text-anchor=\"middle\" font-size=\"16\">4–6 毫米</text><rect class=\"accent\" x=\"440\" y=\"223.2\" width=\"46\" height=\"76.8\"/><rect class=\"soft\" x=\"494\" y=\"180.0\" width=\"46\" height=\"120.0\" stroke-width=\"1.5\"/><text class=\"accent\" x=\"463\" y=\"215.2\" text-anchor=\"middle\" font-weight=\"700\" font-size=\"20\">32%</text><text class=\"ink\" x=\"517\" y=\"172.0\" text-anchor=\"middle\" font-size=\"16\">50%</text><text class=\"ink\" x=\"490\" y=\"326\" text-anchor=\"middle\" font-size=\"16\">大於 6 毫米</text><text class=\"muted\" x=\"335\" y=\"356\" text-anchor=\"middle\" font-size=\"14\">囊袋深度</text><rect class=\"accent\" x=\"150\" y=\"18\" width=\"18\" height=\"18\"/><text class=\"ink\" x=\"176\" y=\"32\" font-size=\"15\">只刮（不翻瓣）</text><rect class=\"soft\" x=\"340\" y=\"18\" width=\"18\" height=\"18\" stroke-width=\"1.5\"/><text class=\"ink\" x=\"366\" y=\"32\" font-size=\"15\">翻瓣後再刮</text></svg>",
+      "caption": "21 位病人，每人 2 顆牙只刮、2 顆翻瓣後再刮，之後拔牙、在立體顯微鏡下看齦下根面。百分比是「完全沒有牙結石的根面」占的比例。依 Caffesse 等人 1986 年論文摘要數據重繪。",
+      "credit": "本報依 Caffesse、Sweeney、Smith（1986）摘要數據繪製"
+    },
+    {
+      "type": "h",
+      "text": "三個深度攤開來看"
+    },
+    {
+      "type": "p",
+      "text": "1–3 毫米，兩邊都是 86%，打平。4–6 毫米拉開了，43% 對 76%。大於 6 毫米，32% 對 50%。"
+    },
+    {
+      "type": "p",
+      "text": "同一組數字倒過來講：深於 6 毫米只刮，大約三分之二的根面還留有牙結石；翻了瓣，還有一半。分母是根面，32% 是完全乾淨的根面占多少，不是牙結石還剩多少。"
+    },
+    {
+      "type": "p",
+      "text": "殘留最多在哪裡，摘要這樣寫："
+    },
+    {
+      "type": "quote",
+      "text": "殘留牙結石的多寡和囊袋深度直接相關，只刮的比翻瓣後刮的多，而且在牙骨質–琺瑯質交界，或與溝、窩、根分岔相連的地方最多。",
+      "original": "The extent of residual calculus was directly related to pocket depth, was greater following scaling only, and was greatest at the CEJ or in association with grooves, fossae or furcations.",
+      "cite": "Caffesse、Sweeney、Smith，1986 年論文摘要，本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "前牙和後牙、不同牙面之間，倒是沒看到差別。"
+    },
+    {
+      "type": "h",
+      "text": "它撐得住的和撐不住的"
+    },
+    {
+      "type": "p",
+      "text": "這篇量的是根面，不是牙齦。囊袋有沒有變淺、附著有沒有回來，它都沒看。它能說的只有一件事：**深的地方閉著刮，很難刮到全乾淨**。"
+    },
+    {
+      "type": "p",
+      "text": "臨床結果要看那篇系統性回顧，它把多篇比較翻瓣和齦下清創的試驗合起來算。起始 6 毫米以上的囊袋，翻瓣一年時平均多減 0.67 毫米，超過一年多減 0.39 毫米。差得不多，但站得住。淺囊袋翻瓣反而吃虧，附著平均多掉 0.43 毫米。"
+    },
+    {
+      "type": "h",
+      "text": "刮完以後怎麼分流"
+    },
+    {
+      "type": "p",
+      "text": "歐洲牙周病學聯盟 2020 年的指引，齦下清創本身是最高一級的強建議，全體一致同意。但它也把話講在前頭："
+    },
+    {
+      "type": "quote",
+      "text": "不過在牙周炎病人身上，探測深度深（≥6 毫米）或解剖面複雜（根面凹陷、根分岔、骨下囊袋）的牙，要完全清除齦下生物膜與牙結石可能很困難，因此可能達不到治療終點，應該進一步治療。",
+      "original": "However, in periodontitis patients, the complete removal of subgingival biofilm and calculus at teeth with deep probing depths (≥6 mm) or complex anatomical surfaces (root concavities, furcations, infra bony pockets) may be difficult, and hence, the endpoints of therapy may not be achieved, and further treatment should be implemented.",
+      "cite": "EFP S3 臨床指引（Sanz 等，2020），第二步治療說明，本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "終點你熟，提一下就好：**囊袋閉合，就是探測 4 毫米以內而且不流血**。沒做到的話，第 III 期病人殘留 6 毫米以上，指引建議翻瓣；4–5 毫米，再刮一次。這條是 B 級，比齦下清創那條低一階，背後試驗的偏差風險中到高。"
+    },
+    {
+      "type": "table",
+      "title": "刮完再評估：2020 年歐洲指引怎麼分流",
+      "head": [
+        "再評估時看到",
+        "指引怎麼說",
+        "等級與依據"
+      ],
+      "rows": [
+        [
+          "沒有大於 4 毫米又流血的囊袋，也沒有 6 毫米以上的囊袋",
+          "達到治療終點，進入支持性牙周治療（定期維護）",
+          "指引第二步治療的說明"
+        ],
+        [
+          "殘留 4–5 毫米的囊袋",
+          "建議再做一次齦下清創",
+          "建議 3.1，B 級（we suggest）；13 篇隨機對照試驗、500 人"
+        ],
+        [
+          "殘留 6 毫米以上的囊袋（第 III 期牙周炎）",
+          "建議做翻瓣手術",
+          "同一條建議；起始 6 毫米以上的部位，翻瓣 1 年時多減 0.67 毫米，超過 1 年多減 0.39 毫米"
+        ]
+      ],
+      "caption": "依 EFP S3 臨床指引（Sanz 等，2020）全文整理；0.67、0.39 毫米出自建議 3.1 背景段引用的 Sanz-Sánchez 等 2020 年系統性回顧。"
+    },
+    {
+      "type": "paper",
+      "citation": "Caffesse RG, Sweeney PL, Smith BA. Scaling and root planing with and without periodontal flap surgery. *J Clin Periodontol*. 1986;13(3):205–210.",
+      "doi": "10.1111/j.1600-051x.1986.tb01461.x",
+      "pmid": "3517073",
+      "link": "https://doi.org/10.1111/j.1600-051x.1986.tb01461.x",
+      "access": "依 PubMed 摘要，對照 Rabbani 等 1981 年摘要、Sanz-Sánchez 等 2020 年系統性回顧全文與 2020 年 EFP S3 指引全文整理",
+      "evidence": "公認經典・臨床研究：21 人，每人 6 顆牙分三種處理後拔除，顯微鏡下看根面",
+      "design": "臨床研究：每位病人 2 顆牙只刮、2 顆翻瓣後再刮、2 顆不處理當對照；拔牙後在立體顯微鏡下算齦下根面完全沒有牙結石的百分比",
+      "sample": "21 位本來就需要拔多顆牙的病人",
+      "question": "翻開牙周瓣再刮，牙結石會不會比只刮清得乾淨？囊袋深度有沒有影響？"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Scaling and root planing with and without periodontal flap surgery（PubMed 3517073）",
+      "publisher": "Journal of Clinical Periodontology 1986;13(3):205–210；National Library of Medicine",
+      "date": "1986-03",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3517073/",
+      "note": "Caffesse、Sweeney、Smith；依摘要全文（E-utilities efetch 取得），Crossref 核對卷期頁與作者全名；Wiley 全文未讀"
+    },
+    {
+      "title": "The effectiveness of subgingival scaling and root planing in calculus removal（PubMed 7014822）",
+      "publisher": "Journal of Periodontology 1981;52(3):119–123；National Library of Medicine",
+      "date": "1981-03",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7014822/",
+      "note": "Rabbani、Ash、Caffesse；依摘要"
+    },
+    {
+      "title": "Efficacy of access flap procedures compared to subgingival debridement in the treatment of periodontitis. A systematic review and meta-analysis",
+      "publisher": "Journal of Clinical Periodontology 2020;47(Suppl 22):282–302（Sanz-Sánchez、Montero、Citterio、Romano、Molina、Aimetti）",
+      "date": "2020-07",
+      "url": "https://doi.org/10.1111/jcpe.13259",
+      "note": "PMID 31970821；讀全文 PDF（都靈大學機構典藏 iris.unito.it）的摘要、引言與討論：引言引用 Caffesse 1986、Rabbani 1981"
+    },
+    {
+      "title": "Treatment of stage I–III periodontitis—The EFP S3 level clinical practice guideline",
+      "publisher": "Journal of Clinical Periodontology 2020;47(Suppl 22):4–60（Sanz、Herrera、Kebschull、Chapple、Jepsen、Berglundh 等）",
+      "date": "2020-07",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7891343/",
+      "note": "讀全文（Europe PMC 全文 XML）：第二、三步治療說明、建議 2.1、3.1、3.5 與背景段、表 4 建議等級"
+    }
+  ]
+}
