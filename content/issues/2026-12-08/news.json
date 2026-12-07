@@ -1,0 +1,236 @@
+{
+  "column": "news",
+  "date": "2026-12-08",
+  "title": "以色列新政府信任投票本週內舉行，席次仍不到過半",
+  "dek": "輝達財報延後，台股重挫；雲林花蓮縣長驗票，當選證書延後頒發。",
+  "brief": "以色列在野領袖艾森科特組好新政府，信任投票本週內舉行，支持的席次還不到過半。輝達把季報延到 12 月 9 日交，台股昨天重挫 2,077 點。聯合國提出 2027 年人道援助呼籲，要 370 億美元。",
+  "topic_key": "news:2026-12-08",
+  "voice": "wire",
+  "updated_at": "2026-12-08T05:30:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "body": [
+    {
+      "type": "p",
+      "text": "以色列在野領袖**艾森科特**宣布組成新政府，國會信任投票就在本週內。美國晶片公司**輝達**的財報延後，則牽動了台灣股市。"
+    },
+    {
+      "type": "news",
+      "title": "世界",
+      "items": [
+        {
+          "headline": "以色列信任投票本週內",
+          "summary": "新政府目前約有四十六、七席支持，國會 120 席要 61 席才過半。不過信任投票只要贊成多於反對就過，最遲 12 月 13 日前要辦。**宗教政黨**肯不肯支持還沒定。過關的話，現任看守總理**納坦雅胡**就下台。",
+          "source": "半島電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/7/gadi-eisenkots-poisoned-chalice",
+          "when": "12 月 7 日，以色列",
+          "place": "IL"
+        },
+        {
+          "headline": "輝達財報延後，台股重挫",
+          "summary": "**輝達**是做 AI 晶片的美國公司，因內部控制有重大缺失，季報延到 12 月 9 日才交。它也在重新評估台灣出貨是否合規。12 月 7 日台股重挫 2,077 點，學者認為關鍵在輝達；供應鏈的華碩、仁寶說營運正常。**黃仁勳** 10 日再赴眾議院閉門說明。",
+          "source": "公視新聞網",
+          "url": "https://news.pts.org.tw/article/839021",
+          "when": "12 月 7 日，台灣時間",
+          "place": [
+            "US",
+            "TW"
+          ]
+        },
+        {
+          "headline": "聯合國要 370 億美元援助",
+          "summary": "聯合國人道事務協調廳 12 月 7 日在日內瓦提出 2027 年呼籲，要 **370 億美元**，比今年多 40 億，目標援助 1.48 億人。今年的呼籲只到位約 46%。接下來看捐助國肯不肯出錢。",
+          "source": "聯合國新聞",
+          "url": "https://news.un.org/feed/view/en/story/2026/12/1168943",
+          "when": "12 月 7 日，瑞士日內瓦",
+          "place": [
+            "PS",
+            "SD",
+            "SY",
+            "UA"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "news",
+      "title": "台灣",
+      "items": [
+        {
+          "headline": "雲林花蓮縣長證書延後",
+          "summary": "雲林縣長當選人**劉建國**領先 173 票，花蓮縣長**游淑貞**領先 357 票，落敗的對手都聲請驗票。中選會說當選證書另擇日頒發，交接不受影響。花蓮預計 12 月 11 日驗完，雲林至少一週。",
+          "source": "公視新聞網",
+          "url": "https://news.pts.org.tw/article/839019",
+          "when": "12 月 7 日，台灣時間",
+          "place": "TW"
+        },
+        {
+          "headline": "台灣人壽 54 萬筆資料異常存取",
+          "summary": "**台灣人壽**業務員用的投保系統遭未經授權查詢，約 54 萬筆客戶資料被異常存取，含身分證字號、電話。金管會督導查明原因。新光人壽的電子保單案，調查報告也要在 12 月 8 日交。專家提醒，個資被取走後，民眾容易降低警戒心。",
+          "source": "公視新聞網",
+          "url": "https://news.pts.org.tw/article/839017",
+          "when": "12 月 7 日，台灣時間",
+          "place": "TW"
+        }
+      ]
+    },
+    {
+      "type": "timeline",
+      "title": "這週要看的日子",
+      "items": [
+        {
+          "when": "12.8",
+          "label": "新光人壽交調查報告",
+          "note": "金管會要求 8 日前交，台灣人壽案另由金管會督導"
+        },
+        {
+          "when": "12.9",
+          "label": "輝達交季報",
+          "note": "原訂 4 日，延到 9 日向美國證管會申報；以色列信任投票最快這天，也可能更晚"
+        },
+        {
+          "when": "12.10",
+          "label": "黃仁勳閉門說明",
+          "note": "美國眾議院情報委員會；台灣北部與東半部這天雨勢最廣之一"
+        },
+        {
+          "when": "12.11",
+          "label": "花蓮驗票預計完成",
+          "note": "雲林驗票至少一週，兩縣當選證書都另擇日頒發"
+        },
+        {
+          "when": "12.13",
+          "label": "以色列信任投票最後期限",
+          "note": "週日，艾森科特要在這天前過國會關"
+        },
+        {
+          "when": "12.17",
+          "label": "盧特尼克出席參議院",
+          "note": "美國商務部長，被指阻撓晶片走私調查，出席作證"
+        }
+      ],
+      "caption": "日期以來源標示為準；外國事件為當地日期"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Gadi Eisenkot's incoming Israeli gov't facing myriad challenges",
+      "publisher": "半島電視台",
+      "date": "2026-12-07",
+      "url": "https://www.aljazeera.com/news/2026/12/7/gadi-eisenkots-poisoned-chalice",
+      "note": "W1：席次、各黨態度、納坦雅胡說法、挑戰"
+    },
+    {
+      "title": "Ex-general Eisenkot forms Israeli government. What's next?",
+      "publisher": "半島電視台",
+      "date": "2026-12-07",
+      "url": "https://www.aljazeera.com/news/2026/12/7/israeli-opposition-leader-eisenkot-forms-a-government-whats-next",
+      "note": "W1：信任投票期限（最遲週日）、席次"
+    },
+    {
+      "title": "Israel's Eisenkot a 'beleaguered, embattled leader going in'",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-07",
+      "url": "https://www.france24.com/en/video/20261207-israel-s-eisenkot-a-beleaguered-embattled-leader-going-in",
+      "note": "W1：一週內國會批准、極右派批評"
+    },
+    {
+      "title": "輝達季度財報延後申報 黃仁勳12/10再赴國會",
+      "publisher": "公視新聞網",
+      "date": "2026-12-07",
+      "url": "https://news.pts.org.tw/article/839021",
+      "note": "W2：延至 9 日申報、10 日閉門會議、台灣客戶營收、各方說法"
+    },
+    {
+      "title": "In closed-door testimony, Nvidia's Huang said 'I don't know' 122 times",
+      "publisher": "半島電視台",
+      "date": "2026-12-05",
+      "url": "https://www.aljazeera.com/news/2026/12/5/nvidia-ceo-accused-of-willful-blindness-after-transcript-released",
+      "note": "W2：向證管會揭露內控重大缺失、延後季報"
+    },
+    {
+      "title": "台股重挫2077點 跌破年線收3萬8886點",
+      "publisher": "公視新聞網",
+      "date": "2026-12-07",
+      "url": "https://news.pts.org.tw/article/839022",
+      "note": "W2：台股收盤、分析師說法、台灣供應鏈"
+    },
+    {
+      "title": "輝達加強出口審查 仁寶華碩否認暫停出貨",
+      "publisher": "中央社",
+      "date": "2026-12-06",
+      "url": "https://cna.com.tw/news/afe/202612060063.aspx",
+      "note": "W2：加強審查台灣出口 AI 伺服器、仁寶華碩說法"
+    },
+    {
+      "title": "Humanitarians seek $37 billion for aid operations in 2027",
+      "publisher": "聯合國新聞",
+      "date": "2026-12-07",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1168943",
+      "note": "W3：總額、人數、各國最大項、弗萊徹引文"
+    },
+    {
+      "title": "UN increases 2027 aid appeal citing Ebola and El Nino",
+      "publisher": "半島電視台",
+      "date": "2026-12-07",
+      "url": "https://www.aljazeera.com/news/2026/12/7/un-increases-2027-aid-appeal-citing-ebola-and-el-nino",
+      "note": "W3：今年到位約 46%、2.34 億人需要、伊波拉與聖嬰"
+    },
+    {
+      "title": "Romania rejects Russia's demands for NATO troops to leave Eastern Europe",
+      "publisher": "半島電視台",
+      "date": "2026-12-07",
+      "url": "https://www.aljazeera.com/news/2026/12/7/romania-rejects-russias-demands-on-natos-eastern-flank-posture",
+      "note": "W4：俄羅斯要求、羅馬尼亞外長與北約秘書長回應"
+    },
+    {
+      "title": "What is the new 'Perijove' COVID variant and where has it spread?",
+      "publisher": "半島電視台",
+      "date": "2026-12-07",
+      "url": "https://www.aljazeera.com/news/2026/12/7/what-is-the-new-perijove-covid-variant-and-where-has-it-spread",
+      "note": "W5：PJ.2.1 來源、擴散、風險、專家說法"
+    },
+    {
+      "title": "世界衛生組織發布新冠病毒PJ.2.1變異株風險評估　呼籲民眾尤其是重症高風險族群儘早接種新冠疫苗",
+      "publisher": "衛生福利部疾病管制署",
+      "date": "2026-12-04",
+      "url": "https://www.cdc.gov.tw/Bulletin/Detail/i5qc-f6mx-KOijFl_1AZnQ?typeid=9",
+      "note": "W5：定序占比、台灣首例、接種呼籲"
+    },
+    {
+      "title": "劉建國當選證書臨時延期頒發 中選會：尊重驗票、擇日致送",
+      "publisher": "公視新聞網",
+      "date": "2026-12-07",
+      "url": "https://news.pts.org.tw/article/839019",
+      "note": "T1：雲林、花蓮驗票進度與時程"
+    },
+    {
+      "title": "中選會：尊重雲林花蓮法院驗票　縣長當選證書擇日致送、不影響交接",
+      "publisher": "中央社",
+      "date": "2026-12-07",
+      "url": "https://www.cna.com.tw/news/aipl/202612070219.aspx",
+      "note": "T1：中選會聲明原文、雲林 173 票"
+    },
+    {
+      "title": "花蓮縣長選舉驗票第2天　完成59票箱查驗",
+      "publisher": "中央社",
+      "date": "2026-12-07",
+      "url": "https://www.cna.com.tw/news/aipl/202612070257.aspx",
+      "note": "T1：花蓮 357 票差、驗票進度"
+    },
+    {
+      "title": "約54萬筆客戶資料遭異常存取 金管會督導台灣人壽究因",
+      "publisher": "公視新聞網",
+      "date": "2026-12-07",
+      "url": "https://news.pts.org.tw/article/839017",
+      "note": "T2：筆數、資料項目、金管會、近期同類事件"
+    },
+    {
+      "title": "未來一週2波東北季風接力 8日午後北、東部轉雨",
+      "publisher": "中央社",
+      "date": "2026-12-07",
+      "url": "https://www.cna.com.tw/news/ahel/202612070225.aspx",
+      "note": "T3：鋒面與東北季風時程、氣溫"
+    }
+  ]
+}
