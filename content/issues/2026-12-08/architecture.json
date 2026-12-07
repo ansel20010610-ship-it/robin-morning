@@ -1,0 +1,250 @@
+{
+  "column": "architecture",
+  "date": "2026-12-08",
+  "title": "泰姬陵主室的兩口棺，一口正中、一口偏西",
+  "dek": "上層擺的是紀念用的假棺，遺體在樓下。皇帝那一口比較大，沒有擺在正中。",
+  "brief": "泰姬陵上層主室有兩口紀念棺：皇后慕塔茲的在正中，皇帝沙賈汗的比較大，擺在西側，真正的遺體都在樓下。陵體 1632 年動工，建築群一般認為 1653 年完工。後來吊燈被拿走又補過，花園在 20 世紀初改成了英式草坪。",
+  "topic_key": "architecture:taj-mahal",
+  "name_zh": "泰姬瑪哈陵",
+  "form": "reverse",
+  "voice": "walker",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/1280px-Taj_Mahal_%28Edited%29.jpeg",
+    "width": 1280,
+    "height": 842,
+    "alt": "藍天白雲底下，一座白色大理石的陵墓：正中間是一個洋蔥形的大圓頂，頂上有金屬尖飾；圓頂下是方正的主體，正面有一個高大的拱形凹門，兩旁各有兩層較小的拱窗；主體四個角落各立一座細長的白色塔，塔身分成幾段；前方一條筆直的長水池通向陵體，兩側是修剪整齊的草地、柏樹和紅色石板步道。",
+    "caption": "泰姬瑪哈陵從花園這一側（陵體正面）看。照片由 Yann 拍攝、Jim Carter 修圖，Commons 標示 2010 年。中間是主圓頂，四角各有一座宣禮塔（minaret）。",
+    "credit": "Yann（修圖：Jim Carter）／Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg",
+    "made": "2010"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "先講結局。**泰姬瑪哈陵**的上層主室裡，有兩口石棺。一口在房間正中央，一口在它的西邊。西邊那口比較大，底座也略高，棺蓋上雕了一個筆盒。一般介紹說，這是整個建築群裡最明顯的一處不對稱。"
+    },
+    {
+      "type": "p",
+      "text": "社長，先交代背景。泰姬陵在印度北部的阿格拉（Agra）城，緊靠亞穆納河（Yamuna），是一座陵墓，不是宮殿，也不是廟。正中那口棺屬於**慕塔茲・瑪哈**，西邊較大的那口屬於她的丈夫**沙賈汗**。沙賈汗是蒙兀兒帝國的第五位皇帝，在位 1628 到 1658 年。蒙兀兒是 16 到 19 世紀統治印度大部分地區的伊斯蘭王朝，慕塔茲是沙賈汗的妻子之一。"
+    },
+    {
+      "type": "p",
+      "text": "這兩口棺其實都是假的。英文叫 cenotaph，是紀念用的棺，裡面不放遺體。真正的遺體在**下層墓室**，要從南側入口室的階梯走下去。下層比上層樸素，兩人的遺體排在南北軸上，臉朝西，也就是麥加的方向。Wikipedia 的解釋是，伊斯蘭傳統不讓墳墓裝飾得太繁複。"
+    },
+    {
+      "type": "svg",
+      "title": "陵墓上層主室：兩座紀念棺的位置（平面示意）",
+      "svg": "<svg viewBox=\"0 0 640 360\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"泰姬陵上層主室平面示意：八角形房間，慕塔茲的紀念棺在正中央，沙賈汗較大的紀念棺在它西側（左邊），不在對稱的位置上\">\n<path class=\"soft\" d=\"M250,30 L390,30 L470,110 L470,250 L390,330 L250,330 L170,250 L170,110 Z\"/>\n<path class=\"ink line\" d=\"M250,30 L390,30 L470,110 L470,250 L390,330 L250,330 L170,250 L170,110 Z\" fill=\"none\" stroke-width=\"2\"/>\n<path class=\"muted line\" d=\"M320,18 L320,342\" fill=\"none\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/>\n<rect class=\"paper\" x=\"298\" y=\"125\" width=\"44\" height=\"110\" stroke-width=\"1.5\"/>\n<rect class=\"ink line\" x=\"298\" y=\"125\" width=\"44\" height=\"110\" fill=\"none\" stroke-width=\"2\"/>\n<rect class=\"accent\" x=\"212\" y=\"112\" width=\"52\" height=\"136\" fill-opacity=\"0.25\" stroke-width=\"1.5\"/>\n<rect class=\"accent line\" x=\"212\" y=\"112\" width=\"52\" height=\"136\" fill=\"none\" stroke-width=\"2\"/>\n<text class=\"ink\" x=\"320\" y=\"184\" text-anchor=\"middle\" font-size=\"13\">慕塔茲</text>\n<text class=\"ink\" x=\"320\" y=\"202\" text-anchor=\"middle\" font-size=\"13\">在正中</text>\n<text class=\"accent\" x=\"238\" y=\"176\" text-anchor=\"middle\" font-size=\"13\">沙賈汗</text>\n<text class=\"accent\" x=\"238\" y=\"194\" text-anchor=\"middle\" font-size=\"12\">較大</text>\n<text class=\"muted\" x=\"320\" y=\"12\" text-anchor=\"middle\" font-size=\"12\">北</text>\n<text class=\"muted\" x=\"40\" y=\"184\" text-anchor=\"middle\" font-size=\"13\">西</text>\n<text class=\"muted\" x=\"600\" y=\"184\" text-anchor=\"middle\" font-size=\"13\">東</text>\n<text class=\"muted\" x=\"320\" y=\"354\" text-anchor=\"middle\" font-size=\"12\">南（主門朝花園）</text>\n<path class=\"muted line\" d=\"M130,184 L206,184\" fill=\"none\" stroke-width=\"1\"/>\n<text class=\"muted\" x=\"132\" y=\"170\" font-size=\"12\">1666 年後才放進來</text>\n</svg>",
+      "caption": "示意，不按比例，只畫相對位置。依據：Wikipedia〈Taj Mahal〉〈Origins and architecture of the Taj Mahal〉對主室與兩座 cenotaph（紀念棺，不裝遺體；真正的遺體在下層墓室）的描述；沙賈汗那座在慕塔茲西側、較大、底座略高。",
+      "credit": "原創"
+    },
+    {
+      "type": "p",
+      "text": "沙賈汗那口是最後放進去的。他 1658 年被兒子奧朗則布（Aurangzeb）宣告不適任，軟禁在阿格拉堡，一直關到 1666 年 1 月 22 日去世，享年 74 歲。奧朗則布讓他葬在慕塔茲旁邊，還拒絕了公主 Jahanara 辦國葬的計畫。"
+    },
+    {
+      "type": "p",
+      "text": "兩口棺為什麼這樣排，我手上的資料沒講原因，只能照圖說位置：慕塔茲在房間的幾何正中央，沙賈汗在西側。"
+    },
+    {
+      "type": "h",
+      "text": "1631 年 6 月 17 日"
+    },
+    {
+      "type": "p",
+      "text": "時間倒回 1631 年 6 月 17 日。慕塔茲在今天印度中央邦的布爾漢普爾（Burhanpur），生下她的第 14 個孩子，女兒 Gauhar Ara Begum，當天因為產後大出血去世。遺體先暫葬在當地一座有圍牆的花園。同年 12 月掘出來，運到阿格拉，葬在亞穆納河岸的一棟小建築裡。"
+    },
+    {
+      "type": "p",
+      "text": "沙賈汗同一年就下令建陵。研究者 Ebba Koch 說，他悲痛到「據說誰也安慰不了」，閉門服喪一年。據 Wikipedia 轉引另一位學者 Wayne Begley，他再露面時頭髮白了，背也彎了。"
+    },
+    {
+      "type": "h",
+      "text": "動工，和一筆很大的帳"
+    },
+    {
+      "type": "p",
+      "text": "1632 年動工。陵體 1648 年完成，整個建築群一般認為 1653 年完工。造價估計 3,200 萬盧比，換成 2015 年的幣值，約 528 億盧比，也就是 8.27 億美元。工匠和工人超過 2 萬人；印度政府的遊客官網還說，有一千頭大象運材料，選址就花了將近 6 個月。"
+    },
+    {
+      "type": "p",
+      "text": "誰設計的，其實不確定。常被歸給宮廷建築師 Ustad Ahmad Lahori（1649 年去世），可是主要證據是他二兒子 Lutfullah Muhandis 寫的詩，稱父親是「國王的建築師」，蓋了慕塔茲的陵墓。官方史書只點名了兩位監工。史官則記，皇帝每天和建築師、監工開會，還對設計做過「適當的修改」。"
+    },
+    {
+      "type": "h",
+      "text": "河邊的地基，和 15 公里的坡道"
+    },
+    {
+      "type": "p",
+      "text": "陵體蓋在河岸，地基這件事我只能講到官網轉述宮廷史官的那一句：沿河挖了一排井，井裡填滿石頭。"
+    },
+    {
+      "type": "p",
+      "text": "白色大理石出自拉賈斯坦的 Makrana。紅砂岩來自 Sikri 和 Dholpur 的採石場，用在基座和其他建築。大理石上還嵌了 28 種寶石和半寶石，官網列的來源遠到中國、西藏和阿拉伯。這些材料靠一條 15 公里長的夯土坡道運上來，用牛和象拉專門做的大車。"
+    },
+    {
+      "type": "p",
+      "text": "Tavernier 的記載說，拱的鷹架和模架全是磚砌的。傳說皇帝讓人把磚拆掉，一週就清光了。現代學者不信，認為用竹鷹架加木坡道比較可能。另一個常聽到的說法是工匠被砍手，Wikipedia 說，沒有具體證據支持這種死傷和殘害的說法。",
+      "tag": "傳聞"
+    },
+    {
+      "type": "h",
+      "text": "看得見的兩個地方"
+    },
+    {
+      "type": "p",
+      "text": "先看四座**宣禮塔**。宣禮塔本來是清真寺旁邊呼喚禮拜的細高塔，這裡立在河側基座的四個角，各超過 40 公尺，是真的能用的宣禮塔，每座有兩層陽台，把塔分成約三段。看頭圖，四角各一座白塔，塔身的分段看得出來。"
+    },
+    {
+      "type": "p",
+      "text": "這四座塔刻意略往外傾。一般的說法是，萬一倒下，材料會往外落，不會砸到陵體。這筆帳算得實在。2010 年陵體出現裂縫，宣禮塔有傾斜的跡象，Wikipedia 把它連到地下水下降，原因並沒有查明。"
+    },
+    {
+      "type": "p",
+      "text": "再看陵體上的字。主要字體是 thuluth，用碧玉或黑大理石嵌出來。較高的面板，字刻得略大一點，因為從下往上看，字會被視角壓歪，放大一點可以減少這個效果。官網列出用了 15 章《古蘭經》，也說大門上的銘文邀請讀者進入天堂。圓頂內側底部，經文旁邊有書法家 Amanat Khan Shirazi 的簽名，官網的原句翻成白話是：「這是微不足道的 Amanat Khan Shirazi 寫的。」"
+    },
+    {
+      "type": "h",
+      "text": "花園，和那條河"
+    },
+    {
+      "type": "p",
+      "text": "再看整體的平面。這是波斯式四分花園（charbagh）：兩條水道十字交叉，把花園分成四塊，整個建築群占地 17 公頃。一般這種花園陵墓，陵體放在花園正中央，泰姬陵卻放在花園靠河的一端。Ebba Koch 的看法是，這是把原本供人遊憩的河岸花園形式，改用在宗教建築上。另有學者說，如果把河對岸的 Mehtab Bagh 花園也算進來，陵體其實在一座被真河切開的花園正中央。這兩種都是看法。",
+      "tag": "詮釋"
+    },
+    {
+      "type": "svg",
+      "title": "整座建築群怎麼排（平面示意）",
+      "svg": "<svg viewBox=\"0 0 640 400\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"泰姬陵建築群平面示意：北邊是亞穆納河，河對岸是 Mehtab Bagh，陵體在花園靠河的北端，花園被十字水道分成四塊，南端是大門\">\n<rect class=\"soft\" x=\"150\" y=\"12\" width=\"340\" height=\"56\" fill-opacity=\"0.6\"/>\n<text class=\"muted\" x=\"320\" y=\"46\" text-anchor=\"middle\" font-size=\"14\">河對岸：Mehtab Bagh 花園</text>\n<path class=\"soft\" d=\"M20,86 Q160,70 320,88 T620,84 L620,128 Q480,142 320,126 T20,130 Z\" fill-opacity=\"0.9\"/>\n<text class=\"ink\" x=\"320\" y=\"112\" text-anchor=\"middle\" font-size=\"14\">亞穆納河（Yamuna）</text>\n<rect class=\"paper\" x=\"228\" y=\"150\" width=\"184\" height=\"46\" stroke-width=\"1.5\"/>\n<rect class=\"ink line\" x=\"228\" y=\"150\" width=\"184\" height=\"46\" fill=\"none\" stroke-width=\"2\"/>\n<rect class=\"accent\" x=\"278\" y=\"153\" width=\"84\" height=\"40\" fill-opacity=\"0.3\" stroke-width=\"1.5\"/>\n<rect class=\"accent line\" x=\"278\" y=\"153\" width=\"84\" height=\"40\" fill=\"none\" stroke-width=\"2\"/>\n<circle class=\"ink line\" cx=\"236\" cy=\"158\" r=\"6\" fill=\"none\" stroke-width=\"2\"/>\n<circle class=\"ink line\" cx=\"404\" cy=\"158\" r=\"6\" fill=\"none\" stroke-width=\"2\"/>\n<circle class=\"ink line\" cx=\"236\" cy=\"188\" r=\"6\" fill=\"none\" stroke-width=\"2\"/>\n<circle class=\"ink line\" cx=\"404\" cy=\"188\" r=\"6\" fill=\"none\" stroke-width=\"2\"/>\n<text class=\"ink\" x=\"320\" y=\"178\" text-anchor=\"middle\" font-size=\"14\">陵體</text>\n<text class=\"muted\" x=\"214\" y=\"172\" text-anchor=\"end\" font-size=\"12\">宣禮塔</text>\n<path class=\"muted line\" d=\"M216,176 L230,183\" fill=\"none\" stroke-width=\"1\"/>\n<rect class=\"soft\" x=\"170\" y=\"206\" width=\"300\" height=\"156\" fill-opacity=\"0.5\"/>\n<rect class=\"ink line\" x=\"170\" y=\"206\" width=\"300\" height=\"156\" fill=\"none\" stroke-width=\"1.5\"/>\n<path class=\"accent line\" d=\"M320,206 L320,362 M170,284 L470,284\" fill=\"none\" stroke-width=\"3\"/>\n<text class=\"ink\" x=\"245\" y=\"250\" text-anchor=\"middle\" font-size=\"13\">四分花園</text>\n<text class=\"ink\" x=\"395\" y=\"250\" text-anchor=\"middle\" font-size=\"13\">（charbagh）</text>\n<text class=\"accent\" x=\"326\" y=\"300\" font-size=\"12\">十字水道</text>\n<rect class=\"ink\" x=\"290\" y=\"366\" width=\"60\" height=\"22\" fill-opacity=\"0.15\" stroke-width=\"1.5\"/>\n<text class=\"ink\" x=\"320\" y=\"381\" text-anchor=\"middle\" font-size=\"12\">大門</text>\n<path class=\"muted line\" d=\"M536,180 L536,120\" fill=\"none\" stroke-width=\"1\"/>\n<text class=\"muted\" x=\"610\" y=\"150\" text-anchor=\"end\" font-size=\"12\">北</text>\n<path class=\"muted line\" d=\"M600,168 L600,128 M594,136 L600,126 L606,136\" fill=\"none\" stroke-width=\"1.5\"/>\n</svg>",
+      "caption": "示意，不按比例，北邊朝上。依據：Wikipedia〈Taj Mahal〉〈Origins and architecture of the Taj Mahal〉對四分花園、陵體靠河、河對岸 Mehtab Bagh 的描述。",
+      "credit": "原創"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "photo",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/View_of_Taj_Mahal_from_Mehtab_Bagh_gardens.jpg/1280px-View_of_Taj_Mahal_from_Mehtab_Bagh_gardens.jpg",
+      "width": 1280,
+      "height": 853,
+      "alt": "天空多雲，畫面正中遠處是白色的圓頂陵墓，兩側各有兩座細塔；近處是一大片草地，中間有一條裸露泥土的長條溝，兩側是修剪過的矮樹籬，樹籬外是高大的綠樹。",
+      "caption": "從亞穆納河對岸的 Mehtab Bagh 花園看陵體的北面（河側），LittleDwangs 2010 年 8 月 13 日拍攝。陵體不在花園正中，而是在河邊，從這裡看是在河的另一頭。",
+      "credit": "LittleDwangs／Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:View_of_Taj_Mahal_from_Mehtab_Bagh_gardens.jpg",
+      "made": "2010"
+    },
+    {
+      "type": "p",
+      "text": "Mehtab Bagh 的發現，讓印度考古調查局（ASI）推測，這條河是設計時就被當成「天堂之河」之一納入的。那座花園還牽出另一個傳說：「黑泰姬」，說沙賈汗想在河對岸再蓋一座黑大理石的雙子陵。這個說法能追到 Tavernier 的記述。1990 年代在 Mehtab Bagh 挖掘，發現所謂的黑色廢墟，其實是變黑的白石。",
+      "tag": "傳聞"
+    },
+    {
+      "type": "h",
+      "text": "現在有多少是原來的"
+    },
+    {
+      "type": "p",
+      "text": "先看拿走的。18 世紀蒙兀兒帝國之後，巴拉特布爾（Bharatpur）的賈特（Jat）統治者攻擊這個建築群，拿走了吊燈和金銀屏。官網還說，1857 年起義期間，英國士兵和官員損毀了陵體，鑿走寶石和青金石；這一條只有官網這樣寫。"
+    },
+    {
+      "type": "p",
+      "text": "再看補上的。英國人寇松爵士（Lord Curzon）下令大修，1908 年完成。他還訂了室內的大吊燈，仿開羅一座清真寺的，花園也改成了英式草坪。這兩樣，都不是沙賈汗那個年代的東西。"
+    },
+    {
+      "type": "p",
+      "text": "1942 年，陵體搭起鷹架做偽裝，防日軍空襲；1965 年和 1971 年的戰爭又搭了兩次。1983 年列入世界遺產。現在的麻煩是空氣：污染讓大理石泛黃，1997 年最高法院在 M. C. Mehta 案下令，劃出 10,400 平方公里的「泰姬三角地帶」（Taj Trapezium Zone）。2022 到 2023 財政年度，來的訪客約 500 萬。"
+    },
+    {
+      "type": "facts",
+      "title": "泰姬瑪哈陵（Taj Mahal）",
+      "items": [
+        [
+          "位置",
+          "印度北方邦阿格拉（Agra），亞穆納河（Yamuna）南岸"
+        ],
+        [
+          "建造年代",
+          "1632 年動工；陵體 1648 年完成，整個建築群一般認為 1653 年完工"
+        ],
+        [
+          "委託人",
+          "沙賈汗（Shah Jahan，蒙兀兒第五位皇帝），為 1631 年去世的妻子慕塔茲・瑪哈（Mumtaz Mahal）而建"
+        ],
+        [
+          "設計者",
+          "不確定；常被歸給宮廷建築師烏斯塔德・艾哈邁德・拉合里（Ustad Ahmad Lahori），但史書沒有明載"
+        ],
+        [
+          "規模",
+          "基座邊長約 95.5 公尺、高 6 公尺；主圓頂高 23 公尺；四座宣禮塔各超過 40 公尺；建築群約 17 公頃"
+        ],
+        [
+          "材料",
+          "拉賈斯坦邦 Makrana 的白大理石，嵌入 28 種寶石與半寶石；基座與側殿用紅砂岩"
+        ],
+        [
+          "世界遺產",
+          "1983 年登錄"
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Taj Mahal",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Taj_Mahal",
+      "note": "2026-12-07 讀前 20 萬字元（頁面標示長 21 萬字，文末為參考文獻）；頁面未標修訂日。用到：1631 年 6 月 17 日慕塔茲去世、1632 動工與 1648／1653 完工、造價與 2 萬工人、基座與圓頂尺寸、宣禮塔外傾、Makrana 大理石與 28 種寶石、花園 17 公頃、15 公里坡道、賈特人洗劫、1908 寇松修復、1942 偽裝、1983 世遺、1997 泰姬三角地帶、2010 起裂縫與傾斜跡象、黑泰姬與砍手傳說。Koch、Begley 等學者是頁面轉引。"
+    },
+    {
+      "title": "Origins and architecture of the Taj Mahal",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Origins_and_architecture_of_the_Taj_Mahal",
+      "note": "2026-12-07 讀前 10 萬字元；頁面未標修訂日。用到：沙賈汗 cenotaph 在慕塔茲西側、較大、「the only asymmetric element in the entire complex」（Wikipedia 自己的話，無署名學者）、下層墓室樸素與臉朝西、井狀基礎、磚鷹架與其傳說、書法字體隨高度放大、Koch 與其他學者對花園位置的兩種看法、「We do not know precisely who designed the Taj Mahal」。"
+    },
+    {
+      "title": "Mumtaz Mahal",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Mumtaz_Mahal",
+      "note": "2026-12-07 讀。1631 年 6 月 17 日死於布爾漢普爾、產後大出血、第 14 個孩子、先暫葬 Zainabad 再於同年 12 月遷往阿格拉；Ebba Koch 說沙賈汗「reportedly inconsolable」並閉門服喪一年（頁面轉引）。"
+    },
+    {
+      "title": "Shah Jahan",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Shah_Jahan",
+      "note": "2026-12-07 讀前 10 萬字元。1658 年被奧朗則布軟禁於阿格拉堡、1666 年 1 月 22 日去世、奧朗則布讓他葬在慕塔茲旁。"
+    },
+    {
+      "title": "Ustad Ahmad Lahori",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Ustad_Ahmad_Lahori",
+      "note": "2026-12-07 讀。建築師身分「not definitely known」；證據主要是兒子 Lutfullah Muhandis 的詩；官方史書只點名監工 Makramat Khan 與 Mir 'Abd al-Karim。"
+    },
+    {
+      "title": "History of The Taj Mahal",
+      "publisher": "Taj Mahal 官方遊客網站（tajmahal.gov.in，印度政府）",
+      "date": "",
+      "url": "https://www.tajmahal.gov.in/history-of-the-taj-mahal.aspx",
+      "note": "2026-12-07 讀。2 萬人與千頭大象、選址近 6 個月、Abdul Hamid Lahori 記沿河挖井填石、各地寶石來源、1857 年英軍損毀、寇松大修與吊燈、花園改英式草坪。官網寫首席建築師是 Ustad Isha Khan，與 Wikipedia 的 Ahmad Lahori 對不上，正文寫成設計者不確定。"
+    },
+    {
+      "title": "Calligraphy（Scripting the Taj Esteem）",
+      "publisher": "Taj Mahal 官方遊客網站（tajmahal.gov.in，印度政府）",
+      "date": "",
+      "url": "https://tajmahal.gov.in/calligraphy.aspx",
+      "note": "2026-12-07 讀。Amanat Khan Shirazi 簽名原句、15 章《古蘭經》、較高面板字體略放大以減少從下往上看的歪斜。頁面未標日期。"
+    }
+  ],
+  "updated_at": "2026-12-08T01:49:19+08:00"
+}
