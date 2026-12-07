@@ -3496,7 +3496,7 @@ async function boot() {
       const fbView = main.querySelector(".wrap > .wire .tk[open]") ? main.querySelector(".wrap > .wire").dataset.view : "";
       enteredFront = false; viewFront();
       for (const cls of opened) { const d = [...main.querySelectorAll("details")].find((x) => x.className === cls); if (d) d.open = true; }
-      const wire = fbView && main.querySelector(".wrap > .wire");
+      const wire = fbView ? main.querySelector(".wrap > .wire") : null; // "" && … would be "", and ""?.querySelector throws
       if (wire?.querySelector(".tk").open) { wire.dataset.view = fbView; drawWire(wire, lastWire); }
       const b = href ? same(href)[nth] || same(href)[0] : null;
       if (b) window.scrollBy(0, b.getBoundingClientRect().top - y0);
