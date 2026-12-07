@@ -1,0 +1,312 @@
+{
+  "column": "music",
+  "date": "2026-12-08",
+  "title": "報上先登了，蓋希文只剩五週寫《藍色狂想曲》",
+  "dek": "他本來以沒時間為由推掉了委託，名字卻先上了報。首演那天，鋼琴獨奏還沒寫完，他得用下巴點一下，叫樂團接回來。",
+  "brief": "1924 年 1 月初，報紙先登出蓋希文在寫爵士協奏曲，離首演只剩約五週。他在火車上想好結構，首演時獨奏還沒寫完，靠下巴一點讓樂團接回來。這首《藍色狂想曲》，你大概在伍迪・艾倫的《曼哈頓》開場聽過。",
+  "topic_key": "music:gershwin-rhapsody-in-blue",
+  "updated_at": "2026-12-08T00:52:38+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "form": "scene",
+  "voice": "listener",
+  "hero": {
+    "type": "figure",
+    "id": "hero",
+    "kind": "portrait",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/7/72/Portrait_of_George_Gershwin_LCCN2004662906.jpg",
+    "width": 1011,
+    "height": 1297,
+    "alt": "一張黑白人像照：一個頭髮往後梳的男人，穿 V 領毛衣、白襯衫和有圓點的領帶，上半身斜坐，臉轉向畫面右側，目光望向遠處；左上方垂著一道布簾，背景大半是黑的，臉和手臂被側光照亮。",
+    "caption": "蓋希文（George Gershwin）的肖像，Carl Van Vechten 拍攝，1937 年，收在美國國會圖書館。這是《藍色狂想曲》首演十三年後、他過世那年的照片，不是 1924 年的樣子。",
+    "credit": "Carl Van Vechten；美國國會圖書館；經 Wikimedia Commons 上傳",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_George_Gershwin_LCCN2004662906.jpg",
+    "made": "1937"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "1924 年 1 月初，紐約 52 街和百老匯路口的 Ambassador 撞球間。**蓋希文**（George Gershwin）正跟朋友 Buddy DeSylva 打球，哥哥伊拉（Ira Gershwin）讀到報上一則消息：《紐約論壇報》有一篇沒署名的短文，說「George Gershwin is at work on a jazz concerto」。意思是，蓋希文正在寫一首爵士協奏曲。"
+    },
+    {
+      "type": "p",
+      "text": "這件事，他其實推掉過。蓋希文當時 25 歲，是百老匯的紅人，他的歌〈Swanee〉由 Al Jolson 錄成唱片，樂譜賣了一百萬份以上。前一年 11 月 1 日，樂團領班 **Paul Whiteman** 在一場獨唱會上聽到他，請他替一場全爵士音樂會寫一首像協奏曲的作品，地點在紐約的 Aeolian Hall。蓋希文說時間不夠，沒答應。"
+    },
+    {
+      "type": "p",
+      "text": "報上同一則還寫了音樂會的日子：2 月 12 日。離首演大約五週，他的名字先登出來了。Whiteman 隔天打電話來，說對手 Vincent Lopez 可能要偷這個點子，一點時間都不能浪費。"
+    },
+    {
+      "type": "facts",
+      "title": "這首曲子",
+      "items": [
+        [
+          "作品",
+          "《藍色狂想曲》（Rhapsody in Blue），蓋希文作曲"
+        ],
+        [
+          "寫給誰",
+          "Paul Whiteman 的樂團，1924 年 2 月 12 日在紐約 Aeolian Hall 首演，蓋希文自己彈鋼琴"
+        ],
+        [
+          "配器",
+          "Ferde Grofé，Whiteman 樂團的編曲者；今天常聽的交響樂團版是他 1942 年的版本"
+        ],
+        [
+          "最初的名字",
+          "《American Rhapsody》，後來由哥哥伊拉建議改名"
+        ],
+        [
+          "長度",
+          "約 16 分鐘（伯恩斯坦 1959 年錄音 16 分 25 秒）"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "五週，一首曲子"
+    },
+    {
+      "type": "p",
+      "text": "蓋希文 1 月 7 日動筆。國會圖書館收著他的鉛筆原稿，第一頁寫著「RHAPSODY IN BLUE – FOR JAZZ BAND AND PIANO」，就是《藍色狂想曲》。不過最早的暫定名是《American Rhapsody》。伊拉看過美國畫家惠斯勒的畫展，建議改成現在這個名字。"
+    },
+    {
+      "type": "p",
+      "text": "整首的結構，是他在去波士頓的火車上想出來的。他後來對傳記作者說：「It was on the train, with its steely rhythms, its rattle-ty bang」。火車的鋼鐵節奏、哐啷哐啷的聲響，他形容成「a sort of musical kaleidoscope of America」，一個美國的音樂萬花筒。開頭單簧管的那段音型，來自他自己的筆記本；中段那個抒情的大旋律，是回紐約後在一場聚會上對著鋼琴即興時想到的。"
+    },
+    {
+      "type": "p",
+      "text": "他交出來的是雙鋼琴的短譜。把它變成樂團聲音的，是 Whiteman 樂團的編曲者 **Ferde Grofé**。這個工作叫配器：旋律、節奏都有了，由他決定哪一段交給哪些樂器。研究手稿的學者說，旋律和節奏全是蓋希文的，但絕大部分鋼琴以外的聲部是 Grofé 選的。Grofé 在 2 月 4 日配完，離首演八天。"
+    },
+    {
+      "type": "p",
+      "text": "有一處他沒寫完：鋼琴獨奏。蓋希文的第二稿在那裡留白，Grofé 的總譜只在那裡寫了一句給指揮 Whiteman 的話，**wait for nod**，等點頭。"
+    },
+    {
+      "type": "timeline",
+      "title": "從報紙到音樂廳",
+      "caption": "《論壇報》那則消息在不同來源裡寫 1 月 3 日或 4 日，這裡取多數來源的 4 日。",
+      "items": [
+        {
+          "when": "1923.11.1",
+          "label": "Whiteman 聽到蓋希文",
+          "note": "在戈蒂埃（Éva Gauthier）的獨唱會上"
+        },
+        {
+          "when": "1924.1.4",
+          "label": "《紐約論壇報》登出消息",
+          "note": "說蓋希文正在寫一首爵士協奏曲"
+        },
+        {
+          "when": "1924.1.7",
+          "label": "蓋希文動筆",
+          "note": "國會圖書館藏的原稿日期"
+        },
+        {
+          "when": "1924.2.4",
+          "label": "Grofé 配完器",
+          "note": "距首演八天"
+        },
+        {
+          "when": "1924.2.12",
+          "label": "首演",
+          "note": "Aeolian Hall，下雪的週二下午"
+        },
+        {
+          "when": "1924.6.10",
+          "label": "錄成唱片",
+          "note": "Whiteman 樂團與蓋希文，約 9 分鐘的縮短版"
+        },
+        {
+          "when": "1942 年",
+          "label": "Grofé 的交響樂團版",
+          "note": "今天最常聽到的版本"
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "下雪的週二下午"
+    },
+    {
+      "type": "p",
+      "text": "首演是 2 月 12 日，下雪的週二下午，現場約有 1,100 位聽眾。音樂會叫「An Experiment in Modern Music」，現代音樂的一次實驗。Whiteman 的業務經理說，這場是「purely educational」，純粹教育性的。節目單很長，據《美國遺產》雜誌，輪到蓋希文時，悶熱的廳裡已經有人在打瞌睡。《藍色狂想曲》排在倒數第二首，後面還有艾爾加的《威風凜凜進行曲》。"
+    },
+    {
+      "type": "p",
+      "text": "第一個出聲的是單簧管手 **Ross Gorman**。蓋希文原本寫的是一段 17 個音的音階。排練時 Gorman 半開玩笑，把它吹成一路滑上去的長音，中間沒有一格一格的音階，行話叫滑音。蓋希文聽了喜歡，請他上台照這樣吹，還要盡量加 wail，也就是哀鳴。據《美國遺產》，當時多數單簧管手想都不會想去試。"
+    },
+    {
+      "type": "p",
+      "text": "輪到鋼琴獨奏，有一部分是即興。蓋希文彈了幾小節，用下巴一點，示意 Whiteman 讓樂團接回來。"
+    },
+    {
+      "type": "p",
+      "text": "最後一個和弦之後，先是一陣安靜，然後掌聲響起，全場起立，蓋希文被叫回台上鞠躬好幾次。評論家就沒這麼一致："
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Deems Taylor**（《紐約世界報》）：粗糙，但暗示了音樂裡從沒有人說過的新東西。",
+        "**Samuel Chotzinoff**：說它「made an honest woman out of jazz」，把爵士變成了正經女人。",
+        "**Lawrence Gilman**（《論壇報》，2 月 13 日）：旋律與和聲「so derivative, so stale, so inexpressive!」，抄來的、陳腐的、什麼都表達不出來。"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "這場音樂會還賠了錢：Whiteman 自己出了約 11,000 美元，票房只收進約 4,000 美元。"
+    },
+    {
+      "type": "h",
+      "text": "後來怎麼紅起來"
+    },
+    {
+      "type": "p",
+      "text": "Whiteman 一個月後在 Aeolian Hall 重演，兩個月後在卡內基廳再演。6 月 10 日，Whiteman 樂團和蓋希文錄成唱片，是約 9 分鐘的縮短版，Gorman 也吹了那一聲滑音。據《美國遺產》，1924 年底前樂團演了這首 84 次，這版唱片賣了一百萬張；到 1937 年蓋希文以 38 歲過世，他靠這首賺了超過 25 萬美元。"
+    },
+    {
+      "type": "p",
+      "text": "今天最常聽的，不是首演那一版。Grofé 1926 年為劇院樂團改過一版，1942 年又做了完整的交響樂團版，現在多半聽 1942 年這版。"
+    },
+    {
+      "type": "h",
+      "text": "你大概在哪裡聽過"
+    },
+    {
+      "type": "p",
+      "text": "伍迪・艾倫 1979 年的電影《曼哈頓》，開場是一串紐約街景，配的就是這首的單簧管開頭。迪士尼 1999 年的《幻想曲 2000》有一段用它，設定在 1930 年代的紐約，畫風模仿漫畫家 Al Hirschfeld，講四個想換一種生活的紐約人。聯合航空長年把它放進廣告和機艙影片，連芝加哥歐海爾機場的一條連接走道也放。"
+    },
+    {
+      "type": "h",
+      "text": "這次聽哪一版"
+    },
+    {
+      "type": "p",
+      "text": "這次挑的是伯恩斯坦（Leonard Bernstein）一人身兼鋼琴與指揮的版本，樂團是哥倫比亞交響樂團，1959 年 6 月 23 日錄在布魯克林的聖喬治飯店，長 16 分 25 秒。NPR 的 Ted Libbey 說他的鋼琴有「smoky, sultry jazziness」，煙霧瀰漫、悶熱挑逗的爵士味。按下播放，一開始就是那一聲單簧管。"
+    },
+    {
+      "type": "music",
+      "composer": "蓋希文（George Gershwin）",
+      "work": "《藍色狂想曲》",
+      "work_original": "Rhapsody in Blue",
+      "composed": "1924 年（1 月 7 日動筆，2 月 12 日首演）；Ferde Grofé 配器",
+      "performers": "伯恩斯坦（Leonard Bernstein）鋼琴兼指揮　哥倫比亞交響樂團（Columbia Symphony Orchestra）",
+      "recording": "Sony Classical，1959 年 6 月 23 日錄音於紐約布魯克林的聖喬治飯店（St. George Hotel）",
+      "duration": "約 16 分鐘",
+      "movements": [
+        "單一樂章，不分段"
+      ],
+      "spotify": {
+        "album": "",
+        "tracks": [],
+        "query": "Gershwin Rhapsody in Blue Bernstein Columbia Symphony Orchestra",
+        "artist_hint": "Bernstein",
+        "track_filter": [
+          "Rhapsody in Blue"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Gershwin's Rhapsody in Blue: Wait for Nod",
+      "publisher": "美國國會圖書館（Library of Congress）部落格",
+      "date": "2020-12",
+      "url": "https://blogs.loc.gov/loc/2020/12/gershwins-rhapsody-in-blue-wait-for-nod/",
+      "note": "原稿第一頁與 1924-01-07 日期、「wait for nod」、獨奏即興、Grofé 與 Gershwin 的分工、1,100 位聽眾、Bañagale 與 Gershwin 1928 年的引文；2026-12-08 查閱"
+    },
+    {
+      "title": "Rhapsody in Blue at 100",
+      "publisher": "美國國會圖書館音樂組部落格",
+      "date": "2024-02",
+      "url": "https://blogs.loc.gov/music/2024/02/rhapsody-in-blue-at-100/",
+      "note": "《論壇報》「jazz concerto」、Whiteman 在 Gauthier 獨唱會聽到 Gershwin、音樂會名稱與經理的話、重演與 1924-06-10 錄音；2026-12-08 查閱"
+    },
+    {
+      "title": "Gershwin's Rhapsody at 100: Still Capturing the American Character",
+      "publisher": "美國國會圖書館部落格",
+      "date": "2024-02",
+      "url": "https://blogs.loc.gov/loc/2024/02/gershwins-rhapsody-at-100-still-capturing-the-american-character/",
+      "note": "首演當天是下雪的週二下午、手稿館藏；2026-12-08 查閱"
+    },
+    {
+      "title": "Rhapsody in Blue",
+      "publisher": "維基百科（Wikipedia）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Rhapsody_in_Blue",
+      "note": "委託經過、撞球間、Goldberg 引文（轉引 Goldberg 1958）、Gorman 滑音、評論、錄音、版本、公版；只讀前 100,000 字；2026-12-08 查閱"
+    },
+    {
+      "title": "How George Gershwin wrote Rhapsody in Blue",
+      "publisher": "Classic FM",
+      "date": "未註明",
+      "url": "http://www.classicfm.com/composers/gershwin/how-wrote-rhapsody-in-blue-history/",
+      "note": "報紙日期、Ambassador Billiard Parlor、五週期限、Gorman 玩笑、改名《Rhapsody in Blue》；2026-12-08 查閱"
+    },
+    {
+      "title": "A Century of Rhapsody in Blue",
+      "publisher": "The Saturday Evening Post",
+      "date": "2024-02",
+      "url": "https://www.saturdayeveningpost.com/2024/02/a-century-of-rhapsody-in-blue/",
+      "note": "報導原文、17 個音的音階與滑音、首演反應與各家評論、Whiteman 的虧損；2026-12-08 查閱"
+    },
+    {
+      "title": "1924: Seventy-Five Years Ago",
+      "publisher": "美國遺產（American Heritage）",
+      "date": "未註明",
+      "url": "https://americanheritage.com/1924-seventy-five-years-ago",
+      "note": "只讀 1924-02-12 音樂會那一段：節目單長度、聽眾打瞌睡、唱片銷量；2026-12-08 查閱"
+    },
+    {
+      "title": "Gershwin's Rhapsody in Blue premieres in New York",
+      "publisher": "EBSCO Research Starters",
+      "date": "未註明",
+      "url": "https://www.ebsco.com/research-starters/music/gershwins-rhapsody-blue-premieres-new-york",
+      "note": "Whiteman 的準備與排練、中段旋律的來歷、首演反應、Deems Taylor 的評語；2026-12-08 查閱"
+    },
+    {
+      "title": "Aeolian Building (42nd Street)",
+      "publisher": "維基百科（Wikipedia）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Aeolian_Building_(42nd_Street)",
+      "note": "音樂廳在艾奧利安樓裡、約 1,100 座、1912 年啟用；只讀搜尋摘要；2026-12-08 查閱"
+    },
+    {
+      "title": "Jazz Classics Bernstein",
+      "publisher": "Apple Music Classical",
+      "date": "2007",
+      "url": "https://classical.music.apple.com/ca/album/425739859",
+      "note": "伯恩斯坦與哥倫比亞交響樂團錄音的長度（16 分 25 秒）、廠牌；2026-12-08 查閱"
+    },
+    {
+      "title": "Bernstein Plays Gershwin's Rhapsody In Blue",
+      "publisher": "NPR（Ted Libbey）",
+      "date": "未註明",
+      "url": "https://www.npr.org/2011/07/18/105855746/rhapsody-in-blue-gershwin-at-his-greatest",
+      "note": "1959-06-23 於布魯克林聖喬治飯店錄音；頁面當時 503，只讀搜尋摘要；2026-12-08 查閱"
+    },
+    {
+      "title": "Manhattan (1979 film)",
+      "publisher": "維基百科（Wikipedia）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Manhattan_(1979_film)",
+      "note": "電影開場配這首曲子；2026-12-08 查閱"
+    },
+    {
+      "title": "Fantasia 2000",
+      "publisher": "維基百科（Wikipedia）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Fantasia_2000",
+      "note": "《幻想曲 2000》以這首曲子為底的段落；2026-12-08 查閱"
+    },
+    {
+      "title": "What Is American Music?（《紐約論壇報》1924-01-04 那則，經轉引）",
+      "publisher": "Serenade Magazine",
+      "date": "未註明",
+      "url": "https://serenademagazine.com/?p=21182",
+      "note": "「George Gershwin is at work on a jazz concerto…」原句經此轉引；只讀搜尋摘要；2026-12-08 查閱"
+    }
+  ]
+}
