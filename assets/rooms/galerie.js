@@ -142,8 +142,9 @@ export function along(A, B, d) {
   const px = dx.length ? dx.reduce((s, v) => s + v, 0) / dx.length : 0, m = px ? Math.min(1, EDGE / Math.abs(px)) : 1;
   const cutL = (b) => Boolean(b) && b[0] <= 0.5, cutR = (b) => Boolean(b) && b[2] >= 803.5;
   const ss = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
-  // （淡出到底也留 0.004，看不見：透明度 0 的那一層 WebKit 先不畫，等它淡入的那一格才畫，走到一半卡一下——12-07 量到 88 ms）
-  const op = (el, v) => { if (!el) return; const s = v >= 0.999 ? "" : Math.max(0.004, v).toFixed(3); if (el.style.opacity !== s) el.style.opacity = s; };
+  // 交接的格子整段都夾在 0.004～0.999 之間，看不出來：透明度剛好 0 的那一層 WebKit 先不畫、等淡入那一格才畫；剛好 1 和不到 1 之間一換，
+  // 那一層要重做——兩種都在走到一半卡一下（12-07 量到 88、109 ms）。只有一站畫了的格子整段不動（不透明）。
+  const op = (el, v) => { if (!el) return; const s = Math.min(0.999, Math.max(0.004, v)).toFixed(3); if (el.style.opacity !== s) el.style.opacity = s; };
   let plan = null;
   const schedule = (oa, ob) => {
     const byI = (o) => new Map([...o.querySelectorAll(".pl-galerie-w[data-i]")].map((el) => [el.dataset.i, el]));
@@ -163,7 +164,7 @@ export function along(A, B, d) {
   return { px, each(t, oa, ob) {
     if (!plan) plan = schedule(oa, ob);
     for (const c of plan) {
-      if (!c.w) { op(c.a, 1); op(c.b, 1); continue; }
+      if (!c.w) { for (const el of [c.a, c.b]) if (el?.style.opacity) el.style.opacity = ""; continue; }
       const v = ss((t - c.w[0]) / (c.w[1] - c.w[0]));
       op(c.a, 1 - v * v); op(c.b, v);
     }
