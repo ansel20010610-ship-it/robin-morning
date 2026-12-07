@@ -3,11 +3,11 @@
   "date": "2026-12-08",
   "title": "兩個一樣的可頌，你憑什麼挑左邊那個",
   "dek": "萊布尼茲說，說不出理由你就挑不了；克拉克說，人又不是天平。兩人靠一位王妃傳信，一路吵到萊布尼茲過世。",
-  "brief": "店員把兩個看起來一模一樣的可頌放在你面前，你很餓，非挑一個不可。1715 到 1716 年，德國的萊布尼茲和英國的克拉克透過威爾斯王妃卡洛琳傳信，為「沒有理由，能不能選」吵了五個回合。一個說世上根本沒有兩個一樣的東西，一個說人不是天平，自己會動。",
+  "brief": "店員把兩個看起來一模一樣的可頌放在你面前，你很餓，非挑一個不可。1715 到 1716 年，德國的萊布尼茲和英國的克拉克透過威爾斯王妃卡洛琳傳信，吵了五個回合，其中一個爭點是「沒有理由，能不能選」。一個說世上根本沒有兩個一樣的東西，一個說人不是天平，自己會動。",
   "topic_key": "philosophy:buridan-ass-leibniz-clarke",
   "form": "dialogue",
   "voice": "socratic",
-  "updated_at": "2026-12-08T02:57:00+08:00",
+  "updated_at": "2026-12-08T03:07:11+08:00",
   "spoiler": null,
   "disclaimer": null,
   "hero": {
@@ -15,8 +15,8 @@
     "kind": "document",
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/A_collection_of_papers_which_passed_between_the_late_learned_Mr._Leibnitz_and_Dr._Clarke_in_the_years_1715_and_1716_relating_to_the_principles_of_natural_philosophy_and_religion_%28IA_b30520022%29.pdf/page5-960px-thumbnail.pdf.jpg",
     "width": 960,
-    "height": 1763,
-    "alt": "一頁泛黃的舊書書名頁，四周有細線框。上半頁用大小不同的字體排著英文書名：A Collection of PAPERS, Which passed between the late Learned Mr. LEIBNITZ, AND Dr. CLARKE, In the Years 1715 and 1716，中間用最大的字印著 PRINCIPLES。下半頁有幾段較小的字，最後一行是 LONDON 與羅馬數字年份 MDCCXVII。",
+    "height": 1764,
+    "alt": "一頁泛黃的舊書書名頁，四周有細線框。上半頁用大小不同的字體排著英文書名：A Collection of PAPERS, Which passed between the late Learned Mr. LEIBNITZ, AND Dr. CLARKE, In the Years 1715 and 1716，中間以大字距印著 PRINCIPLES。下半頁有幾段較小的字，最下面兩行是 LONDON 與羅馬數字年份 MDCCXVII。",
     "caption": "1717 年在倫敦出版的萊布尼茲與克拉克書信集書名頁。信是兩人在 1715、1716 年寫的，萊布尼茲過世後由克拉克編印成書，法文和英文印在左右對頁。",
     "credit": "Samuel Clarke 編，London：James Knapton 印行，1717。掃描：Internet Archive（b30520022，Wellcome Library 藏本），經 Wikimedia Commons",
     "license": "Public domain",
@@ -36,7 +36,7 @@
     },
     {
       "type": "p",
-      "text": "這個問題有個老名字，叫布里丹的驢子。一頭驢子站在兩堆一樣遠、一樣香的乾草中間，找不到先吃哪一堆的理由，最後餓死了。布里丹是十四世紀巴黎大學的哲學家，他自己的書裡其實沒有這頭驢子，比較可能是後來批評他的人掛上去笑他的，笑話的最後一句是：驢子自由了，也死了。到了 1715 年，有兩個人為這件事寫了十封信，一直寫到其中一個人過世。"
+      "text": "這個問題有個老名字，叫布里丹的驢子。一頭驢子站在兩堆一樣遠、一樣香的乾草中間，找不到先吃哪一堆的理由，最後餓死了。布里丹是十四世紀巴黎大學的哲學家，他自己的書裡其實沒有這頭驢子，比較可能是後來批評他的人編來挖苦他的：照他對自由選擇的講法，驢子自由了，也死了。到了 1715 年，德國哲學家萊布尼茲和英國牧師克拉克寫了十封信，其中一個爭點就是這件事。"
     },
     {
       "type": "h",
@@ -52,7 +52,7 @@
     },
     {
       "type": "p",
-      "text": "萊布尼茲的第一封信寫在 1715 年 11 月，王妃把它轉給克拉克。之後兩人一來一往，各寫了五封，都經過她的手。他們吵了好幾件事，我只挑其中一件：沒有理由，能不能選。"
+      "text": "萊布尼茲的第一封信寫在 1715 年 11 月，王妃把它轉給克拉克。連第一封在內，兩人各寫了五封，都經過她的手。他們吵了好幾件事，我只挑其中一件：沒有理由，能不能選。"
     },
     {
       "type": "h",
@@ -76,7 +76,7 @@
     },
     {
       "type": "p",
-      "text": "克拉克回信，第一句先點頭：凡事都有充足理由，只是這個理由常常就是神的意志。可是如果意志非得等一個事先定好的原因才能動，像天平少了比較重的那顆砝碼就不動，那人就沒有選擇可言，只剩命中注定。"
+      "text": "克拉克回信，先點頭：凡事都有充足理由，只是這個理由常常就是神的意志。可是如果意志非得等一個事先定好的原因才能動，像天平少了比較重的那顆砝碼就不動，那人就沒有選擇可言，只剩命中注定。"
     },
     {
       "type": "p",
@@ -84,13 +84,13 @@
     },
     {
       "type": "quote",
-      "text": "可是一個自由的行動者，面前出現兩種以上完全一樣合理的做法時，憑著它自己會動的那個本源，仍然有行動的能力。它可能有很強、很好的理由，不要乾脆什麼都不做；雖然沒有任何理由，能斷定其中哪一種做法比另一種好。",
+      "text": "可是一個自由的行動者，面前出現兩種以上完全一樣合理的做法時，憑著它自己會動的那個本源，仍然有行動的能力。它可能有很強、很好的理由，不要乾脆什麼都不做；雖然可能沒有任何理由，能斷定其中哪一種做法比另一種好。",
       "original": "But a Free Agent, when there appear two, or more, perfectly alike reasonable ways of acting; has still within itself, by virtue of its Self-Motive Principle, a Power of acting: And it may have very strong and good Reasons, not to forbear acting at all; when yet there may be no possible reason to determine one particular Way of doing the thing, to be better than another.",
       "cite": "克拉克致萊布尼茲第五封回信第 1–20 節；1717 年英文原刊（本文自譯）"
     },
     {
       "type": "p",
-      "text": "放回吧台上：你很餓，這就是拿一個可頌的好理由；拿左邊還是右邊，不必再多一個理由，你自己會動。萊布尼茲在第五封信回他：有充足理由做一件事，就一定也有充足理由用某一種方式做，因為每個動作都是具體的。用可頌來說，世上沒有「吃一個可頌」這種動作，只有「吃左邊那個」和「吃右邊那個」。"
+      "text": "放回吧台上：你很餓，這就是拿一個可頌的好理由；拿左邊還是右邊，不必再多一個理由，你自己會動。萊布尼茲第五封信已先回過：有充足理由做一件事，就一定也有充足理由用某一種方式做，因為每個動作都是具體的。用可頌來說，世上沒有「吃一個可頌」這種動作，只有「吃左邊那個」和「吃右邊那個」。"
     },
     {
       "type": "h",
@@ -102,7 +102,7 @@
     },
     {
       "type": "quote",
-      "text": "世上沒有兩個無法分辨的個體。我認識的一位聰明紳士，有一次當著選侯夫人蘇菲殿下的面，在海倫豪森的花園裡和我談話，他以為自己找得到兩片完全一樣的葉子。殿下不信，要他找給她看。他在花園裡跑了很久去找，結果白費力氣。",
+      "text": "世上沒有兩個無法分辨的個體。我認識的一位聰明紳士，有一次當著選侯夫人蘇菲殿下的面，在海倫豪森的花園裡和我談話，他以為自己找得到兩片完全一樣的葉子。殿下激他找給她看。他在花園裡跑了很久去找，結果白費力氣。",
       "original": "There is no such thing as Two Individuals indiscernible from each other. An Ingenious Gentleman of my Acquaintance, discoursing with me, in the presence of Her Electoral Highness the Princess Sophia, in the Garden of Herrenhausen; thought he could find two Leaves perfectly alike. The Princess defied him to do it, and he ran all over the Garden a long time to look for some; but it was to no purpose.",
       "cite": "萊布尼茲致克拉克第四封信第 4 節；依克拉克 1717 年英譯（本文自譯）"
     },
@@ -113,7 +113,7 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/M%C3%BCller%2BSasse_HhsenGroGar_Prosp_1725.jpg/1280px-M%C3%BCller%2BSasse_HhsenGroGar_Prosp_1725.jpg",
       "width": 1280,
       "height": 1028,
-      "alt": "一幅黑白銅版畫，從高空斜看一座長方形的大花園。中段是許多方塊花圃，下半部的小徑從一座圓形大噴泉向四面八方放射出去，花園外圍有一圈水道。最上方中央是宮殿和兩側的長排建築，遠處是平坦的田野。畫面底部印著英文和法文的標題與編號說明。",
+      "alt": "一幅黑白銅版畫，從高空斜看一座長方形的大花園。中段是許多方塊花圃，下半部的小徑從一座圓形大噴泉向四面八方放射出去，花園外圍有一圈水道。最上方中央是宮殿和兩側的長排建築，遠處是丘陵和田地。畫面底部印著英文和法文的標題與編號說明。",
       "caption": "漢諾威近郊的海倫豪森皇家花園（今稱大花園），約 1725 年的鳥瞰銅版畫，上方中央是宮殿，前景是大噴泉。萊布尼茲說，那位紳士就是在這座花園裡到處找兩片一樣的葉子。",
       "credit": "Johann Jacob Müller 繪，Joost van Sasse 刻，Pieter Schenk 出版。數位影像：伯恩大學圖書館 Ryhiner 收藏，經 Wikimedia Commons",
       "license": "Public domain",
@@ -139,15 +139,15 @@
     },
     {
       "type": "p",
-      "text": "退回原來那兩個可頌，這次我在盤子旁放一枚硬幣，正面拿左邊，反面拿右邊。這招早有人想過。一位人稱「鹿特丹的哲學家」的法國學者，替相信人有自由的人講過兩條出路。一條是，就算兩邊一樣值得選，心靈也能只為了用一用自己的自由，就說「我選這個，不選那個」。另一條就是抽籤，抽到短的那根算數。"
+      "text": "退回原來那兩個可頌，這次我在盤子旁放一枚硬幣，正面拿左邊，反面拿右邊。這招早有人想過。一位人稱「鹿特丹的哲學家」的法國學者，替相信人有自由的人講過兩條出路。一條是，人可以自己當家作主，說「我選這個，因為我高興這樣做」。另一條就是抽籤，抽到短的那根算數。"
     },
     {
       "type": "p",
-      "text": "萊布尼茲在他 1710 年出版的《神義論》裡，兩條都回了。第一條，有人說「我選這個，因為我高興」，他說「我高興」本身就已經偏向讓你高興的那一個了。第二條，他說抽籤有出口，可是走不到終點，因為問題被換掉了：做決定的不是你，是籤。你要是說，還是你決定的，只是借了籤，那你就已經不站在兩邊平衡的正中間了，因為籤不平衡，而你把自己綁在籤上。"
+      "text": "萊布尼茲在他 1710 年出版的《神義論》裡，兩條都回了。第一條，有人說「我選這個，因為我高興」，他說「我高興」本身就已經偏向讓你高興的那一個了。第二條，他說抽籤有出口，可是走不到終點，因為問題被換掉了：做決定的不是你，是籤。你要是說，還是你決定的，只是交給籤，那你也不再卡在正中間了：籤分得出長短，你答應照籤走，就跟著偏到一邊。"
     },
     {
       "type": "p",
-      "text": "他還說，自然裡永遠有理由，造成那些看起來靠運氣的事。硬幣落下來是正面，也有它的原因。那你丟了硬幣，拿到左邊那個，這樣算不算你不靠理由就挑了一個？"
+      "text": "他還說，自然裡永遠有理由，造成那些看起來靠運氣的事。照這麼說，硬幣落下是正面，也有原因。那你丟了硬幣，拿到左邊那個，這樣算不算你不靠理由就挑了一個？"
     },
     {
       "type": "h",
@@ -165,7 +165,7 @@
     },
     {
       "type": "p",
-      "text": "他的理由是，宇宙沒辦法被一個從驢子正中間縱切下去的平面，切成兩邊完全一樣的兩半。驢子的內臟左右也不一樣，不是對稱擺著的。所以驢子身上和身外，總有很多我們看不出來的東西，會讓牠走向某一邊。人比驢子自由，可是道理一樣，人也不可能在兩條路中間完全平衡。"
+      "text": "他的理由是：從驢子正中間、由頭到尾切一刀，把整個宇宙分成左右兩半，兩半不可能一模一樣。驢子的內臟左右也不一樣，不是對稱擺著的。所以驢子身上和身外，總有很多我們看不出來的東西，會讓牠走向某一邊。人比驢子自由，可是道理一樣，人也不可能在兩條路中間完全平衡。"
     },
     {
       "type": "p",
@@ -173,7 +173,7 @@
     },
     {
       "type": "p",
-      "text": "隔年克拉克把信印成書，書末加了一行字：萊布尼茲死了，沒能回覆這最後一封。"
+      "text": "隔年克拉克把信印成書，最後一封末尾加了一行字：萊布尼茲死了，沒能回覆這最後一封。"
     },
     {
       "type": "table",
@@ -197,7 +197,7 @@
         [
           "你很餓，非吃一個不可",
           "心裡的理由和動機，作用就像天平上的砝碼；有理由要行動，就一定有理由用某一種方式行動",
-          "人不是天平，天平是被動的，人會自己動；可以有很好的理由行動，卻沒有理由決定哪一種做法比較好"
+          "人不是天平，天平是被動的，人會自己動；可以有好理由行動，卻可能沒有理由決定哪種做法比較好"
         ],
         [
           "給你一枚硬幣，丟到哪個算哪個",
@@ -246,28 +246,28 @@
     {
       "title": "Mr. Leibniz's Fourth Paper",
       "publisher": "G. W. Leibniz；The Newton Project（A Collection of Papers…, 1717）",
-      "date": "2006-09",
+      "date": "2006-10",
       "url": "https://www.newtonproject.ox.ac.uk/view/texts/normalized/THEM00232",
       "note": "Newton Project 轉錄（以 1738 年版為底本，對照 1717 年初版校過）；書信是克拉克 1717 年自己的英譯，萊布尼茲原信用法文。讀第 1–6 節（無差別就沒有選擇、純粹意志是虛構、三個一樣的物體、海倫豪森花園的葉子與顯微鏡下的水滴、兩大原則、同一個東西兩個名字）與第 15 節。引文照此。2026-12-08 查閱。"
     },
     {
       "title": "Dr. Clarke's Fourth Reply",
       "publisher": "Samuel Clarke；The Newton Project（A Collection of Papers…, 1717）",
-      "date": "2006-09",
+      "date": "2006-10",
       "url": "https://www.newtonproject.ox.ac.uk/view/texts/normalized/THEM00233",
       "note": "Newton Project 轉錄（以 1738 年版為底本，對照 1717 年初版校過）；書信是克拉克 1717 年自己的英譯，萊布尼茲原信用法文。讀第 1–6 節（天平是被動的、人有主動的能力、承認葉子與也許水滴不一樣、兩個東西再像也是兩個）與第 15 節。2026-12-08 查閱。"
     },
     {
       "title": "Mr. Leibniz's Fifth Paper",
       "publisher": "G. W. Leibniz；The Newton Project（A Collection of Papers…, 1717）",
-      "date": "2006-09",
+      "date": "2006-11",
       "url": "https://www.newtonproject.ox.ac.uk/view/texts/normalized/THEM00234",
       "note": "Newton Project 轉錄（以 1738 年版為底本，對照 1717 年初版校過）；書信是克拉克 1717 年自己的英譯，萊布尼茲原信用法文。讀第 3、14–17 節（理由像砝碼、充足理由對主動被動都適用、動機含激情與傾向、有理由行動就有理由用某種方式）、第 23 節（水滴不必加也許）、第 69–70 節（沒有動機的意志像伊比鳩魯的偶然）。2026-12-08 查閱。"
     },
     {
       "title": "Dr. Clarke's Fifth Reply",
       "publisher": "Samuel Clarke；The Newton Project（A Collection of Papers…, 1717）",
-      "date": "2006-09",
+      "date": "2006-11",
       "url": "https://www.newtonproject.ox.ac.uk/view/texts/normalized/THEM00235",
       "note": "Newton Project 轉錄（以 1738 年版為底本，對照 1717 年初版校過）；書信是克拉克 1717 年自己的英譯，萊布尼茲原信用法文。讀開頭、第 1–20 節（天平與自己會動的心靈、有知覺的天平、自由行動者仍有行動能力）、第 21–25 節（神為何不能有明智理由造兩塊一樣的物質）、結尾的丐題指控與書末「萊布尼茲因過世未能回覆」的註記。引文照此。2026-12-08 查閱。"
     },
@@ -348,14 +348,14 @@
     {
       "title": "Mr. Leibniz's First Paper",
       "publisher": "G. W. Leibniz；The Newton Project（A Collection of Papers…, 1717）",
-      "date": "2006-09",
+      "date": "2006-08",
       "url": "https://www.newtonproject.ox.ac.uk/view/texts/normalized/THEM00226",
       "note": "只用標題下的一行：being An Extract of a Letter Written in November, 1715。2026-12-08 查閱。"
     },
     {
       "title": "Dr. Clarke's Third Reply",
       "publisher": "Samuel Clarke；The Newton Project（A Collection of Papers…, 1717）",
-      "date": "2006-09",
+      "date": "2006-10",
       "url": "https://www.newtonproject.ox.ac.uk/view/texts/normalized/THEM00231",
       "note": "Newton Project 轉錄（以 1738 年版為底本，對照 1717 年初版校過）；書信是克拉克 1717 年自己的英譯，萊布尼茲原信用法文。讀第 2 節：地球、太陽、月亮放到最遠的恆星那裡，效果一樣卻會推出在同一個地方的矛盾。2026-12-08 查閱。"
     }
