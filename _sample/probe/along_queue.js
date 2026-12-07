@@ -38,7 +38,7 @@
   if (!at()) { location.hash = "#/saved"; for (let n = 0; n < 30 && !at(); n++) await sleep(300); }
   repaint(NOON); await sleep(2000);
   log(`along_queue mode ${mode} click +${clickAt}ms｜日出 ${rise} 日落 ${set}｜正午 ${NOON} 黃昏 ${GOLD}｜起點 ${state()}`);
-  ef.walkTo("galerie.wall0");
+  location.hash = "#/museum"; // wall0 的網址（app.js route → walk）：照手指點的路走過去，網址跟站對得上；walkTo 不換網址，點收藏會變成點同一頁
   const arrived = await settle(() => at() === "galerie.wall0", 25000, mode === "arrive" ? 20 : 100);
   if (!arrived) { post(`END Q ${mode}｜沒走到 wall0：${state()}`); return; }
   if (mode !== "arrive") {
