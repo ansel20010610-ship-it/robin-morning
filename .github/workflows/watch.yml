@@ -10,6 +10,8 @@ name: Issue watch
 # On a Sunday the relay starts a second run at 19:00 (evening=true): the 週日補刊 (15:07 and 17:07) should be done by
 # then, and a day still marked waiting/regenerating, or given up (unfinished), opens or updates the day's issue —
 # before that, nobody would have known until the next morning (2026-11-08).
+# After that evening check, the job 「health save」 stores the week's 體檢 (scripts/health.py --save → state/health/),
+# which the weekly audit did until it stopped on 2026-12-04.
 # A push to content/late.json, content/issues/ or state/runs/ runs the closing step only: an issue whose day is now
 # complete (the 補位, a 補刊 done, a column written by hand) is commented on and closed. A push never opens one — at
 # 03:00 the paper is incomplete by design.
@@ -372,3 +374,42 @@ jobs:
             } > "close-$D.md"
             gh issue comment "$N" --body-file "close-$D.md" && gh issue close "$N" && echo "#$N $D：已結案"
           done
+
+  health:
+    # The Sunday evening run only, after the check (its push moves main away from the live site's version.txt). A
+    # failure shows as this job in red with an error line, and leaves the run green: the backup cron's dedup counts
+    # successful runs only, so a red run would make it check (and comment on the issue) a second time. The name must
+    # not start with "watch": the dedup reads the job names.
+    name: health save
+    needs: check
+    if: ${{ !cancelled() && (inputs.evening == true || github.event.schedule == '0 11 * * 0') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    permissions:
+      contents: write   # no publish after the push: state/ is not part of the site, and a publish here would cancel the 19:00 one
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Save the week's 體檢
+        run: |
+          D=$(TZ=Asia/Taipei date +%F)
+          F="state/health/$D.json"
+          # a backup cron late past midnight is no longer Sunday: no Monday copy (a manual run may save any day)
+          [ "$GITHUB_EVENT_NAME" != schedule ] || [ "$(TZ=Asia/Taipei date +%u)" = 7 ] || { echo "不是週日，這次不存"; exit 0; }
+          # the backup cron runs after the relay's run: a day already saved is left as it is
+          if [ -f "$F" ]; then echo "$F 已經存過，這次不再存"; exit 0; fi
+          git config user.name "robin-morning-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/health.py --save
+          git add state/health
+          git commit -q -m "體檢存檔：$D"
+          for i in 1 2 3; do
+            if git pull -q --rebase origin main && git push -q origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            if git cat-file -e "origin/main:$F" 2>/dev/null; then echo "$F 已經有人存過，這次不再存"; exit 0; fi
+            sleep 5
+          done
+          echo "::error::$D 的體檢存檔推不上 main（三次都失敗）"
+          exit 1
