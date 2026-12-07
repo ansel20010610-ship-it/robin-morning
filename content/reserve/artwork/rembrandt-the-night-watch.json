@@ -1,0 +1,434 @@
+{
+  "column": "artwork",
+  "date": "reserve",
+  "reserve_written": "2026-12-07",
+  "title": "為了塞進兩扇門，《夜巡》被切掉四條",
+  "dek": "荷蘭最有名的一幅畫，1715 年搬家時被切掉四邊，切下來的布一直沒找到。少掉的那一截上，原本站著誰？",
+  "brief": "林布蘭 1642 年的《夜巡》是阿姆斯特丹民兵湊錢訂的團體肖像，收藏它的荷蘭國家博物館說，林布蘭是第一個讓團體肖像裡的人真的在做事的畫家。看它先找隊長伸出來的手、手影裡的城市徽章，和腰上掛著一隻雞的金衣小女孩。1715 年它被切掉四邊，原本的樣子只能從倫敦一幅小摹本看到。",
+  "topic_key": "artwork:rembrandt-the-night-watch",
+  "name_zh": "夜巡",
+  "form": "walk",
+  "voice": "appraiser",
+  "updated_at": "2026-12-07T19:45:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "hero",
+    "kind": "artwork",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg/1280px-The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg",
+    "src_large": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg/3840px-The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg",
+    "width": 1280,
+    "height": 1041,
+    "alt": "橫幅大油畫，背景是昏暗的拱門與磚牆，二十多個拿長槍、長矛和火槍的男人擠在前方。正中央一個穿黑衣、戴黑帽、白色大領子、斜披紅肩帶的男人邁步向前，左手攤開伸向前方；他右邊並肩走著一個穿淺金黃色衣服、戴寬邊白帽、腰繫白色布帶的男人。左邊一個穿紅衣的人低頭擺弄火槍，他身後有一個穿淺金色長裙、戴髮箍的金髮小女孩。左上方一面旗子斜斜舉起。右邊一個人敲著大鼓，鼓前有一隻狗。拱門上方掛著一面橢圓形的盾牌，上面寫滿字。",
+    "caption": "林布蘭，《第二區民兵連，隊長法蘭斯・班寧・柯克》，通稱《夜巡》，1642 年，油彩畫布，館方作品頁標示高 379.5 公分、寬 453.5 公分，阿姆斯特丹國家博物館（SK-C-5，阿姆斯特丹市出借）。",
+    "credit": "林布蘭（Rembrandt van Rijn）／Rijksmuseum, Amsterdam",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg",
+    "made": "1642"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "1715 年 5 月 23 日，阿姆斯特丹市的財務官下了一道命令，要把一幅「林布蘭大畫」清理乾淨，搬進市政廳。命令裡一個字也沒提到要動刀。"
+    },
+    {
+      "type": "quote",
+      "text": "奉令：把掛在火槍手總部大廳的那幅林布蘭大畫清理乾淨，然後放到市政廳的軍事會議室。",
+      "original": "Is geordonneert, omme het groote Stuk Schilderij van Rembrandts hangende op de Saal van de Colveniersdoelen Schoon te maken, en als dan hetzelve te Plaetsen op de Kreygsraats Kamer van het Stadhuys",
+      "cite": "阿姆斯特丹市財務官決議，1715 年 5 月 23 日（據阿姆斯特丹國家博物館作品頁引錄）"
+    },
+    {
+      "type": "p",
+      "text": "可是畫到了市政廳，要擺在兩扇門中間，太大了。於是四邊各被切掉一條，左邊那條最寬，有 64.4 公分。切下來的布，從來沒有找到。"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.0,
+        0.62,
+        0.15,
+        0.36
+      ],
+      "position": "畫面左下角，左緣，約佔寬度七分之一",
+      "caption": "局部：左緣一個戴頭盔的小個子往左跑出畫面，旁邊是一道石牆。1715 年畫被裁掉的四條裡，左邊這條最寬。"
+    },
+    {
+      "type": "table",
+      "title": "1715 年裁掉的四條",
+      "head": [
+        "邊",
+        "裁掉的寬度"
+      ],
+      "rows": [
+        [
+          "左",
+          "64.4 公分"
+        ],
+        [
+          "上",
+          "23.3 公分"
+        ],
+        [
+          "下",
+          "11.3 公分"
+        ],
+        [
+          "右",
+          "7 公分"
+        ]
+      ],
+      "caption": "數字依阿姆斯特丹國家博物館 2021 年 6 月 23 日新聞稿。切下來的部分從未找到。"
+    },
+    {
+      "type": "p",
+      "text": "這幅畫就是**林布蘭的《夜巡》**。林布蘭是十七世紀住在阿姆斯特丹的荷蘭畫家，最出名的是用亮和暗，把人從畫裡「打亮」出來。《夜巡》在 1642 年完成，是他最大、也最有名的一張。館方作品頁寫的尺寸是高 379.5 公分、寬 453.5 公分。"
+    },
+    {
+      "type": "p",
+      "text": "收藏它的是阿姆斯特丹的荷蘭國家博物館。館方說，這是荷蘭最有名、也最重要的一幅畫。館方還說，林布蘭是第一個讓團體肖像裡的人「真的在做事」的畫家。"
+    },
+    {
+      "type": "h",
+      "text": "一群人湊錢，請他畫成一張"
+    },
+    {
+      "type": "p",
+      "text": "畫裡這群人是一支**民兵連**，也就是市民自願組成的隊伍，平常管城市的防衛和治安。在當時，當上隊裡的幹部是很有面子的事。"
+    },
+    {
+      "type": "p",
+      "text": "這一隊拿的是一種叫 klover 的火繩槍，所以叫 Kloveniers，就是火槍手。他們總部新蓋的宴會廳要掛七幅民兵團體肖像，這是其中一幅。"
+    },
+    {
+      "type": "p",
+      "text": "團體肖像的錢大家分攤。倫敦國家藝廊說，畫中人平均每人付大約 100 荷蘭盾，付多少看你在畫裡站得多顯眼。林布蘭一共拿到 1,600 盾。他在 1640 年 12 月以前就接下工作，畫到 1642 年才完成。"
+    },
+    {
+      "type": "p",
+      "text": "一般的民兵畫，大家排得整整齊齊，每張臉打得一樣亮。林布蘭不這樣畫。重要的人放在亮處，次要的人放進陰影，人人朝不同方向看、往不同方向動。館方說，這麼強的明暗對比，在十七世紀的團體肖像裡很少見。"
+    },
+    {
+      "type": "h",
+      "text": "先看隊長那隻手"
+    },
+    {
+      "type": "p",
+      "text": "畫面正中間穿黑衣、斜披紅肩帶的，是**隊長班寧・柯克**。他是律師，畫完幾年後當上阿姆斯特丹市長。他的左手攤開伸向前方，館方說這隻手看起來像要伸出畫面。這個手勢是在叫身旁的副隊長下令，隊伍要出發了。"
+    },
+    {
+      "type": "p",
+      "text": "副隊長范・魯伊滕伯赫一身淺黃色，跟他並肩走。隊長的手在副隊長的上衣投下一個影子，看影子就知道光從哪邊來。影子的拇指和其他手指之間，剛好框住衣服上的阿姆斯特丹市徽。館方的讀法是，林布蘭在說這座城市握在民兵手裡，很安全。"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.44,
+        0.54,
+        0.24,
+        0.22
+      ],
+      "position": "畫面正中，隊長的左手與副隊長的上衣，約佔寬度四分之一",
+      "caption": "局部：隊長攤開的手，和副隊長淺黃色的上衣。館方說，隊長的手影落在副隊長衣服上，拇指和手指之間正好是阿姆斯特丹市徽。"
+    },
+    {
+      "type": "h",
+      "text": "再看那個金色的小女孩"
+    },
+    {
+      "type": "p",
+      "text": "往左看，穿紅衣的人身後有一個**金髮小女孩**，穿淺金色長裙，戴著髮箍。館方說，林布蘭用光帶你去看幾個細節，隊長的手是一個，這個女孩是另一個。"
+    },
+    {
+      "type": "p",
+      "text": "她的腰帶上掛著一隻雞，爪子很大，雞後面還露出一截叫 klover 的槍。館方說，雞爪和 klover 都是這支火槍手連隊的標誌，這個女孩是連隊的「吉祥物」。"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.24,
+        0.56,
+        0.13,
+        0.32
+      ],
+      "position": "畫面左側偏中，穿紅衣的人身後，約佔寬度八分之一",
+      "caption": "局部：穿淺金色長裙的金髮女孩，腰間掛著一隻白色的雞，雞爪朝上。"
+    },
+    {
+      "type": "h",
+      "text": "右邊的鼓，和一聲說不清的槍響"
+    },
+    {
+      "type": "p",
+      "text": "畫面右緣有個鼓手拿著一面大鼓，鼓前有一隻狗在叫。畫裡也有人在用槍。館方說，左邊有人在裝填，中間有人在開火，右邊有人在清槍。倫敦國家藝廊注意到，隊長正後方那個戴頭盔的人好像開了一槍，旁邊另一個火槍手把他的槍管撥開。這裡到底發生了什麼，倫敦說是這幅畫有名的謎題之一。"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.87,
+        0.61,
+        0.13,
+        0.26
+      ],
+      "position": "畫面右緣，鼓手與大鼓，約佔寬度八分之一",
+      "caption": "局部：右緣的鼓手和大鼓，鼓身被畫框切掉一截。倫敦的摹本裡，鼓手露出得更多。"
+    },
+    {
+      "type": "h",
+      "text": "拱門上那面寫滿名字的盾牌"
+    },
+    {
+      "type": "p",
+      "text": "拱門上方掛著一面橢圓形的盾牌，上面寫了 18 個名字，第一個是隊長，第二個是副隊長。倫敦國家藝廊指出，早期的摹本上沒有這面盾牌，還說它幾乎可以確定是畫完很久以後才加上去的。"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.53,
+        0.05,
+        0.13,
+        0.2
+      ],
+      "position": "畫面上方中央，拱門上，約佔寬度八分之一",
+      "caption": "局部：拱門上那面寫滿名字的盾牌，第一行是隊長班寧・柯克。倫敦國家藝廊認為它幾乎可以確定是完成很久以後才加上的，摹本上沒有。"
+    },
+    {
+      "type": "h",
+      "text": "切掉的那一截，只有一幅小摹本記得"
+    },
+    {
+      "type": "p",
+      "text": "摹本就是別人照著原畫畫的複製品。倫敦國家藝廊有一幅，一般歸在**格瑞特・倫丁斯**名下，畫在木板上，66.8 × 85.4 公分，大約半平方公尺，原畫將近 16 平方公尺。它畫在原畫被切之前，所以留下了原本的構圖。"
+    },
+    {
+      "type": "p",
+      "text": "拿它和原畫對照，左端多了一道護牆，牆後站著兩個男人和一個小孩，右邊的鼓手也露出更多。倫敦國家藝廊認為，這幅摹本很可能是隊長自己訂的。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "artwork",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Lundens_-_Nachtwache-Kopie.jpg/1280px-Lundens_-_Nachtwache-Kopie.jpg",
+      "src_large": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Lundens_-_Nachtwache-Kopie.jpg/3840px-Lundens_-_Nachtwache-Kopie.jpg",
+      "width": 1280,
+      "height": 1003,
+      "alt": "和《夜巡》幾乎相同構圖的小幅油畫，但左右兩邊都比較寬。左端多了一道護牆，後面站著兩個男人和一個小孩；左下角的小個子扶著一道欄杆。右邊的鼓手和大鼓露出更多。拱門上方沒有寫名字的盾牌。",
+      "caption": "格瑞特・倫丁斯（歸屬），《夜巡》摹本，1642 年以後，油彩木板，66.8 × 85.4 公分，倫敦國家藝廊（NG289）。畫在原畫被裁之前，左端護牆後的兩個男人和一個小孩，原畫裡已經沒有。",
+      "credit": "Gerrit Lundens（歸屬），仿林布蘭／National Gallery, London",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Lundens_-_Nachtwache-Kopie.jpg",
+      "made": "1642 年以後"
+    },
+    {
+      "type": "detail",
+      "of": "f1",
+      "region": [
+        0.0,
+        0.48,
+        0.2,
+        0.48
+      ],
+      "position": "摹本左端，約佔寬度五分之一",
+      "caption": "局部：摹本左端，護牆後的兩個男人和一個小孩，左下角的小個子一手扶著欄杆。"
+    },
+    {
+      "type": "p",
+      "text": "2021 年，國家博物館照著這幅摹本把四條補回來，印在板子上，暫時圍在原畫四周。補上之後，隊長和副隊長不再站在正中間，而是偏到中央右邊。館長塔可・迪比茨說，這樣才看得出林布蘭原本的構圖更有動感。"
+    },
+    {
+      "type": "h",
+      "text": "三百多年的病歷"
+    },
+    {
+      "type": "p",
+      "text": "「夜巡」這個名字不是林布蘭取的。畫原本沒有題名，館方說「夜巡」最早出現在 1797 年的文件裡。Google Arts & Culture 編輯部寫過一篇介紹，認為這幅畫幾乎可以確定畫的不是夜裡，被叫成「夜巡」的時候，畫面多半已經被凡尼斯裡一層層的髒污弄得很暗。凡尼斯是油畫最外面那層透明保護漆，放久了會變黃、積灰。"
+    },
+    {
+      "type": "p",
+      "text": "1975 年 9 月 14 日，一名男子拿鋸齒刀在畫上割了 12 刀，割的是隊長和副隊長，刀口長約 50 公分。1990 年又有人噴酸，警衛很快出手，酸只傷到凡尼斯。"
+    },
+    {
+      "type": "p",
+      "text": "1975 年那次修復，也換掉了兩塊早年補破洞的舊補丁。其中一塊來自鼓的正中央，約 12 × 8 公分，取下後夾在修復紀錄裡保存下來。鼓上那個洞是怎麼來的，館方也說不準。"
+    },
+    {
+      "type": "timeline",
+      "title": "《夜巡》的病歷",
+      "items": [
+        {
+          "when": "1640.12 前",
+          "label": "接到委託",
+          "note": "畫中一名民兵在這之前去世"
+        },
+        {
+          "when": "1642 年",
+          "label": "完成",
+          "note": "掛進火槍手民兵總部的大廳"
+        },
+        {
+          "when": "1715 年",
+          "label": "搬進市政廳",
+          "note": "四邊被裁，左邊最多"
+        },
+        {
+          "when": "1797 年",
+          "label": "「夜巡」一名首見於文件",
+          "note": "畫原本沒有題名"
+        },
+        {
+          "when": "1808 年",
+          "label": "由阿姆斯特丹市借給博物館",
+          "note": ""
+        },
+        {
+          "when": "1911 年",
+          "label": "第一次被刀割",
+          "note": ""
+        },
+        {
+          "when": "1939–1945",
+          "label": "戰時疏散",
+          "note": "1942 年起藏在馬斯垂克聖彼得山的洞穴"
+        },
+        {
+          "when": "1975.9.14",
+          "label": "被割 12 刀",
+          "note": "之後換掉鼓上的舊補丁"
+        },
+        {
+          "when": "1990 年",
+          "label": "被噴酸",
+          "note": "警衛及時制止，只傷到凡尼斯"
+        },
+        {
+          "when": "2019 年",
+          "label": "「守夜行動」開始",
+          "note": "館方對這幅畫規模最大的研究"
+        }
+      ],
+      "caption": "依阿姆斯特丹國家博物館作品頁、〈10 things about Rembrandt's Night Watch〉、〈Brittle varnish〉與 2021 年新聞稿整理。館方說這幅畫至少處理過 25 次。"
+    },
+    {
+      "type": "p",
+      "text": "下次看到《夜巡》，可以往右邊找那面大鼓。鼓身中央畫了一個圓孔，周圍繞著一圈小圓點，鼓身有一截被畫框切掉了。在倫敦那幅小摹本裡，這個鼓手露出得更多。"
+    },
+    {
+      "type": "facts",
+      "title": "作品資料",
+      "items": [
+        [
+          "作品",
+          "《第二區民兵連，隊長法蘭斯・班寧・柯克》，通稱《夜巡》（De Nachtwacht／The Night Watch）"
+        ],
+        [
+          "作者",
+          "林布蘭（Rembrandt van Rijn，1606–1669），阿姆斯特丹"
+        ],
+        [
+          "年代",
+          "1642 年"
+        ],
+        [
+          "媒材與尺寸",
+          "油彩畫布，館方作品頁標示高 379.5 公分、寬 453.5 公分"
+        ],
+        [
+          "現在在哪裡",
+          "阿姆斯特丹國家博物館（館藏號 SK-C-5，阿姆斯特丹市出借）"
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Night Watch, Militia Company of District II under the Command of Captain Frans Banninck Cocq, Rembrandt van Rijn, 1642（SK-C-5）",
+      "publisher": "Rijksmuseum",
+      "date": "2026-12-07",
+      "url": "https://www.rijksmuseum.nl/en/collection/SK-C-5",
+      "note": "查閱日期。作品說明（first to paint figures in a group portrait actually doing something；company mascot）、荷蘭文著錄（鼓手、腰掛死雞的女孩、吠叫的狗、旗手）、盾牌上 18 個名字、簽名 Rembrandt f 1642、尺寸 379.5 × 453.5 cm、阿姆斯特丹市出借；provenance：1653 年 Schaep 首次記載、1715 年 5 月 23 日市財務官決議原文（SAA, Thesaurieren Ordinaris, Resolutieboek）、1808 年 Trippenhuis"
+    },
+    {
+      "title": "10 things about Rembrandt's Night Watch",
+      "publisher": "Rijksmuseum",
+      "date": "2026-12-07",
+      "url": "https://www.rijksmuseum.nl/en/story/10-things-about-rembrandt-s-night-watch",
+      "note": "查閱日期。題名 1797 年首見；1640 年 12 月前接委託；1911、1975、1990 三次攻擊；1939 年疏散、1942 年馬斯垂克洞穴；1715 年移市政廳、為塞進兩扇門之間切掉四塊；1898 年搬到市立博物館；隊長手影與市徽；裝填、開火、清槍；至少處理 25 次"
+    },
+    {
+      "title": "For the first time in 300 years The Night Watch is complete again",
+      "publisher": "Rijksmuseum（新聞稿）",
+      "date": "2021-06-23",
+      "url": "https://www.rijksmuseum.nl/en/press/press-releases/for-the-first-time-in-300-years-the-night-watch-is-complete-again",
+      "note": "四條寬度（左 64.4、右 7、上 23.3、下 11.3 公分）；剩下的原畫 379.5 × 436 cm（與作品頁寬度不同，正文用作品頁）；倫丁斯摹本 1642–1655、隊長訂製；Kloveniersdoelen 宴會廳七幅民兵畫；Dibbits、Roelofs 引語；Operation Night Watch 2019 年夏天開始。AI 補圖本報不用"
+    },
+    {
+      "title": "A hole in The Night Watch",
+      "publisher": "Rijksmuseum",
+      "date": "2021-07-23",
+      "url": "https://www.rijksmuseum.nl/en/story/a-hole-in-the-night-watch",
+      "note": "1975/76 年換掉兩塊舊補丁；鼓中央那塊約 12 × 8 cm，1975 年 10 月 20 日取下並保存；1698 年帳簿修補破洞、1840 年代 Trippenhuis 木匠錘子穿畫"
+    },
+    {
+      "title": "Brittle varnish",
+      "publisher": "Rijksmuseum（Esther van Duin，繪畫修復師）",
+      "date": "2021-05-26",
+      "url": "https://www.rijksmuseum.nl/en/story/brittle-varnish",
+      "note": "1947 年的凡尼斯到 1972 年變脆變黃；1973 年處理方案；1975 年 9 月 14 日 12 刀"
+    },
+    {
+      "title": "Operation Night Watch",
+      "publisher": "Rijksmuseum",
+      "date": "2026-12-07",
+      "url": "https://www.rijksmuseum.nl/en/story/operation-night-watch",
+      "note": "查閱日期。2019 年啟動，館方稱對這幅畫規模最大的研究"
+    },
+    {
+      "title": "The Night Watch（線上展）",
+      "publisher": "Rijksmuseum／Google Arts & Culture",
+      "date": "2026-12-07",
+      "url": "https://artsandculture.google.com/story/dALSivMco4xIJA",
+      "note": "查閱日期。館方提供的線上展：隊長手勢與手影、光的方向、重要人物在亮處、十七世紀團體肖像通常均勻打光；第一幅動起來的民兵畫；女孩腰上的雞爪與 klover、連隊吉祥物；中士坎普指向左邊；一隻眼、戴扁帽的人可能是林布蘭"
+    },
+    {
+      "title": "Uncovering the Hidden Details of 'The Night Watch'",
+      "publisher": "Google Arts & Culture（編輯部撰文）",
+      "date": "2026-12-07",
+      "url": "https://artsandculture.google.com/story/cwXR16Hnd0PwSQ",
+      "note": "查閱日期。署名 Google Arts & Culture，非館方文字：幾乎可以確定不是夜景、凡尼斯積灰使畫面變暗；女孩金衣金髮。該文說題名始於 18 世紀初，與館方 1797 年不符，正文從館方"
+    },
+    {
+      "title": "Gerrit Lundens, after Rembrandt, The Company of Captain Banning Cocq ('The Nightwatch')（NG289）",
+      "publisher": "The National Gallery, London",
+      "date": "2026-12-07",
+      "url": "https://www.nationalgallery.org.uk/paintings/gerrit-lundens-after-rembrandt-the-company-of-captain-banning-cocq-the-nightwatch",
+      "note": "查閱日期。摹本 66.8 × 85.4 cm、油彩木板、1857 年 Halford 遺贈；約 0.5 對將近 16 平方公尺；左端兩男一孩與更多鼓手；盾牌幾乎確定是後加；可能由隊長訂製、家族相簿水彩照此摹本；1,600 盾、平均每人約 100 盾；班寧・柯克律師、後任市長；隊長身後開槍之謎"
+    },
+    {
+      "title": "Trimmed, splashed and slashed: the anatomy of Rembrandt's The Night Watch",
+      "publisher": "The Art Newspaper（Nancy Kenney）",
+      "date": "2019-02-19",
+      "url": "https://www.theartnewspaper.com/2019/02/19/trimmed-splashed-and-slashed-the-anatomy-of-rembrandts-the-night-watch",
+      "note": "1975 年鋸齒刀劃隊長與副隊長約十二次、刀口長約 50 cm；1990 年 4 月酸噴在左前景紅衣火槍手、只滲進凡尼斯；至少襯背四次（1975–76、1945、1851、1795，可能 1758）"
+    },
+    {
+      "title": "File:The Nightwatch by Rembrandt - Rijksmuseum.jpg",
+      "publisher": "Wikimedia Commons（影像來源 Rijksmuseum）",
+      "date": "2026-12-07",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg",
+      "note": "查閱日期。頭圖，公有領域，原檔 14168 × 11528；畫面描述與局部位置依此圖"
+    },
+    {
+      "title": "File:Lundens - Nachtwache-Kopie.jpg",
+      "publisher": "Wikimedia Commons（影像來源 National Gallery, London）",
+      "date": "2026-12-07",
+      "url": "https://commons.wikimedia.org/wiki/File:Lundens_-_Nachtwache-Kopie.jpg",
+      "note": "查閱日期。倫丁斯摹本，公有領域（PD-Art）"
+    }
+  ]
+}
