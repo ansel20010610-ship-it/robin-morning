@@ -130,10 +130,11 @@ async function slide(L, from, to) {
 // 沿牆走時引擎問房間的兩件事（enfilade.js walkAlong 的 along；兩站各自那一面由引擎照牆的平面帶著走）：
 //  px：畫框與作品整段走下來在畫面上移幾 px（畫心四角 q 在兩站的位置差，兩站都看得到的那幾格平均；框面比牆近幾公分，引擎拿它算平面的
 //      深度，畫框才不會在牆上滑）。
-//  each(t, a, b)：每一格用哪一站裁的那一塊——出發那一格定好，走的當中不換。一站裁到畫面邊上的框缺一截（box 碰到 0 或 804），切口一走進
-//      畫面就破相：另一站那塊整段都完整，整段就用它（兩塊都完整用 B 那塊，到站那一格跟站上一樣）；兩塊都會破的，兩塊疊在同一個位置
-//      一起畫，缺的那截由另一塊補上。不淡入淡出：WebKit 上一層的透明度從 0 或 1 換到中間值，那一層要重畫，走到一半卡 88～109 ms；
-//      整段夾在中間值，2→3 那段整個停 2 秒（12-07 量的）。
+//  each(t, a, b)：走到 t（0＝A、1＝B，照位置）時每一格怎麼畫。一站裁到畫面邊上的框缺一截（box 碰到 0 或 804），切口一走進畫面就破相：
+//      只有一塊整段完整的，整段用它；兩塊都會破的，兩塊疊在同一個位置一起畫，缺的那截由另一塊補上（這兩種出發時定好，走的當中不換）。
+//      兩塊都完整的（框的立體邊兩站看的角度不同，樣子差一點）：整段從 A 那塊慢慢換成 B 那塊，兩頭各是那一站原本的樣子。
+//      淡入淡出只動框（.pl-galerie-f）和畫（.pl-galerie-p）這兩小塊、整段夾在 0.004～0.999：動整格（.pl-galerie-w 是整張 804×1748）的透明度，
+//      WebKit 每格開一張整頁大的圖層，走到一半卡 88～109 ms、2→3 那段整個停 2 秒；剛好 0 或 1 換到中間值，那一層也要重做（12-07 量的）。
 export function along(A, B, d) {
   const VA = VIEW[A], VB = VIEW[B];
   if (!VA || !VB) return {};
@@ -141,20 +142,30 @@ export function along(A, B, d) {
   list.forEach((w, i) => { const k = shapeOf(w), a = VA.cells[i]?.[k]?.q, b = VB.cells[i]?.[k]?.q; if (a && b) a.forEach((p, j) => dx.push(b[j][0] - p[0])); });
   const px = dx.length ? dx.reduce((s, v) => s + v, 0) / dx.length : 0;
   const cutL = (b) => Boolean(b) && b[0] <= 0.5, cutR = (b) => Boolean(b) && b[2] >= 803.5;
-  let set = false;
+  const parts = (w) => [...w.children].filter((e) => e.matches(".pl-galerie-f, .pl-galerie-p"));
+  const op = (els, v) => { const s = Math.min(0.999, Math.max(0.004, v)).toFixed(3); for (const e of els) if (e.style.opacity !== s) e.style.opacity = s; };
+  let fade = null;
   return { px, each(t, oa, ob) {
-    if (set) return;
-    set = true;
-    const byI = (o) => new Map([...o.querySelectorAll(".pl-galerie-w[data-i]")].map((el) => [el.dataset.i, el]));
-    const mb = byI(ob);
-    for (const [i, a] of byI(oa)) {
-      const b = mb.get(i);
-      if (!b) continue; // 只有一站畫了它：整段用那一塊（另一站看不到它，所以它的切口一直在畫面外）
-      const k = a.dataset.k, ba = VA.cells[i]?.[k]?.box, bb = VB.cells[i]?.[k]?.box;
-      // 牆往左移（往深處走，px < 0）：A 那塊右邊的切口會走進畫面、B 那塊左邊的切口要到最後才走出去；往回走反過來
-      const aOk = px < 0 ? !cutR(ba) : !cutL(ba), bOk = px < 0 ? !cutL(bb) : !cutR(bb);
-      if (bOk) a.style.visibility = "hidden"; else if (aOk) b.style.visibility = "hidden";
+    if (!fade) {
+      fade = [];
+      const byI = (o) => new Map([...o.querySelectorAll(".pl-galerie-w[data-i]")].map((el) => [el.dataset.i, el]));
+      const mb = byI(ob);
+      for (const [i, a] of byI(oa)) {
+        const b = mb.get(i);
+        if (!b) continue; // 只有一站畫了它：整段用那一塊（另一站看不到它，所以它的切口一直在畫面外）
+        const k = a.dataset.k, ba = VA.cells[i]?.[k]?.box, bb = VB.cells[i]?.[k]?.box;
+        // 牆往左移（往深處走，px < 0）：A 那塊右邊的切口會走進畫面、B 那塊左邊的切口要到最後才走出去；往回走反過來
+        const aOk = px < 0 ? !cutR(ba) : !cutL(ba), bOk = px < 0 ? !cutL(bb) : !cutR(bb);
+        if (aOk && bOk) {
+          const pa = parts(a), pb = parts(b);
+          for (const e of [...pa, ...pb]) e.style.willChange = "opacity";
+          fade.push([pa, pb]);
+        } else if (bOk) a.style.visibility = "hidden";
+        else if (aOk) b.style.visibility = "hidden";
+      }
     }
+    const x = Math.max(0, Math.min(1, t)), v = x * x * (3 - 2 * x);
+    for (const [pa, pb] of fade) { op(pa, 1 - v); op(pb, v); }
   } };
 }
 
