@@ -175,7 +175,7 @@ jobs:
       - name: Extra (號外)
         # content/extra.json (scripts/extra.py; app.js extraBand): Barça's big nights (a trophy, the league title from
         # the standings among them) out of ESPN's public API at every deploy, round the clock and without AI; the wires
-        # and the football judged by Claude only on the half-hourly
+        # judged by Claude only on the half-hourly
         # deploys (EXTRA_JUDGE) between 07:30 and 23:00, which alone install the SDK. Nothing here can stop a deploy; with
         # no previous file to be had (EXTRA_PREV=error) it writes nothing and the site keeps no extra.json this time.
         continue-on-error: true
