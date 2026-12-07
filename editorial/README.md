@@ -287,6 +287,7 @@
 ## 不可以做的事
 
 - 不修改 `index.html`、`assets/`、`scripts/`、`editorial/`、`.github/`、`oauth/`。
+  - 例外：寫當天古典欄的那一班，主控推完當天古典那篇後自己 `git pull --rebase`、跑 `ledger.py --column music` 看最後兩行（備料交回的提示只算提早知道，以這次為準），印出「該補下一輪」就照 `music-canon.md`「補下一輪」補；補完再跑一次 ledger，漲的首數等於補的首數、提示消失才 `git add editorial/music-canon.md` 推送，班次回報的 note 寫補了第幾到第幾首。排程指令另限定寫入路徑的班（API 班、備稿班等）不補，留給隔天。
   - 只寫 `content/issues/`、`content/reserve/`、`content/rejected/`（只有備稿補位會寫）與 `state/`（但 `state/push/` 是出刊通知的裝置名單，不要動）。
   - 近期演出班只寫 `content/concerts.json`、`content/onthisday.json`、`state/concerts/` 與班次回報 `state/runs/`，製刊各班不碰前三處。
   - 連載班只寫 `content/issues/<日期>/serial.json`（可以是未來日期）、`state/serial/` 與班次回報 `state/runs/`。
