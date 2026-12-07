@@ -1,0 +1,64 @@
+/* 夾報 (assets/jiabao.js): a little thing tucked between the lead and the second article, lifted to look at, put back.
+   Everything here lies over the page — absolutely or fixed placed — so no card changes height and nothing is pushed. */
+.jb-img { display: block; width: 100%; height: 100%; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+:root { --jb-dim: brightness(1); }
+:root[data-theme="dark"] { --jb-dim: brightness(.8) saturate(.92); }
+
+/* ——— in the gap: a zero-height marker right after the lead (absolutely placed, so the column does not move); the clip
+   is the strip just above the rule between the two cards, out to the screen's edge, --room high (jiabao.js fit());
+   the piece is set --rise (how high its turned corner stands) below that, so only a small corner shows ——— */
+.jb-a { position: absolute; width: calc(min(100vw, 46rem) - 2 * var(--gutter)); height: 0; pointer-events: none; z-index: 2; }
+.jb-a[hidden] { display: none; }
+.jb-a .clip { position: absolute; left: 30%; right: calc(-1 * var(--gutter)); bottom: 0; height: var(--room, 46px); overflow: hidden; pointer-events: none; }
+.jb-a .jb-piece { all: unset; display: block; position: absolute; width: var(--pw, 150px); right: 30px; bottom: calc(var(--room, 46px) - 5px - var(--rise, 88px)); cursor: pointer; pointer-events: auto;
+  -webkit-tap-highlight-color: transparent; transform-origin: 70% 100%; transform: translateY(var(--jb-y, 0px)) rotate(var(--pr, -14deg));
+  transition: transform .9s cubic-bezier(.2, .9, .25, 1.05); }
+.jb-a .jb-piece:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.jb-a .jb-img { height: auto; filter: var(--jb-dim) drop-shadow(0 .5px .6px rgba(50, 32, 14, .38)) drop-shadow(0 4px 6px rgba(50, 32, 14, .22)); }
+:root[data-theme="dark"] .jb-a .jb-img { filter: var(--jb-dim) drop-shadow(0 .5px .6px rgba(0, 0, 0, .7)) drop-shadow(0 5px 8px rgba(0, 0, 0, .55)); }
+.jb-a.hid .jb-piece { --jb-y: calc(var(--room, 46px) + 40px); }
+.jb-a.after .jb-piece { --jb-y: calc(var(--room, 46px) * .5); transform: translateY(var(--jb-y)) rotate(var(--pa, -10deg)); }
+.jb-a.away .jb-piece { visibility: hidden; }
+/* the lower card lifts a hair where the thing slips under it */
+.jb-a .slit { position: absolute; right: calc(-1 * var(--gutter) + 4px); width: 168px; top: 0; height: 9px; pointer-events: none;
+  background: radial-gradient(60% 100% at 62% 0, rgba(60, 40, 18, .16), transparent 72%); transition: opacity .6s; }
+:root[data-theme="dark"] .jb-a .slit { background: radial-gradient(60% 100% at 62% 0, rgba(0, 0, 0, .45), transparent 72%); }
+.jb-a.hid .slit { opacity: 0; }
+
+/* ——— lifted ——— */
+.jb-lift { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; touch-action: none; overscroll-behavior: contain; }
+.jb-lift .veil { position: absolute; inset: 0; background: rgba(30, 23, 15, .82); }
+:root[data-theme="dark"] .jb-lift .veil { background: rgba(6, 5, 3, .9); }
+.jb-lift .stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 0; padding: 0 0 calc(var(--nav-h) * .35); }
+.jb-lift .turn { position: relative; width: var(--w); aspect-ratio: var(--ar); transform-style: preserve-3d; -webkit-transform-style: preserve-3d;
+  transition: transform .7s cubic-bezier(.3, .7, .2, 1); transform: perspective(1400px) rotate(-1.2deg) rotateY(0deg); }
+.jb-lift.flipped .turn { transform: perspective(1400px) rotate(1deg) rotateY(180deg); }
+.jb-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: visibility 0s linear .132s; }
+.jb-face.b { transform: rotateY(180deg); }
+/* and each face goes out of sight the moment the turn stands edge-on (90° comes at 132 ms of the .7 s curve above),
+   for a WebKit that draws a turned-away face anyway (the desktop snapshots do: the back showed mirrored over the front) */
+.jb-face.b, .jb-lift.flipped .jb-face.f { visibility: hidden; }
+.jb-lift.flipped .jb-face.b { visibility: visible; }
+.jb-face .jb-img { filter: var(--jb-dim) drop-shadow(0 1px 1px rgba(0, 0, 0, .35)) drop-shadow(0 14px 20px rgba(0, 0, 0, .38)); }
+.jb-lift figcaption { text-align: center; color: #F3ECDF; line-height: 1.5; max-width: 86vw; }
+:root[data-theme="dark"] .jb-lift figcaption { color: var(--ink); }
+.jb-lift figcaption b { display: block; font-weight: 600; font-size: 17px; letter-spacing: .06em; }
+.jb-lift figcaption i { display: block; font-family: var(--latin); font-size: 16px; color: #D9C595; }
+:root[data-theme="dark"] .jb-lift figcaption i { color: var(--gold); }
+.jb-lift .btns { display: flex; gap: 10px; justify-content: center; }
+.jb-lift .btn { font-family: var(--sans); font-size: 14px; letter-spacing: .08em; padding: 8px 18px; border-radius: 0; border: 1px solid rgba(243, 236, 223, .55); background: transparent; color: #F3ECDF; }
+.jb-lift .btn.gold { background: var(--gold); border-color: var(--gold); color: var(--ink-on-gold); }
+:root[data-theme="dark"] .jb-lift .btn { border-color: var(--rule); color: var(--ink); }
+:root[data-theme="dark"] .jb-lift .btn.gold { border-color: var(--gold); color: var(--ink-on-gold); }
+@media (prefers-reduced-motion: reduce) { .jb-a .jb-piece, .jb-a .slit, .jb-lift .turn, .jb-face { transition: none; } }
+/* the theme left to follow the system (no data-theme) on a dark system: the same dark rules as above, as style.css does it */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --jb-dim: brightness(.8) saturate(.92); }
+  :root:not([data-theme="light"]) .jb-a .jb-img { filter: var(--jb-dim) drop-shadow(0 .5px .6px rgba(0, 0, 0, .7)) drop-shadow(0 5px 8px rgba(0, 0, 0, .55)); }
+  :root:not([data-theme="light"]) .jb-a .slit { background: radial-gradient(60% 100% at 62% 0, rgba(0, 0, 0, .45), transparent 72%); }
+  :root:not([data-theme="light"]) .jb-lift .veil { background: rgba(6, 5, 3, .9); }
+  :root:not([data-theme="light"]) .jb-lift figcaption { color: var(--ink); }
+  :root:not([data-theme="light"]) .jb-lift figcaption i { color: var(--gold); }
+  :root:not([data-theme="light"]) .jb-lift .btn { border-color: var(--rule); color: var(--ink); }
+  :root:not([data-theme="light"]) .jb-lift .btn.gold { border-color: var(--gold); color: var(--ink-on-gold); }
+}

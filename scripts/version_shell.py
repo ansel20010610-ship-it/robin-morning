@@ -16,7 +16,8 @@ import re
 import sys
 
 IMPORT = re.compile(r'(\bfrom\s+"\./[\w-]+\.js)(")')
-LINKS = [(re.compile(r'(src="assets/app\.js)(")'), "app.js"), (re.compile(r'(href="assets/style\.css)(")'), "style.css")]
+LINKS = [(re.compile(r'(src="assets/app\.js)(")'), "app.js"), (re.compile(r'(href="assets/style\.css)(")'), "style.css"),
+         (re.compile(r'(href="assets/jiabao\.css)(")'), "jiabao.css")]
 
 
 def main(site):

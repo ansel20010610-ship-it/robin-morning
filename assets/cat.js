@@ -193,7 +193,9 @@ export function napCat(main, date) {
   if (!catDay(date)) return;
   const kept = store.get("cat", null), mine = kept?.d === date ? kept : null;
   if (mine?.gone) return;
-  const cards = [...main.querySelectorAll(CARDS)].filter((a) => href(a)?.startsWith("#/a/"));
+  // on a 夾報 day (jiabao.js, drawn just before) the lead's foot is where the thing's corner shows: the cat lies elsewhere
+  const tucked = main.querySelector(":scope > .wrap > .jb-a");
+  const cards = [...main.querySelectorAll(CARDS)].filter((a) => href(a)?.startsWith("#/a/") && !(tucked && a.matches(".lead")));
   if (!cards.length) return;
   let card = mine && cards.find((a) => href(a) === mine.h);
   if (!card) {

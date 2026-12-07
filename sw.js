@@ -14,7 +14,7 @@ const LIMIT = { [IMAGES]: 400, [FONTS]: 400, [DAYFONT]: 4 }; // entries; the old
 const BYTES = { [IMAGES]: 60 * 1024 * 1024 }; // and a byte budget for the pictures: 400 heroes ran to ~180 MB (audit 2026-11-08), Safari's quota is the real limit
 const IMAGE_HOSTS = new Set(["upload.wikimedia.org", "thumb.wikimedia.org", "tile.loc.gov"]);
 const SHELL = ["index.html", "assets/style.css", "assets/app.js", "assets/games.js", "assets/lessons.js", "assets/opening.js", "assets/util.js", "assets/blocks.js", "assets/stamps.js", "assets/feasts.js", "assets/advent.js", "assets/masthead.js",
-  "assets/pitch.js", "assets/pull.js", "assets/spotify.js", "assets/speak.js", "assets/notify.js", "assets/motion.js", "assets/cat.js", "assets/marks.js", "assets/press.js", "assets/wetter.js", "assets/outdoor.js", "assets/outdoor-card.js", "assets/rainbag.js", "assets/almanac.js", "assets/market.js", "assets/boerse.js", "assets/world.js", "assets/nest.js", "assets/jupiter.js", "assets/shelf.js", "assets/records.js", "assets/cabinet.js", "assets/phono.js", "assets/medals.js", "assets/prints.js", "assets/poems.js", "assets/museum.js", "assets/salon.js", "assets/cities.js", "assets/yueling.js", "assets/robin.svg", "assets/world.svg", "assets/globe.json", "manifest.webmanifest"];
+  "assets/pitch.js", "assets/pull.js", "assets/spotify.js", "assets/speak.js", "assets/notify.js", "assets/motion.js", "assets/cat.js", "assets/marks.js", "assets/press.js", "assets/wetter.js", "assets/outdoor.js", "assets/outdoor-card.js", "assets/rainbag.js", "assets/almanac.js", "assets/market.js", "assets/boerse.js", "assets/world.js", "assets/nest.js", "assets/jupiter.js", "assets/shelf.js", "assets/records.js", "assets/cabinet.js", "assets/phono.js", "assets/medals.js", "assets/prints.js", "assets/poems.js", "assets/museum.js", "assets/salon.js", "assets/cities.js", "assets/yueling.js", "assets/jiabao.js", "assets/jiabao-data.js", "assets/jiabao.css", "assets/robin.svg", "assets/world.svg", "assets/globe.json", "manifest.webmanifest"];
 const DATA = ["content/config.json", "content/index.json", "content/onthisday.json"];
 const TIMEOUT = 4000; // ms to wait for the network before answering content from the cache
 const ROOT = new URL(self.registration.scope).pathname;
@@ -42,7 +42,7 @@ async function cacheFirst(req) {
   const c = await caches.open(CACHE);
   // A page answered in place of a script or a picture (a captive portal's 200 text/html) is not kept: it would stand
   // for that file until the next deploy (the postcard drawings and the month pictures, assets/yueling/, are fetched here
-  // on first use, not precached; so are 每日一課's lesson files, assets/lessons-NN.js, half a megabyte in all, and 每日開局's assets/openings-data.js).
+  // on first use, not precached, and so are 夾報's pictures, assets/jb/; so are 每日一課's lesson files, assets/lessons-NN.js, half a megabyte in all, and 每日開局's assets/openings-data.js).
   const page = (r) => /text\/html/.test(r.headers.get("content-type") || "") && !/\.html(\?|$)/.test(req.url);
   // A lesson file (or the openings file) is kept under its whole URL (its ?v=, and the ?r= of a try after a failed one) and asked past the HTTP cache, so a copy from
   // another deploy never stands for it; the other shell files are matched without their query, as precached.

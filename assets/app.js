@@ -33,6 +33,7 @@ import { salonHtml, roomHtml, wireRoom, wallSilk } from "./museum.js";
 import { gamesHtml, wireGames, deskHtml } from "./games.js";
 import { frontOpening, fillOpening, openingPageHtml, wireOpening, openingListHtml, wireOpeningList } from "./opening.js"; // 每日開局
 import { salonRoom, wireSalon, redrawBird, roomMove, arrive } from "./salon.js";
+import { tuckJiabao } from "./jiabao.js"; // 夾報
 
 const S = { cfg: null, index: null, articles: new Map() };
 const main = $("#main");
@@ -1235,6 +1236,7 @@ function viewFront(dateParam) {
   </div>`;
   if (main.querySelector(".mp-a")) mpFont(issue.marginalia); // 名人眉批: the handwriting only on a day its line is drawn
   lightWindow(main.querySelector(".masthead")); // 窗光, painted at the masthead's size before the first frame
+  if (!dateParam) tuckJiabao(main, issue, { preview: isPreview() }); // 夾報 (jiabao.js): over the page, in this first layout, never added later
   prefetch(issue);
   wireDigest(issue);
   wireAdvent(main); // 降臨節月曆 (advent.js): 1–24 December, drawn above with the page, under 今日禱告
