@@ -4002,3 +4002,25 @@ html.dock-on .pl-name { opacity: 0 !important; visibility: hidden; transition: v
 .pl-name i::before, .pl-name i::after { content: ""; width: 22px; height: 1px; background: #E2C47E; box-shadow: 0 1px 1px rgba(38, 20, 6, .7); }
 .pl-name i::after { margin-left: -.3em; }
 @media (prefers-reduced-motion: reduce) { .pl-flame > i, .pl-flame::before { animation: none; } }
+/* 門檻兩側的直排金字（一、8；社長 12-06 23:2x「在子畫面那側要有直的金字注記子畫面的方向與內容」，12-07 20:2x「直排金字選旁邊一條線的」）：
+   enfilade.js sideHtml 寫，字是那一側內頁站的 label（suite.js）。跟房名同一家族（同一種金、同一圈暗光暈）。字靠畫面邊那一側一條細金線（上下
+   漸隱，底下一條更寬的淡暗線讓它在白牆上也看得到），線中間一個朝外的小金尖指那一側（線放外側、小尖：編輯部自訂；放內側時 07 夜裡會跟牆上的
+   金色直線條混在一起）。出現的節奏跟房名一樣：只在門檻站，移動中（.moving）與別的站淡掉，到站淡入；不收點擊。位置釘在站圖上（--k 換算）：
+   中心在站圖 y 860（CSS 430，視線略高）；播放列開著也在 CSS 702 以上、房名那一條（762～800）與門洞熱區之外，所以播放列開著不藏。 */
+.pl-side { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
+.pl[data-kind="axis"]:not(.moving) .pl-side { opacity: 1; visibility: visible; transition: opacity .4s ease, visibility 0s; }
+.pl-sd { position: absolute; top: calc(var(--k, .5) * 860px); display: flex; transform: translateY(-50%); } /* (flex：直排的字算進寬度，線才貼在字外側) */
+.pl-sd[data-s="l"] { left: 10px; padding-left: 8px; }
+.pl-sd[data-s="r"] { right: 10px; padding-right: 8px; }
+.pl-sd b { display: block; writing-mode: vertical-rl; font: 600 15px/1 var(--serif); letter-spacing: .42em; margin-bottom: -.42em; color: #F2D896; white-space: nowrap;
+  text-shadow: 0 1px 1px rgba(38, 20, 6, .85), 0 0 6px rgba(30, 16, 4, .7), 0 0 16px rgba(30, 16, 4, .45); }
+.pl-sd i { position: absolute; top: -12px; bottom: -12px; width: 1px; }
+.pl-sd[data-s="l"] i { left: 0; }
+.pl-sd[data-s="r"] i { right: 0; }
+.pl-sd i::before, .pl-sd i::after { content: ""; position: absolute; top: 0; bottom: 0; }
+.pl-sd i::before { left: -1px; width: 3px; background: linear-gradient(rgba(30, 16, 4, 0), rgba(30, 16, 4, .4) 22%, rgba(30, 16, 4, .4) 78%, rgba(30, 16, 4, 0)); }
+.pl-sd i::after { left: 0; width: 1px; background: linear-gradient(rgba(232, 203, 134, 0), rgba(232, 203, 134, .95) 22%, rgba(232, 203, 134, .95) 78%, rgba(232, 203, 134, 0)); }
+.pl-sd::before { content: ""; position: absolute; top: 50%; width: 0; height: 0; border: 3px solid transparent; translate: 0 -50%; }
+.pl-sd[data-s="l"]::before { left: -4px; border-left-width: 0; border-right: 4px solid #E8CB86; }
+.pl-sd[data-s="r"]::before { right: -4px; border-right-width: 0; border-left: 4px solid #E8CB86; }
+@media (prefers-reduced-motion: reduce) { .pl-side, .pl[data-kind="axis"]:not(.moving) .pl-side { transition: none; } }

@@ -120,6 +120,19 @@ function hotspots(id, d) {
 function stationHtml(id, d, mix) {
   return `<div class="pl-st" data-id="${id}"><img class="pl-im" src="${src(id, mix.a)}" alt="" draggable="false"><img class="pl-im b" src="${src(id, mix.b)}" style="opacity:${f(mix.t)}" alt="" draggable="false"><div class="pl-ov">${overlays(id, d, mix)}</div></div>`;
 }
+// ——— 門檻兩側的直排金字（一、8；社長 12-06 23:2x「在子畫面那側要有直的金字注記子畫面的方向與內容」）———
+// 門檻站上，有內頁站的那一側寫那一站的名字（suite.js ST[id].label，房間的 STATIONS 給的，不在這裡手寫）。左右照 yaw 判，跟
+// pageToward 同一條：yaw 比門檻大（+90，左牆）寫在畫面左側，小（−90，右牆）寫在右側；loc 的 x 不準（版畫室畫架 x −0.65 在右牆）。
+// 前廳的平面圖 yaw 0，不算側邊。樣子：社長 12-07 20:2x「直排金字選旁邊一條線的」——字靠畫面邊那一側一條細金線（線中間一個朝外
+// 的小尖，編輯部自訂）。只在門檻站、站定時看得到，跟房名同一套（style.css .pl-side 看 .pl 的 data-kind 與 .moving）；不收點擊。
+function sideHtml(ax) {
+  if (P.ST[ax]?.kind !== "axis") return "";
+  return [[1, "l"], [-1, "r"]].map(([sg, s]) => { const pg = pageToward(ax, sg), t = pg && P.ST[pg].label; return t ? `<div class="pl-sd" data-s="${s}"><b>${esc(t)}</b><i></i></div>` : ""; }).join("");
+}
+function sideAt(at) { // arrived: the words of this room's threshold (at a page they stay, hidden)
+  const el = live.root.querySelector(".pl-side"), ax = axisOf(at);
+  if (el && el.dataset.at !== ax) { el.dataset.at = ax; el.innerHTML = sideHtml(ax); }
+}
 
 // d: { drawers: app.js's DRAWERS, bird (a 特供版 phone), at: a station id, enter }
 const emptyRooms = (d) => new Set(Object.entries(DRAWER).filter(([, k]) => d.drawers.some(([dk, , n]) => dk === k && !n)).map(([room]) => room));
@@ -132,6 +145,7 @@ export function enfiladeHtml(d) {
     <div class="pl-hot">${hotspots(d.at, d)}</div>
     <a class="sc-back pl-back"${b ? "" : " hidden"} href="${esc(ADDR[b] || "#/saved")}" aria-label="退回${esc(P.NAMES?.[P.ST[b]?.room]?.[0] || "前廳")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
     <div class="pl-name" data-room="${esc(P.ST[d.at]?.room || "")}"${NAME_OFF.has(d.at) ? ' style="opacity:0"' : ""} aria-live="polite">${nameHtml(P.ST[d.at]?.room)}</div>
+    <div class="pl-side" data-at="${esc(axisOf(d.at))}" aria-hidden="true">${sideHtml(axisOf(d.at))}</div>
   </div>`;
 }
 
@@ -895,6 +909,7 @@ function settle() {
   if (R?.wire) live.unwire = R.wire(live.root, live.at, live.data, { mix: live.mix || nowMix(), quadMatrix, bbox, lit, W, H, st: P.ST[live.at] }) || null;
   live.root.querySelector(".pl-hot").innerHTML = hotspots(live.at, live.data);
   nameAt(live.at);
+  sideAt(live.at); // 門檻兩側的直排金字（一、8）：換成這一間的；看不看得到照 style.css .pl-side
   paint();
   setTimeout(() => { if (live) ready(live.at); }, 300); // 站定 0.3 秒，趁空備好下一步（建議 8，編輯部自訂）(收藏 left meanwhile: live let go)
 }
