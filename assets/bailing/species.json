@@ -129,17 +129,31 @@
    ],
    "other": "cloudy",
    "stormCountsAsRain": true,
-   "_note": "Open-Meteo 的 WMO 代碼（跟 wetter.js 同一份）；寫了 rain 的種類雷雨時也出得來；其他代碼當 cloudy。stormCountsAsRain 是 editorial"
+   "stormProxy": {
+    "capeMin": 1000,
+    "precipMinMm": 2
+   },
+   "fogProxy": {
+    "visibilityMaxM": 1000
+   },
+   "editorial": [
+    "stormCountsAsRain",
+    "stormProxy",
+    "fogProxy"
+   ],
+   "_note": "Open-Meteo 的 WMO 代碼（跟 wetter.js 同一份）；寫了 rain 的種類雷雨時也出得來；其他代碼當 cloudy。台中的預報碼幾乎沒有霧和雷雨（2023–2025 三年只有霧 3 小時、雷雨 2 小時），所以另外看逐時數字：那一小時 cape ≥ 1000 J/kg 而且降雨量 ≥ 2 mm 也算雷雨（stormProxy）；能見度 < 1000 m 也算霧（fogProxy）。先看是不是雷雨，再看是不是霧，最後才照天氣碼分。app 的天氣抓取要另外加 visibility、cape、precipitation 三個逐時欄位。stormCountsAsRain、stormProxy、fogProxy 是 editorial（12-07 模擬定）"
   },
   "stirs": {
    "perSlot": {
-    "0": 0.3,
-    "1": 0.45,
-    "2": 0.2,
-    "3": 0.05
+    "0": 0.55,
+    "1": 0.38,
+    "2": 0.06,
+    "3": 0.01
    },
    "weatherChange": 1,
-   "_note": "每個時辰幾處動靜用抽的；晴轉雨、雨轉晴當下多一處；同一個時辰重開看到的一樣、每支手機不一樣（比例是編輯部自訂，v0 第 3 節）"
+   "weatherChangeHoldHours": 2,
+   "weatherChangeMaxPerSlot": 1,
+   "_note": "每個時辰幾處動靜用抽的；晴轉雨、雨轉晴（雷雨算雨），新的晴雨連續撐滿 2 小時，撐滿那一刻多一處，一個時辰最多多一處；同一個時辰重開看到的一樣、每支手機不一樣（比例是編輯部自訂，v0 第 3 節；12-07 照社長「一天平均大概2隻」調低，台中 2023–2025 天氣模擬一天收到約 2 隻）"
   },
   "migration": {
    "days": [
@@ -209,6 +223,26 @@
   "silverRing": {
    "shards": 3
   },
+  "itemUse": {
+   "default": "bronze",
+   "bestInHand": {
+    "rare": "new",
+    "legendary": "any"
+   },
+   "silver": {
+    "uncommon": "new",
+    "rare": "new",
+    "legendary": "any"
+   },
+   "legendaryGold": "sure",
+   "rank": [
+    "gold",
+    "silver",
+    "bronze"
+   ],
+   "editorial": "all",
+   "_note": "收服時預設拿哪一樣，玩家可以自己換。平常拿銅鈴；沒收過的少見拿銀環；沒收過的稀有拿手上最好的（rank 的順序）；傳說也拿手上最好的，可是金笛留到「帶金笛必中」那一次（已留 2 個蹤跡）才拿，之前的見面拿銀環（legendaryGold: sure）。new＝還沒收過那一種，any＝收過的也算；手上沒有就往下一樣。12-07 模擬：傳說每一拋都拿金笛的話，走到必中那一次手上有金笛的只有 75%，留到那一次才拿是 98%"
+  },
   "shiny": {
    "rate": 0.008333333333333333,
    "kinds": {
@@ -218,10 +252,6 @@
    }
   },
   "legendary": {
-   "perMonth": [
-    2,
-    3
-   ],
    "meetingCatch": [
     0.05,
     0.15,
@@ -235,7 +265,7 @@
    "oncePerRun": true,
    "runBreakDays": 1,
    "appearAs": "extraStir",
-   "_note": "初遇 5%；每留一次蹤跡下次往上加；第三次遇到帶金笛一定抓得到（v0 第 9 節）；第二、三次的數字是編輯部自訂。各隻的 chance：窗口裡每一個符合的日期×時辰段（newYear 那兩小時算一段）在第一次打開觀測鏡時抽一次，中了，那一段多一處這隻傳說的動靜，不占原本的動靜；連成一片的窗口（一次滿月前後、一場寒流、一個平安夜）中過一次就不再抽，隔了一整天沒有符合的時辰段才算下一片（oncePerRun、runBreakDays；全段 editorial）。只看日曆的八隻照這個算法一年約 17 次，假設每一段都有打開；看天氣的四隻（summerStorm、downpour、plumRain、coldWave）要用台中歷年天氣算，等三、5 模擬，整體目標一個月 2–3 次（perMonth）"
+   "_note": "初遇 5%；每留一次蹤跡下次往上加；第三次遇到帶金笛一定抓得到（v0 第 9 節）；第二、三次的數字是編輯部自訂。各隻的 chance：窗口裡每一個符合的日期×時辰段在第一次打開觀測鏡時抽一次，中了，那一段多一處這隻傳說的動靜，不占原本的動靜；連成一片的窗口（一次滿月前後、一場寒流、一個平安夜）中過一次就不再抽，隔了一整天沒有符合的時辰段才算下一片（oncePerRun、runBreakDays；全段 editorial）。只看日曆的八隻照這個算法一年約 17 次，假設每一段都有打開；看天氣的四隻（summerStorm、downpour、plumRain、coldWave）用台中 2023–2025 天氣模擬：12 隻合計一個月平均約 1.8 次，約五分之一的月份一次都沒有。不設每月目標（社長 12-07：「傳說不用一個月 2 到 3 次，也不用沒有空白的月份。」）"
   },
   "individual": {
    "giant": 0.03,
@@ -247,13 +277,13 @@
    "_note": "大小偶爾「巨型」「掌心」；脾氣從那一種的 tempers 抽一句"
   },
   "star": {
-   "altitude": 45,
+   "altitude": 35,
    "lat": 24.1477,
    "lon": 120.6736,
    "editorial": [
     "altitude"
    ],
-   "_note": "帶 star 的種類，那個星座中心在台中的高度 ≥ 45° 才出得來"
+   "_note": "帶 star 的種類，那個星座中心在台中的高度 ≥ 35° 才出得來（12-07 從 45° 降下來：45° 時 baer 三年只有一半的輪收得到）"
   },
   "moon": {
    "epochNewMoon": "2000-01-06T18:14:00Z",
@@ -447,8 +477,9 @@
    "withinDays": "rules.moon.newWithin"
   },
   "summerStorm": {
-   "zh": "6–9 月、雷雨的夜",
+   "zh": "6–9 月、雷雨的黃昏或夜",
    "slot": [
+    "dusk",
     "night"
    ],
    "months": [
@@ -462,7 +493,7 @@
    ]
   },
   "coldWave": {
-   "zh": "12–2 月、氣溫 12°C 以下的夜或晨（寒流）",
+   "zh": "12–2 月、氣溫 10°C 以下的夜或晨（寒流）",
    "slot": [
     "night",
     "dawn"
@@ -472,7 +503,7 @@
     1,
     2
    ],
-   "tempMaxC": 12
+   "tempMaxC": 10
   },
   "downpour": {
    "zh": "5–10 月、雨或雷雨而且整晚每小時降雨機率 ≥ 90%（颱風、豪雨）",
@@ -570,11 +601,16 @@
    "easterOffsetDays": 0
   },
   "newYear": {
-   "zh": "12/31 23:00 到 1/1 01:00",
-   "time": [
-    "12-31T23:00",
-    "01-01T01:00"
-   ]
+   "zh": "12/31 的暮到 1/1 的晨",
+   "slotsByDate": {
+    "12-31": [
+     "dusk",
+     "night"
+    ],
+    "01-01": [
+     "dawn"
+    ]
+   }
   }
  },
  "sets": [
@@ -779,12 +815,9 @@
   {
    "id": "l07",
    "season": "winter",
-   "text": "學會的標本櫃裡，光蛾甲蟲的冬季那一格一直空著。冬天牠們很少露面，陰天反而比較肯出來。請您在陰天收一隻光蛾甲蟲，讓那一格終於有東西可放。",
+   "text": "學會的標本櫃裡，光蛾甲蟲的冬季那一格一直空著。冬天牠們很少露面，阿姆澤爾博士說台中暖和，應該還找得到幾隻。請您收一隻光蛾甲蟲，什麼天氣都好，讓那一格終於有東西可放。",
    "goal": {
-    "family": "lumina",
-    "weather": [
-     "cloudy"
-    ]
+    "family": "lumina"
    }
   },
   {
@@ -898,21 +931,20 @@
   {
    "id": "l18",
    "season": "spring",
-   "text": "一位會員在多瑙河邊撿到一片琉璃色的翅膀，沒人認得出是誰的。學會想多收幾種少見的光蛾甲蟲來比對。這週請您收一隻少見的光蛾甲蟲。",
+   "text": "一位會員在多瑙河邊撿到一片琉璃色的翅膀，沒人認得出是誰的。學會猜是白天出來曬太陽的那幾種。這週請您在白天收一隻光蛾甲蟲，讓大家拿來比對。",
    "goal": {
     "family": "lumina",
-    "rarity": "uncommon"
+    "slot": [
+     "day"
+    ]
    }
   },
   {
    "id": "l19",
    "season": "spring",
-   "text": "春天的清晨，台中常常起霧。阿姆澤爾博士在寫一篇講霧的報告，春天那一章還空著。麻煩您在起霧的清晨收一隻雨水鱗靈，他好動筆。",
+   "text": "春天的清晨，台中的屋簷和草地常常是濕的。阿姆澤爾博士在寫一篇講露水的報告，春天那一章還空著。麻煩您在清晨收一隻雨水鱗靈，他好動筆。",
    "goal": {
     "family": "pluvia",
-    "weather": [
-     "fog"
-    ],
     "slot": [
      "dawn"
     ]
@@ -921,13 +953,13 @@
   {
    "id": "l20",
    "season": "spring",
-   "text": "學會這一季在數白天的樂禽，看春天哪一種最多。維也納的數字已經出來了，就差台中。這週請您在白天收三隻樂禽，芬克小姐會一隻一隻登記。",
+   "text": "學會這一季在數白天的樂禽，看春天哪一種最多。維也納的數字已經出來了，就差台中。這週請您在白天收兩隻樂禽，芬克小姐會一隻一隻登記。",
    "goal": {
     "family": "avis",
     "slot": [
      "day"
     ],
-    "count": 3
+    "count": 2
    }
   },
   {
@@ -975,12 +1007,9 @@
   {
    "id": "l24",
    "season": "summer",
-   "text": "夏天晴朗的夜裡，會館的窗戶一開，飛蛾就往燈上撞。阿姆澤爾博士想知道台中的夏夜是不是也這麼熱鬧。請您在晴朗的夜裡收一隻光蛾甲蟲。",
+   "text": "夏天的夜裡，會館的窗戶一開，飛蛾就往燈上撞。阿姆澤爾博士想知道台中的夏夜是不是也這麼熱鬧。請您在夜裡收一隻光蛾甲蟲，晴天雨天都算。",
    "goal": {
     "family": "lumina",
-    "weather": [
-     "clear"
-    ],
     "slot": [
      "night"
     ]
@@ -1048,13 +1077,10 @@
   {
    "id": "l30",
    "season": "summer",
-   "text": "學會的甲蟲標本裡，少見的那幾格最常被翻，紙都翻舊了。阿姆澤爾博士想換一批新的紀錄放進去。請您在晴天收一隻少見的光蛾甲蟲。",
+   "text": "學會的甲蟲標本裡，少見的那幾格最常被翻，紙都翻舊了。阿姆澤爾博士想換一批新的紀錄放進去。請您收一隻少見的光蛾甲蟲，什麼天氣收到的都好。",
    "goal": {
     "family": "lumina",
-    "rarity": "uncommon",
-    "weather": [
-     "clear"
-    ]
+    "rarity": "uncommon"
    }
   },
   {
@@ -1112,14 +1138,11 @@
   {
    "id": "l36",
    "season": "autumn",
-   "text": "秋天的黃昏，維也納的天空常常一片灰，觀星組只好提早收工。他們想知道這種天色裡，星夜獸會不會提早出門。請您在陰天的黃昏收一隻星夜獸。",
+   "text": "秋天維也納的天空常常一片灰，觀星組只好提早收工。他們想知道這種天色裡，星夜獸是不是照樣出門。請您在陰天收一隻星夜獸，替觀星組補上這一筆。",
    "goal": {
     "family": "astra",
     "weather": [
      "cloudy"
-    ],
-    "slot": [
-     "dusk"
     ]
    }
   },
@@ -1205,13 +1228,10 @@
   {
    "id": "l44",
    "season": "autumn",
-   "text": "秋天溫室裡的花冠森靈會結漿果，這是阿姆澤爾博士最喜歡的季節。他想知道陰天時少見的溫室花精多不多。請您在陰天收一隻少見的溫室花精。",
+   "text": "秋天溫室裡的花冠森靈會結漿果，這是阿姆澤爾博士最喜歡的季節。他想知道這時候少見的溫室花精多不多。這週請您收一隻少見的溫室花精，什麼天氣都好。",
    "goal": {
     "family": "flora",
-    "rarity": "uncommon",
-    "weather": [
-     "cloudy"
-    ]
+    "rarity": "uncommon"
    }
   },
   {
@@ -1226,11 +1246,12 @@
   {
    "id": "l46",
    "season": "autumn",
-   "text": "秋天的黃昏暗得快，光蛾甲蟲趁天還沒全黑就出門。學會想記下牠們出門的時刻。請您在黃昏收一隻光蛾甲蟲，郵戳上的時間我們會抄下來。",
+   "text": "秋天的黃昏暗得快，光蛾甲蟲趁天還沒全黑就出門，一直忙到夜裡。學會想記下牠們出門的時刻。請您在黃昏或夜裡收一隻光蛾甲蟲，郵戳上的時間我們會抄下來。",
    "goal": {
     "family": "lumina",
     "slot": [
-     "dusk"
+     "dusk",
+     "night"
     ]
    }
   },
@@ -1251,14 +1272,14 @@
   {
    "id": "l48",
    "season": "autumn",
-   "text": "秋天的夜空最清楚，學會的觀星組想趁這幾週多記幾筆，可是人手不夠，有人已經連看了三晚。這週請您在黃昏或夜裡收三隻星夜獸，替他們分擔一點。",
+   "text": "秋天的夜空最清楚，學會的觀星組想趁這幾週多記幾筆，可是人手不夠，有人已經連看了三晚。這週請您在黃昏或夜裡收兩隻星夜獸，替他們分擔一點。",
    "goal": {
     "family": "astra",
     "slot": [
      "dusk",
      "night"
     ],
-    "count": 3
+    "count": 2
    }
   },
   {
@@ -1275,13 +1296,12 @@
   {
    "id": "l50",
    "season": "winter",
-   "text": "冬天的維也納四點多就天黑，學會的人下班時星星已經出來了。台中的黃昏晚一點。這週請您在黃昏收兩隻星夜獸，看看哪幾種最先出門。",
+   "text": "冬天的維也納四點多就天黑，學會的人下班時星星已經出來了。台中的黃昏晚一點。這週請您在黃昏收一隻星夜獸，看看是哪一種最先出門。",
    "goal": {
     "family": "astra",
     "slot": [
      "dusk"
-    ],
-    "count": 2
+    ]
    }
   },
   {
@@ -2190,7 +2210,8 @@
      "day"
     ],
     "weather": [
-     "clear"
+     "clear",
+     "cloudy"
     ],
     "season": [
      "spring",
@@ -2401,7 +2422,7 @@
    "perch": "棕櫚",
    "rainHide": false,
    "wander": "kupferstich",
-   "chance": 0.1,
+   "chance": 0.8,
    "since": "launch"
   },
   {
@@ -2536,6 +2557,8 @@
      "terrace"
     ],
     "slot": [
+     "dawn",
+     "dusk",
      "night"
     ],
     "weather": [
@@ -2553,7 +2576,7 @@
    "source": "1849 年，西班牙博物學家格拉埃爾斯發表了一種新的大蛾，把種名獻給當時的女王伊莎貝拉二世。牠就是西班牙月神蛾，住在西班牙和庇里牛斯山的高山松林，幼蟲吃松針。",
    "ref": "Graells 1849, Saturnia isabelae, named for Queen Isabel II — Zobodat, Nota lepidopterologica 14: 131–143 (on the original spelling of Graellsia isabellae); MITECO species sheet 'Graellsia isabelae'; Wikipedia 'Graellsia isabellae' (Spain and Pyrenees; larvae on Pinus nigra and P. sylvestris)",
    "scout": {
-    "temper": "有排場，只在夜裡出門",
+    "temper": "有排場，不在大白天出門",
     "likes": "晴朗的夏夜，露台的燈剛熄",
     "potential": 4.5,
     "report": "全隊最有排場的一位，翅膀一張開，整個露台都安靜下來。牠飛得慢、轉彎大，看得出要往哪裡去，是少數讓人追得上的稀有種。下雨或起大霧的夜晚，牠不會出門。"
@@ -3212,6 +3235,7 @@
      "cloudy"
     ],
     "season": [
+     "spring",
      "summer",
      "autumn"
     ]
@@ -3901,7 +3925,8 @@
     ],
     "weather": [
      "rain",
-     "fog"
+     "fog",
+     "cloudy"
     ],
     "season": [
      "spring",
@@ -3922,7 +3947,7 @@
     "temper": "安靜，慢",
     "likes": "下著小雨的深夜，雲縫裡透一點月光",
     "potential": 3.5,
-    "report": "只在夜裡出場，一出場就是整個露台最亮的東西。動作慢得像沒在動，靠近也不躲，只把觸手收短一點。霧天跟雨天看起來像兩隻不同的水母。天一亮，就當牠沒來過。"
+    "report": "只在夜裡出場，一出場就是整個露台最亮的東西。動作慢得像沒在動，靠近也不躲，只把觸手收短一點。雨天跟霧天、陰天看起來像兩隻不同的水母。天一亮，就當牠沒來過。"
    },
    "trace": {
     "kind": "光斑",
@@ -3954,7 +3979,8 @@
      "zh": "霧紗",
      "when": {
       "weather": [
-       "fog"
+       "fog",
+       "cloudy"
       ]
      },
      "text": "傘外裹一層薄霧，邊緣糊成一片，只看得清傘頂那四個半月。"
@@ -4467,10 +4493,11 @@
      "zh": "晚霞",
      "when": {
       "slot": [
-       "dusk"
+       "dusk",
+       "night"
       ]
      },
-     "text": "黃昏時虹帶轉成橘紅和紫，藍綠幾乎看不見，整條魚像一小片晚霞。"
+     "text": "黃昏以後虹帶轉成橘紅和紫，藍綠幾乎看不見，整條魚像一小片晚霞。"
     }
    ],
    "since": "launch"
@@ -5621,6 +5648,7 @@
      "cloudy"
     ],
     "season": [
+     "spring",
      "summer"
     ]
    },
@@ -5633,7 +5661,7 @@
     "temper": "高傲",
     "likes": "夏天無雨的深夜",
     "potential": 4,
-    "report": "夏天的夜裡才排得到牠，白天、雨天、其他季節全都不用想。開場前一點徵兆也沒有，香味一飄過來，牠已經站在那裡。天亮前一定謝場，看得到牠的就是這幾個鐘頭。"
+    "report": "春天和夏天的夜裡才排得到牠，白天、雨天、秋冬全都不用想。開場前一點徵兆也沒有，香味一飄過來，牠已經站在那裡。天亮前一定謝場，看得到牠的就是這幾個鐘頭。"
    },
    "trace": {
     "kind": "香味",
@@ -6158,6 +6186,7 @@
      "terrace"
     ],
     "slot": [
+     "dusk",
      "night"
     ],
     "weather": [
@@ -6505,10 +6534,15 @@
      "terrace"
     ],
     "slot": [
+     "dusk",
      "night"
     ],
     "weather": [
-     "clear"
+     "clear",
+     "cloudy",
+     "fog",
+     "rain",
+     "storm"
     ],
     "season": [
      "spring",
@@ -6525,9 +6559,9 @@
    "ref": "Ovid, Metamorphoses Book 2 (Callisto and Arcas made constellations; Juno asks Tethys and Oceanus to keep the Bears out of their waters, c. ll. 508–530)",
    "scout": {
     "temper": "穩，慢，記性好",
-    "likes": "北邊天空乾淨的晴夜",
+    "likes": "北斗爬上高處的晚上",
     "potential": 3.5,
-    "report": "動作慢，可是決定往哪裡走，誰也攔不住。牠從北方的低空繞一大圈才走，在場上待得比誰都久。天邊只要有雲，牠就不露臉。"
+    "report": "動作慢，可是決定往哪裡走，誰也攔不住。牠從北方的低空繞一大圈才走，在場上待得比誰都久。天晴天雨牠都不管，只看北斗爬得夠不夠高。"
    },
    "trace": {
     "kind": "蜜漬",
@@ -6613,10 +6647,12 @@
      "terrace"
     ],
     "slot": [
+     "dusk",
      "night"
     ],
     "weather": [
-     "clear"
+     "clear",
+     "cloudy"
     ],
     "season": [
      "spring",
@@ -6719,6 +6755,7 @@
      "eaves"
     ],
     "slot": [
+     "dusk",
      "night"
     ],
     "weather": [
@@ -6736,9 +6773,6 @@
     ]
    },
    "moon": "new",
-   "drawnBy": [
-    "plejaden"
-   ],
    "music": [
     "prokofiev"
    ],
@@ -6751,7 +6785,7 @@
     "temper": "耐心，算準了才動",
     "likes": "沒有月亮的夜，下不下雨都行",
     "potential": 4,
-    "report": "牠多半跟著星鼠來，先在暗處蹲很久，蹲到連星鼠都忘了牠在。真正出手只有一下，沒中也不追第二次。月亮只要露一點臉，這一晚就不會有牠。"
+    "report": "牠常蹲在星鼠出沒的地方，一蹲就很久，蹲到連星鼠都忘了牠在。真正出手只有一下，沒中也不追第二次。月亮只要露一點臉，這一晚就不會有牠。"
    },
    "trace": {
     "kind": "鬍鬚",
@@ -6816,7 +6850,7 @@
    "ref": "LCIE, 'First wolf reproduction in Austria since 19th century' (Aug 2016, camera trap, Allentsteig Natura 2000 site; wolves exterminated in Austria 1882); Land Tirol, 'Europäischer Wolf' (first pack 2016, Truppenübungsplatz Allentsteig)",
    "scout": {
     "temper": "孤傲，耐得住冷",
-    "likes": "寒流南下、氣溫掉到 12 度以下的夜",
+    "likes": "寒流南下、氣溫掉到 10 度以下的夜",
     "potential": 5,
     "report": "寒流一到，牠才從北邊下來；氣溫回升，牠一天也不多留。第一次碰面，牠只停下來看清楚是誰，就轉身走了。沒人見過牠跑，牠只是走，可是誰也跟不上。"
    },
@@ -6834,7 +6868,7 @@
    "perch": "水池",
    "rainHide": true,
    "wander": "garten",
-   "chance": 0.4,
+   "chance": 0.2,
    "since": "launch"
   },
   {
@@ -7957,7 +7991,7 @@
     "temper": "沉穩，一年只醒一次",
     "likes": "跨年的那一刻",
     "potential": 5,
-    "report": "整年都在睡，只在舊年換新年的那一兩個小時醒來，晴雨都一樣。牠一響，四周的生靈全停下來聽，誰也不急著走。錯過這一次，就是再等一整年。"
+    "report": "整年都在睡，只在除夕的黃昏到元旦的清晨醒來，晴雨都一樣。牠一響，四周的生靈全停下來聽，誰也不急著走。錯過這一次，就是再等一整年。"
    },
    "trace": {
     "kind": "鐘銅",
