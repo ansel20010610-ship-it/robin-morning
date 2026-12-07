@@ -1,0 +1,317 @@
+{
+  "column": "geography",
+  "date": "2026-12-08",
+  "title": "大峽谷的石頭，比峽谷老三百倍",
+  "dek": "崖壁上最老的石頭有十八億年，切開它的那道峽谷卻只有五、六百萬年。一條河，怎麼在一塊被抬高的平地上切出一點六公里深的溝？",
+  "brief": "美國亞利桑那州北部的大峽谷，最老的石頭約十八億年，峽谷本身卻是科羅拉多河最近五、六百萬年才切出來的。先是整塊地被板塊運動平平抬高，河要照原路往海裡流，只好一路往下切。氣候乾燥讓兩壁變寬得慢，才切成這道沿河 446 公里、平均 1.6 公里深的峽谷。",
+  "topic_key": "geography:landmark-namerica-grand-canyon",
+  "form": "qa",
+  "voice": "cartographer",
+  "spot": {
+    "name": "大峽谷",
+    "lat": 36.098,
+    "lon": -112.0963,
+    "country": "US"
+  },
+  "updated_at": "2026-12-08T01:52:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/View_from_Mather_Point.jpg/1280px-View_from_Mather_Point.jpg",
+    "width": 1280,
+    "height": 556,
+    "alt": "黃昏的寬幅照片：前景是一塊突出的灰白色岩台，圍著鐵欄杆，上面站滿遊客；岩台外面是一大片往下陷的峽谷，對面和中間立著許多一層層紅色、白色、灰紫色條紋的崖壁和石峰，遠方的崖頂連成一條平平的地平線；右下角有一棵松樹。",
+    "caption": "從南緣馬瑟角（Mather Point）望向大峽谷，2011 年 4 月 22 日拍攝。對面崖壁一條一條的橫紋就是岩層，遠處崖頂幾乎是一條水平線。",
+    "credit": "Michael Quinn／美國國家公園管理局（NPS），Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:View_from_Mather_Point.jpg",
+    "made": "2011"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，先看頭圖對面那片崖壁。一條一條的橫紋，每一條都是一層石頭。**這道峽谷裡最老的石頭大約 18 億年，峽谷本身卻只有五、六百萬年**。算一下，石頭比峽谷老了三百倍左右。"
+    },
+    {
+      "type": "p",
+      "text": "這裡是**大峽谷**，在美國西南部的亞利桑那州北部，屬於北美洲。拉斯維加斯往東南大約 48 公里是胡佛水壩，水壩攔出來的米德湖，就接在大峽谷下游那一頭。"
+    },
+    {
+      "type": "p",
+      "text": "切出這道峽谷的是**科羅拉多河**，河就在谷底。沿著河量，大峽谷長 446 公里，比台灣本島從北到南的 394 公里還長一截。最深的地方，從崖頂到河面 1,829 公尺，差不多是三棟半台北 101 疊起來。"
+    },
+    {
+      "type": "p",
+      "text": "它不是世界上最深的峽谷。它特別的地方在崖壁：大約二十億年的地殼，一層一層排在同一面牆上。"
+    },
+    {
+      "type": "facts",
+      "title": "大峽谷",
+      "items": [
+        [
+          "位置",
+          "美國亞利桑那州北部（北美洲），科羅拉多河切出的峽谷"
+        ],
+        [
+          "長度",
+          "沿河約 446 公里（277 英里），從李氏渡口到大沃什崖"
+        ],
+        [
+          "寬度",
+          "南北兩緣之間平均 16 公里，最寬約 29 公里，最窄約 180 公尺"
+        ],
+        [
+          "深度",
+          "平均約 1.6 公里，最深 1,829 公尺"
+        ],
+        [
+          "岩石年齡",
+          "最老約 18 億年；最上層凱巴布石灰岩約 2.7 億年"
+        ],
+        [
+          "峽谷年齡",
+          "科羅拉多河約 500～600 萬年前開始往下切"
+        ],
+        [
+          "保護",
+          "1919 年設為國家公園；1979 年列為世界遺產"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "石頭這麼老，峽谷怎麼會這麼年輕？"
+    },
+    {
+      "type": "p",
+      "text": "因為石頭先到，河很久以後才來。"
+    },
+    {
+      "type": "p",
+      "text": "最底下先有一批很老、很硬的石頭。上面再疊上一層一層的沉積岩，就是沙、泥、貝殼在水底堆積，壓久了變成的石頭。這些層大多是 5.5 億到 2.5 億年前，海水幾次淹進來時堆的。崖壁上認得出來的大約有 40 層，最上面那層凱巴布石灰岩，也有 2.7 億年。"
+    },
+    {
+      "type": "p",
+      "text": "管大峽谷的美國國家公園管理局說得很直白：峽谷比它穿過的岩石年輕得多。"
+    },
+    {
+      "type": "svg",
+      "title": "大峽谷怎麼來的：四個步驟",
+      "svg": "<svg viewBox=\"0 0 640 492\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"大峽谷形成的四個步驟示意：沉積、抬升、下切、變寬\">\n<text x=\"15\" y=\"26\" font-size=\"16\" font-weight=\"700\">① 沉積</text>\n<text x=\"73\" y=\"26\" font-size=\"13\" class=\"muted\">約 18 億～2.7 億年前</text>\n<rect class=\"paper\" x=\"15\" y=\"40\" width=\"300\" height=\"165\" stroke-width=\"1\"/>\n<rect class=\"muted\" x=\"15\" y=\"175\" width=\"300\" height=\"30\" fill-opacity=\"0.45\" stroke-width=\"0\"/>\n<rect class=\"gold\" x=\"15\" y=\"163\" width=\"300\" height=\"12\" fill-opacity=\"0.55\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"15\" y=\"151\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<rect class=\"accent\" x=\"15\" y=\"139\" width=\"300\" height=\"12\" fill-opacity=\"0.28\" stroke-width=\"0.6\"/>\n<rect class=\"gold\" x=\"15\" y=\"127\" width=\"300\" height=\"12\" fill-opacity=\"0.35\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"15\" y=\"115\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<path class=\"muted line\" d=\"M15 85 q 15 -6 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n<text x=\"23\" y=\"77\" font-size=\"12\" class=\"muted\">海面</text>\n<text x=\"15\" y=\"225\" font-size=\"13\">岩層在海底、海邊一層層平平疊起</text>\n<text x=\"325\" y=\"26\" font-size=\"16\" font-weight=\"700\">② 抬升</text>\n<text x=\"383\" y=\"26\" font-size=\"13\" class=\"muted\">約 7,000 萬～3,000 萬年前</text>\n<rect class=\"paper\" x=\"325\" y=\"40\" width=\"300\" height=\"165\" stroke-width=\"1\"/>\n<rect class=\"muted\" x=\"325\" y=\"130\" width=\"300\" height=\"75\" fill-opacity=\"0.45\" stroke-width=\"0\"/>\n<rect class=\"gold\" x=\"325\" y=\"118\" width=\"300\" height=\"12\" fill-opacity=\"0.55\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"325\" y=\"106\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<rect class=\"accent\" x=\"325\" y=\"94\" width=\"300\" height=\"12\" fill-opacity=\"0.28\" stroke-width=\"0.6\"/>\n<rect class=\"gold\" x=\"325\" y=\"82\" width=\"300\" height=\"12\" fill-opacity=\"0.35\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"325\" y=\"70\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<path class=\"accent line\" d=\"M385 199 L385 169 M379 177 L385 169 L391 177\" stroke-width=\"2\"/>\n<path class=\"accent line\" d=\"M475 199 L475 169 M469 177 L475 169 L481 177\" stroke-width=\"2\"/>\n<path class=\"accent line\" d=\"M565 199 L565 169 M559 177 L565 169 L571 177\" stroke-width=\"2\"/>\n<text x=\"325\" y=\"225\" font-size=\"13\">整塊地被抬高，岩層幾乎沒被擠歪</text>\n<text x=\"15\" y=\"256\" font-size=\"16\" font-weight=\"700\">③ 下切</text>\n<text x=\"73\" y=\"256\" font-size=\"13\" class=\"muted\">約 500～600 萬年前起</text>\n<rect class=\"paper\" x=\"15\" y=\"270\" width=\"300\" height=\"165\" stroke-width=\"1\"/>\n<rect class=\"muted\" x=\"15\" y=\"360\" width=\"300\" height=\"75\" fill-opacity=\"0.45\" stroke-width=\"0\"/>\n<rect class=\"gold\" x=\"15\" y=\"348\" width=\"300\" height=\"12\" fill-opacity=\"0.55\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"15\" y=\"336\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<rect class=\"accent\" x=\"15\" y=\"324\" width=\"300\" height=\"12\" fill-opacity=\"0.28\" stroke-width=\"0.6\"/>\n<rect class=\"gold\" x=\"15\" y=\"312\" width=\"300\" height=\"12\" fill-opacity=\"0.35\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"15\" y=\"300\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<path class=\"paper\" d=\"M149 300 L161 395 L169 395 L181 300 Z\" stroke-width=\"1.2\"/>\n<path class=\"accent\" d=\"M161 395 L169 395\" stroke-width=\"3\"/>\n<text x=\"175\" y=\"400\" font-size=\"12\" class=\"accent\">河</text>\n<text x=\"15\" y=\"455\" font-size=\"13\">科羅拉多河往下切，先切出窄溝</text>\n<text x=\"325\" y=\"256\" font-size=\"16\" font-weight=\"700\">④ 變寬</text>\n<text x=\"383\" y=\"256\" font-size=\"13\" class=\"muted\">到今天還在進行</text>\n<rect class=\"paper\" x=\"325\" y=\"270\" width=\"300\" height=\"165\" stroke-width=\"1\"/>\n<rect class=\"muted\" x=\"325\" y=\"360\" width=\"300\" height=\"75\" fill-opacity=\"0.45\" stroke-width=\"0\"/>\n<rect class=\"gold\" x=\"325\" y=\"348\" width=\"300\" height=\"12\" fill-opacity=\"0.55\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"325\" y=\"336\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<rect class=\"accent\" x=\"325\" y=\"324\" width=\"300\" height=\"12\" fill-opacity=\"0.28\" stroke-width=\"0.6\"/>\n<rect class=\"gold\" x=\"325\" y=\"312\" width=\"300\" height=\"12\" fill-opacity=\"0.35\" stroke-width=\"0.6\"/>\n<rect class=\"soft\" x=\"325\" y=\"300\" width=\"300\" height=\"12\" fill-opacity=\"1\" stroke-width=\"0.6\"/>\n<path class=\"paper\" d=\"M350 300 L357 312 L375 324 L379 336 L401 348 L405 360 L465 360 L470 400 L480 400 L485 360 L545 360 L549 348 L571 336 L575 324 L593 312 L600 300 Z\" stroke-width=\"1.2\"/>\n<path class=\"accent\" d=\"M470 400 L480 400\" stroke-width=\"3\"/>\n<text x=\"491\" y=\"390\" font-size=\"11\" class=\"muted\">最老的岩石露出來</text>\n<text x=\"325\" y=\"455\" font-size=\"13\">支流和風化把兩側往外啃，越來越寬</text>\n<text x=\"15\" y=\"486\" font-size=\"11\" class=\"muted\">示意，不按比例。依美國國家公園管理局（NPS）大峽谷地質說明。</text>\n</svg>",
+      "caption": "示意，不按比例。NPS 用四個字母 DUDE 記：沉積（Deposition）、抬升（Uplift）、下切（Down cutting）、侵蝕（Erosion）。年代依 NPS 大峽谷地質說明；高原怎麼被平平抬起、河怎麼選了這條路，至今還在研究。",
+      "credit": "本報原創示意，依美國國家公園管理局（NPS）〈Geology〉〈Geologic Formations〉"
+    },
+    {
+      "type": "h",
+      "text": "海底的石頭，怎麼會跑到兩千多公尺高？"
+    },
+    {
+      "type": "p",
+      "text": "凱巴布石灰岩是在海底形成的。今天它卻在科羅拉多高原頂上，最高到海拔約 2,743 公尺。科羅拉多高原是美國西南部一大片被抬高的高地，大峽谷就切在它上面。"
+    },
+    {
+      "type": "p",
+      "text": "把它抬上去的是板塊運動，時間在 7,000 萬到 3,000 萬年前。怪的是抬的方式。一般山被抬起來，岩層會被擠皺，旁邊的洛磯山脈就被擠得變了形。科羅拉多高原卻是**整塊被平平地抬上去**，岩層幾乎還是水平的。你看頭圖遠處的崖頂，幾乎拉成一條水平線。為什麼抬得這麼平，管理局說還在研究。"
+    },
+    {
+      "type": "p",
+      "text": "地面往上抬，河要照原路流下去，就只能一路把石頭切掉。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "photo",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/ISS-39_Grand_Canyon.jpg/1280px-ISS-39_Grand_Canyon.jpg",
+      "width": 1280,
+      "height": 852,
+      "alt": "從太空斜斜往下拍的地表：一大片淺黃褐色的平地中間，有一塊深綠灰色的區域；一道佈滿分岔、像樹枝一樣的紅褐色峽谷從左上彎彎曲曲穿過這塊深色區域，再往右邊延伸；右側有幾道細長的溝和一片片橙紅色的平台。",
+      "caption": "國際太空站第 39 次長期任務組員從太空拍的大峽谷，2014 年 3 月 25 日。深綠色的一大片是凱巴布高原上的森林，峽谷就從這塊高地中間切過去；北緣在峽谷上方，南緣在下方。",
+      "credit": "NASA（ISS Crew Earth Observations），Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ISS-39_Grand_Canyon.jpg",
+      "made": "2014"
+    },
+    {
+      "type": "p",
+      "text": "這張是太空站拍的。深綠色那一大片是森林，長在凱巴布高原上。乾燥的地方有森林，通常表示地勢高。怪的是，河偏偏從這塊高地中間穿過去。水不會往高處流，所以地質學家推測，河開始切的時候，這塊高原還擋不到它。"
+    },
+    {
+      "type": "h",
+      "text": "河為什麼切得這麼深，卻沒變成寬寬的河谷？"
+    },
+    {
+      "type": "p",
+      "text": "河切石頭靠的是洪水。大水挾著石塊往下衝，石塊在河床上彈跳，像鑿子一樣一塊一塊敲掉河床。管理局說，科羅拉多河切得快，是三個條件湊在一起："
+    },
+    {
+      "type": "list",
+      "items": [
+        "坡陡：在大峽谷這 446 公里裡，河面降了大約 610 公尺。",
+        "水多：平常每秒流過 12,000 到 15,000 立方英尺，洪水時可以到 30 萬。管理局自己打的比方是，每秒有 30 萬顆籃球從你身邊衝過去。",
+        "乾燥：雨少，土壤薄，岩石直接露在外面。"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "河往下切得猛，兩壁卻因為氣候乾燥，變寬得很慢。管理局說，就是這個**下切快、變寬慢的落差**，讓這裡變成大峽谷，而不是一般寬寬平平的河谷。"
+    },
+    {
+      "type": "p",
+      "text": "那為什麼是五、六百萬年前才開始？約 550 萬年前，加利福尼亞灣張開，河終於有了出海口。入海的河，最低只能切到海平面。出口一打開，河能切到的底一下子降了約 1,524 公尺，這才切得穿高原。"
+    },
+    {
+      "type": "p",
+      "text": "崖壁會一階一階，是因為硬的石層被侵蝕成陡崖，軟的頁岩變成緩坡。"
+    },
+    {
+      "type": "figure",
+      "id": "f2",
+      "kind": "photo",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Grand_Canyon_09_2017_5150.jpg/1280px-Grand_Canyon_09_2017_5150.jpg",
+      "width": 1280,
+      "height": 853,
+      "alt": "從高處往下看一層層的崖壁：上半部是淡紅色與灰褐色的斜坡和陡崖，中間一圈較深色的平台，再往下是陰影裡近乎黑色的陡峭岩壁；畫面右下陰影深處露出一小段綠色的河面；左下有一條細細的小路沿著谷底延伸。",
+      "caption": "從南緣亞瓦派點（Yavapai Point）往下看，2017 年 9 月 23 日拍攝。右下陰影深處那一小段綠色水面就是科羅拉多河，平均約 90 公尺寬，從崖頂看只剩一條縫。",
+      "credit": "Mariordo（Mario Roberto Durán Ortiz），Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_09_2017_5150.jpg",
+      "made": "2017"
+    },
+    {
+      "type": "h",
+      "text": "五、六百萬年，是定論嗎？"
+    },
+    {
+      "type": "p",
+      "text": "還沒有。2012 年有兩位學者在《科學》期刊發表，認為西段大約 7,000 萬年前就已經切到接近今天的深度。2014 年另一組人在《自然地球科學》期刊量了其中四段，照摘要的說法，中間兩段比較老，頭尾兩段才是最近五、六百萬年切出來的。他們認為，是科羅拉多河在五、六百萬年前把幾段老峽谷串了起來。"
+    },
+    {
+      "type": "p",
+      "text": "管理局現在的寫法是，河大約 600 萬年前定下了穿過峽谷的河道。至於河當初怎麼選了這條路，管理局自己也說，還沒有清楚的答案。"
+    },
+    {
+      "type": "h",
+      "text": "南北兩邊只隔 16 公里，為什麼要開 354 公里的車？"
+    },
+    {
+      "type": "p",
+      "text": "峽谷南北兩側的崖頂高地，叫南緣和北緣。兩邊直線只隔 16 公里，開車卻要繞 354 公里，差不多是台灣頭到台灣尾的九成。汽車要過河，整段只有一個地方，就是最上游那頭的納瓦荷橋，那裡峽谷還只有 122 公尺寬。"
+    },
+    {
+      "type": "p",
+      "text": "公園裡找到最老的人類遺物，接近 12,000 年。今天有 11 個原住民族和大峽谷淵源很深。其中哈瓦蘇派族的蘇派村在南側一條支流峽谷裡，沒有公路可到，從山頂停車的地方要走下去大約 13 公里。"
+    },
+    {
+      "type": "p",
+      "text": "最早看到大峽谷的歐洲人，是 1540 年一隊西班牙軍人，帶路的是霍皮族嚮導。他們從崖頂往下看，以為河寬不到兩公尺，派三個人往下爬，爬了三分之一，才發現河寬得多。管理局還提到，霍皮族領袖交代嚮導，帶這些不受歡迎的士兵走誇大的路，有用的情報一句都別說。"
+    },
+    {
+      "type": "p",
+      "text": "1857 到 1858 年，美國陸軍中尉艾夫斯來探勘。管理局網站轉引他的報告，說這一帶「毫無價值」，還說他們會是第一支，大概也是最後一支來這裡的白人隊伍。後來是地質學家的研究，把大眾對這裡的看法，從「沒價值的地方」改成「人間最壯麗的景象」。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Geology",
+      "publisher": "National Park Service, Grand Canyon National Park",
+      "date": "",
+      "url": "https://www.nps.gov/grca/learn/nature/grca-geology.htm",
+      "note": "[S1] 2026-12-08 讀全頁（頁面未標日期）。DUDE 四步驟、18 億年與 2.7 億年、5–6 百萬年下切、7,000 萬～3,000 萬年前抬升、低角度隱沒與均衡回彈兩假說、凱巴布石灰岩高 9,000 英尺、河的坡降與流量、加利福尼亞灣張開、熔岩壩、凱巴布高原之謎。"
+    },
+    {
+      "title": "Geologic Formations",
+      "publisher": "National Park Service, Grand Canyon National Park",
+      "date": "",
+      "url": "https://www.nps.gov/grca/learn/nature/geologicformations.htm",
+      "note": "[S2] 2026-12-08 讀全頁（頁面未標日期）。約 40 層岩層、約二十億年的地殼剖面、下切快與變寬慢的落差、硬岩成崖軟岩成坡、「a worthless locale」一句、河道成因仍無定論。"
+    },
+    {
+      "title": "Park Statistics",
+      "publisher": "National Park Service, Grand Canyon National Park",
+      "date": "",
+      "url": "https://www.nps.gov/grca/learn/management/statistics.htm",
+      "note": "[S3] 2026-12-08 讀，2025 年統計（頁面未標發布日）。面積、寬度、平均深度、兩緣海拔、河面海拔、科羅拉多河全長、最老人類遺物、遺址數、11 個原住民族。長度此頁寫 278 river miles／447 km，正文依 FAQ 用 277／446。"
+    },
+    {
+      "title": "Frequently Asked Questions",
+      "publisher": "National Park Service, Grand Canyon National Park",
+      "date": "",
+      "url": "https://www.nps.gov/grca/faqs.htm",
+      "note": "[S4] 2026-12-08 讀（頁面未標日期）。277 英里／446 公里、最深 1,829 公尺、南緣一帶約 1,524 公尺、兩緣直線 16 公里與開車 354 公里、納瓦荷橋、兩座水壩與米德湖、不是世界最深、1919 年國家公園、每年近五百萬人。"
+    },
+    {
+      "title": "Grand Canyon National Park 2025 Park Profile",
+      "publisher": "National Park Service",
+      "date": "2025",
+      "url": "https://www.nps.gov/grca/learn/management/upload/2025-Park-Profile-508.pdf",
+      "note": "[S5] 2026-12-08 讀全文。1893、1908、1919、1979 年的指定沿革；2025 年龍布拉沃大火；11 個傳統相關原住民族名單。"
+    },
+    {
+      "title": "Grand Canyon Geology Lessons on View",
+      "publisher": "NASA Earth Observatory",
+      "date": "2014-04-14",
+      "url": "https://science.nasa.gov/earth/earth-observatory/grand-canyon-geology-lessons-on-view-83495/",
+      "note": "[S6] 讀全文。圖說作者 M. Justin Wilkinson；照片 ISS039-E-5258，2014 年 3 月 25 日拍攝（即正文 f1 同一張，NASA 版有標注、經裁切）。亞利桑那北部、凱巴布高原與森林、抬升與河切出峽谷的關係、河面海拔 715 公尺。"
+    },
+    {
+      "title": "Formation of the Grand Canyon 5 to 6 million years ago through integration of older palaeocanyons",
+      "publisher": "Nature Geoscience 7:239–244（Karlstrom K. E. 等 11 位作者）",
+      "date": "2014-01-26",
+      "url": "https://doi.org/10.1038/ngeo2065",
+      "note": "[S7] 依摘要（nature.com 文章頁）；未讀全文。四段年代與「串起古峽谷」的結論。"
+    },
+    {
+      "title": "Apatite 4He/3He and (U-Th)/He Evidence for an Ancient Grand Canyon",
+      "publisher": "Science 338:1616–1619（Flowers R. M., Farley K. A.）",
+      "date": "2012-11-29",
+      "url": "https://doi.org/10.1126/science.1229390",
+      "note": "[S8] 依摘要（Europe PMC，PMID 23196906）；未讀全文。西段約 7,000 萬年前已接近今日深度的「老峽谷」說。日期為線上發表日（刊期 2012-12-21）。"
+    },
+    {
+      "title": "Explorers",
+      "publisher": "National Park Service, Grand Canyon National Park",
+      "date": "",
+      "url": "https://www.nps.gov/grca/learn/historyculture/explorers.htm",
+      "note": "[S9] 2026-12-08 讀全頁（頁面未標日期）。1540 年卡德納斯與霍皮族嚮導、艾夫斯 1857–58 報告引文（NPS 轉引）、鮑威爾 1869 年航程與「our granite prison」。"
+    },
+    {
+      "title": "Havasupai Tribe Reservation",
+      "publisher": "National Park Service, Grand Canyon National Park",
+      "date": "2026-01-17",
+      "url": "https://www.nps.gov/grca/planyourvisit/havasupai.htm",
+      "note": "[S10] 讀全頁。蘇派村位置、無公路、由哈瓦蘇派族管理且不在公園內、族名意義、步行 8 英里。"
+    },
+    {
+      "title": "國情簡介：土地",
+      "publisher": "行政院",
+      "date": "2025-05-28",
+      "url": "https://www.ey.gov.tw/state/4447F4A951A1EC45/094b1d53-de8d-4393-bde6-ab092969cce4",
+      "note": "[S11] 台灣本島南北縱長 394 公里（比較用）。頁面內容日期 114/05/28。"
+    },
+    {
+      "title": "TAIPEI 101",
+      "publisher": "CTBUH The Skyscraper Center",
+      "date": "",
+      "url": "https://www.skyscrapercenter.com/taipei/taipei-101/117",
+      "note": "[S12] 建築高度 508 公尺（比較用）。"
+    },
+    {
+      "title": "Hoover Dam: Directions",
+      "publisher": "U.S. Bureau of Reclamation",
+      "date": "",
+      "url": "https://www.usbr.gov/lc/hooverdam/service/directions.html",
+      "note": "[S13] 胡佛水壩在拉斯維加斯東南 30 英里。"
+    },
+    {
+      "title": "Grand Canyon (natural=valley, node 150980731)",
+      "publisher": "OpenStreetMap／Nominatim",
+      "date": "",
+      "url": "https://www.openstreetmap.org/node/150980731",
+      "note": "[S14] spot 座標 36.0980, −112.0963 取自此節點（谷底，幻影牧場附近）；2026-12-08 以 Nominatim 反查為美國亞利桑那州科科尼諾郡（us）。只用於座標。"
+    }
+  ]
+}
