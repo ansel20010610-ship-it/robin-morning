@@ -1,0 +1,81 @@
+{
+ "viewBox": [
+  1200,
+  900
+ ],
+ "pivots": {
+  "head": [
+   262.5,
+   546.8
+  ],
+  "tail": [
+   918.2,
+   532.6
+  ]
+ },
+ "eye": [
+  171.2,
+  616.1
+ ],
+ "eyes": [
+  {
+   "c": [
+    171.2,
+    616.1
+   ],
+   "r": 20.1
+  },
+  {
+   "c": [
+    109,
+    542
+   ],
+   "r": 20.1
+  }
+ ],
+ "bbox": [
+  60,
+  197,
+  1140,
+  714
+ ],
+ "follow": {
+  "eyes": "head",
+  "lids": "head"
+ },
+ "order": [
+  "shadow",
+  "tail",
+  "body",
+  "head",
+  "eyes",
+  "lids"
+ ],
+ "paper": "#efe2c4",
+ "ink": "#291f17",
+ "derived": {
+  "silhouette": "同一原稿",
+  "sketch": "同一原稿",
+  "engraving": "同一原稿",
+  "plate": "同一原稿",
+  "shiny-moon": "同一原稿",
+  "shiny-gold": "同一原稿",
+  "shiny-blue": "同一原稿",
+  "layers": "同一原稿（plate.svg＝shadow＋tail＋body＋head＋eyes 疊起來）"
+ },
+ "bytes": {
+  "shadow.svg": 26009,
+  "tail.svg": 192889,
+  "body.svg": 400203,
+  "head.svg": 62417,
+  "eyes.svg": 26379,
+  "lids.svg": 7544,
+  "silhouette.svg": 17741,
+  "sketch.svg": 121538,
+  "engraving.svg": 391155,
+  "plate.svg": 707289,
+  "shiny-moon.svg": 689079,
+  "shiny-gold.svg": 797200,
+  "shiny-blue.svg": 689079
+ }
+}

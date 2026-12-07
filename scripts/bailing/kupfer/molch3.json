@@ -1,0 +1,19 @@
+{
+ "id": "molch3",
+ "note": "赤金冠蠑螈（三階）：照 molch2 的原稿加粗、四肢加壯、頭頂一圈疣粒成冠。現在只出剪影（遭遇頁「下一階？？？」用）。",
+ "extends": "molch2",
+ "outputs": [
+  "silhouette"
+ ],
+ "radiusScale": 1.25,
+ "limbThick": 1.4,
+ "crown": {
+  "n": 13,
+  "s": 0.07,
+  "ru": 27,
+  "rt": 0.72,
+  "tc": 0.5,
+  "r": 6.6,
+  "lift": 8
+ }
+}
