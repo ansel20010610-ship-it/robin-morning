@@ -91,7 +91,7 @@
   };
 
   await sleep(1200);
-  if (!(await toPlan())) { post(`END plan8_fly：到不了平面圖（在 ${at()}，網址 ${location.hash}）`); return; }
+  if (!(await toPlan())) { post(`END plan8_fly：到不了平面圖（在 ${at()}，網址 ${location.hash}；moving ${Boolean(document.querySelector(".pl.moving"))} 走 ${document.querySelectorAll(".pl-walk").length} 飛 ${document.querySelectorAll(".pl-fly").length} 站圖 ${[...sts()].map((x) => x.dataset.id).join(",")} 熱區 ${document.querySelectorAll(".pl-vorzimmer-hot a").length}）`); return; }
   chk.push(`# 平面圖的連結：${[...document.querySelectorAll(".pl-vorzimmer-hot a")].map((a) => `${a.getAttribute("href")}（${a.getAttribute("aria-label")}）`).join("、")}`);
 
   if (mode === "measure") {
@@ -197,6 +197,23 @@
     await watch("平面圖點書房", () => tapLink("#/saved/bibliothek"), "bibliothek.axis");
     await sleep(500); await watch("返回平面圖", () => history.back(), "vorzimmer.plan");
     await sleep(2500); await watch("平面圖點書房（第二次）", () => tapLink("#/saved/bibliothek"), "bibliothek.axis");
+  } else if (mode === "diag2") { // 換的當中按收藏（書房第一次到）：長格離「點下去」「書房落地」各多久——分得出是換場本身、落地後的預載、還是快走
+    const frames = [], tick = (t) => { frames.push(t); if (frames.length < 20000) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    const via = q.get("via") === "walk"; // via=walk：對照組——前廳門檻照舊走路進書房（網址換成 #/saved/bibliothek），走的當中按收藏
+    if (via) { location.hash = "#/saved"; await until(() => still("vorzimmer.axis"), 20000); await sleep(2500); } else { await toPlan(); await sleep(2500); }
+    const t0 = performance.now(), ev = []; let tb = 0, tw = 0, tv = 0, last = "", seen = 0;
+    const id = setInterval(() => {
+      const n = performance.now(), s = `${at()} ${location.hash} st${sts().length}${document.querySelector(".pl-fly") ? " 飛" : ""}${document.querySelector(".pl-walk") ? " 走" : ""}${document.querySelector(".pl.moving") ? " moving" : ""}`;
+      if (s !== last) { ev.push(`${(n - t0).toFixed(0)}:${s}`); last = s; }
+      const fl = document.querySelector(".pl-fly"); if (fl) seen = 1; if (seen && !fl && !tb) tb = n; if (!tw && at() === "vorzimmer.axis" && document.querySelector(".pl-walk")) tw = n; if (tw && !tv && still("vorzimmer.axis")) tv = n;
+    }, 4);
+    const ok = via ? ((location.hash = "#/saved/bibliothek"), true) : tapLink("#/saved/bibliothek"); setTimeout(navSaved, 250);
+    await until(() => tv > 0, 20000); await sleep(1500); clearInterval(id);
+    const fs = frames.filter((t) => t >= t0), g = [], r = (x) => (x ? (x - t0).toFixed(0) : "-");
+    for (let k = 1; k < fs.length; k++) if (fs[k] - fs[k - 1] > 40) g.push(`點後 ${(fs[k - 1] - t0).toFixed(0)} ms 起停 ${(fs[k] - fs[k - 1]).toFixed(0)} ms`);
+    chk.push(`# diag2 ${via ? "走路進書房的當中按收藏（對照）" : "換的當中按收藏"}（點到熱區 ${ok}）：飛字交棒 ${r(tb)} ms、快走開始 ${r(tw)} ms、回到前廳 ${r(tv)} ms；點後畫了 ${fs.length} 格、最後一格在點後 ${fs.length ? (fs[fs.length - 1] - t0).toFixed(0) : "-"} ms；動畫 ${[...document.querySelectorAll(".pl-fly b > span, .pl-box > .pl-st")].flatMap((e) => e.getAnimations()).map((x) => `${x.playState}@${Math.round(x.currentTime || 0)}`).join(",") || "-"}；長格：${g.join("、") || "無"}`);
+    chk.push(`# diag2 經過（ms:站 網址 站圖數 狀態）：${ev.join(" ｜ ")}`);
   } else if (mode === "shots") {
     const pre = `${dir}/${slot}${dock ? "_dock" : ""}`;
     await grab(`${pre}_0_plan.png`);
