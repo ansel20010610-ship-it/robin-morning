@@ -1000,8 +1000,7 @@ function swipe(dx, dy, ms = 0) {
 // 環境掉了）→ 房間照舊直接換圖；null＝走的當中宮殿重畫或離開，或走完時有排隊的網址（按收藏、瀏覽器返回…）由引擎從這一格接著走 →
 // 房間什麼都不做；函式 end＝走到了：最後一格（就是 B 站原本的樣子）留在最上面，房間把 B 那一面擺好、解碼、顯示後叫 end() 拿掉它。
 // 走的當中（含等圖那 GL_WAIT）busy＋.moving：再滑、返回箭頭、點畫都不收，跟引擎自己的走路一樣；網址照 go() 排隊。
-const ALONG = { perM: 230, min: 650, hold: 2000, idle: 1500 }; // hold：走到了、end() 一直沒來（解碼卡住）時最多擋手勢這麼久；idle：站著不動多久才備圖（都是編輯部自訂）
-let ALONG_T = 0;
+const ALONG = { perM: 230, min: 650, hold: 2000 }; // hold：走到了、end() 一直沒來（解碼卡住）時最多擋手勢這麼久（編輯部自訂）
 let ALONG_N = 0; // 開始過的沿牆走（只有最後一次的收 .moving）
 const yOrder = (A, B) => (P.ST[A].loc[1] <= P.ST[B].loc[1] ? [A, B] : [B, A]); // GPU 上那一副：前面那站在前（來回共用）
 function wallD(q, dp) { // 一張深度檔在畫面中段（站圖 x 100～700、y 300～1100）的中位數：正對的那面牆
@@ -1092,28 +1091,22 @@ export function walkAlong(A, B) {
     return false;
   });
 }
-// 房間站定在牆的某一段（rooms/galerie.js near；near＝這面牆走得到的站）：站著不動 ALONG.idle 以後，把這面牆的段一段一段備好
-// （圖上 GPU、先畫一次到看不見的地方；離這一站近的先備）。一到就轉身走開的不備，不跟轉身搶 GPU——夜裡第一次到 wall0 就備，
-// 接著轉回門檻那一下慢過（12-07 量到）。這面牆備過的段留著（同一個時段），再走回來不用重備（重備那一下主執行緒停過 0.9 秒）；
-// 別間、別的時段的放掉。沒備好就滑的，walkAlong 等 GL_WAIT，等不到就照舊直接換。
+// 房間站定在牆的某一段（rooms/galerie.js near）：往兩邊走的那兩段先備好（圖上 GPU、先畫一次到看不見的地方）。這面牆走過的段留著
+// （同一個時段）：再走回來不用重備——重備那一下主執行緒停過 0.9 秒（12-07 量到）；別間、別的時段的放掉
 export function alongReady(A, near) {
   if (!mounted() || !P.ST[A] || live.moving || live.busy || document.hidden || calm() || glStale() || !glNow()) return;
-  const mix = live.mix || nowMix(), me = live, SA = P.ST[A], y = (s) => P.ST[s].loc[1];
-  const line = Object.keys(P.ST).filter((s) => P.ST[s].room === SA.room && (P.ST[s].yaw || 0) === (SA.yaw || 0) && P.ST[s].loc[0] === SA.loc[0]).sort((a, b) => y(a) - y(b));
+  const mix = live.mix || nowMix(), want = new Set(), me = live, SA = P.ST[A];
+  const line = Object.keys(P.ST).filter((s) => P.ST[s].room === SA.room && (P.ST[s].yaw || 0) === (SA.yaw || 0) && P.ST[s].loc[0] === SA.loc[0]).sort((a, b) => P.ST[a].loc[1] - P.ST[b].loc[1]);
   const kept = new Set(line.slice(1).map((s, j) => rigKey("wall", line[j], s, mix)));
+  for (const B of near) {
+    if (!P.ST[B] || B === A) continue;
+    const [lo, hi] = yOrder(A, B);
+    want.add(rigKey("wall", lo, hi, mix));
+    glRig("wall", lo, hi, mix).then((r) => { if (r && still(me) && !live.moving && !live.busy) warm(r, "wall"); }, () => {});
+  }
   let freed = false;
-  for (const [k, p] of [...GLR]) if (k.startsWith("wall:") && !kept.has(k) && !MAKING.has(p)) { GLR.delete(k); RIGS.delete(k); freed = true; }
+  for (const [k, p] of [...GLR]) if (k.startsWith("wall:") && !want.has(k) && !kept.has(k) && !MAKING.has(p)) { GLR.delete(k); RIGS.delete(k); freed = true; }
   if (freed && !PENDING) glKeep(viewKeys());
-  const on = line.filter((s) => s === A || near.includes(s));
-  const pairs = on.slice(1).map((s, j) => [on[j], s]).sort((p, q) => Math.abs(y(p[0]) + y(p[1]) - 2 * y(A)) - Math.abs(y(q[0]) + y(q[1]) - 2 * y(A)));
-  clearTimeout(ALONG_T);
-  ALONG_T = setTimeout(async () => {
-    for (const [lo, hi] of pairs) {
-      if (!still(me) || live.moving || live.busy || document.hidden) return;
-      const r = await glRig("wall", lo, hi, mix).catch(() => null);
-      if (r && still(me) && !live.moving && !live.busy) warm(r, "wall");
-    }
-  }, ALONG.idle);
 }
 
 let BYE = false;

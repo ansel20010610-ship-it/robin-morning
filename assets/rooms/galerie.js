@@ -253,7 +253,7 @@ export function wire(root, id, d, c) {
       const urls = [P.ST[sid].slots[m.a], P.ST[sid].slots[m.b], ...Object.keys(ASPECT).flatMap((q) => VIEW[sid]?.sprite[q] ? [VIEW[sid].sprite[q].slots[m.a], VIEW[sid].sprite[q].slots[m.b]] : [])];
       for (const u of new Set(urls)) { const i = new Image(); i.decoding = "async"; i.src = DIR + u; i.decode?.().catch(() => {}); }
     }
-    c.alongReady?.(SECS[k], SECS.filter((_, j) => j <= reach(d))); // 這面牆走得到的段，站著不動一會兒就先上 GPU（一、8）
+    c.alongReady?.(SECS[k], [k - 1, k + 1].filter((j) => j >= 0 && j <= reach(d)).map((j) => SECS[j])); // 往兩邊沿牆走的圖先上 GPU（一、8）
   };
   const go = (dir) => {
     if (root.classList.contains("moving")) return;
