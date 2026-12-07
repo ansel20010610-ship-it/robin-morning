@@ -1,0 +1,83 @@
+{
+ "viewBox": [
+  1200,
+  900
+ ],
+ "pivots": {
+  "head": [
+   380,
+   403
+  ],
+  "tail": [
+   752,
+   426
+  ]
+ },
+ "eye": [
+  260,
+  380.2
+ ],
+ "bbox": [
+  137,
+  303,
+  976,
+  660
+ ],
+ "derived": {
+  "silhouette": "同一原稿",
+  "plate": "同一原稿",
+  "shiny-moon": "同一原稿",
+  "shiny-gold": "同一原稿",
+  "shiny-blue": "同一原稿",
+  "sketch": "同一原稿",
+  "engraving": "同一原稿"
+ },
+ "layers": {
+  "order": [
+   "shadow",
+   "tail",
+   "body",
+   "head",
+   "eyes",
+   "lids"
+  ],
+  "moving": {
+   "tail": "tail",
+   "body": null,
+   "head": "head",
+   "eyes": "head",
+   "lids": "head"
+  },
+  "lidsHidden": true
+ },
+ "bytes": {
+  "shadow.svg": 56229,
+  "tail.svg": 117381,
+  "body.svg": 250907,
+  "head.svg": 58895,
+  "eyes.svg": 21138,
+  "lids.svg": 2559,
+  "plate.svg": 500005,
+  "shiny-moon.svg": 508203,
+  "shiny-gold.svg": 541061,
+  "shiny-blue.svg": 501264,
+  "silhouette.svg": 26591,
+  "sketch.svg": 237089,
+  "engraving.svg": 408342
+ },
+ "gzip9": {
+  "shadow.svg": 19565,
+  "tail.svg": 35536,
+  "body.svg": 72129,
+  "head.svg": 16599,
+  "eyes.svg": 3322,
+  "lids.svg": 751,
+  "plate.svg": 137992,
+  "shiny-moon.svg": 140383,
+  "shiny-gold.svg": 149434,
+  "shiny-blue.svg": 139148,
+  "silhouette.svg": 10228,
+  "sketch.svg": 87591,
+  "engraving.svg": 93297
+ }
+}

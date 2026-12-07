@@ -1,0 +1,51 @@
+{
+ "viewBox": [
+  1200,
+  900
+ ],
+ "pivots": {
+  "head": [
+   482,
+   428
+  ],
+  "tail": [
+   796,
+   452
+  ]
+ },
+ "eye": [
+  384,
+  392
+ ],
+ "bbox": [
+  328,
+  338,
+  1012,
+  660
+ ],
+ "derived": {
+  "sketch": "同一原稿",
+  "engraving": "同一原稿",
+  "plate": "同一原稿",
+  "shiny-moon": "同一原稿",
+  "shiny-gold": "同一原稿",
+  "shiny-blue": "同一原稿",
+  "silhouette": "同一原稿"
+ },
+ "bytes": {
+  "shadow.svg": 141,
+  "tail.svg": 345,
+  "body.svg": 1116,
+  "head.svg": 241,
+  "eyes.svg": 320,
+  "lids.svg": 168,
+  "silhouette.svg": 1190,
+  "sketch.svg": 1303,
+  "engraving.svg": 1651,
+  "plate.svg": 1653,
+  "shiny-moon.svg": 1562,
+  "shiny-gold.svg": 1562,
+  "shiny-blue.svg": 1562
+ },
+ "_note": "遭遇頁施工員的灰色替身，不是畫師的圖"
+}

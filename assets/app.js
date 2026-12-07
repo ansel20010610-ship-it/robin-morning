@@ -3315,6 +3315,7 @@ async function drawRoute(h, art, my) {
   else if (h.startsWith("#/settings")) viewSettings();
   else if ((m = h.match(/^#\/concert\/([\w-]+)/))) await viewConcert(m[1], my);
   else if (h.startsWith("#/concerts")) await viewConcerts(my);
+  else if (h.startsWith("#/bailing/try")) { const mod = await import("./bailing/try.js"); if (my === routeSeq) { main.innerHTML = ""; cleanup = mod.mountTry(); document.title = `百靈誌｜${S.cfg.title}`; } } // 百靈誌樣張：30 秒遭遇頁（全螢幕，掛在 body 上；#main 有 translate，fixed 會跟著它走）
   else viewFront();
 }
 

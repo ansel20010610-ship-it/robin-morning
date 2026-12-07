@@ -1,0 +1,1258 @@
+#!/usr/bin/env bun
+// 百靈誌 甲 kupfer：銅版線刻＋手工淡彩＋描金 產生器（編輯部自訂）
+// 用法：~/.bun/bin/bun scripts/bailing/kupfer/build.mjs molch2
+// 一種生靈＝一份原稿（同資料夾 <id>.json），產生器共用。
+// 做法：原稿描述「立體的」生靈（中軸曲線＋各處截面半徑＋四肢＋眼睛＋花紋），
+// 產生器用正投影把它看成斜上方側視，沿截面算排線、輪廓、點刻與淡彩，
+// 再從同一份幾何派生 遭遇分層／剪影／速寫／銅版／典藏／異色。
+import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import { fileURLToPath } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const WT = path.resolve(HERE, '../../..');
+const ID = process.argv[2] || 'molch2';
+const DEBUG = process.argv.includes('--debug');
+
+// ---------------------------------------------------------------- 原稿
+function deepMerge(a, b) {
+  if (Array.isArray(b) || typeof b !== 'object' || b === null) return b;
+  const o = { ...(a || {}) };
+  for (const k of Object.keys(b)) o[k] = (k in o) ? deepMerge(o[k], b[k]) : b[k];
+  return o;
+}
+function loadRecipe(id) {
+  let r = JSON.parse(fs.readFileSync(path.join(HERE, id + '.json'), 'utf8'));
+  if (r.extends) { const base = loadRecipe(r.extends); delete base.outputs; r = deepMerge(base, r); }
+  return r;
+}
+const R = loadRecipe(ID);
+const OUT = path.join(WT, 'assets/bailing/art/kupfer', ID);
+fs.mkdirSync(OUT, { recursive: true });
+
+// ---------------------------------------------------------------- 小工具
+const { sin, cos, sqrt, abs, min, max, PI, atan2, pow, floor, ceil, round, hypot, exp } = Math;
+const TAU = 2 * PI;
+const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const mix = (a, b, t) => a + (b - a) * t;
+const smooth = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0)); return t * t * (3 - 2 * t); };
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const mul = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const len = (a) => hypot(a[0], a[1], a[2]);
+const norm = (a) => { const l = len(a); return l < 1e-12 ? [0, 0, 0] : [a[0] / l, a[1] / l, a[2] / l]; };
+const lerp3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const n2 = (a) => { const l = hypot(a[0], a[1]) || 1; return [a[0] / l, a[1] / l]; };
+const sub2 = (a, b) => [a[0] - b[0], a[1] - b[1]];
+const Z = [0, 0, 1];
+
+function hash(i, j = 0, s = 0) {
+  let h = (Math.imul(i | 0, 374761393) + Math.imul(j | 0, 668265263) + Math.imul(s | 0, 1274126177)) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16;
+  return (h >>> 0) / 4294967296;
+}
+function noise1(x, s = 0) { const i = floor(x), f = x - i, u = f * f * (3 - 2 * f); return mix(hash(i, 0, s), hash(i + 1, 0, s), u); }
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function inPoly(p, poly) {
+  let c = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const a = poly[i], b = poly[j];
+    if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c;
+  }
+  return c;
+}
+
+// 單調三次插值（半徑表不會過衝）
+function monotone(xs, ys) {
+  const n = xs.length, d = [], m = new Array(n);
+  for (let i = 0; i < n - 1; i++) d.push((ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]));
+  m[0] = d[0]; m[n - 1] = d[n - 2];
+  for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+  for (let i = 0; i < n - 1; i++) {
+    if (d[i] === 0) { m[i] = 0; m[i + 1] = 0; continue; }
+    const a = m[i] / d[i], b = m[i + 1] / d[i], s = a * a + b * b;
+    if (s > 9) { const t = 3 / sqrt(s); m[i] = t * a * d[i]; m[i + 1] = t * b * d[i]; }
+  }
+  return (x) => {
+    if (x <= xs[0]) return ys[0];
+    if (x >= xs[n - 1]) return ys[n - 1];
+    let i = 0; while (x > xs[i + 1]) i++;
+    const h = xs[i + 1] - xs[i], t = (x - xs[i]) / h, t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * ys[i] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * ys[i + 1] + (t3 - t2) * h * m[i + 1];
+  };
+}
+// 向心 Catmull-Rom
+function catmull(pts, per = 28) {
+  const P = [sub(mul(pts[0], 2), pts[1]), ...pts, sub(mul(pts[pts.length - 1], 2), pts[pts.length - 2])];
+  const out = [];
+  for (let i = 1; i < P.length - 2; i++) {
+    const p0 = P[i - 1], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2];
+    const t0 = 0, t1 = t0 + sqrt(len(sub(p1, p0))) + 1e-6, t2 = t1 + sqrt(len(sub(p2, p1))) + 1e-6, t3 = t2 + sqrt(len(sub(p3, p2))) + 1e-6;
+    for (let j = 0; j < per; j++) {
+      const t = t1 + (t2 - t1) * j / per;
+      const A1 = add(mul(p0, (t1 - t) / (t1 - t0)), mul(p1, (t - t0) / (t1 - t0)));
+      const A2 = add(mul(p1, (t2 - t) / (t2 - t1)), mul(p2, (t - t1) / (t2 - t1)));
+      const A3 = add(mul(p2, (t3 - t) / (t3 - t2)), mul(p3, (t - t2) / (t3 - t2)));
+      const B1 = add(mul(A1, (t2 - t) / (t2 - t0)), mul(A2, (t - t0) / (t2 - t0)));
+      const B2 = add(mul(A2, (t3 - t) / (t3 - t1)), mul(A3, (t - t1) / (t3 - t1)));
+      out.push(add(mul(B1, (t2 - t) / (t2 - t1)), mul(B2, (t - t1) / (t2 - t1))));
+    }
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+function resample(dense, step) {
+  const acc = [0];
+  for (let i = 1; i < dense.length; i++) acc.push(acc[i - 1] + len(sub(dense[i], dense[i - 1])));
+  const L = acc[acc.length - 1], n = max(2, round(L / step) + 1), du = L / (n - 1), C = [];
+  let j = 0;
+  for (let i = 0; i < n; i++) {
+    const u = i * du;
+    while (j < dense.length - 2 && acc[j + 1] < u) j++;
+    const t = clamp((u - acc[j]) / ((acc[j + 1] - acc[j]) || 1));
+    C.push(lerp3(dense[j], dense[j + 1], t));
+  }
+  return { C, L, du, acc, dense };
+}
+
+// ---------------------------------------------------------------- 相機與光
+const E = R.view.elev * PI / 180, se = sin(E), ce = cos(E);
+const V = [0, -ce, se];                 // 朝向看的人
+const LGT = norm(R.view.light);         // 朝向光（左、遠、上 → 畫面左上）
+const HV = norm(add(LGT, V));
+const H0 = 900;
+const CAM = { k: 1, ox: 0, oy: 0 };
+const K = () => CAM.k;
+const P2 = (p) => [CAM.ox + CAM.k * p[0], CAM.oy + CAM.k * (H0 - (p[1] * se + p[2] * ce))];
+const L2 = n2([LGT[0], -(LGT[1] * se + LGT[2] * ce)]); // 畫面上朝光的方向
+const fromScreen = ([X, Y, z]) => [X, (H0 - Y - z * ce) / se, z];
+const TONE = R.tone;
+
+// ---------------------------------------------------------------- 管狀體
+class Tube {
+  constructor(o) {
+    Object.assign(this, { belly: 1, bump: null, stripe: null, ao: null, albK: 1 }, o);
+    const rsm = resample(catmull(o.pts, 30), o.step || 1);
+    const { C, L, du } = rsm;
+    this.C = C; this.L = L; this.du = du; this.n = C.length;
+    if (DEBUG && o.name === 'main') {
+      // 每個控制點在中軸上的 s（對半徑表用）
+      const ss = o.pts.map((p) => { let best = 0, bd = 1e9; C.forEach((c, i) => { const d = len(sub(c, p)); if (d < bd) { bd = d; best = i; } }); return (best / (this.n - 1)).toFixed(3); });
+      console.log('spine s:', ss.join(' '), ' L=', L.toFixed(0));
+    }
+    const T = [], Lat = [], Up = [];
+    for (let i = 0; i < this.n; i++) T.push(norm(sub(C[min(this.n - 1, i + 1)], C[max(0, i - 1)])));
+    for (let i = 0; i < this.n; i++) {
+      let l;
+      if (o.frame === 'z' || i === 0) {
+        l = cross(Z, T[i]);
+        if (len(l) < 0.2) l = cross([0, 1, 0], T[i]);
+        l = norm(l);
+      } else {
+        const p = Lat[i - 1];
+        l = norm(sub(p, mul(T[i], dot(p, T[i]))));
+      }
+      Lat.push(l); Up.push(cross(T[i], l));
+    }
+    this.T = T; this.Lat = Lat; this.Up = Up;
+    const s = o.prof.map((r) => r[0]);
+    const fa = monotone(s, o.prof.map((r) => r[1])), fb = monotone(s, o.prof.map((r) => r[2]));
+    this.a = []; this.b = [];
+    for (let i = 0; i < this.n; i++) { const t = i / (this.n - 1); this.a.push(max(0, fa(t) * (o.rs || 1))); this.b.push(max(0, fb(t) * (o.rs || 1))); }
+    this.computeArcs();
+  }
+  fr(u) {
+    const fi = clamp(u / this.du, 0, this.n - 1), i = min(this.n - 2, floor(fi)), t = fi - i;
+    return {
+      C: lerp3(this.C[i], this.C[i + 1], t), T: norm(lerp3(this.T[i], this.T[i + 1], t)),
+      Lat: norm(lerp3(this.Lat[i], this.Lat[i + 1], t)), Up: norm(lerp3(this.Up[i], this.Up[i + 1], t)),
+      a: mix(this.a[i], this.a[i + 1], t), b: mix(this.b[i], this.b[i + 1], t),
+    };
+  }
+  S(u, th, k = 1) {
+    const f = this.fr(u), c = cos(th), zb = c < 0 ? c * this.belly : c;
+    return add(f.C, add(mul(f.Lat, k * f.a * sin(th)), mul(f.Up, k * f.b * zb)));
+  }
+  Ng(u, th) {
+    const e = max(0.6, this.du);
+    const du = sub(this.S(min(this.L, u + e), th), this.S(max(0, u - e), th));
+    const dt = sub(this.S(u, th + 0.012), this.S(u, th - 0.012));
+    let n = cross(du, dt);
+    if (len(n) < 1e-9) { const f = this.fr(u); return u < this.L / 2 ? mul(f.T, -1) : f.T; }
+    n = norm(n);
+    const f = this.fr(u), out = sub(this.S(u, th), f.C);
+    if (len(out) > 1e-6 && dot(n, out) < 0) n = mul(n, -1);
+    return n;
+  }
+  Nb(u, th) {
+    let N = this.Ng(u, th);
+    if (!this.bump) return N;
+    const e = 1.2, et = 0.03;
+    const hu = (this.bump(u + e, th) - this.bump(u - e, th)) / (2 * e);
+    const ht = (this.bump(u, th + et) - this.bump(u, th - et)) / (2 * et);
+    const f = this.fr(u);
+    const dS = sub(this.S(u, th + 0.01), this.S(u, th - 0.01)), rho = max(0.5, len(dS) / 0.02);
+    return norm(sub(N, add(mul(f.T, hu), mul(norm(dS), ht / rho))));
+  }
+  computeArcs() {
+    const M = 120; this.arcs = new Array(this.n);
+    for (let i = 0; i < this.n; i++) {
+      const u = i * this.du, f = [];
+      for (let j = 0; j < M; j++) f.push(dot(this.Ng(u, -PI + TAU * j / M), V));
+      let s0 = -1; for (let j = 0; j < M; j++) if (f[j] <= 0) { s0 = j; break; }
+      if (s0 < 0) { this.arcs[i] = [-PI, PI]; continue; }
+      let best = null, rs = -1;
+      for (let k = 1; k <= M; k++) {
+        const jj = (s0 + k) % M;
+        if (f[jj] > 0) { if (rs < 0) rs = k; }
+        else if (rs >= 0) { if (!best || k - rs > best.len) best = { a: rs, b: k - 1, len: k - rs }; rs = -1; }
+      }
+      if (!best) { this.arcs[i] = null; continue; }
+      const ja = s0 + best.a, jb = s0 + best.b;
+      const fa0 = f[(ja - 1) % M], fa1 = f[ja % M], fb0 = f[jb % M], fb1 = f[(jb + 1) % M];
+      const ta = -PI + TAU * ((ja - 1) + fa0 / (fa0 - fa1)) / M;
+      const tb = -PI + TAU * (jb + fb0 / (fb0 - fb1)) / M;
+      this.arcs[i] = [ta, tb];
+    }
+    let prev = null;
+    for (let i = 0; i < this.n; i++) {
+      const a = this.arcs[i]; if (!a) continue;
+      if (prev) { const mid = (a[0] + a[1]) / 2, pm = (prev[0] + prev[1]) / 2; const sh = round((pm - mid) / TAU) * TAU; a[0] += sh; a[1] += sh; }
+      prev = a;
+    }
+  }
+  arcAt(u) { return this.arcs[clamp(round(u / this.du), 0, this.n - 1)]; }
+  inArc(th, arc, m = 0) {
+    if (!arc) return false;
+    let t = (th - arc[0]) % TAU; if (t < 0) t += TAU;
+    return t > m && t < arc[1] - arc[0] - m;
+  }
+  rho(u) { const f = this.fr(u); return (f.a + f.b) / 2; }
+  shadeS(u, th) { const N = this.Ng(u, th), P = this.S(u, th); return shadeN(N, P, this.stripe ? this.stripe(u, th) : 0, this.albK, this.ao ? this.ao(u, th, P) : 0); }
+  shade(u, th) {
+    const N = this.Nb(u, th), P = this.S(u, th);
+    return shadeN(N, P, this.stripe ? this.stripe(u, th) : 0, this.albK, this.ao ? this.ao(u, th, P) : 0);
+  }
+}
+function shadeN(N, P, m = 0, albK = 1, ao = 0) {
+  const lam = max(0, dot(N, LGT)), sp = pow(max(0, dot(N, HV)), TONE.spec);
+  const alb = mix(TONE.skin, TONE.stripe, m) * albK;
+  const tone = alb * (TONE.amb + (1 - TONE.amb) * lam) + 0.06 * max(0, -N[2]);
+  let D = 1 - tone + ao + 0.1 * (1 - smooth(0, 9, P[2]));
+  const hl = smooth(TONE.hl0, TONE.hl1, sp);
+  return { D: clamp(D * (1 - hl)), sp, m, N, P };
+}
+
+// ---------------------------------------------------------------- 立起這隻生靈
+function build() {
+  const pts = R.spine.map(fromScreen);
+  const main = new Tube({ name: 'main', pts, prof: R.radius, frame: 'z', belly: R.belly, rs: R.radiusScale || 1 });
+  const L = main.L;
+  const uN = R.seams.neck * L, uT = R.seams.tail * L;
+
+  // 花紋：兩道斷續赤紋（每段寬窄不一、邊緣毛、兩端不齊），段與段之間零星赤點
+  const ST = R.stripes, pieces = [];
+  for (const sd of [-1, 1]) {
+    const segs = sd < 0 ? ST.near : ST.far;
+    segs.forEach(([a, b], i) => pieces.push({ sd, ua: a * L, ub: b * L, seed: i * 7 + (sd > 0 ? 100 : 0), kind: 'seg', e0: 7 + 14 * hash(i, sd, 3), e1: 7 + 14 * hash(i, sd, 4) }));
+    for (let i = 0; i < segs.length - 1; i++) {
+      const g0 = segs[i][1] * L, g1 = segs[i + 1][0] * L, n = floor(hash(i, sd + 3, ST.seed) * 2.4);
+      for (let k = 0; k < n; k++) {
+        const uc = mix(g0, g1, 0.25 + 0.5 * hash(i, k + sd * 5, 9)), rr = 2.4 + 3.2 * hash(i, k, 13);
+        pieces.push({ sd, ua: uc - rr, ub: uc + rr, uc, rr, seed: 300 + i * 13 + k + (sd > 0 ? 50 : 0), kind: 'fleck', off: (hash(i, k, 17) - 0.5) * 0.16 });
+      }
+    }
+  }
+  const stripeAt = (u) => {
+    const out = [], rho = max(1, main.rho(u));
+    for (const p of pieces) {
+      if (u < p.ua || u > p.ub) continue;
+      const c0 = p.sd * (ST.theta + ST.wob * 2 * (noise1(u / 48 + (p.sd > 0 ? 9 : 0), ST.seed + 1) - 0.5) + 0.025 * (noise1(u / 8 + p.seed, 33) - 0.5));
+      let hw, c = c0;
+      if (p.kind === 'seg') {
+        hw = ST.hw * (0.58 + 0.84 * noise1(u / 22 + p.seed, ST.seed)) * (1 + 0.22 * (noise1(u / 6.5 + p.seed, ST.seed + 2) - 0.5));
+        const da = u - p.ua, db = p.ub - u;
+        hw *= pow(clamp(da / p.e0), 0.55) * pow(clamp(db / p.e1), 0.55);
+      } else {
+        const q = (u - p.uc) / p.rr; hw = (p.rr / rho) * sqrt(max(0, 1 - q * q)); c = c0 + p.off;
+      }
+      if (hw < 0.003) continue;
+      const lo = c - hw * (1 + 0.2 * (noise1(u / 2.1 + p.seed * 3, 71) - 0.5));
+      const hi = c + hw * (1 + 0.2 * (noise1(u / 2.1 + p.seed * 3, 72) - 0.5));
+      out.push({ p, c, lo, hi });
+    }
+    return out;
+  };
+  main.stripeAt = stripeAt;
+  main.stripe = (u, th) => {
+    let m = 0; const rho = main.rho(u);
+    for (const s of stripeAt(u)) m = max(m, clamp(min(th - s.lo, s.hi - th) * rho / 1.4 + 0.5));
+    return m;
+  };
+
+  // 起伏：耳後腺、肋溝、疣粒、尾環、背中線、眼窩
+  const PAR = R.parotoid, uP = PAR.s * L;
+  const CO = R.costal, grooves = [];
+  for (let i = 0; i < CO.n; i++) grooves.push(mix(CO.s0, CO.s1, i / (CO.n - 1)) * L + (hash(i, 2, 5) - 0.5) * 4);
+  const W = R.warts, wr = rng(W.seed), warts = [];
+  for (let i = 0; i < W.n; i++) {
+    const sd = wr() < 0.62 ? -1 : 1;
+    warts.push({ u: mix(W.s0, W.s1, wr()) * L, t: sd * mix(W.t[0], W.t[1], wr()), r: mix(W.r[0], W.r[1], wr() * wr()), sd });
+  }
+  warts.sort((a, b) => a.u - b.u);
+  const TR = R.tailRings, uTR0 = TR.s0 * L;
+  main.bump = (u, th) => {
+    let h = 0;
+    for (const sd of [-1, 1]) {
+      const a = (u - uP) / PAR.su, b = (th - sd * PAR.theta) / PAR.st, q = a * a + b * b;
+      if (q < 9) h += PAR.h * exp(-q * 1.1);
+    }
+    if (u > grooves[0] - 12 && u < grooves[grooves.length - 1] + 12) {
+      const at = abs(th), fm = smooth(0.42, 0.78, at) * (1 - smooth(2.35, 2.75, at));
+      for (const g of grooves) { const d = (u - g) / 2.8; if (abs(d) < 4) h -= CO.depth * exp(-d * d) * fm; }
+    }
+    const rho = main.rho(u);
+    for (const w of warts) {
+      if (w.u < u - 20) continue; if (w.u > u + 20) break;
+      const du = u - w.u, dt = (th - w.t) * rho, q = (du * du + dt * dt) / (w.r * w.r);
+      if (q < 6) h += W.h * exp(-q * 1.5) * w.r / 4;
+    }
+    if (u > uTR0) { const ph = (u - uTR0) / TR.step, d = (ph - round(ph)) * TR.step / 2.4; h -= 0.9 * exp(-d * d) * smooth(0.25, 0.6, abs(th)); }
+    if (u > uN && u < uT) h -= 0.7 * exp(-((th / 0.07) ** 2));
+    return h;
+  };
+
+  // 四肢與腳趾
+  const limbs = [];
+  for (const LM of R.limbs) {
+    const u = LM.at * L, f = main.fr(u), sd = LM.side === 'near' ? -1 : 1;
+    const fwd = mul(f.T, -1), lat = mul(f.Lat, sd);
+    const base = add(f.C, add(mul(lat, f.a * LM.root[0]), mul(f.Up, f.b * LM.root[1])));
+    const ls = R.limbScale || 1;
+    const jp = [base]; let p = base;
+    for (const j of LM.joints) {
+      p = add(p, add(add(mul(fwd, j[0] * ls), mul(lat, j[1] * ls)), mul(Z, (j[2] || 0) * ls)));
+      if (j[3] != null) p = [p[0], p[1], j[3] * ls];
+      jp.push(p);
+    }
+    const leg = new Tube({ name: LM.name, pts: jp, prof: LM.prof, frame: 'pt', rs: ls * (R.limbThick || 1) });
+    let uExit = 0;
+    for (let uu = 0; uu < leg.L; uu += 1) { if (!insideMain(main, leg.fr(uu).C, u)) { uExit = uu; break; } }
+    leg.uExit = uExit;
+    leg.ao = (uu) => 0.22 * exp(-(((uu - uExit) / 10) ** 2)) * (uu > uExit - 6 ? 1 : 0);
+    const palm = jp[jp.length - 2];
+    const toes = [], TT = LM.toes;
+    TT.beta.forEach((bd, ti) => {
+      const b = bd * PI / 180, dir = norm(add(mul(fwd, cos(b)), mul(lat, sin(b))));
+      const r = TT.r * ls * (R.limbThick || 1) * (ti === 0 ? 0.86 : 1);
+      const l0 = TT.len[ti] * ls;
+      const side2 = norm(cross(Z, dir)), bend = (hash(ti, 3, 7) - 0.5) * 0.24;
+      const st = add(palm, mul(dir, 4 * ls)); st[2] = r * 0.8;
+      const md = add(add(st, mul(dir, l0 * 0.5)), mul(side2, l0 * bend * 0.3)); md[2] = r * 0.95 + 1.5;
+      const en = add(add(st, mul(dir, l0)), mul(side2, l0 * bend)); en[2] = r * 0.75;
+      toes.push(new Tube({
+        name: LM.name + 'Toe' + ti, pts: [st, md, en], frame: 'pt', step: 0.6,
+        prof: [[0, r, r * 0.78], [0.55, r * 0.76, r * 0.62], [0.8, r * 0.84, r * 0.68], [0.93, r * 0.74, r * 0.6], [1, 0, 0]],
+      }));
+    });
+    limbs.push({ LM, sd, leg, toes, base });
+  }
+  main.ao = (u, th, P) => {
+    let a = 0;
+    for (const l of limbs) { const d = len(sub(P, l.base)); a += 0.2 * exp(-((d / 34) ** 2)); }
+    return a;
+  };
+
+  // 眼睛：眼球（球）＋眼瞼的隆起（比眼球大、沉進頭裡一點）
+  const EY = R.eye, eyes = [];
+  for (const sd of [-1, 1]) {
+    const u = EY.s * L, th = sd * EY.theta;
+    const Sx = main.S(u, th), N = main.Ng(u, th), f = main.fr(u), re = EY.r;
+    const g = norm(add(N, mul(Z, EY.up)));
+    const Ce = add(Sx, mul(g, re * EY.protrude));
+    const fw = mul(f.T, -1);
+    const h = norm(sub(fw, mul(g, dot(fw, g))));
+    let v = cross(g, h); if (dot(v, Z) < 0) v = mul(v, -1);
+    const rd = re * EY.dome, Cd = add(Ce, mul(g, -re * 0.34));
+    eyes.push({ sd, u, th, Ce, g, h, v, re, rd, Cd });
+  }
+  // 眼窩也鼓起來一點（頭上的排線會跟著彎）
+  const oldBump = main.bump;
+  main.bump = (u, th) => {
+    let h = oldBump(u, th);
+    for (const e of eyes) { const du = u - e.u, dt = (th - e.th) * main.rho(u), q = (du * du + dt * dt) / ((e.rd * 1.25) ** 2); if (q < 5) h += 4 * exp(-q * 1.4); }
+    return h;
+  };
+  return { main, L, uN, uT, limbs, eyes, warts, grooves, pieces, stripeAt };
+}
+function insideMain(main, P, uHint) {
+  let best = null;
+  for (let u = max(0, uHint - 80); u <= min(main.L, uHint + 80); u += 2) {
+    const d = len(sub(main.fr(u).C, P)); if (!best || d < best.d) best = { u, d };
+  }
+  const f = main.fr(best.u), q = sub(P, f.C);
+  const l = dot(q, f.Lat) / max(1, f.a), v = dot(q, f.Up) / max(1, f.b * (dot(q, f.Up) < 0 ? main.belly : 1));
+  return l * l + v * v < 0.92;
+}
+
+// ---------------------------------------------------------------- 幾何 → 畫面
+function contourSide(t, u0, u1, side, kf, step = 2.6) {
+  const pts = [], st = step / K(), dir = u1 >= u0 ? 1 : -1;
+  for (let u = u0; dir > 0 ? u <= u1 + 1e-6 : u >= u1 - 1e-6; u += dir * st) {
+    const a = t.arcAt(u); if (!a) continue;
+    pts.push({ p: P2(t.S(u, side === 'A' ? a[0] : a[1], kf ? kf(u) : 1)), u, c: P2(t.fr(u).C) });
+  }
+  const ue = u1, a = t.arcAt(ue);
+  if (a) pts.push({ p: P2(t.S(ue, side === 'A' ? a[0] : a[1], kf ? kf(ue) : 1)), u: ue, c: P2(t.fr(ue).C) });
+  return pts;
+}
+function tubePoly(t, u0, u1, kf) {
+  const A = contourSide(t, u0, u1, 'A', kf), B = contourSide(t, u0, u1, 'B', kf);
+  return A.map((q) => q.p).concat(B.reverse().map((q) => q.p));
+}
+function circlePoly(c, r, n = 40) { const o = []; for (let i = 0; i < n; i++) o.push([c[0] + r * cos(TAU * i / n), c[1] + r * sin(TAU * i / n)]); return o; }
+function bboxOf(polys) {
+  let b = [1e9, 1e9, -1e9, -1e9];
+  for (const p of polys) for (const q of p) { b[0] = min(b[0], q[0]); b[1] = min(b[1], q[1]); b[2] = max(b[2], q[0]); b[3] = max(b[3], q[1]); }
+  return b;
+}
+function silhouettePolys(m) {
+  const out = [tubePoly(m.main, 0, m.main.L)];
+  for (const l of m.limbs) { out.push(tubePoly(l.leg, 0, l.leg.L)); for (const t of l.toes) out.push(tubePoly(t, 0, t.L)); }
+  for (const e of m.eyes) out.push(circlePoly(P2(e.Cd), e.rd * K(), 40));
+  if (R.crown) for (const c of crownKnobs(m)) out.push(circlePoly(c.c, c.r, 24));
+  return out;
+}
+function crownKnobs(m) {
+  const C = R.crown, o = [];
+  for (let i = 0; i < C.n; i++) {
+    const t = TAU * i / C.n, u = C.s * m.L + C.ru * cos(t), th = (C.tc || 0) + C.rt * sin(t);
+    const P = add(m.main.S(u, th), mul(m.main.Ng(u, th), C.lift));
+    o.push({ c: P2(P), r: C.r * (0.85 + 0.3 * hash(i, 1, 9)) * K() });
+  }
+  return o;
+}
+
+// ---------------------------------------------------------------- 立起來、適配畫框
+const m = build();
+if (DEBUG) for (const q of [0.01, 0.03, 0.06, 0.09, 0.12, 0.3, 0.7]) { const u = q * m.L, a = m.main.arcAt(u); console.log('arc s=', q, a.map((x) => x.toFixed(2)).join(' .. '), 'rho', m.main.rho(u).toFixed(1)); }
+{
+  const bb = bboxOf(silhouettePolys(m));
+  const [x0, y0, x1, y1] = R.view.fit;
+  const k = min((x1 - x0) / (bb[2] - bb[0]), (y1 - y0) / (bb[3] - bb[1]));
+  CAM.k = k;
+  CAM.ox = (x0 + x1) / 2 - k * (bb[0] + bb[2]) / 2;
+  CAM.oy = (y0 + y1) / 2 - k * (bb[1] + bb[3]) / 2;
+}
+
+// ---------------------------------------------------------------- 線：收尖的填色長條
+function ribbon(p, w) {
+  const n = p.length; if (n < 2) return null;
+  const Lf = [], Rt = [];
+  for (let i = 0; i < n; i++) {
+    const a = p[max(0, i - 1)], b = p[min(n - 1, i + 1)];
+    let tx = b[0] - a[0], ty = b[1] - a[1]; const l = hypot(tx, ty) || 1; tx /= l; ty /= l;
+    const h = w[i] / 2;
+    Lf.push([p[i][0] - ty * h, p[i][1] + tx * h]); Rt.push([p[i][0] + ty * h, p[i][1] - tx * h]);
+  }
+  return Lf.concat(Rt.reverse());
+}
+function resamp2(p, w, ds) {
+  if (p.length < 3) return { p, w };
+  const op = [p[0]], ow = [w[0]]; let acc = 0;
+  for (let i = 1; i < p.length; i++) {
+    const d = hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); acc += d;
+    const wchg = abs(w[i] - ow[ow.length - 1]) > 0.6;
+    if (acc >= ds || wchg || i === p.length - 1) { op.push(p[i]); ow.push(w[i]); acc = 0; }
+  }
+  return { p: op, w: ow };
+}
+// 線寬隨明暗：亮處細到斷，暗處漲粗
+const swell = (D, d0, d1, gam = 1.25) => pow(clamp((D - d0) / (d1 - d0)), gam);
+
+// 截面排線（第一層）：沿著身體橫截面彎
+function ringHatch(t, u0, u1, o) {
+  const out = [], st = o.h / K();
+  for (let iu = ceil(u0 / st); iu * st <= u1; iu++) {
+    const u = iu * st, arc = t.arcAt(u); if (!arc) continue;
+    const rho = t.rho(u) * K(), n = max(4, ceil((arc[1] - arc[0]) * rho / (o.ds || 3.0)));
+    const jit = 0.86 + 0.28 * noise1(iu * 0.7, 17);
+    let cur = null;
+    for (let j = 0; j <= n; j++) {
+      const th = mix(arc[0], arc[1], j / n);
+      const sh = t.shade(u, th);
+      const w = o.W * o.g(sh) * jit;
+      const p = P2(t.S(u, th));
+      if (w > (o.wmin || 0.2)) {
+        if (!cur) { cur = { p: [], w: [] }; out.push(cur); if (j > 0) { cur.p.push(P2(t.S(u, mix(arc[0], arc[1], (j - 0.5) / n)))); cur.w.push(0); } }
+        cur.p.push(p); cur.w.push(w);
+      } else if (cur) { cur.p.push(p); cur.w.push(0); cur = null; }
+    }
+  }
+  return out;
+}
+// 交叉的第二、三層：在身體表面斜走的線
+function longHatch(t, u0, u1, o) {
+  const out = [], hs = o.h / K(), ds = (o.ds || 3.2) / K(), c = o.c || 0;
+  let maxR = 0; for (let u = u0; u <= u1; u += 4) maxR = max(maxR, t.rho(u));
+  const span = abs(c) * (max(abs(u0), abs(u1)) + 1);
+  const dmin = -PI * maxR - span, dmax = PI * maxR + span;
+  for (let id = ceil(dmin / hs); id * hs <= dmax; id++) {
+    const d0 = id * hs; let cur = null;
+    for (let iu = ceil(u0 / ds); iu * ds <= u1; iu++) {
+      const u = iu * ds, rho = t.rho(u);
+      if (rho < 1.2) { cur = null; continue; }
+      const th = (d0 + c * u) / rho, arc = t.arcAt(u);
+      if (abs(th) > PI || !t.inArc(th, arc, 0.03)) { cur = null; continue; }
+      const sh = t.shade(u, th), w = o.W * o.g(sh);
+      const p = P2(t.S(u, th));
+      if (w > 0.2) { if (!cur) { cur = { p: [], w: [] }; out.push(cur); } cur.p.push(p); cur.w.push(w); }
+      else if (cur) { cur.p.push(p); cur.w.push(0); cur = null; }
+    }
+  }
+  return out;
+}
+// 點刻
+function stipple(t, u0, u1, o) {
+  const dots = [], st = o.sp / K();
+  for (let iu = ceil(u0 / st); iu * st <= u1; iu++) {
+    const ub = iu * st, rho = max(0.8, t.rho(ub)), nt = max(6, ceil(TAU * rho / st));
+    for (let j = 0; j < nt; j++) {
+      const r1 = hash(iu, j, o.seed), r2 = hash(iu, j, o.seed + 1), r3 = hash(iu, j, o.seed + 2), r4 = hash(iu, j, o.seed + 3);
+      const u = ub + (r1 - 0.5) * st * 0.9; if (u < u0 || u > u1) continue;
+      const th = -PI + (j + r2) * TAU / nt, arc = t.arcAt(u);
+      if (!t.inArc(th, arc, 0.05)) continue;
+      const sh = t.shade(u, th), p = o.prob(sh);
+      if (r3 > p) continue;
+      dots.push({ p: P2(t.S(u, th)), r: o.rad(sh, r4) });
+    }
+  }
+  return dots;
+}
+// 區域（陰影罩染、高光提白）：沿截面掃，連成色塊
+function regionPolys(t, u0, u1, test, step = 2.4) {
+  const st = step / K(), Mn = 44, polys = []; let cur = null;
+  for (let u = ceil(u0 / st) * st; u <= u1; u += st) {
+    const arc = t.arcAt(u); let iv = null;
+    if (arc) {
+      let best = null, rs = -1;
+      for (let j = 0; j <= Mn; j++) {
+        const ok = j < Mn && test(u, mix(arc[0], arc[1], (j + 0.5) / Mn));
+        if (ok) { if (rs < 0) rs = j; } else if (rs >= 0) { if (!best || j - rs > best[1] - best[0]) best = [rs, j]; rs = -1; }
+      }
+      if (best) iv = [mix(arc[0], arc[1], best[0] / Mn), mix(arc[0], arc[1], best[1] / Mn)];
+    }
+    if (iv) {
+      if (!cur) { cur = { L: [], R: [] }; polys.push(cur); }
+      cur.L.push(P2(t.S(u, iv[0]))); cur.R.push(P2(t.S(u, iv[1])));
+    } else cur = null;
+  }
+  return polys.filter((p) => p.L.length > 1).map((p) => p.L.concat(p.R.reverse()));
+}
+
+// 輪廓：受光面細、背光面粗
+function outlineStroke(pts, o) {
+  if (pts.length < 2) return null;
+  const p = pts.map((q) => q.p), w = [];
+  let acc = 0; const tot = [];
+  for (let i = 0; i < p.length; i++) { if (i) acc += hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); tot.push(acc); }
+  for (let i = 0; i < p.length; i++) {
+    let nv = [p[i][0] - pts[i].c[0], p[i][1] - pts[i].c[1]];
+    if (hypot(nv[0], nv[1]) < 0.8) { const a = p[max(0, i - 1)], b = p[min(p.length - 1, i + 1)]; nv = [b[1] - a[1], -(b[0] - a[0])]; }
+    nv = n2(nv);
+    const f = smooth(-0.35, 0.8, -(nv[0] * L2[0] + nv[1] * L2[1]));
+    let ww = (o.wmin + (o.wmax - o.wmin) * f) * (0.88 + 0.24 * noise1(tot[i] / 23, 5));
+    if (o.rampIn) ww *= smooth(0, o.rampIn, tot[i]);
+    if (o.rampOut) ww *= smooth(0, o.rampOut, acc - tot[i]);
+    w.push(ww);
+  }
+  return { p, w };
+}
+
+// ---------------------------------------------------------------- SVG 字串
+function fmt(n) {
+  let s = (round(n * 10) / 10).toString();
+  if (s.indexOf('e') >= 0) s = '0';
+  if (s.startsWith('0.')) s = s.slice(1); else if (s.startsWith('-0.')) s = '-' + s.slice(2);
+  return s === '-0' ? '0' : s;
+}
+function seq(nums) { let s = ''; for (const n of nums) { const t = fmt(n); s += (s && t[0] !== '-' ? ' ' : '') + t; } return s; }
+function polyD(pts, close = true) {
+  if (!pts || pts.length < 2) return '';
+  let px = round(pts[0][0] * 10), py = round(pts[0][1] * 10);
+  const nums = [];
+  for (let i = 1; i < pts.length; i++) {
+    const x = round(pts[i][0] * 10), y = round(pts[i][1] * 10);
+    if (x === px && y === py) continue;
+    nums.push((x - px) / 10, (y - py) / 10); px = x; py = y;
+  }
+  if (!nums.length) return '';
+  return 'M' + seq([round(pts[0][0] * 10) / 10, round(pts[0][1] * 10) / 10]) + 'l' + seq(nums) + (close ? 'z' : '');
+}
+const polysD = (ps) => ps.map((p) => polyD(p)).join('');
+// 墨線用四倍整數座標（外面包 scale(.25)），檔案小三成
+const Q = 4;
+function polyQ(pts) {
+  if (!pts || pts.length < 2) return '';
+  let px = round(pts[0][0] * Q), py = round(pts[0][1] * Q), d = 'M' + px + ' ' + py + 'l', first = true, cnt = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const x = round(pts[i][0] * Q), y = round(pts[i][1] * Q), dx = x - px, dy = y - py;
+    if (!dx && !dy) continue;
+    d += (first ? '' : (dx < 0 ? '' : ' ')) + dx + (dy < 0 ? '' : ' ') + dy; first = false; px = x; py = y; cnt++;
+  }
+  return cnt ? d + 'z' : '';
+}
+function strokesQ(strokes, ds = 3.2) {
+  let d = '';
+  for (const s of strokes) {
+    if (!s) continue;
+    if (s.poly) { d += polyQ(s.poly); continue; }
+    if (s.p.length < 2) continue;
+    const r = resamp2(s.p, s.w, ds), poly = ribbon(r.p, r.w);
+    if (poly) d += polyQ(poly);
+  }
+  return d;
+}
+const QG = (inner) => `<g transform="scale(.25)">${inner}</g>`;
+function dotsQ(dots, color, cls = [0.55, 0.8, 1.1, 1.5], op = 0.9) {
+  const groups = cls.map(() => '');
+  for (const q of dots) {
+    let k = 0; while (k < cls.length - 1 && q.r > (cls[k] + cls[k + 1]) / 2) k++;
+    groups[k] += 'M' + round(q.p[0] * Q) + ' ' + round(q.p[1] * Q) + 'h1';
+  }
+  return QG(groups.map((d, i) => d ? `<path d="${d}" stroke="${color}" stroke-opacity="${op}" stroke-width="${fmt(cls[i] * 2 * Q)}" stroke-linecap="round" fill="none"/>` : '').join(''));
+}
+function strokesD(strokes, ds = 3.2) {
+  let d = '';
+  for (const s of strokes) {
+    if (!s) continue;
+    if (s.poly) { d += polyD(s.poly); continue; }
+    if (s.p.length < 2) continue;
+    const r = resamp2(s.p, s.w, ds), poly = ribbon(r.p, r.w);
+    if (poly) d += polyD(poly);
+  }
+  return d;
+}
+function dotsSVG(dots, color, cls = [0.55, 0.8, 1.1, 1.5], op = 0.9) {
+  const groups = cls.map(() => '');
+  for (const q of dots) {
+    let k = 0; while (k < cls.length - 1 && q.r > (cls[k] + cls[k + 1]) / 2) k++;
+    groups[k] += 'M' + seq([round(q.p[0] * 10) / 10, round(q.p[1] * 10) / 10]) + 'h.1';
+  }
+  return groups.map((d, i) => d ? `<path d="${d}" stroke="${color}" stroke-opacity="${op}" stroke-width="${fmt(cls[i] * 2)}" stroke-linecap="round" fill="none"/>` : '').join('');
+}
+
+// ---------------------------------------------------------------- 單元（一個管＝一個單元）
+const PAPER = '#efe2c4';
+const INK = '#291f17';
+const L = m.L, uN = m.uN, uT = m.uT, UNDER = R.seams.under, OVER = R.seams.over;
+const kHead = (u) => u > uN ? 1 - 0.15 * clamp((u - uN) / OVER) : 1;
+const kBody = (u) => u < uN ? 1 - 0.22 * clamp((uN - u) / UNDER) : u > uT ? 1 - 0.15 * clamp((u - uT) / OVER) : 1;
+const kTail = (u) => u < uT ? 1 - 0.22 * clamp((uT - u) / UNDER) : 1;
+
+const units = [];
+units.push({ layer: 'tail', kind: 'main', t: m.main, u0: uT - UNDER, u1: L, kf: kTail,
+  outline: [{ pts: () => contourSide(m.main, uT - UNDER, L, 'A', kTail).concat(contourSide(m.main, L, uT - UNDER, 'B', kTail)) }] });
+for (const l of m.limbs.filter((l) => l.sd > 0)) pushLimb(l);
+units.push({ layer: 'body', kind: 'main', t: m.main, u0: uN - UNDER, u1: uT + OVER, kf: kBody,
+  outline: [{ pts: () => contourSide(m.main, uN - UNDER, uT, 'A', kBody) }, { pts: () => contourSide(m.main, uN - UNDER, uT, 'B', kBody) }] });
+for (const l of m.limbs.filter((l) => l.sd < 0)) pushLimb(l);
+units.push({ layer: 'head', kind: 'main', t: m.main, u0: 0, u1: uN + OVER, kf: kHead,
+  outline: [{ pts: () => contourSide(m.main, uN, 0, 'A').concat(contourSide(m.main, 0, uN, 'B')) }] });
+function pushLimb(l) {
+  for (const t of l.toes) units.push({ layer: 'body', kind: 'toe', t, u0: 0, u1: t.L, outline: [{ pts: () => contourSide(t, 0, t.L, 'A').concat(contourSide(t, t.L, 0, 'B')), rampIn: 5, rampOut: 5 }] });
+  const t = l.leg, u0 = max(0, t.uExit - 5);
+  units.push({ layer: 'body', kind: 'leg', t, u0, u1: t.L, limb: l,
+    outline: [{ pts: () => contourSide(t, u0, t.L, 'A').concat(contourSide(t, t.L, u0, 'B')), rampIn: 16, rampOut: 16 }] });
+}
+
+// 各種線的設定（畫面單位）
+const HATCH = {
+  main: { ring: { h: 5.2, W: 2.8, g: (s) => swell(s.D, 0.24, 0.9) },
+          long: { h: 6.0, W: 2.1, c: 0.38, g: (s) => swell(s.D, 0.6, 0.9, 1) },
+          diag: { h: 7.0, W: 1.6, c: -1.0, g: (s) => swell(s.D, 0.8, 0.96, 1) } },
+  leg:  { ring: { h: 4.4, W: 2.2, g: (s) => swell(s.D, 0.26, 0.9) },
+          long: { h: 5.0, W: 1.7, c: 0.45, g: (s) => swell(s.D, 0.62, 0.92, 1) },
+          diag: { h: 6.0, W: 1.3, c: -1.0, g: (s) => swell(s.D, 0.82, 0.97, 1) } },
+  toe:  { ring: { h: 3.3, W: 1.6, g: (s) => swell(s.D, 0.28, 0.9) },
+          long: { h: 4.0, W: 1.2, c: 0.5, g: (s) => swell(s.D, 0.66, 0.94, 1) } },
+};
+const OUTW = { main: [0.9, 4.8], leg: [0.8, 3.8], toe: [0.6, 2.7] };
+
+// 主幹的細節（嘴、鼻孔、喉褶、耳後腺、肋溝、疣粒、背孔、尾環、赤紋邊）
+function mainDetails(u0, u1) {
+  const t = m.main, strokes = [], dots = [], lifts = [], liftDots = [], gold = [];
+  const inR = (u) => u >= u0 && u <= u1;
+  const lineOn = (fn, a, b, step, wfn) => { // 沿表面曲線畫一條會斷的線
+    let s = null; const res = [];
+    for (let x = a; x <= b + 1e-9; x += step) {
+      const q = fn(x); if (!q || !t.inArc(q[1], t.arcAt(q[0]), 0.02)) { if (s) { s = null; } continue; }
+      const w = wfn(x, q); const p = P2(t.S(q[0], q[1]));
+      if (w > 0.18) { if (!s) { s = { p: [], w: [] }; res.push(s); } s.p.push(p); s.w.push(w); }
+      else if (s) { s.p.push(p); s.w.push(0); s = null; }
+    }
+    return res;
+  };
+  // 嘴線：從吻端沿頭側到嘴角，嘴角上翹；上唇一道提白
+  const MO = R.mouth, ua = MO.s0 * L, ub = MO.s1 * L;
+  if (inR(ua)) {
+    const th = (u) => { const q = (u - ua) / (ub - ua); return MO.theta + MO.curl * smooth(0.8, 1, q); };
+    strokes.push(...lineOn((u) => [u, th(u)], ua, ub, 1.2 / K(), (u) => { const q = (u - ua) / (ub - ua); return (0.8 + 2.4 * sin(PI * min(1, q * 1.1)) ** 0.6) * (q > 0.97 ? 0.5 : 1); }));
+    lifts.push(...lineOn((u) => [u, th(u) + 0.11], ua + 4, ub - 8, 1.5 / K(), (u) => 1.8 * sin(PI * (u - ua) / (ub - ua))));
+  }
+  // 喉褶
+  { const u = R.gular.s * L, a = t.arcAt(u); if (inR(u) && a) {
+      const s = { p: [], w: [] };
+      for (let j = 0; j <= 18; j++) { const th = a[0] + 0.05 + 0.75 * j / 18; s.p.push(P2(t.S(u + 7 * sin(PI * j / 18), th))); s.w.push(1.9 * sin(PI * j / 18) ** 0.7); }
+      strokes.push(s); } }
+  // 鼻孔
+  for (const sd of [-1, 1]) { const u = R.nostril.s * L, th = sd * R.nostril.theta;
+    if (inR(u) && t.inArc(th, t.arcAt(u), 0.05)) {
+      const c = P2(t.S(u, th)), ax = n2(sub2(P2(t.S(u + 3, th)), c)), poly = [];
+      for (let i = 0; i < 14; i++) { const a = TAU * i / 14; poly.push([c[0] + ax[0] * 2.8 * cos(a) - ax[1] * 1.6 * sin(a), c[1] + ax[1] * 2.8 * cos(a) + ax[0] * 1.6 * sin(a)]); }
+      strokes.push({ poly }); liftDots.push({ p: [c[0] + L2[0] * 2.6, c[1] + L2[1] * 2.6], r: 0.9 }); } }
+  // 耳後腺：背光側的斷續輪廓＋腺孔
+  const PA = R.parotoid, uP = PA.s * L;
+  for (const sd of [-1, 1]) {
+    if (!inR(uP)) continue;
+    const c = P2(t.S(uP, sd * PA.theta));
+    strokes.push(...lineOn((j) => { const a = TAU * j; return [uP + PA.su * 1.22 * cos(a), sd * PA.theta + PA.st * 1.18 * sin(a)]; }, 0, 1, 1 / 70,
+      (j, q) => { const p = P2(t.S(q[0], q[1])), nv = n2(sub2(p, c)); return 1.05 * smooth(0.15, 0.85, -(nv[0] * L2[0] + nv[1] * L2[1])) * (0.55 + 0.45 * noise1(j * 18, 21)); }));
+    const pr = rng(31 + sd);
+    for (let i = 0; i < 18; i++) {
+      const a = TAU * pr(), q = sqrt(pr()) * 0.9, u = uP + PA.su * q * cos(a), th = sd * PA.theta + PA.st * q * sin(a);
+      if (!t.inArc(th, t.arcAt(u), 0.06)) continue;
+      dots.push({ p: P2(t.S(u, th)), r: 0.9 + 0.7 * pr() });
+    }
+  }
+  // 肋溝
+  const CO = R.costal;
+  for (const g of m.grooves) {
+    if (!inR(g)) continue;
+    strokes.push(...lineOn((q) => [g + 1.4 * sin(PI * q), mix(CO.t0, CO.t1, q)], 0, 1, 1 / 44,
+      (q) => (0.3 + 2.4 * sin(PI * q) ** 0.6) * (0.45 + 0.55 * t.shade(g, mix(CO.t0, CO.t1, q)).D)));
+  }
+  // 疣粒：背光側一彎點刻＋細弧，受光側一點提白（只在亮處）
+  for (const wt of m.warts) {
+    if (!inR(wt.u) || !t.inArc(wt.t, t.arcAt(wt.u), 0.12)) continue;
+    const c = P2(t.S(wt.u, wt.t)), r2 = wt.r * K() * 0.9, sh = t.shade(wt.u, wt.t);
+    const base = atan2(-L2[1], -L2[0]), nd = 3 + floor(wt.r);
+    for (let i = 0; i < nd; i++) { const a = base + (i / (nd - 1) - 0.5) * 2.2; dots.push({ p: [c[0] + r2 * cos(a), c[1] + r2 * sin(a)], r: 0.5 + 0.5 * hash(i, floor(wt.u), 4) }); }
+    const s = { p: [], w: [] }; for (let i = 0; i <= 10; i++) { const a = base + (i / 10 - 0.5) * 1.9; s.p.push([c[0] + r2 * 1.12 * cos(a), c[1] + r2 * 1.12 * sin(a)]); s.w.push(0.9 * sin(PI * i / 10) * (0.5 + sh.D)); }
+    strokes.push(s);
+    if (sh.D < 0.72) liftDots.push({ p: [c[0] + L2[0] * r2 * 0.4, c[1] + L2[1] * r2 * 0.4], r: max(0.6, r2 * 0.25) });
+  }
+  // 背上的腺孔列
+  const PO = R.pores, pr = rng(PO.seed);
+  for (const tt of PO.theta) for (const sd of [-1, 1]) {
+    for (let u = PO.s0 * L; u <= PO.s1 * L; u += PO.step * (0.8 + 0.4 * pr())) {
+      const th = sd * tt + (pr() - 0.5) * 0.06;
+      if (!inR(u) || !t.inArc(th, t.arcAt(u), 0.08)) continue;
+      if (t.stripe(u, th) > 0.3) continue;
+      dots.push({ p: P2(t.S(u, th)), r: 1.0 + 0.4 * pr() });
+    }
+  }
+  // 尾環
+  const TR = R.tailRings;
+  for (let u = TR.s0 * L; u < L - 25; u += TR.step) {
+    if (!inR(u)) continue;
+    const a = t.arcAt(u); if (!a) continue;
+    strokes.push(...lineOn((q) => [u, mix(a[0], a[1], q)], 0, 1, 1 / 30, (q, qq) => 1.3 * clamp((t.shade(u, qq[1]).D - 0.3) / 0.5) * sin(PI * q) ** 0.5));
+  }
+  // 赤紋邊：細墨線（陰面略粗、會斷）＋往裡一點的描金
+  for (const pc of m.pieces) {
+    if (pc.ub < u0 || pc.ua > u1) continue;
+    for (const side of [-1, 1]) {
+      const edge = (u, inset) => { const s = m.stripeAt(u).find((x) => x.p === pc); if (!s) return null; const rho = t.rho(u); return [u, side < 0 ? s.lo + inset / rho : s.hi - inset / rho]; };
+      const a = max(u0, pc.ua), b = min(u1, pc.ub);
+      strokes.push(...lineOn((u) => edge(u, 0), a, b, 1.8 / K(), (u, q) => (0.6 + 1.1 * t.shade(q[0], q[1]).D) * (noise1(u / 6, 40 + side + pc.seed) > 0.17 ? 1 : 0)));
+      gold.push(...lineOn((u) => edge(u, 1.4), a, b, 1.6 / K(), (u, q) => { const s0 = m.stripeAt(u).find((x) => x.p === pc); if (!s0) return 0; const p = P2(t.S(q[0], q[1])), cc = P2(t.S(u, s0.c)), nv = n2(sub2(p, cc)); return (0.5 + 0.9 * noise1(u / 9, 90 + side + pc.seed)) * smooth(0.45, 0.62, noise1(u / 16, 95 + side + pc.seed)) * smooth(0.05, 0.6, nv[0] * L2[0] + nv[1] * L2[1]) * smooth(0, 8, min(u - pc.ua, pc.ub - u)); }));
+    }
+  }
+  return { strokes, dots, lifts, liftDots, gold };
+}
+
+// 一個單元的墨線（排線、點刻、細節）
+function unitInk(U) {
+  const H = HATCH[U.kind], t = U.t;
+  const strokes = [];
+  strokes.push(...ringHatch(t, U.u0, U.u1, H.ring));
+  strokes.push(...longHatch(t, U.u0, U.u1, H.long));
+  if (H.diag) strokes.push(...longHatch(t, U.u0, U.u1, H.diag));
+  const skinDots = stipple(t, U.u0, U.u1, {
+    sp: U.kind === 'main' ? 3.5 : 2.8, seed: U.kind === 'main' ? 101 : (202 + t.L) | 0,
+    prob: (s) => s.m > 0.5 ? clamp((s.D - 0.08) / 0.4) * 0.7 : 0.2 * smooth(0.18, 0.34, s.D) * (1 - smooth(0.62, 0.78, s.D)) + 0.2 * smooth(0.86, 0.95, s.D),
+    rad: (s, r) => s.m > 0.5 ? 0.42 + 0.45 * r : 0.34 + 0.4 * r,
+  });
+  let det = { strokes: [], dots: [], lifts: [], liftDots: [], gold: [] };
+  if (U.kind === 'main') det = mainDetails(U.u0, U.u1);
+  if (U.kind === 'toe') {
+    for (const q of [0.36, 0.64]) { const u = q * t.L, a = t.arcAt(u); if (!a) continue; const s = { p: [], w: [] };
+      for (let j = 0; j <= 10; j++) { const th = mix(a[0], a[1], j / 10); s.p.push(P2(t.S(u, th))); s.w.push(0.8 * sin(PI * j / 10)); } det.strokes.push(s); }
+    const u = t.L * 0.88, a = t.arcAt(u); if (a) { const th = mix(a[0], a[1], 0.4); det.liftDots.push({ p: P2(t.S(u, th)), r: 1.2 * K() }); }
+  }
+  if (U.kind === 'leg') {
+    const u = t.uExit + 3, a = t.arcAt(u);
+    if (a) { const s = { p: [], w: [] }; for (let j = 0; j <= 14; j++) { const th = mix(a[0], a[1], j / 14); s.p.push(P2(t.S(u + 2 * sin(PI * j / 14), th))); s.w.push(1.7 * sin(PI * j / 14) ** 0.8 * t.shade(u, th).D); } det.strokes.push(s); }
+  }
+  return { strokes, dots: skinDots.concat(det.dots), det };
+}
+function unitOutline(U) {
+  const [wmin, wmax] = OUTW[U.kind];
+  return U.outline.map((sp) => outlineStroke(sp.pts(), { wmin, wmax, rampIn: sp.rampIn, rampOut: sp.rampOut })).filter(Boolean);
+}
+function unitWash(U) {
+  const t = U.t;
+  const glaze = [0.62, 0.74, 0.86].map((th) => regionPolys(t, U.u0, U.u1, (u, a) => t.shadeS(u, a).D > th, 3));
+  const sky = regionPolys(t, U.u0, U.u1, (u, a) => t.shadeS(u, a).sp > 0.16);
+  const glow = U.kind === 'toe' ? [] : (U.layer === 'head' ? [0.4, 0.56] : [0.3, 0.47]).map((th) => regionPolys(t, U.u0, U.u1, (u, a) => t.shade(u, a).sp > th, 2.2));
+  const lift = [0.36, 0.5].map((th) => regionPolys(t, U.u0, U.u1, (u, a) => t.shade(u, a).sp > th, 2));
+  // 描金：沿身體流過濕亮帶的細金線（不是一塊金）
+  const gilt = U.kind === 'toe' ? [] : longHatch(t, U.u0, U.u1, { h: 3.0, W: 1.9, c: 0, ds: 2.6, g: (q) => smooth(0.34, 0.8, q.sp) * (1 - 0.4 * q.m) });
+  const core = regionPolys(t, U.u0, U.u1, (u, a) => t.shade(u, a).sp > 0.8, 2);
+  return { glaze, sky, lift, gilt, core, glow };
+}
+function stripePolys(u0, u1, bleed, jitSeed) {
+  const t = m.main, out = [];
+  for (const pc of m.pieces) {
+    const ua = max(u0, pc.ua), ub = min(u1, pc.ub); if (ub <= ua) continue;
+    const Lf = [], Rt = [];
+    for (let u = ua; u <= ub + 1e-6; u += 1.6 / K()) {
+      const s = m.stripeAt(u).find((x) => x.p === pc), arc = t.arcAt(u); if (!s || !arc) continue;
+      const rho = t.rho(u);
+      const b1 = bleed ? bleed * (0.5 + 1.0 * noise1(u / 8 + pc.seed, jitSeed)) / rho : 0;
+      const b2 = bleed ? bleed * (0.5 + 1.0 * noise1(u / 8 + pc.seed + 50, jitSeed)) / rho : 0;
+      const lo = clamp(s.lo - b1, arc[0] + 0.02, arc[1] - 0.02), hi = clamp(s.hi + b2, arc[0] + 0.02, arc[1] - 0.02);
+      if (hi - lo < 0.004) continue;
+      Lf.push(P2(t.S(u, lo))); Rt.push(P2(t.S(u, hi)));
+    }
+    if (Lf.length > 1) out.push(Lf.concat(Rt.reverse()));
+  }
+  return out;
+}
+// 金箔的接縫（只有金箔異色用）：順著身體表面的方格
+function leafSeams(U) {
+  if (U.kind !== 'main' && U.kind !== 'leg') return [];
+  const t = U.t, out = [], st = 44 / K();
+  for (let iu = ceil(U.u0 / st); iu * st <= U.u1; iu++) {
+    const u = iu * st + (hash(iu, 1, 61) - 0.5) * 6, a = t.arcAt(u); if (!a) continue;
+    let s = null;
+    for (let j = 0; j <= 30; j++) { const th = mix(a[0], a[1], j / 30), ok = noise1(j / 5 + iu * 3, 62) > 0.3; const p = P2(t.S(u, th)); if (ok) { if (!s) { s = { p: [], w: [] }; out.push(s); } s.p.push(p); s.w.push(0.75); } else if (s) { s = null; } }
+  }
+  const hs = 42 / K(), ds = 3 / K();
+  let maxR = 0; for (let u = U.u0; u <= U.u1; u += 4) maxR = max(maxR, t.rho(u));
+  for (let id = ceil(-PI * maxR / hs); id * hs <= PI * maxR; id++) {
+    let s = null;
+    for (let iu = ceil(U.u0 / ds); iu * ds <= U.u1; iu++) {
+      const u = iu * ds, rho = t.rho(u); if (rho < 3) { s = null; continue; }
+      const th = id * hs / rho, ok = noise1(u / 30 + id * 7, 63) > 0.32 && t.inArc(th, t.arcAt(u), 0.05);
+      if (ok) { if (!s) { s = { p: [], w: [] }; out.push(s); } s.p.push(P2(t.S(u, th))); s.w.push(0.7); } else s = null;
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- 眼睛
+function eyeParts(e) {
+  const sp = (dir) => P2(add(e.Ce, mul(dir, e.re)));
+  const onRim = (d) => dot(d, V) >= 0 ? d : norm(sub(d, mul(V, dot(d, V))));
+  const cap = (alphaH, alphaV, n = 48, shift = 0) => {
+    const o = [];
+    for (let i = 0; i < n; i++) {
+      const ps = TAU * i / n, s2 = sin(ps) ** 2, al = mix(alphaH, alphaV, s2) * PI / 180;
+      const d = norm(add(mul(e.g, cos(al)), mul(add(mul(e.h, cos(ps)), mul(e.v, sin(ps) + shift)), sin(al))));
+      o.push(sp(onRim(d)));
+    }
+    return o;
+  };
+  const opening = cap(72, 50, 56, -0.06);
+  const iris = cap(46, 46, 48);
+  const pupil = [];
+  for (let i = 0; i < 36; i++) { const ps = TAU * i / 36; const d = norm(add(e.g, add(mul(e.h, 0.44 * cos(ps)), mul(e.v, 0.15 * sin(ps) * (1 + 0.2 * cos(ps) ** 2))))); pupil.push(sp(onRim(d))); }
+  const pc = sp(e.g), hl = sp(onRim(norm(add(HV, mul(e.g, 0.25)))));
+  const dc = P2(e.Cd), dr = e.rd * K();
+  return { c: P2(e.Ce), r: e.re * K(), dc, dr, opening, iris, pupil, pc, hl, e };
+}
+// 眼瞼的隆起：當成一顆球，排線沿著球的緯線
+function domeInk(E, headPoly) {
+  const e = E.e, strokes = [], st = 3.8 / (e.rd * K());
+  const w2 = norm(cross(e.h, e.g));
+  const pt = (al, ps) => norm(add(mul(e.h, cos(al)), mul(add(mul(e.g, cos(ps)), mul(w2, sin(ps))), sin(al))));
+  for (let al = 0.32; al <= PI - 0.32; al += st) {
+    let cur = null;
+    for (let j = 0; j <= 72; j++) {
+      const d = pt(al, TAU * j / 72);
+      if (dot(d, V) <= 0.03 || dot(d, e.g) < -0.25) { cur = null; continue; }
+      const P = add(e.Cd, mul(d, e.rd)), sh = shadeN(d, P, 0, 1, 0);
+      const w = 1.7 * swell(sh.D, 0.32, 0.94), p = P2(P);
+      if (w > 0.2) { if (!cur) { cur = { p: [], w: [] }; strokes.push(cur); } cur.p.push(p); cur.w.push(w); }
+      else if (cur) { cur.p.push(p); cur.w.push(0); cur = null; }
+    }
+  }
+  // 輪廓：露在頭外面的地方粗，落在頭上的地方只是一道淺褶
+  const out = { p: [], w: [] };
+  for (let i = 0; i <= 80; i++) {
+    const a = TAU * i / 80, p = [E.dc[0] + E.dr * cos(a), E.dc[1] + E.dr * sin(a)];
+    const f = smooth(-0.35, 0.8, -(cos(a) * L2[0] + sin(a) * L2[1]));
+    out.p.push(p); out.w.push((0.4 + 3.6 * f) * (inPoly(p, headPoly) ? 0.32 : 1));
+  }
+  strokes.push(out);
+  return strokes;
+}
+function eyeInk(E, closed = false) {
+  const strokes = [], dots = [];
+  const { c, r, opening, iris, pupil, pc } = E;
+  if (closed) {
+    const n = opening.length, ax = n2(sub2(opening[0], opening[n / 2])), nx = [-ax[1], ax[0]];
+    const up = nx[1] < 0 ? 1 : -1;
+    const mid = [(opening[0][0] + opening[n / 2][0]) / 2, (opening[0][1] + opening[n / 2][1]) / 2];
+    const half = hypot(opening[0][0] - opening[n / 2][0], opening[0][1] - opening[n / 2][1]) / 2;
+    for (let k = -3; k <= 3; k++) {
+      if (k === 0) continue; const s = { p: [], w: [] };
+      for (let i = 0; i <= 20; i++) { const q = i / 20 * 2 - 1, y = (k * r * 0.17 - (1 - q * q) * r * 0.12) * up; s.p.push([mid[0] + ax[0] * q * half * (0.95 - abs(k) * 0.08) + nx[0] * y, mid[1] + ax[1] * q * half * (0.95 - abs(k) * 0.08) + nx[1] * y]); s.w.push(1.1 * sin(PI * i / 20) * (k > 0 ? 0.7 : 1.2)); }
+      strokes.push(s);
+    }
+    const s = { p: [], w: [] };
+    for (let i = 0; i <= 24; i++) { const q = i / 24 * 2 - 1, y = -(1 - q * q) * r * 0.1 * up; s.p.push([mid[0] + ax[0] * q * half + nx[0] * y, mid[1] + ax[1] * q * half + nx[1] * y]); s.w.push(2.4 * sin(PI * i / 24) ** 0.5); }
+    strokes.push(s);
+    const o = { p: [], w: [] }; for (let i = 0; i <= n; i++) { o.p.push(opening[i % n]); o.w.push(0.7); } strokes.push(o);
+    return { strokes, dots };
+  }
+  // 虹膜：從瞳孔放射的細線＋虹膜邊的暗環＋金點
+  for (let i = 0; i < 44; i++) {
+    const a = i / 44, ip = iris[floor(a * iris.length) % iris.length], pp = pupil[floor(a * pupil.length) % pupil.length];
+    const s = { p: [], w: [] };
+    for (let j = 0; j <= 6; j++) { const q = j / 6; s.p.push([mix(pp[0], ip[0], q), mix(pp[1], ip[1], q)]); s.w.push((0.3 + 0.45 * hash(i, 2, 3)) * sin(PI * q) * (q > 0.5 ? 1.2 : 0.7)); }
+    strokes.push(s);
+  }
+  { const s = { p: [], w: [] }; for (let i = 0; i <= iris.length; i++) { s.p.push(iris[i % iris.length]); s.w.push(1.4); } strokes.push(s); }
+  const ir = rng(77 + E.e.sd);
+  for (let i = 0; i < 24; i++) { const a = ir(), q = 0.45 + 0.5 * ir(); const ip = iris[floor(a * iris.length)], dx = ip[0] - pc[0], dy = ip[1] - pc[1]; dots.push({ p: [pc[0] + dx * q, pc[1] + dy * q], r: 0.4 + 0.45 * ir() }); }
+  strokes.push({ poly: pupil, solid: true });
+  // 開口邊：上眼瞼厚、下緣細
+  { const s = { p: [], w: [] }; const n = opening.length;
+    for (let i = 0; i <= n; i++) { const p = opening[i % n], nv = n2(sub2(p, c)); s.p.push(p); s.w.push(0.8 + 2.6 * smooth(-0.2, 0.7, -nv[1]) + 0.7 * smooth(-0.3, 0.8, -(nv[0] * L2[0] + nv[1] * L2[1]))); }
+    strokes.push(s); }
+  return { strokes, dots };
+}
+
+// ---------------------------------------------------------------- 投影（地上，不跟身體動）
+function shadowPolys(w0 = 1) {
+  const polys = [];
+  const one = (t) => {
+    const Lf = [], Rt = [];
+    for (let u = 0; u <= t.L + 1e-6; u += 4 / K()) {
+      const f = t.fr(min(u, t.L)), c = f.C, g = sub(c, mul(LGT, c[2] / LGT[2])); g[2] = 0;
+      const tt = norm([f.T[0], f.T[1], 0]), nn = [-tt[1], tt[0], 0], w = (f.a * 0.9 + f.b * 0.2) * w0;
+      Lf.push(P2(add(g, mul(nn, w)))); Rt.push(P2(sub(g, mul(nn, w))));
+    }
+    polys.push(Lf.concat(Rt.reverse()));
+  };
+  one(m.main);
+  for (const l of m.limbs) { one(l.leg); for (const t of l.toes) one(t); }
+  return polys;
+}
+
+// ---------------------------------------------------------------- 組 SVG
+const VB = 'viewBox="0 0 1200 900" width="1200" height="900"';
+const svgDoc = (defs, body) => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" ${VB}><defs>${defs}</defs>${body}</svg>\n`;
+const grainFilter = (id, seed = 4) =>
+  `<filter id="${id}" x="0" y="0" width="1200" height="900" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">` +
+  `<feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="${seed}" result="t"/>` +
+  `<feColorMatrix in="t" values="0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .07 -1.3 0 0 0 .66" result="g"/>` +
+  `<feColorMatrix in="t" values="0 0 0 0 .94 0 0 0 0 .89 0 0 0 0 .78 1.4 0 0 0 -.86" result="w"/>` +
+  `<feTurbulence type="fractalNoise" baseFrequency=".013" numOctaves="3" seed="${seed + 5}" result="b"/>` +
+  `<feColorMatrix in="b" values="0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .07 .8 0 0 0 -.36" result="bl"/>` +
+  `<feMerge><feMergeNode in="bl"/><feMergeNode in="g"/><feMergeNode in="w"/></feMerge></filter>`;
+// 錘紋：金箔上一個個小錘痕的明暗與閃光
+const hammerFilter = (id, region) =>
+  `<filter id="${id}" ${region} color-interpolation-filters="sRGB">` +
+  `<feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="2" seed="21" result="n"/>` +
+  `<feDiffuseLighting in="n" surfaceScale="2.4" diffuseConstant="1.05" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting>` +
+  `<feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.25" k2="0" result="c"/>` +
+  `<feSpecularLighting in="n" surfaceScale="2.4" specularConstant=".8" specularExponent="18" lighting-color="#fff3cf" result="s"><feDistantLight azimuth="225" elevation="52"/></feSpecularLighting>` +
+  `<feComposite in="c" in2="s" operator="arithmetic" k2="1" k3=".5" result="cs"/>` +
+  `<feComposite in="cs" in2="SourceAlpha" operator="in"/></filter>`;
+const ink2alpha = (id, col, pencil = false) =>
+  `<filter id="${id}" x="0" y="0" width="1200" height="900" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">` +
+  `<feColorMatrix values="0 0 0 0 ${col[0]} 0 0 0 0 ${col[1]} 0 0 0 0 ${col[2]} -.38 -.38 -.38 1.14 0" result="a"/>` +
+  (pencil ? `<feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="12" result="t"/><feColorMatrix in="t" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 0 0 0 -.1" result="ta"/><feComposite in="a" in2="ta" operator="in"/>` : '') +
+  `</filter>`;
+const hex2 = (h) => [1, 3, 5].map((i) => (parseInt(h.slice(i, i + 2), 16) / 255).toFixed(3));
+const gradStops = (st) => st.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('');
+const giltDefs = (id) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="88" y2="112" spreadMethod="reflect">${gradStops(R.gilt)}</linearGradient><linearGradient id="${id}q" href="#${id}" xlink:href="#${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="352" y2="448" spreadMethod="reflect"/>`;
+
+// 預先算好每個單元的幾何（各頁共用）
+for (const U of units) {
+  U.poly = tubePoly(U.t, U.u0, U.u1, U.kf);
+  U.ink = unitInk(U);
+  U.out = unitOutline(U);
+  U.wash = unitWash(U);
+  if (U.kind === 'main') { U.stripeHole = stripePolys(U.u0, U.u1, 0, 0); U.stripeWash = stripePolys(U.u0, U.u1, 2.2, 61); }
+}
+const headPoly = units.find((U) => U.layer === 'head').poly;
+const EYES = m.eyes.map(eyeParts);
+EYES.forEach((E) => { E.dome = domeInk(E, headPoly); });
+const SHADOW = shadowPolys(1), SHADOW_IN = shadowPolys(0.78);
+const LAYERS = ['shadow', 'tail', 'body', 'head', 'eyes', 'lids'];
+
+function inkSVG(U, op = 0.93) {
+  const d = strokesQ(U.ink.strokes) + strokesQ(U.ink.det.strokes);
+  return QG(`<path d="${d}" fill="${INK}" fill-opacity="${op}"/>`) + dotsQ(U.ink.dots, INK, undefined, op);
+}
+function unitColorSVG(U, pal, id) {
+  const cp = `${id}c`, P = polyD(U.poly);
+  const ubb = bboxOf([U.poly]);
+  let defs = `<clipPath id="${cp}"><path d="${P}"/></clipPath><filter id="${id}s" x="${fmt(ubb[0] - 8)}" y="${fmt(ubb[1] - 8)}" width="${fmt(ubb[2] - ubb[0] + 16)}" height="${fmt(ubb[3] - ubb[1] + 16)}" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="${U.kind === 'toe' ? 0.8 : 2.2}"/></filter>`;
+  let s = `<g clip-path="url(#${cp})"><path d="${P}" fill="${pal.ground || PAPER}"/>`;
+  const bodyFill = U.kind === 'toe' ? pal.toe : pal.body;
+  const hamm = pal.hammer ? ` filter="url(#${id}h)"` : '';
+  if (pal.hammer) { const bb = bboxOf([U.poly]); defs += hammerFilter(`${id}h`, `x="${fmt(bb[0] - 4)}" y="${fmt(bb[1] - 4)}" width="${fmt(bb[2] - bb[0] + 8)}" height="${fmt(bb[3] - bb[1] + 8)}" filterUnits="userSpaceOnUse"`); }
+  s += `<g style="mix-blend-mode:multiply">`;
+  if (U.kind === 'main') {
+    defs += `<mask id="${id}m" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="900"><rect width="1200" height="900" fill="#fff"/><path d="${polysD(U.stripeHole)}" fill="#000"/></mask>`;
+    s += `<g mask="url(#${id}m)"><path d="${P}" fill="${bodyFill}" fill-opacity="${pal.bodyA}"${hamm}/></g>`;
+  } else s += `<path d="${P}" fill="${bodyFill}" fill-opacity="${pal.bodyA}"${hamm}/>`;
+  const gA = pal.glazeA || [0.24, 0.28, 0.32];
+  { let g = ''; U.wash.glaze.forEach((ps, i) => { const d = polysD(ps); if (d) g += `<path d="${d}" fill="${pal.shade}" fill-opacity="${gA[i]}"/>`; }); if (g) s += `<g filter="url(#${id}s)">${g}</g>`; }
+  if (U.kind === 'main') {
+    const d = polysD(U.stripeWash);
+    s += `<path d="${d}" fill="${pal.stripe}" fill-opacity=".92"/>`;
+    s += `<path d="${d}" fill="none" stroke="${pal.stripeEdge}" stroke-width="1.6" stroke-opacity=".5"/>`;
+  }
+  s += `<path d="${U.out.map((o) => polyD(o.p, false)).join('')}" fill="none" stroke="${pal.edge}" stroke-width="7" stroke-opacity=".26"/>`;
+  s += `</g>`;
+  if (pal.leaf) {
+    const ls = leafSeams(U);
+    s += `<path d="${strokesD(ls, 3)}" fill="#6e4a10" fill-opacity=".42"/>`;
+    s += `<path d="${strokesD(ls.map((x) => ({ p: x.p.map((q) => [q[0] + L2[0] * 0.9, q[1] + L2[1] * 0.9]), w: x.w.map((w) => w * 0.7) })), 3)}" fill="#fff4cf" fill-opacity=".45"/>`;
+  }
+  { let g = ''; const d = polysD(U.wash.sky); if (d) g += `<path d="${d}" fill="${pal.sky}" fill-opacity=".3"/>`;
+    U.wash.lift.forEach((ps, i) => { const d2 = polysD(ps); if (d2) g += `<path d="${d2}" fill="${pal.sheen}" fill-opacity="${[0.2, 0.3][i]}"/>`; });
+    if (g) s += `<g filter="url(#${id}s)"${U.kind === 'main' ? ` mask="url(#${id}m)"` : ''}>${g}</g>`; }
+  // 熔金：濕亮帶上一層半透明的暖金（模糊邊），上面再描金線
+  if (pal.gild !== false && pal.glow !== false && U.wash.glow.length) {
+    let g = ''; U.wash.glow.forEach((ps, i) => { const d2 = polysD(ps); if (d2) g += `<path d="${d2}" fill="url(#${id.replace(/u\d+$/, '')}gilt)" fill-opacity="${fmt([0.42, 0.55][i] * (U.layer === 'head' ? 0.6 : 1))}"/>`; });
+    if (g) s += `<g style="mix-blend-mode:screen"${U.kind === 'main' ? ` mask="url(#${id}m)"` : ''}><g filter="url(#${id}s)">${g}</g></g>`;
+  }
+  { const d = strokesD(U.ink.det.lifts); if (d) s += `<path d="${d}" fill="${pal.sheen}" fill-opacity=".5"/>`; }
+  s += inkSVG(U);
+  s += dotsSVG(U.ink.det.liftDots, pal.sheen, [0.6, 0.9, 1.3], 0.7);
+  // 描金：濕亮的高光帶上一層錘紋金（手工圖版用金粉提亮），中心留一點白
+  if (pal.gild !== false && U.wash.gilt.length) {
+    const gd = strokesQ(U.wash.gilt, 2.6);
+    if (gd) {
+      s += QG(`<path d="${gd}" fill="url(#${id.replace(/u\d+$/, '')}giltq)"/>`);
+    }
+  }
+  { const d = polysD(U.wash.core); if (d) s += `<g filter="url(#${id}s)"><path d="${d}" fill="${pal.sheen}" fill-opacity=".85"/></g>`; }
+  if (pal.gild !== false && U.ink.det.gold.length) s += QG(`<path d="${strokesQ(U.ink.det.gold, 2)}" fill="url(#${id.replace(/u\d+$/, '')}giltq)"/>`);
+  s += `</g>`;
+  s += QG(`<path d="${strokesQ(U.out, 2.6)}" fill="${INK}" fill-opacity=".96"/>`);
+  return { defs, s };
+}
+function unitInkOnlySVG(U, id) {
+  const P = polyD(U.poly);
+  let s = `<g clip-path="url(#${id}c)"><path d="${P}" fill="#fff"/>` + inkSVG(U) + `</g>`;
+  s += QG(`<path d="${strokesQ(U.out, 2.6)}" fill="${INK}"/>`);
+  return { defs: `<clipPath id="${id}c"><path d="${P}"/></clipPath>`, s };
+}
+
+function eyesColorSVG(pal, id, closed = false) {
+  let defs = giltDefs(id + 'gilt'), s = '';
+  EYES.forEach((E, i) => {
+    const eid = `${id}${i}`, disc = circlePoly(E.dc, E.dr, 64);
+    if (closed) {
+      const lid = expandPoly(E.opening, E.c, 1.8);
+      s += `<g style="isolation:isolate"><path d="${polyD(lid)}" fill="${pal.ground || PAPER}"/><path d="${polyD(lid)}" fill="${pal.body}" fill-opacity="${pal.bodyA}" style="mix-blend-mode:multiply"/>`;
+      s += `<path d="${polyD(lid)}" fill="url(#${eid}lg)"/>`;
+      defs += `<radialGradient id="${eid}lg" gradientUnits="userSpaceOnUse" cx="${fmt(E.c[0] + L2[0] * E.r * 0.35)}" cy="${fmt(E.c[1] + L2[1] * E.r * 0.35)}" r="${fmt(E.r * 1.2)}"><stop offset="0" stop-color="${pal.sheen}" stop-opacity=".45"/><stop offset=".6" stop-color="${pal.sheen}" stop-opacity="0"/><stop offset="1" stop-color="${pal.shade}" stop-opacity=".35"/></radialGradient>`;
+      s += `<path d="${strokesD(eyeInk(E, true).strokes, 1.6)}" fill="${INK}" fill-opacity=".92"/></g>`;
+      return;
+    }
+    defs += `<clipPath id="${eid}o"><path d="${polyD(E.opening)}"/></clipPath>`;
+    defs += `<radialGradient id="${eid}g" gradientUnits="userSpaceOnUse" cx="${fmt(E.pc[0])}" cy="${fmt(E.pc[1])}" r="${fmt(E.r * 0.95)}"><stop offset="0" stop-color="${pal.iris[0]}"/><stop offset=".55" stop-color="${pal.iris[1]}"/><stop offset="1" stop-color="${pal.iris[2]}"/></radialGradient>`;
+    const hlD = [E.dc[0] + L2[0] * E.dr * 0.42, E.dc[1] + L2[1] * E.dr * 0.42];
+    defs += `<radialGradient id="${eid}dh" gradientUnits="userSpaceOnUse" cx="${fmt(hlD[0])}" cy="${fmt(hlD[1])}" r="${fmt(E.dr * 0.62)}"><stop offset="0" stop-color="${pal.sheen}" stop-opacity=".55"/><stop offset="1" stop-color="${pal.sheen}" stop-opacity="0"/></radialGradient>`;
+    defs += `<radialGradient id="${eid}ds" gradientUnits="userSpaceOnUse" cx="${fmt(E.dc[0] - L2[0] * E.dr * 0.5)}" cy="${fmt(E.dc[1] - L2[1] * E.dr * 0.5)}" r="${fmt(E.dr * 1.05)}"><stop offset="0" stop-color="${pal.shade}" stop-opacity=".5"/><stop offset="1" stop-color="${pal.shade}" stop-opacity="0"/></radialGradient>`;
+    s += `<g style="isolation:isolate">`;
+    // 眼瞼的隆起
+    s += `<path d="${polyD(disc)}" fill="${pal.ground || PAPER}"/><g style="mix-blend-mode:multiply"><path d="${polyD(disc)}" fill="${pal.body}" fill-opacity="${pal.bodyA}"/><path d="${polyD(disc)}" fill="url(#${eid}ds)"/></g>`;
+    s += `<path d="${polyD(disc)}" fill="url(#${eid}dh)"/>`;
+    s += `<path d="${strokesD(E.dome.slice(0, -1), 2)}" fill="${INK}" fill-opacity=".9"/>`;
+    // 眼球
+    s += `<g clip-path="url(#${eid}o)"><path d="${polyD(E.opening)}" fill="${pal.eyeball}"/>`;
+    s += `<path d="${polyD(E.iris)}" fill="url(#${eid}g)"/>`;
+    const sh = E.opening.map((p) => [p[0], p[1] + E.r * 0.3]);
+    s += `<path d="${polyD(E.opening)}${polyD(sh)}" fill="#000" fill-opacity=".4" fill-rule="evenodd"/>`;
+    const ink = eyeInk(E);
+    s += `<path d="${strokesD(ink.strokes.filter((x) => !x.solid), 1.6)}" fill="${INK}" fill-opacity=".9"/>`;
+    s += `<path d="${polyD(E.pupil)}" fill="#0d0a08"/>`;
+    s += dotsSVG(ink.dots, INK, [0.45, 0.7, 0.95]);
+    s += `<path d="${polyD(circlePoly(E.hl, E.r * 0.17, 16))}" fill="#fffdf6" fill-opacity=".95"/>`;
+    s += `<path d="${polyD(circlePoly([E.hl[0] + E.r * 0.32, E.hl[1] + E.r * 0.24], E.r * 0.07, 10))}" fill="#fffdf6" fill-opacity=".8"/>`;
+    s += `</g>`;
+    // 下眼瞼的一道濕光＋輪廓
+    s += `<path d="${strokesD([E.dome[E.dome.length - 1]], 2)}" fill="${INK}" fill-opacity=".95"/>`;
+    s += `</g>`;
+  });
+  return { defs, s };
+}
+// 遮擋：後畫的單元蓋住先畫的。用 mask／clipPath（向量），不用濾鏡——iPhone 上濾鏡底下的線會糊。
+function occluder(prefix) {
+  const o = { defs: '' };
+  units.forEach((U, i) => { o.defs += `<path id="${prefix}p${i}" d="${polyD(U.poly)}"/>`; U.bb = bboxOf([U.poly]); });
+  EYES.forEach((E, j) => { const c = circlePoly(E.dc, E.dr, 64); o.defs += `<path id="${prefix}q${j}" d="${polyD(c)}"/>`; E.bb = bboxOf([c]); });
+  const ov = (a, b, g = 8) => !(a[2] + g < b[0] || b[2] + g < a[0] || a[3] + g < b[1] || b[3] + g < a[1]);
+  const ref = (h) => `<use href="#${h}" xlink:href="#${h}" fill="#000"/>`;
+  o.mask = (name, refs) => {
+    if (!refs.length) return '';
+    o.defs += `<mask id="${prefix}${name}" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="900"><rect width="1200" height="900" fill="#fff"/>${refs.map(ref).join('')}</mask>`;
+    return ` mask="url(#${prefix}${name})"`;
+  };
+  o.after = (i, bb) => units.map((U, j) => (j > i && ov(U.bb, bb) ? `${prefix}p${j}` : null)).filter(Boolean)
+    .concat(EYES.map((E, j) => (ov(E.bb, bb) ? `${prefix}q${j}` : null)).filter(Boolean));
+  o.all = () => units.map((U, j) => `${prefix}p${j}`).concat(EYES.map((E, j) => `${prefix}q${j}`));
+  o.clip = (i) => { o.defs += `<clipPath id="${prefix}c${i}"><use href="#${prefix}p${i}" xlink:href="#${prefix}p${i}"/></clipPath>`; return ` clip-path="url(#${prefix}c${i})"`; };
+  o.hole = (name, d) => { o.defs += `<mask id="${prefix}${name}" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="900"><rect width="1200" height="900" fill="#fff"/><path d="${d}" fill="#000"/></mask>`; return ` mask="url(#${prefix}${name})"`; };
+  return o;
+}
+function eyesInkSVG(oc) {
+  let s = '';
+  EYES.forEach((E, j) => {
+    const ink = eyeInk(E);
+    s += `<g${oc.hole('eo' + j, polyD(E.opening))}>${QG(`<path d="${strokesQ(E.dome, 2)}" fill="${INK}"/>`)}</g>`;
+    s += `<g${oc.hole('eh' + j, polyD(circlePoly(E.hl, E.r * 0.17, 16)))}>${QG(`<path d="${strokesQ(ink.strokes.filter((x) => !x.solid), 1.6)}${polyQ(E.pupil)}" fill="${INK}"/>`)}${dotsQ(ink.dots, INK, [0.45, 0.7, 0.95], 1)}</g>`;
+  });
+  return s;
+}
+function expandPoly(poly, c, d) { return poly.map((p) => { const v = n2(sub2(p, c)); return [p[0] + v[0] * d, p[1] + v[1] * d]; }); }
+
+function shadowSVG(id, withWash = true) {
+  const d = polysD(SHADOW), din = polysD(SHADOW_IN);
+  const bb = bboxOf(SHADOW);
+  const defs = `<filter id="${id}b" x="0" y="0" width="1200" height="900" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="${fmt(7 * K())}"/></filter>` +
+    `<mask id="${id}m" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="900"><path d="${din}" fill="#fff" filter="url(#${id}b)"/></mask>`;
+  let lines = '';
+  for (let y = ceil(bb[1] / 3.8) * 3.8; y <= bb[3] + 12; y += 3.8) lines += `M${fmt(bb[0] - 20)} ${fmt(y)}h${fmt(bb[2] - bb[0] + 40)}`;
+  let s = '';
+  if (withWash) s += `<path d="${d}" fill="#3b3128" fill-opacity=".24" filter="url(#${id}b)" style="mix-blend-mode:multiply"/>`;
+  s += `<g mask="url(#${id}m)"><path d="${lines}" stroke="${INK}" stroke-width=".85" stroke-opacity=".75" fill="none"/></g>`;
+  return { defs, s };
+}
+
+function layerSVG(name, pal, pre) {
+  const id = pre + name;
+  if (name === 'shadow') return shadowSVG(id);
+  if (name === 'eyes') return eyesColorSVG(pal, id);
+  if (name === 'lids') return eyesColorSVG(pal, id, true);
+  let defs = grainFilter(id + 'gr', 4) + giltDefs(id + 'gilt'), s = '';
+  const us = units.filter((U) => U.layer === name);
+  us.forEach((U, i) => { const r = unitColorSVG(U, pal, `${id}u${i}`); defs += r.defs; s += r.s; });
+  defs += `<clipPath id="${id}all">${us.map((U) => `<path d="${polyD(U.poly)}"/>`).join('')}</clipPath>`;
+  s += `<rect width="1200" height="900" filter="url(#${id}gr)" clip-path="url(#${id}all)" opacity=".55"/>`;
+  return { defs, s: `<g id="${id}" style="isolation:isolate">${s}</g>` };
+}
+function goldDefs(pal) {
+  if (!String(pal.body).includes('goldBody')) return '';
+  return `<linearGradient id="goldBody" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="210" y2="260" spreadMethod="reflect">${gradStops(R.goldBody)}</linearGradient>`;
+}
+function plateSVG(pal, pre) {
+  let defs = goldDefs(pal), s = '';
+  for (const n of ['shadow', 'tail', 'body', 'head', 'eyes']) { const r = layerSVG(n, pal, pre); defs += r.defs; s += r.s; }
+  return svgDoc(defs, s);
+}
+function engravingSVG() {
+  const oc = occluder('e'), sh = shadowSVG('es', false);
+  let s = `<g${oc.mask('sh', oc.all())}>${sh.s}</g>`;
+  units.forEach((U, i) => {
+    const mk = oc.mask('m' + i, oc.after(i, U.bb));
+    s += `<g${mk}><g${oc.clip(i)}>${inkSVG(U, 1)}</g>${QG(`<path d="${strokesQ(U.out, 2.6)}" fill="${INK}"/>`)}</g>`;
+  });
+  s += eyesInkSVG(oc);
+  return svgDoc(sh.defs + oc.defs, s);
+}
+// 每塊多邊形繞同一方向，nonzero 才會合成一整塊（之前眼睛、冠疣會變成洞）
+const ccw = (P) => { let a = 0; for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length]; a += p[0] * q[1] - q[0] * p[1]; } return a < 0 ? P.slice().reverse() : P; };
+function silhouetteSVG() { return svgDoc('', `<path d="${silhouettePolys(m).map((P) => polyD(ccw(P))).join('')}" fill="#000"/>`); }
+
+// ---------------------------------------------------------------- 速寫（鉛筆）
+function jitter(st, amp, seed) {
+  const p = st.p.map((q, i) => { const a = st.p[max(0, i - 1)], b = st.p[min(st.p.length - 1, i + 1)], t = n2(sub2(b, a)); const o = amp * 2 * (noise1(i * 0.09 + seed, seed) - 0.5); return [q[0] - t[1] * o, q[1] + t[0] * o]; });
+  return { p, w: st.w };
+}
+function sketchSVG() {
+  const G = '#46433f', oc = occluder('k');
+  const grain = (st, sd) => ({ p: st.p, w: st.w.map((w, k) => w * (0.62 + 0.55 * noise1(k * 0.9 + sd, 77))) }); // 鉛筆在紙紋上時重時輕
+  let s = '';
+  { const bb = bboxOf(SHADOW); let d = ''; const r = rng(5);
+    for (let i = 0; i < 12; i++) { const y = bb[3] - 30 - i * 8 + r() * 4, x0 = bb[0] + 320 + r() * 120 + i * 6, l = 200 + r() * 240; d += polyQ(ribbon([[x0, y], [x0 + l * 0.5, y + 1.2], [x0 + l, y - 0.6]], [0, 1.0, 0])); }
+    s += `<g${oc.mask('sh', oc.all())}>${QG(`<path d="${d}" fill="${G}" fill-opacity=".34"/>`)}</g>`; }
+  units.forEach((U, i) => {
+    const H = HATCH[U.kind];
+    const hs = ringHatch(U.t, U.u0, U.u1, { h: H.ring.h * 2.6, W: 1.15, g: (q) => clamp((q.D - 0.6) / 0.3), ds: 3.4 }).map((x, j) => grain(jitter(x, 1.1, j * 7 + i), j));
+    let det = '';
+    if (U.kind === 'main') {
+      const dd = mainDetails(U.u0, U.u1);
+      det = strokesQ(dd.strokes.filter((x) => !x.poly).map((x, j) => grain(jitter({ p: x.p, w: x.w.map((w) => min(1.1, w * 0.5)) }, 0.7, j), j + 50)), 3);
+      det += dd.strokes.filter((x) => x.poly).map((x) => polyQ(x.poly)).join('');
+    }
+    const outs = U.out.flatMap((o, j) => [grain(jitter({ p: o.p, w: o.w.map((w) => 0.6 + w * 0.3) }, 1.3, 3 + j + i * 5), j), grain(jitter({ p: o.p, w: o.w.map((w) => 0.3 + w * 0.16) }, 2.0, 40 + j + i * 5), j + 9)]);
+    s += `<g${oc.mask('m' + i, oc.after(i, U.bb))}><g${oc.clip(i)}>${QG(`<path d="${strokesQ(hs, 3)}${det}" fill="${G}" fill-opacity=".82"/>`)}</g>${QG(`<path d="${strokesQ(outs, 3)}" fill="${G}" fill-opacity=".92"/>`)}</g>`;
+  });
+  EYES.forEach((E) => {
+    const disc = circlePoly(E.dc, E.dr, 48);
+    const st = [{ p: disc.concat([disc[0]]) }, { p: E.opening.concat([E.opening[0]]) }, { p: E.iris.concat([E.iris[0]]) }];
+    st.forEach((x, j) => { x.w = x.p.map((q, k) => [0.8 * (inPoly(q, headPoly) ? 0.45 : 1), 1.3, 0.8][j] * (0.6 + 0.4 * noise1(k * 0.3, j))); });
+    s += QG(`<path d="${strokesQ(st.map((x, j) => jitter(x, 0.6, j)), 2)}${polyQ(E.pupil)}" fill="${G}" fill-opacity=".9"/>`);
+  });
+  // 打底的構造線：中軸與幾個截面（很淡，蓋在最上面）
+  let cons = '';
+  { const p = [], w = []; for (let u = 0; u <= L; u += 6) { p.push(P2(m.main.fr(u).C)); w.push(0.7); } cons += strokesQ([jitter({ p, w }, 0.8, 9)], 4); }
+  for (const q of [0.08, 0.28, 0.42, 0.64]) { const u = q * L, p = [], w = []; for (let j = 0; j <= 48; j++) { p.push(P2(m.main.S(u, TAU * j / 48))); w.push(0.6); } cons += strokesQ([jitter({ p, w }, 0.6, q * 100)], 3); }
+  s += QG(`<path d="${cons}" fill="${G}" fill-opacity=".22"/>`);
+  return svgDoc(oc.defs, s);
+}
+
+// ---------------------------------------------------------------- 寫檔
+const written = {};
+function write(name, str) { fs.writeFileSync(path.join(OUT, name), str); written[name] = Buffer.byteLength(str); }
+const outputs = R.outputs || ['layers', 'pages'];
+const pal0 = R.palette;
+if (outputs.includes('layers')) for (const n of LAYERS) { const r = layerSVG(n, pal0, 'a'); write(n + '.svg', svgDoc(r.defs, r.s)); }
+if (outputs.includes('pages') || outputs.includes('silhouette')) write('silhouette.svg', silhouetteSVG());
+if (outputs.includes('pages')) {
+  write('sketch.svg', sketchSVG());
+  write('engraving.svg', engravingSVG());
+  write('plate.svg', plateSVG(pal0, 'a'));
+  for (const [k, v] of Object.entries(R.shinies || {})) write(`shiny-${k}.svg`, plateSVG({ ...pal0, ...v }, k[0]));
+}
+const r1 = (x) => round(x * 10) / 10;
+const near = EYES.find((E) => E.e.sd < 0) || EYES[0];
+const manifest = {
+  viewBox: [1200, 900],
+  pivots: { head: P2(m.main.fr(uN).C).map(r1), tail: P2(m.main.fr(uT).C).map(r1) },
+  eye: near.c.map(r1),
+  eyes: EYES.map((E) => ({ c: E.c.map(r1), r: r1(E.dr) })),
+  bbox: bboxOf(silhouettePolys(m)).map((x) => round(x)),
+  follow: { eyes: 'head', lids: 'head' },
+  order: LAYERS,
+  paper: PAPER, ink: INK,
+  derived: outputs.includes('pages') ? {
+    silhouette: '同一原稿', sketch: '同一原稿', engraving: '同一原稿', plate: '同一原稿',
+    'shiny-moon': '同一原稿', 'shiny-gold': '同一原稿', 'shiny-blue': '同一原稿',
+    layers: '同一原稿（plate.svg＝shadow＋tail＋body＋head＋eyes 疊起來）',
+  } : { silhouette: '同一原稿' },
+  bytes: {},
+};
+for (const [k, v] of Object.entries(written)) manifest.bytes[k] = v;
+if (outputs.includes('layers')) write('manifest.json', JSON.stringify(manifest, null, 1) + '\n'); // 只出剪影的（下一階）不寫 manifest
+let tot = 0, totz = 0;
+for (const [k, v] of Object.entries(written)) {
+  const z = zlib.gzipSync(fs.readFileSync(path.join(OUT, k)), { level: 9 }).length; tot += v; totz += z;
+  console.log(k.padEnd(18), String(v).padStart(8), String(z).padStart(8));
+}
+console.log('total'.padEnd(18), String(tot).padStart(8), String(totz).padStart(8), ' k=', CAM.k.toFixed(3), 'L=', L.toFixed(0), 'units', units.length);
