@@ -4001,4 +4001,8 @@ html.dock-on .pl-name { opacity: 0 !important; visibility: hidden; transition: v
   text-shadow: 0 1px 1px rgba(38, 20, 6, .85), 0 0 6px rgba(30, 16, 4, .65); }
 .pl-name i::before, .pl-name i::after { content: ""; width: 22px; height: 1px; background: #E2C47E; box-shadow: 0 1px 1px rgba(38, 20, 6, .7); }
 .pl-name i::after { margin-left: -.3em; }
+/* 點平面圖直接換場的飛字（一、8，enfilade.js flyCut）：房名的複本，中文一字一個 span，從平面圖上刻字的地方飛到房名的位置，落地換成真的房名。
+   藏房名的那幾條（門檻以外、播放列開著、門檻的淡入）不管它：它自己的字跟著動畫淡入淡出。 */
+html .pl .pl-name.pl-fly { opacity: 1 !important; visibility: visible !important; animation: none !important; transition: none; }
+.pl-fly b > span { display: inline-block; transform-origin: 0 0; }
 @media (prefers-reduced-motion: reduce) { .pl-flame > i, .pl-flame::before { animation: none; } }
