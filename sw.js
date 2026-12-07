@@ -6,8 +6,11 @@ const CONTENT = "robin-content";
 // Pictures and font files, kept as they are seen so an article read once still shows its images offline.
 const IMAGES = "robin-images";
 const FONTS = "robin-fonts";
-const KEEP = [CACHE, CONTENT, IMAGES, FONTS];
-const LIMIT = { [IMAGES]: 400, [FONTS]: 400 }; // entries; the oldest go first
+// 名人眉批's handwriting comes as the glyphs of the day's line only (app.js mpFont): a new stylesheet and font file every
+// day, so kept apart and only the last four — they neither grow nor push the paper's own type out of FONTS.
+const DAYFONT = "robin-fonts-day";
+const KEEP = [CACHE, CONTENT, IMAGES, FONTS, DAYFONT];
+const LIMIT = { [IMAGES]: 400, [FONTS]: 400, [DAYFONT]: 4 }; // entries; the oldest go first
 const BYTES = { [IMAGES]: 60 * 1024 * 1024 }; // and a byte budget for the pictures: 400 heroes ran to ~180 MB (audit 2026-11-08), Safari's quota is the real limit
 const IMAGE_HOSTS = new Set(["upload.wikimedia.org", "thumb.wikimedia.org", "tile.loc.gov"]);
 const SHELL = ["index.html", "assets/style.css", "assets/app.js", "assets/games.js", "assets/lessons.js", "assets/opening.js", "assets/util.js", "assets/blocks.js", "assets/stamps.js", "assets/feasts.js", "assets/advent.js", "assets/masthead.js",
@@ -109,6 +112,7 @@ self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET") return;
   if (IMAGE_HOSTS.has(u.hostname)) return e.respondWith(kept(e, IMAGES));
+  if ((u.hostname === "fonts.googleapis.com" && u.searchParams.has("text")) || (u.hostname === "fonts.gstatic.com" && u.pathname.startsWith("/l/"))) return e.respondWith(kept(e, DAYFONT));
   if (u.hostname === "fonts.gstatic.com") return e.respondWith(kept(e, FONTS));
   if (u.hostname === "fonts.googleapis.com") return e.respondWith(revalidated(e, FONTS));
   if (u.origin !== location.origin || !u.pathname.startsWith(ROOT)) return;

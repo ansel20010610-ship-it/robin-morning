@@ -37,6 +37,7 @@
 - `spoiler`：有重大劇透時填一句提醒（例如「本文談到《迷霧之子》第一部結局」），App 會在標題下顯示。
 - `disclaimer`：牙周欄固定填「醫學教學導讀，非個別診療建議。」
 - `next`：**只有巴薩晨報（football）可填**，選填。下一場。App 顯示在文章開頭並可加入行事曆。物件只能有這些鍵：`opponent`（對手，本報慣用的中文隊名，40 字內）、`competition`（賽事，40 字內）、`kickoff`（開球時間，ISO 8601，**台灣時間且必須帶 `+08:00`**，不接受 `Z` 或其他時區）、選填 `venue`（球場，字串）、`home`（主場 `true`／客場 `false`）。例：`"next": {"opponent": "阿斯頓維拉", "competition": "歐冠", "kickoff": "2026-11-04T04:00+08:00", "venue": "諾坎普", "home": true}`。開球時間早於本期出刊、或在刊期十天以後，驗證時會警告；備稿不填；不確定就整個省略。何時可填見 `columns/football.md`。
+- `marginalia`：選填，頂層。名人眉批：編輯部替一位歷史人物「擬」的一句話，首頁畫在這篇卡片最上面一行，句尾自動接「——擬<人物>」。三個字串：`text`（那句話）、`persona`（人物的中文通行名）、`for_title`（寫的時候這篇的 `title`，原樣照抄）。例（只示範格式）：`"marginalia": {"text": "……", "persona": "……", "for_title": "……"}`。一期只掛一句；哪些情況不掛、一行放得下多少，由 `scripts/build_index.py` 判斷，不掛只少這一句，文章照常出刊。例外跟其他欄位一樣：整篇稿子（眉批也算）有 `NaN`、`Infinity` 或半個代理對時，照原本的防線整篇跳過；`validate.py` 會把這些報成 ERROR 擋下。
 - 觀測站（`fm-watch`、`cosmere-watch`）另有 `"status": "update"` 或 `"status": "undetermined"`（查核失敗時用，見各欄規格）。
 
 ## 正文區塊（`body` 陣列）

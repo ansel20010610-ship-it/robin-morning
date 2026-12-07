@@ -340,7 +340,7 @@ function serialCard(date, a, read, { plate = true, recap = true } = {}) {
 }
 function serialBox(date, a, read) {
   const s = a.serial || {};
-  return `<a class="sec-head link" href="#/serial" aria-label="連載：全部回目"><h2>摺角那一頁</h2><span class="de">Fortsetzung folgt</span><span class="note">第 ${esc(String(s.n ?? ""))}${s.of ? `／${esc(String(s.of))}` : ""} 回 →</span></a>${serialCard(date, a, read, { recap: false })}`; // the front page says what this installment holds (brief), not what came before (the owner, 2026-11-06)
+  return `<a class="sec-head link" href="#/serial" aria-label="連載：全部回目"><h2>摺角那一頁</h2><span class="de">Fortsetzung folgt</span><span class="note">第 ${esc(String(s.n ?? ""))}${s.of ? `／${esc(String(s.of))}` : ""} 回 →</span></a>${mpLine(mpOf(issueBy(date), a.column))}${serialCard(date, a, read, { recap: false })}`; // the front page says what this installment holds (brief), not what came before (the owner, 2026-11-06)
 }
 // 今天該有的一回 (content/serial.json start and of; scripts/serial.py plans one installment a day with no day skipped,
 // so the n-th is due on start + n − 1 days): the installment due on `date`, or null outside the book's run. The book is
@@ -648,9 +648,26 @@ async function viewShelfBook(slug, my) {
   document.title = `《${e.title}》｜${S.cfg.title}`;
 }
 
-function itemCard(date, a, read) {
+// 名人眉批 (the owner's pick, 2026-12-07): the issue's one line in a historical figure's voice, pencilled at the head of
+// its card on the front page and always ending 「——擬<人物>」, so it is never read as a real quotation. scripts/build_index.py
+// decides whether it hangs and that it fits on one line (issue.marginalia: column, text, persona); here it is only drawn,
+// with the page's first layout and at a fixed height (style.css .mp-a), so nothing moves when the handwriting comes late or
+// never. Front page only (the 往期 front pages too), not the column lists; the parcel's article only once it is opened.
+const mpOf = (issue, column) => (issue?.marginalia?.column === column && issue.marginalia.text ? issue.marginalia : null);
+const mpLine = (m) => (m ? `<div class="mp-a"><span class="mp-t">${esc(m.text)}</span><span class="mp-by">——擬${esc(m.persona)}</span></div>` : "");
+// The handwriting (LXGW WenKai TC) is asked of Google Fonts for the glyphs of the line alone (text=: some 8 KB, where the
+// whole face brings 0.5 MB of slices a day); until it comes, and offline, the line stands in the serif, the same height.
+function mpFont(m) {
+  const href = `https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&text=${encodeURIComponent([...new Set(m.text + "——擬" + m.persona)].join(""))}&display=swap`;
+  let l = document.getElementById("mp-font");
+  if (l?.getAttribute("href") === href) return;
+  if (!l) { l = Object.assign(document.createElement("link"), { id: "mp-font", rel: "stylesheet" }); document.head.append(l); }
+  l.href = href;
+}
+
+function itemCard(date, a, read, mp = null) {
   const th = thumb(a, "th"), pm = posMark(date, a, read);
-  return `<a class="item${th ? "" : " noimg"}${pm.cls}"${pm.st} href="#/a/${date}/${a.column}"><div>${kicker(a.column, false, date)}<h3>${esc(a.title)}</h3>${summary(a)}${metaLine(date, a, read)}</div>${th}</a>`;
+  return `<a class="item${th ? "" : " noimg"}${pm.cls}"${pm.st} href="#/a/${date}/${a.column}">${mpLine(mp)}<div>${kicker(a.column, false, date)}<h3>${esc(a.title)}</h3>${summary(a)}${metaLine(date, a, read)}</div>${th}</a>`;
 }
 
 const EMBLEM = `<svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
@@ -1023,7 +1040,7 @@ function revealBox(issue, arts, read) {
   const cap = done ? `<a class="art${pm.cls}"${pm.st} href="${href}">${kicker(pick.column, false, date)}${title}${by ? `<span class="by">${by}</span>` : ""}<span class="go">看那篇<i aria-hidden="true">→</i></span></a>`
     : `<div class="art">${kicker(pick.column, false, date)}<span class="left">${open ? `還有 ${unread} 篇沒讀，讀完就拆開` : "今天的報紙下午才出齊，到齊之後再拆"}</span></div>`;
   const ar = h.width > 0 && h.height > 0 ? ` style="--ar:${Number(h.width)}/${Number(h.height)}"` : "";
-  return `<section class="reveal${done ? " done" : ""}${just ? " just" : ""}" aria-label="拆開今天的包裹"><div class="lbl">拆開今天的包裹<span class="de">Das Paket</span></div>
+  return `<section class="reveal${done ? " done" : ""}${just ? " just" : ""}" aria-label="拆開今天的包裹"><div class="lbl">拆開今天的包裹<span class="de">Das Paket</span></div>${done ? mpLine(mpOf(issue, pick.column)) : ""}
     ${done ? `<a class="plate${CONTAIN.has(h.kind) ? " contain" : ""}"${ar} href="${href}" aria-label="${esc(pick.title)}">` : `<div class="plate${CONTAIN.has(h.kind) ? " contain" : ""}"${ar} aria-label="還包著的包裹">`}<img src="${esc(h.src)}" alt="${esc(h.alt || "")}" loading="eager" decoding="async" referrerpolicy="no-referrer"><div class="tiles" aria-hidden="true" style="--rows:${rows}">${tiles}</div>${done ? "</a>" : "</div>"}
     <div class="cap">${cap}</div></section>`;
 }
@@ -1193,12 +1210,12 @@ function viewFront(dateParam) {
     ${dateParam ? "" : boerseBox()}
     ${revealBox(issue, arts, read)}
     ${mains.length ? `<div class="sec-head"><h2>攤開第一頁</h2><span class="de">Erste Seite</span><span class="note">${mains.length} 篇</span></div>` : ""}
-    ${lead ? `<a class="lead${posMark(issue.date, lead, read).cls}"${posMark(issue.date, lead, read).st} href="#/a/${issue.date}/${lead.column}">${thumb(lead, "ph")}${kicker(lead.column, false, issue.date)}<h3>${esc(lead.title)}</h3>${summary(lead)}${metaLine(issue.date, lead, read)}</a>` : ""}
-    ${mains.slice(1).map((a) => itemCard(issue.date, a, read)).join("")}
+    ${lead ? `<a class="lead${posMark(issue.date, lead, read).cls}"${posMark(issue.date, lead, read).st} href="#/a/${issue.date}/${lead.column}">${mpLine(mpOf(issue, lead.column))}${thumb(lead, "ph")}${kicker(lead.column, false, issue.date)}<h3>${esc(lead.title)}</h3>${summary(lead)}${metaLine(issue.date, lead, read)}</a>` : ""}
+    ${mains.slice(1).map((a) => itemCard(issue.date, a, read, mpOf(issue, a.column))).join("")}
     ${supps.length ? `<div class="sec-head"><h2>橫線之下</h2><span class="de">Unter dem Strich</span><span class="note">星期${esc(issue.weekday)}輪值</span></div>
-      <div class="feuilleton">${supps.map((a) => itemCard(issue.date, a, read)).join("")}</div>` : ""}
+      <div class="feuilleton">${supps.map((a) => itemCard(issue.date, a, read, mpOf(issue, a.column))).join("")}</div>` : ""}
     ${serial.length ? serialBox(issue.date, serial[0], read) : todays(issue) && serialDueOn(issue.date) ? serialWaitBox(issue.date) : ""}
-    ${watch.length ? `<div class="sec-head"><h2>遠方有動靜</h2><span class="de">In der Ferne</span></div>${watch.map((a) => itemCard(issue.date, a, read)).join("")}` : ""}
+    ${watch.length ? `<div class="sec-head"><h2>遠方有動靜</h2><span class="de">In der Ferne</span></div>${watch.map((a) => itemCard(issue.date, a, read, mpOf(issue, a.column))).join("")}` : ""}
     ${birdSpot(issue) ? `<p class="bird-note${birdsFound().has(issue.date) ? " got" : ""}"><svg viewBox="0 0 64 64" aria-hidden="true">${ROBIN_PATHS}</svg>${birdNote(issue, arts)}</p>` : ""}
     ${!arts.some((a) => forStamp(a, issue.date) && a.brief) ? "" : !issueOpen(issue.date) ? `<div class="finish left"><b>今天這一份還沒出齊</b><span class="note">下午補刊到齊以後，包裹和郵票才會開。</span></div>`
       : unreadIn(issue.date, arts) ? `<div class="finish left"><b>還有 ${unreadIn(issue.date, arts)} 篇沒讀</b><span class="note">${digestDone().has(issue.date) ? "早上的郵票已經蓋好了；後來補上的這幾篇也讀完，今天這一份才算讀到最後一行。" : `每一篇都讀完${revealPick(issue, arts) ? "，包裹那篇也算" : ""}，今天的${keepsakeOf(issue) ? `${esc(keepsakeOf(issue).zh)}紀念郵票` : "郵票"}才蓋得下去。`}</span>${codaFor(issue.date, arts)}</div>`
@@ -1216,6 +1233,7 @@ function viewFront(dateParam) {
       每日台灣時間 ${esc(S.cfg.publish_time)} 出刊・稿件由排程編輯撰寫並逐篇核對來源<br>圖片皆為公版、開放授權或本報原創圖解，授權見各篇文末
     </footer>
   </div>`;
+  if (main.querySelector(".mp-a")) mpFont(issue.marginalia); // 名人眉批: the handwriting only on a day its line is drawn
   lightWindow(main.querySelector(".masthead")); // 窗光, painted at the masthead's size before the first frame
   prefetch(issue);
   wireDigest(issue);

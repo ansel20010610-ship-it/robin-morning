@@ -4056,3 +4056,23 @@ html.room-in, html.room-in body { overflow-x: clip; } /* both: with the root's o
 }
 /* 副刊 set three across: a box between the cards would take a cell of the grid */
 @media (min-width: 720px) { .feuilleton > .cat-at { display: none; } }
+
+/* ——— 名人眉批 (app.js mpLine; the owner's pick, 2026-12-07, A 書眉鉛筆字): one pencilled line at the head of a front-page
+   card, set to the right and leaning a little, ending in 「——擬<人物>」 in smaller type. One line of a fixed height in any
+   font: the handwriting (LXGW WenKai TC, the line's own glyphs, app.js mpFont) comes late or never and the card does not
+   move. scripts/build_index.py lets through only what fits on the narrowest card at 402 points; on a narrower screen the
+   type shrinks with the line, so it fits there too. Never cut short with an ellipsis: a line too long is not drawn at all.
+   The serial's and the opened parcel's boxes carry it just above them, in the page's margin. ——— */
+:root { --mp-pencil: #6A6156; }
+:root[data-theme="dark"] { --mp-pencil: #B5AC9C; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --mp-pencil: #B5AC9C; } }
+.mp-a { display: flex; justify-content: flex-end; align-items: baseline; height: 28px; margin: -6px 0 6px; overflow: hidden; white-space: nowrap;
+  font-family: "LXGW WenKai TC", var(--serif); font-size: min(16px, calc((100vw - 40px) * 16 / 362)); font-weight: 400; line-height: 28px; color: var(--mp-pencil); transform: rotate(-1.3deg); transform-origin: 100% 50%; }
+.mp-a > span { flex: none; }
+.mp-a .mp-by { font-size: .75em; }
+.item > .mp-a { grid-column: 1 / -1; margin-bottom: -5px; }
+.sec-head + .mp-a { margin: 8px 0 -6px; }
+.sec-head.rv + .mp-a { opacity: 0; transition: opacity .7s .35s ease; } /* above the serial: comes in with its heading (motion.js reveal), not before it */
+.sec-head.rv.in + .mp-a { opacity: 1; }
+.reveal .lbl + .mp-a { margin: 4px 0 -4px; }
+@media (min-width: 720px) { .feuilleton .item > .mp-a { order: -2; display: block; height: 56px; white-space: normal; text-align: right; } } /* a third of the width: two lines, always two */

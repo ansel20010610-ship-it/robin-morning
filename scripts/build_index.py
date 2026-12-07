@@ -21,6 +21,7 @@ import math
 import re
 import os
 import sys
+import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (CJK, CONTENT, ROOT, TW, WEEKDAY_ZH, article_path, cjk_count, column_meta,  # noqa: E402
@@ -665,9 +666,172 @@ def stock(cfg):
     return out
 
 
+# ——— 名人眉批 (the owner's pick, 2026-12-07): one line a day the desk writes in a historical figure's voice, pencilled
+# at the head of one front-page card and always ending 「——擬<人物>」 (app.js mpLine). An article carries it in
+# `marginalia` (editorial/SCHEMA.md); here each issue keeps at most one, as {"column", "text", "persona"}, so the front
+# page draws it with its first layout. A line that may not hang is left out with a note in the log — never the issue, and
+# nothing is filled from the reserve for it; nor the article, save the one case every field shares: an article with NaN,
+# Infinity or half a surrogate pair anywhere in it, the line too, is skipped whole by the guard in main() (validate.py
+# reports them as ERROR, so such a file is not committed). The rules are the desk's own (編輯部自訂):
+# no line next to a death (the card's title, brief, dek or correction naming one: cheap to miss a line, dear to set one
+# there), none on an obituary, none on a reserve fill (written long before the day), none once the card has been
+# rewritten (for_title is the title it was written to), and the same figure not again within MARGIN_GAP days.
+MARGIN_DEATH = ("死亡", "身亡", "喪生", "罹難", "遇難", "傷亡", "死傷", "遇害", "殺害", "死者", "殺死", "炸死", "槍決",
+                "處決", "陣亡", "自殺", "過世", "去世", "逝世", "死於", "死了", "死後", "死時", "死訊", "死因", "死刑", "處死",
+                "燒死", "壓死", "撞死", "凍死", "餓死", "病死", "戰死", "害死", "刺殺", "謀殺", "屠殺", "槍殺", "射殺", "殺人",
+                "兇手", "屍", "遺體", "喪子", "喪禮", "葬禮", "病逝", "辭世", "離世", "喪命",
+                # added 2026-12-07 after a sweep of every card so far (禁衛軍殺了皇帝, 赫伯特死前) and their kin
+                "殺了", "殺掉", "被殺", "暗殺", "毒殺", "斬殺", "誅殺", "弒", "斬首", "死前", "死去", "死難", "致死", "猝死",
+                "慘死", "臨死", "垂死", "瀕死", "赴死", "求死", "尋死", "賜死", "絞死", "吊死", "淹死", "溺死", "毒死", "勒死",
+                "打死", "砍死", "殉", "遇刺", "身故", "亡故", "亡魂", "斃", "歿", "早逝", "驟逝", "猝逝", "長逝",
+                "埋葬", "下葬", "安葬", "火化", "靈柩", "棺", "遺骸", "骸骨", "斷氣", "嚥氣", "送命", "捐軀", "自盡", "自刎",
+                "輕生", "上吊", "喪偶", "喪妻", "喪夫", "喪父", "喪母", "遺孀")  # whole words only: 死角, 附著喪失 and 絕殺 stay clear
+# Injuries count too, on every card (傷停補時 stays clear) — save, on the football card, the words a player's own injury
+# comes in: a player hurt in a match is no casualty (the owner's pick, 2026-12-07). A toll (人受傷, 傷者), violence and
+# accidents (刺傷, 燒傷) keep the line off there as anywhere, and so does any death.
+MARGIN_HURT = ("傷者", "傷殘", "人受傷", "人輕傷", "人重傷", "人輕重傷",
+               "撞傷", "燒傷", "炸傷", "砍傷", "刺傷", "槍傷", "打傷", "咬傷")  # 撞傷 7 歲女孩 (the 2026-12-07 sweep)
+MARGIN_PLAYER_HURT = ("撞傷",)  # of MARGIN_HURT, the ones let through on the football card: a collision on the pitch
+MARGIN_TOLL = re.compile(r"[0-9０-９一二兩三四五六七八九十百千萬]\s*(?:人|名)?\s*死(?!角)")  # a toll: 「6 死」「三人死」
+MARGIN_GAP = 14
+# One line, never cut: the sentence at 16 px and 「——擬<人物>」 at 12 px (style.css .mp-a), in the handwriting or the serif
+# it falls back on, whichever is wider. MARGIN_PX is the line every card shape gives it on the 402-point iPhone (measured
+# 2026-12-07 in WebKit: the lead with and without its picture, the side-picture and plain cards, the watch cards, and above
+# the serial's and the opened parcel's boxes); on a narrower screen the type scales down with it (style.css). The line is
+# set to the right and clipped (style.css .mp-a): one too wide would lose its first words without a sign, so every guess
+# here errs wide — a line kept back is cheap, a line cut is not.
+MARGIN_PX = 362
+# 1 em in every face the line may be set in: Han characters, kana and bopomofo, the CJK and full-width marks, and the
+# dashes, quotes and dots a Chinese sentence uses (— ― ‘ ’ “ ” ‥ … ‧). Anything else outside ASCII and the middle dot (an
+# emoji, ♪, ⸺, a letter of another script) has a width not known here and keeps the line off its card.
+MARGIN_WIDE = re.compile("[\u2014\u2015\u2018\u2019\u201c\u201d\u2025-\u2027\u3000-\u302f\u3031-\u303c\u303e\u303f"
+                         "\u3040-\u30ff\u3100-\u312f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff01-\uff60]")
+# text-autospace: normal (style.css, body) sets 1/8 em between a Han character and a Latin letter or digit next to it.
+# Counted here wherever a full-width character meets a half-width one, marks and spaces too (more often than the
+# browser adds it), at the larger of the two sizes.
+MARGIN_AUTOSPACE = 0.125
+# and a line with anything half-width in it keeps 2 px more in hand (an eighth of the sentence's em) for what was not
+# measured: kerning, rounding, a face on the phone that is not on the Mac.
+MARGIN_SPARE = 2
+
+
+def margin_em(ch):
+    """A character's advance in em, the widest of the handwriting and its fallbacks (measured 2026-12-07 in WebKit:
+    LXGW WenKai TC, Noto Serif TC, the system serif, PingFang, Hiragino); None when it is not known."""
+    if "0" <= ch <= "9":
+        return 0.6
+    if ch in " .,'()":
+        return 0.5
+    if "!" <= ch <= "~" or ch == "·":
+        return 1.06  # Latin capitals run to 1.05 em in the fallback serif, the middle dot to 1 em
+    return 1.0 if MARGIN_WIDE.match(ch) else None
+
+
+def margin_odd(s):
+    """The characters of s whose width is not known (margin_em), each once, in order."""
+    return list(dict.fromkeys(c for c in s if margin_em(c) is None))
+
+
+def margin_px(text, persona):
+    """The line's width in px at 16 px, on the wide side (see MARGIN_PX); infinite when a character's width is not known."""
+    chars = [(c, 16) for c in text] + [(c, 12) for c in "——擬" + persona]
+    ems = [margin_em(c) for c, _ in chars]
+    if None in ems:
+        return math.inf
+    px = sum(size * em for (_, size), em in zip(chars, ems))
+    px += sum(max(chars[i][1], chars[i + 1][1]) * MARGIN_AUTOSPACE
+              for i in range(len(chars) - 1) if (ems[i] == 1.0) != (ems[i + 1] == 1.0))
+    if any(em != 1.0 for em in ems):
+        px += MARGIN_SPARE
+    return px + 1  # +1: rounding
+
+
+def margin_oneline(s):
+    """s on one line for the log, like skip(): a line break in it could start a line GitHub Actions reads as a command."""
+    return re.sub(r"[\x00-\x1f\x7f-\x9f\u2028\u2029]+", " ", s)
+
+
+def margin_who(persona):
+    """The figure, the way a repeat is told: full- or half-width letters, spaces and middle dots aside (「C.S. 某」 and
+    「Ｃ・Ｓ・某」 are one man)."""
+    return re.sub(r"[\s.·・･]", "", unicodedata.normalize("NFKC", persona))
+
+
+def margin_faults(col, entry, m):
+    """Why this article's line may not hang on its card ([] when it may). entry None: not a card (the prayer box)."""
+    if not (isinstance(m, dict) and all(isinstance(m.get(k), str) and m[k].strip() for k in ("text", "persona", "for_title"))):
+        return ["格式不對（要有 text、persona、for_title 三個字串）"]
+    if any(unicodedata.category(c) in ("Cc", "Zl", "Zp") for k in ("text", "persona", "for_title") for c in m[k]):
+        return ["格式不對（有換行或其他控制字元）"]
+    if entry is None:
+        return ["禱告框不是卡片"]
+    out = []
+    if col == "obituary":
+        out.append("訃聞欄不掛")
+    if entry.get("from_reserve"):
+        out.append("備稿補位上來的")
+    same = lambda s: re.sub(r"\s+", "", str(s or ""))  # noqa: E731
+    if same(m["for_title"]) != same(entry.get("title")):
+        out.append("卡片標題改過了（眉批是寫給「%s」的）" % m["for_title"].strip())
+    seen = "".join(str(entry.get(k) or "") for k in ("title", "brief", "dek", "correction"))
+    hurt = tuple(w for w in MARGIN_HURT if not (col == "football" and w in MARGIN_PLAYER_HURT))
+    dead = [w for w in MARGIN_DEATH + hurt if w in seen] + sorted(set(MARGIN_TOLL.findall(seen)))
+    if dead:
+        out.append("卡片寫到死傷（%s）" % "、".join(dead))
+    odd = margin_odd(m["text"].strip() + m["persona"].strip())
+    if odd:
+        out.append("有估不準寬度的字（%s）" % "、".join(c if c.isprintable() else "U+%04X" % ord(c) for c in odd))
+    else:
+        px = margin_px(m["text"].strip(), m["persona"].strip())
+        if px > MARGIN_PX:
+            out.append("排成一行放不下（約 %d 點，上限 %d）" % (math.ceil(px), MARGIN_PX))
+    return out
+
+
+def margin_lines(cards, order):
+    """cards: {day: [(column, entry or None, marginalia)]}, every article that carries one; order: the columns as config.json
+    lists them → ({day: {"column", "text", "persona"}}, [(day, note)]). Days oldest first, so a figure is checked against
+    the lines kept before it. Of several that may hang on one day the one in the article touched last stays (its
+    updated_at: the latest shift's wish), on a tie the column first in config.json."""
+    out, notes, last = {}, [], {}  # last: figure → the day it last spoke
+    for day in sorted(cards):
+        try:
+            dt.date.fromisoformat(day)
+        except (TypeError, ValueError):  # a folder named 2026-02-30: main() skips its issue; here it is passed over alone
+            notes.append((day, "眉批不掛 %s：資料夾的日期看不懂" % day))
+            continue
+        ok = []
+        for col, entry, m in cards[day]:
+            why = margin_faults(col, entry, m)
+            if not why:
+                d0 = last.get(margin_who(m["persona"]))
+                if d0 and (dt.date.fromisoformat(day) - dt.date.fromisoformat(d0)).days < MARGIN_GAP:
+                    why = ["%s %s 才用過（%d 天內不再用同一人）" % (m["persona"].strip(), d0, MARGIN_GAP)]
+            if why:
+                notes.append((day, "眉批不掛 %s %s：%s" % (day, col, "；".join(why))))
+            else:
+                ok.append((col, entry, m))
+
+        def touched(c):
+            try:
+                at = dt.datetime.fromisoformat(str(c[1].get("updated_at") or ""))
+                return (at if at.tzinfo else at.replace(tzinfo=TW)).timestamp()
+            except ValueError:
+                return float("-inf")
+        ok.sort(key=lambda c: (-touched(c), order.index(c[0]) if c[0] in order else len(order)))
+        for col, _, _ in ok[1:]:
+            notes.append((day, "眉批不掛 %s %s：同一期只留一句（留 %s）" % (day, col, ok[0][0])))
+        if ok:
+            col, _, m = ok[0]
+            out[day] = {"column": col, "text": m["text"].strip(), "persona": m["persona"].strip()}
+            last[margin_who(m["persona"])] = day
+            notes.append((day, "眉批 %s 掛在 %s：%s——擬%s" % (day, col, out[day]["text"], out[day]["persona"])))
+    return out, notes
+
+
 def main():
     cfg = load_config()
-    days, epigraphs, verses, search, docs, flat = {}, {}, {}, {}, [], []
+    days, epigraphs, verses, search, docs, flat, margins = {}, {}, {}, {}, [], [], {}
     # Installments of the serial are written ahead — three days by the 連載班, weeks or months by the month-end sweep
     # (scripts/api_shift.py, 2026-11-11). The app shows no issue before its 07:30, so anything later than tomorrow only
     # weighs on index.json (1.2 KB an installment, fetched at every launch) and on the search files: it joins the index
@@ -696,6 +860,8 @@ def main():
                 if v:
                     verses[day] = v
                 if meta["group"] == "verse":  # and since 2026-11-01 it is nothing else: not an article
+                    if "marginalia" in art:
+                        margins.setdefault(day, []).append((col, None, art["marginalia"]))
                     continue
             n = cjk_count(art)
             entry = {
@@ -756,10 +922,21 @@ def main():
             skip(path, "%s: %s" % (type(e).__name__, e))
             continue
         days.setdefault(day, []).append(entry)
+        if "marginalia" in art:
+            margins.setdefault(day, []).append((col, entry, art["marginalia"]))
         docs.append((day, col, [] if col == "serial" else toks))  # a novel's installments link to nothing and nothing links to them
         flat.append(entry)
     for i, links in related_links(docs).items():
         flat[i]["related"] = links
+    try:
+        lines, notes = margin_lines(margins, list(cfg["columns"]))
+    except Exception as e:  # noqa: BLE001 — a line is never worth the issue: the day goes out without it
+        print("::warning::build_index 名人眉批這一段出錯，這次全部不掛：%s" % margin_oneline("%s: %s" % (type(e).__name__, e)))
+        lines, notes = {}, []
+    since = str(dt.datetime.now(TW).date() - dt.timedelta(days=1))
+    for day, note in notes:
+        if day >= since:  # every build runs over every issue: only yesterday's and later are worth a line in the log
+            print(margin_oneline(note))
     late = late_entries()
     issues = []
     for day in sorted(days, reverse=True):
@@ -776,6 +953,8 @@ def main():
             issue["verse"] = verses[day]
         if day in late:
             issue["late"] = late[day]
+        if day in lines:
+            issue["marginalia"] = lines[day]  # 名人眉批 (margin_lines): the front page's one pencilled line
         issues.append(issue)
     seen = sorted({c for a in flat for c in a.get("places", ())})  # a code the table cannot name is left off the map
     out = {"generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "issues": issues,
