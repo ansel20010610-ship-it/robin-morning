@@ -2,24 +2,24 @@
   "column": "perio",
   "date": "2026-12-08",
   "title": "深囊袋只刮不翻瓣，拔下來看只有 32% 根面乾淨",
-  "dek": "把剛刮完的牙拔下來，放到顯微鏡底下數。深於 6 毫米的囊袋，只刮的話，完全乾淨的根面只有 32%。翻了瓣呢？一半。",
-  "brief": "1986 年 Caffesse 等人找來本來就要拔牙的病人，刮完把牙拔下來看根面。深於 6 毫米的囊袋只刮，完全沒有牙結石的根面只有 32%，翻瓣後再刮也只有一半。歐洲牙周指引同樣寫明深囊袋難刮乾淨，刮完要再評估，殘留的深囊袋考慮翻瓣或再刮一次。",
-  "takeaway": "深於 6 毫米的囊袋只刮不翻瓣，拔下來看只有 32% 的根面完全沒有牙結石，翻瓣也才 50%。第二步做完一定要再評估：2020 年歐洲指引建議殘留 6 毫米以上考慮翻瓣，4–5 毫米再刮一次。",
+  "dek": "把刮過的牙拔下來，放到顯微鏡底下數。深於 6 毫米的囊袋，只刮的話，完全乾淨的根面只有 32%。翻了瓣呢？一半。",
+  "brief": "1986 年 Caffesse 等人找來本來就要拔牙的病人，刮完把牙拔下來看根面。深於 6 毫米的囊袋只刮，完全沒有牙結石的根面只有 32%，翻瓣後再刮也只有一半。歐洲牙周指引也提醒，深囊袋可能很難刮乾淨，刮完要再評估，殘留的深囊袋考慮翻瓣或再刮一次。",
+  "takeaway": "深於 6 毫米的囊袋只刮不翻瓣，拔下來看只有 32% 的根面完全沒有牙結石，翻瓣也才 50%。第二步做完一定要再評估：2020 年歐洲指引建議，第 III 期病人殘留 6 毫米以上考慮翻瓣，4–5 毫米再刮一次。",
   "chairside": "您牙齦底下比較深的地方，就算仔細清，也很難把牙根上的牙結石完全清乾淨。所以清完之後我們會再量一次深度；還是很深的地方，可能要再清一次，或是把牙齦掀開、直接看著牙根清。",
   "topic_key": "perio:doi:10.1111/j.1600-051x.1986.tb01461.x",
   "form": "number",
   "voice": "colleague",
-  "updated_at": "2026-12-08T00:55:00+08:00",
+  "updated_at": "2026-12-08T01:04:02+08:00",
   "spoiler": null,
   "disclaimer": "醫學教學導讀，非個別診療建議。",
   "hero": {
     "id": "hero",
     "kind": "photo",
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/X-ray_of_dental_calculus.jpg/1280px-X-ray_of_dental_calculus.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/X-ray_of_dental_calculus.jpg/1280px-X-ray_of_dental_calculus.jpg",
     "width": 1280,
     "height": 857,
-    "alt": "黑白的牙科根尖 X 光片，橫向排著幾顆牙。牙冠上緣有一條很亮的白色材料連續跨過多顆牙；牙與牙之間的骨頭高度偏低，幾處牙縫靠近牙頸的地方有小塊白色影。",
-    "caption": "根尖 X 光片，上傳者說明拍到的是牙結石的鈣化影像。2023 年上傳 Wikimedia Commons，與 1986 年論文的受試者無關。",
+    "alt": "黑白的牙科 X 光片，橫向排著幾顆牙。牙冠上緣有一條很亮的白色材料連續跨過多顆牙；牙與牙之間的骨頭高度偏低，幾處牙縫靠近牙頸的地方有小塊白色影。",
+    "caption": "牙科 X 光片，上傳者說明拍到的是牙結石的鈣化影像。2023 年上傳 Wikimedia Commons，與 1986 年論文的受試者無關。",
     "credit": "Jmarchn／Wikimedia Commons",
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
@@ -29,15 +29,15 @@
   "body": [
     {
       "type": "p",
-      "text": "先給你一個數字：**32%**。深於 6 毫米的囊袋，只刮、不翻瓣，刮完把牙拔下來放到顯微鏡底下看，根面完全沒有牙結石的只有三成出頭。先翻瓣再刮，也才 50%。"
+      "text": "先給你一個數字：**32%**。深於 6 毫米的囊袋，只刮、不翻瓣，刮完把牙拔下來放到顯微鏡底下看，根面完全沒有牙結石的只有三成出頭。先翻瓣、看著牙根刮，完全乾淨的根面也只有 50%。"
     },
     {
       "type": "p",
-      "text": "這是 **Caffesse**、Sweeney、Smith 1986 年刊在 Journal of Clinical Periodontology 的研究。老文章了，可是 2020 年替歐洲牙周病學聯盟指引做的系統性回顧，講深囊袋閉著刮有極限，引的還是它。深的地方到底刮乾淨了沒，這篇是真的把牙拔下來看。"
+      "text": "這是 **Caffesse**、Sweeney、Smith 1986 年刊在 Journal of Clinical Periodontology 的研究。老文章了，可是 2020 年替歐洲牙周病學聯盟指引做的系統性回顧，講深囊袋閉著刮有極限，引的還是它。這件事跟你明天看診直接有關：刮完再評估，殘留的深囊袋可能要翻瓣或再刮。"
     },
     {
       "type": "p",
-      "text": "先講好，這篇我只讀到 PubMed 上的摘要，全文要付費。每組幾顆牙、用什麼器械、誰刮的，摘要沒寫，我也不替它補。"
+      "text": "先講好，這篇我只讀到 PubMed 上的摘要，全文要付費。各深度有幾個根面、用什麼器械、誰刮的，摘要沒寫，我也不替它補。"
     },
     {
       "type": "h",
@@ -94,7 +94,7 @@
     },
     {
       "type": "p",
-      "text": "臨床結果要看那篇系統性回顧，它把多篇比較翻瓣和齦下清創的試驗合起來算。起始 6 毫米以上的囊袋，翻瓣一年時平均多減 0.67 毫米，超過一年多減 0.39 毫米。差得不多，但站得住。淺囊袋翻瓣反而吃虧，附著平均多掉 0.43 毫米。"
+      "text": "臨床結果要看那篇系統性回顧，它把多篇比較翻瓣和齦下清創的試驗合起來算。起始 6 毫米以上的囊袋，翻瓣在一年內平均多減 0.67 毫米，超過一年多減 0.39 毫米。差得不多，但站得住。淺囊袋翻瓣反而吃虧，附著平均多掉 0.43 毫米。"
     },
     {
       "type": "h",
@@ -108,7 +108,7 @@
       "type": "quote",
       "text": "不過在牙周炎病人身上，探測深度深（≥6 毫米）或解剖面複雜（根面凹陷、根分岔、骨下囊袋）的牙，要完全清除齦下生物膜與牙結石可能很困難，因此可能達不到治療終點，應該進一步治療。",
       "original": "However, in periodontitis patients, the complete removal of subgingival biofilm and calculus at teeth with deep probing depths (≥6 mm) or complex anatomical surfaces (root concavities, furcations, infra bony pockets) may be difficult, and hence, the endpoints of therapy may not be achieved, and further treatment should be implemented.",
-      "cite": "EFP S3 臨床指引（Sanz 等，2020），第二步治療說明，本文自譯"
+      "cite": "EFP S3 臨床指引（Sanz 等，2020），第三步治療的開頭說明，本文自譯"
     },
     {
       "type": "p",
@@ -136,7 +136,7 @@
         [
           "殘留 6 毫米以上的囊袋（第 III 期牙周炎）",
           "建議做翻瓣手術",
-          "同一條建議；起始 6 毫米以上的部位，翻瓣 1 年時多減 0.67 毫米，超過 1 年多減 0.39 毫米"
+          "同一條建議；起始 6 毫米以上的部位，翻瓣 1 年內多減 0.67 毫米，超過 1 年多減 0.39 毫米"
         ]
       ],
       "caption": "依 EFP S3 臨床指引（Sanz 等，2020）全文整理；0.67、0.39 毫米出自建議 3.1 背景段引用的 Sanz-Sánchez 等 2020 年系統性回顧。"
