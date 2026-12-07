@@ -109,5 +109,46 @@ console.log("5 存檔是普通物件、world.js 不碰瀏覽器與時鐘");
   ok(!/\d\.\d/.test(src.replace(/DEFAULTS = \{[\s\S]*?\n\};/, "").replace(/1779033703|3432918353|2246822507|3266489909|0x6d2b79f5|4294967296/g, "")), "除了 DEFAULTS（資料缺口），world.js 裡沒有寫死的小數規則值");
 }
 
+console.log("6 推播的偷看：不改真的 state，偷看到的＝真的打開；p＝0 跟不給 --push 逐位相同");
+{
+  const s = E.newState(0), d = mkDay("2026-03-10", 3);
+  E.beginDay(W, s, d, E.makeCtx(W, d, 450), fixed(0.5), null);
+  s.items.gold = 2; s.got.zucker1 = { n: 0, via: "catch" };
+  const rng = E.makeRng(12345); rng.random(); rng.random();
+  const look = (st, rg) => {
+    const out = [];
+    for (const t of [700, 1060, 1300]) {
+      const ctx = E.makeCtx(W, d, t);
+      const o = E.openAt(W, st, d, ctx, "dev-p");
+      for (const x of o.stirs) {
+        const z = E.drawStir(W, st, ctx, E.makeRng(E.slotSeed("dev-p", d.date, x.key)), x);
+        if (!z) continue;
+        out.push(z.id);
+        const enc = E.startEncounter(W, st, z, ctx, { nectar: 2 }, []);
+        let r; do r = E.throwOnce(W, st, enc, { item: E.pickItem(W, st, enc), timing: rg.random() < 0.5 }, rg, []); while (r === "stay");
+        E.finishEncounter(W, st, enc, r === "caught", ctx, rg, [], 3);
+        out.push(r);
+      }
+      out.push(...o.legends);
+    }
+    return out;
+  };
+  const before = JSON.stringify(s), rs = rng.state();
+  const peeked = look(E.cloneState(s), E.makeRng(rng.state()));
+  ok(JSON.stringify(s) === before && rng.state() === rs, "在副本上偷看三個時辰（含收服）之後，真的 state 與玩家亂數一點都沒動");
+  const real = look(s, rng);
+  ok(peeked.length > 0 && JSON.stringify(peeked) === JSON.stringify(real), `偷看到的跟真的打開一模一樣（${peeked.length} 筆：種類與收服結果）`);
+  const a = E.makeRng(99); a.random(); const b = E.makeRng(a.state());
+  ok([1, 2, 3].every(() => a.random() === b.random()), "makeRng(rng.state()) 接著抽出同一串");
+  const wx = here + "../../../../接力單_附件/種類表_1207/評估_1207/data_v2/taichung_hf_v2_2023_2025.json";
+  const run = (extra) => {
+    const p = Bun.spawnSync([process.execPath, here + "sim_player.mjs", "--species", here + "../../assets/bailing/species.json", "--weather", wx, "--runs", "4", "--json-only", ...extra]);
+    const T = JSON.parse(p.stdout.toString());
+    for (const k of ["meta", "push_per_month", "push_opened_per_month"]) delete T[k];
+    return JSON.stringify(T);
+  };
+  ok(run(["--push", "0"]) === run([]), "sim_player --push 0 與不給 --push：輸出逐位相同（4 輪）");
+}
+
 console.log(`\n${pass} 過、${fail} 沒過`);
 process.exit(fail ? 1 : 0);

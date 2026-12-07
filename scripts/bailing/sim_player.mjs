@@ -8,7 +8,10 @@
 // 這裡只放「玩家的習慣」（不屬於規則）：每天 07:30 一定開，另外 3–5 次在 07:00–23:30 均勻亂數；每一拋抓準時機 50%；
 // 花蜜有就撒兩口；B 方案的隨行夥伴怎麼挑（sense／linger 收到就帶；nectar 收到就帶，收到稀有的 trail 換掉 nectar）。
 // 第 r 輪從 2023+(r mod 3) 年 1 月 1 日起，三年天氣輪著用（跟 sim.py 一樣；最後一天接回第一天）。
-// --push：稀有／傳說現身推播「看到就來開」的機率；這一版只接參數，預設 0，不實作行為。
+// --push p：稀有／傳說現身推播「看到就來開」的機率（預設 0；模型是編輯部自訂，v0「稀有與傳說現身那則推播」，怎麼推是三、13 的事）：
+//   每一天，玩家自己會開的那幾次以外，沒有自己會開的時辰在「時辰 ∩ 07:00–23:30」裡均勻挑一刻，在存檔副本上偷看那一刻打開會遇到什麼；
+//   有稀有或傳說就算發了一則推播，玩家以機率 p 在那一刻真的打開（跟其他開法一樣處理）。自己會開的時辰不推。
+//   推播的亂數另一條，p＝0 時結果跟沒有 --push 逐位相同。
 
 import { readFileSync } from "node:fs";
 import * as A from "../../assets/bailing/astro.js";
@@ -93,26 +96,31 @@ function oneRun(r) {
   const y0 = +DATES[0].slice(0, 4) + (r % 3);
   const st = DATES.indexOf(`${y0}-01-01`);
   const dev = `sim-${args.seed}-${r}`;
-  const rng = E.makeRng(E.xmur3(`player|${args.seed}|${r}`)());
-  const S = E.newState(0);
-  const R = {
+  // G＝這一輪玩家的全部（存檔、玩家亂數、統計、夥伴習慣）；推播「偷看」時整份複製一份去跑，跑完丟掉
+  const mkRec = () => ({
     enc_day: new Int32Array(NDAY), catch_day: new Int32Array(NDAY), new_day: new Int32Array(NDAY),
     rare_enc_m: new Int32Array(36), rare_catch_m: new Int32Array(36), enc_tier: { common: 0, uncommon: 0, rare: 0 },
     slot_n: [0, 0, 0, 0, 0, 0, 0, 0], ev_seen: 0, leg_app: {}, leg_meet: {}, letter_offer: {}, letter_ok: {},
     yr: [0, 1, 2].map(() => ({ gold_used: 0, gold_letter: 0, gold_shiny: 0 })), first_third: new Set(),
-  };
-  let trailTaken = false, d = 0, y = 0, m = 0, offerWeek = null;
+    push_m: new Int32Array(36), push_open_m: new Int32Array(36),
+  });
+  let G = { S: E.newState(0), rng: E.makeRng(E.xmur3(`player|${args.seed}|${r}`)()), R: mkRec(), trailTaken: false };
+  const REAL = G;
+  // 推播的決定（玩家看到推播開不開、挑哪一刻）用另一條亂數：p＝0 時玩家亂數一個都沒多用，結果跟沒有 --push 逐位相同
+  const prng = E.makeRng(E.xmur3(`push|${args.seed}|${r}`)());
+  let d = 0, y = 0, m = 0, offerWeek = null;
   const inc = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; };
 
   function eat(fx) {
+    const { S, R } = G;
     for (const e of fx) {
       if (e.t === "new") {
         R.new_day[d]++;
         if (B) { // 玩家的習慣：帶哪幾隻夥伴
           const sk = e.skill, p = S.party, add = (x) => { if (!p.includes(x)) p.push(x); };
-          if (sk === "trail" && e.rarity === "rare" && !trailTaken) { const i = p.indexOf("nectar"); if (i >= 0) p.splice(i, 1); add("trail"); trailTaken = true; }
+          if (sk === "trail" && e.rarity === "rare" && !G.trailTaken) { const i = p.indexOf("nectar"); if (i >= 0) p.splice(i, 1); add("trail"); G.trailTaken = true; }
           else if (sk === "sense" || sk === "linger") add(sk);
-          else if (sk === "nectar" && !trailTaken) add("nectar");
+          else if (sk === "nectar" && !G.trailTaken) add("nectar");
         }
       } else if (e.t === "form") R.new_day[d]++;
       else if (e.t === "caught") { R.catch_day[d]++; if (e.tier === "rare") R.rare_catch_m[m]++; }
@@ -132,6 +140,7 @@ function oneRun(r) {
   }
 
   function encounter(st, ctx, fx) {
+    const { S, R, rng } = G;
     R.enc_day[d]++;
     if (!st.legend) {
       R.enc_tier[st.tier]++;
@@ -148,8 +157,33 @@ function oneRun(r) {
     eat(fx);
   }
 
+  // 打開一次（這一刻的動靜、天氣一變多的、傳說現身都照常處理）；回這次遇到的級別
+  function doOpen(day, t, musicKey, fx) {
+    const ctx = E.makeCtx(W, day, t, { musicKey });
+    const o = E.openAt(W, G.S, day, ctx, dev);
+    G.R.ev_seen += o.weather;
+    const tiers = [];
+    for (const s of o.stirs) {
+      const st2 = E.drawStir(W, G.S, ctx, E.makeRng(E.slotSeed(dev, day.date, s.key)), s);
+      if (st2) { tiers.push(st2.tier); encounter(st2, ctx, fx); }
+    }
+    for (const id of o.legends) { tiers.push("legendary"); encounter(E.legendStir(W, id, E.makeRng(E.slotSeed(dev, day.date, `${o.slot}:legend-size:${id}`))), ctx, fx); }
+    return tiers;
+  }
+
+  // 推播的偷看：存檔、玩家亂數、夥伴習慣整份複製一份，在副本上照真的打開跑一次（後面幾處的種類會受前面抓到的影響，所以連收服也照跑），
+  // 統計寫進丟掉的那份；真的 state、亂數、傳說「一片」的抽籤都沒動。同一個 slotSeed，所以偷看到的＝真的打開會看到的。
+  function peek(day, t, musicKey) {
+    const keep = G;
+    G = { S: E.cloneState(keep.S), rng: E.makeRng(keep.rng.state()), R: mkRec(), trailTaken: keep.trailTaken };
+    const tiers = doOpen(day, t, musicKey, []);
+    G = keep;
+    return tiers;
+  }
+
   const fx = [];
   for (d = 0; d < NDAY; d++) {
+    const { S, R, rng } = G;
     y = Math.floor(d / 365); m = Math.min(35, Math.floor(d * 36 / NDAY));
     const base = DAYS[(st + d) % ND];
     const day = { ...base, n: d };
@@ -164,17 +198,25 @@ function oneRun(r) {
     E.wanderToday(W, rng);
     E.beginDay(W, S, day, E.makeCtx(W, day, opens[0], { musicKey }), rng, fx);
     eat(fx);
-    for (const t of opens) {
-      const ctx = E.makeCtx(W, day, t, { musicKey });
-      const o = E.openAt(W, S, day, ctx, dev);
-      R.ev_seen += o.weather;
-      for (const s of o.stirs) {
-        const st2 = E.drawStir(W, S, ctx, E.makeRng(E.slotSeed(dev, day.date, s.key)), s);
-        if (st2) encounter(st2, ctx, fx);
-      }
-      for (const id of o.legends) encounter(E.legendStir(W, id, E.makeRng(E.slotSeed(dev, day.date, `${o.slot}:legend-size:${id}`))), ctx, fx);
+    // 沒有自己會開的時辰：推播的那一刻（時辰 ∩ 07:00–23:30 裡均勻挑一刻）。推播亂數另一條，偷看不吃玩家亂數
+    const own = new Set(opens.map((t) => E.slotOf(day.b, t)));
+    const plan = opens.map((t) => ({ t, push: false }));
+    const ends = [day.b[1], day.b[2], day.b[3], 1440 + 600];
+    E.SLOTS.forEach((sl, i) => {
+      if (own.has(sl)) return;
+      const lo = Math.max(day.b[i], 420), hi = Math.min(ends[i], 1410);
+      if (hi > lo) plan.push({ t: prng.uniform(lo, hi), push: true, coin: prng.random() });
+    });
+    plan.sort((a, b) => a.t - b.t);
+    for (const p of plan) {
+      if (!p.push) { doOpen(day, p.t, musicKey, fx); continue; }
+      const tiers = peek(day, p.t, musicKey);
+      if (!tiers.some((x) => x === "rare" || x === "legendary")) continue;
+      R.push_m[m]++; // 發了一則推播
+      if (p.coin < args.push) { R.push_open_m[m]++; doOpen(day, p.t, musicKey, fx); }
     }
   }
+  const { S, R } = REAL;
   R.got_day = SP.map((o) => (S.got[o.id] ? S.got[o.id].n : null));
   R.forms = S.forms;
   return R;
@@ -243,7 +285,9 @@ function targets(runs) {
   T.leg_per_month = mean(runs.map((r) => sum(Object.values(r.leg_app).map((v) => v.length)) / 36));
   T.rare_enc_month = mean(runs.map((r) => sum(r.rare_enc_m) / 36));
   T.rare_catch_month = mean(runs.map((r) => sum(r.rare_catch_m) / 36)); // 只算野外遭遇抓到的稀有（不含進化、孵蛋、琥珀）
-  T.gold_used_year = mean(runs.map((r) => sum(r.yr.map((x) => x.gold_used)) / 3));
+  T.push_per_month = mean(runs.map((r) => sum(r.push_m) / 36)); // 發了幾則推播（不管玩家有沒有開）
+  T.push_opened_per_month = mean(runs.map((r) => sum(r.push_open_m) / 36)); // 其中玩家真的開了幾次
+  T.gold_used_year =mean(runs.map((r) => sum(r.yr.map((x) => x.gold_used)) / 3));
   T.gold_got_year = mean(runs.map((r) => sum(r.yr.map((x) => x.gold_letter + x.gold_shiny)) / 3));
   return T;
 }
@@ -252,7 +296,7 @@ const runs = [];
 for (let r = 0; r < args.runs; r++) runs.push(oneRun(r));
 const T = targets(runs);
 const elapsedMs = Math.round(performance.now() - t0);
-T.meta = { runs: args.runs, seed: args.seed, scheme: args.scheme, engine: E.ENGINE, speciesCount: SP.length, elapsedMs, push: args.push, pushImplemented: false };
+T.meta = { runs: args.runs, seed: args.seed, scheme: args.scheme, engine: E.ENGINE, speciesCount: SP.length, elapsedMs, push: args.push, pushImplemented: true };
 process.stdout.write(JSON.stringify(T) + "\n");
 if (!args.jsonOnly) {
   const ts = T.tier_share, pc = (x) => (100 * x).toFixed(1);

@@ -89,6 +89,7 @@ export function makeRng(seed) {
     int: (n) => Math.floor(random() * n),
     uniform: (lo, hi) => lo + (hi - lo) * random(),
     choice: (arr) => arr[Math.floor(random() * arr.length)],
+    state: () => a >>> 0, // 目前的內部狀態：makeRng(rng.state()) 從這裡接著抽出一模一樣的一串（偷看用）
   };
 }
 
