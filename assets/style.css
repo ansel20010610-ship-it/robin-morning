@@ -3928,6 +3928,18 @@ html.room-in, html.room-in body { overflow-x: clip; } /* both: with the root's o
 .op-slip .op-lesson { margin-top: 4px; padding: 10px 12px; border: 1px solid #2f6b3a; background: rgba(47,107,58,.07); }
 .op-slip .op-lesson b { font: 700 14px/1.4 "Noto Serif TC", serif; letter-spacing: .14em; color: #2f6b3a; }
 .op-pager { margin-top: 18px; }
+/* 走法頁的想法（12-07 社長點乙）：第 0 步的總覽、每步下面的小標、一件事第一次出現時的整段說明（opening.js mainSay） */
+.op-slip .op-n { display: inline-grid; place-items: center; flex: none; width: 19px; height: 19px; border-radius: 50%; background: #6e4c18; color: #f6ead0; font: 600 11.5px/1 var(--latin, serif); font-style: normal; }
+.op-slip .op-ilead { display: block; text-align: justify; }
+.op-slip .op-say .op-ih { display: block; margin: 0 0 4px; font: 700 13px/1.4 "Noto Serif TC", serif; letter-spacing: .16em; color: #8a1c1c; }
+.op-slip .op-igo { display: block; margin-top: 8px; font-size: 13.5px; color: var(--ink-2); }
+.op-slip .op-why { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; padding-top: 7px; border-top: 1px dashed rgba(165,132,63,.6); }
+.op-slip .op-tag { display: inline-flex; align-items: center; gap: 6px; font: 700 14px/1.5 "Noto Serif TC", serif; letter-spacing: .06em; color: #6e4c18; }
+.op-slip .op-new { margin: 10px 0 0; padding: 9px 11px; border: 1px solid #94702c; border-radius: 2px; background: rgba(246,227,166,.35); }
+.op-slip .op-new > b { display: inline-flex; margin-left: 7px; vertical-align: middle; font: 700 15px/1.4 "Noto Serif TC", serif; letter-spacing: .08em; }
+.op-slip .op-new .op-n { vertical-align: middle; }
+.op-slip .op-new p { margin: 5px 0 0 !important; font: 14.5px/1.75 "Noto Serif TC", serif; text-align: justify; }
+.op-slip .op-lh { margin: 16px 0 0 !important; padding-top: 10px; border-top: 1px solid rgba(165,132,63,.5); text-align: center; font: 700 13.5px/1.4 "Noto Serif TC", serif; letter-spacing: .18em; color: #8a1c1c !important; } /* 最後一步：主線沒走到的想法 */
 /* the game table's tab 開局 (2026-12-07): every opening a row on one slip, each row opens its pages (#/opening/<n>) */
 .op-list { transform: none; padding: 20px 14px 8px !important; }
 .op-list .gm-head { margin-bottom: 10px !important; }

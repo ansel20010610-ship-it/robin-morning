@@ -1,5 +1,6 @@
 // 每日開局的走法檢查：用手機上同一套棋規（assets/games.js LESSON_ENGINE）從初始局面重下 assets/openings-data.js 的每一條線，
 // 每一步都要合法，寫在旁邊的 SAN 要跟真的走法對得上（含 x、+、#、易位）。標了 ! 或 ? 的不算進比對。
+// 主線的想法標記（main.ideas）：一步一格、1 起算、最多 2 個不重複、只有這個開局那一方的步可以標。
 // bun scripts/check_openings.js            全部檢查，有錯就以 1 結束
 // bun scripts/check_openings.js show 1     第 1 天每一步的 SAN 與最後局面的 FEN
 globalThis.localStorage ??= { getItem: () => null, setItem: () => {}, removeItem: () => {} };
@@ -41,6 +42,12 @@ for (const o of OPENINGS) {
   const main = replay(o.main.moves, undefined, `第 ${o.n} 天 主線`); errs.push(...main.errs);
   if (!(o.card.at >= 1 && o.card.at <= o.main.moves.length)) errs.push(`第 ${o.n} 天 小卡停在第 ${o.card.at} 步，主線只有 ${o.main.moves.length} 步`);
   if (o.main.moves.some((m) => !m[2])) errs.push(`第 ${o.n} 天 主線有一步沒有白話`);
+  const I = o.main.ideas;
+  if (!Array.isArray(I) || I.length !== o.main.moves.length) errs.push(`第 ${o.n} 天 主線的想法標記有 ${Array.isArray(I) ? I.length : 0} 格，主線 ${o.main.moves.length} 步`);
+  else I.forEach((x, i) => {
+    if (!Array.isArray(x) || x.length > 2 || new Set(x).size !== x.length || x.some((k) => !Number.isInteger(k) || k < 1 || k > o.idea.points.length)) errs.push(`第 ${o.n} 天 主線第 ${i + 1} 步的想法標記 ${JSON.stringify(x)} 不對`);
+    else if ((i % 2 ? "b" : "w") !== o.side && x.length) errs.push(`第 ${o.n} 天 主線第 ${i + 1} 步是對方的步，不標想法`);
+  });
   const card = replay(o.main.moves.slice(0, o.card.at));
   for (const r of o.idea.replies) errs.push(...replay(r.at, undefined, `第 ${o.n} 天 回應 ${r.name}`).errs);
   const pre = replay(o.trap.from, undefined, `第 ${o.n} 天 陷阱起點`); errs.push(...pre.errs);

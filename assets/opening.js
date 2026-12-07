@@ -77,11 +77,25 @@ function stepper(o, which) {
   const T = which === "main" ? o.main.moves : o.trap.moves, k = which === "main" ? S.k : S.t, base = which === "main" ? 0 : o.trap.from.length;
   const P0 = which === "main" ? undefined : walk(o.trap.from).P;
   const cur = T[k - 1];
-  const say = k ? `<p class="op-say${cur[3] === "?" ? " bad" : cur[3] === "!" ? " good" : ""}"><b>${num(k - 1, cur[1], base)}</b>${esc(cur[2])}</p>`
-    : `<p class="op-say start">${which === "main" ? "按「下一步」，從第一步開始走。" : esc(o.trap.intro)}</p>`;
+  const say = which === "main" ? mainSay(o, k) : k ? `<p class="op-say${cur[3] === "?" ? " bad" : cur[3] === "!" ? " good" : ""}"><b>${num(k - 1, cur[1], base)}</b>${esc(cur[2])}</p>`
+    : `<p class="op-say start">${esc(o.trap.intro)}</p>`;
   return `<div class="gm-bwrap op-bwrap">${board(o.side, T, k, `${esc(o.zh)}，${which === "main" ? "主線" : "陷阱"}第 ${k} 步的棋盤`, P0)}</div>
     <p class="op-count">第 ${k} 步／${T.length}</p>
     <div class="gm-acts op-acts" data-w="${which}"><button type="button" data-s="first"${k ? "" : " disabled"}>⏮</button><button type="button" data-s="prev"${k ? "" : " disabled"}>上一步</button><button type="button" data-s="next"${k < T.length ? "" : " disabled"}>下一步</button></div>${say}`;
+}
+// 想法也在走法裡（社長 12-07 從三個樣張選定）：第 0 步講第二頁的總覽；本方的步下面標它在做第二頁四件事的哪幾件（main.ideas，1 起算），
+// 一件事第一次被標到的那一步，把它的說明整段講一次，之後只出小標。這些都在按鈕下面，按鈕不會因每步長短而移動。
+const nIcon = (i) => `<i class="op-n">${i}</i>`;
+function mainSay(o, k) {
+  if (!k) return `<div class="op-say start"><span class="op-ilead"><b class="op-ih">這個開局想做什麼</b>${esc(o.idea.lead)}</span><span class="op-igo">按「下一步」，從第一步開始走。</span></div>`;
+  const P = o.idea.points, tags = Array.isArray(o.main.ideas) ? o.main.ideas : [], cur = o.main.moves[k - 1];
+  const mine = (tags[k - 1] || []).filter((i) => P[i - 1]), first = mine.filter((i) => !tags.slice(0, k - 1).some((t) => t?.includes(i)));
+  const chips = mine.length ? `<span class="op-why">${mine.map((i) => `<span class="op-tag">${nIcon(i)}${esc(P[i - 1][0])}</span>`).join("")}</span>` : "";
+  const card = (i) => `<div class="op-new">${nIcon(i)}<b>${esc(P[i - 1][0])}</b><p>${esc(P[i - 1][1])}</p></div>`;
+  // 主線沒有一步在做的那幾件（之後的計畫、提醒、講對方的），在最後一步整段講一次，標題「另外還要記住的」（社長 12-07 選定）
+  const left = k === o.main.moves.length ? P.map((_, i) => i + 1).filter((i) => !tags.some((t) => t?.includes(i))) : [];
+  return `<div class="op-say${cur[3] === "?" ? " bad" : cur[3] === "!" ? " good" : ""}"><b>${num(k - 1, cur[1])}</b>${esc(cur[2])}${chips}</div>`
+    + first.map(card).join("") + (left.length ? `<p class="op-lh">另外還要記住的</p>${left.map(card).join("")}` : "");
 }
 const other = (o) => (o.side === "b" ? "白棋" : "黑棋");
 const pageMain = (o) => `<div class="gm-slip op-slip"><p class="gm-head">第一頁　走法</p><h3 class="op-title">${esc(o.zh)}</h3><p class="op-en">${esc(o.main.name)}</p>
@@ -106,7 +120,7 @@ function bookHtml(c) {
       <div class="gm-acts op-pager"><button type="button" data-go="${Number(S.tab) - 1}"${S.tab === "1" ? " disabled" : ""}>← 上一頁</button><button type="button" data-go="${Number(S.tab) + 1}"${S.tab === "3" ? " disabled" : ""}>下一頁 →</button></div>
     </div>`;
 }
-// A tap in the pages: true when it changed something (then the pages are drawn again); "top" when it turned a page.
+// A tap in the pages: true when it changed something (then the pages are drawn again); "top" when it turned a page; "step" when it moved along a line.
 function bookTap(ev) {
   const o = BOOK && S.c >= 0 ? BOOK[S.c % BOOK.length] : null; if (!o) return false;
   const pg = ev.target.closest("[data-pg]"), go = ev.target.closest("[data-go]"), s = ev.target.closest("[data-s]");
@@ -115,7 +129,7 @@ function bookTap(ev) {
   if (!s || s.disabled) return false;
   const w = s.closest("[data-w]").dataset.w, n = w === "main" ? o.main.moves.length : o.trap.moves.length, key = w === "main" ? "k" : "t";
   S[key] = s.dataset.s === "first" ? 0 : s.dataset.s === "prev" ? Math.max(0, S[key] - 1) : Math.min(n, S[key] + 1);
-  return true;
+  return "step";
 }
 const word = (w) => `<div class="gm-slip op-wait"><p class="gm-head">今日開局</p><p>${w}</p></div>`;
 
@@ -151,8 +165,12 @@ export function wireOpening(root, n = 0) {
     else { const c = record().c, i = picked(n); if (i === null || i === c % BOOK.length) markSeen(c); try { cardOf(c); } catch {} }
   };
   root.addEventListener("click", (ev) => {
-    if (PAGE_DAY !== lessonDay()) { draw(); return; } // left open past 07:30: a tap brings today's
+    if (PAGE_DAY !== lessonDay()) { root.style.minHeight = ""; draw(); return; } // left open past 07:30: a tap brings today's
     const r = bookTap(ev); if (!r) return;
+    // Moving along a line the pages only grow, never shrink: under the buttons a step may have long boxes (走法's 想法), read by scrolling down;
+    // a shorter next step would shorten the page, the scroll would be pulled back and the buttons slide from under the finger (iPhone Safari has
+    // no scroll anchoring). Turning a page or a tab lets the height go again.
+    root.style.minHeight = r === "step" ? `${root.offsetHeight}px` : "";
     draw(); if (r === "top") (root.querySelector(".op-tabs") || root).scrollIntoView({ block: "start" });
   });
   settle();
