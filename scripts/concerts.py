@@ -7,7 +7,8 @@ It is not part of any issue; the 演出資訊 routine keeps it current (editoria
                                                #   → /tmp/robin/concert-candidates.md (+ .json for `close`); the same
                                                #   file ends with 「## 已列入演出的異動」 when the feed's or OPENTIX's
                                                #   shows for a listed event differ from concerts.json (vanished, changed, new),
-                                               #   or the latest day its note names is already past (stale_notes);
+                                               #   or the latest day its note names is already past (stale_notes),
+                                               #   or its programme is still empty (program_due, once a week);
                                                #   no new candidate: concerts.json's checked set to today (mark_checked)
   python3 scripts/concerts.py close [--reject UID=理由 ...] [--keep UID ...]
                                                # after rating: a candidate an event names is listed, one given a reason
@@ -45,6 +46,7 @@ import venues  # noqa: E402
 FILE = os.path.join(CONTENT, "concerts.json")
 SEEN = os.path.join(ROOT, "state", "concerts", "seen.json")
 FETCHED = os.path.join(ROOT, "state", "concerts", "fetch.json")  # the last fetch: was the feed whole, what the filters dropped
+PROGRAM_EVERY = 7  # days: a listed event not over yet without a programme is named again this often (program_due; the owner's 甲, 2026-12-07)
 # OPENTIX, the second source (the owner, 2026-11-14): {"known": [ids dealt with], "pending": {id: the day it first became a
 # candidate}, "ends": {pending id: its last show}, "tries": {id: the first day its page was unreadable or without shows},
 # "later": {id: the day to read it again}, "since": day}. A new programme is an id in the sitemap in none of them; the
@@ -208,15 +210,17 @@ def rules_version():
     return hashlib.sha1(re.sub(r"\s+", "", m.group(0) if m else text).encode("utf-8")).hexdigest()[:8]
 
 
-def note_fetch(day, problem, dropped=None, sources=None, whole=True):
+def note_fetch(day, problem, dropped=None, sources=None, whole=True, asked=None):
     """Writes fetch.json: `complete` (false with the reason in `note`; `incomplete_since` is the first day of a run of
     such fetches) and `dropped`, what the title filters kept from being rated (left as it was when the feed failed);
     `sources`, whether each source could be read today, and `log`, a line a day for the last LOG_DAYS days (feed: read
-    and whole; opentix: read; venues: all three and 巴赫靈感 read, left out when they were not read: ok null)."""
+    and whole; opentix: read; venues: all three and 巴赫靈感 read, left out when they were not read: ok null);
+    `program_asked`, {id: the day program_due last named it} (left as it was when the fetch failed: 查核失敗)."""
     old = load(FETCHED, {})
     rec = {"date": day, "complete": not problem, "note": problem,
            "incomplete_since": (old.get("incomplete_since") or day) if problem else None,
-           "dropped": old.get("dropped", {}) if dropped is None else dropped}
+           "dropped": old.get("dropped", {}) if dropped is None else dropped,
+           "program_asked": old.get("program_asked", {}) if asked is None else asked}
     if sources is not None:
         cut = (dt.date.fromisoformat(day) - dt.timedelta(days=LOG_DAYS)).isoformat()
         log = [x for x in old.get("log") or [] if isinstance(x, dict) and cut < x.get("date", "") < day]
@@ -702,6 +706,9 @@ def fetch(a):
         print("注意：開放資料這次不完整（已列入的 %d 筆裡有 %d 筆整筆不在回應裡），不當作取消，異動段落略過這些；明天再比。"
               "新候選照常評分；這次算沒查完（結束碼 3）。" % (with_uids, len(gone)))
     changed = add_notes(changed, stale_notes(data, day))  # after the recount above: gone and partial are the sources' alone
+    got = load(FETCHED, {})
+    due, asked = program_due(data, day, got.get("program_asked") if isinstance(got, dict) else None)
+    changed = add_notes(changed, due)
     if feed_err:
         print("來源讀不到：文化部開放資料（%s）" % feed_err)
     if not ot["ok"]:
@@ -742,7 +749,8 @@ def fetch(a):
                            "已列入的 %d 筆裡有 %d 筆整筆不在回應裡" % (with_uids, len(gone)) if partial else "") if x] + ["讀不到" + x for x in vdown]
     sources = {"feed": {"ok": not feed_err, "note": feed_err},
                "opentix": {k: ot[k] for k in ("ok", "note", "new", "pages", "left", "newest")}, "venues": vsrc}
-    note_fetch(day, "；".join(problem), dropped, sources, whole=not partial)
+    # 開放資料這次不完整: concerts.md step 2 lets the shift skip the listed events that morning, so the roll call is not recorded
+    note_fetch(day, "；".join(problem), dropped, sources, whole=not partial, asked=None if partial else asked)
     rules = rules_version()
     rej = [v for v in seen.values() if v.get("v") == "rejected"]
     stale = sum(1 for v in rej if v.get("rules") != rules)
@@ -750,7 +758,8 @@ def fetch(a):
         print("注意：判不收的 %d 筆裡有 %d 筆是照舊的評分規則判的（清單：python3 scripts/concerts.py blocked）。" % (len(rej), stale))
     if changed:
         lines += ["", "## 已列入演出的異動", "",
-                  "開放資料、OPENTIX 和 concerts.json 對不上的場次，以及說明裡的日子已過的演出。先開該筆的售票頁確認，再改 shows／note；開放資料整筆消失不等於取消，以售票頁為準。", ""]
+                  "開放資料、OPENTIX 和 concerts.json 對不上的場次，以及說明裡的日子已過的演出。先開該筆的售票頁確認，再改 shows／note；開放資料整筆消失不等於取消，以售票頁為準。"
+                  "曲目還空著的，售票頁或節目頁公布了曲目才補 program，沒公布就不動。", ""]
         for e, notes in changed:
             lines.append("- `%s`｜%s" % (e["id"], e.get("title", "")))
             lines += ["  - " + n for n in notes]
@@ -1274,6 +1283,60 @@ def stale_notes(data, day):
                         "或拿掉過期的那半句、其餘照留；改完的說明不要再留已過的日子。售票頁讀不到就只拿掉過期的那半句。"
                         % (e["note"], last.month, last.day, last.isoformat())]))
     return out
+
+
+PAGE = re.compile(r"節目|售票|活動頁|場次")  # a source titled so is a programme or ticket page (not Wikipedia, not the press; program_due's last resort)
+
+
+def program_due(data, day, asked):
+    """([(event, [line])], {id: day}) for listed events with a show on `day` or later whose `program` is empty (missing,
+    null or blank): it was often not out yet when the event was listed, and nothing looked again (the owner's 甲,
+    2026-12-07). One is named when `asked` (fetch.json's program_asked) has no day for it, has `day` (a second fetch the
+    same morning names it again, the day kept) or a day PROGRAM_EVERY days back or more. The map returned holds every
+    such event with the day it was last named (others drop out); fetch passes it to note_fetch, which a fetch that
+    fails (查核失敗) never reaches, so that day nothing is named nor recorded. The line says which pages to open and to
+    fill in program only from what they say."""
+    out, keep = [], {}
+    asked = asked if isinstance(asked, dict) else {}
+    for e in data.get("events") or []:
+        if not (isinstance(e, dict) and isinstance(e.get("id"), str)):
+            continue
+        p = e.get("program")
+        if not (p is None or isinstance(p, str) and not p.strip()):
+            continue
+        shows = e.get("shows") if isinstance(e.get("shows"), list) else []
+        up = sorted((s for s in shows if isinstance(s, dict) and is_day(s.get("date")) and s["date"] >= day), key=lambda s: s["date"])
+        if not up:
+            continue
+        last = asked.get(e["id"])
+        if is_day(last) and 0 < (dt.date.fromisoformat(day) - dt.date.fromisoformat(last)).days < PROGRAM_EVERY:
+            keep[e["id"]] = last
+            continue
+        keep[e["id"]] = day
+        # the pages to open, Taiwan's own: the shows' and the event's ticket pages, its OPENTIX pages, its 衛武營, 臺中歌劇院
+        # and 巴赫靈感 pages; only when none of these, the sources titled as programme or ticket pages (a foreign hall's
+        # programme page is one: 易北愛樂廳節目頁), else no page ("該筆的售票頁")
+        url = lambda u: u if isinstance(u, str) and re.match(r"^https?://", u) else None  # noqa: E731
+        item = {"wwy": venues.WWY_PAGE, "ntt": venues.NTT_PAGE}
+        pages = [s.get("tickets") for s in up] + [e.get("tickets")] + [opentix.PAGE % i for i in ot_ids(e)]
+        for u in e.get("uids") if isinstance(e.get("uids"), list) else []:
+            k = venues.of(u)
+            pages.append(item[k] % u.split(":", 1)[1] if k in item else venues.BACH if k == "bach" else None)
+        urls = [u for u in dict.fromkeys(map(url, pages)) if u][:2]
+        if not urls:
+            srcs = [x for x in e.get("sources") if isinstance(x, dict)] if isinstance(e.get("sources"), list) else []
+            urls = [u for u in dict.fromkeys(url(x.get("url")) for x in srcs if PAGE.search(str(x.get("title") or ""))) if u][:2]
+        # concerts.md: 不同城市曲目不同時，program 寫明是哪一場 — the example is this event's own two first cities, or nights
+        cities = list(dict.fromkeys(s.get("city") for s in up if s.get("city") in CITY_ORDER))
+        nights = list(dict.fromkeys("%d/%d" % (int(s["date"][5:7]), int(s["date"][8:])) for s in up))
+        each = ["%s場" % c for c in cities] if len(cities) > 1 else nights if len(nights) > 1 else []
+        out.append((e, ["曲目還空著（program 沒填）：開 %s 看台灣這%s的曲目公布了沒。有公布就照 concerts.md 的格式補上 program，"
+                        "只寫頁面上寫的曲目%s；只寫「曲目暫時保密」或還沒寫，就不動、不要猜，國外場次或巡演其他站的曲目不算。"
+                        "補上 program 後，why 或 note 裡跟著過時的半句（例如「曲目還沒公布」「要到當晚才揭曉」）一起拿掉或改成現況，"
+                        "why 其餘照留、不重寫、不改評分；沒補就不因為這一行改任何欄（同一筆的其他行照做）。"
+                        % (" 和 ".join(urls) or "該筆的售票頁", "幾場" if len(up) > 1 else "一場",
+                           "，各場曲目不同就寫明是哪一場（例如「%s」）" % "；".join("%s：…" % x for x in each[:2]) if each else "")]))
+    return out, keep
 
 
 def add_notes(changed, more):
