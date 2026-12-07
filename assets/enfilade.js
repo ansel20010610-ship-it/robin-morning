@@ -812,7 +812,10 @@ async function flyCut(from, to, me) {
     await Promise.race([Promise.all([...st.querySelectorAll("img")].map((i) => (i.decode ? i.decode().catch(() => {}) : 0))), new Promise((r) => setTimeout(r, FLY.prep))]);
     if (!still(me) || live.at !== to) return;
     anims.forEach((a) => a.play());
+    // 保險：動畫該走完了還沒走完（頁面沒在畫——量測時視窗被蓋住碰過；不然宮殿一直 busy、什麼都點不動），直接跳到最後一格交棒
+    const stuck = setTimeout(() => anims.forEach((a) => { try { a.finish(); } catch { /* cancelled */ } }), FLY.ms * 3);
     await Promise.all(anims.map((a) => a.finished.catch(() => {})));
+    clearTimeout(stuck);
     if (!still(me) || live.at !== to) return;
     // 交棒：同一格裡真的房名出來、複本拿掉、上一站拿掉（之後 settle 的 nameAt 照門檻／平面圖定房名的透明度）
     name && (name.style.visibility = ""); el?.remove(); old?.remove();
