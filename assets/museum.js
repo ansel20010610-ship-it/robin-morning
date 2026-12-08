@@ -116,6 +116,7 @@ html:has(.${GV}), html:has(.${GV}) body { background: #2a0a10; }
 .${GV}-defs { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: hidden; }
 /* 跟手的那一整面：花緞（左右各多一頁）與開間 */
 .${GV}-track { position: absolute; left: 0; top: 0; width: 100%; height: 100%; will-change: transform; }
+.${GV}-tint { fill: rgb(97, 9, 23); fill-opacity: var(--gv-tint, 0); } /* 花緞壓色：壓到房間牆的顏色（社長 12-08 23:3x 挑） */
 .${GV}-silk { position: absolute; left: calc(-100% - 36px); top: 0; width: calc(300% + 72px); height: 100%; display: block; pointer-events: none; } /* 左右各多一頁＋一個花紋週期（歸位的位移 0..−36）*/
 .${GV}-bay { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 /* 四周暗下來（畫燈照著的那一圈不暗）、畫燈的光 */
@@ -223,7 +224,7 @@ export function museumWorkView(main, { list, date, site = "" }) {
     const first = gvFrame(list[at].a); void first; // 框的雕花角（frameCorners）先登記好，下面的 defs 才帶得到
     main.innerHTML = `<div class="${GV}" tabindex="-1" aria-label="美術館${n > 1 ? "，左右滑換一件" : ""}"><h1 class="${GV}-sr">美術館</h1><p class="${GV}-sr" aria-live="polite" data-live></p>
       <div class="${GV}-defs" aria-hidden="true">${FRAME_DEFS}${frameCorners()}</div>
-      <div class="${GV}-track"><svg class="${GV}-silk" aria-hidden="true"><rect width="100%" height="100%" fill="url(#mf-damask)"/></svg></div>
+      <div class="${GV}-track"><svg class="${GV}-silk" aria-hidden="true"><rect width="100%" height="100%" fill="url(#mf-damask)"/><rect class="${GV}-tint" width="100%" height="100%"/></svg></div>
       <i class="${GV}-cornice" aria-hidden="true"></i><i class="${GV}-dado" aria-hidden="true"></i><i class="${GV}-fixdim c" aria-hidden="true"></i><i class="${GV}-fixdim d" aria-hidden="true"></i>
       <a class="sc-back ${GV}-back" data-sv-back href="#/museum" aria-label="返回">${GV_BACK}</a></div>`;
     root = main.querySelector(`:scope > .${GV}`);
