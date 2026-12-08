@@ -33,6 +33,7 @@ import { gamesHtml, wireGames, deskHtml } from "./games.js";
 import { salonRoom, wireSalon, redrawBird, roomMove, arrive } from "./salon.js";
 import { enfiladeHtml, wireEnfilade, walk as efWalk, station as efStation, mounted as efMounted, rushHome as efRushHome, homeFrom as efHomeFrom } from "./enfilade.js"; // sample 丙 (宮殿穿堂)
 import { recordsCrateView, recordsSpreadView, recordsDeckView } from "./records.js"; // 宮殿穿堂 二、2：音樂廳三個子畫面（records.js 檔尾）
+import { vorzimmerLetters } from "./palace/vorzimmer.letters.js"; // 宮殿穿堂 二、5：前廳信插 #/saved/list（vorzimmer.letters.js）
 
 const S = { cfg: null, index: null, articles: new Map() };
 const main = $("#main");
@@ -2518,20 +2519,10 @@ async function viewSaved(my) {
     syncNest(S.cfg.nest?.api).then((ok) => { if (ok && room.isConnected) { redrawBird(room); nestSeen(); liveBird(room.querySelector(".sl-bird"), { fly: false }); } });
   }
 }
-// #/saved/list (the letter rack in 收藏's room): the saved articles as numbered rows in the lookbook's manner, the column
-// and the day in spaced small type above the title, the dek under it, the picture a square at the right.
+// #/saved/list (宮殿穿堂 二、5): the letter rack on the 前廳's wall, close (palace/vorzimmer.letters.js): each saved article a clipping tucked under a gilt rod, the last saved on top
 function viewSavedList() {
-  const read = readSet(), rows = savedRows();
-  const row = ({ date, a, k }, i) => {
-    const h = a.hero, th = h?.src ? `<span class="th"><img src="${esc(h.thumb || h.src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>` : "";
-    return `<li><a class="sv${read.has(k) ? " read" : ""}" href="#/a/${date}/${a.column}" style="--i:${i}"><span class="no" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
-      <span class="t"><span class="m"><span class="k">${esc(col(a.column, date).name)}</span><span class="d">${esc(fmtDate(date, "short"))}</span>${read.has(k) ? `<span class="tick" role="img" aria-label="讀過">✓</span>` : ""}</span><b>${esc(a.title)}</b>${a.dek ? `<span class="dek">${esc(a.dek)}</span>` : ""}${a.corrected ? `<span class="corr"><b>更正</b>${esc(a.correction || `${md(a.corrected)} 有更正，見文末`)}</span>` : ""}</span>${th}</a></li>`;
-  };
-  main.innerHTML = `<div class="topbar"><div class="in"><a class="icon-btn" data-back href="#/saved" aria-label="返回">${ICON.back}</a><div class="title">收藏</div></div></div>
-    <div class="wrap sammlung">${rows.length ? `<div class="sec-head"><h2>收進來的</h2><span class="de">Gesammelt</span><span class="note">${rows.length} 篇</span></div><ol class="svl">${rows.map(row).join("")}</ol>`
-      : `<p class="empty">還空空的。讀到喜歡的，按右上角的星星收進來。<br><a href="#/random">或者先隨手翻一篇 →</a></p>`}</div>`;
-  wireBack();
-  document.title = `收進來的｜${S.cfg.title}`;
+  const read = readSet(), rows = savedRows().map(({ date, a, k }) => ({ href: `#/a/${date}/${a.column}`, col: col(a.column, date).name, date: fmtDate(date, "short"), read: read.has(k), title: a.title, dek: a.dek || "", corr: a.corrected ? a.correction || `${md(a.corrected)} 有更正，見文末` : "", thumb: a.hero?.src ? a.hero.thumb || a.hero.src : "" })); // #/saved/list: the old page's fields, as plain data for the vorzimmer rack
+  cleanup = vorzimmerLetters(main, { rows, site: S.cfg.title }); // #/saved/list: back (data-sv-back, no wireBack), the pull-back to the 前廳 and the page's title live in vorzimmer.letters.js
 }
 
 // ——— 劃線本 (Anstreichungen): every pencil line this phone holds, by article, the one marked most recently first ———
