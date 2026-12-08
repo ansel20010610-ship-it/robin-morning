@@ -16,6 +16,12 @@
 //
 // 遭遇的介面（遭遇員）：import("./meet.js") 的 openMeet(uid, { onClose })；結束時 onClose({ uid, result, fx })。
 // 回傳值若是函式（或有 close()），這頁拆掉時會呼叫它收掉遭遇畫面。
+//
+// 從首頁小鏡放大（三、10 放大員，社長 12-08「首頁觀測鏡點進去 我要絲滑放大到畫面」）：mountScope(zoom)，zoom＝lens.js 點下去時記的
+// { x, y, w, h（.bl-lens-face 在畫面上的方框）, html（那時鏡面裡畫著的 SVG）, behind() }，app.js 交進來（不走網址）。
+// 整只目鏡（.bl-sc-scope）從小鏡的位置用 transform（translate＋scale，鏡片中心對中心）長到原位，桌面（.bl-sc-back，一層）、
+// 方位盤、鏡柱、頁頂兩顆鈕用 opacity 跟上；首頁留在底下。鏡片裡先放小鏡那張鏡面（向量，放大不糊）撐著，
+// 長完先呼叫 behind() 清掉底下的首頁、換上 bl-sc-on（藏底列），這一處的景解碼好畫上去，才把它淡掉。沒有 zoom（直接開 #/bailing、減少動態）照原本分格畫＋淡入。只放大進來，關閉不縮回。
 import * as G from "./game.js";
 import { defsSvg, closeSvg, WOOD, SCOPE as TRY_SCOPE } from "./try.js";
 import { decodeUrls } from "./art.js";
@@ -51,6 +57,18 @@ const hash = (s) => { let h = 2166136261; for (const c of String(s)) { h ^= c.co
 const rect = (r) => (r && [r.x, r.y, r.w, r.h].every(Number.isFinite) ? r : null);
 
 let lastHab = null; // 這次開 app 裡最後看的那一處（只在記憶體裡）
+
+// 從首頁小鏡放大時，鏡片裡先撐著的：小鏡那張鏡面（lens.js 的 68×48 SVG，鏡片圓心 34,24、半徑 17.05）放大到鏡片 LENS 剛好對齊。
+// 向量，放大不糊；id 換前綴（首頁那一張還在底下）、會晃的 class 跟著換掉（靜止）。只收 <svg 開頭的字串。
+const PH = { cx: 34, cy: 24, r: 17.05, w: 68, h: 48 };
+function phSvg(html) {
+  const h = String(html || "").trim();
+  if (!/^<svg[\s>]/i.test(h)) return "";
+  const m = LENS / 2 / PH.r;
+  const st = `position:absolute;left:${f1(LENS / 2 - PH.cx * m)}px;top:${f1(LENS / 2 - PH.cy * m)}px;width:${f1(PH.w * m)}px;height:${f1(PH.h * m)}px`;
+  return h.replace(/bl-lens-/g, "bl-sc-z-").replace(/^<svg/i, `<svg style="${st}"`);
+}
+const ZOOM_MS = 560, ZOOM_EASE = "cubic-bezier(.2,.7,.2,1)"; // 0.56 秒、先快後慢：像鏡子往前推近、停穩
 
 // ——— 器物（行內 SVG；漸層借 try.js defsSvg 的 bl-*，自己的加 bl-sc- 前綴）———
 // 目鏡的銅框（380×380，鏡片半徑 170）：外緣滾花、刻度環、珠飾；上下兩顆藍寶、左右兩顆石榴石、四顆螺絲
@@ -247,16 +265,18 @@ ${ph > 0.015 && ph < 0.985 ? `<path d="${lit}" fill="#f4ead0"/><path d="${lit}" 
 }
 
 // ——— 版面 ———
-export function mountScope() {
+export function mountScope(zoom) {
+  const Z = zoom && !RM && [zoom.x, zoom.y, zoom.w, zoom.h].every(Number.isFinite) && zoom.w > 8 && zoom.h > 8 ? zoom : null;
+  if (zoom && !Z && typeof zoom.behind === "function") zoom.behind(); // 不放大就照原本：底下的首頁現在清掉
   const root = document.createElement("section");
   root.className = "bl-sc";
   root.setAttribute("aria-label", "百靈誌 觀測鏡");
   root.style.opacity = "0.001"; // 不是 0：開頁前幾格就先把桌面畫進這一層（看不出來），淡入那一格不用一次全畫
-  root.classList.add("is-boot");
+  root.classList.add(Z ? "is-zoom" : "is-boot");
   const sx = SCOPE.x, sy = SCOPE.y, cx = DIAL.cx, cy = DIAL.cy;
   const habPos = HABS.map((h, i) => { const a = ((i - 1) * DIAL.a * Math.PI) / 180; return [f1(cx + DIAL.r * Math.sin(a)), f1(cy - DIAL.r * Math.cos(a))]; });
   root.innerHTML = `${defsSvg()}${habDefs}
-<div class="bl-sc-desk" style="background-image:url('${WOOD}')"></div><div class="bl-sc-lamp"></div><div class="bl-sc-shade"></div>
+<div class="bl-sc-back"><div class="bl-sc-desk" style="background-image:url('${WOOD}')"></div><div class="bl-sc-lamp"></div><div class="bl-sc-shade"></div></div>
 <div class="bl-sc-stage">
   <div class="bl-sc-scope" style="left:${sx}px;top:${sy}px;width:${SCOPE.d}px;height:${SCOPE.d}px">
     <div class="bl-sc-lens" style="left:${RING}px;top:${RING}px;width:${LENS}px;height:${LENS}px">
@@ -264,6 +284,7 @@ export function mountScope() {
         + (i < HABS.length - 1 ? `<i class="bl-sc-gap" style="left:${i * STEP + LENS}px;width:${GAP}px"></i>` : "")).join("")}</div>
       <div class="bl-sc-fogw" aria-hidden="true"></div>
       <div class="bl-sc-rainw" aria-hidden="true"><div class="bl-sc-rain-a"><div class="bl-sc-rain"><img alt="" data-src="rain"><img alt="" data-src="rain"></div></div><div class="bl-sc-rain-b"><div class="bl-sc-rain"><img alt="" data-src="rain"><img alt="" data-src="rain"></div></div></div>
+      ${Z && Z.html ? `<div class="bl-sc-ph" aria-hidden="true">${phSvg(Z.html)}</div>` : ""}
       ${glassSvg}
     </div>
     ${bezelSvg()}
@@ -704,7 +725,7 @@ export function mountScope() {
   on(document, "visibilitychange", () => { if (document.visibilityState === "visible" && !meeting) refresh(); });
 
   // ——— 開頁：場景、第一份 look 都備好才淡入（最多等一下，天氣慢的話動靜晚一點才出來）———
-  document.documentElement.classList.add("bl-sc-on");
+  document.documentElement.classList.add(Z ? "bl-sc-zoom" : "bl-sc-on"); // 放大時首頁的底列先留著（被桌面蓋過去），走完才換 bl-sc-on
   document.body.append(root);
   if (!document.querySelector("link[data-bl-scope]")) {
     const link = document.createElement("link"); link.rel = "stylesheet"; link.dataset.blScope = ""; link.href = new URL("./scope.css", import.meta.url).href;
@@ -715,7 +736,28 @@ export function mountScope() {
   const capped = (p, ms) => Promise.race([p, wait(ms)]);
   const frame = () => new Promise((res) => raf(() => res()));
   setPos(0); markDial();
+  // ——— 從首頁小鏡放大（Z）：目鏡 transform 長大，桌面與其他器物 opacity 跟上；景接手後才清掉底下的首頁、蓋住底列 ———
+  let zoomed = Promise.resolve();
+  function startZoom() {
+    const sc = $(".bl-sc-scope"), back = $(".bl-sc-back"), b = sc.getBoundingClientRect(), kk = b.width / SCOPE.d; // kk＝舞台縮放
+    const s0 = ((2 * PH.r) / PH.w) * Z.w / (LENS * kk); // 小鏡鏡片直徑÷大鏡片直徑（畫面上）
+    const dx = (Z.x + (PH.cx / PH.w) * Z.w - (b.left + b.width / 2)) / kk, dy = (Z.y + (PH.cy / PH.h) * Z.h - (b.top + b.height / 2)) / kk;
+    const from = `translate(${f1(dx)}px,${f1(dy)}px) scale(${s0.toFixed(4)})`;
+    const fades = [$(".bl-sc-postw"), $(".bl-sc-dial"), $(".bl-sc-top")];
+    sc.style.transform = from; back.style.opacity = "0"; fades.forEach((el) => { el.style.opacity = "0"; });
+    root.style.opacity = "1";
+    const grow = play(sc, [{ transform: from }, { transform: "none" }], { duration: ZOOM_MS, easing: ZOOM_EASE });
+    play(back, [{ opacity: 0 }, { opacity: 1 }], { duration: Math.round(ZOOM_MS * 0.8), easing: "cubic-bezier(.3,.5,.4,1)" });
+    fades.forEach((el) => play(el, [{ opacity: 0 }, { opacity: 1 }], { duration: Math.round(ZOOM_MS * 0.6), delay: Math.round(ZOOM_MS * 0.4), easing: "ease-out" }));
+    return grow;
+  }
   (async () => {
+    if (Z) {
+      await cssReady();
+      if (dead) return;
+      fit();
+      zoomed = startZoom();
+    }
     const [sm, tm] = await Promise.all([json("scene/manifest.json"), json("trace/manifest.json"), cssReady()]);
     if (dead) return;
     SM = sm && typeof sm === "object" ? sm : {}; TM = tm && typeof tm === "object" ? tm : {};
@@ -732,6 +774,31 @@ export function mountScope() {
     if (!touched) HABS.forEach((h, i) => { if (i !== cur) panes[h].classList.add("is-later"); });
     await capped(decodeUrls(srcs), 4000);
     if (dead) return;
+    if (Z) {
+      // 放大走完：清底下的首頁 → 換 bl-sc-on → 景解碼好就給圖，隔兩格（畫上去了）才把撐著的小鏡面淡掉，再一處一處亮另兩處。
+      // 每件重的事各佔一格（WebKit 量過：長完那一格同時清首頁＋換 html class＋給圖，停 105 ms；首頁還在時給圖那格 74～93 ms）
+      await zoomed;
+      if (dead) return;
+      try { if (typeof Z.behind === "function") Z.behind(); } catch { /* ignore */ }
+      await frame();
+      if (dead) return;
+      document.documentElement.classList.add("bl-sc-on");
+      document.documentElement.classList.remove("bl-sc-zoom");
+      await frame(); await frame();
+      if (dead) return;
+      showImgs();
+      await frame(); await frame();
+      if (dead) return;
+      shown = true;
+      if (!r) first.then((r2) => { if (dead || !r2 || touched || moving || pos !== cur) return; const w2 = (r2.stirs || []).find((s) => s.status === "wait"); if (w2) goTo(HABS.indexOf(habOf(w2))); });
+      later(tick, 30000);
+      const ph = $(".bl-sc-ph");
+      if (ph) await play(ph, [{ opacity: 1 }, { opacity: 0 }], { duration: 360, easing: "ease-out" });
+      if (dead) return;
+      if (ph) ph.remove();
+      revealLater();
+      return;
+    }
     // 分格畫：桌面（上面已經在畫）→ 鏡框、方位盤 → 鏡片裡那一處的景 → 才開始淡入；每一步隔一整格
     await frame(); await frame();
     if (dead) return;
@@ -756,6 +823,6 @@ export function mountScope() {
     anims.forEach((a) => { try { a.cancel(); } catch { /* ignore */ } }); anims.clear();
     offs.forEach((off) => off()); offs.length = 0;
     root.remove();
-    document.documentElement.classList.remove("bl-sc-on");
+    document.documentElement.classList.remove("bl-sc-on", "bl-sc-zoom");
   };
 }

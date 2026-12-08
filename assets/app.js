@@ -3183,6 +3183,7 @@ let stopReveal = () => {};
 let lastTapped = null, shownArticle = null; // the card picture just tapped, and the article on screen (for the picture morph)
 let plateLater = false; // the opening picture is morphing in from its card: transition() plates it, not viewArticle
 let routeSeq = 0; // bumped on every route; an older route still loading must not draw over a newer one
+let lensZ = null; // 百靈誌：首頁小觀測鏡剛被點（lens.js 記在 window.__blLensZoom，0.8 秒內）→ #/bailing 從那只小鏡放大（scope.js），不疊換頁動畫、首頁留到放大完
 // Coming back out of an article lands where the reader was on the page they tapped it from; a tap on the bottom bar
 // starts that page from the top. `places` holds the scroll position of each list page last left.
 const places = new Map();
@@ -3267,6 +3268,9 @@ async function route(ev) {
   const rm = roomMove(h, { from: cameFrom, left, ev: Boolean(ev) });
   if (rm && !rm.keep) morph = null;
   if (efStation(h) && (efMounted() || efStation(h) === "vorzimmer.axis")) morph = null; // 宮殿穿堂: the palace moves its own camera
+  const lz = window.__blLensZoom; window.__blLensZoom = null;
+  lensZ = ev && lz && /^#\/bailing\/?$/.test(h) && performance.now() - lz.t < 800 ? lz : null;
+  if (lensZ) morph = null;
   lastTapped = null;
   plateLater = Boolean(art && morph?.to);
   const draw = async () => {
@@ -3277,7 +3281,7 @@ async function route(ev) {
       console.warn("view failed", h, e);
       if (my === routeSeq) { main.innerHTML = `<div class="wrap">${errorCard({ text: "這一頁印壞了，請再試一次；還是不行的話，先回到今日。", offline: false })}</div>`; main.querySelector("[data-retry]").onclick = () => route(); }
     }
-    if (my === routeSeq) window.scrollTo(0, place ?? landTop ?? 0);
+    if (my === routeSeq && !lensZ) window.scrollTo(0, place ?? landTop ?? 0);
     landTop = null;
   };
   if (rm?.run) await rm.run(draw); else if (morph) await transition(draw, morph); else await draw();
@@ -3325,7 +3329,7 @@ async function drawRoute(h, art, my) {
   else if (h.startsWith("#/settings")) viewSettings();
   else if ((m = h.match(/^#\/concert\/([\w-]+)/))) await viewConcert(m[1], my);
   else if (h.startsWith("#/concerts")) await viewConcerts(my);
-  else if (/^#\/bailing\/?$/.test(h) || h.startsWith("#/bailing/scope")) { const mod = await import("./bailing/scope.js"); if (my === routeSeq) { main.innerHTML = ""; cleanup = mod.mountScope(); document.title = `百靈誌｜${S.cfg.title}`; } } // 百靈誌觀測鏡（三、10：首頁小觀測鏡點進來；全螢幕，掛在 body 上；遭遇在這頁裡開）
+  else if (/^#\/bailing\/?$/.test(h) || h.startsWith("#/bailing/scope")) { const mod = await import("./bailing/scope.js"); if (my === routeSeq) { const z = lensZ; if (!z) main.innerHTML = ""; cleanup = mod.mountScope(z && { ...z, behind: () => { if (my === routeSeq) { main.innerHTML = ""; window.scrollTo(0, 0); } } }); document.title = `百靈誌｜${S.cfg.title}`; } } // 百靈誌觀測鏡（三、10：首頁小觀測鏡點進來；全螢幕，掛在 body 上；遭遇在這頁裡開）
   else if (h.startsWith("#/bailing/try")) { const mod = await import("./bailing/try.js"); if (my === routeSeq) { main.innerHTML = ""; cleanup = mod.mountTry(); document.title = `百靈誌｜${S.cfg.title}`; } } // 百靈誌樣張：30 秒遭遇頁（全螢幕，掛在 body 上；#main 有 translate，fixed 會跟著它走）
   else if (h.startsWith("#/bailing/book")) { const mod = await import("./bailing/book.js"); if (my === routeSeq) { main.innerHTML = ""; cleanup = mod.mountBook(h.split("/")[3]); document.title = `百靈誌｜${S.cfg.title}`; } } // 百靈誌三隻圖鑑頁（全螢幕，掛在 body 上；#/bailing/book/<id> 直接開那一隻）
   else viewFront();

@@ -28,6 +28,8 @@
 //                    沒有就 1.5 秒後）動態 import("./game.js")，await ready() 再 await look()（照規矩把這個時辰的動靜抽好存檔、
 //                    寫好 glance），然後照新的紀錄重畫鏡位裡面。紀錄還有效就只讀它、不叫 game.js。同一個時辰（照時鐘）在同一次
 //                    開 app 裡最多叫一次；沒網路、例外就安靜維持原樣。在 .bl-lens-row 記 data-look="ok"／"fail"／"skip"（探針看它，畫面不用）。
+//                    點下去（放大員 12-08）：把鏡面此刻在畫面上的方框與鏡面裡的 SVG 記在 window.__blLensZoom（t＝performance.now()），
+//                    app.js 換頁到 #/bailing 時取走，交給 scope.js 從這裡放大（不走網址參數）。減少動態時不記（直接開）。
 import { sunRiseSet } from "./astro.js";
 
 const KEY = "rm.bailing.glance";
@@ -227,6 +229,15 @@ export function wireLens(root = document) {
     try { localStorage.setItem(CACHE, svg); } catch {} // 私密模式、滿了：下次照樣先空鏡位
   };
   const vis = () => { if (document.visibilityState === "visible") redraw(); };
+  const link = face.closest(".bl-lens-a");
+  const onTap = (e) => {
+    if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const r = face.getBoundingClientRect();
+    if (!(r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight)) return;
+    window.__blLensZoom = { x: r.left, y: r.top, w: r.width, h: r.height, html: face.innerHTML, t: performance.now() };
+  };
+  if (link) link.addEventListener("click", onTap);
   redraw();
   const timer = setInterval(redraw, 30000);
   window.addEventListener("bl:clock", redraw);
@@ -261,6 +272,7 @@ export function wireLens(root = document) {
   function off() {
     if (idle) { if (ric) cancelIdleCallback(idle); else clearTimeout(idle); idle = 0; }
     clearInterval(timer);
+    if (link) link.removeEventListener("click", onTap);
     window.removeEventListener("bl:clock", redraw);
     document.removeEventListener("visibilitychange", vis);
     if (io) io.disconnect();

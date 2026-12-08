@@ -16,6 +16,15 @@ html.bl-sc-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播
 .bl-sc .bl-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .bl-sc-probe { position: absolute; left: 0; bottom: 0; width: 1px; height: var(--bl-sb, env(safe-area-inset-bottom, 0px)); visibility: hidden; pointer-events: none; }
 
+/* 從首頁小鏡放大（scope.js startZoom）：首頁留在底下，桌面（.bl-sc-back 一層）淡入、整只目鏡從小鏡長大；
+   這兩層開著這頁就一直是合成層（放大完不換層重畫整頁）。播放列放大時就浮在上面，底列被桌面蓋過去，走完才換 bl-sc-on。 */
+.bl-sc-back { position: absolute; inset: 0; }
+.bl-sc.is-zoom { background: transparent; }
+.bl-sc.is-zoom .bl-sc-back { background: #1c1108; will-change: opacity; }
+.bl-sc.is-zoom .bl-sc-scope { will-change: transform; }
+.bl-sc-ph { position: absolute; inset: 0; z-index: 2; pointer-events: none; will-change: opacity; } /* 自己一層：景給圖那格不連它一起重畫 */
+html.bl-sc-zoom .dock { z-index: 32; }
+
 /* 書桌、燈；夜裡書桌暗一點（時辰畫在畫面裡，不寫字） */
 .bl-sc-desk { position: absolute; inset: 0; background-size: cover; background-position: 50% 0; }
 .bl-sc-lamp { position: absolute; inset: 0; pointer-events: none;
