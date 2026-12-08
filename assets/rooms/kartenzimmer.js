@@ -78,7 +78,7 @@ export function mapsHtml(which, list) {
   return `<section class="${K}-tp" aria-label="地圖掛毯"><i class="${K}-dark" aria-hidden="true"></i>
     <div class="${K}-track">${SHEETS.map((w) => sheetHtml(w, list)).join("")}</div>
     <i class="${K}-warm" aria-hidden="true"></i>
-    <nav class="${K}-dots">${SHEETS.map((w, i) => `<button type="button" data-sv-turn="${i ? 1 : -1}" class="${i === at ? "on" : ""}" aria-label="${NAME[w]}"></button>`).join("")}</nav>
+    <nav class="${K}-dots">${SHEETS.map((w, i) => `<button type="button" data-sv-turn="${i ? 1 : -1}" class="${i === at ? `${K}-on` : ""}" aria-label="${NAME[w]}"></button>`).join("")}</nav>
     <a class="sc-back" data-sv-back href="#/world" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></section>`;
 }
 
@@ -88,21 +88,21 @@ export function wireMaps(root, which, list) {
   let at = Number.isInteger(kept) && SHEETS[kept] ? kept : Math.max(0, SHEETS.indexOf(which)), tag = null;
   const place = (x, ms = 0) => { track.style.transition = ms ? `transform ${ms}ms cubic-bezier(.2,.7,.2,1)` : "none"; track.style.transform = `translateX(${f(-x * 100)}%)`; };
   place(at);
-  const close = () => { tag?.remove(); tag = null; root.querySelectorAll(`.${K}-knot.on`).forEach((k) => k.classList.remove("on")); };
+  const close = () => { tag?.remove(); tag = null; root.querySelectorAll(`.${K}-knot.${K}-on`).forEach((k) => k.classList.remove(`${K}-on`)); };
   const open = (k) => {
     close();
     const e = list[Number(k.dataset.i)]; if (!e) return;
-    k.classList.add("on");
+    k.classList.add(`${K}-on`);
     const t = document.createElement("a");
     t.className = `${K}-tag`; t.href = `#/a/${e.date}/geography`;
     t.style.left = k.style.left; t.style.top = k.style.top;
-    if (parseFloat(k.style.top) < 22) t.classList.add("below");
+    if (parseFloat(k.style.top) < 22) t.classList.add(`${K}-below`);
     t.innerHTML = `<b>${esc(e.spot.name || e.title)}</b><i>${md(e.date)}讀過　開這一篇 ›</i>`;
     k.parentElement.append(t); tag = t;
   };
   const onTap = (ev) => {
     const k = ev.target.closest(`.${K}-knot`);
-    if (k) { ev.preventDefault(); if (k.classList.contains("on")) close(); else open(k); return; }
+    if (k) { ev.preventDefault(); if (k.classList.contains(`${K}-on`)) close(); else open(k); return; }
     if (!ev.target.closest(`.${K}-tag`)) close();
   };
   root.addEventListener("click", onTap);
@@ -116,7 +116,7 @@ export function wireMaps(root, which, list) {
         place(i, ms);
         return new Promise((res) => setTimeout(() => {
           at = i; track.style.transition = "none";
-          dots.forEach((d, k) => d.classList.toggle("on", k === at));
+          dots.forEach((d, k) => d.classList.toggle(`${K}-on`, k === at));
           if (dir) try { history.replaceState({ ...(history.state || {}), kartenzimmerSheet: at }, ""); } catch {} // 網址不換（換幅是在同一頁裡翻看）
           res();
         }, ms));
@@ -143,10 +143,10 @@ if (typeof document !== "undefined" && !document.querySelector(`style[data-room=
   background: radial-gradient(circle at 35% 30%, #fff6cf 0 18%, #f1c75a 30%, #a7721b 75%, #5b3a0a 100%); box-shadow: 0 1px 2px rgba(0,0,0,.6), 0 0 0 1.5px rgba(60,30,0,.35); }
 .${K}-tp .${K}-knot { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .${K}-tp .${K}-knot::before { content: ""; position: absolute; inset: -11px; border-radius: 50%; }
-.${K}-knot.on { transform: translate(-50%, -50%) scale(1.3); box-shadow: 0 0 0 3px rgba(255,230,150,.55), 0 1px 3px rgba(0,0,0,.6); }
+.${K}-knot.${K}-on { transform: translate(-50%, -50%) scale(1.3); box-shadow: 0 0 0 3px rgba(255,230,150,.55), 0 1px 3px rgba(0,0,0,.6); }
 .${K}-tag { position: absolute; z-index: 4; transform: translate(-50%, calc(-100% - 14px)); background: #f4e7c6; border: 1px solid #a97c2c; border-radius: 3px; padding: 6px 10px 7px;
   white-space: nowrap; box-shadow: 0 3px 8px rgba(0,0,0,.35); text-align: center; color: #2b2119; text-decoration: none; }
-.${K}-tag.below { transform: translate(-50%, 14px); }
+.${K}-tag.${K}-below { transform: translate(-50%, 14px); }
 .${K}-tag b { display: block; font: 600 15px/1.2 var(--serif, "Noto Serif TC", serif); letter-spacing: .08em; }
 .${K}-tag i { display: block; font-style: normal; font-size: 11px; color: #6b5636; margin-top: 3px; }
 .${K}-foot { margin: 12px 0 0; text-align: center; color: #3a2814; color: color-mix(in srgb, #ecd9a4 calc(var(--sv-dark, 0) * 100%), #3a2814); }
@@ -154,7 +154,7 @@ if (typeof document !== "undefined" && !document.querySelector(`style[data-room=
 .${K}-foot span { display: block; font-size: 12px; margin-top: 7px; opacity: .85; letter-spacing: .06em; }
 .${K}-dots { position: absolute; left: 0; right: 0; top: 26px; display: flex; justify-content: center; gap: 10px; z-index: 5; }
 .${K}-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: rgba(60,40,15,.35); background: color-mix(in srgb, rgba(236,217,164,.35) calc(var(--sv-dark, 0) * 100%), rgba(60,40,15,.35)); }
-.${K}-dots button.on { background: #6d4f1c; background: color-mix(in srgb, #ecd9a4 calc(var(--sv-dark, 0) * 100%), #6d4f1c); }
+.${K}-dots button.${K}-on { background: #6d4f1c; background: color-mix(in srgb, #ecd9a4 calc(var(--sv-dark, 0) * 100%), #6d4f1c); }
 .${K}-dark { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(75% 55% at 50% 40%, rgba(20,10,4,0) 40%, rgba(20,10,4,.78)); opacity: var(--sv-dark, 0); }
 .${K}-warm { position: absolute; inset: 0; z-index: 6; pointer-events: none; background: radial-gradient(70% 50% at 50% 38%, rgba(255,190,100,.20), rgba(255,170,80,.05) 70%); opacity: var(--sv-warm, 0); }
 .${K}-tp .sc-back { z-index: 7; color: #f0dca6; }
