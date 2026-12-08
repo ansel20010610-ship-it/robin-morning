@@ -610,11 +610,15 @@ function pushLine(r, item) {
   l.ep = r.ep;
   return l;
 }
-// 點下去／拉回時：那一樣東西有路上的關鍵格、PUSHK_WAIT 內備得好就用那一條；不然只有站圖那副（等 wait）；GPU 不能用就 null
-async function pushRigFor(at, item, mix, wait) {
+// 點下去／拉回時：那一樣東西有路上的關鍵格、kwait（預設 PUSHK_WAIT）內備得好就用那一條；不然只有站圖那副（等 wait）；GPU 不能用就 null。
+// 拉回給 kwait＝SUBV.wait（二、2 整合）：離開宮殿 0.9 秒後 leftPalace 放掉 GPU 上的圖，回來時關鍵格那副（站圖＋5 張＋深度）從頭做，
+// 實測 192～314 ms（正午 218～257），常超過 200 ms → 正午拉回 4/4 只用站圖而拉絲。拉回時子畫面的 leave 層還蓋著，本來就肯等 GPU
+// SUBV.wait；給 kwait 時兩段合起來不超過 wait（關鍵格等滿了沒好，站圖那副只等剩下的，再不行就放大站圖那一格）。點下去照舊 200 ms（ready() 已備好）。
+async function pushRigFor(at, item, mix, wait, kwait) {
   if (glStale() || !glNow()) return null;
-  if (hasPushKeys(at)) { const l = pushLine(await Promise.race([glRig("pushk", at, at, mix), nap(PUSHK_WAIT)]), item); if (l) return l; }
-  return Promise.race([glRig("push", at, at, mix), nap(wait)]);
+  const t0 = performance.now();
+  if (hasPushKeys(at)) { const l = pushLine(await Promise.race([glRig("pushk", at, at, mix), nap(kwait ?? PUSHK_WAIT)]), item); if (l) return l; }
+  return Promise.race([glRig("push", at, at, mix), nap(kwait == null ? wait : Math.max(0, wait - (performance.now() - t0)))]);
 }
 // how much each picture is believed at a pose: the two on either side of it along the move (each wholly itself at its own
 // pose), and on a step the next threshold's wide look a little, to fill what neither sees (walkgl.js: a picture only counts
@@ -1552,7 +1556,7 @@ function subArrive(root) {
     const S = P.ST[at], it = (S.items || []).find((a) => a.id === sb.item && a.quad), mix = live.mix || nowMix();
     if (!it) { await fadeLeave(ls, SUBV.quick); return; }
     const plan = pushPlan(at, it);
-    const r = await pushRigFor(at, it.id, mix, SUBV.wait);
+    const r = await pushRigFor(at, it.id, mix, SUBV.wait, SUBV.wait); // 拉回：關鍵格那副多半要從頭做，等得比點下去久（pushRigFor 註解）
     if (!here()) return;
     const g = r && r.ep === glEpoch() ? glNow() : null;
     if (g && glAlive(g)) { // 照深度倒著走
