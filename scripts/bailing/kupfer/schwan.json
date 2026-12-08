@@ -1,0 +1,749 @@
+{
+ "id": "schwan",
+ "note": "天鵝湖月鵝（甲 銅版線刻淡彩，三、7 鱗二＋禽）。側立在地上、頭朝左，頸彎成長長的 S，翅收攏。從 nacht2 起手；spine 是畫面 [X, Y, 離地高 z]，z 照同一深度平面算（地面在畫面 Y=700 那一帶；頸往頭那頭漸遠，免得主幹截面框在直下的頸上翻面），所以投影落在腳下。喙、翅、尾羽見 beak／wing／feather；眼前黑紋用 zones。傳說：只畫一般畫風的本體，不加金、不加流蘇（流金畫風另由 regal 開關）。",
+ "outputs": [
+  "layers",
+  "pages"
+ ],
+ "view": {
+  "elev": 16,
+  "light": [
+   -0.26,
+   0.24,
+   0.93
+  ],
+  "fit": [
+   90,
+   60,
+   1110,
+   840
+  ]
+ },
+ "spine": [
+  [
+   214,
+   232,
+   452.5
+  ],
+  [
+   244,
+   214,
+   471.2
+  ],
+  [
+   278,
+   205,
+   480.5
+  ],
+  [
+   310,
+   212,
+   473.8
+  ],
+  [
+   338,
+   232,
+   455.3
+  ],
+  [
+   360,
+   262,
+   427.6
+  ],
+  [
+   366,
+   298,
+   393.5
+  ],
+  [
+   356,
+   336,
+   358.0
+  ],
+  [
+   334,
+   372,
+   324.6
+  ],
+  [
+   310,
+   404,
+   295.3
+  ],
+  [
+   296,
+   440,
+   261.9
+  ],
+  [
+   300,
+   476,
+   227.9
+  ],
+  [
+   322,
+   506,
+   199.5
+  ],
+  [
+   368,
+   530,
+   176.3
+  ],
+  [
+   440,
+   540,
+   166.4
+  ],
+  [
+   540,
+   548,
+   158.1
+  ],
+  [
+   640,
+   550,
+   156.0
+  ],
+  [
+   740,
+   540,
+   166.4
+  ],
+  [
+   840,
+   512,
+   195.6
+  ],
+  [
+   912,
+   482,
+   226.8
+  ],
+  [
+   962,
+   456,
+   253.8
+  ]
+ ],
+ "radius": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0.006,
+   19,
+   22
+  ],
+  [
+   0.025,
+   28,
+   32
+  ],
+  [
+   0.055,
+   30,
+   34
+  ],
+  [
+   0.085,
+   26,
+   27
+  ],
+  [
+   0.12,
+   22,
+   23
+  ],
+  [
+   0.22,
+   22,
+   23
+  ],
+  [
+   0.3,
+   24,
+   26
+  ],
+  [
+   0.35,
+   28,
+   31
+  ],
+  [
+   0.39,
+   40,
+   44
+  ],
+  [
+   0.43,
+   58,
+   64
+  ],
+  [
+   0.48,
+   80,
+   86
+  ],
+  [
+   0.55,
+   98,
+   100
+  ],
+  [
+   0.63,
+   106,
+   106
+  ],
+  [
+   0.72,
+   104,
+   102
+  ],
+  [
+   0.8,
+   90,
+   86
+  ],
+  [
+   0.88,
+   66,
+   58
+  ],
+  [
+   0.95,
+   34,
+   28
+  ],
+  [
+   1,
+   0,
+   0
+  ]
+ ],
+ "belly": 0.84,
+ "seams": {
+  "neck": 0.32,
+  "tail": 0.9,
+  "under": 30,
+  "over": 16
+ },
+ "limbs": [
+  {
+   "name": "legFar",
+   "side": "far",
+   "at": 0.71,
+   "root": [
+    0.3,
+    -0.5
+   ],
+   "joints": [
+    [
+     -6,
+     4,
+     -30
+    ],
+    [
+     8,
+     2,
+     -34
+    ],
+    [
+     4,
+     0,
+     -10,
+     8
+    ]
+   ],
+   "prof": [
+    [
+     0,
+     18,
+     18
+    ],
+    [
+     0.35,
+     11,
+     11
+    ],
+    [
+     0.6,
+     8.5,
+     8.5
+    ],
+    [
+     0.92,
+     8,
+     8
+    ],
+    [
+     1,
+     6.5,
+     6.5
+    ]
+   ],
+   "toes": {
+    "beta": [
+     -40,
+     -8,
+     24,
+     175
+    ],
+    "len": [
+     62,
+     74,
+     62,
+     16
+    ],
+    "r": 5.6
+   }
+  },
+  {
+   "name": "legNear",
+   "side": "near",
+   "at": 0.67,
+   "root": [
+    0.3,
+    -0.5
+   ],
+   "joints": [
+    [
+     -6,
+     4,
+     -30
+    ],
+    [
+     14,
+     2,
+     -34
+    ],
+    [
+     4,
+     0,
+     -10,
+     8
+    ]
+   ],
+   "prof": [
+    [
+     0,
+     18,
+     18
+    ],
+    [
+     0.35,
+     11,
+     11
+    ],
+    [
+     0.6,
+     8.5,
+     8.5
+    ],
+    [
+     0.92,
+     8,
+     8
+    ],
+    [
+     1,
+     6.5,
+     6.5
+    ]
+   ],
+   "toes": {
+    "beta": [
+     -40,
+     -8,
+     24,
+     175
+    ],
+    "len": [
+     62,
+     74,
+     62,
+     16
+    ],
+    "r": 5.6
+   }
+  }
+ ],
+ "eye": {
+  "s": 0.038,
+  "theta": 1.22,
+  "r": 9.5,
+  "protrude": 0.25,
+  "up": 0.05,
+  "dome": 1.1,
+  "pupil": "round",
+  "far": "hide"
+ },
+ "wet": {
+  "*": 0.15,
+  "toe": 0.4,
+  "legNear": 0.4,
+  "legFar": 0.4
+ },
+ "stipple": {
+  "*": 0.35
+ },
+ "zones": [
+  {
+   "fill": "belly",
+   "alpha": "bellyA",
+   "th": [
+    1.7,
+    3.1416
+   ],
+   "s": [
+    0.4,
+    0.95
+   ],
+   "soft": 14
+  },
+  {
+   "fill": "lore",
+   "th": [
+    1.0,
+    1.44
+   ],
+   "s": [
+    0.0,
+    0.046
+   ],
+   "soft": 1.2
+  },
+  {
+   "fill": "leg",
+   "th": [
+    0,
+    3.1416
+   ],
+   "units": [
+    "legNear",
+    "legFar"
+   ],
+   "soft": 2
+  }
+ ],
+ "layers": [
+  "shadow",
+  "tail",
+  "body",
+  "wing",
+  "head",
+  "eyes",
+  "lids"
+ ],
+ "tone": {
+  "skin": 1.0,
+  "stripe": 0.9,
+  "amb": 0.55,
+  "spec": 16,
+  "hl0": 0.42,
+  "hl1": 0.78
+ },
+ "parts": [
+  {
+   "use": "beak",
+   "at": 0.01,
+   "len": 96,
+   "width": 17,
+   "depth": 21,
+   "gape": 0,
+   "pitch": 14,
+   "drop": 0.12,
+   "hook": 0.07,
+   "lower": 0.12,
+   "pale": "beakPale",
+   "tip": {
+    "fill": "paleGold",
+    "s": 0.6
+   }
+  },
+  {
+   "use": "feather",
+   "what": "tail",
+   "at": 0.93,
+   "up": 0.2,
+   "n": 7,
+   "len": 95,
+   "w": 13,
+   "droop": -8,
+   "spread": 10,
+   "roll": 24,
+   "round": 0.25,
+   "fill": "tailF",
+   "alpha": "tailFA",
+   "barbs": {
+    "step": 3.6
+   },
+   "coverts": {
+    "n": 3,
+    "len": 55,
+    "w": 15,
+    "fill": "covert"
+   },
+   "under": {
+    "n": 3,
+    "len": 60,
+    "w": 22,
+    "fill": "belly",
+    "alpha": "bellyA",
+    "shape": "lens"
+   }
+  },
+  {
+   "use": "wing",
+   "at": 0.49,
+   "th": -0.66,
+   "len": 520,
+   "depth": 165,
+   "droop": -12,
+   "tilt": 14,
+   "wrap": 0.45,
+   "primaries": {
+    "n": 6,
+    "w": 13,
+    "barbs": {
+     "step": 4
+    }
+   },
+   "secondaries": {
+    "n": 6,
+    "w": 19,
+    "barbs": {
+     "step": 4
+    }
+   },
+   "tertials": {
+    "n": 4,
+    "w": 36,
+    "barbs": {
+     "step": 4.2
+    },
+    "fringe": {
+     "w": 3,
+     "fill": "fringe"
+    }
+   },
+   "greater": {
+    "n": 8,
+    "w": 24,
+    "barbs": {
+     "step": 3.8
+    },
+    "fringe": {
+     "w": 2.2,
+     "fill": "fringe"
+    }
+   },
+   "median": {
+    "n": 6,
+    "w": 20,
+    "barbs": {
+     "step": 3.6
+    }
+   },
+   "lesser": {
+    "n": 5,
+    "w": 16,
+    "barbs": {
+     "step": 3.4
+    }
+   },
+   "alula": {
+    "n": 2,
+    "w": 7,
+    "barbs": {
+     "step": 3.4
+    }
+   },
+   "scapulars": {
+    "n": 5,
+    "w": 30,
+    "barbs": {
+     "step": 3.8
+    }
+   }
+  }
+ ],
+ "palette": {
+  "ground": "#fcfbf7",
+  "body": "#fbfaf6",
+  "bodyA": 0.9,
+  "shade": "#6f7f9c",
+  "glazeA": [
+   0.15,
+   0.18,
+   0.21
+  ],
+  "edge": "#2d2f36",
+  "sky": "#c6d1de",
+  "sheen": "#ffffff",
+  "eyeball": "#120f0e",
+  "iris": [
+   "#2c2622",
+   "#16110e",
+   "#070505"
+  ],
+  "leg": "#2b2a2c",
+  "toe": "#2b2a2c",
+  "lore": "#1a1716",
+  "belly": "#eef0f3",
+  "bellyA": 0.9,
+  "flank": "#f1efe9",
+  "flankA": 0.9,
+  "vane": "#f1f2f3",
+  "vaneA": 0.92,
+  "flight": "#e9ecf0",
+  "tertial": "#f4f4f2",
+  "covert": "#f3f2ee",
+  "fringe": "#ffffff",
+  "fringeA": 0.9,
+  "beak": "#d8b56a",
+  "beakA": 0.92,
+  "beakPale": "#e6cc8e",
+  "paleGold": "#efdca2",
+  "tailF": "#eceef0",
+  "tailFA": 0.92,
+  "claw": "#1c1b1d"
+ },
+ "shinies": {
+  "moon": {
+   "body": "#e4ebf4",
+   "bodyA": 0.9,
+   "shade": "#5d7194",
+   "edge": "#56637c",
+   "sky": "#f3f7fc",
+   "sheen": "#ffffff",
+   "eyeball": "#202634",
+   "iris": [
+    "#4a5670",
+    "#262d3d",
+    "#10131a"
+   ],
+   "leg": "#59647a",
+   "toe": "#59647a",
+   "lore": "#2a3346",
+   "belly": "#f2f6fb",
+   "flank": "#e8eef6",
+   "vane": "#dbe4ef",
+   "flight": "#cdd8e7",
+   "tertial": "#e3eaf3",
+   "covert": "#e6edf5",
+   "fringe": "#ffffff",
+   "beak": "#e4d6a4",
+   "beakPale": "#eee4c0",
+   "paleGold": "#f6eed2",
+   "tailF": "#d8e2ee",
+   "claw": "#3a4254"
+  },
+  "gold": {
+   "body": "url(#goldBody)",
+   "bodyA": 1,
+   "shade": "#5a2a06",
+   "edge": "#4a2205",
+   "sky": "#fff0b8",
+   "sheen": "#fffbea",
+   "eyeball": "#1c1206",
+   "iris": [
+    "#3a250a",
+    "#1f1405",
+    "#0c0803"
+   ],
+   "leg": "#4a2a08",
+   "toe": "#4a2a08",
+   "lore": "#3a1c04",
+   "belly": "url(#goldBody)",
+   "bellyA": 0.85,
+   "flank": "url(#goldBody)",
+   "vane": "url(#goldBody)",
+   "flight": "#b8801e",
+   "tertial": "url(#goldBody)",
+   "covert": "url(#goldBody)",
+   "fringe": "#fff0b8",
+   "beak": "#7a4a0c",
+   "beakPale": "#a0681a",
+   "paleGold": "#e0a942",
+   "tailF": "url(#goldBody)",
+   "claw": "#3a2406",
+   "leaf": true,
+   "hammer": true,
+   "glazeA": [
+    0.26,
+    0.3,
+    0.34
+   ]
+  },
+  "blue": {
+   "body": "#f6f9fb",
+   "bodyA": 0.9,
+   "shade": "#7f9cc8",
+   "edge": "#2d4f8f",
+   "sky": "#ffffff",
+   "sheen": "#ffffff",
+   "eyeball": "#14203a",
+   "iris": [
+    "#2b4a8a",
+    "#16306a",
+    "#0a1838"
+   ],
+   "leg": "#1d3f86",
+   "toe": "#1d3f86",
+   "lore": "#16306a",
+   "belly": "#fbfcfd",
+   "flank": "#eef3f9",
+   "vane": "#cfdcef",
+   "flight": "#3a66b4",
+   "tertial": "#9ab4dc",
+   "covert": "#c3d4ec",
+   "fringe": "#ffffff",
+   "beak": "#2a5aae",
+   "beakPale": "#6f92c8",
+   "paleGold": "#c9d6ee",
+   "tailF": "#5a82c4",
+   "claw": "#0f2050"
+  }
+ },
+ "goldBody": [
+  [
+   "0",
+   "#7a4a06"
+  ],
+  [
+   ".12",
+   "#b07a12"
+  ],
+  [
+   ".28",
+   "#e0a92a"
+  ],
+  [
+   ".42",
+   "#f7d45e"
+  ],
+  [
+   ".5",
+   "#fff0b0"
+  ],
+  [
+   ".58",
+   "#f0c040"
+  ],
+  [
+   ".72",
+   "#b8800e"
+  ],
+  [
+   ".86",
+   "#e2ae2e"
+  ],
+  [
+   "1",
+   "#8a560a"
+  ]
+ ]
+}
