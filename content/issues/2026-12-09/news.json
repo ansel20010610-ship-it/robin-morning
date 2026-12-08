@@ -1,0 +1,201 @@
+{
+  "column": "news",
+  "date": "2026-12-09",
+  "title": "德國極右派 AfD 首度執掌一個邦",
+  "dek": "黎巴嫩真主黨今天罷工，卡達指控伊朗攻擊天然氣船，台灣 11 月物價連七個月超過警戒線。",
+  "brief": "德國東部薩克森-安哈特邦，極右派 AfD 的西格蒙德當選邦總理，二戰後第一次。黎巴嫩真主黨號召今天全國罷工。卡達說自家天然氣船被擊中，指控伊朗。",
+  "topic_key": "news:2026-12-09",
+  "form": "list",
+  "voice": "wire",
+  "updated_at": "2026-12-09T05:22:54+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "body": [
+    {
+      "type": "p",
+      "text": "德國東部的薩克森-安哈特邦昨天（12 月 8 日）選出新邦總理，是極右派政黨 **AfD** 的西格蒙德。法國 24 電視台說，這是二戰後極右派第一次在德國掌握邦政權。"
+    },
+    {
+      "type": "news",
+      "title": "世界",
+      "items": [
+        {
+          "headline": "AfD 的西格蒙德當選邦總理",
+          "summary": "**西格蒙德**代表反移民的極右政黨「德國另類選擇黨」（AfD），第二輪拿到 44 票，比過關門檻多 2 票，比 AfD 自己的席次多 5 票，有五位其他政黨議員投給他。二戰後主流政黨一向拒絕與極右派合作，總理梅爾茨說這是「對我國的深刻轉折點」。接下來看他推動遣返被拒絕的庇護申請者、成立協助警察的「公民巡邏」；議會外有示威，部分人與警方推擠。",
+          "source": "半島電視台、法國 24 電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/8/far-right-afds-ulrich-siegmund-elected-premier-in-germanys-saxony-anhalt",
+          "when": "12 月 8 日，德國",
+          "place": "DE"
+        },
+        {
+          "headline": "真主黨號召今天全國罷工",
+          "summary": "**真主黨**（Hezbollah）是黎巴嫩的政黨，也有自己的武裝。它呼籲今天（9 日）上午 9 點起全國罷工，約台灣時間下午 3 點，抗議政府把 10 月攔下的一車炸藥案移交司法委員會；真主黨說炸藥是自己的，要用來對付占領南部的以色列軍隊。總統奧恩說：「我們跟真主黨作為政黨沒有問題，我們的問題是它的武器。」接下來看罷工會不會影響交通。",
+          "source": "半島電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/8/hezbollah-urges-nationwide-strike-in-lebanon-over-explosives-case",
+          "when": "12 月 8 日發出，9 日上午 9 點起（黎巴嫩時間，台灣時間下午 3 點）",
+          "place": "LB"
+        },
+        {
+          "headline": "卡達指控伊朗攻擊天然氣船",
+          "summary": "卡達的天然氣運輸公司說，旗下液化天然氣船 **Umm Slal** 12 月 7 日晚間在海灣被「不明物體」擊中，船體受損，船員無人受傷。**卡達指控**是伊朗所為，外交部稱這是「敵對行為」與「嚴重升級」，並保留採取必要措施的權利；半島電視台沒有報導伊朗的回應，也沒有自己證實是誰下的手。接下來看卡達會採取什麼行動，它也是美伊之間的斡旋者之一。",
+          "source": "半島電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/8/qatar-strongly-condemns-irans-attacks-on-gas-carrier-umm",
+          "when": "12 月 7 日晚至 8 日，卡達與海灣",
+          "place": "QA"
+        },
+        {
+          "headline": "剛果伊波拉疫情恐再惡化",
+          "summary": "世界衛生組織（WHO）12 月 8 日警告，剛果民主共和國東部戰事升溫，原本已受控制的地區預期病例會反彈。截至 12 月 2 日，這波**伊波拉**疫情累計確診 12,550 例、確診死亡 6,209 人；戰事讓醫護撤離、物資中斷兩週，12 月 6 日還有兩名 WHO 承包商的員工遭殺害。接下來看道路與醫療院所能不能恢復運作。",
+          "source": "半島電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/8/ebola-outbreak-set-to-worsen-in-drc-amid-ongoing-clashes-who-warns",
+          "when": "12 月 8 日，WHO 記者會",
+          "place": "CD"
+        },
+        {
+          "headline": "美起訴輝達晶片轉運中國案",
+          "summary": "據半島電視台報導，美國司法部 12 月 8 日公開起訴書，指控數人共謀規避出口管制，把**輝達**（Nvidia）的 AI 晶片轉運到中國，涉及 Megaspeed 公司。被告三人，包括一名台灣公民；其中兩人今年 3 月已被起訴，一人等待審判，兩人尚未落網。報導沒有輝達的回應。接下來看黃仁勳 12 月 10 日（美東時間）的眾議院情報委員會機密聽證，日期以公視新聞網為準。",
+          "source": "半島電視台、公視新聞網",
+          "url": "https://www.aljazeera.com/news/2026/12/8/us-government-accuses-executive-of-diverting-nvidia-ai-chips-to-china",
+          "when": "12 月 8 日，美國",
+          "place": "US"
+        }
+      ]
+    },
+    {
+      "type": "news",
+      "title": "台灣",
+      "items": [
+        {
+          "headline": "11 月 CPI 年增 2.53%",
+          "summary": "主計總處 12 月 8 日公布，11 月消費者物價指數（CPI）年增 **2.53%**，連續第 7 個月超過央行的 2% 警戒線。油料費漲 14.32%、機票漲 14.34%，外食費漲 3.16%。多家金控預期，中央銀行下週的理監事會議會升息。",
+          "source": "中央社焦點台灣",
+          "url": "https://focustaiwan.tw/business/202612080026",
+          "when": "12 月 8 日，台灣時間",
+          "place": "TW"
+        },
+        {
+          "headline": "經濟部研議擴大晶片出口管制",
+          "summary": "經濟部長**龔明鑫** 12 月 8 日說，經濟部正在研議擴大高階晶片出口管制，還沒定案；查出違法轉運會依法嚴懲。被問到台廠是否因此被延後出貨，他說：「我還沒有接到這樣的訊息，就是至少美方沒有告訴我們這樣子。」接下來看方案何時定案。",
+          "source": "公視新聞網",
+          "url": "https://news.pts.org.tw/article/839194",
+          "when": "12 月 8 日，台灣時間",
+          "place": "TW"
+        },
+        {
+          "headline": "北北基計程車 4 月起漲價",
+          "summary": "新北市交通局 12 月 8 日發新聞稿說，北北基同步，2027 年 4 月 1 日起，計程車起程運價從 85 元調為 **100 元**，夜間從 105 元調為 130 元；春節加成每趟從 30 元提高到 50 元。交通局估計平均每趟 5 公里車資約漲 7.5%；台北市計程車駕駛員職業工會則批評，運價公式沿用二十多年前，審查會流於形式。",
+          "source": "公視新聞網",
+          "url": "https://news.pts.org.tw/article/839196",
+          "when": "12 月 8 日，台灣時間",
+          "place": "TW"
+        }
+      ]
+    },
+    {
+      "type": "timeline",
+      "title": "接下來的日子",
+      "items": [
+        {
+          "when": "12.9",
+          "label": "黎巴嫩全國罷工",
+          "note": "真主黨號召，黎巴嫩上午 9 點起，台灣時間下午 3 點"
+        },
+        {
+          "when": "12.10",
+          "label": "黃仁勳出席機密聽證",
+          "note": "美國眾議院情報委員會，美東時間；公視 839193"
+        },
+        {
+          "when": "2027.2.1",
+          "label": "北北基春節加成開始",
+          "note": "2 月 1 日至 10 日，每趟加收由 30 元升到 50 元"
+        },
+        {
+          "when": "2027.4.1",
+          "label": "北北基計程車新費率",
+          "note": "起程運價 100 元，夜間 130 元"
+        }
+      ],
+      "caption": "日期以來源標示為準；外國事件為當地日期"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Far-right AfD's Ulrich Siegmund elected premier in Germany's Saxony-Anhalt",
+      "publisher": "半島電視台",
+      "date": "2026-12-08",
+      "url": "https://www.aljazeera.com/news/2026/12/8/far-right-afds-ulrich-siegmund-elected-premier-in-germanys-saxony-anhalt",
+      "note": "W1：票數、各方引文、議程"
+    },
+    {
+      "title": "Protests in Magdeburg as AfD's Siegmund wins Saxony-Anhalt state premiership",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-08",
+      "url": "https://www.france24.com/en/protests-in-magdeburg-as-afd-s-siegmund-wins-saxony-anhalt-state-premiership",
+      "note": "W1：當選、示威"
+    },
+    {
+      "title": "Merz calls far-right AfD takeover a 'profound turning point'（live）",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-08",
+      "url": "https://www.france24.com/en/europe/20261208-live-thousands-protest-in-eastern-german-state-as-far-right-afd-takes-power",
+      "note": "W1：內閣、防火牆背景"
+    },
+    {
+      "title": "Hezbollah urges nationwide strike in Lebanon over explosives case",
+      "publisher": "半島電視台",
+      "date": "2026-12-08",
+      "url": "https://www.aljazeera.com/news/2026/12/8/hezbollah-urges-nationwide-strike-in-lebanon-over-explosives-case",
+      "note": "W2：炸藥案、罷工時間、奧恩引文"
+    },
+    {
+      "title": "Qatar condemns Iran's attacks on gas carrier 'Umm Slal'",
+      "publisher": "半島電視台",
+      "date": "2026-12-08",
+      "url": "https://www.aljazeera.com/news/2026/12/8/qatar-strongly-condemns-irans-attacks-on-gas-carrier-umm",
+      "note": "W3：船、卡達聲明、荷莫茲背景"
+    },
+    {
+      "title": "Ebola outbreak set to worsen in DRC amid ongoing clashes, WHO warns",
+      "publisher": "半島電視台",
+      "date": "2026-12-08",
+      "url": "https://www.aljazeera.com/news/2026/12/8/ebola-outbreak-set-to-worsen-in-drc-amid-ongoing-clashes-who-warns",
+      "note": "W4：病例數、WHO 說法、衝突"
+    },
+    {
+      "title": "US government accuses executive of diverting Nvidia AI chips to China",
+      "publisher": "半島電視台",
+      "date": "2026-12-08",
+      "url": "https://www.aljazeera.com/news/2026/12/8/us-government-accuses-executive-of-diverting-nvidia-ai-chips-to-china",
+      "note": "W5：起訴書、被告、司法部說法"
+    },
+    {
+      "title": "輝達法務長聽證會逐字稿公布 與黃仁勳證詞多處矛盾",
+      "publisher": "公視新聞網",
+      "date": "2026-12-08",
+      "url": "https://news.pts.org.tw/article/839193",
+      "note": "W5：逐字稿、12/10 情報委員會"
+    },
+    {
+      "title": "CPI inflation stays above 2% alert threshold for 7th straight month",
+      "publisher": "中央社焦點台灣",
+      "date": "2026-12-08",
+      "url": "https://focustaiwan.tw/business/202612080026",
+      "note": "T1：11 月 CPI 全部數字"
+    },
+    {
+      "title": "經濟部擬擴大高階晶片出口管制 龔明鑫：查出違規轉運將嚴懲",
+      "publisher": "公視新聞網",
+      "date": "2026-12-08",
+      "url": "https://news.pts.org.tw/article/839194",
+      "note": "T2：管制研議、龔明鑫說法"
+    },
+    {
+      "title": "北北基計程車明年4/1起 起跳價漲至100元、夜間130元",
+      "publisher": "公視新聞網",
+      "date": "2026-12-08",
+      "url": "https://news.pts.org.tw/article/839196",
+      "note": "T3：新費率、交通局與工會說法"
+    }
+  ]
+}
