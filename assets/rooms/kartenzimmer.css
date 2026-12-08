@@ -1,5 +1,8 @@
-/* 地圖室 Kartenzimmer (宮殿穿堂, 派工 08): the tap on the globe. In picture pixels inside
-   .pl-box (enfilade.js); only transform and opacity move. */
+/* 地圖室 Kartenzimmer (宮殿穿堂, 派工 08): the gold knots on the two tapestries of the north wall, the taps. In picture pixels inside
+   .pl-box (enfilade.js); only transform and opacity move. The knots themselves are styled by rooms/kartenzimmer.maps.js (one look for
+   the wall and the close look). */
+.pl-kartenzimmer-knots { position: absolute; left: 0; top: 0; width: 1200px; height: 2000px; transform-origin: 0 0; pointer-events: none; opacity: calc(.55 + .45 * var(--l, 1)); }
+.pl-kartenzimmer-knots .pl-kartenzimmer-knot { width: 46px; }
 .pl-kartenzimmer-tap { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 804 / 1748; pointer-events: none; z-index: 1; }
 .pl-kartenzimmer-tap a { position: absolute; display: block; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
 .pl.moving .pl-kartenzimmer-tap a { pointer-events: none; }

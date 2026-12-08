@@ -31,6 +31,7 @@ import { poemsHtml, wirePoems, toTop as letterOnTop } from "./poems.js";
 import { salonHtml, roomHtml, wireRoom, wallSilk } from "./museum.js";
 import { gamesHtml, wireGames, deskHtml } from "./games.js";
 import { salonRoom, wireSalon, redrawBird, roomMove, arrive } from "./salon.js";
+import { spotsRead, mapsHtml, wireMaps } from "./rooms/kartenzimmer.maps.js"; // 宮殿穿堂 三、1：地圖室北牆掛毯近看
 import { enfiladeHtml, wireEnfilade, walk as efWalk, station as efStation, mounted as efMounted, rushHome as efRushHome, homeFrom as efHomeFrom } from "./enfilade.js"; // sample 丙 (宮殿穿堂)
 import { recordsCrateView, recordsSpreadView, recordsDeckView } from "./records.js"; // 宮殿穿堂 二、2：音樂廳三個子畫面（records.js 檔尾）
 
@@ -2466,12 +2467,12 @@ const savedRows = () => saved().map((k) => {
 // sample 丙 (宮殿穿堂): 收藏 and 我的書架 are two stations of one enfilade; drawn here, walked between by route().
 function drawEnfilade(at) {
   const read = readSet(), sv = savedRows().length;
-  const stl = stampsEarned(), mu = museum(), rcl = records(), pml = poems(), prl0 = prints(), books = shelf(), reading = readingBook(), wd = worldState(publishedIssues(), read).read;
+  const stl = stampsEarned(), mu = museum(), rcl = records(), pml = poems(), prl0 = prints(), books = shelf(), reading = readingBook(), wd = spotsRead(publishedIssues(), read); // 宮殿穿堂 三、1：地圖室的抽屜＝讀過的「地球上真有這種地方」（派工 08；新聞的國家不再算）
   const n = allMarks().length, st = stl.length, w = wd.length, bk = books.length + (reading ? 1 : 0), rc = rcl.length, mdl = medals().length, prl = prl0.length, pol = pml.length, mul = mu.length;
-  const DRAWERS = [["stamps", "郵票冊", st, st ? "張" : "還沒有郵票"], ["marks", "劃線本", n, n ? "處劃線" : "還沒有劃線"], ["world", "你讀過的世界", w, w ? "國" : "還沒出發"],
+  const DRAWERS = [["stamps", "郵票冊", st, st ? "張" : "還沒有郵票"], ["marks", "劃線本", n, n ? "處劃線" : "還沒有劃線"], ["world", "你讀過的世界", w, w ? "處" : "還沒出發"],
     ["museum", "美術館", mul, mul ? "件" : "還沒有作品"], ["poems", "詩箋", pol, pol ? "張" : "還沒有詩箋"], ["prints", "版畫冊", prl, prl ? "張" : "還沒有版畫"], ["medals", "紀念章", mdl, mdl ? "枚" : "還沒有紀念章"],
     ["records", "唱片櫃", rc, rc ? "張" : "還沒有唱片"], ["shelf", "我的書架", bk, bk ? "冊" : "書架空著"], ["list", "收進來的", sv, sv ? "篇" : "還沒有收藏的文章"]];
-  const d = { drawers: DRAWERS, medals: { earned: medals(), first: publishedIssues().map((i) => i.date).sort()[0] || twNow().date }, books, reading, records: rcl, museum: mu, fresh: { museum: freshIn("museum", mu) }, seen: { museum: saw("museum", mu) }, bird: sonder(), at, enter: at === "vorzimmer.axis" && !efStation(cameFrom) };
+  const d = { drawers: DRAWERS, spots: wd, medals: { earned: medals(), first: publishedIssues().map((i) => i.date).sort()[0] || twNow().date }, books, reading, records: rcl, museum: mu, fresh: { museum: freshIn("museum", mu) }, seen: { museum: saw("museum", mu) }, bird: sonder(), at, enter: at === "vorzimmer.axis" && !efStation(cameFrom) };
   d.recordsFront = (() => { recordsFresh(rcl); const r = frontRecord(rcl); return r ? { date: r.date, ...workName(r.a) } : null; })(); // records: 唱片箱最前面那一張（留聲機要放的、唱盤標籤；音樂廳不 import records.js）
   d.stamps = { list: stl, html: (i) => stampHtml({ ...i, articles: sortArticles(i.articles || [], i.date) }, { earned: true, bird: birdsFound().has(i.date) }) }; // 郵票冊 in the coin room (一、7 粗版): the stamps earned, newest first, drawn as the album page draws them (muenzkabinett.js does not import stamps.js)
   main.innerHTML = `<div class="sammlung"><h1 class="sc-sr">收藏</h1>${enfiladeHtml(d)}</div>`;
@@ -2606,7 +2607,9 @@ function viewStamp(date) {
 // without it the list stands alone. viewSaved counts the countries for its entrance.
 const placeName = (c) => S.index.places?.[c] || c;
 function viewWorld() {
-  if (efStation(location.hash)) { drawEnfilade(efStation(location.hash)); document.title = `地圖室｜${S.cfg.title}`; return; } // 宮殿穿堂 (派工 08): #/world is the map room's threshold (kartenzimmer.axis) once it is built; the page as it was is #/world/map
+  if (efStation(location.hash)) { drawEnfilade(efStation(location.hash)); document.title = `地圖室｜${S.cfg.title}`; return; }
+  const mm = location.hash.match(/^#\/world\/maps\/(world|asia)$/);
+  if (mm) { const list = spotsRead(publishedIssues(), readSet()); main.innerHTML = mapsHtml(mm[1], list); cleanup = wireMaps(main.querySelector(".pl-kartenzimmer-tp"), mm[1], list); document.title = `地圖掛毯｜${S.cfg.title}`; return; } // 三、1 甲：北牆掛毯推近（rooms/kartenzimmer.maps.js） // 宮殿穿堂 (派工 08): #/world is the map room's threshold (kartenzimmer.axis) once it is built; the page as it was is #/world/map
   const { read, today } = worldState(publishedIssues(), readSet());
   const row = (e, i) => `<li><a class="sv" href="#/a/${e.latest[0].date}/news" style="--i:${i}"><span class="no" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
     <span class="t"><span class="m"><span class="k">${e.n} 則</span><span class="d">${esc(fmtDate(e.latest[0].date, "short"))}</span></span><b>${esc(placeName(e.code))}</b>
