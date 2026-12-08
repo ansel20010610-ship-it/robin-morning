@@ -905,7 +905,8 @@
    "green": "#1d4a9b",
    "petal": "#ffffff",
    "petalBase": "#3b66b4",
-   "lumen": "#cfe0ff"
+   "lumen": "#cfe0ff",
+   "inkLine": "#1a2c5a"
   }
  }
 }

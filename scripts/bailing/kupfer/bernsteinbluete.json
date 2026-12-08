@@ -336,7 +336,8 @@
    "root": "#b9c2ce",
    "ground": "#f6f8fa",
    "glow": false,
-   "shadowLine": "#7c8ba2"
+   "shadowLine": "#7c8ba2",
+   "shadowGold": "#a9b3c2"
   },
   "gold": {
    "body": "url(#goldBody)",
@@ -366,7 +367,8 @@
    "ground": "#fbfbf7",
    "glow": false,
    "petalA": 1,
-   "shadowLine": "#3a62a8"
+   "shadowLine": "#3a62a8",
+   "shadowGold": "#8fa8d4"
   }
  },
  "clear": {

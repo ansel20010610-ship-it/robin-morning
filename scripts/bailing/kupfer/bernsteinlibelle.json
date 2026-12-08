@@ -548,7 +548,8 @@
    "bubble": "#ffffff",
    "ground": "#f6f8fa",
    "glow": false,
-   "shadowLine": "#7c8ba2"
+   "shadowLine": "#7c8ba2",
+   "shadowGold": "#a9b3c2"
   },
   "gold": {
    "body": "url(#goldBody)",
@@ -583,7 +584,8 @@
    "ground": "#fbfbf7",
    "glow": false,
    "shadowLine": "#3a62a8",
-   "inkLine": "#1a2c5a"
+   "inkLine": "#1a2c5a",
+   "shadowGold": "#8fa8d4"
   }
  },
  "shadowTint": {
