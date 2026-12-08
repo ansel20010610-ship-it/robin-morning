@@ -1,0 +1,231 @@
+{
+ "id": "stimmgabel2",
+ "extends": "lerche2",
+ "note": "音叉金雀（三、9 器二 stimmgabel 線）：金黃小雀，兩片收攏的翅＝兩根叉齒（翅金屬亮 wet 0.8；側看只看得到一片，翅尖拉長成叉齒）；胸前一撮幼雀的灰絨（feather fluff＋灰分區）；去冠。骨架照 lerche2。",
+ "caps": true,
+ "zones": [
+  {
+   "fill": "belly",
+   "alpha": "bellyA",
+   "th": [
+    1.6,
+    3.1416
+   ],
+   "soft": 12,
+   "tone": 1.15
+  },
+  {
+   "fill": "throat",
+   "alpha": "bellyA",
+   "th": [
+    1.5,
+    3.1416
+   ],
+   "s": [
+    0.04,
+    0.26
+   ],
+   "soft": 7,
+   "tone": 1.15
+  },
+  {
+   "fill": "toe",
+   "th": [
+    0,
+    3.1416
+   ],
+   "units": [
+    "legNear",
+    "legFar"
+   ],
+   "soft": 2
+  },
+  {
+   "fill": "down",
+   "alpha": "bellyA",
+   "th": [
+    1.2,
+    2.6
+   ],
+   "s": [
+    0.2,
+    0.42
+   ],
+   "soft": 12,
+   "round": true
+  }
+ ],
+ "parts": [
+  {
+   "use": "beak",
+   "at": 0.04,
+   "len": 56,
+   "width": 15,
+   "depth": 16,
+   "gape": 3,
+   "pitch": -6,
+   "drop": 0.4,
+   "pale": "beakPale",
+   "mouth": "gape",
+   "shape": "cone"
+  },
+  {
+   "use": "feather",
+   "what": "fluff",
+   "s": [
+    0.2,
+    0.42
+   ],
+   "n": 14,
+   "len": 16,
+   "w": 3.6,
+   "back": 30,
+   "edges": "top",
+   "fill": "down",
+   "alpha": "bellyA"
+  },
+  {
+   "use": "feather",
+   "what": "tail",
+   "at": 0.92,
+   "up": 0.1,
+   "n": 5,
+   "len": 130,
+   "w": 15,
+   "droop": 10,
+   "spread": 12,
+   "roll": 28,
+   "round": 0.1,
+   "fork": 0.15,
+   "fill": "tailF",
+   "alpha": "tailFA",
+   "under": {
+    "n": 3,
+    "len": 50,
+    "w": 17,
+    "fill": "belly",
+    "alpha": "bellyA",
+    "shape": "lens"
+   }
+  },
+  {
+   "use": "wing",
+   "at": 0.33,
+   "th": 0.25,
+   "len": 320,
+   "depth": 70,
+   "droop": 20,
+   "tilt": 14,
+   "wrap": 0.5,
+   "primaries": {
+    "reach": 1.35,
+    "fringe": {
+     "w": 1.6,
+     "fill": "fringe",
+     "side": "left"
+    },
+    "fan": 0,
+    "n": 4
+   },
+   "secondaries": false,
+   "tertials": false,
+   "greater": false,
+   "median": false,
+   "lesser": false,
+   "wet": 0.8,
+   "layer": "body",
+   "before": "body",
+   "pocket": false,
+   "alula": false,
+   "scapulars": false
+  },
+  {
+   "use": "wing",
+   "at": 0.33,
+   "th": -0.9,
+   "len": 320,
+   "depth": 112,
+   "droop": -22,
+   "tilt": 14,
+   "wrap": 0.5,
+   "primaries": {
+    "reach": 1.35,
+    "fringe": {
+     "w": 1.6,
+     "fill": "fringe",
+     "side": "left"
+    },
+    "fan": 0
+   },
+   "secondaries": {
+    "fringe": {
+     "w": 3.2,
+     "fill": "white"
+    }
+   },
+   "tertials": {
+    "fringe": {
+     "w": 3.5,
+     "fill": "fringe"
+    }
+   },
+   "greater": {
+    "fringe": {
+     "w": 2.5,
+     "fill": "fringe"
+    }
+   },
+   "median": {
+    "fringe": {
+     "w": 2,
+     "fill": "fringe"
+    }
+   },
+   "lesser": {
+    "n": 4
+   },
+   "wet": 0.8
+  }
+ ],
+ "palette": {
+  "body": "#deb03a",
+  "bodyA": 0.82,
+  "belly": "#f5e29a",
+  "throat": "#f7eab4",
+  "down": "#aeaca6",
+  "toe": "#c9a080",
+  "beak": "#6e5a3a",
+  "beakPale": "#e2c890",
+  "vane": "#d6a232",
+  "flight": "#a8781a",
+  "tertial": "#c4902a",
+  "covert": "#e2b445",
+  "fringe": "#fbe9a0",
+  "tailF": "#a87a1e",
+  "eyeRing": "#f2e2a8",
+  "streak": "#7a5510"
+ },
+ "shinies": {
+  "moon": {
+   "down": "#c9ced6",
+   "streak": "#7c8ba2",
+   "tailF": "#b4c0d0",
+   "fringe": "#f2f5f9"
+  },
+  "gold": {
+   "down": "#d9cfb0",
+   "streak": "#7a4a06"
+  },
+  "blue": {
+   "down": "#9fb3d2",
+   "streak": "#1d4a9b",
+   "vane": "#2a5aae",
+   "flight": "#1d4a9b",
+   "tertial": "#2f62b6",
+   "covert": "#4a72b8",
+   "fringe": "#ffffff",
+   "tailF": "#2a5aae",
+   "inkLine": "#1d3f86"
+  }
+ }
+}
