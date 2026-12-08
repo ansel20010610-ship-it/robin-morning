@@ -8,7 +8,6 @@
 .pl-kupferstich-plate b.pl-kupferstich-zh { font-family: "Noto Serif TC", "Songti TC", serif; font-weight: 600; letter-spacing: .14em; padding-left: .14em; }
 .pl-kupferstich-plate i { font-family: "Cormorant SC", "Cormorant Garamond", Georgia, serif; font-weight: 600; letter-spacing: .12em; padding-left: .12em; }
 /* the dust sheets of the empty easel, for the one turn they are slid off on: the cloth (moves) and the bits of wall where things were put away (fades) */
-.pl-kupferstich-drape { left: 0; top: 0; width: 804px; height: 1748px; }
 .pl-kupferstich-sheet, .pl-kupferstich-bare { position: absolute; }
 .pl-kupferstich-sheet { will-change: transform, opacity; }
 .pl-kupferstich-bare { will-change: opacity; }

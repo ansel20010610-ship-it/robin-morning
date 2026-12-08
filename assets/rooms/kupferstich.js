@@ -57,10 +57,12 @@ function plateHtml(st, d, c) {
 
 // ——— the dust sheets, for the one turn after the easel was last seen empty: carried with the picture into the station, slid off
 // on arrival. Two pieces of the sheeted picture at this hour (kupferstich.unveil.js): the cloth, which slides down as it fades,
-// and the bits of wall where the lamp, the glass and the print were put away, which only fade (so nothing pokes out of the cloth)
+// and the bits of wall where the lamp, the glass and the print were put away, which only fade (so nothing pokes out of the cloth).
+// Each piece is a thing of its own on the picture with its depth (data-d, metres: kupferstich.unveil.js d), so the engine carries
+// it at the cloth's depth and the wall's, not as one flat sheet (走路規格 第三節第 3 點; as the 音樂廳 has it, 609f8582)
 const unveil = (d) => !empty(d) && store.get(K_EMPTY, 0) && !store.get(K_UNVEILED, 0);
 const pieceHtml = (L, cls, mix) => { const [x0, y0, x1, y1] = L.box;
-  return `<div class="pl-kupferstich-${cls}" style="left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px"><img src="${DIR + L.slots[mix.a]}" decoding="sync" alt=""><img src="${DIR + L.slots[mix.b]}" decoding="sync" style="opacity:${f(mix.t)}" alt=""></div>`; };
+  return `<div class="pl-kupferstich-${cls}"${L.d ? ` data-d="${L.d}"` : ""} style="left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px"><img src="${DIR + L.slots[mix.a]}" decoding="sync" alt=""><img src="${DIR + L.slots[mix.b]}" decoding="sync" style="opacity:${f(mix.t)}" alt=""></div>`; };
 const READY = new Map(); // the pieces' pictures decoded ahead (on the way in), so they show with the station's from its first frame
 function preload(mix) {
   for (const L of [SHEET, BARE]) for (const k of [mix.a, mix.b]) {
@@ -72,7 +74,7 @@ function preload(mix) {
 }
 function sheetsHtml(st, c) {
   if (!(st.variants || []).some((x) => x.when === "empty") || !SHEET.slots[c.mix.a] || !SHEET.slots[c.mix.b]) return "";
-  return `<div class="pl-kupferstich-drape">${pieceHtml(BARE, "bare", c.mix)}${pieceHtml(SHEET, "sheet", c.mix)}</div>`;
+  return pieceHtml(BARE, "bare", c.mix) + pieceHtml(SHEET, "sheet", c.mix);
 }
 
 export function overlay(id, d, c) {
@@ -103,19 +105,20 @@ export function wire(root, id, d, c) {
   last = keep(undo);
   // the sheets carried in with the picture slide off, once, their pictures decoded first: the cloth down and away, the bits of
   // wall where things were put away fading
-  const sh = root.querySelector(".pl-st .pl-kupferstich-drape");
-  if (sh) {
+  const sheet = root.querySelector(".pl-st .pl-kupferstich-sheet"), wall = root.querySelector(".pl-st .pl-kupferstich-bare");
+  if (sheet || wall) {
     store.set(K_UNVEILED, 1);
-    if (calm()) sh.remove();
+    const drop = () => { sheet?.remove(); wall?.remove(); };
+    if (calm()) drop();
     else {
       const o = { duration: 2600, easing: "cubic-bezier(.45,0,.4,1)", fill: "forwards" };
-      Promise.all([...sh.querySelectorAll("img")].map((i) => (i.decode ? i.decode().catch(() => {}) : 0))).then(() => {
-        if (!sh.isConnected) return;
+      Promise.all([sheet, wall].flatMap((p) => (p ? [...p.querySelectorAll("img")] : [])).map((i) => (i.decode ? i.decode().catch(() => {}) : 0))).then(() => {
+        if (!(sheet || wall).isConnected) return;
         return Promise.all([
-          sh.querySelector(".pl-kupferstich-sheet")?.animate([{ transform: "translateY(0)", opacity: 1 }, { transform: "translateY(0)", opacity: 1, offset: 0.25 }, { transform: "translateY(26px)", opacity: 0 }], o).finished,
-          sh.querySelector(".pl-kupferstich-bare")?.animate([{ opacity: 1 }, { opacity: 1, offset: 0.25 }, { opacity: 0 }], o).finished,
+          sheet?.animate([{ transform: "translateY(0)", opacity: 1 }, { transform: "translateY(0)", opacity: 1, offset: 0.25 }, { transform: "translateY(26px)", opacity: 0 }], o).finished,
+          wall?.animate([{ opacity: 1 }, { opacity: 1, offset: 0.25 }, { opacity: 0 }], o).finished,
         ]);
-      }).catch(() => {}).then(() => sh.remove());
+      }).catch(() => {}).then(drop);
     }
   }
   // the tap: the portfolio and the brass under it, one link
