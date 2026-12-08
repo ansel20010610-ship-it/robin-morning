@@ -14,7 +14,7 @@
 //   "body":"flat"（預設：正對看的人的細長扁片，每根約 2.2 KB）| "tube"（真的管，有管的明暗，每根約 6.5 KB；粗的鬃、刺才值得）, "res":9, "rachis":0
 //   "leafP":0（苔才給 0.3～0.4：簇根一片小葉扁片的機率）, "lines"?:false（true＝細管上刻一兩道長線，粗的鬃才要）,
 //   "layer":"body", "after":"body"|"before", "seed":7 }
-// 大小（實測 12-08，彩稿＋銅版＋速寫＋剪影都算）：flat 每根約 2.2 KB、tube 約 6.5 KB；n×per＝根數。苔一撮 120 根約 280 KB；獅鬃 150 根約 330 KB。
+// 大小（實測 12-08，彩稿＋銅版＋速寫＋剪影都算）：flat 每根約 2.2 KB、tube 約 6.5 KB；n×per＝根數。苔一撮 120 根約 280 KB（實測）；獅鬃 150 根約 330 KB（推算，照每根 2.2 KB）。
 export default function tuft(ctx, sp) {
   if (sp.mode && sp.mode !== 'strand') throw new Error(`tuft 只有細管簇（mode 不用寫；社長 12-08 挑丙）。現在寫的是 ${sp.mode}`);
   const { Tube, add, mul, norm, sub, dot, cross, hash, V, flat, swell, LGT } = ctx;

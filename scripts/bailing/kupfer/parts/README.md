@@ -1,5 +1,6 @@
 # 部位模組（parts/）給畫師看
 
+> **凍結（12-08，三、8）**：三、8 共用部位做完（lumina＋flora 用的）。tuft、plant、bloom、branch、dome、scale、larva、elytra、insectwing、glow、lumen.mjs，與 pattern 的 eyes／grains、核心的 res／marks 花紋／hatch／clear／shadowTint／lumen／grains 一樣只給參數，不改程式。這兩族 40 種的起手參數見 `接力單_附件/三8_1208/共用部位/參數表.md`；變體圖在同夾。
 > **凍結（12-08）**：三、7 共用部位做完。build.mjs、beak、feather、wing、pattern、fin、appendage、glass、frog 只給參數，不改程式。要改先在接力單提。
 > 參數全表在本檔最後「參數表」。40 種各從哪組參數起手，見 `接力單_附件/三7_1208/共用部位/參數表.md`。
 > 看圖用 `look.mjs`，見「一鍵看圖」。
@@ -288,6 +289,49 @@ export default function (ctx, spec) {           // spec＝原稿 parts 裡那一
 - 傘、鐘、鈴、杯當**另一個部位**（不是主幹）：模組自己造 `new ctx.Tube({…, cap:true})`。bell.mjs 綁在主幹上（傘＝主幹），不能拿來掛在莖上。
 - 朝前的臉（兩眼都在正面）：照 waldkauz——主幹直立往後仰、背中線（th 0）朝鏡頭、`eye.theta` 小。
 - 幼蟲一節一節：radius 每節寫兩點（細、粗），外形與明暗都出節；`tailRings` 太淡（蠑螈尾環用的）。
+
+### D. 三、8 加的核心開關（12-08；都是有寫才開，沒寫逐位不變）
+
+| 欄位 | 寫法／預設 | 說明 |
+|---|---|---|
+| 扁片 `res` | 數字；預設 `max(6, min(20, 長/4))` | 扁片沿羽軸取幾段。花瓣 14、花盤 24、小片 8～12 |
+| 扁片 `marks[]` | `{ s:[s0,s1], v:[-1,1], fill, soft, round? }`（三、8 核心已有） | 片上一塊換色 |
+| 　`c`＋`r` | `c:[s, o]`、`r:數字或[沿羽軸, 橫]`（世界單位） | 世界大小的圓／橢圓，跟片寬無關（眼紋、翅根暗暈、籽） |
+| 　`grad` | `[[offset, 鍵, 不透明?]…]` | 放射漸層（round 或 c 的 mark） |
+| 　`rings`／`ringW` | `[1, 0.7, 0.4]`／0.8 | 墨線同心圈（彩稿、銅版都有） |
+| 　`knock`／`knockR` | `true`／半徑倍數 | 這塊裡面的羽枝、翅脈挖掉（眼紋上不畫脈） |
+| 　`over` | `true` | 疊在片的排線上面（光尾） |
+| 扁片 `dots` | `{ n, r:[r0,r1], bias?:0（往根部密）, ink?:false }` | ink＝墨點（彩稿、銅版都有：鱗粉）；不畫在 knock 裡 |
+| 扁片 `veins` | `{ n, root:[s,v], to:[s0,s1], bend:0.3, fork:0.72, forkEvery?, W:1.05, reach? }` | 彎翅脈（二次曲線），到 fork 處分叉，遇 knock 斷開 |
+| `hatch` | `{ "<單元名或 kind>": { ring?:{ h, W, d:[d0,d1], gam, rim:[r0,r1], rimW }, long?: false\|{…}, diag?: … } }` | 覆寫那一種線法的排線。rim＝邊密中空（玻璃器版畫）；false＝那層不畫 |
+| `clear` | `{ "<單元名、kind 或 *>": 0～1 }`，單元也可自帶 | 紙底淡掉多少（1＝透明殼）。clear 的單元不擋先畫的、銅版不塗白、不上紙紋 |
+| `shadowTint` | `{ fill, alpha:0.24, lines:0.75, lineFill? }` | 投影換色（琥珀、玻璃投淡金影）；只改彩稿投影層 |
+| `lumen` | 一個或一串光源，見 `lumen.mjs` 檔頭 | 向量暈光（社長挑甲）。layers 與 stack 要有 `halo`、`bloom`，follow 寫跟哪層動 |
+| `grains`（pattern 加進來） | 見 pattern 10 | 主幹貼面顆粒：墨點或提白點 |
+
+- 線法的 `stipple` 是**點距**（越小越密、檔案越大）：館內 3～3.6。寫 0.6 一隻會到 10 MB（三、8 踩過）。
+- 鈍頭正對看的人（水滴前端、蛹頭）出黑刺：原稿寫 `"caps": true`，不用改核心。
+
+### E. 三、8 加的模組（12-08）
+
+細節以各檔檔頭為準；這裡是一行速查。變體圖都在 `接力單_附件/三8_1208/共用部位/`，試稿在同夾 `_試稿/<模組>/`。
+
+| 模組 | 做什麼 | 主要參數 | 大小（實測，除非寫推算） |
+|---|---|---|---|
+| `tuft` | 毛、苔、垂絲、鬃（社長挑丙 strand） | `s, th, roots?, up, sweep, n, per, len, r, curl, droop, spread, fills, leafP, body:"flat"\|"tube"` | 扁片毛一根約 2.2 KB（苔 120 根 +277 KB、絨毛 160 根 +303 KB、垂絲 46 根 +88 KB）；tube 一根約 6.5 KB。獅鬃 150 根約 330 KB（推算）。毛長在身體正面看不太出來，長在外形邊上才讀得到 |
+| `plant` | 莖、寬葉、窄葉、羽狀葉、扇葉、鱗莖、花苞 | `stems[], leaves[{type}], bulbs[]`；`pts` 或 `from` | 莖＋寬葉×2 +127 KB；羽狀＋扇＋窄葉×2＋花苞 +445 KB |
+| `bloom` | 花瓣圈、花盤＋籽螺旋、萼片、雄蕊 | `items[{ at, face, petals, disc, sepals, stamens }]` | 三朵 +406 KB；向日葵約 250 KB |
+| `branch` | 鹿角、樹枝、根鬚，末端小葉／芽 | `root\|on, dir, len, r, depth, fork, angle, shrink, thin, bend, droop, twist, side, max, tips` | 一根管約 8～15 KB |
+| `dome` | 菌帽、鈴花、杯、半球殼，帶柄、白點、色帶 | `items[{ at\|on, axis, lean, shape, h, r, flare, stem, spots, bands }]` | 六個殼含柄約 +210 KB |
+| `scale` | 松果鱗、栗刺、樺皮、音梳 | `shape, s, th, rows, per, len?, w?, lift, jitter, taper, rimFill` | 松果 41 片 +103 KB、栗刺 81 根 +92 KB、音梳 8 片 +26 KB |
+| `larva` | 節溝、頭殼、背甲板、腹足、尾角（身體仍是主幹） | `segs, head, plates{mode}, prolegs, horn` | 節溝 0 KB；毛蟲整隻 300 KB、螢幼 370 KB |
+| `elytra` | 翅鞘殼：縫、縱溝、刻點、殼緣、放射金紋、圓斑 | `s, grow, lift, tip, shoulder, suture, grooves, pits, rim, rays, spots, gilt` | 整隻含身體 540 KB 起；放射紋一道約 50 KB |
+| `insectwing` | 蛾蝶翅（lepi）、膜翅（membrane），攤開／屋脊／翅芽（社長挑丙） | `mode, pose, fore{at, ang, len, w, th, eye, bars}, hind, sides, scale, dihedral, margin, velvet, veins, dust` | 孔雀蛺蝶 431 KB、屋脊 440 KB、膜翅 325 KB、翅芽 312 KB（整隻） |
+| `glow` | 發光節、圓光、光尾、星塵（包 lumen，社長挑甲） | `type: segment\|point\|trail\|dust` | 一個光源 2～6 KB；光尾約 6 KB |
+| `pattern` 9 `eyes` | 主幹上幾枚同心眼紋＋亮點 | `[{ at, r, fills, dark, glint }]` | 一圈一塊分區約 5 KB |
+| `pattern` 10 `grains` | 主幹貼面顆粒（砂糖、粗皮、銀點） | `{ n, s, th, r, seed, light? }` | 一點約 30 bytes |
+
+`glass`、`appendage` 照借（三、7 的），三、8 沒改。`scarab`、`mandible`、`lacewing` 是專屬，留給那幾條線的畫師。
 
 變體圖都在 `接力單_附件/三7_1208/共用部位/`，試稿原稿在同夾 `_試稿/<模組>/`，可以 extends 拿去改。
 
