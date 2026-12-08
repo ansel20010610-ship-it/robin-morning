@@ -1230,7 +1230,7 @@ const giltDefs = (id) => !R.gilt ? '' : `<linearGradient id="${id}" gradientUnit
 function flatPiece(o) {
   if (!o || !Array.isArray(o.pts) || o.pts.length < 2) throw new Error('ctx.flat 要有 pts（至少兩個 3D 點：根→尖）');
   if (!Array.isArray(o.w) || !o.w.length) throw new Error('ctx.flat 要有 w：[[s, 左寬, 右寬?]…]');
-  const { pts, w, normal, barbs, rachis, step, ...rest } = o;
+  const { pts, w, normal, barbs, rachis, step, marks, dots, ...rest } = o;
   const { C, L: Lr, du } = resample(catmull(pts, 16), step || 1.5);
   const ws = w.length === 1 ? [[0, ...w[0].slice(1)], [1, ...w[0].slice(1)]] : w;
   const fl = monotone(ws.map((r) => r[0]), ws.map((r) => r[1])), fr = monotone(ws.map((r) => r[0]), ws.map((r) => r[2] ?? r[1]));
@@ -1243,7 +1243,9 @@ function flatPiece(o) {
   // 外形只取 6～20 站（羽片的邊很順，多了只是檔案大）；羽枝仍照細的羽軸取點
   const ms = max(6, min(20, round(Lr / 4))), idx = [...Array(ms + 1).keys()].map((k) => round(k * (n - 1) / ms));
   const outline = idx.map((i) => add(C[i], mul(side[i], lw[i]))).concat(idx.map((i) => sub(C[i], mul(side[i], rw[i]))).reverse());
-  return { ...rest, kind: rest.kind || 'flat', flat: { C, du, side, lw, rw, N, outline, barbs: barbs || {}, rachis: rachis ?? 1.4 } };
+  const fo = { C, du, side, lw, rw, N, outline, barbs: barbs || {}, rachis: rachis ?? 1.4 };
+  if (marks || dots) { fo.marks = marks || []; fo.dots = dots ? [].concat(dots) : []; } // 扁片上的花紋（三、8，見 flatMarks）；沒寫就沒有這兩欄
+  return { ...rest, kind: rest.kind || 'flat', flat: fo };
 }
 // 相機定了之後：外形、明暗、羽枝、羽軸
 function flatPrep(U) {
@@ -1269,6 +1271,29 @@ function flatPrep(U) {
   U.ink = { strokes, lines, dots: [], det: { strokes: [], dots: [], lifts: [], liftDots: [], gold: [] } };
   U.out = []; U.wash = null; U.zs = [];
   U.fl = { shadeOp: clamp((D - 0.45) * 0.9, 0, 0.5), sheenOp: U.wet * smooth(TONE.hl0, TONE.hl1, max(...sh.map((q) => q.sp))) * 0.5 };
+  if (F.marks) flatMarks(U);
+}
+// 扁片上的花紋（三、8 核心，編輯部自訂 12-08；給蛾蝶翅的眼紋、橫帶、星點，花瓣的分色。外觀等樣張，這裡只是底層開關，沒寫＝逐位不變）
+//   ctx.flat({ …, marks:[{ fill, alpha?, s:[s0,s1], v:[v0,v1], round?:true, soft?:0, over?:false, onlyIn? }…],
+//                  dots:{ n, seed?:1, s?:[0,1], v?:[-1,1], r?:[0.6,1.6], fill, alpha?, onlyIn? } })
+//   s＝沿羽軸（0 根～1 尖）；v＝橫過片面：+1 左緣（w 的第二欄）、0 羽軸、−1 右緣，都是「那個 s 的半寬」的比例，片形怎麼變都跟著。
+//   round＝在那個 s×v 範圍裡畫橢圓（眼紋一圈一圈疊：大的先寫）；soft＝邊緣柔化（畫面 px，0＝銳利，>0 用模糊，給大片淡彩）；
+//   over＝畫在明暗上面、不相乘（淺色紋在深色翅上才看得到：銀斑、白點）；預設跟底色一樣相乘（深色紋）。
+//   dots＝撒點（畫面 px 半徑）：n 個點照 seed 撒在 s×v 範圍，畫在最上面、不相乘。只在彩稿（分層檔）；銅版、速寫照舊只有羽枝。
+function flatMarks(U) {
+  const F = U.flat, n = F.C.length;
+  const at = (s, v) => { const i = clamp(round(s * (n - 1)), 0, n - 1); return add(F.C[i], mul(F.side[i], v >= 0 ? v * F.lw[i] : v * F.rw[i])); };
+  U.fmarks = F.marks.map((M) => {
+    const [s0, s1] = M.s || [0, 1], [v0, v1] = M.v || [-1, 1], pts = [];
+    if (M.round) for (let j = 0; j < 40; j++) { const a = TAU * j / 40; pts.push(P2(at(mix(s0, s1, 0.5 + 0.5 * cos(a)), mix(v0, v1, 0.5 + 0.5 * sin(a))))); }
+    else { const K2 = 16; for (let j = 0; j <= K2; j++) pts.push(P2(at(mix(s0, s1, j / K2), v1))); for (let j = K2; j >= 0; j--) pts.push(P2(at(mix(s0, s1, j / K2), v0))); }
+    return { M, d: polyD(pts) };
+  });
+  U.fdots = F.dots.map((D0) => {
+    const r = rng(D0.seed ?? 1), [s0, s1] = D0.s || [0, 1], [v0, v1] = D0.v || [-1, 1], [r0, r1] = D0.r || [0.6, 1.6], dots = [];
+    for (let k = 0; k < (D0.n ?? 20); k++) { const p = P2(at(mix(s0, s1, r()), mix(v0, v1, r()))); dots.push({ p, r: mix(r0, r1, r() * r()) }); }
+    return { D: D0, dots };
+  });
 }
 function flatShadow(U, w0, polys) {
   const g = U.flat.outline.map((p) => { const q = sub(p, mul(LGT, p[2] / LGT[2])); q[2] = 0; return q; });
@@ -1292,12 +1317,28 @@ function flatColorSVG(U, id) {
   const use = (att) => `<use href="#${id}f" xlink:href="#${id}f"${att}/>`;
   let s = U.inner ? '' : use(paint({ fill: 'ground' }));
   s += `<g style="mix-blend-mode:multiply">` + use(paint({ fill: U.fill || U.K.fill, 'fill-opacity': U.alpha || U.K.alpha }));
+  let defs = `<path id="${id}f" d="${polyD(U.poly)}"/>`;
+  const marks = (over) => { // 扁片上的花紋（flatMarks）：裁在片形裡
+    let g = '';
+    for (const [k, { M, d }] of (U.fmarks || []).entries()) {
+      if (!!M.over !== over) continue;
+      const c = M.onlyIn ? only(onlyKey(M.onlyIn)) : ''; if (c == null) continue;
+      if (M.soft > 0) { const bb = bboxOf([U.poly]), mg = 3 * M.soft; defs += `<filter id="${id}k${k}" x="${fmt(bb[0] - mg)}" y="${fmt(bb[1] - mg)}" width="${fmt(bb[2] - bb[0] + 2 * mg)}" height="${fmt(bb[3] - bb[1] + 2 * mg)}" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="${M.soft}"/></filter>`; }
+      g += `<path d="${d}"${paint({ fill: M.fill, 'fill-opacity': M.alpha || U.alpha || U.K.alpha })}${M.soft > 0 ? ` filter="url(#${id}k${k})"` : ''}${c}/>`;
+    }
+    if (!g) return '';
+    if (!defs.includes(`id="${id}kc"`)) defs += `<clipPath id="${id}kc"><use href="#${id}f" xlink:href="#${id}f"/></clipPath>`;
+    return `<g clip-path="url(#${id}kc)">${g}</g>`;
+  };
+  if (U.fmarks) s += marks(false);
   if (U.fl.shadeOp > 0.01) s += use(paint({ fill: 'shade' }) + ` fill-opacity="${fmt2(U.fl.shadeOp)}"`);
   s += `</g>`;
+  if (U.fmarks) s += marks(true);
   if (U.fl.sheenOp > 0.02) s += use(paint({ fill: 'sheen' }) + ` fill-opacity="${fmt2(U.fl.sheenOp)}"`);
   s += flatInkSVG(U, 0.93);
+  for (const { D, dots } of U.fdots || []) { const c = D.onlyIn ? only(onlyKey(D.onlyIn)) : ''; if (c == null) continue; const g = dotsSVG(dots, paint({ stroke: D.fill }), [0.6, 0.9, 1.3, 1.8], 1); if (g) s += `<g${c}${D.alpha ? paint({ opacity: D.alpha }) : ''}>${g}</g>`; }
   s += use(` fill="none"${inkA('stroke')} stroke-width="${fmt((U.K.outw[0] + U.K.outw[1]) / 2)}" stroke-opacity=".9"`);
-  return { defs: `<path id="${id}f" d="${polyD(U.poly)}"/>`, s };
+  return { defs, s };
 }
 
 // ---------------------------------------------------------------- 部位掛鉤
@@ -1428,7 +1469,7 @@ function onlyKey(list) {
   return 'in_' + [...new Set(list)].sort().join('_');
 }
 // 只在某些片段出現的東西：每一組片段名變成一個旗標（in_<片段…>），跟熔金、箔縫一樣由檔頭規則開關
-const ONLY_LISTS = [...units.map((U) => U.onlyIn), ...units.flatMap((U) => zonesOf(U).map((Z) => Z.onlyIn)), R.eye && R.eye.ring && R.eye.ring.onlyIn].filter(Boolean);
+const ONLY_LISTS = [...units.map((U) => U.onlyIn), ...units.flatMap((U) => zonesOf(U).map((Z) => Z.onlyIn)), ...units.flatMap((U) => (U.flat && U.flat.marks ? [...U.flat.marks, ...U.flat.dots].map((M) => M.onlyIn) : [])), R.eye && R.eye.ring && R.eye.ring.onlyIn].filter(Boolean);
 const PALS = [R.palette, ...SHINY_NAMES.map((k) => ({ ...R.palette, ...R.shinies[k] })), ...FORM_NAMES.map((k) => ({ ...R.palette, ...R.forms[k] }))].map((p, j) => {
   const gild = p.gild !== false && !!R.gilt; // 原稿沒有 gilt 色標表就不描金、不熔金
   const o = { ...p, ...(INK_KEY ? { inkLine: p.inkLine || INK } : {}), ground: p.ground || PAPER, glazeA: p.glazeA || [0.24, 0.28, 0.32],
