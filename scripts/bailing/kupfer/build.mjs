@@ -167,7 +167,7 @@ const TONE = R.tone;
 // ---------------------------------------------------------------- 管狀體
 class Tube {
   constructor(o) {
-    Object.assign(this, { belly: 1, bump: null, stripe: null, ao: null, albK: 1, wet: 1 }, o); // wet：濕亮程度，畫每個單元前由核心設好（主幹三個單元共用一根管）
+    Object.assign(this, { belly: 1, bump: null, stripe: null, ao: null, albK: 1, wet: 1, cap: R.caps === true }, o); // cap：端面外形（見 capPath；三、8，原稿 caps:true 或模組的管自己寫） // wet：濕亮程度，畫每個單元前由核心設好（主幹三個單元共用一根管）
     const rsm = resample(catmull(o.pts, 30), o.step || 1);
     const { C, L, du } = rsm;
     this.C = C; this.L = L; this.du = du; this.n = C.length;
@@ -260,6 +260,7 @@ class Tube {
   arcAt(u) { return this.arcs[clamp(round(u / this.du), 0, this.n - 1)]; }
   inArc(th, arc, m = 0) {
     if (!arc) return false;
+    if (this.cap && arc[1] - arc[0] >= TAU - 1e-6) return true; // cap：整圈都看得到，沒有邊（不然斜排線、點刻在 ±π 那條縫留白）
     let t = (th - arc[0]) % TAU; if (t < 0) t += TAU;
     return t > m && t < arc[1] - arc[0] - m;
   }
@@ -446,13 +447,61 @@ function insideMain(main, P, uHint) {
 // ---------------------------------------------------------------- 幾何 → 畫面
 function contourSide(t, u0, u1, side, kf, step = 2.6) {
   const pts = [], st = step / K(), dir = u1 >= u0 ? 1 : -1;
+  const skip = (a) => !a || (t.cap && a[1] - a[0] >= TAU - 1e-6); // cap：整圈都看得到的截面在外形裡面，不取輪廓點
   for (let u = u0; dir > 0 ? u <= u1 + 1e-6 : u >= u1 - 1e-6; u += dir * st) {
-    const a = t.arcAt(u); if (!a) continue;
+    const a = t.arcAt(u); if (skip(a)) continue;
     pts.push({ p: P2(t.S(u, side === 'A' ? a[0] : a[1], kf ? kf(u) : 1)), u, c: P2(t.fr(u).C) });
   }
   const ue = u1, a = t.arcAt(ue);
-  if (a) pts.push({ p: P2(t.S(ue, side === 'A' ? a[0] : a[1], kf ? kf(ue) : 1)), u: ue, c: P2(t.fr(ue).C) });
+  if (!skip(a)) pts.push({ p: P2(t.S(ue, side === 'A' ? a[0] : a[1], kf ? kf(ue) : 1)), u: ue, c: P2(t.fr(ue).C) });
+  if (t.cap && pts.length) { // 走到管的端點：兩邊都停在同一圈（capBound），A 邊再補上端面那一段外形（核心的用法都是 A 之後接反向的 B）
+    const isEnd = (u) => u <= 1e-6 || u >= t.L - 1e-6;
+    const at = (u) => { const a = t.arcAt(u); return { p: P2(t.S(u, side === 'A' ? a[0] : a[1], kf ? kf(u) : 1)), u, c: P2(t.fr(u).C) }; };
+    if (isEnd(u1)) { const ub = capBound(t, u1); if (ub != null) { if (abs(pts[pts.length - 1].u - ub) > 1e-6) pts.push(at(ub)); if (side === 'A') pts.push(...capPath(t, ub, u1, kf, false)); } }
+    if (isEnd(u0)) { const ub = capBound(t, u0); if (ub != null) { if (abs(pts[0].u - ub) > 1e-6) pts.unshift(at(ub)); if (side === 'A') pts.unshift(...capPath(t, ub, u0, kf, true)); } }
+  }
   return pts;
+}
+// 從端點往裡第一圈「只看得到一部分」的截面（cap 用）
+function capBound(t, uEnd) {
+  const di = uEnd <= 1e-6 ? 1 : -1;
+  for (let i = round(uEnd / t.du); i >= 0 && i < t.n; i += di) { const a = t.arcs[i]; if (a && a[1] - a[0] < TAU - 1e-6) return i * t.du; }
+  return null;
+}
+// 管的端面外形（三、8 核心，編輯部自訂 12-08；Tube 寫 cap:true 或原稿 "caps":true 才走這裡，沒寫逐位不變）。
+// 直立、朝看的人斜的管，端頭有一段截面整圈都看得到：以前輪廓點落在那幾圈的同一點，端頭裂成 V；平切的端面收成梯形。
+// 做法：從最後一圈「只看得到一部分」的截面（uP）到端點，把整圈看得到的截面、uP 那圈看不到的那段、平切的端面圈都投到畫面，
+// 取凸包，從 A 邊（uP 的 a[0]）沿凸包離身體遠的那一側走到 B 邊（a[1]）。rev＝倒過來（B→A，接在 A 的起點前面）。
+function capPath(t, uP, uEnd, kf, rev) {
+  const k = (u) => (kf ? kf(u) : 1), arc = t.arcAt(uP); if (!arc) return [];
+  const dirIn = uEnd <= 1e-6 ? 1 : -1, cloud = [], NTH = 36;
+  for (let u = uEnd; dirIn > 0 ? u < uP : u > uP; u += dirIn * max(0.5, t.du)) {
+    const a = t.arcAt(u); if (!a || a[1] - a[0] < TAU - 1e-6) continue;
+    for (let j = 0; j < NTH; j++) cloud.push(P2(t.S(u, -PI + TAU * j / NTH, k(u))));
+  }
+  const fe = t.fr(uEnd), flatEnd = fe.a + fe.b > 0.4;
+  if (flatEnd) for (let j = 0; j < NTH; j++) cloud.push(P2(t.S(uEnd, -PI + TAU * j / NTH, k(uEnd))));
+  if (!cloud.length) return []; // 端頭正常收尖：不用補
+  const pa = P2(t.S(uP, arc[0], k(uP))), pb = P2(t.S(uP, arc[1], k(uP)));
+  for (let j = 1; j < NTH; j++) cloud.push(P2(t.S(uP, mix(arc[1], arc[0] + TAU, j / NTH), k(uP)))); // uP 那圈背面看不到的那段
+  cloud.push(pa, pb);
+  const H = hull2(cloud), n = H.length;
+  const near = (p) => { let bi = 0, bd = Infinity; H.forEach((q, i) => { const d = hypot(q[0] - p[0], q[1] - p[1]); if (d < bd) { bd = d; bi = i; } }); return bi; };
+  const ia = near(pa), ib = near(pb); if (ia === ib) return [];
+  const walk = (step) => { const o = []; for (let i = ia; ; i = (i + step + n) % n) { o.push(H[i]); if (i === ib) break; } return o; };
+  const ref = P2(t.fr(clamp(uP + dirIn * 2 * t.rho(uP), 0, t.L)).C); // 往身體裡面一點的中軸：選離它遠的那一側
+  const far = (path) => path.reduce((s2, q) => s2 + hypot(q[0] - ref[0], q[1] - ref[1]), 0) / path.length;
+  const w1 = walk(1), w2 = walk(-1), path = (far(w1) >= far(w2) ? w1 : w2).slice(1); // 不含 A 邊那一點、含 B 邊那一點（接上 B 的起點／終點）
+  const c = P2(fe.C), out = path.map((p) => ({ p, u: uEnd, c }));
+  return rev ? out.reverse() : out;
+}
+function hull2(P) {
+  const pts = P.map((p) => [p[0], p[1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = [], up = [];
+  for (const p of pts) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+  for (let i = pts.length - 1; i >= 0; i--) { const p = pts[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
 }
 function tubePoly(t, u0, u1, kf) {
   const A = contourSide(t, u0, u1, 'A', kf), B = contourSide(t, u0, u1, 'B', kf);
