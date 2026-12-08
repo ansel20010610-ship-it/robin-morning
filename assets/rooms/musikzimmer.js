@@ -26,6 +26,10 @@ import { calm } from "../motion.js";
 import { SHEET, BARE } from "../palace/musikzimmer.unveil.js";
 
 const DIR = "assets/palace/", CRATE = "musikzimmer.crate";
+// where a tap on a thing goes, for the engine (enfilade.js routeOf): a page station with a routed thing gets its push pictures
+// (the station's own, and the push keys push.musikzimmer.*, one set for both things) ready on arrival (ready()), so the first tap
+// is drawn by depth through the keys. The gramophone's record changes (#/records/<date>), so only the crate's is written.
+export const routes = { "musikzimmer.crate": "#/records/crate" };
 const K_EMPTY = "palace.musikzimmer.sawEmpty", K_UNVEILED = "palace.musikzimmer.unveiled"; // store adds "rm." (localStorage rm.palace.musikzimmer.*)
 const GOLD = [214, 176, 98]; // gold leaf on the label's red paper, at noon (lit() carries it through the hours)
 const SAFE = [24, 130, 780, 1560]; // camera.SAFE: the status bar above, the tab bar below
