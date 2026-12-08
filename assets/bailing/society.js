@@ -120,6 +120,8 @@ function session(kind) {
   S.on(root, "touchstart", stop, { passive: true });
   S.on(root, "touchmove", stop, { passive: true });
   S.on(root, "contextmenu", (e) => e.preventDefault());
+  // 離開百靈誌路由：疊層跟著拆（計時器、動畫停，Promise resolve）
+  S.on(window, "hashchange", () => { if (!String(location.hash).startsWith("#/bailing")) S.end(); });
   return S;
 }
 const defs = (n, extra = "") => rid(defsSvg().replace("</defs></svg>", `${extra}</defs></svg>`), n);

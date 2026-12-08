@@ -318,8 +318,17 @@ const scaleRelic = `<svg viewBox="0 0 36 40" aria-hidden="true" focusable="false
 const noteGlyph = `<svg class="bl-mt-tg" viewBox="0 0 10 14" aria-hidden="true"><ellipse cx="3.6" cy="11" rx="2.8" ry="2" transform="rotate(-22 3.6 11)" fill="currentColor"/><path d="M6.1 10.4V1.4C7.4 2.8 9.2 3.4 9 6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>`;
 const forkGlyph = `<svg class="bl-mt-tg" viewBox="0 0 10 14" aria-hidden="true"><path d="M3 1V7C3 8.6 4 9.4 5 9.4C6 9.4 7 8.6 7 7V1M5 9.4V13" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>`;
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-// 曲名：報紙古典欄的標題「作曲家《曲》：文章的話」取冒號前那一段（太長就截）
-const tuneTitle = (t) => { const s = String(t || "").split(/[：:]/)[0].trim(); return s.length > 15 ? `${s.slice(0, 14)}…` : s; };
+// 曲名：tune.title 是報紙文章的標題（不是曲名）。標題裡有《…》就只放那一段（含書名號）；沒有就放作曲家的中文名（鍵對不上才用首字大寫的鍵）
+const COMP_ZH = { beethoven: "貝多芬", vivaldi: "韋瓦第", mozart: "莫札特", "saint-saens": "聖桑", chopin: "蕭邦", prokofiev: "普羅高菲夫", debussy: "德布西", mendelssohn: "孟德爾頌", mussorgsky: "穆索斯基", handel: "韓德爾", stravinsky: "史特拉汶斯基", haydn: "海頓", "strauss-r": "理查・史特勞斯", "strauss-op": "理查・史特勞斯", "strauss-vier": "理查・史特勞斯", "strauss-ii": "小約翰・史特勞斯", "vaughan-williams": "佛漢・威廉斯", mahler: "馬勒", rossini: "羅西尼", bizet: "比才", dvorak: "德弗札克", satie: "薩替", wagner: "華格納", smetana: "史麥塔納", schubert: "舒伯特", grieg: "葛利格", puccini: "普契尼", elgar: "艾爾加", sibelius: "西貝流士", holst: "霍爾斯特", bach: "巴赫", paganini: "帕格尼尼", liszt: "李斯特", orff: "奧福", ravel: "拉威爾", tchaikovsky: "柴可夫斯基", barber: "巴伯", brahms: "布拉姆斯", bruckner: "布魯克納", schumann: "舒曼", rachmaninoff: "拉赫曼尼諾夫", shostakovich: "蕭士塔高維奇", verdi: "威爾第" };
+const tuneTitle = (tune) => {
+  const m = String(tune?.title || "").match(/《[^》]+》/);
+  let s = m ? m[0] : "";
+  if (!s) {
+    const k = String(tune?.comp || String(tune?.key || "").replace(/^music:/, "").split(/[-_:]/)[0] || "");
+    s = COMP_ZH[k] || (k ? k[0].toUpperCase() + k.slice(1) : "");
+  }
+  return s.length > 15 ? `${s.slice(0, 14)}…` : s;
+};
 
 // ——— 頁面 ———
 export function openMeet(uid, { onClose } = {}) {
@@ -1204,7 +1213,7 @@ export function openMeet(uid, { onClose } = {}) {
     let formTag = null;
     if (fz) { formTag = mk("span", "bl-mt-tag"); formTag.textContent = fz; tags.append(formTag); }
     // 三、11：招來牠的曲名（今日曲目＝描金牌；音叉一線回應＝素色牌）。曲名是內容，不是說明
-    const tt = stir.music && stir.tune ? tuneTitle(stir.tune.title) : "";
+    const tt = stir.music && stir.tune ? tuneTitle(stir.tune) : "";
     if (tt) { const t = mk("span", `bl-mt-tag bl-mt-tag-tune${stir.fork ? " is-fork" : ""}`); t.innerHTML = `${stir.fork ? forkGlyph : noteGlyph}<span>${esc(tt)}</span>`; tags.append(t); }
     $(".bl-mt-len").textContent = `${Number.isFinite(sp.length_cm) ? `${sp.length_cm} cm` : ""}${ind.size && SIZE_ZH[ind.size] ? `${Number.isFinite(sp.length_cm) ? "・" : ""}${SIZE_ZH[ind.size]}` : ""}`;
     $(".bl-mt-lenp").hidden = !$(".bl-mt-len").textContent;
