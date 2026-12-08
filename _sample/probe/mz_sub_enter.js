@@ -73,7 +73,7 @@
     await sleep(250);
     const inf = ef.subInfo()[dirn], fresh = inf && inf !== info0, how = fresh ? inf.how : "none", st = fresh && inf.t0 ? `+${(inf.t0 - t0).toFixed(0)}ms` : "+0ms";
     out.push(`${c0}–${clock()} ${label.padEnd(26)} [${how}] start ${st} move ${window.__stat(t0, t1)} | all ${window.__stat(t0, t2 + 200)}  ${pair}${okd ? "" : `  （沒做到：${scene()}）`}  到達 ${(t1 - t0).toFixed(0)} ms`);
-    log(`${label} ${gaps(t0, t2 + 200, inf)}${fresh && inf.keys != null ? `｜路上的關鍵格 ${inf.keys} 張` : ""}`);
+    log(`${label} ${gaps(t0, t2 + 200, fresh ? inf : null)}${fresh && inf.keys != null ? `｜路上的關鍵格 ${inf.keys} 張` : ""}`);
     run.took = veilTook ? veilTook - t0 : 0; run.ms = t1 - t0;
     await sleep(400);
     return okd;
@@ -93,6 +93,7 @@
     pe2(el, "pointerup", x1, y1);
   };
   const clean = () => !veil() && !leave() && !document.querySelector(".pl-walk") && !moving();
+  const outDone = () => location.hash === HOME && still(CRATE) && Boolean(crateA());
   const labelW = () => document.querySelector(".pl-st .pl-musikzimmer-label .pl-musikzimmer-w")?.textContent || "";
   const toCorner = async () => {
     if (location.hash !== HOME) location.hash = HOME;
@@ -262,7 +263,6 @@
   }
 
   // ——— 量 ———
-  const outDone = () => location.hash === HOME && still(CRATE) && Boolean(crateA());
   for (let i = 1; i <= N; i++) {
     const tg = N === 1 ? "" : ` ${i}`;
     if (!(await until(() => still(CRATE) && crateA(), 15000))) { ok(false, `第 ${i} 輪開頭不在唱片角`); break; }
