@@ -170,8 +170,11 @@ export function along(A, B, d) {
   } };
 }
 
-// ——— a tap on a work (placeholder: its page at once, the app's own cross-fade; the engine's walk up to it will replace this) ———
-function toWork(date, sec) { resume = { date, sec }; location.hash = `#/museum/${date}`; }
+// ——— a tap on a work: the engine's camera takes it in (enterSub; 二、4, as 書房's books in the near view) ———
+// 牆是正對著看的平面：把現在顯示的那一段牆（sec 0 是站圖 .pl-st，其他段是 .pl-galerie-side）照那一幅的畫心放大，就跟走到畫前一樣，
+// 所以用引擎「近看裡點」那一種（{ href, layer, rect }，rect＝畫心在那一層的框，站圖像素），引擎不用改。退回時 wire 叫 pullBack。
+// 沒有引擎的（舊版）：直接開頁。
+const enter = (c, spec) => (c.enterSub ? c.enterSub(spec) : ((location.hash = spec.href), Promise.resolve("cut")));
 
 export function wire(root, id, d, c) {
   const gone = [];
@@ -225,20 +228,20 @@ export function wire(root, id, d, c) {
   // end：沿牆走的最後一格（enfilade.js walkAlong），這一段顯示出來的同一刻拿掉
   const L = {
     along: c.walkAlong || null,
-    show(k, end = null) {
+    show(k, end = null, shown = null) { // shown()：這一段擺好、看得到的那一刻（從作品退回時給 pullBack）
       const my = ++token;
       sec = k; root.dataset.galerieSec = String(k);
       tapsFor(SECS[k]);
-      if (k === 0) { side?.remove(); side = null; if (stEl()) stEl().style.visibility = ""; end?.(); hangDue(root.querySelector(".pl-st .pl-ov")); setTimeout(() => near(k), 400); return; }
+      if (k === 0) { side?.remove(); side = null; if (stEl()) stEl().style.visibility = ""; end?.(); shown?.(); hangDue(root.querySelector(".pl-st .pl-ov")); setTimeout(() => near(k), 400); return; }
       const sid = SECS[k], S = P.ST[sid], m = mixNow();
       const el = document.createElement("div"); el.className = "pl-galerie-side"; el.dataset.id = sid; el.style.visibility = "hidden";
       el.innerHTML = `<img class="pl-im" src="${DIR + S.slots[m.a]}" alt="" draggable="false"><img class="pl-im b" src="${DIR + S.slots[m.b]}" style="opacity:${f(m.t)}" alt="" draggable="false"><div class="pl-ov">${hang(sid, d, m, ctx(sid))}</div>`;
       stEl()?.after(el);
       Promise.all(local(el).map((i) => (i.decode ? i.decode().catch(() => {}) : 0))).then(() => {
-        if (my !== token || !el.isConnected) { el.remove(); return; }
+        if (my !== token || !el.isConnected) { el.remove(); shown?.(true); return; }
         el.style.visibility = ""; side?.remove(); side = el;
         if (stEl()) stEl().style.visibility = "hidden";
-        end?.();
+        end?.(); shown?.();
         hangDue(side);
         setTimeout(() => near(k), 400);
       });
@@ -260,10 +263,16 @@ export function wire(root, id, d, c) {
     if (to < 0 || to > reach(d)) return;
     slide(L, sec, to);
   };
+  // 那一幅畫心在第 k 段牆上的框（站圖像素；那一段看不到它就是 null）與那一段的層
+  const sightOf = (k, i) => { const e = i >= 0 ? VIEW[SECS[k]]?.cells[i]?.[shapeOf(list[i])] : null; return e?.q ? bb(e.q) : null; };
+  const layerAt = (k) => (k === 0 ? stEl() : side?.dataset.id === SECS[k] ? side : null);
   taps.addEventListener("click", (e) => {
     const a = e.target.closest("a[data-date]"); if (!a) return;
     e.preventDefault();
-    if (!root.classList.contains("moving")) toWork(a.dataset.date, sec);
+    if (root.classList.contains("moving")) return;
+    const date = a.dataset.date, href = `#/museum/${date}`, layer = layerAt(sec), rect = sightOf(sec, list.findIndex((w) => w.date === date));
+    resume = { date, sec };
+    enter(c, layer && rect ? { href, layer, rect } : { href });
   });
   root.querySelector(".pl-hot")?.after(taps);
   gone.push(() => { token++; taps.remove(); side?.remove(); side = null; if (stEl()) stEl().style.visibility = ""; delete root.dataset.galerieSec; });
@@ -308,9 +317,13 @@ export function wire(root, id, d, c) {
 
   // straight back from a work's page: the stretch of wall it hangs in (once)
   // (the one tapped, or another one reached by ‹ › on its page: then the stretch it is seen in, if not on the one left)
-  const back = resume?.date ? list.findIndex((w) => w.date === resume.date) : -1, was = resume?.sec ?? 0;
+  const came = Boolean(resume?.date), back = came ? list.findIndex((w) => w.date === resume.date) : -1, was = resume?.sec ?? 0;
   const seenOn = (i, k) => Boolean(VIEW[SECS[k]]?.cells[i]?.[shapeOf(list[i])]?.q);
   resume = null;
-  L.show(back < 0 ? 0 : Math.min(seenOn(back, was) ? was : secOf(back), reach(d)));
+  const at = back < 0 ? 0 : Math.min(seenOn(back, was) ? was : secOf(back), reach(d));
+  if (!came || !c.pullBack) { L.show(at); return () => gone.forEach((g) => g()); }
+  // 從作品退回：那一段牆擺好時交給引擎，從那一幅（不在牆上的較舊作品：沒有框，引擎只淡掉）縮回來。pullBack 要在 wire 裡同步叫
+  let fin; c.pullBack(new Promise((r) => { fin = r; }));
+  L.show(at, null, (lost) => { const rect = lost ? null : sightOf(at, back), layer = rect ? layerAt(at) : null; fin({ layer, rect: layer ? rect : null }); });
   return () => gone.forEach((g) => g());
 }
