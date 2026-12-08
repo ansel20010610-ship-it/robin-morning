@@ -1,0 +1,1132 @@
+{
+ "id": "kerze1",
+ "outputs": [
+  "layers",
+  "pages"
+ ],
+ "view": {
+  "elev": 20,
+  "light": [
+   -0.55,
+   -0.4,
+   0.73
+  ],
+  "fit": [
+   60,
+   30,
+   1140,
+   870
+  ]
+ },
+ "spine": [
+  [
+   613.3,
+   540.6,
+   215.0
+  ],
+  [
+   617.8,
+   565.0,
+   191.2
+  ],
+  [
+   620.5,
+   589.5,
+   167.5
+  ],
+  [
+   621.4,
+   614.0,
+   143.8
+  ],
+  [
+   620.6,
+   638.5,
+   120.0
+  ],
+  [
+   618.1,
+   663.0,
+   96.2
+  ],
+  [
+   613.8,
+   687.5,
+   72.5
+  ],
+  [
+   607.8,
+   712.0,
+   48.8
+  ],
+  [
+   600.0,
+   736.5,
+   25.0
+  ]
+ ],
+ "radius": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0.025,
+   10,
+   10
+  ],
+  [
+   0.06,
+   15,
+   15
+  ],
+  [
+   0.1,
+   15.5,
+   15.5
+  ],
+  [
+   0.135,
+   12.5,
+   12.5
+  ],
+  [
+   0.17,
+   16,
+   16
+  ],
+  [
+   0.25,
+   18,
+   18
+  ],
+  [
+   0.33,
+   16.5,
+   16.5
+  ],
+  [
+   0.38,
+   14.5,
+   14.5
+  ],
+  [
+   0.55,
+   15,
+   15
+  ],
+  [
+   0.72,
+   13.5,
+   13.5
+  ],
+  [
+   0.86,
+   11,
+   11
+  ],
+  [
+   0.95,
+   8,
+   8
+  ],
+  [
+   1,
+   0,
+   0
+  ]
+ ],
+ "belly": 1,
+ "caps": true,
+ "grainBlot": 0.25,
+ "eye": {
+  "s": 0.055,
+  "theta": 1.05,
+  "r": 4.6,
+  "protrude": 0.25,
+  "up": 0.2,
+  "dome": 0.9,
+  "pupil": [
+   0.01,
+   0.01
+  ],
+  "glow": {
+   "fill": "eyeGlow",
+   "r": 2.2,
+   "alpha": 0.5
+  }
+ },
+ "hatch": {
+  "main": {
+   "ring": {
+    "W": 1.9,
+    "d": [
+     0.4,
+     0.95
+    ]
+   },
+   "diag": {
+    "h": 4.6,
+    "W": 1.1,
+    "c": 1.3,
+    "d": [
+     0.02,
+     0.8
+    ]
+   }
+  }
+ },
+ "wet": {
+  "*": 0.15,
+  "eye": 1
+ },
+ "stipple": 0.3,
+ "tone": {
+  "skin": 0.97,
+  "stripe": 0.88,
+  "amb": 0.55,
+  "spec": 14,
+  "hl0": 0.4,
+  "hl1": 0.76
+ },
+ "zones": [
+  {
+   "fill": "char",
+   "s": [
+    0,
+    0.11
+   ],
+   "th": [
+    0,
+    3.1416
+   ],
+   "soft": 3
+  }
+ ],
+ "layers": [
+  "shadow",
+  "halo",
+  "wing",
+  "body",
+  "eyes",
+  "bloom",
+  "lids"
+ ],
+ "follow": {
+  "eyes": "body",
+  "lids": "body",
+  "halo": "body",
+  "bloom": "body"
+ },
+ "pivots": {
+  "wing": 0.13
+ },
+ "parts": [
+  {
+   "use": "insectwing",
+   "sides": "far",
+   "hind": false,
+   "fore": {
+    "at": 0.13,
+    "ang": 90.8,
+    "len": 250,
+    "th": 0.5,
+    "dihedral": 0,
+    "eye": false,
+    "w": [
+     [
+      0,
+      4,
+      8
+     ],
+     [
+      0.1,
+      8,
+      40
+     ],
+     [
+      0.25,
+      12,
+      78
+     ],
+     [
+      0.4,
+      13,
+      92
+     ],
+     [
+      0.55,
+      11,
+      86
+     ],
+     [
+      0.7,
+      8,
+      62
+     ],
+     [
+      0.83,
+      5,
+      36
+     ],
+     [
+      0.93,
+      2,
+      14
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ],
+    "marks": [
+     {
+      "c": [
+       0.4,
+       0
+      ],
+      "r": [
+       105.0,
+       40
+      ],
+      "grad": [
+       [
+        0,
+        "core",
+        0.95
+       ],
+       [
+        0.4,
+        "core",
+        0.7
+       ],
+       [
+        1,
+        "core",
+        0
+       ]
+      ],
+      "over": true
+     },
+     {
+      "c": [
+       0.86,
+       0
+      ],
+      "r": [
+       50.0,
+       40
+      ],
+      "grad": [
+       [
+        0,
+        "tipR",
+        0.7
+       ],
+       [
+        1,
+        "tipR",
+        0
+       ]
+      ]
+     }
+    ]
+   },
+   "margin": {
+    "lead": 0.98,
+    "trail": 0.95
+   },
+   "marginBarbs": {
+    "step": 5,
+    "angle": 14,
+    "W": 0.4
+   },
+   "velvet": {
+    "fill": "velvet",
+    "r": 0.26,
+    "a": 0.9
+   },
+   "veins": false,
+   "dust": false,
+   "barbs": {
+    "step": 3.4,
+    "angle": 10,
+    "W": 0.5
+   },
+   "rachis": 0,
+   "onlyIn": [
+    "default",
+    "moon",
+    "gold",
+    "blue",
+    "form-dusk"
+   ]
+  },
+  {
+   "use": "insectwing",
+   "sides": "near",
+   "hind": false,
+   "fore": {
+    "at": 0.13,
+    "ang": 90.8,
+    "len": 244,
+    "th": 0.5,
+    "dihedral": 0,
+    "eye": false,
+    "w": [
+     [
+      0,
+      4,
+      8
+     ],
+     [
+      0.1,
+      8,
+      40
+     ],
+     [
+      0.25,
+      12,
+      78
+     ],
+     [
+      0.4,
+      13,
+      92
+     ],
+     [
+      0.55,
+      11,
+      86
+     ],
+     [
+      0.7,
+      8,
+      62
+     ],
+     [
+      0.83,
+      5,
+      36
+     ],
+     [
+      0.93,
+      2,
+      14
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ],
+    "marks": [
+     {
+      "c": [
+       0.4,
+       0
+      ],
+      "r": [
+       102.47999999999999,
+       40
+      ],
+      "grad": [
+       [
+        0,
+        "core",
+        0.95
+       ],
+       [
+        0.4,
+        "core",
+        0.7
+       ],
+       [
+        1,
+        "core",
+        0
+       ]
+      ],
+      "over": true
+     },
+     {
+      "c": [
+       0.86,
+       0
+      ],
+      "r": [
+       48.800000000000004,
+       40
+      ],
+      "grad": [
+       [
+        0,
+        "tipR",
+        0.7
+       ],
+       [
+        1,
+        "tipR",
+        0
+       ]
+      ]
+     }
+    ]
+   },
+   "margin": {
+    "lead": 0.98,
+    "trail": 0.95
+   },
+   "marginBarbs": {
+    "step": 5,
+    "angle": 14,
+    "W": 0.4
+   },
+   "velvet": {
+    "fill": "velvet",
+    "r": 0.26,
+    "a": 0.9
+   },
+   "veins": false,
+   "dust": false,
+   "barbs": {
+    "step": 3.4,
+    "angle": 10,
+    "W": 0.5
+   },
+   "rachis": 0,
+   "onlyIn": [
+    "default",
+    "moon",
+    "gold",
+    "blue",
+    "form-dusk"
+   ]
+  },
+  {
+   "use": "insectwing",
+   "sides": "far",
+   "hind": false,
+   "fore": {
+    "at": 0.13,
+    "ang": 90.8,
+    "len": 320.0,
+    "th": 0.5,
+    "dihedral": 0,
+    "eye": false,
+    "w": [
+     [
+      0,
+      3,
+      6
+     ],
+     [
+      0.1,
+      7,
+      30
+     ],
+     [
+      0.28,
+      10,
+      54
+     ],
+     [
+      0.45,
+      10,
+      60
+     ],
+     [
+      0.62,
+      8,
+      50
+     ],
+     [
+      0.78,
+      5,
+      32
+     ],
+     [
+      0.91,
+      2,
+      12
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ],
+    "marks": [
+     {
+      "c": [
+       0.4,
+       0
+      ],
+      "r": [
+       134.4,
+       40
+      ],
+      "grad": [
+       [
+        0,
+        "core",
+        0.95
+       ],
+       [
+        0.4,
+        "core",
+        0.7
+       ],
+       [
+        1,
+        "core",
+        0
+       ]
+      ],
+      "over": true
+     },
+     {
+      "c": [
+       0.86,
+       0
+      ],
+      "r": [
+       64.0,
+       40
+      ],
+      "grad": [
+       [
+        0,
+        "tipR",
+        0.7
+       ],
+       [
+        1,
+        "tipR",
+        0
+       ]
+      ]
+     }
+    ]
+   },
+   "margin": {
+    "lead": 0.98,
+    "trail": 0.95
+   },
+   "marginBarbs": {
+    "step": 7,
+    "angle": 10,
+    "W": 0.3
+   },
+   "velvet": {
+    "fill": "velvet",
+    "r": 0.26,
+    "a": 0.9
+   },
+   "veins": false,
+   "dust": false,
+   "barbs": {
+    "step": 6,
+    "angle": 8,
+    "W": 0.35
+   },
+   "rachis": 0,
+   "onlyIn": [
+    "form-night"
+   ]
+  },
+  {
+   "use": "insectwing",
+   "sides": "near",
+   "hind": false,
+   "fore": {
+    "at": 0.13,
+    "ang": 90.8,
+    "len": 312.32,
+    "th": 0.5,
+    "dihedral": 0,
+    "eye": false,
+    "w": [
+     [
+      0,
+      3,
+      6
+     ],
+     [
+      0.1,
+      7,
+      30
+     ],
+     [
+      0.28,
+      10,
+      54
+     ],
+     [
+      0.45,
+      10,
+      60
+     ],
+     [
+      0.62,
+      8,
+      50
+     ],
+     [
+      0.78,
+      5,
+      32
+     ],
+     [
+      0.91,
+      2,
+      12
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ],
+    "marks": [
+     {
+      "c": [
+       0.4,
+       0
+      ],
+      "r": [
+       131.1744,
+       40
+      ],
+      "grad": [
+       [
+        0,
+        "core",
+        0.95
+       ],
+       [
+        0.4,
+        "core",
+        0.7
+       ],
+       [
+        1,
+        "core",
+        0
+       ]
+      ],
+      "over": true
+     },
+     {
+      "c": [
+       0.86,
+       0
+      ],
+      "r": [
+       62.464,
+       40
+      ],
+      "grad": [
+       [
+        0,
+        "tipR",
+        0.7
+       ],
+       [
+        1,
+        "tipR",
+        0
+       ]
+      ]
+     }
+    ]
+   },
+   "margin": {
+    "lead": 0.98,
+    "trail": 0.95
+   },
+   "marginBarbs": {
+    "step": 7,
+    "angle": 10,
+    "W": 0.3
+   },
+   "velvet": {
+    "fill": "velvet",
+    "r": 0.26,
+    "a": 0.9
+   },
+   "veins": false,
+   "dust": false,
+   "barbs": {
+    "step": 6,
+    "angle": 8,
+    "W": 0.35
+   },
+   "rachis": 0,
+   "onlyIn": [
+    "form-night"
+   ]
+  },
+  {
+   "use": "appendage",
+   "type": "feeler",
+   "at": 0.03,
+   "th": 0.55,
+   "side": "both",
+   "joints": [
+    [
+     4,
+     6,
+     14
+    ],
+    [
+     2,
+     12,
+     12
+    ],
+    [
+     -4,
+     12,
+     4
+    ]
+   ],
+   "r": 0.95,
+   "tip": 0.5,
+   "fill": "feeler",
+   "wet": 0.2,
+   "layer": "body",
+   "before": "body",
+   "after": "body"
+  },
+  {
+   "use": "appendage",
+   "type": "feeler",
+   "name": "leg0",
+   "at": 0.17,
+   "th": 1.5,
+   "side": "both",
+   "joints": [
+    [
+     2,
+     8,
+     0
+    ],
+    [
+     -3,
+     5,
+     -9
+    ],
+    [
+     -4,
+     1,
+     -7
+    ]
+   ],
+   "r": 1.05,
+   "tip": 0.55,
+   "fill": "leg",
+   "wet": 0.2,
+   "layer": "body",
+   "before": "body",
+   "after": "body"
+  },
+  {
+   "use": "appendage",
+   "type": "feeler",
+   "name": "leg1",
+   "at": 0.215,
+   "th": 1.5,
+   "side": "both",
+   "joints": [
+    [
+     0,
+     9,
+     -1
+    ],
+    [
+     -5,
+     4,
+     -10
+    ],
+    [
+     -5,
+     0,
+     -7
+    ]
+   ],
+   "r": 1.05,
+   "tip": 0.55,
+   "fill": "leg",
+   "wet": 0.2,
+   "layer": "body",
+   "before": "body",
+   "after": "body"
+  },
+  {
+   "use": "appendage",
+   "type": "feeler",
+   "name": "leg2",
+   "at": 0.26,
+   "th": 1.5,
+   "side": "both",
+   "joints": [
+    [
+     -2,
+     8,
+     -2
+    ],
+    [
+     -7,
+     3,
+     -10
+    ],
+    [
+     -6,
+     0,
+     -7
+    ]
+   ],
+   "r": 1.05,
+   "tip": 0.55,
+   "fill": "leg",
+   "wet": 0.2,
+   "layer": "body",
+   "before": "body",
+   "after": "body"
+  },
+  {
+   "use": "pattern",
+   "streaks": {
+    "n": 46,
+    "seed": 5,
+    "s": [
+     0.14,
+     0.97
+    ],
+    "th": [
+     0,
+     2.4
+    ],
+    "len": [
+     0.05,
+     0.12
+    ],
+    "w": 1.6,
+    "dark": 0.45
+   }
+  },
+  {
+   "use": "glow",
+   "type": "point",
+   "at": [
+    613.3,
+    465.4,
+    295.0
+   ],
+   "r": 80,
+   "name": "flameGlow",
+   "bloom": {
+    "r": 1.0,
+    "alpha": 0.4
+   }
+  },
+  {
+   "use": "glow",
+   "type": "trail",
+   "from": 0.04,
+   "dir": [
+    -0.8,
+    0.25,
+    -0.5
+   ],
+   "len": 280,
+   "w": 30,
+   "n": 12,
+   "name": "heat",
+   "before": "body",
+   "bloom": false
+  }
+ ],
+ "palette": {
+  "body": "#fbf8f0",
+  "bodyA": 0.95,
+  "shade": "#a29886",
+  "edge": "#3a3128",
+  "sky": "#c8d2e0",
+  "sheen": "#fffdf6",
+  "char": "#2e2420",
+  "eyeball": "#2a160c",
+  "iris": [
+   "#ffd27a",
+   "#e0782a",
+   "#6a2a0c"
+  ],
+  "eyeGlow": "#ffb04a",
+  "feeler": "#2e2420",
+  "feelerA": 0.9,
+  "leg": "#3a2e28",
+  "legA": 0.9,
+  "wing": "#f4a83e",
+  "wingA": 0.9,
+  "margin": "#e0703a",
+  "marginA": 0.8,
+  "tipR": "#c8341c",
+  "velvet": "#3d5aa6",
+  "core": "#fff4c8",
+  "lumen": "#ffc46a",
+  "lumenCore": "#fff6dc",
+  "lumenA": 0.08
+ },
+ "forms": {
+  "dusk": {
+   "wing": "#f2a23c"
+  },
+  "night": {
+   "tipR": "#a8c8f0",
+   "wing": "#eef6ff",
+   "wingA": 0.4,
+   "margin": "#86aee8",
+   "marginA": 0.65,
+   "velvet": "#3d64b8",
+   "core": "#ffffff",
+   "lumen": "#cfe0ff",
+   "lumenCore": "#ffffff",
+   "eyeGlow": "#bcd4ff"
+  }
+ },
+ "gilt": [
+  [
+   "0",
+   "#6b400e"
+  ],
+  [
+   ".22",
+   "#a8741f"
+  ],
+  [
+   ".42",
+   "#d9ab45"
+  ],
+  [
+   ".58",
+   "#f3d98c"
+  ],
+  [
+   ".7",
+   "#fff4cf"
+  ],
+  [
+   ".82",
+   "#e2b752"
+  ],
+  [
+   "1",
+   "#8c5a15"
+  ]
+ ],
+ "goldBody": [
+  [
+   "0",
+   "#7a4a06"
+  ],
+  [
+   ".12",
+   "#b07a12"
+  ],
+  [
+   ".28",
+   "#e0a92a"
+  ],
+  [
+   ".42",
+   "#f7d45e"
+  ],
+  [
+   ".5",
+   "#fff0b0"
+  ],
+  [
+   ".58",
+   "#f0c040"
+  ],
+  [
+   ".72",
+   "#b8800e"
+  ],
+  [
+   ".86",
+   "#e2ae2e"
+  ],
+  [
+   "1",
+   "#8a560a"
+  ]
+ ],
+ "shinies": {
+  "moon": {
+   "tipR": "#b8c2d2",
+   "leg": "#6c7484",
+   "body": "#f6f7fa",
+   "shade": "#8e98aa",
+   "char": "#7c8494",
+   "wing": "#eef2f8",
+   "wingA": 0.8,
+   "margin": "#a8b4c8",
+   "velvet": "#9aa8c0",
+   "core": "#ffffff",
+   "lumen": "#eef2fa",
+   "lumenCore": "#ffffff",
+   "eyeGlow": "#e8eefa",
+   "feeler": "#7c8494",
+   "iris": [
+    "#ffffff",
+    "#c8d0dc",
+    "#6c7890"
+   ]
+  },
+  "gold": {
+   "tipR": "#9a5a0a",
+   "leg": "#5a3406",
+   "wing": "url(#goldBody)",
+   "wingA": 1,
+   "margin": "#8a4a08",
+   "velvet": "#7a4a06",
+   "body": "url(#goldBody)",
+   "char": "#5a3406",
+   "core": "#fff6d0",
+   "lumen": "#ffe08a",
+   "feeler": "#7a4a06",
+   "leaf": true,
+   "hammer": true,
+   "glazeA": [
+    0.26,
+    0.3,
+    0.34
+   ]
+  },
+  "blue": {
+   "tipR": "#1d4a9b",
+   "leg": "#1d3f8f",
+   "body": "#f6f8fa",
+   "shade": "#86a0c6",
+   "edge": "#1d3a78",
+   "char": "#1d3f8f",
+   "wing": "#e6eef9",
+   "wingA": 0.85,
+   "margin": "#1d4a9b",
+   "velvet": "#1d3f8f",
+   "core": "#ffffff",
+   "lumen": "#b8d0f2",
+   "eyeGlow": "#9fb8e0",
+   "feeler": "#1d3f8f",
+   "iris": [
+    "#9fb8e0",
+    "#3a62a8",
+    "#173a78"
+   ]
+  }
+ },
+ "note": "燭芯小蝶（三、9 器二，kerze 線）。白燭芯直立的身＋一對翅合成一朵燭焰（insectwing 改形：翅往上、內緣窄外緣寬，遠近兩片長短不一像焰在抖）；暮焰＝原色寬焰、夜焰＝onlyIn 換一對細高淡藍的翅；焰根藍（velvet）、焰心白（marks grad over）、翅尖紅（margin）；光＝glow point（lumen 甲）、熱氣＝glow trail。原稿由 接力單_附件/三9_1208/畫師/kerze/原稿/gen_kerze1.py 產生。"
+}
