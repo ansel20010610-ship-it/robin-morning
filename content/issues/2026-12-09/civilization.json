@@ -7,7 +7,7 @@
   "form": "timeline",
   "voice": "lecturer",
   "topic_key": "civilization:belgium-grouchy-waterloo-1815",
-  "updated_at": "2026-12-09T02:02:00+08:00",
+  "updated_at": "2026-12-09T02:11:07+08:00",
   "spoiler": null,
   "disclaimer": null,
   "hero": {
@@ -15,7 +15,7 @@
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Emmanuel_de_Grouchy_2.jpg/1280px-Emmanuel_de_Grouchy_2.jpg",
     "width": 1259,
     "height": 1940,
-    "alt": "一幅直長的全身油畫像。一名頭髮稀疏、鬢角灰白的男子站在戶外岩石上，左手叉腰，右手搭在一塊鋪著黑布的石頭上，石上放著帽子和一把軍刀。他穿深藍色軍服，肩上是金色肩章，袖口有金色刺繡，胸前斜披一條寬紅色綬帶，掛著幾枚勳章；褲子是紅褐色，側邊有金色飾條。他身後左側站著一匹白馬，右下角堆著幾本書和捲起的紙，背景是陰沉的天空。",
+    "alt": "一幅直長的全身油畫像。一名頭髮稀疏、鬢角灰白的男子站在戶外岩石上，右手叉腰，左手搭在一個鋪著黑布的台座上，台上放著帽子、一把軍刀和一根藍底金星的元帥權杖。他穿深藍色軍服，肩上是金色肩章，袖口有金色刺繡，胸前斜披一條寬紅色綬帶，掛著幾枚勳章；褲子是紅褐色，側邊有金色飾條。他身後左側站著一匹白馬，右下角堆著幾本書和捲起的紙，背景是陰沉的天空。",
     "caption": "格魯希的全身像，法國畫家 Jean-Sébastien Rouillard 1835 年畫的油畫。凡爾賽宮藏有 Rouillard 這一年畫的格魯希像（館藏號 MV 1175，215×130 公分），畫題稱他「1831 年法國元帥」：滑鐵盧後他被放逐美國，1831 年才拿回元帥頭銜。畫這張像時，他已經跟部下熱拉爾為滑鐵盧那天早上吵了十幾年。",
     "credit": "Jean-Sébastien Rouillard；凡爾賽宮館藏資料據 Commons 同作品另一檔（Joconde 資料庫 000PE004850）；本影像上傳來源 napoleononline.ca",
     "license": "Public domain",
@@ -26,11 +26,11 @@
   "body": [
     {
       "type": "p",
-      "text": "1815 年 6 月 18 日上午十一點左右，比利時有個小村子叫瓦爾安，一位法國元帥在村裡的公證人家吃早餐。他手下一位將軍後來寫信說，自己進門時，看見元帥在吃**草莓**。大約半個鐘頭後，花園裡的人聽見遠處傳來砲聲。雨停之後，砲聲響到地面都在震。那是**滑鐵盧戰役**開打了，戰場在直線大約二十公里外。"
+      "text": "1815 年 6 月 18 日上午十一點左右，比利時有個小村子叫瓦爾安，拿破崙手下一位元帥在村裡的公證人家吃早餐。他手下一位將軍後來寫信說，自己進門時，看見元帥在吃**草莓**。大約半個鐘頭後，花園裡的人聽見遠處傳來砲聲。雨停之後，砲聲響到地面都在震。那是**滑鐵盧戰役**開打了，戰場在直線大約二十公里外。"
     },
     {
       "type": "p",
-      "text": "這位元帥叫**格魯希**，48 歲，春天才被拿破崙封為元帥。拿破崙那年 3 月從流放的島上回到法國，重新掌權，6 月在比利時要同時對付兩支軍隊：威靈頓帶的英國和盟軍，還有布呂歇爾帶的普魯士軍。16 日他打退普魯士軍，隔天把軍隊分成兩半：自己去打威靈頓，派格魯希帶三萬三千多人去追普魯士軍。"
+      "text": "這位元帥叫**格魯希**，48 歲，春天才被拿破崙封為元帥。拿破崙那年 3 月從流放的島上回到法國，重新掌權，6 月在比利時要同時對付兩支軍隊：一支是威靈頓帶的英國和盟軍，一支是普魯士軍。16 日他打退普魯士軍，隔天把軍隊分成兩半：自己去打威靈頓，派格魯希帶三萬三千多人去追普魯士軍。"
     },
     {
       "type": "p",
@@ -133,7 +133,7 @@
     },
     {
       "type": "p",
-      "text": "兩個人都以為普魯士軍往東退，回自己的補給基地。其實他們往北退到瓦夫爾，那裡離威靈頓不遠。那天下大雨，路很爛，格魯希的部隊一整天走不到十一公里。晚上他寫信給拿破崙，說普魯士軍有一路應該去了瓦夫爾，「也許有一部分要去和威靈頓會合」。"
+      "text": "兩個人都以為普魯士軍往東退，回自己的補給基地。其實他們往北退到瓦夫爾，那裡離威靈頓不遠。那天下大雨，路很爛，格魯希的部隊一整天只往前推了十一公里上下。晚上他寫信給拿破崙，說普魯士軍有一路應該去了瓦夫爾，「也許有一部分要去和威靈頓會合」。"
     },
     {
       "type": "p",
@@ -145,7 +145,7 @@
     },
     {
       "type": "p",
-      "text": "十點多，格魯希到了瓦爾安，在公證人家下馬，寫信給拿破崙，說今晚預計在瓦夫爾集結。熱拉爾大約十一點找來。十一點半，砲聲響起。熱拉爾的參謀記下，元帥自己也猜這是「第二場瓦格拉姆」。瓦格拉姆是 1809 年拿破崙打奧地利的一仗，大砲用得特別多，死傷很重。"
+      "text": "十點多，格魯希到了瓦爾安，在公證人家下馬，寫信給拿破崙，說今晚預計在瓦夫爾集結。熱拉爾大約十一點找來。十一點半，砲聲響起。熱拉爾的參謀記下，元帥也猜，那邊打的是像瓦格拉姆那樣的大仗：六年前拿破崙在瓦格拉姆打贏奧地利，大砲用得特別多，死傷很重。"
     },
     {
       "type": "p",
@@ -154,7 +154,7 @@
     {
       "type": "svg",
       "title": "砲聲在西邊，他往瓦夫爾走",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 560\" role=\"img\" aria-label=\"位置示意圖。左邊是滑鐵盧戰場聖讓山與普朗斯努瓦村，右邊是瓦夫爾、瓦爾安與讓布盧，中間一條代勒河由南往北流到瓦夫爾。實線箭頭是格魯希 6 月 18 日實際走的路：從讓布盧往北到瓦爾安，再經 Nil-Saint-Vincent 往西北到瓦夫爾。虛線是熱拉爾主張的方向：從瓦爾安往西北到穆斯蒂過代勒河，再往西到普朗斯努瓦，直線約 20 公里。點線是普魯士軍從瓦夫爾經聖朗貝爾往戰場。\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path class=\"ink\" d=\"M0,0 L10,5 L0,10 z\"/></marker><marker id=\"aa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path class=\"accent\" d=\"M0,0 L10,5 L0,10 z\"/></marker><marker id=\"am\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path class=\"muted\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text x=\"16\" y=\"26\" font-size=\"15\" font-weight=\"bold\">1815 年 6 月 18 日：砲聲在西邊，格魯希朝瓦夫爾走</text><text class=\"muted\" x=\"16\" y=\"46\" font-size=\"11\">位置示意，不按比例；依 OpenStreetMap 座標約略換算，路線依 Ropes（1892）、Kelly（1905）的敘述</text><line class=\"muted\" x1=\"606\" y1=\"96\" x2=\"606\" y2=\"68\" stroke-width=\"1.5\" marker-end=\"url(#am)\"/><text class=\"muted\" x=\"606\" y=\"112\" font-size=\"11\" text-anchor=\"middle\">北</text><polyline class=\"soft line\" points=\"300,330 306,290 309,258 311,215 315,180 338,152 371,122 392,72\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text class=\"muted\" x=\"314\" y=\"318\" font-size=\"11\" text-anchor=\"start\">代勒河（Dyle）</text><polyline class=\"muted line\" points=\"363,125 180,199 97,243\" stroke-width=\"2\" stroke-dasharray=\"2 5\" stroke-linecap=\"round\" marker-end=\"url(#am)\"/><circle class=\"muted\" cx=\"180\" cy=\"199\" r=\"3\"/><text class=\"muted\" x=\"180\" y=\"189\" font-size=\"11\" text-anchor=\"middle\">聖朗貝爾</text><text class=\"muted\" x=\"250\" y=\"118\" font-size=\"11\" text-anchor=\"middle\">普軍從瓦夫爾往戰場</text><polyline class=\"accent line\" points=\"492,351 309,255 99,251\" stroke-width=\"2.2\" stroke-dasharray=\"8 6\" marker-end=\"url(#aa)\"/><text class=\"accent\" x=\"200\" y=\"322\" font-size=\"11\" text-anchor=\"middle\">熱拉爾主張：過河往砲聲走</text><text class=\"accent\" x=\"200\" y=\"338\" font-size=\"11\" text-anchor=\"middle\">瓦爾安到普朗斯努瓦直線約 20 公里</text><polyline class=\"ink line\" points=\"496,482 498,363 466,300 379,129\" stroke-width=\"2.4\" stroke-linejoin=\"round\" marker-end=\"url(#ah)\"/><text x=\"452\" y=\"206\" font-size=\"11\" text-anchor=\"start\">格魯希實際走的路</text><text class=\"muted\" x=\"452\" y=\"221\" font-size=\"11\" text-anchor=\"start\">瓦爾安到瓦夫爾直線約 13 公里</text><circle class=\"gold\" cx=\"66\" cy=\"185\" r=\"8\"/><text x=\"66\" y=\"155\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"start\">滑鐵盧戰場</text><text class=\"muted\" x=\"66\" y=\"170\" font-size=\"10.5\" text-anchor=\"start\">聖讓山（Mont-Saint-Jean）</text><circle class=\"gold\" cx=\"87\" cy=\"249\" r=\"5\"/><text x=\"81\" y=\"277\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"start\">普朗斯努瓦</text><text class=\"muted\" x=\"81\" y=\"292\" font-size=\"10.5\" text-anchor=\"start\">普軍約 16:30 起從這側攻</text><circle class=\"accent\" cx=\"371\" cy=\"121\" r=\"6\"/><text x=\"383\" y=\"113\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"start\">瓦夫爾（Wavre）</text><text class=\"muted\" x=\"383\" y=\"128\" font-size=\"10.5\" text-anchor=\"start\">蒂爾曼的普軍守城</text><circle class=\"ink\" cx=\"309\" cy=\"255\" r=\"4\"/><text x=\"317\" y=\"273\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"start\">穆斯蒂的橋</text><circle class=\"ink\" cx=\"315\" cy=\"177\" r=\"4\"/><text x=\"305\" y=\"167\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"end\">利馬勒的橋</text><circle class=\"ink\" cx=\"466\" cy=\"300\" r=\"3.5\"/><text x=\"476\" y=\"304\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"start\">Nil-Saint-Vincent</text><circle class=\"accent\" cx=\"498\" cy=\"355\" r=\"7\"/><text x=\"484\" y=\"381\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"end\">瓦爾安（Walhain）</text><text class=\"muted\" x=\"484\" y=\"396\" font-size=\"10.5\" text-anchor=\"end\">約 11:30 在這裡聽見砲聲</text><circle class=\"ink\" cx=\"496\" cy=\"490\" r=\"4\"/><text x=\"508\" y=\"494\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"start\">讓布盧（Gembloux）</text><text class=\"muted\" x=\"508\" y=\"509\" font-size=\"10.5\" text-anchor=\"start\">17 日晚紮營</text></svg>",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 560\" role=\"img\" aria-label=\"位置示意圖。左邊是滑鐵盧戰場聖讓山與普朗斯努瓦村，右邊是瓦夫爾、瓦爾安與讓布盧，中間一條代勒河由南往北流到瓦夫爾。實線箭頭是格魯希 6 月 18 日實際走的路：從讓布盧往北到瓦爾安，再往西北到瓦夫爾。虛線是熱拉爾主張的方向：從瓦爾安往西北到穆斯蒂過代勒河，再往西到普朗斯努瓦，直線約 20 公里。點線是普魯士軍從瓦夫爾經聖朗貝爾往戰場。\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path class=\"ink\" d=\"M0,0 L10,5 L0,10 z\"/></marker><marker id=\"aa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path class=\"accent\" d=\"M0,0 L10,5 L0,10 z\"/></marker><marker id=\"am\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path class=\"muted\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text x=\"16\" y=\"26\" font-size=\"15\" font-weight=\"bold\">1815 年 6 月 18 日：砲聲在西邊，格魯希朝瓦夫爾走</text><text class=\"muted\" x=\"16\" y=\"46\" font-size=\"11\">位置示意，不按比例；依 OpenStreetMap 座標約略換算，路線依 Ropes（1892）、Kelly（1905）的敘述</text><line class=\"muted\" x1=\"606\" y1=\"96\" x2=\"606\" y2=\"68\" stroke-width=\"1.5\" marker-end=\"url(#am)\"/><text class=\"muted\" x=\"606\" y=\"112\" font-size=\"11\" text-anchor=\"middle\">北</text><polyline class=\"soft line\" points=\"300,330 306,290 309,258 311,215 315,180 338,152 371,122 392,72\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text class=\"muted\" x=\"314\" y=\"318\" font-size=\"11\" text-anchor=\"start\">代勒河</text><polyline class=\"muted line\" points=\"363,125 180,199 97,243\" stroke-width=\"2\" stroke-dasharray=\"2 5\" stroke-linecap=\"round\" marker-end=\"url(#am)\"/><circle class=\"muted\" cx=\"180\" cy=\"199\" r=\"3\"/><text class=\"muted\" x=\"180\" y=\"189\" font-size=\"11\" text-anchor=\"middle\">聖朗貝爾</text><text class=\"muted\" x=\"250\" y=\"118\" font-size=\"11\" text-anchor=\"middle\">普軍從瓦夫爾往戰場</text><polyline class=\"accent line\" points=\"492,351 309,255 99,251\" stroke-width=\"2.2\" stroke-dasharray=\"8 6\" marker-end=\"url(#aa)\"/><text class=\"accent\" x=\"200\" y=\"322\" font-size=\"11\" text-anchor=\"middle\">熱拉爾主張：過河往砲聲走</text><text class=\"accent\" x=\"200\" y=\"338\" font-size=\"11\" text-anchor=\"middle\">瓦爾安到普朗斯努瓦直線約 20 公里</text><polyline class=\"ink line\" points=\"496,482 498,363 466,300 379,129\" stroke-width=\"2.4\" stroke-linejoin=\"round\" marker-end=\"url(#ah)\"/><text x=\"452\" y=\"206\" font-size=\"11\" text-anchor=\"start\">格魯希實際走的路</text><text class=\"muted\" x=\"452\" y=\"221\" font-size=\"11\" text-anchor=\"start\">瓦爾安到瓦夫爾直線約 13 公里</text><circle class=\"gold\" cx=\"66\" cy=\"185\" r=\"8\"/><text x=\"66\" y=\"155\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"start\">滑鐵盧戰場</text><circle class=\"gold\" cx=\"87\" cy=\"249\" r=\"5\"/><text x=\"81\" y=\"277\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"start\">普朗斯努瓦</text><text class=\"muted\" x=\"81\" y=\"292\" font-size=\"10.5\" text-anchor=\"start\">普軍約 16:30 起從這側攻</text><circle class=\"accent\" cx=\"371\" cy=\"121\" r=\"6\"/><text x=\"383\" y=\"113\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"start\">瓦夫爾</text><text class=\"muted\" x=\"383\" y=\"128\" font-size=\"10.5\" text-anchor=\"start\">蒂爾曼的普軍守城</text><circle class=\"ink\" cx=\"309\" cy=\"255\" r=\"4\"/><text x=\"317\" y=\"273\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"start\">穆斯蒂的橋</text><circle class=\"ink\" cx=\"315\" cy=\"177\" r=\"4\"/><text x=\"305\" y=\"167\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"end\">利馬勒的橋</text><circle class=\"accent\" cx=\"498\" cy=\"355\" r=\"7\"/><text x=\"484\" y=\"381\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"end\">瓦爾安</text><text class=\"muted\" x=\"484\" y=\"396\" font-size=\"10.5\" text-anchor=\"end\">約 11:30 在這裡聽見砲聲</text><circle class=\"ink\" cx=\"496\" cy=\"490\" r=\"4\"/><text x=\"508\" y=\"494\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"start\">讓布盧</text><text class=\"muted\" x=\"508\" y=\"509\" font-size=\"10.5\" text-anchor=\"start\">17 日晚紮營</text></svg>",
       "caption": "原創示意，不按比例。地點依 OpenStreetMap 座標約略換算；瓦爾安到普朗斯努瓦、到瓦夫爾的直線距離是用同一組座標自算。實線是格魯希 6 月 18 日實際走的路，依 Kelly（1905）；虛線是熱拉爾主張的方向，經代勒河上的橋過河，依 Ropes（1892）對可行路線的分析，只示意方向，不是當天走過的路；點線是普軍比洛等部往戰場的路。",
       "credit": "原創圖解"
     },
@@ -236,7 +236,7 @@
     },
     {
       "type": "p",
-      "text": "1819 年，熱拉爾寫了那封草莓的信。1820 年，拿破崙的回憶錄挖苦格魯希帶著三萬四千人，18 日「既不在滑鐵盧，也不在瓦夫爾前面」。後半句其實不對，他那天下午就在攻瓦夫爾。1829 年兩人各出一本書互相反駁，格魯希改口，承認建議是 11 點半在瓦爾安提的。可是他還是說，將領該服從命令，也沒人能證明他去了就會贏。"
+      "text": "1819 年，熱拉爾寫了那封草莓的信。1820 年，拿破崙的回憶錄挖苦格魯希帶著三萬四千人，18 日既沒到滑鐵盧的戰場上，也不在瓦夫爾前面。後半句其實不對，他那天下午就在攻瓦夫爾。1829 年兩人各出一本書互相反駁，格魯希改口，承認建議是 11 點半在瓦爾安一帶提的。可是他還是說，將領該服從命令，也沒人能證明他去了就會贏。"
     },
     {
       "type": "p",
@@ -248,7 +248,7 @@
     },
     {
       "type": "p",
-      "text": "草莓出自熱拉爾本人的信，不是後人編的。不過「一邊吃草莓一邊拒絕」是後來的濃縮版，熱拉爾只說進門時看見他在吃。花園那一幕的報告，是熱拉爾的部下寫的，有立場。一位美國歷史學者 1892 年算過，往砲聲走要過的那幾座橋沒人守，路程跟去瓦夫爾差不多，所以他認為格魯希該去。他也認為私人感情很可能影響了決定，但承認後來會怎樣，沒人說得準。那位英國軍官怪格魯希沒遠見，也承認大雨爛路對他很不利。2015 年一本法國的書，質疑讓格魯希一個人扛下敗仗。介紹這本書的文章說，他準時趕到就能扭轉戰局？「一點也不確定」。"
+      "text": "草莓出自熱拉爾本人的信，不是後人編的。不過「一邊吃草莓一邊拒絕」是後來的濃縮版，熱拉爾只說進門時看見他在吃。花園那一幕的報告，是熱拉爾的部下寫的，有立場。一位美國歷史學者算過，往砲聲走要過的那幾座橋幾乎沒人守，路程跟去瓦夫爾差不多，所以他認為格魯希該去，也認為私人感情很可能影響了決定。那位英國軍官怪格魯希沒遠見，也承認大雨爛路對他很不利。2015 年一本法文小書，質疑敗仗該不該讓格魯希一個人扛。介紹這本書的文章說，多數作者認定格魯希有罪，這個答案令人滿意嗎？「一點也不確定」。"
     }
   ],
   "sources": [
