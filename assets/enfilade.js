@@ -1363,6 +1363,12 @@ export function alongReady(A, near) {
 // 數字都是編輯部自訂：推近 700 ms、近看放大 600 ms、拉回 650 ms、leave 層淡 200 ms（不是從 enterSub 進去的 160 ms）、幕最多 2500 ms、
 // GPU 拉回時最多等 700 ms；停在七成寬（近看：七成寬或可見高度的 55%，取小的，最多 3 倍）、離它至少 0.35 m；在眼睛下方（上方）超過 10° 的東西，
 // 停下時角度壓到一半、不小於 10°（書房的劃線本在立桌上：停下時在畫面 y 約 1257／1748，不跑到分頁列後面）。
+// 停短（二、5，編輯部自訂；主線 12-08「停在桌子前」）：這幾樣東西推近時沿同一條直線最多走幾公尺（水平），停在那裡再淡進子畫面。
+// 前廳門檻的信插：直推到信插前會從降臨環小圓桌上方 0.18 m 掠過。照桌子外緣算：桌心 (−1.20, 7.60)（vorzimmer.py TX、TY；suite.js
+// vorzimmer.wreath 的 d 3.8 對得上）、欄杆外緣半徑 0.325×0.85＝0.276 m，再留 SUBV.near 0.35 m → 離桌心 0.626 m 那一點，
+// 沿這條路 3.38 m（全長 4.83 m 的 70%）。~weihnacht 的聖誕樹（中心 x +1.20、離端牆 1.15 m、枝最寬約 0.53 m）離這條路最近 2.50 m，
+// 不在路上。重算.sh 的 push_plan 讀這一行（同一個數字）；改了要重算那一組關鍵格。
+const PUSH_STOP = { "vorzimmer.letters": 3.38 };
 const SUBV = { fill: 0.7, ms: 700, zoomMs: 600, pullMs: 650, fade: 200, quick: 160, cap: 2500, wait: 700, zmax: 3, fillH: 0.55, near: 0.35, tilt: 10 };
 let KEYS_IN = 0; // 量測用：最近一次照深度推近用了幾張路上的關鍵格（subInfo 的 keys）
 let SUB = null; // 最後一次 enterSub：{ at, href, kind: "item" | "zoom", item }
@@ -1376,12 +1382,13 @@ const raf = () => new Promise((r) => requestAnimationFrame(() => r()));
 function pushPlan(at, it) {
   const S = P.ST[at], P0 = poseOf(S), [x0, y0, x1, y1] = bbox(it.quad), Z = Number(it.d) || S.masks?.d_wall || 3;
   const c = [(x0 + x1) / 2, (y0 + y1) / 2], X = ((c[0] - VP[0]) / F_PX) * Z, Yd = ((c[1] - VP[1]) / F_PX) * Z; // 右、下為正（公尺）
-  const d1 = Math.max(Math.min(SUBV.near, Z * 0.85), Math.min(Z * 0.85, (Z * (x1 - x0)) / (SUBV.fill * W))), m = Z - d1;
-  const lat = Math.max(-(VP[0] / F_PX) * m * 0.95, Math.min(((W - VP[0]) / F_PX) * m * 0.95, X));
+  const d1 = Math.max(Math.min(SUBV.near, Z * 0.85), Math.min(Z * 0.85, (Z * (x1 - x0)) / (SUBV.fill * W))), m0 = Z - d1;
+  const lat0 = Math.max(-(VP[0] / F_PX) * m0 * 0.95, Math.min(((W - VP[0]) / F_PX) * m0 * 0.95, X));
   const th0 = Math.atan2(Yd, Z), lim = rad(SUBV.tilt), th1 = Math.abs(th0) <= lim ? th0 : Math.sign(th0) * Math.max(lim, Math.abs(th0) / 2);
-  const dz = Math.max(-(VP[1] / F_PX) * m * 0.95, Math.min(((H - VP[1]) / F_PX) * m * 0.95, Yd - Math.tan(th1) * d1)); // 眼睛往下移多少
+  const dz0 = Math.max(-(VP[1] / F_PX) * m0 * 0.95, Math.min(((H - VP[1]) / F_PX) * m0 * 0.95, Yd - Math.tan(th1) * d1)); // 眼睛往下移多少
+  const k = PUSH_STOP[it.id] ? Math.min(1, PUSH_STOP[it.id] / (Math.hypot(lat0, m0) || 1)) : 1, m = m0 * k, lat = lat0 * k, dz = dz0 * k, d = k < 1 ? Z - m : d1; // 停短：同一條直線走到 k（沒停短的照舊，逐位不變）
   const yw = rad(P0[2]), P1 = [P0[0] + Math.cos(yw) * lat - Math.sin(yw) * m, P0[1] + Math.sin(yw) * lat + Math.cos(yw) * m, P0[2], P0[3] - dz];
-  return { P0, P1, s: Z / d1, c, to: [VP[0] + ((X - lat) / d1) * F_PX, VP[1] + ((Yd - dz) / d1) * F_PX] };
+  return { P0, P1, s: Z / d, c, to: [VP[0] + ((X - lat) / d) * F_PX, VP[1] + ((Yd - dz) / d) * F_PX] };
 }
 // 平面放大：c 放大 s 倍搬到 to（translate(tx, ty) scale(s)，原點 0 0），宮殿看得到的那一塊（寬 W、高 hv，圖的像素）一直蓋滿
 function fitT(s, c, to, hv) {
