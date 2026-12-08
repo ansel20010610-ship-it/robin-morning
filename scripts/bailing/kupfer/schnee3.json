@@ -1,0 +1,911 @@
+{
+ "id": "schnee3",
+ "note": "聖燭鈴后（三、8 花一，畫師 schnee）。修長挺直的花莖身子（主幹：綠子房臉→直莖→小鱗莖腳，接 schnee1／2），頭頂三朵白鈴排成小冠（中間高掛、左右垂在兩臂），鈴心各一點燭火暖光（glow point，R1 甲）；腰下裙擺是三層白花瓣（bloom rings 3），兩片窄葉手臂。剪影像點亮的燭台。",
+ "outputs": [
+  "layers",
+  "pages"
+ ],
+ "view": {
+  "elev": 20,
+  "light": [
+   -0.5,
+   -0.3,
+   0.8
+  ],
+  "fit": [
+   300,
+   30,
+   900,
+   860
+  ]
+ },
+ "caps": true,
+ "spine": [
+  [
+   600,
+   170.1,
+   604
+  ],
+  [
+   600,
+   178.2,
+   596
+  ],
+  [
+   600,
+   190.3,
+   584
+  ],
+  [
+   600,
+   204.5,
+   570
+  ],
+  [
+   600,
+   218.6,
+   556
+  ],
+  [
+   600,
+   255.0,
+   520
+  ],
+  [
+   600,
+   315.5,
+   460
+  ],
+  [
+   600,
+   386.2,
+   390
+  ],
+  [
+   600,
+   456.9,
+   320
+  ],
+  [
+   600,
+   527.6,
+   250
+  ],
+  [
+   600,
+   598.3,
+   180
+  ],
+  [
+   600,
+   668.9,
+   110
+  ],
+  [
+   600,
+   719.4,
+   60
+  ],
+  [
+   600,
+   745.7,
+   34
+  ],
+  [
+   600,
+   763.8,
+   16
+  ],
+  [
+   600,
+   776.0,
+   4
+  ]
+ ],
+ "radius": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0.006,
+   11,
+   11
+  ],
+  [
+   0.02,
+   16.5,
+   16.5
+  ],
+  [
+   0.04,
+   17,
+   17
+  ],
+  [
+   0.058,
+   10,
+   10
+  ],
+  [
+   0.08,
+   8,
+   8
+  ],
+  [
+   0.5,
+   10,
+   10
+  ],
+  [
+   0.88,
+   11,
+   11
+  ],
+  [
+   0.92,
+   15,
+   15
+  ],
+  [
+   0.955,
+   20,
+   20
+  ],
+  [
+   0.98,
+   16,
+   16
+  ],
+  [
+   0.995,
+   8,
+   8
+  ],
+  [
+   1,
+   0,
+   0
+  ]
+ ],
+ "belly": 1.0,
+ "layers": [
+  "shadow",
+  "armFar",
+  "stalkC",
+  "plant",
+  "halo",
+  "body",
+  "skirt",
+  "arm",
+  "eyes",
+  "bloom",
+  "lids"
+ ],
+ "stack": [
+  "shadow",
+  "armFar",
+  "stalkC",
+  "plant",
+  "halo",
+  "body",
+  "skirt",
+  "arm",
+  "eyes",
+  "bloom"
+ ],
+ "follow": {
+  "stalkC": "plant",
+  "eyes": "body",
+  "lids": "body",
+  "armFar": "body",
+  "arm": "body",
+  "halo": "plant",
+  "bloom": "plant"
+ },
+ "pivots": {
+  "plant": 0.06,
+  "skirt": 0.45,
+  "arm": 0.33,
+  "armFar": 0.33
+ },
+ "wet": {
+  "*": 0.2,
+  "leaf": 0.25,
+  "dome": 0.3
+ },
+ "stipple": {
+  "*": 1,
+  "main": 0.6
+ },
+ "eye": {
+  "s": 0.026,
+  "theta": 0.3,
+  "r": 4.8,
+  "protrude": 0.2,
+  "up": 0.05,
+  "dome": 0.9,
+  "pupil": "round"
+ },
+ "tone": {
+  "skin": 0.78,
+  "stripe": 0.6,
+  "amb": 0.36,
+  "spec": 18,
+  "hl0": 0.42,
+  "hl1": 0.78
+ },
+ "zones": [
+  {
+   "fill": "ovary",
+   "alpha": "ovaryA",
+   "th": [
+    0,
+    3.1416
+   ],
+   "s": [
+    0,
+    0.055
+   ],
+   "soft": 4
+  },
+  {
+   "fill": "tunic",
+   "alpha": "tunicA",
+   "th": [
+    0,
+    3.1416
+   ],
+   "s": [
+    0.9,
+    1
+   ],
+   "soft": 8
+  }
+ ],
+ "parts": [
+  {
+   "use": "dome",
+   "layer": "plant",
+   "wet": 0.3,
+   "shadow": true,
+   "silhouette": true,
+   "items": [
+    {
+     "shape": "bell",
+     "h": 58,
+     "r": 24,
+     "flare": 0.32,
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "lean": 0,
+     "fill": "bellW",
+     "alpha": "bellWA",
+     "bands": [
+      {
+       "s": [
+        0.84,
+        0.96
+       ],
+       "fill": "green"
+      }
+     ],
+     "name": "bellC",
+     "at": [
+      600,
+      52.3,
+      716
+     ]
+    }
+   ]
+  },
+  {
+   "use": "plant",
+   "layer": "stalkC",
+   "shadow": true,
+   "silhouette": true,
+   "stems": [
+    {
+     "name": "pedC",
+     "pts": [
+      [
+       600,
+       179.5,
+       592
+      ],
+      [
+       600,
+       74.4,
+       690
+      ],
+      [
+       600,
+       21.9,
+       742
+      ],
+      [
+       600,
+       45.5,
+       722
+      ]
+     ],
+     "r": [
+      [
+       0,
+       4.5
+      ],
+      [
+       0.9,
+       3.6
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "use": "plant",
+   "layer": "armFar",
+   "before": "body",
+   "leaves": [
+    {
+     "type": "narrow",
+     "name": "armFar",
+     "pts": [
+      [
+       606,
+       373.4,
+       400
+      ],
+      [
+       636,
+       413.8,
+       360
+      ],
+      [
+       646,
+       494.5,
+       280
+      ]
+     ],
+     "w": 10,
+     "normal": [
+      -0.5,
+      -0.85,
+      0.1
+     ],
+     "step": 4.2,
+     "W": 0.55
+    }
+   ]
+  },
+  {
+   "use": "glow",
+   "type": "point",
+   "name": "lightC",
+   "at": [
+    600,
+    104.8,
+    664
+   ],
+   "r": 16,
+   "layer": "plant"
+  },
+  {
+   "use": "plant",
+   "layer": "plant",
+   "before": "body",
+   "shadow": true,
+   "silhouette": true,
+   "stems": [
+    {
+     "name": "pedL",
+     "pts": [
+      [
+       596,
+       223.3,
+       552
+      ],
+      [
+       560,
+       185.6,
+       590
+      ],
+      [
+       512,
+       188.4,
+       588
+      ],
+      [
+       498,
+       218.6,
+       558
+      ]
+     ],
+     "r": [
+      [
+       0,
+       5
+      ],
+      [
+       0.9,
+       3.8
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "name": "pedR",
+     "pts": [
+      [
+       604,
+       223.3,
+       552
+      ],
+      [
+       640,
+       185.6,
+       590
+      ],
+      [
+       688,
+       188.4,
+       588
+      ],
+      [
+       702,
+       218.6,
+       558
+      ]
+     ],
+     "r": [
+      [
+       0,
+       5
+      ],
+      [
+       0.9,
+       3.8
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "use": "dome",
+   "layer": "plant",
+   "wet": 0.3,
+   "shadow": true,
+   "silhouette": true,
+   "items": [
+    {
+     "shape": "bell",
+     "h": 58,
+     "r": 24,
+     "flare": 0.32,
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "lean": 0,
+     "fill": "bellW",
+     "alpha": "bellWA",
+     "bands": [
+      {
+       "s": [
+        0.84,
+        0.96
+       ],
+       "fill": "green"
+      }
+     ],
+     "name": "bellL",
+     "at": [
+      498,
+      210.6,
+      566
+     ]
+    },
+    {
+     "shape": "bell",
+     "h": 58,
+     "r": 24,
+     "flare": 0.32,
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "lean": 0,
+     "fill": "bellW",
+     "alpha": "bellWA",
+     "bands": [
+      {
+       "s": [
+        0.84,
+        0.96
+       ],
+       "fill": "green"
+      }
+     ],
+     "name": "bellR",
+     "at": [
+      702,
+      210.6,
+      566
+     ]
+    }
+   ]
+  },
+  {
+   "use": "glow",
+   "type": "point",
+   "name": "lightL",
+   "at": [
+    498,
+    263.1,
+    514
+   ],
+   "r": 16
+  },
+  {
+   "use": "glow",
+   "type": "point",
+   "name": "lightR",
+   "at": [
+    702,
+    263.1,
+    514
+   ],
+   "r": 16
+  },
+  {
+   "use": "bloom",
+   "layer": "skirt",
+   "after": "body",
+   "shadow": true,
+   "silhouette": true,
+   "items": [
+    {
+     "name": "skirt",
+     "at": [
+      600,
+      446.8,
+      330
+     ],
+     "face": [
+      0,
+      -0.15,
+      -1.0
+     ],
+     "spin": 15,
+     "petals": {
+      "n": 6,
+      "len": 150,
+      "w": 38,
+      "from": 8,
+      "cup": 1.5,
+      "rings": 3,
+      "fill": "petal",
+      "alpha": "petalA",
+      "step": 7,
+      "angle": 12,
+      "shape": [
+       [
+        0,
+        0.22
+       ],
+       [
+        0.3,
+        0.78
+       ],
+       [
+        0.7,
+        1
+       ],
+       [
+        0.92,
+        0.8
+       ],
+       [
+        1,
+        0.25
+       ]
+      ],
+      "marks": [
+       {
+        "fill": "petalBase",
+        "s": [
+         0,
+         0.18
+        ],
+        "v": [
+         -1,
+         1
+        ],
+        "soft": 5
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "use": "plant",
+   "layer": "arm",
+   "after": "body",
+   "shadow": true,
+   "silhouette": true,
+   "leaves": [
+    {
+     "type": "narrow",
+     "name": "armNear",
+     "pts": [
+      [
+       594,
+       378.9,
+       400
+      ],
+      [
+       562,
+       423.3,
+       356
+      ],
+      [
+       552,
+       510.1,
+       270
+      ]
+     ],
+     "w": 10.5,
+     "normal": [
+      0.5,
+      -0.85,
+      0.1
+     ],
+     "step": 4.2,
+     "W": 0.55,
+     "marks": [
+      {
+       "fill": "leafTip",
+       "over": true,
+       "s": [
+        0.88,
+        1
+       ],
+       "v": [
+        -1,
+        1
+       ],
+       "soft": 3
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "palette": {
+  "body": "#9dbb72",
+  "bodyA": 0.84,
+  "shade": "#2c3324",
+  "edge": "#1f2419",
+  "sky": "#dfe8ec",
+  "sheen": "#fffdf4",
+  "sheath": "#a9c27a",
+  "sheathA": 0.82,
+  "tunic": "#cdb88e",
+  "tunicA": 0.82,
+  "eyeball": "#0e0d0a",
+  "iris": [
+   "#2a2a1e",
+   "#12120c",
+   "#050504"
+  ],
+  "folium": "#5f8a5a",
+  "foliumA": 0.86,
+  "leafTip": "#dfe9d2",
+  "bulb": "#e9dfc4",
+  "bulbA": 0.85,
+  "bud": "#f7f5ee",
+  "budA": 0.9,
+  "stalk": "#7fa05e",
+  "stalkA": 0.82,
+  "root": "#b9a27a",
+  "feeler": "#b9a27a",
+  "feelerA": 0.9,
+  "gild": true,
+  "glow": false,
+  "ovary": "#6f9a48",
+  "ovaryA": 0.88,
+  "bellW": "#fbfaf4",
+  "bellWA": 0.97,
+  "green": "#4f8f3a",
+  "petal": "#fffdf8",
+  "petalA": 1,
+  "petalBase": "#cfe0b4",
+  "lumen": "#ffcf6e",
+  "lumenCore": "#fff7df"
+ },
+ "gilt": [
+  [
+   "0",
+   "#6b400e"
+  ],
+  [
+   ".22",
+   "#a8741f"
+  ],
+  [
+   ".42",
+   "#d9ab45"
+  ],
+  [
+   ".58",
+   "#f3d98c"
+  ],
+  [
+   ".7",
+   "#fff4cf"
+  ],
+  [
+   ".82",
+   "#e2b752"
+  ],
+  [
+   "1",
+   "#8c5a15"
+  ]
+ ],
+ "goldBody": [
+  [
+   "0",
+   "#7a4a06"
+  ],
+  [
+   ".12",
+   "#b07a12"
+  ],
+  [
+   ".28",
+   "#e0a92a"
+  ],
+  [
+   ".42",
+   "#f7d45e"
+  ],
+  [
+   ".5",
+   "#fff0b0"
+  ],
+  [
+   ".58",
+   "#f0c040"
+  ],
+  [
+   ".72",
+   "#b8800e"
+  ],
+  [
+   ".86",
+   "#e2ae2e"
+  ],
+  [
+   "1",
+   "#8a560a"
+  ]
+ ],
+ "shinies": {
+  "moon": {
+   "body": "#b6c1d0",
+   "shade": "#5e6c80",
+   "edge": "#56637a",
+   "sky": "#f2f6fb",
+   "sheen": "#ffffff",
+   "sheath": "#b9c4d2",
+   "tunic": "#c9ced8",
+   "folium": "#8d9bb0",
+   "leafTip": "#eef2f8",
+   "bulb": "#e6eaf0",
+   "bud": "#ffffff",
+   "stalk": "#a3afc0",
+   "root": "#b4bcc8",
+   "feeler": "#b4bcc8",
+   "eyeball": "#1c2030",
+   "iris": [
+    "#3c4558",
+    "#1e2433",
+    "#0b0e15"
+   ],
+   "ovary": "#9aa8bc",
+   "bellW": "#eef2f8",
+   "green": "#8a99b0",
+   "petal": "#f3f6fb",
+   "petalBase": "#cdd6e4",
+   "lumen": "#e4ecf8"
+  },
+  "gold": {
+   "body": "url(#goldBody)",
+   "bodyA": 1,
+   "shade": "#5a2a06",
+   "edge": "#4a2205",
+   "sky": "#fff0b8",
+   "sheen": "#fffbea",
+   "sheath": "url(#goldBody)",
+   "tunic": "#a8741f",
+   "folium": "#b8862a",
+   "leafTip": "#f3d27a",
+   "bulb": "#e2b752",
+   "bud": "#fff4cf",
+   "stalk": "#b8862a",
+   "root": "#8c5a15",
+   "feeler": "#8c5a15",
+   "eyeball": "#1c1206",
+   "iris": [
+    "#3a250a",
+    "#1f1405",
+    "#0c0803"
+   ],
+   "leaf": true,
+   "hammer": true,
+   "glazeA": [
+    0.26,
+    0.3,
+    0.34
+   ],
+   "ovary": "#a8741f",
+   "bellW": "#fff4cf",
+   "green": "#8c5a15",
+   "petal": "#f3d98c",
+   "petalBase": "#e2b752",
+   "lumen": "#ffe08a"
+  },
+  "blue": {
+   "body": "#1f4fa6",
+   "bodyA": 0.9,
+   "shade": "#7f97bd",
+   "edge": "#2a4a86",
+   "sky": "#ffffff",
+   "sheen": "#ffffff",
+   "sheath": "#1f4fa6",
+   "sheathA": 0.92,
+   "tunic": "#c4d2e8",
+   "folium": "#1d4a9b",
+   "foliumA": 0.95,
+   "leafTip": "#e8eef8",
+   "bulb": "#f6f8fb",
+   "bud": "#ffffff",
+   "stalk": "#1f4fa6",
+   "root": "#5c78ad",
+   "feeler": "#5c78ad",
+   "eyeball": "#14203a",
+   "iris": [
+    "#2b4a8a",
+    "#16306a",
+    "#0a1838"
+   ],
+   "gild": false,
+   "ovary": "#1d4a9b",
+   "ovaryA": 0.95,
+   "bellW": "#ffffff",
+   "green": "#1d4a9b",
+   "petal": "#ffffff",
+   "petalBase": "#3b66b4",
+   "lumen": "#cfe0ff"
+  }
+ }
+}

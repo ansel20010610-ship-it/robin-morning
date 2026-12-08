@@ -1,0 +1,606 @@
+{
+ "id": "schnee1",
+ "note": "雪鈴芽（三、8 花一，畫師 schnee）。白綠嫩芽（主幹＝鞘柱＋圓鱗莖，直立往後仰）探出半截，頂上兩片硬葉尖緊緊合著包住一顆小白苞；圓鱗莖當腳，底下幾根短鬚根。",
+ "outputs": [
+  "layers",
+  "pages"
+ ],
+ "view": {
+  "elev": 20,
+  "light": [
+   -0.5,
+   -0.3,
+   0.8
+  ],
+  "fit": [
+   340,
+   60,
+   860,
+   840
+  ]
+ },
+ "caps": true,
+ "spine": [
+  [
+   598,
+   527.6,
+   250
+  ],
+  [
+   598.5,
+   537.7,
+   240
+  ],
+  [
+   599.5,
+   562.9,
+   215
+  ],
+  [
+   600.5,
+   593.2,
+   185
+  ],
+  [
+   601,
+   623.5,
+   155
+  ],
+  [
+   601,
+   650.8,
+   128
+  ],
+  [
+   601,
+   675.0,
+   104
+  ],
+  [
+   600.5,
+   697.2,
+   82
+  ],
+  [
+   600,
+   719.4,
+   60
+  ],
+  [
+   600,
+   741.6,
+   38
+  ],
+  [
+   600,
+   761.8,
+   18
+  ],
+  [
+   600,
+   775.0,
+   5
+  ]
+ ],
+ "radius": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0.015,
+   12,
+   12
+  ],
+  [
+   0.05,
+   18,
+   18
+  ],
+  [
+   0.12,
+   20.5,
+   20.5
+  ],
+  [
+   0.3,
+   23,
+   23
+  ],
+  [
+   0.44,
+   26,
+   26
+  ],
+  [
+   0.54,
+   32,
+   32
+  ],
+  [
+   0.64,
+   44,
+   44
+  ],
+  [
+   0.76,
+   51,
+   51
+  ],
+  [
+   0.86,
+   49,
+   49
+  ],
+  [
+   0.93,
+   38,
+   38
+  ],
+  [
+   0.98,
+   21,
+   21
+  ],
+  [
+   1,
+   0,
+   0
+  ]
+ ],
+ "belly": 1.0,
+ "layers": [
+  "shadow",
+  "plant",
+  "body",
+  "eyes",
+  "lids"
+ ],
+ "follow": {
+  "eyes": "body",
+  "lids": "body",
+  "plant": "body"
+ },
+ "pivots": {
+  "plant": 0.0
+ },
+ "wet": {
+  "*": 0.2,
+  "leaf": 0.25,
+  "bulb": 0.2
+ },
+ "stipple": {
+  "*": 1,
+  "main": 0.6
+ },
+ "eye": {
+  "s": 0.22,
+  "theta": 0.32,
+  "r": 6.2,
+  "protrude": 0.2,
+  "up": 0.05,
+  "dome": 0.9,
+  "pupil": "round"
+ },
+ "tone": {
+  "skin": 0.82,
+  "stripe": 0.6,
+  "amb": 0.36,
+  "spec": 18,
+  "hl0": 0.42,
+  "hl1": 0.78
+ },
+ "zones": [
+  {
+   "fill": "sheath",
+   "alpha": "sheathA",
+   "th": [
+    0,
+    3.1416
+   ],
+   "s": [
+    0,
+    0.14
+   ],
+   "soft": 16,
+   "tone": 0.95
+  },
+  {
+   "fill": "tunic",
+   "alpha": "tunicA",
+   "th": [
+    0,
+    3.1416
+   ],
+   "s": [
+    0.56,
+    1
+   ],
+   "soft": 18,
+   "tone": 1.0
+  }
+ ],
+ "parts": [
+  {
+   "use": "plant",
+   "layer": "plant",
+   "before": "body",
+   "shadow": true,
+   "silhouette": true,
+   "bulbs": [
+    {
+     "name": "bud",
+     "at": [
+      600,
+      497.3,
+      280
+     ],
+     "r": 14,
+     "h": 36,
+     "tip": 34,
+     "fill": "bud",
+     "alpha": "budA"
+    }
+   ],
+   "leaves": [
+    {
+     "type": "narrow",
+     "name": "leafL",
+     "pts": [
+      [
+       587,
+       551.8,
+       226
+      ],
+      [
+       580,
+       458.9,
+       318
+      ],
+      [
+       598,
+       378.1,
+       398
+      ]
+     ],
+     "w": 14,
+     "normal": [
+      0.45,
+      -0.89,
+      0.05
+     ],
+     "step": 4.2,
+     "W": 0.55,
+     "marks": [
+      {
+       "fill": "leafTip",
+       "over": true,
+       "s": [
+        0.84,
+        1
+       ],
+       "v": [
+        -1,
+        1
+       ],
+       "soft": 4
+      }
+     ]
+    },
+    {
+     "type": "narrow",
+     "name": "leafR",
+     "pts": [
+      [
+       612,
+       551.8,
+       226
+      ],
+      [
+       620,
+       458.9,
+       318
+      ],
+      [
+       602,
+       374.1,
+       402
+      ]
+     ],
+     "w": 14,
+     "normal": [
+      -0.45,
+      -0.89,
+      0.05
+     ],
+     "step": 4.2,
+     "W": 0.55,
+     "marks": [
+      {
+       "fill": "leafTip",
+       "over": true,
+       "s": [
+        0.84,
+        1
+       ],
+       "v": [
+        -1,
+        1
+       ],
+       "soft": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "use": "appendage",
+   "type": "feeler",
+   "name": "rootA",
+   "root": [
+    582,
+    771.9,
+    8
+   ],
+   "side": "near",
+   "joints": [
+    [
+     -12,
+     0,
+     -9
+    ],
+    [
+     -14,
+     0,
+     -6
+    ]
+   ],
+   "r": 3,
+   "tip": 0.3,
+   "wave": 0,
+   "fill": "root",
+   "layer": "body",
+   "after": "body"
+  },
+  {
+   "use": "appendage",
+   "type": "feeler",
+   "name": "rootB",
+   "root": [
+    617,
+    771.9,
+    8
+   ],
+   "side": "near",
+   "joints": [
+    [
+     12,
+     0,
+     -9
+    ],
+    [
+     14,
+     0,
+     -5
+    ]
+   ],
+   "r": 3,
+   "tip": 0.3,
+   "wave": 0,
+   "fill": "root",
+   "layer": "body",
+   "after": "body"
+  },
+  {
+   "use": "appendage",
+   "type": "feeler",
+   "name": "rootC",
+   "root": [
+    600,
+    778.0,
+    2
+   ],
+   "side": "near",
+   "joints": [
+    [
+     1,
+     0,
+     -12
+    ],
+    [
+     2,
+     0,
+     -8
+    ]
+   ],
+   "r": 2.4,
+   "tip": 0.3,
+   "wave": 0,
+   "fill": "root",
+   "layer": "body",
+   "after": "body"
+  }
+ ],
+ "palette": {
+  "body": "#e4e8cf",
+  "bodyA": 0.8,
+  "shade": "#2c3324",
+  "edge": "#1f2419",
+  "sky": "#dfe8ec",
+  "sheen": "#fffdf4",
+  "sheath": "#a9c27a",
+  "sheathA": 0.82,
+  "tunic": "#cdb88e",
+  "tunicA": 0.82,
+  "eyeball": "#0e0d0a",
+  "iris": [
+   "#2a2a1e",
+   "#12120c",
+   "#050504"
+  ],
+  "folium": "#5f8a5a",
+  "foliumA": 0.86,
+  "leafTip": "#dfe9d2",
+  "bulb": "#e9dfc4",
+  "bulbA": 0.85,
+  "bud": "#f7f5ee",
+  "budA": 0.9,
+  "stalk": "#7fa05e",
+  "stalkA": 0.82,
+  "root": "#b9a27a",
+  "feeler": "#b9a27a",
+  "feelerA": 0.9,
+  "gild": true,
+  "glow": false
+ },
+ "gilt": [
+  [
+   "0",
+   "#6b400e"
+  ],
+  [
+   ".22",
+   "#a8741f"
+  ],
+  [
+   ".42",
+   "#d9ab45"
+  ],
+  [
+   ".58",
+   "#f3d98c"
+  ],
+  [
+   ".7",
+   "#fff4cf"
+  ],
+  [
+   ".82",
+   "#e2b752"
+  ],
+  [
+   "1",
+   "#8c5a15"
+  ]
+ ],
+ "goldBody": [
+  [
+   "0",
+   "#7a4a06"
+  ],
+  [
+   ".12",
+   "#b07a12"
+  ],
+  [
+   ".28",
+   "#e0a92a"
+  ],
+  [
+   ".42",
+   "#f7d45e"
+  ],
+  [
+   ".5",
+   "#fff0b0"
+  ],
+  [
+   ".58",
+   "#f0c040"
+  ],
+  [
+   ".72",
+   "#b8800e"
+  ],
+  [
+   ".86",
+   "#e2ae2e"
+  ],
+  [
+   "1",
+   "#8a560a"
+  ]
+ ],
+ "shinies": {
+  "moon": {
+   "body": "#dfe4ec",
+   "shade": "#5e6c80",
+   "edge": "#56637a",
+   "sky": "#f2f6fb",
+   "sheen": "#ffffff",
+   "sheath": "#b9c4d2",
+   "tunic": "#c9ced8",
+   "folium": "#8d9bb0",
+   "leafTip": "#eef2f8",
+   "bulb": "#e6eaf0",
+   "bud": "#ffffff",
+   "stalk": "#a3afc0",
+   "root": "#b4bcc8",
+   "feeler": "#b4bcc8",
+   "eyeball": "#1c2030",
+   "iris": [
+    "#3c4558",
+    "#1e2433",
+    "#0b0e15"
+   ]
+  },
+  "gold": {
+   "body": "url(#goldBody)",
+   "bodyA": 1,
+   "shade": "#5a2a06",
+   "edge": "#4a2205",
+   "sky": "#fff0b8",
+   "sheen": "#fffbea",
+   "sheath": "url(#goldBody)",
+   "tunic": "#a8741f",
+   "folium": "#b8862a",
+   "leafTip": "#f3d27a",
+   "bulb": "#e2b752",
+   "bud": "#fff4cf",
+   "stalk": "#b8862a",
+   "root": "#8c5a15",
+   "feeler": "#8c5a15",
+   "eyeball": "#1c1206",
+   "iris": [
+    "#3a250a",
+    "#1f1405",
+    "#0c0803"
+   ],
+   "leaf": true,
+   "hammer": true,
+   "glazeA": [
+    0.26,
+    0.3,
+    0.34
+   ]
+  },
+  "blue": {
+   "body": "#f4f7f9",
+   "bodyA": 0.66,
+   "shade": "#7f97bd",
+   "edge": "#2a4a86",
+   "sky": "#ffffff",
+   "sheen": "#ffffff",
+   "sheath": "#1f4fa6",
+   "sheathA": 0.92,
+   "tunic": "#c4d2e8",
+   "folium": "#1d4a9b",
+   "foliumA": 0.95,
+   "leafTip": "#e8eef8",
+   "bulb": "#f6f8fb",
+   "bud": "#ffffff",
+   "stalk": "#1f4fa6",
+   "root": "#5c78ad",
+   "feeler": "#5c78ad",
+   "eyeball": "#14203a",
+   "iris": [
+    "#2b4a8a",
+    "#16306a",
+    "#0a1838"
+   ],
+   "inkLine": "#1a2c5a",
+   "gild": false
+  }
+ }
+}

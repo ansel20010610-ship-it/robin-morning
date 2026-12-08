@@ -1,0 +1,115 @@
+{
+ "viewBox": [
+  1200,
+  900
+ ],
+ "pivots": {
+  "plant": [
+   600,
+   231.7
+  ],
+  "skirt": [
+   600,
+   492.7
+  ],
+  "arm": [
+   600,
+   412.4
+  ],
+  "armFar": [
+   600,
+   412.4
+  ]
+ },
+ "eye": [
+  605.8,
+  205.9
+ ],
+ "eyes": [
+  {
+   "c": [
+    605.8,
+    205.9
+   ],
+   "r": 4.8
+  },
+  {
+   "c": [
+    594.2,
+    205.9
+   ],
+   "r": 4.8
+  }
+ ],
+ "bbox": [
+  437,
+  29,
+  763,
+  860
+ ],
+ "follow": {
+  "stalkC": "plant",
+  "eyes": "body",
+  "lids": "body",
+  "armFar": "body",
+  "arm": "body",
+  "halo": "plant",
+  "bloom": "plant"
+ },
+ "order": [
+  "shadow",
+  "armFar",
+  "stalkC",
+  "plant",
+  "halo",
+  "body",
+  "skirt",
+  "arm",
+  "eyes",
+  "bloom",
+  "lids"
+ ],
+ "stack": [
+  "shadow",
+  "armFar",
+  "stalkC",
+  "plant",
+  "halo",
+  "body",
+  "skirt",
+  "arm",
+  "eyes",
+  "bloom"
+ ],
+ "shiny": {
+  "moon": "#moon",
+  "gold": "#gold",
+  "blue": "#blue"
+ },
+ "paper": "#efe2c4",
+ "ink": "#291f17",
+ "derived": {
+  "silhouette": "同一原稿",
+  "sketch": "同一原稿",
+  "engraving": "同一原稿",
+  "plate": "不另出檔：stack 那幾層（shadow＋armFar＋stalkC＋plant＋halo＋body＋skirt＋arm＋eyes＋bloom）照順序疊起來",
+  "shiny": "不另出檔：同一組分層，網址後面帶 #moon／#gold／#blue（見 shiny）",
+  "layers": "同一原稿；每層自帶4套顏色（不帶 #＝原色，帶 #moon／#gold／#blue＝異色）"
+ },
+ "bytes": {
+  "shadow.svg": 20332,
+  "armFar.svg": 3700,
+  "stalkC.svg": 15983,
+  "plant.svg": 60079,
+  "halo.svg": 3731,
+  "body.svg": 56487,
+  "skirt.svg": 49080,
+  "arm.svg": 4948,
+  "eyes.svg": 18647,
+  "bloom.svg": 13065,
+  "lids.svg": 6395,
+  "silhouette.svg": 14288,
+  "sketch.svg": 63334,
+  "engraving.svg": 118750
+ }
+}
