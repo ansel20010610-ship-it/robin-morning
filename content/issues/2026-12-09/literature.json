@@ -2,12 +2,12 @@
  "column": "literature",
  "date": "2026-12-09",
  "title": "狄更斯改了兩次的最後一句",
- "dek": "《遠大前程》原來的結尾已經印成校樣，被朋友勸了一次就換掉；換上去的最後一句，作者後來又動了一次。",
- "brief": "狄更斯的《遠大前程》有兩個結尾：原來那個已經印成校樣，朋友布爾沃讀了一勸，他就整個換掉。換上的最後一句「I saw the shadow of no parting from her」，後來他自己又改成看不見「另一次分離」的影子。",
+ "dek": "《遠大前程》原來的結尾已經印成校樣，朋友讀了極力勸改，就整個換掉；換上去的最後一句，作者後來又動了一次。",
+ "brief": "狄更斯的《遠大前程》有兩個結尾：原來那個已經印成校樣，朋友布爾沃讀了極力勸他改，他就整個換掉。換上的最後一句「I saw the shadow of no parting from her」，後來他自己又改成看不見「另一次分離」的影子。",
  "topic_key": "literature:dickens-great-expectations-59-ending",
  "form": "compare",
  "voice": "correspondent",
- "updated_at": "2026-12-09T02:56:00+08:00",
+ "updated_at": "2026-12-09T03:04:16+08:00",
  "spoiler": "本文談到《遠大前程》的結局，以及狄更斯換掉的另一個結局",
  "disclaimer": null,
  "hero": {
@@ -18,7 +18,7 @@
   "width": 1280,
   "height": 2253,
   "alt": "一頁泛黃的舊書。左上角頁碼 344，頁眉印 GREAT EXPECTATIONS.。上方兩段英文正文，第二段最後一行是 shadow of no parting from her.。頁面中段大片空白，置中印著 THE END.，頁底一行小字是印刷廠名 C. WHITING, BEAUFORT HOUSE, STRAND.。紙背的字隱約透過來。",
-  "caption": "《遠大前程》1861 年倫敦 Chapman and Hall 三冊本初版，第三冊最後一頁（第 344 頁）。最後一句是「I saw the shadow of no parting from her.」，和同年 8 月 3 日週刊連載的最後一句相同；後來的版本改成「I saw no shadow of another parting from her.」。",
+  "caption": "《遠大前程》1861 年倫敦 Chapman and Hall 三冊本初版，第三冊最後一頁（第 344 頁）。最後一句是「I saw the shadow of no parting from her.」，和同年 8 月 3 日週刊連載的最後一句相同（初版只多一個逗號）；後來的版本改成「I saw no shadow of another parting from her.」。",
   "credit": "狄更斯著，London: Chapman and Hall 1861；伊利諾大學香檳分校藏本，Internet Archive 掃描（greatexpectation03dick），經 Wikimedia Commons",
   "license": "Public domain",
   "license_url": "",
@@ -28,7 +28,7 @@
  "body": [
   {
    "type": "p",
-   "text": "社長，這次我劃線的地方，在一本小說的最後一行。這一句有兩個版本，而且在它前面，還有一整個結尾被換掉過。原來的結尾已經印成了校樣，就是正式開印前先印出來給人校對的樣張。一位朋友讀了校樣，勸了作者一次，作者就把整個結尾換掉了。換上去的最後一句，過了幾年，作者自己又改了一次。"
+   "text": "社長，我讀書習慣拿鉛筆，在讓我停下來的句子底下劃一條線。這次劃的，是一本小說的最後一行。這一句有兩個版本，而且在它前面，還有一整個結尾被換掉過。原來的結尾已經印成了校樣，就是正式開印前先印出來給人校對的樣張。一位朋友讀了校樣，極力勸他改，作者就把整個結尾換掉了。換上去的最後一句，過了幾年，作者自己又改了一次。"
   },
   {
    "type": "p",
@@ -52,11 +52,11 @@
   },
   {
    "type": "p",
-   "text": "村子附近住著一位有錢又古怪的老太太，**郝薇香小姐**。她結婚那天，新郎寫信來悔婚。她就讓家裡所有的鐘停在收到信的那一刻：八點四十分。她的宅子叫沙提斯莊園，她告訴小皮普，Satis 的意思是「夠了」。小皮普回她：「Enough House」，夠了莊園。"
+   "text": "村子附近住著一位有錢又古怪的老太太，**郝薇香小姐**。她結婚那天，新郎寫信來悔婚。她就讓家裡所有的鐘停在收到信的那一刻：八點四十分。她的宅子叫沙提斯莊園。帶小皮普進門的女孩告訴他，Satis 的意思是「夠了」。小皮普回她：「Enough House」，夠了莊園。"
   },
   {
    "type": "p",
-   "text": "郝薇香小姐收養了一個女孩，叫艾絲黛拉。她把艾絲黛拉養成專門讓男人心碎的人。皮普聽過她在艾絲黛拉耳邊說：「Break their hearts my pride and hope, break their hearts and have no mercy!」我的驕傲、我的希望，去傷他們的心，傷他們的心，一點都不要留情。而皮普從小就愛上了艾絲黛拉。"
+   "text": "那個女孩是郝薇香小姐收養的，叫艾絲黛拉。她把艾絲黛拉養成專門讓男人心碎的人。皮普聽過她在艾絲黛拉耳邊低聲說了一句，聽起來像是：「Break their hearts my pride and hope, break their hearts and have no mercy!」我的驕傲、我的希望，去傷他們的心，傷他們的心，一點都不要留情。而皮普從小就愛上了艾絲黛拉。"
   },
   {
    "type": "h",
@@ -72,7 +72,7 @@
   },
   {
    "type": "p",
-   "text": "福斯特是狄更斯的老朋友，狄更斯死後，他寫了三卷本的《狄更斯傳》。他在傳記裡說，布爾沃反對用一個「讓皮普孤單一個人」的場面收尾，狄更斯就換上了現在大家讀到的那個。原來的結尾沒有印出來，全文只靠這本傳記的一條註腳留了下來。"
+   "text": "福斯特是狄更斯的老朋友，狄更斯死後，他寫了三卷本的《狄更斯傳》。他在傳記裡說，布爾沃反對用一個「讓皮普孤單一個人」的場面收尾，狄更斯就換上了現在大家讀到的那個。原來的結尾在狄更斯生前沒有刊出，福斯特在傳記的一條註腳裡把全文公開了。"
   },
   {
    "type": "facts",
@@ -172,7 +172,7 @@
    "type": "quote",
    "original": "I took her hand in mine, and we went out of the ruined place; and, as the morning mists had risen long ago when I first left the forge, so the evening mists were rising now, and in all the broad expanse of tranquil light they showed to me, I saw the shadow of no parting from her.",
    "text": "我把她的手握在手裡，我們走出了這片廢墟。很久以前，我第一次離開鐵匠鋪的時候，晨霧升起過；現在，晚霧也正在升起。在晚霧向我展開的那一大片寧靜的光裡，我看見了「不與她分離」的影子。",
-   "cite": "狄更斯《遠大前程》全書最後一段；原文據《All the Year Round》1861 年 8 月 3 日號第 437 頁連載，與同年三冊本初版第三冊第 344 頁相同，本文自譯"
+   "cite": "狄更斯《遠大前程》全書最後一段；原文據《All the Year Round》1861 年 8 月 3 日號第 437 頁連載，與同年三冊本初版第三冊第 344 頁相同（初版只多一個逗號），本文自譯"
   },
   {
    "type": "p",
@@ -267,7 +267,7 @@
   },
   {
    "type": "h",
-   "text": "讀過校樣，再勸一次"
+   "text": "讀過校樣以後"
   },
   {
    "type": "quote",
@@ -317,7 +317,7 @@
   },
   {
    "type": "p",
-   "text": "連載最後一頁還有一件巧事。「THE END OF GREAT EXPECTATIONS.」正下方，週刊登了一則啟事：讀者已經知道，下一期起要連載布爾沃－利頓爵士的新小說，每週一段，登六個月；登完以後，換威爾基・柯林斯的新作，登九個月。勸狄更斯改結尾的那個人，下一期就接手了同一份週刊的連載。福斯特說，這是狄更斯殷切邀請的，布爾沃交出的新小說叫《A Strange Story》。"
+   "text": "連載最後一頁還有一件巧事。就在「THE END OF GREAT EXPECTATIONS.」正下方，週刊預告：下一期起連載布爾沃－利頓爵士的新小說。勸狄更斯改結尾的那個人，下一期就接手了同一份週刊的連載。福斯特說，這是狄更斯殷切邀請的。"
   },
   {
    "type": "h",
@@ -352,11 +352,11 @@
   },
   {
    "type": "p",
-   "text": "刊出的那一句，連載和初版一模一樣，只是初版多了一個逗號。後來的版本改成：「I saw no shadow of another parting from her.」改的是哪一年，各家說法不一致：網路上的免費電子書 Project Gutenberg 標成 1867 年版，英文維基百科寫 1868 年。只能說是 1860 年代後期。"
+   "text": "刊出的那一句，連載和初版一模一樣，只是初版多了一個逗號。後來的版本改成：「I saw no shadow of another parting from her.」"
   },
   {
    "type": "p",
-   "text": "先看字面。1861 年那句是「I saw the shadow of no parting from her」：我看見了一個影子，那是「不跟她分離」的影子。no 這個否定字，夾在 shadow 和 parting 中間。後來那句是「I saw no shadow of another parting from her」：no 搬到動詞後面，變成「看不見」；而且多了一個 another，「又一次」。我看不見又一次跟她分離的影子。"
+   "text": "先看字面。1861 年那句，照字面是：我看見了一個影子，一個「不跟她分離」的影子。他看見了東西，看見的是「不分開」。後來那句，照字面是：我看不見又一次跟她分離的影子。他什麼也沒看見，沒看見的是「又要分開」。英文的 no 放在誰前面，就否定誰：放在 parting 前面，否定的是分離；挪到 shadow 前面，否定的變成影子。後來那句還多了 another，「又一次」。"
   },
   {
    "type": "p",
@@ -389,7 +389,7 @@
   },
   {
    "type": "p",
-   "text": "1861 年的週刊連載和三冊本初版都沒有插圖，三冊本是當時英國小說的標準精裝形式，一部小說分成三本出。第二年出單冊插圖版，插畫家馬庫斯・斯通畫了十幅。最後一幅畫的就是廢墟裡的重逢，標題叫〈With Estella after all〉，終究和艾絲黛拉在一起。書上兩種寫法都只說他看見或看不見一個影子，我看這個標題，覺得畫家已經替他們下了結論。"
+   "text": "1861 年的週刊連載和三冊本初版都沒有插圖，三冊本是當時英國小說的標準精裝形式，一部小說分成三本出。第二年出單冊插圖版，插畫家馬庫斯・斯通畫了一組插圖。最後一幅畫的就是廢墟裡的重逢，標題叫〈With Estella after all〉，終究和艾絲黛拉在一起。書上兩種寫法都只說他看見或看不見一個影子，我看這個標題，覺得畫家已經替他們下了結論。"
   }
  ],
  "sources": [
