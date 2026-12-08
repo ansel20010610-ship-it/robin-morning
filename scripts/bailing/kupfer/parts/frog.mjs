@@ -17,6 +17,11 @@
 // - sac：鳴囊，喉下一顆半鼓的囊（at＝主幹 s、r＝左右半寬、long＝前後比左右長幾倍、h＝囊高、drop＝再往下垂多少、k＝上端埋在喉裡多深、tilt＝軸往前斜幾度），
 //   在 layer（預設 sac）、畫在身體前（被下巴蓋住上緣）；表面幾道縱向細褶。manifest 的 pivots 多一個 sac（囊的上緣，給鼓動用）。
 // - 調色盤要有：body／bodyA（四肢）、toe（趾）、sac／sacA（鳴囊）。
+// ---- 三、7 共用部位（12-08）加的參數（沒寫＝跟以前一模一樣，frosch2 逐位不變）----
+// - segs[].bulge：[位置 0～1, 鼓多少, 寬?=0.25]（這段管在「位置」附近半徑乘 1＋鼓多少；雨蛙大腿、蟾蜍前臂的肉，不再像一根水管）。可以寫多個：[[0.3,0.35],[0.8,-0.2]]。
+// - segs[].prof：[[位置, 倍數]…]（整段半徑再乘一條曲線，例如 [[0,1.15],[0.5,1],[1,0.7]]＝根粗尾細）。寫了 bulge／prof 那段會多切幾站。
+// - sac.outw：[細, 粗] 外框（預設 [0.6, 2.8]）；sac.ink：排線粗細倍數（預設 1；0.6＝淡、囊顯得薄而亮）；
+//   sac.gleam：0～1，囊的下半朝看的人那面加一長一短兩片亮的反光（鼓起來的薄膜才有；色＝sheen，gleamA＝不透明度的調色盤鍵，預設 sacA）；sac.wet 照舊。
 export default function frog(ctx, spec) {
   const { m, R, L, Tube, add, sub, mul, dot, cross, len, norm, mix, clamp, smooth, swell, surfaceLine, P2, K } = ctx;
   const { sin, cos, PI, max, min, exp, abs } = Math;
@@ -24,12 +29,13 @@ export default function frog(ctx, spec) {
   const belly = R.belly ?? 1;
 
   // 鳴囊的線法：排線細密一點、不熔金不描金；縱向細褶（彩稿、銅版、速寫都畫）
+  const SI = spec.sac || {}, inkK = SI.ink ?? 1;
   ctx.kind('sac', {
     hatch: {
-      ring: { h: 3.8, W: 1.7, g: (s) => swell(s.D, 0.3, 0.92) },
-      long: { h: 4.6, W: 1.1, c: 0.4, g: (s) => swell(s.D, 0.66, 0.95, 1) },
+      ring: { h: 3.8, W: 1.7 * inkK, g: (s) => swell(s.D, 0.3, 0.92) },
+      long: { h: 4.6, W: 1.1 * inkK, c: 0.4, g: (s) => swell(s.D, 0.66, 0.95, 1) },
     },
-    outw: [0.6, 2.8], stipple: 3.0, blur: 1.4, glow: false, gilt: false, wet: 0.85,
+    outw: SI.outw || [0.6, 2.8], stipple: 3.0, blur: 1.4, glow: false, gilt: false, wet: 0.85,
     fill: 'sac', alpha: 'sacA', details: sacDetails, sketchDetails: true,
   });
 
@@ -43,6 +49,20 @@ export default function frog(ctx, spec) {
   };
 
   // 一段管：polyline＋各點半徑 → 兩端加圓頭的管
+  // bulge／prof：把這段切細（每段 4 站），半徑乘上鼓起與曲線（沒寫就不動，原樣回傳）
+  function shapeSeg(P, r, sg) {
+    if (!sg.bulge && !sg.prof) return [P, r];
+    const BL = !sg.bulge ? [] : Array.isArray(sg.bulge[0]) ? sg.bulge : [sg.bulge];
+    const PF = sg.prof || [[0, 1], [1, 1]];
+    const pf = (q) => { let i = 0; while (i < PF.length - 2 && q > PF[i + 1][0]) i++; const a = PF[i], b = PF[i + 1]; return mix(a[1], b[1], clamp((q - a[0]) / ((b[0] - a[0]) || 1))); };
+    const P2_ = [], r2 = [], n = P.length - 1, sub_ = 4;
+    for (let i = 0; i < n; i++) for (let k = 0; k < sub_; k++) { const f = k / sub_; P2_.push(add(mul(P[i], 1 - f), mul(P[i + 1], f))); r2.push(mix(r[i], r[i + 1], f)); }
+    P2_.push(P[n]); r2.push(r[n]);
+    const acc = [0]; for (let i = 1; i < P2_.length; i++) acc.push(acc[i - 1] + len(sub(P2_[i], P2_[i - 1])));
+    const T = acc[acc.length - 1] || 1;
+    return [P2_, r2.map((x, i) => { const q = acc[i] / T; return x * pf(q) * BL.reduce((a, [at, amt, w]) => a * (1 + amt * exp(-(((q - at) / (w ?? 0.25)) ** 2))), 1); })];
+  }
+
   function segTube(name, P, r, flat, capA, capB) {
     const d0 = norm(sub(P[1], P[0])), d1 = norm(sub(P[P.length - 1], P[P.length - 2]));
     const ra = r[0], rb = r[r.length - 1];
@@ -90,7 +110,8 @@ export default function frog(ctx, spec) {
         P.push(p);
       }
       const nm = `${LM.name}${k}`;
-      const t = segTube(nm, P, sg.r.map((x) => x * ls), sg.flat ?? 0.92, true, true);
+      const [PP, RR] = shapeSeg(P, sg.r.map((x) => x * ls), sg);
+      const t = segTube(nm, PP, RR, sg.flat ?? 0.92, true, true);
       // 第一段：從身體冒出來的地方（腋下、胯下的褶）；身體在那附近暗一點（核心肢的做法）
       // from:"cap"（大腿貼著體側）：沒有「冒出來」那條線，褶畫在圓頭、不加接觸陰影
       const fromExit = k === 0 && LM.from !== 'cap';
@@ -157,6 +178,17 @@ export default function frog(ctx, spec) {
     t.wrinkles = S.wrinkles ?? 7;
     units.push({ name: 'sac', layer: S.layer || 'sac', kind: 'sac', t, before: 'body', rampIn: 3, rampOut: 3, wet: S.wet });
     pivots.sac = top;
+    if (S.gleam) { // 反光：囊的下半（上半埋在喉裡）朝看的人、偏上那面，一長一短兩片亮的細長片（核心扁片，sheen 色）
+      ctx.kind('sacGleam', { flat: true, outw: [0.05, 0.12], glow: false, gilt: false, hammer: false, fill: 'sheen', alpha: 'sacA', wet: 0 }, { shared: true });
+      const g = S.gleam, um = t.L * 0.62; let thB = 0, best = -9;
+      for (let th = -PI; th < PI; th += 0.05) { const N = t.Ng(um, th), sc = dot(N, ctx.V) + 0.3 * N[2]; if (sc > best) { best = sc; thB = th; } }
+      const streak = (name, a, b, dth, w) => {
+        const pts = [0, 0.5, 1].map((q) => { const u = mix(a, b, q); return add(t.S(u, thB + dth), mul(t.Ng(u, thB + dth), 0.6)); });
+        return { ...ctx.flat({ name, kind: 'sacGleam', layer: S.layer || 'sac', after: 'sac', pts, normal: t.Ng(um, thB + dth), w: [[0, 0], [0.3, w], [0.6, w * 0.8], [1, 0]],
+          barbs: { side: 'none' }, rachis: 0, fill: 'sheen', ...(S.gleamA ? { alpha: S.gleamA } : {}), shadow: false, silhouette: false }) };
+      };
+      units.push(streak('sacGleam0', t.L * 0.4, t.L * 0.82, 0, 2.6 * g), streak('sacGleam1', t.L * 0.58, t.L * 0.74, 0.38, 1.5 * g));
+    }
   }
 
   // 鳴囊的細褶：沿囊身縱向幾道，微波；陰面粗、亮面斷
