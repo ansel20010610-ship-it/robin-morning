@@ -501,13 +501,23 @@
    "nest": "#8a6c44",
    "nestA": 0.8,
    "straw": "#d2b57c",
-   "bar": "#1d4a9b",
-   "hollow": "#6f92c8",
+   "bar": "#12398a",
+   "hollow": "#1f4fa6",
    "hollowLit": "#ffffff",
-   "orange": "#2a5aae",
+   "orange": "#1f4fa6",
    "flange": "#c9d6e6",
    "eyeRing": "#ffffff",
-   "tailF": "#2a58a8"
+   "tailF": "#1a4596",
+   "bodyA": 0.95,
+   "flankA": 0.95,
+   "barA": 0.95,
+   "vane": "#1d4a9b",
+   "vaneA": 0.95,
+   "flight": "#163f8f",
+   "tertial": "#1f4fa6",
+   "covert": "#1f4fa6",
+   "fringe": "#f4f7fb",
+   "tailFA": 0.95
   }
  },
  "belly": 0.85

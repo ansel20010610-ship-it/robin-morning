@@ -607,17 +607,26 @@
    "brow": "#fff0b8"
   },
   "blue": {
-   "disc1": "#f4f7fb",
+   "disc1": "#f6f8fc",
    "disc1A": 0.8,
-   "disc2": "#6f92c8",
+   "disc2": "#1f4fa6",
    "disc2A": 0.8,
-   "rim": "#1d4a9b",
+   "rim": "#0f2f78",
    "rimA": 0.85,
-   "verdigris": "#2a5aae",
-   "verdigrisA": 0.86,
-   "tailF": "#4a72b8",
-   "crown": "#6f92c8",
-   "brow": "#ffffff"
+   "verdigris": "#16408f",
+   "verdigrisA": 0.95,
+   "tailF": "#1a4596",
+   "crown": "#2f5fb0",
+   "brow": "#ffffff",
+   "bodyA": 0.95,
+   "flankA": 0.95,
+   "flight": "#163f8f",
+   "tertial": "#1f4fa6",
+   "covert": "#1f4fa6",
+   "vane": "#1f4fa6",
+   "vaneA": 0.95,
+   "fringe": "#f4f7fb",
+   "tailFA": 0.95
   }
  }
 }
