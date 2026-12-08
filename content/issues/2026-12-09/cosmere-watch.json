@@ -1,0 +1,44 @@
+{
+  "column": "cosmere-watch",
+  "date": "2026-12-09",
+  "status": "undetermined",
+  "voice": "watchman",
+  "title": "《迷霧之子》電影有新影片，內容還讀不到",
+  "dek": "Sanderson 的每週更新標題寫著「Mistborn Movie Development」，但影片我們打不開，今天無法判定有沒有新進展。",
+  "brief": "奇幻作家 Sanderson 在 12 月 9 日凌晨 2 點（台灣時間）上傳的每週更新，標題帶「Mistborn Movie Development」。影片內容我們讀不到，媒體也還沒轉述，所以今天無法判定《迷霧之子》電影有沒有新進展，下一班會再查。",
+  "topic_key": "cosmere-watch:2026-12-09-weekly-update-undetermined",
+  "updated_at": "2026-12-09T05:21:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": null,
+  "body": [
+    {
+      "type": "p",
+      "text": "奇幻作家 **Brandon Sanderson**（《迷霧之子》作者）在台灣時間 12 月 9 日凌晨 2 點，上傳每週更新影片，標題帶著「Mistborn Movie Development」，也就是《迷霧之子》電影的開發進度。說明欄只提到大會現場，和他為《Fires of December》實體書上市做的一個小東西。"
+    },
+    {
+      "type": "p",
+      "text": "影片內容我們讀不到（YouTube 回驗證頁），Deadline、Variety、Apple 新聞室等也還沒轉述；他的部落格仍停在 10 月 30 日，官網影視新聞頁仍是 7 月 28 日。劇本進度條由 60% 升到 65%，但沒有日期，不單獨成稿。"
+    },
+    {
+      "type": "p",
+      "text": "所以今天**無法判定**電影有沒有新進展。下一班會再查。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Dragonsteel Nexus Weekly Update + Mistborn Movie Development",
+      "publisher": "Brandon Sanderson（YouTube）",
+      "date": "2026-12-08",
+      "url": "https://www.youtube.com/watch?v=Wn0xYaQYLiw",
+      "note": "只讀到標題與說明欄；影片內容無法開啟（YouTube 回驗證頁）"
+    },
+    {
+      "title": "Brandon Sanderson 官方網站（進度條與影視新聞頁）",
+      "publisher": "Dragonsteel Entertainment",
+      "date": "2026-12-09",
+      "url": "https://www.brandonsanderson.com",
+      "note": "進度條 Mistborn Screenplay 2.0 Draft 65%，無更新日期"
+    }
+  ]
+}
