@@ -28,7 +28,6 @@
 import { esc, store } from "../util.js";
 import { calm } from "../motion.js";
 import { arrive } from "../salon.js";
-import { artistOf, workTitle } from "../museum.js";
 import * as P from "../palace/suite.js";
 import { CAP, ASPECT, CELLS, VIEW } from "../palace/galerie.hang.js";
 
@@ -208,7 +207,7 @@ export function wire(root, id, d, c) {
     taps.innerHTML = list.map((w, i) => {
       const e = V?.cells[i]?.[shapeOf(w)]; if (!e || !e.q) return "";
       const [x0, y0, x1, y1] = bb(e.q), pad = 10;
-      return `<a href="#/museum/${esc(w.date)}" data-date="${esc(w.date)}" style="left:${f(((x0 - pad) / 804) * 100)}%;top:${f(((y0 - pad) / 1748) * 100)}%;width:${f(((x1 - x0 + 2 * pad) / 804) * 100)}%;height:${f(((y1 - y0 + 2 * pad) / 1748) * 100)}%" aria-label="${esc(artistOf(w.a))}：${esc(workTitle(w.a) || w.a.title)}"></a>`;
+      return `<a href="#/museum/${esc(w.date)}" data-date="${esc(w.date)}" style="left:${f(((x0 - pad) / 804) * 100)}%;top:${f(((y0 - pad) / 1748) * 100)}%;width:${f(((x1 - x0 + 2 * pad) / 804) * 100)}%;height:${f(((y1 - y0 + 2 * pad) / 1748) * 100)}%" aria-label="${esc(w.name || w.a.title || "")}"></a>`;
     }).join("");
   };
   const hangDue = (scope) => { // a work not seen here yet comes onto its hook once, in the stretch it hangs in
