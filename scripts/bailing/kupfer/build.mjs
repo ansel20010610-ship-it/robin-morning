@@ -14,6 +14,9 @@
 //   異色與形態同時出現時頁面只帶異色那個 #，編輯部自訂）。
 //   wet（濕亮程度 0 啞光～1 濕亮，數字或 {單元名／kind／"*": 值}，見 wetOf）、zones（底色分區，見 zonesOf）、
 //   eye.ring（眼圈 { w, fill?, alpha?, onlyIn? }）。只在某些片段出現的東西寫 onlyIn:[片段名…]（單元、分區、眼圈都可以，見 inDefault）。
+//   三、7 共用部位（都是有寫才開）：eye.far（'hide'／'clip' 遠側眼）、eye.glow（燈眼）、zones[].tone（分區改排線深淺）、stipple（點刻多寡，見 stipOf）、
+//   單元 inner:true（身體裡面的東西）、kind hammer:false（外物不錘金箔）、ctx.kind(…, {shared:true})、單元可放 eyes／lids 層。
+//   沒有 stripes、調色盤也沒有 stripe 鍵＝不出赤紋那一層。給畫師的總表：parts/README.md「參數表」。
 //
 // 部位掛鉤（給之後每條進化線的畫師：只寫自己的原稿和 parts/<名>.mjs，不改這支檔）：
 //   原稿 "parts":[{"use":"<名>", …參數}] → 產生器載入 parts/<名>.mjs，呼叫預設匯出的函式 (ctx, 參數)。
@@ -261,10 +264,12 @@ class Tube {
     return t > m && t < arc[1] - arc[0] - m;
   }
   rho(u) { const f = this.fr(u); return (f.a + f.b) / 2; }
-  shadeS(u, th) { const N = this.Ng(u, th), P = this.S(u, th); return shadeN(N, P, this.stripe ? this.stripe(u, th) : 0, this.albK, this.ao ? this.ao(u, th, P) : 0, this.wet); }
+  // toneAt：底色分區寫了 tone 的（淺腹面排線疏、深色區排線密），畫每個單元前由核心設好；沒有＝跟以前一樣
+  albAt(u, th) { return this.toneAt ? this.albK * this.toneAt(u, th) : this.albK; }
+  shadeS(u, th) { const N = this.Ng(u, th), P = this.S(u, th); return shadeN(N, P, this.stripe ? this.stripe(u, th) : 0, this.albAt(u, th), this.ao ? this.ao(u, th, P) : 0, this.wet); }
   shade(u, th) {
     const N = this.Nb(u, th), P = this.S(u, th);
-    return shadeN(N, P, this.stripe ? this.stripe(u, th) : 0, this.albK, this.ao ? this.ao(u, th, P) : 0, this.wet);
+    return shadeN(N, P, this.stripe ? this.stripe(u, th) : 0, this.albAt(u, th), this.ao ? this.ao(u, th, P) : 0, this.wet);
   }
 }
 // wet＝濕亮程度：1 濕亮（高光處排線斷開留白）、0 啞光（排線不因高光斷）
@@ -404,7 +409,11 @@ function build() {
 
   // 眼睛：眼球（球）＋眼瞼的隆起（比眼球大、沉進頭裡一點）
   const EY = R.eye, eyes = []; // 沒有 eye 欄的（如洞螈）就沒有眼睛
+  // eye.far（三、7 共用部位，編輯部自訂；不寫＝跟以前一樣兩隻都畫在最上面）：
+  //   'hide'＝不畫遠側眼（側視的鳥：遠側眼整顆在頭後面）；'clip'＝遠側眼照畫，但頭的外形裡那一塊遮掉（蛙：頭頂上只露出一截眼丘，眨眼也跟著閉）
+  if (EY && EY.far != null && !['hide', 'clip'].includes(EY.far)) throw new Error(`原稿 eye.far 要是 "hide" 或 "clip"（現在是 ${JSON.stringify(EY.far)}）`);
   if (EY) for (const sd of [-1, 1]) {
+    if (sd > 0 && EY.far === 'hide') continue;
     const u = EY.s * L, th = sd * EY.theta;
     const Sx = main.S(u, th), N = main.Ng(u, th), f = main.fr(u), re = EY.r;
     const g = norm(add(N, mul(Z, EY.up)));
@@ -413,7 +422,7 @@ function build() {
     const h = norm(sub(fw, mul(g, dot(fw, g))));
     let v = cross(g, h); if (dot(v, Z) < 0) v = mul(v, -1);
     const rd = re * EY.dome, Cd = add(Ce, mul(g, -re * 0.34));
-    eyes.push({ sd, u, th, Ce, g, h, v, re, rd, Cd });
+    eyes.push({ sd, u, th, Ce, g, h, v, re, rd, Cd, ...(sd > 0 && EY.far === 'clip' ? { clip: true } : {}) });
   }
   // 眼窩也鼓起來一點（頭上的排線會跟著彎）
   const oldBump = main.bump;
@@ -461,7 +470,7 @@ function silhouettePolys(m, all = false) {
   for (const l of m.limbs) { out.push(tubePoly(l.leg, 0, l.leg.L)); for (const t of l.toes) out.push(tubePoly(t, 0, t.L)); }
   for (const e of m.eyes) out.push(circlePoly(P2(e.Cd), e.rd * K(), 40));
   if (R.crown) for (const c of crownKnobs(m)) out.push(circlePoly(c.c, c.r, 24));
-  for (const U of PART_UNITS) if (U.silhouette !== false && (all || inDefault(U))) out.push(U.flat ? U.flat.outline.map(P2) : tubePoly(U.t, U.u0, U.u1, U.kf));
+  for (const U of PART_UNITS) if (U.silhouette !== false && U.layer !== 'lids' && (all || inDefault(U))) out.push(U.flat ? U.flat.outline.map(P2) : tubePoly(U.t, U.u0, U.u1, U.kf));
   for (const f of PART_SIL) out.push(...f());
   return out;
 }
@@ -731,7 +740,8 @@ const HATCH = {
 //   blur：淡彩邊的模糊；glow：熔金那層；gilt：描金細線；leaf：金箔異色的箔縫；stripes：赤紋（只有主幹）
 //   fill／alpha：底色與不透明度用調色盤的哪一鍵；details(U)：回 { strokes, dots, lifts, liftDots, gold } 的細節墨線
 //   sketchDetails：速寫也畫 details 的線；wet：這種線法預設的濕亮程度（見 wetOf）
-const KIND_DEFAULT = { outw: [0.8, 3.8], stipple: 2.8, seed: null, blur: 2.2, glow: true, gilt: true, leaf: false, stripes: false, fill: 'body', alpha: 'bodyA', details: null, sketchDetails: false, wet: null };
+//   hammer：金箔異色的錘紋（預設 true；枝、梯、匙這類外物寫 false＝#gold 時不被錘成金屬凹凸）
+const KIND_DEFAULT = { outw: [0.8, 3.8], stipple: 2.8, seed: null, blur: 2.2, glow: true, gilt: true, leaf: false, stripes: false, fill: 'body', alpha: 'bodyA', details: null, sketchDetails: false, wet: null, hammer: true };
 const KINDS = {
   main: { hatch: HATCH.main, outw: [0.9, 4.8], stipple: 3.5, seed: 101, leaf: true, stripes: true, details: (U) => mainDetails(U.u0, U.u1), sketchDetails: true },
   leg: { hatch: HATCH.leg, outw: [0.8, 3.8], leaf: true, details: legDetails },
@@ -746,6 +756,14 @@ function wetOf(U) {
   const W = R.wet, pick = (k) => (W && typeof W === 'object' ? W[k] : undefined);
   const v = U.wet ?? pick(U.name) ?? pick(U.kind) ?? U.K.wet ?? (typeof W === 'number' ? W : pick('*')) ?? 1;
   if (typeof v !== 'number' || !(v >= 0 && v <= 1)) throw new Error(`單元 ${U.name} 的 wet 要是 0～1 的數字（現在是 ${v}）`);
+  return v;
+}
+// 皮膚上的點刻多寡（三、7 共用部位，編輯部自訂）：原稿 "stipple": 0.4 或 { "*": 0.4, "main": 0.2, "<單元名>": 0 }，找法跟 wet 一樣，
+//   沒寫＝1（照舊）。光滑的皮（蛙、透明身體）中間調上的點刻像髒點，調小。花紋（stripe）裡的點刻不受影響。單元也可以自己帶 stipple。
+function stipOf(U) {
+  const W = R.stipple, pick = (k) => (W && typeof W === 'object' ? W[k] : undefined);
+  const v = (typeof U.stipple === 'number' ? U.stipple : undefined) ?? pick(U.name) ?? pick(U.kind) ?? (typeof W === 'number' ? W : pick('*')) ?? 1;
+  if (typeof v !== 'number' || !(v >= 0)) throw new Error(`單元 ${U.name} 的 stipple 要是 0 以上的數字（現在是 ${v}）`);
   return v;
 }
 function kindOf(U) {
@@ -856,9 +874,11 @@ function unitInk(U) {
   strokes.push(...ringHatch(t, U.u0, U.u1, H.ring));
   if (H.long) strokes.push(...longHatch(t, U.u0, U.u1, H.long));
   if (H.diag) strokes.push(...longHatch(t, U.u0, U.u1, H.diag));
+  const prob0 = (s) => s.m > 0.5 ? clamp((s.D - 0.08) / 0.4) * 0.7 : 0.2 * smooth(0.18, 0.34, s.D) * (1 - smooth(0.62, 0.78, s.D)) + 0.2 * smooth(0.86, 0.95, s.D);
+  const sk = U.stipK; // 原稿 stipple（見 stipOf）：1＝照舊；只調皮膚上的點刻，花紋（stripe）裡的點刻不動
   const skinDots = stipple(t, U.u0, U.u1, {
     sp: U.K.stipple, seed: U.K.seed ?? ((202 + t.L) | 0),
-    prob: (s) => s.m > 0.5 ? clamp((s.D - 0.08) / 0.4) * 0.7 : 0.2 * smooth(0.18, 0.34, s.D) * (1 - smooth(0.62, 0.78, s.D)) + 0.2 * smooth(0.86, 0.95, s.D),
+    prob: sk === 1 ? prob0 : (s) => (s.m > 0.5 ? 1 : sk) * prob0(s),
     rad: (s, r) => s.m > 0.5 ? 0.42 + 0.45 * r : 0.34 + 0.4 * r,
   });
   const det = { strokes: [], dots: [], lifts: [], liftDots: [], gold: [], ...(U.K.details ? U.K.details(U) : {}) };
@@ -917,6 +937,29 @@ function zoneIv(Z, t, u) { // 這一圈截面上分區佔的角度區間（帶�
   if (lo <= 1e-9) return [[-hi, hi, 0]];
   if (hi >= PI - 1e-9) return [[lo, TAU - lo, 0]];
   return [[lo, hi, 0], [-hi, -lo, 1]];
+}
+// 分區的 tone（三、7 共用部位，編輯部自訂）：分區寫 "tone": 1.15＝那一塊皮膚淺一點（排線疏、點刻少），0.85＝深一點；沒寫＝只換底色（跟以前一樣）。
+//   銅版、速寫只有一張，所以只算原色看得到的分區（onlyIn 不含 default 的不算）。交界跟著 soft 柔過去。
+function toneFn(U) {
+  if (U.flat) return null;
+  const zs = zonesOf(U).filter((Z) => Z.tone != null && inDefault(Z));
+  if (!zs.length) return null;
+  for (const Z of zs) if (!(Z.tone > 0)) throw new Error(`分區的 tone 要是大於 0 的數字（現在是 ${Z.tone}）`);
+  const t = U.t;
+  return (u, th) => {
+    let f = 1;
+    for (const Z of zs) {
+      const [s0, s1] = Z.s || [0, 1], soft = Z.soft ?? 5, su = 2 * soft / K();
+      const out = max(s0 * t.L - u, u - s1 * t.L, 0); if (out >= su) continue;
+      const uc = clamp(u, s0 * t.L, s1 * t.L), ivs = zoneIv(Z, t, uc); if (!ivs.length) continue;
+      const ew = max(0.02, soft / max(1, t.rho(uc) * K()));
+      let d = Infinity;
+      for (const [lo, hi] of ivs) for (const sh of [-TAU, 0, TAU]) { const x = th + sh; d = min(d, x < lo ? lo - x : x > hi ? x - hi : 0); }
+      const w = (1 - smooth(0, ew, d)) * (1 - smooth(0, su, out));
+      if (w > 0) f = mix(f, Z.tone, w);
+    }
+    return f;
+  };
 }
 // 分區的形狀（畫面多邊形）：沿管掃截面；碰到輪廓的那一邊往外推出去（之後模糊才不會在輪廓邊留一圈本色），
 // 分區接到單元的頭尾時也多掃一段（相鄰單元接縫處不留本色）
@@ -1089,7 +1132,7 @@ function shadowPolys(w0 = 1) {
   };
   one(m.main);
   for (const l of m.limbs) { one(l.leg); for (const t of l.toes) one(t); }
-  for (const U of PART_UNITS) if (U.shadow !== false && inDefault(U)) { if (U.flat) flatShadow(U, w0, polys); else one(U.t, U.u0, U.u1); }
+  for (const U of PART_UNITS) if (U.shadow !== false && U.layer !== 'lids' && inDefault(U)) { if (U.flat) flatShadow(U, w0, polys); else one(U.t, U.u0, U.u1); }
   return polys;
 }
 
@@ -1191,7 +1234,7 @@ function flatInkSVG(U, op) {
 // 彩稿：外形定義一次，用 <use> 疊 紙底→底色（相乘）→一層陰影→（濕的才有）一層亮→墨線→外框
 function flatColorSVG(U, id) {
   const use = (att) => `<use href="#${id}f" xlink:href="#${id}f"${att}/>`;
-  let s = use(paint({ fill: 'ground' }));
+  let s = U.inner ? '' : use(paint({ fill: 'ground' }));
   s += `<g style="mix-blend-mode:multiply">` + use(paint({ fill: U.fill || U.K.fill, 'fill-opacity': U.alpha || U.K.alpha }));
   if (U.fl.shadeOp > 0.01) s += use(paint({ fill: 'shade' }) + ` fill-opacity="${fmt2(U.fl.shadeOp)}"`);
   s += `</g>`;
@@ -1215,9 +1258,11 @@ const ctx = {
   HATCH,                                              // 核心的排線表（main／leg／toe），新 kind 可以拿來改
 };
 // 登記新 kind：同一個模組掛好幾次只算第一次；跟核心或別的模組撞名就停下
-const KIND_OWNER = {};
-const kindFor = (owner) => (name, def) => {
-  if (KINDS[name]) { if (KIND_OWNER[name] === owner) return; throw new Error(`kind「${name}」已經有了（${KIND_OWNER[name] || '核心'}），${owner} 換個名字`); }
+// 第三個參數 { shared: true }（三、7 共用部位）：好幾個模組共用的線法（例如鰭膜、附肢），第一個登記的算，之後也寫 shared 的就直接用、不報錯
+const KIND_OWNER = {}, KIND_SHARED = new Set();
+const kindFor = (owner) => (name, def, opt) => {
+  if (KINDS[name]) { if (KIND_OWNER[name] === owner || (opt && opt.shared && KIND_SHARED.has(name))) return; throw new Error(`kind「${name}」已經有了（${KIND_OWNER[name] || '核心'}），${owner} 換個名字`); }
+  if (opt && opt.shared) KIND_SHARED.add(name);
   if (!def || (!def.flat && (!def.hatch || !def.hatch.ring))) throw new Error(`${owner} 的 kind「${name}」要有 hatch.ring（扁片用的 kind 寫 flat:true）`);
   KINDS[name] = def; KIND_OWNER[name] = owner;
 };
@@ -1230,7 +1275,8 @@ for (const [i, spec] of (R.parts || []).entries()) {
   const list = Array.isArray(res) ? res : res.units || [];
   list.forEach((U, j) => {
     U.name = U.name || `${spec.use}${i}_${j}`;
-    for (const k of ['onlyIn', 'wet', 'shadow', 'silhouette']) if (spec[k] !== undefined && U[k] === undefined) U[k] = spec[k]; // 原稿 parts 那一項寫 onlyIn／wet／shadow／silhouette＝這個模組的單元都照它（單元自己寫的優先）
+    for (const k of ['onlyIn', 'wet', 'shadow', 'silhouette', 'stipple', 'inner']) if (spec[k] !== undefined && U[k] === undefined) U[k] = spec[k]; // 原稿 parts 那一項寫 onlyIn／wet／shadow／silhouette／stipple／inner＝這個模組的單元都照它（單元自己寫的優先）
+    if (U.inner) { if (U.shadow === undefined) U.shadow = false; if (U.silhouette === undefined) U.silhouette = false; } // 身體裡面的東西不投影、不進剪影
     if (U.flat) { PART_UNITS.push(U); return; } // 扁片（ctx.flat 做的）
     if (!U.t || typeof U.t.S !== 'function') throw new Error(`${spec.use} 的第 ${j + 1} 個單元沒有管（t 要是 ctx.Tube；扁片用 ctx.flat）`);
     U.u0 = U.u0 ?? 0; U.u1 = U.u1 ?? U.t.L;
@@ -1282,20 +1328,28 @@ for (const U of PART_UNITS) {
 }
 
 // 預先算好每個單元的幾何（各頁共用）
+// 赤紋那一層（stripe 底色＋罩）：原稿有 stripes，或調色盤有 stripe 鍵才畫（三、7 共用部位：沒有赤紋的生靈不用再寫兩個用不到的鍵）
+const STRIPE_ON = m.pieces.length > 0 || R.palette.stripe != null;
 for (const U of units) {
   U.K = kindOf(U);
   U.wet = wetOf(U);
   if (U.flat) { flatPrep(U); continue; }
+  U.stipK = stipOf(U);
   U.t.wet = U.wet; // 主幹三個單元共用一根管：每個單元算之前設好自己的濕亮程度
+  U.t.toneAt = U.toneAt = toneFn(U); // 同上：分區的 tone（沒有＝null，跟以前一樣）
+  U.stripeOn = U.K.stripes && STRIPE_ON;
   U.poly = tubePoly(U.t, U.u0, U.u1, U.kf);
   U.ink = unitInk(U);
   U.out = unitOutline(U);
   U.wash = unitWash(U);
-  if (U.K.stripes) { U.stripeHole = stripePolys(U.u0, U.u1, 0, 0); U.stripeWash = stripePolys(U.u0, U.u1, 2.2, 61); }
+  if (U.stripeOn) { U.stripeHole = stripePolys(U.u0, U.u1, 0, 0); U.stripeWash = stripePolys(U.u0, U.u1, 2.2, 61); }
   U.zs = zonesOf(U).map((Z) => ({ Z, d: polysD(zonePolys(U, Z)), soft: Z.soft ?? 5 })).filter((z) => z.d);
 }
-const UNITS_D = units.filter(inDefault); // 銅版、速寫只畫原色看得到的單元
-const headPoly = (units.find((U) => U.layer === (FOLLOW.eyes || 'head')) || units[0]).poly; // 眼瞼隆起落在頭上的那段輪廓畫淡
+// 銅版、速寫只畫原色看得到的單元；lids 層的單元（閉眼時才有）也不畫
+const UNITS_D = units.filter((U) => inDefault(U) && U.layer !== 'lids');
+// 眼瞼隆起落在頭上的那段輪廓畫淡、eye.far:'clip' 的遠側眼被它遮：眼睛跟的那層裡的主幹單元（沒有就那層第一個單元）
+const HEAD_U = units.find((U) => U.layer === (FOLLOW.eyes || 'head') && U.t === m.main) || units.find((U) => U.layer === (FOLLOW.eyes || 'head')) || units.find((U) => U.t === m.main) || units[0];
+const headPoly = HEAD_U.poly;
 const EYES = m.eyes.map(eyeParts);
 EYES.forEach((E) => { E.dome = domeInk(E, headPoly); });
 const SHADOW = shadowPolys(1), SHADOW_IN = shadowPolys(0.78);
@@ -1386,9 +1440,10 @@ function unitColorSVG(U, id) {
   const cp = `${id}c`, P = polyD(U.poly);
   const ubb = bboxOf([U.poly]);
   let defs = `<clipPath id="${cp}"><path d="${P}"/></clipPath><filter id="${id}s" x="${fmt(ubb[0] - 8)}" y="${fmt(ubb[1] - 8)}" width="${fmt(ubb[2] - ubb[0] + 16)}" height="${fmt(ubb[3] - ubb[1] + 16)}" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="${U.K.blur}"/></filter>`;
-  let s = `<g clip-path="url(#${cp})"><path d="${P}"${paint({ fill: 'ground' })}/>`;
-  // 錘紋（金箔）：濾鏡每個單元一份；有的異色才有時，濾鏡照樣定義，開關交給檔頭規則（filter:var(--hm)）
-  const hm = only('hammer');
+  // inner（身體裡面的東西：腸、氣泡、草屑）不墊紙底：底下身體的淡彩與排線透上來
+  let s = `<g clip-path="url(#${cp})">` + (U.inner ? '' : `<path d="${P}"${paint({ fill: 'ground' })}/>`);
+  // 錘紋（金箔）：濾鏡每個單元一份；有的異色才有時，濾鏡照樣定義，開關交給檔頭規則（filter:var(--hm)）；kind 寫 hammer:false 的不錘
+  const hm = U.K.hammer === false ? null : only('hammer');
   if (hm != null) { const bb = bboxOf([U.poly]); defs += hammerFilter(`${id}h`, `x="${fmt(bb[0] - 4)}" y="${fmt(bb[1] - 4)}" width="${fmt(bb[2] - bb[0] + 8)}" height="${fmt(bb[3] - bb[1] + 8)}" filterUnits="userSpaceOnUse"`); }
   const bodyAtt = paint({ fill: U.fill || U.K.fill, 'fill-opacity': U.alpha || U.K.alpha }, hm ? `--hm:url(#${id}h)` : '') + (hm === '' ? ` filter="url(#${id}h)"` : hm || '');
   s += `<g style="mix-blend-mode:multiply">`;
@@ -1409,12 +1464,12 @@ function unitColorSVG(U, id) {
       base += `<g mask="url(#${id}z${k}m)"${z.cls}><path d="${P}"${att}/></g>`;
     });
   }
-  if (U.K.stripes) {
+  if (U.stripeOn) {
     defs += `<mask id="${id}m" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="900"><rect width="1200" height="900" fill="#fff"/><path d="${polysD(U.stripeHole)}" fill="#000"/></mask>`;
     s += `<g mask="url(#${id}m)">${base}</g>`;
   } else s += base;
   { let g = ''; U.wash.glaze.forEach((ps, i) => { const d = polysD(ps); if (d) g += `<path d="${d}"${paint({ fill: 'shade', 'fill-opacity': 'glazeA' + i })}/>`; }); if (g) s += `<g filter="url(#${id}s)">${g}</g>`; }
-  if (U.K.stripes) {
+  if (U.stripeOn) {
     const d = polysD(U.stripeWash);
     s += `<path d="${d}"${paint({ fill: 'stripe' })} fill-opacity=".92"/>`;
     s += `<path d="${d}" fill="none"${paint({ stroke: 'stripeEdge' })} stroke-width="1.6" stroke-opacity=".5"/>`;
@@ -1433,12 +1488,12 @@ function unitColorSVG(U, id) {
   const wo = (lit, x) => U.wet === 1 ? lit : String(round(x * U.wet * 100) / 100);
   { let g = ''; const d = polysD(U.wash.sky); if (d) g += `<path d="${d}"${paint({ fill: 'sky' })} fill-opacity="${wo('.3', 0.3)}"/>`;
     U.wash.lift.forEach((ps, i) => { const d2 = polysD(ps); if (d2) g += `<path d="${d2}"${paint({ fill: 'sheen' })} fill-opacity="${wo(String([0.2, 0.3][i]), [0.2, 0.3][i])}"/>`; });
-    if (g) s += `<g filter="url(#${id}s)"${U.K.stripes ? ` mask="url(#${id}m)"` : ''}>${g}</g>`; }
+    if (g) s += `<g filter="url(#${id}s)"${U.stripeOn ? ` mask="url(#${id}m)"` : ''}>${g}</g>`; }
   // 熔金：濕亮帶上一層半透明的暖金（模糊邊），上面再描金線（原稿 gild／glow 為 false 的那套不畫）
   const gw = only('glow');
   if (gw != null && U.wash.glow.length) {
     let g = ''; U.wash.glow.forEach((ps, i) => { const d2 = polysD(ps); if (d2) g += `<path d="${d2}" fill="url(#${id.replace(/u\d+$/, '')}gilt)" fill-opacity="${fmt([0.42, 0.55][i] * (U.layer === 'head' ? 0.6 : 1) * U.wet)}"/>`; });
-    if (g) s += `<g${gw} style="mix-blend-mode:screen"${U.K.stripes ? ` mask="url(#${id}m)"` : ''}><g filter="url(#${id}s)">${g}</g></g>`;
+    if (g) s += `<g${gw} style="mix-blend-mode:screen"${U.stripeOn ? ` mask="url(#${id}m)"` : ''}><g filter="url(#${id}s)">${g}</g></g>`;
   }
   { const d = U.wet ? strokesD(U.ink.det.lifts) : ''; if (d) s += `<path d="${d}"${paint({ fill: 'sheen' })} fill-opacity="${wo('.5', 0.5)}"/>`; }
   s += inkSVG(U);
@@ -1467,6 +1522,13 @@ function unitInkOnlySVG(U, id) {
 function eyesColorSVG(id, closed = false) {
   let defs = giltDefs(id + 'gilt'), s = '';
   EYES.forEach((E, i) => {
+    if (!E.e.clip) return oneEye(E, i);
+    // eye.far:'clip'：頭的外形（外擴 2 px）以外才看得到
+    if (!defs.includes(`id="${id}fm"`)) defs += `<mask id="${id}fm" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="900"><rect width="1200" height="900" fill="#fff"/><path d="${polyD(headPoly)}" fill="#000" stroke="#000" stroke-width="4" stroke-linejoin="round"/></mask>`;
+    s += `<g mask="url(#${id}fm)">`; oneEye(E, i); s += `</g>`;
+  });
+  return { defs, s };
+  function oneEye(E, i) {
     const eid = `${id}${i}`, disc = circlePoly(E.dc, E.dr, 64);
     if (closed) {
       const lid = expandPoly(E.opening, E.c, 1.8);
@@ -1503,9 +1565,15 @@ function eyesColorSVG(id, closed = false) {
     // 下眼瞼的一道濕光＋輪廓
     s += `<path d="${strokesD([E.dome[E.dome.length - 1]], 2)}" fill="${INK}" fill-opacity=".95"/>`;
     s += `</g>`;
-  });
-  return { defs, s };
+    // eye.glow（三、7 共用部位，編輯部自訂；利維坦「眼睛是兩盞昏黃的燈」）：睜眼時眼睛外一圈柔光（screen 疊色），只在彩稿
+    if (GLOW) {
+      const gr = E.r * (GLOW.r ?? 2.4), ga = GLOW.alpha ?? 0.7;
+      defs += `<radialGradient id="${eid}gw" gradientUnits="userSpaceOnUse" cx="${fmt(E.c[0])}" cy="${fmt(E.c[1])}" r="${fmt(gr)}"><stop offset="0"${paint({ 'stop-color': GLOW.fill || 'eyeGlow' })} stop-opacity="${ga}"/><stop offset=".4"${paint({ 'stop-color': GLOW.fill || 'eyeGlow' })} stop-opacity="${fmt2(ga * 0.45)}"/><stop offset="1"${paint({ 'stop-color': GLOW.fill || 'eyeGlow' })} stop-opacity="0"/></radialGradient>`;
+      s += `<path d="${polyD(circlePoly(E.c, gr, 40))}" fill="url(#${eid}gw)" style="mix-blend-mode:screen"/>`;
+    }
+  }
 }
+const GLOW = R.eye && R.eye.glow ? R.eye.glow : null; // { fill?:調色盤鍵（預設 eyeGlow）, r?:半徑是眼睛的幾倍（2.4）, alpha?:最亮處（0.7） }
 // 眼圈：開口外一圈，紙底＋顏色相乘（跟身上的淡彩同一種上色）；閉眼時畫在眼瞼底下
 function ringSVG(E) {
   if (!E.ringO) return '';
@@ -1529,9 +1597,12 @@ function occluder(prefix, units) { // units＝這一頁要畫的單元（銅版�
     o.defs += `<mask id="${prefix}${name}" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="900"><rect width="1200" height="900" fill="#fff"/>${refs.map(ref).join('')}</mask>`;
     return ` mask="url(#${prefix}${name})"`;
   };
-  o.after = (i, bb) => units.map((U, j) => (j > i && ov(U.bb, bb) ? `${prefix}p${j}` : null)).filter(Boolean)
-    .concat(EYES.map((E, j) => (ov(E.bb, bb) ? `${prefix}q${j}` : null)).filter(Boolean));
-  o.all = () => units.map((U, j) => `${prefix}p${j}`).concat(EYES.map((E, j) => `${prefix}q${j}`));
+  // inner（身體裡面的東西）不擋先畫的排線；eye.far:'clip' 的遠側眼也不擋（它在頭後面）
+  o.after = (i, bb) => units.map((U, j) => (j > i && !U.inner && ov(U.bb, bb) ? `${prefix}p${j}` : null)).filter(Boolean)
+    .concat(EYES.map((E, j) => (!E.e.clip && ov(E.bb, bb) ? `${prefix}q${j}` : null)).filter(Boolean));
+  o.all = () => units.map((U, j) => (U.inner ? null : `${prefix}p${j}`)).filter(Boolean).concat(EYES.map((E, j) => (E.e.clip ? null : `${prefix}q${j}`)).filter(Boolean));
+  // eye.far:'clip'：頭的外形（外擴 2 px，頭的外框線留在眼丘上面）以外才看得到
+  o.farMask = (name) => { o.defs += `<mask id="${prefix}${name}" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="900"><rect width="1200" height="900" fill="#fff"/><path d="${polyD(headPoly)}" fill="#000" stroke="#000" stroke-width="4" stroke-linejoin="round"/></mask>`; return ` mask="url(#${prefix}${name})"`; };
   o.clip = (i) => { o.defs += `<clipPath id="${prefix}c${i}"><use href="#${prefix}p${i}" xlink:href="#${prefix}p${i}"/></clipPath>`; return ` clip-path="url(#${prefix}c${i})"`; };
   o.hole = (name, d) => { o.defs += `<mask id="${prefix}${name}" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="900"><rect width="1200" height="900" fill="#fff"/><path d="${d}" fill="#000"/></mask>`; return ` mask="url(#${prefix}${name})"`; };
   return o;
@@ -1539,10 +1610,11 @@ function occluder(prefix, units) { // units＝這一頁要畫的單元（銅版�
 function eyesInkSVG(oc) {
   let s = '';
   EYES.forEach((E, j) => {
-    const ink = eyeInk(E);
+    const ink = eyeInk(E), s0 = s.length;
     s += `<g${oc.hole('eo' + j, polyD(RING_D ? E.ringO : E.opening))}>${QG(`<path d="${strokesQ(E.dome, 2)}" fill="${INK}"/>`)}</g>`;
     if (RING_D) s += `<path d="${polyD(E.ringO)}" fill="none" stroke="${INK}" stroke-width=".7" stroke-opacity=".85"/>`; // 眼圈外緣一道細線
     s += `<g${oc.hole('eh' + j, polyD(circlePoly(E.hl, E.r * 0.17, 16)))}>${QG(`<path d="${strokesQ(ink.strokes.filter((x) => !x.solid), 1.6)}${polyQ(E.pupil)}" fill="${INK}"/>`)}${dotsQ(ink.dots, INK, [0.45, 0.7, 0.95], 1)}</g>`;
+    if (E.e.clip) s = s.slice(0, s0) + `<g${oc.farMask('ef' + j)}>` + s.slice(s0) + `</g>`;
   });
   return s;
 }
@@ -1564,8 +1636,15 @@ function shadowSVG(id, withWash = true) {
 function layerSVG(name, pre) {
   const id = pre + name;
   if (name === 'shadow') return shadowSVG(id);
-  if (name === 'eyes') return eyesColorSVG(id);
-  if (name === 'lids') return eyesColorSVG(id, true);
+  if (name === 'eyes' || name === 'lids') { // 眼睛那兩層：核心的眼睛畫完，部位模組放在這層的單元畫在上面（例如閉眼時一起閉的眼丘；沒有就跟以前一樣）
+    const e = eyesColorSVG(id, name === 'lids');
+    if (!units.some((U) => U.layer === name)) return e;
+    const r = unitsSVG(name, id + 'p');
+    return { defs: e.defs + r.defs, s: e.s + r.s };
+  }
+  return unitsSVG(name, id);
+}
+function unitsSVG(name, id) {
   let defs = grainFilter(id + 'gr', 4) + giltDefs(id + 'gilt'), s = '';
   const us = units.filter((U) => U.layer === name);
   // 只在某些片段出現的單元（onlyIn）包一層開關，紙紋也自己帶（不算進整層的紙紋範圍，免得藏起來時那裡還有紙紋）
@@ -1574,7 +1653,7 @@ function layerSVG(name, pre) {
     const uid = `${id}u${i}`, c = U.onlyIn ? only(onlyKey(U.onlyIn)) : '';
     if (c == null) return;
     const r = unitColorSVG(U, uid); defs += r.defs;
-    if (!c) { s += r.s; plain.push(U.flat ? `<use href="#${uid}f" xlink:href="#${uid}f"/>` : `<path d="${polyD(U.poly)}"/>`); return; }
+    if (!c) { s += r.s; if (!U.inner) plain.push(U.flat ? `<use href="#${uid}f" xlink:href="#${uid}f"/>` : `<path d="${polyD(U.poly)}"/>`); return; }
     defs += `<clipPath id="${uid}g"><path d="${polyD(U.poly)}"/></clipPath>`;
     s += `<g${c}>${r.s}<rect width="1200" height="900" filter="url(#${id}gr)" clip-path="url(#${uid}g)" opacity=".55"/></g>`;
   });
@@ -1621,7 +1700,7 @@ function sketchSVG() {
       s += `<g${oc.mask('m' + i, oc.after(i, U.bb))}><use href="#kp${i}" xlink:href="#kp${i}" fill="none" stroke="${G}" stroke-width=".8" stroke-opacity=".85"/>${rc.length ? QG(`<path d="${strokesQ(rc, 7)}" fill="${G}" fill-opacity=".8"/>`) : ''}</g>`;
       return;
     }
-    const H = U.K.hatch; U.t.wet = U.wet;
+    const H = U.K.hatch; U.t.wet = U.wet; U.t.toneAt = U.toneAt;
     const hs = ringHatch(U.t, U.u0, U.u1, { h: H.ring.h * 2.6, W: 1.15, g: (q) => clamp((q.D - 0.6) / 0.3), ds: 3.4 }).map((x, j) => grain(jitter(x, 1.1, j * 7 + i), j));
     let det = '';
     if (U.K.sketchDetails && U.K.details) {
@@ -1632,12 +1711,13 @@ function sketchSVG() {
     const outs = U.out.flatMap((o, j) => [grain(jitter({ p: o.p, w: o.w.map((w) => 0.6 + w * 0.3) }, 1.3, 3 + j + i * 5), j), grain(jitter({ p: o.p, w: o.w.map((w) => 0.3 + w * 0.16) }, 2.0, 40 + j + i * 5), j + 9)]);
     s += `<g${oc.mask('m' + i, oc.after(i, U.bb))}><g${oc.clip(i)}>${QG(`<path d="${strokesQ(hs, 3)}${det}" fill="${G}" fill-opacity=".82"/>`)}</g>${QG(`<path d="${strokesQ(outs, 3)}" fill="${G}" fill-opacity=".92"/>`)}</g>`;
   });
-  EYES.forEach((E) => {
-    const disc = circlePoly(E.dc, E.dr, 48);
+  EYES.forEach((E, j) => {
+    const disc = circlePoly(E.dc, E.dr, 48), s0 = s.length;
     const st = [{ p: disc.concat([disc[0]]) }, { p: E.opening.concat([E.opening[0]]) }, { p: E.iris.concat([E.iris[0]]) }];
     st.forEach((x, j) => { x.w = x.p.map((q, k) => [0.8 * (inPoly(q, headPoly) ? 0.45 : 1), 1.3, 0.8][j] * (0.6 + 0.4 * noise1(k * 0.3, j))); });
     if (RING_D) st.push({ p: E.ringO.concat([E.ringO[0]]), w: E.ringO.concat([0]).map((q, k) => 0.5 * (0.6 + 0.4 * noise1(k * 0.3, 3))) });
     s += QG(`<path d="${strokesQ(st.map((x, j) => jitter(x, 0.6, j)), 2)}${polyQ(E.pupil)}" fill="${G}" fill-opacity=".9"/>`);
+    if (E.e.clip) s = s.slice(0, s0) + `<g${oc.farMask('ef' + j)}>` + s.slice(s0) + `</g>`;
   });
   // 打底的構造線：中軸與幾個截面（很淡，蓋在最上面）
   let cons = '';
