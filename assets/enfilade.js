@@ -1269,8 +1269,9 @@ export function alongReady(A, near) {
 // 子畫面（或同一層的另一個：書頁左右翻到 #/shelf/<另一本>）回來的，才拉回：
 //   站上點的：引擎自己來——先畫推近停下那一格（GL；GPU 等 SUBV.wait 還沒好就用放大站圖那一格），接走 body 底下的 .pl-sv-leave（標 taken、
 //     SUBV.fade 毫秒淡掉、拿掉後叫 __svRelease()），再倒著走回站上。
-//   近看裡點的：房間把近看擺回來以後叫 pullBack({ layer, rect })（rect＝「現在這一本」在近看裡的框；沒有就給 null，只淡掉 leave 層），引擎把那一層
-//     放大到停下那一格、接走 leave 層、再縮回去。房間 SUBV.wait＋300 毫秒內沒叫，leave 層照樣快淡掉。
+//   近看裡點的：房間在 wire 裡（同步）叫 pullBack(Promise<{ layer, rect }>)，近看擺回來時 resolve（rect＝「現在這一本」在近看裡的框；沒有就給
+//     null，只淡掉 leave 層），引擎把那一層放大到停下那一格、接走 leave 層、再縮回去。房間沒叫（近看沒擺回來）就只快淡掉、不卡手勢；
+//     SUBV.wait＋300 毫秒還沒擺回來也是。
 //   拉回的當中 busy＋.moving；完了才走排隊的網址、備下一步（ready）。iOS 從邊緣滑回（swiped）、減少動態：不拉，leave 層當場拿掉。
 // 不是從 enterSub 進去的（冷開子畫面再返回、03／05／07 現在的推近）：照舊直接畫站，有 .pl-sv-leave 也接走、SUBV.quick 毫秒淡掉。
 // 數字都是編輯部自訂：推近 700 ms、近看放大 600 ms、拉回 650 ms、leave 層淡 200 ms（不是從 enterSub 進去的 160 ms）、幕最多 2500 ms、
@@ -1451,7 +1452,7 @@ function fadeLeave(ls, ms) { // 淡掉、拿掉（叫它的 __svRelease：subvie
 }
 function subFree(me) { // 拉回完了：手勢回來、排隊的網址、備下一步
   if (!still(me)) return;
-  live.busy = false; live.moving = null; live.pullWait = null; live.root.classList.remove("moving");
+  live.busy = false; live.moving = null; live.root.classList.remove("moving");
   if (SUBNOW.out && !SUBNOW.out.t1) SUBNOW.out.t1 = performance.now();
   const q = live.queued, qr = live.queuedRush; live.queued = null; live.queuedRush = false;
   if (q && q !== live.at) { go(q, qr); return; }
@@ -1471,18 +1472,17 @@ async function pull2d(el, T, hv, ls, here) {
 // wireEnfilade 畫好站以後：從 enterSub 進去的就拉回，不是的有 leave 層就快淡掉
 function subArrive(root) {
   if (!mounted() || live.root !== root) return;
-  const me = live, at = live.at, sb = subBack(at), ls = takeLeave();
+  const me = live, at = live.at, sb = subBack(at), ls = takeLeave(), ask = me.pullAsk;
+  me.pullAsk = null;
   if (!sb) { if (ls.length) fadeLeave(ls, SUBV.quick); return; }
   SUB = null;
   SUBNOW.out = { how: "none", t0: performance.now(), t1: 0 };
   if (calm() || swiped()) { SUBNOW.out = { how: "cut", t0: 0, t1: performance.now() }; fadeLeave(ls, 0); return; }
+  // 近看裡點的：房間在 wire 裡（settle，比這裡早）已經叫了 pullBack 才拉；沒叫（近看沒擺回來，例：去過連載才回來）只快淡掉，不卡手勢
+  if (sb.kind === "zoom" && !ask) { fadeLeave(ls, SUBV.quick).then(() => { if (SUBNOW.out && !SUBNOW.out.t1) SUBNOW.out.t1 = performance.now(); }); return; }
   live.busy = true; root.classList.add("moving");
   const here = () => still(me) && live.at === at;
-  if (sb.kind === "zoom") { // 房間把近看擺回來以後叫 pullBack
-    const t = setTimeout(() => { if (here() && me.pullWait?.t === t) { fadeLeave(ls, SUBV.quick); subFree(me); } }, SUBV.wait + 300);
-    me.pullWait = { ls, t, here };
-    return;
-  }
+  if (sb.kind === "zoom") { pullZoom(me, ask, ls, here); return; }
   let wrap = null, st = null;
   (async () => {
     const S = P.ST[at], it = (S.items || []).find((a) => a.id === sb.item && a.quad), mix = live.mix || nowMix();
@@ -1539,15 +1539,22 @@ function subArrive(root) {
   }).then(() => subFree(me));
 }
 // 房間的近看擺回來了（書房 resume）：那一層從停下那一格縮回去（見上面「拉回」）
+// 近看裡點的拉回：房間在 wire 裡叫 pullBack(spec 或 Promise<spec>)（spec＝{ layer, rect }：近看擺回來的那一層、「現在這一本」在裡面的框；
+// rect 給 null＝只淡掉 leave 層）。叫的時候 subArrive 還沒來（settle 先 wire），先記著；subArrive 認出是從近看推進去的那一頁回來，才拉。
+// 擺回來等太久（SUBV.wait＋300 毫秒）就不拉、快淡掉。
 function pullBack(spec = {}) {
-  const me = live, w = me?.pullWait;
-  if (!mounted() || !w) return Promise.resolve(false);
-  me.pullWait = null; clearTimeout(w.t);
-  const el = spec?.layer, r = spec?.rect;
-  if (!el?.isConnected || !Array.isArray(r) || !w.here()) return fadeLeave(w.ls, SUBV.quick).then(() => { subFree(me); return false; });
-  const hv = hvOf(me.root);
-  return pull2d(el, fit2d(r, hv), hv, w.ls, w.here).then(() => true, (e) => { console.warn("pull back off:", e?.message); el.style.transform = ""; fadeLeave(w.ls, 0); return false; })
-    .then((ok) => { subFree(me); return ok; });
+  if (!mounted()) return Promise.resolve(false);
+  const p = Promise.resolve(spec);
+  live.pullAsk = p;
+  return p.then(() => true, () => false);
+}
+function pullZoom(me, ask, ls, here) {
+  Promise.race([ask.catch(() => null), nap(SUBV.wait + 300).then(() => "late")]).then((spec) => {
+    const el = spec?.layer, r = spec?.rect;
+    if (!el?.isConnected || !Array.isArray(r) || !here()) return here() ? fadeLeave(ls, SUBV.quick) : null;
+    const hv = hvOf(me.root);
+    return pull2d(el, fit2d(r, hv), hv, ls, here).catch((e) => { console.warn("pull back off:", e?.message); el.style.transform = ""; fadeLeave(ls, 0); });
+  }).then(() => subFree(me));
 }
 
 let BYE = false;

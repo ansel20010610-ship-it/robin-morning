@@ -285,6 +285,7 @@ export function wire(root, id, d, c) {
   setTimeout(() => { const m = mixNow(); for (const s of [...srcs(ZOOM.slots, m), ...srcs(ZOOM.strip.slots, m)]) { const i = new Image(); i.decoding = "async"; i.src = s; } }, 600);
   // straight back from a book opened close: still close (once); then the engine draws the camera back from the book now open
   // (書頁左右翻過的話是翻到的那一本；它不在架上看得到的那幾本裡就給 null：只淡掉子畫面)
-  if (resume) { const h = resume; resume = null; near(false).then(() => c.pullBack?.({ layer: zoomed ? zl : null, rect: zoomed ? bookRect(h) : null })); }
+  // (pullBack 在這裡同步叫：引擎的 subArrive 在 wire 之後才來，認不認得是從書回來由它定；它不拉時近看照樣擺好)
+  if (resume) { const h = resume; resume = null; c.pullBack?.(near(false).then(() => ({ layer: zoomed ? zl : null, rect: zoomed ? bookRect(h) : null }))); }
   return () => gone.forEach((g) => g());
 }
