@@ -4,6 +4,8 @@
   addEventListener("error", (e) => post(`LOG ERR ${e.message} ${e.filename}:${e.lineno}`));
   addEventListener("unhandledrejection", (e) => post(`LOG REJ ${e.reason}`));
   const q = new URLSearchParams(location.search);
+  // calm=1（二、1 減少動態那一輪）：app.js 載入以前，把 prefers-reduced-motion: reduce 回成 true（不改系統設定；CSS 的 @media 不跟）
+  if (q.get("calm") === "1") { const mm = window.matchMedia.bind(window); window.matchMedia = (s) => (/prefers-reduced-motion:\s*reduce/.test(s) ? Object.assign(new EventTarget(), { matches: true, media: s, onchange: null, addListener() {}, removeListener() {} }) : mm(s)); }
   if (q.get("t")) window.__efMinutes = Number(q.get("t"));
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const shot = (path) => new Promise((r) => { window.__shot = r; post(`SHOT ${path} ${innerWidth} ${innerHeight}`); });
