@@ -477,8 +477,8 @@ function readingSlot(r, k) {
   return `<div class="${B}-slot" data-k="${k}" role="group" aria-roledescription="書" aria-label="《${esc(r.title)}》，正在讀，讀到第 ${r.n} 回，共 ${r.of} 回，${n} 條書籤">
     <div class="${B}-fan">${marks.map(one).join("")}</div>
     <div class="${B}-rd"><i class="${B}-rd-sh" aria-hidden="true"></i><i class="${B}-rd-board ${B}-leather" aria-hidden="true"></i>
-      <div class="${B}-rd-pg l"><i class="${B}-warm"></i><span class="${B}-rd-head">《${esc(r.title)}》</span><span class="${B}-rd-fo">${r.n * 2}</span></div>
-      <div class="${B}-rd-pg r"><i class="${B}-warm"></i><span class="${B}-rd-head">第 ${r.n} 回</span><span class="${B}-rd-fo">${r.n * 2 + 1}</span></div>
+      <div class="${B}-rd-pg l"><i class="${B}-warm"></i><span class="${B}-rd-head">《${esc(r.title)}》</span><span class="${B}-rd-fo">${Math.max(1, r.n) * 2}</span></div>
+      <div class="${B}-rd-pg r"><i class="${B}-warm"></i><span class="${B}-rd-head">第 ${Math.max(1, r.n)} 回</span><span class="${B}-rd-fo">${Math.max(1, r.n) * 2 + 1}</span></div>
       <i class="${B}-rd-gut" aria-hidden="true"></i>
       <div class="${B}-rd-flow"><p class="${B}-rd-ch"><span>第${esc(zh(r.n || 1))}回</span></p></div>
       <i class="${B}-rd-rib" aria-hidden="true"></i></div>

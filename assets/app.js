@@ -620,7 +620,7 @@ async function viewShelfBook(slug, my) {
   const shelfReading = readingBook(), shelfRow = [...list.map((x, k) => ({ kind: "book", e: x, no: k + 1 })), ...(shelfReading ? [{ kind: "reading", e: shelfReading }] : [])]; // 宮殿穿堂 二、1: the shelf's order, oldest first, the book being read last
   const shelfHere = shelfRow.find((x) => x.e.slug === slug);
   if (!shelfHere) { main.innerHTML = `${top}<div class="wrap"><p class="empty">這本書還沒讀完，讀完最後一回，它就會收上書架。<a href="#/serial">回到連載</a></p></div>`; wireBack(); return; } // (shelf) not on it
-  const shelfText = () => { const read = readSet(), last = bookParts(S.book?.slug).filter((p) => read.has(`${p.date}/${p.a.column}`)).at(-1); return last ? article(last.date, last.a.column).then((a) => ({ n: Number(last.a.serial?.n) || 1, title: String(last.a.title || ""), paras: (a.body || []).filter((x) => x?.type === "p").map((x) => String(x.text || "").replace(/\*\*/g, "")) })) : null; }; // shelf.js: the two pages the book being read lies open at
+  const shelfText = () => { const read = readSet(), parts = bookParts(S.book?.slug), last = parts.filter((p) => read.has(`${p.date}/${p.a.column}`)).at(-1) || parts[0]; return last ? article(last.date, last.a.column).then((a) => ({ n: Number(last.a.serial?.n) || 1, title: String(last.a.title || ""), paras: (a.body || []).filter((x) => x?.type === "p").map((x) => String(x.text || "").replace(/\*\*/g, "")) })) : null; }; // shelf.js: the two pages the book being read lies open at (none read yet: its first)
   cleanup = shelfBookView(main, { row: shelfRow, slug, text: shelfText }); // shelf.js: the book on the desk, the ceremony, left and right to the next on the shelf, back to the wall
   document.title = `《${shelfHere.e.title}》｜${S.cfg.title}`; // (shelf)
 }
