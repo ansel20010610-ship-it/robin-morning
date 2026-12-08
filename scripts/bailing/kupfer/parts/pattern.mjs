@@ -130,6 +130,8 @@ function extra(ctx, spec, zones) {
   }
   // 10. grains 顆粒（砂糖、粗皮、背上銀點）：{ "n":300, "s":[0.1,0.9], "th":[-2.6,2.6]（帶號）, "r":[0.8,1.6], "seed":1, "light"?:false }
   //            墨點（彩稿、銅版都有）；light:true＝提白點（照濕亮色，原稿 wet 要大於 0）。一點約 30 bytes。可寫陣列放好幾群。
+  //            三、8 補件（12-08）：寫了 "fill"（調色盤鍵，預設 sheen；異色照換）或 "op"（不透明度，預設 0.9）＝自己顏色的點，不綁 wet、半徑照 r（畫面 px，不夾到 1.3），
+  //            只進彩稿、裁在主幹外形裡。背上銀白細點：{ "n":900, "r":[0.7,1.3], "fill":"sheen", "op":0.85 }，再一群少而大的 { "n":60, "r":[1.8,2.6], "fill":"star", "op":1 }。
   if (spec.grains) ctx.R.grains = (ctx.R.grains || []).concat(spec.grains);
   if (inks.length) { // 刻線：把這幾樣當成主幹的花紋（核心 stripe 明暗 0～1），先存舊的、再呼叫舊的
     const st0 = m.main.stripe;

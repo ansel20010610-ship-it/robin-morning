@@ -949,13 +949,18 @@ function mainDetails(u0, u1) {
     }
   }
   // 顆粒（三、8：pattern 的 grains 加進 R.grains；沒寫＝不畫）：墨點（砂糖、粗皮）或提白點（light：銀點，要 wet 才看得到）
+  //   三、8 補件（編輯部自訂 12-08；有寫 fill 或 op 才走這條，沒寫逐位不變）：自己的顏色（調色盤鍵，異色照換）、不透明度、半徑（畫面 px，不夾到 1.3），
+  //   不綁 wet；只進彩稿、裁在單元外形裡（不溢出外框）。
+  const grainsC = [];
   for (const G of R.grains || []) {
     const gr = rng(G.seed ?? 1), [sa, sb] = G.s || [0.1, 0.9], [ta, tb] = G.th || [-2.6, 2.6], [r0, r1] = G.r || [0.8, 1.6];
+    const cg = (G.fill != null || G.op != null) ? { fill: G.fill || 'sheen', op: G.op ?? 0.9, cls: [r0, (r0 + r1) / 2, r1], dots: [] } : null;
     for (let i = 0; i < (G.n ?? 200); i++) {
       const u = mix(sa, sb, gr()) * L, th = mix(ta, tb, gr()), rr = mix(r0, r1, gr());
       if (!inR(u) || !t.inArc(th, t.arcAt(u), 0.05)) continue;
-      (G.light ? liftDots : dots).push({ p: P2(t.S(u, th)), r: rr });
+      (cg ? cg.dots : G.light ? liftDots : dots).push({ p: P2(t.S(u, th)), r: rr });
     }
+    if (cg && cg.dots.length) grainsC.push(cg);
   }
   // 尾環
   const TR = R.tailRings;
@@ -974,7 +979,7 @@ function mainDetails(u0, u1) {
       gold.push(...lineOn((u) => edge(u, 1.4), a, b, 1.6 / K(), (u, q) => { const s0 = m.stripeAt(u).find((x) => x.p === pc); if (!s0) return 0; const p = P2(t.S(q[0], q[1])), cc = P2(t.S(u, s0.c)), nv = n2(sub2(p, cc)); return (0.5 + 0.9 * noise1(u / 9, 90 + side + pc.seed)) * smooth(0.45, 0.62, noise1(u / 16, 95 + side + pc.seed)) * smooth(0.05, 0.6, nv[0] * L2[0] + nv[1] * L2[1]) * smooth(0, 8, min(u - pc.ua, pc.ub - u)); }));
     }
   }
-  return { strokes, dots, lifts, liftDots, gold };
+  return { strokes, dots, lifts, liftDots, gold, ...(grainsC.length ? { grainsC } : {}) };
 }
 
 // 一個單元的墨線（排線、點刻、細節）
@@ -1720,6 +1725,7 @@ function unitColorSVG(U, id) {
   { const d = U.wet ? strokesD(U.ink.det.lifts) : ''; if (d) s += `<path d="${d}"${paint({ fill: 'sheen' })} fill-opacity="${wo('.5', 0.5)}"/>`; }
   s += inkSVG(U);
   if (U.wet) s += dotsSVG(U.ink.det.liftDots, paint({ stroke: 'sheen' }), [0.6, 0.9, 1.3], U.wet === 1 ? 0.7 : wo('', 0.7));
+  for (const G of U.ink.det.grainsC || []) s += dotsSVG(G.dots, paint({ stroke: G.fill }), G.cls, G.op); // grains 寫了 fill／op 的（三、8 補件）
   // 描金：濕亮的高光帶上一層錘紋金（手工圖版用金粉提亮），中心留一點白
   const gd = only('gild');
   if (gd != null && U.wash.gilt.length) {
