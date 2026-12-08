@@ -785,14 +785,17 @@ function rushTimes(segs) {
 let HOME = { t: 0, at: null };
 // （單張郵票 #/stamp/<日期> 是郵票冊 #/stamps 翻開的一張，網址少一個 s：先當成 #/stamps/<日期>，削到 #/stamps＝郵票冊站；一、8）
 // 削到底都不是站（#/marks 不在 #/shelf 底下）：照站上 items／熱區的 route 反查——哪一個內頁站上的東西點了開這一頁（或它上面一層），就是那一站
-// （二、1）。只查內頁站：門檻的熱區是門洞與花園玻璃（#/wish），每一間門檻都有，不算誰的子畫面。錨點的 route 在 suite.js 沒寫的，房間模組
-// 可以 export routes＝{ 錨點 id: 網址 } 補（routeOf；例：書房的劃線本）。
+// （二、1）。只查內頁站，而且門檻（與走路途中）也點得到的網址不算：門洞與花園玻璃（#/wish）每一間門檻都有，平面圖站也有那片玻璃，不算誰的
+// 子畫面（在許願池按收藏照舊直接回前廳）。錨點的 route 在 suite.js 沒寫的，房間模組可以 export routes＝{ 錨點 id: 網址 } 補（routeOf；
+// 例：書房的劃線本）。
 const routeOf = (S, a) => a.route || ROOMS[S.room]?.routes?.[a.id] || null;
+let OPEN = null; // 門檻、走路途中的站點得到的網址（第一次用到才算）
+const openRoutes = () => OPEN || (OPEN = new Set(Object.values(P.ST).filter((S) => S.kind !== "page").flatMap((S) => [...(S.items || []).map((a) => a.route), ...(S.hot || []).map((a) => a.route)]).filter(Boolean)));
 function stationAt(h) {
   const x0 = String(h || "").replace(/\/+$/, "").replace(/^#\/stamp\//, "#/stamps/");
   for (let x = x0; ; x = x.slice(0, x.lastIndexOf("/"))) { const id = station(x); if (id) return id; if (x.lastIndexOf("/") <= 1) break; }
   for (let x = x0; x.length > 2; x = x.slice(0, x.lastIndexOf("/"))) {
-    const id = Object.keys(P.ST).find((k) => { const S = P.ST[k]; return S.kind === "page" && [...(S.items || []).map((a) => routeOf(S, a)), ...(S.hot || []).map((a) => a.route)].includes(x); });
+    const id = openRoutes().has(x) ? null : Object.keys(P.ST).find((k) => { const S = P.ST[k]; return S.kind === "page" && [...(S.items || []).map((a) => routeOf(S, a)), ...(S.hot || []).map((a) => a.route)].includes(x); });
     if (id) return id;
     if (x.lastIndexOf("/") <= 1) break;
   }
@@ -1053,7 +1056,8 @@ function ready(at) {
   const ax = axisOf(at), i = P.ORDER.indexOf(ax), mix = live.mix || nowMix(); // at a room's page, the steps from its threshold
   for (const [id, e] of Object.entries(P.ST)) if (e.axis === at || id === P.ST[at]?.axis) mixImages(id, mix).catch(() => {}); // the room's pages, decoded
   const jobs = [];
-  if (P.ST[at]?.kind === "page" && P.ST[at].items?.length) jobs.push(["push", at, at]); // 推近（二、1）：只是這一站自己那張，轉身到這裡時已在 GPU 上
+  // 推近（二、1）：站上有東西點了開子畫面的（錨點有 route，例：書房的劃線本）才備；只是這一站自己那張，轉身到這裡時已在 GPU 上
+  if (P.ST[at]?.kind === "page" && (P.ST[at].items || []).some((a) => { const r = routeOf(P.ST[at], a); return r && !openRoutes().has(r); })) jobs.push(["push", at, at]);
   if (i >= 0 && i + 1 < P.ORDER.length) jobs.push(["step", ax, P.ORDER[i + 1]]);
   if (i > 0) jobs.push(["step", P.ORDER[i - 1], ax]);
   for (const a of [P.ORDER[i], P.ORDER[i - 1], P.ORDER[i + 1]].filter(Boolean)) for (const [id, e] of Object.entries(P.ST)) if (e.kind === "page" && e.axis === a) jobs.push(["turn", a, id]);
@@ -1322,7 +1326,9 @@ async function play(el, kf, ms) { // 關鍵格走完（藏著的分頁動畫不�
 }
 const hvOf = (root) => { const k = root.clientWidth / W || 0.5; return root.clientHeight / k || H; };
 // 停下的最後一格搬上幕：宮殿那一塊的天空（複本）、整個 .pl-box（站、房間的層、GL 那一格的拷貝）、返回鍵（複本）；宮殿接著被 app.js 換掉
+const dropVeils = () => document.querySelectorAll("body > .pl-sv-veil").forEach((v) => v.remove()); // 幕是引擎的：上一張沒人接走的（舊頁、等資料的出口）
 function veilUp() {
+  dropVeils();
   const root = live.root, R = root.getBoundingClientRect();
   const v = document.createElement("div"); v.className = "pl-sv-veil"; v.inert = true; v.setAttribute("aria-hidden", "true");
   v.style.cssText = `position:fixed;left:${R.left}px;top:${R.top}px;width:${R.width}px;height:${R.height}px;z-index:28;overflow:hidden;pointer-events:none;background:#1c140e;--k:${(root.clientWidth / W).toFixed(5)}`;
@@ -1474,6 +1480,7 @@ function subArrive(root) {
   if (!mounted() || live.root !== root) return;
   const me = live, at = live.at, sb = subBack(at), ls = takeLeave(), ask = me.pullAsk;
   me.pullAsk = null;
+  dropVeils(); // 進去時的幕沒人接（舊頁、「翻書中……」）就很快回來：不留著蓋住畫回來的站
   if (!sb) { if (ls.length) fadeLeave(ls, SUBV.quick); return; }
   SUB = null;
   SUBNOW.out = { how: "none", t0: performance.now(), t1: 0 };
