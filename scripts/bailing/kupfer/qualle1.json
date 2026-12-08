@@ -414,13 +414,16 @@
    "sky": "#ffffff",
    "sheen": "#ffffff",
    "canal": "#1d4a9b",
-   "canalA": 0.8,
-   "lobe": "#e6eef6",
-   "knob": "#1d4a9b",
-   "core": "#2a5aae",
-   "feeler": "#4a72b8",
+   "canalA": 0.95,
+   "lobe": "#2a5aae",
+   "knob": "#14357a",
+   "core": "#1d4a9b",
+   "feeler": "#1d4a9b",
    "ground": "#fbfbf7",
-   "glow": false
+   "glow": false,
+   "lobeA": 0.72,
+   "coreA": 0.42,
+   "feelerA": 0.85
   }
  }
 }

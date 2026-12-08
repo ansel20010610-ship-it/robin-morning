@@ -1017,25 +1017,27 @@
    ]
   },
   "blue": {
-   "body": "#f2f6f8",
-   "bodyA": 0.55,
+   "body": "#1d4a9b",
+   "bodyA": 1,
    "shade": "#86a0c6",
    "edge": "#7690b6",
    "sky": "#ffffff",
    "sheen": "#ffffff",
    "belly": "#ffffff",
-   "margin": "#2a5aa8",
+   "margin": "#ffffff",
    "eyeball": "#26324a",
    "iris": [
     "#5b7fc0",
     "#2e4f96",
     "#14285a"
    ],
-   "toe": "#dde5ec",
-   "feeler": "#dde5ec",
+   "toe": "#1d4a9b",
+   "feeler": "#1d4a9b",
    "water": "#b9cce6",
    "ground": "#fbfbf7",
-   "glow": false
+   "glow": false,
+   "feelerA": 0.9,
+   "marginA": 0.95
   }
  },
  "gilt": [

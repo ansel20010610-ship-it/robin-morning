@@ -791,7 +791,7 @@
    "sky": "#ffffff",
    "sheen": "#ffffff",
    "belly": "#fbfbf7",
-   "fin": "#dde5ec",
+   "fin": "#2a5aae",
    "toe": "#dde5ec",
    "eyeball": "#26324a",
    "iris": [
@@ -799,17 +799,18 @@
     "#cf9e36",
     "#86601a"
    ],
-   "r1": "#3f63a8",
-   "r2": "#5a7ab8",
-   "r3": "#8aa2cc",
-   "r4": "#2e5296",
-   "r5": "#1d4a9b",
+   "r1": "#ffffff",
+   "r2": "#2a5aae",
+   "r3": "#1d4a9b",
+   "r4": "#ffffff",
+   "r5": "#ffffff",
    "ground": "#fbfbf7",
    "glow": false,
-   "back": "#2e5296",
-   "backA": 0.75,
+   "back": "#1d4a9b",
+   "backA": 1,
    "gillEdge": "#1d4a9b",
-   "finRim": "#ffffff"
+   "finRim": "#ffffff",
+   "finA": 0.8
   }
  }
 }

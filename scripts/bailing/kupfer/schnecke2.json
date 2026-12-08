@@ -354,20 +354,21 @@
   "blue": {
    "body": "#f2f6f8",
    "bodyA": 0.55,
-   "shade": "#86a0c6",
-   "edge": "#7690b6",
+   "shade": "#3a62b0",
+   "edge": "#1b3d86",
    "sky": "#ffffff",
    "sheen": "#ffffff",
-   "shell": "#f7f9fb",
-   "shellA": 0.7,
+   "shell": "#ffffff",
+   "shellA": 0.85,
    "ray": "#1d4a9b",
-   "lip": "#ffffff",
+   "lip": "#2a5aae",
    "mouth": "#26324a",
-   "feeler": "#dde5ec",
-   "eyeDot": "#1d2a4a",
+   "feeler": "#1d4a9b",
+   "eyeDot": "#14357a",
    "toe": "#dde5ec",
    "ground": "#fbfbf7",
-   "glow": false
+   "glow": false,
+   "lipA": 0.9
   }
  }
 }
