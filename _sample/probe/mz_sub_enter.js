@@ -179,17 +179,18 @@
   const PATH = (q.get("path") || "").split(",").filter(Boolean);
   if (PATH.length) {
     const tidy = (what) => ok(clean(), `${what}：幕、leave 層、.pl-walk、.pl.moving 都拿掉了`);
-    const tookOk = (what) => ok(run.took > 0 && run.ms < 2300, `${what}：幕被子畫面接走（${run.took ? `+${run.took.toFixed(0)} ms` : "沒有"}），到達 ${run.ms.toFixed(0)} ms（引擎逾時 2500）`);
+    const CALM = q.get("calm") === "1", HOW = CALM ? "cut" : "gl"; // 減少動態：引擎直接換網址（cut），沒有幕、沒有 leave 層
+    const tookOk = (what) => CALM ? ok(!run.took && !veil(), `${what}：減少動態，沒有幕（到達 ${run.ms.toFixed(0)} ms）`) : ok(run.took > 0 && run.ms < 2300, `${what}：幕被子畫面接走（${run.took ? `+${run.took.toFixed(0)} ms` : "沒有"}），到達 ${run.ms.toFixed(0)} ms（引擎逾時 2500）`);
     const backHome = async (label, pair, how = "btn") => {
       const r = await run(label, () => (how === "btn" ? tap(backBtn()) : history.back()), pair, outDone, { dirn: "out", tail: 1100 });
       const inf = ef.subInfo().out;
-      ok(r && inf?.how === "gl", `${label}：拉回 how ${inf?.how}（要 gl）、回到 ${location.hash} ${at()}`);
+      ok(r && (CALM || inf?.how === HOW), `${label}：${CALM ? "減少動態，直接回站（引擎不拉）" : `拉回 how ${inf?.how}（要 ${HOW}）`}、回到 ${location.hash} ${at()}`);
       await sleep(300); tidy(label);
       return r;
     };
     const enterCrate = async (label) => {
       const r = await run(label, () => tap(crateA()), `${HOME}→#/records/crate`, () => crateUp() && slotA() && !veil());
-      ok(r && ef.subInfo().in?.how === "gl", `${label}：推近 how ${ef.subInfo().in?.how}（要 gl）`); tookOk(label); tidy(label);
+      ok(r && ef.subInfo().in?.how === HOW, `${label}：推近 how ${ef.subInfo().in?.how}（要 ${HOW}）`); tookOk(label); tidy(label);
       await sleep(900);
       return r;
     };
@@ -212,7 +213,7 @@
           const ph = phonoA(); if (!ph) { ok(false, "b 留聲機沒有熱區"); continue; }
           const h = ph.getAttribute("href");
           const r = await run(`b enter phono${tg}`, () => tap(ph), `${HOME}→${h}`, () => location.hash === h && !veil() && document.querySelector("#main .pl-musikzimmer-dk"));
-          ok(r && ef.subInfo().in?.how === "gl", `b 推近 how ${ef.subInfo().in?.how}（要 gl）`); tookOk(`b enter phono${tg}`); tidy("b 到唱盤頁");
+          ok(r && ef.subInfo().in?.how === HOW, `b 推近 how ${ef.subInfo().in?.how}（要 ${HOW}）`); tookOk(`b enter phono${tg}`); tidy("b 到唱盤頁");
           await sleep(900);
           await backHome(`b back phono${tg}`, `${h}→${HOME}`, "browser");
         } else if (P === "c") {
