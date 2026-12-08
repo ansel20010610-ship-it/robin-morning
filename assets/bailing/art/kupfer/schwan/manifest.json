@@ -41,6 +41,7 @@
   "lids": "head"
  },
  "order": [
+  "regalHalo",
   "shadow",
   "tail",
   "body",
@@ -50,6 +51,7 @@
   "lids"
  ],
  "stack": [
+  "regalHalo",
   "shadow",
   "tail",
   "body",
@@ -73,15 +75,17 @@
   "layers": "同一原稿；每層自帶4套顏色（不帶 #＝原色，帶 #moon／#gold／#blue＝異色）"
  },
  "bytes": {
-  "shadow.svg": 23750,
-  "tail.svg": 47276,
-  "body.svg": 239737,
-  "wing.svg": 121571,
-  "head.svg": 71951,
+  "shadow.svg": 24660,
+  "tail.svg": 48280,
+  "body.svg": 241583,
+  "wing.svg": 122578,
+  "head.svg": 73099,
   "eyes.svg": 11279,
   "lids.svg": 4164,
   "silhouette.svg": 30417,
   "sketch.svg": 158118,
-  "engraving.svg": 320377
- }
+  "engraving.svg": 320377,
+  "regalHalo.svg": 14460
+ },
+ "regal": "丙"
 }

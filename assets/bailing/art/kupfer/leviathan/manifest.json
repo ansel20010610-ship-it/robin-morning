@@ -28,12 +28,14 @@
   "lids": "body"
  },
  "order": [
+  "regalHalo",
   "body",
   "eyes",
   "lids",
   "rain"
  ],
  "stack": [
+  "regalHalo",
   "body",
   "eyes",
   "rain"
@@ -50,12 +52,14 @@
   "layers": "同一原稿；每層自帶1套顏色（不帶 #＝原色）"
  },
  "bytes": {
-  "body.svg": 427057,
+  "body.svg": 428088,
   "eyes.svg": 10816,
   "lids.svg": 3231,
-  "rain.svg": 95382,
+  "rain.svg": 96248,
   "silhouette.svg": 13283,
   "sketch.svg": 87365,
-  "engraving.svg": 317744
- }
+  "engraving.svg": 317744,
+  "regalHalo.svg": 14550
+ },
+ "regal": "丙"
 }
