@@ -1,0 +1,514 @@
+{
+ "id": "kuckuck1",
+ "extends": "nacht2",
+ "note": "布穀幼雛（甲，三、7 禽二 kuckuck 線）。從 nacht2 起手：大頭大嘴的灰褐雛鳥，頭仰起張嘴討食、嘴裡一片橘紅；身子比巢大，硬擠在小小的巢裡（parts/kuckuck_nest.mjs：後緣 nestBack 層、前壁 nest 層），巢擱在一截枝上（perch，不畫趾）；背中央一道淺凹窩（主幹在 s≈0.6 往下凹＋明暗分區）。不掛銅鈴。",
+ "layers": [
+  "branch",
+  "nestBack",
+  "tail",
+  "body",
+  "wing",
+  "nest",
+  "head",
+  "eyes",
+  "lids"
+ ],
+ "spine": [
+  [
+   322,
+   228,
+   1129.1
+  ],
+  [
+   340,
+   240,
+   1116.6
+  ],
+  [
+   362,
+   256,
+   1100.0
+  ],
+  [
+   386,
+   276,
+   1079.2
+  ],
+  [
+   408,
+   300,
+   1054.2
+  ],
+  [
+   430,
+   328,
+   1025.1
+  ],
+  [
+   458,
+   362,
+   989.7
+  ],
+  [
+   494,
+   394,
+   956.4
+  ],
+  [
+   540,
+   420,
+   929.4
+  ],
+  [
+   592,
+   436,
+   912.7
+  ],
+  [
+   646,
+   444,
+   904.4
+  ],
+  [
+   700,
+   442,
+   906.5
+  ],
+  [
+   748,
+   434,
+   914.8
+  ],
+  [
+   788,
+   426,
+   923.1
+  ]
+ ],
+ "radius": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0.004,
+   30,
+   32
+  ],
+  [
+   0.02,
+   52,
+   56
+  ],
+  [
+   0.06,
+   70,
+   74
+  ],
+  [
+   0.12,
+   80,
+   84
+  ],
+  [
+   0.2,
+   76,
+   80
+  ],
+  [
+   0.27,
+   76,
+   84
+  ],
+  [
+   0.36,
+   100,
+   108
+  ],
+  [
+   0.46,
+   120,
+   126
+  ],
+  [
+   0.53,
+   124,
+   124
+  ],
+  [
+   0.6,
+   124,
+   106
+  ],
+  [
+   0.66,
+   122,
+   108
+  ],
+  [
+   0.73,
+   118,
+   116
+  ],
+  [
+   0.84,
+   100,
+   96
+  ],
+  [
+   0.93,
+   66,
+   62
+  ],
+  [
+   0.98,
+   30,
+   28
+  ],
+  [
+   1,
+   0,
+   0
+  ]
+ ],
+ "seams": {
+  "neck": 0.26,
+  "tail": 0.9,
+  "under": 30,
+  "over": 16
+ },
+ "limbs": [],
+ "eye": {
+  "s": 0.12,
+  "theta": 1.3,
+  "r": 15,
+  "protrude": 0.3,
+  "up": 0.08,
+  "dome": 1.14,
+  "pupil": "round",
+  "far": "hide",
+  "ring": {
+   "w": 2.6,
+   "fill": "eyeRing"
+  }
+ },
+ "view": {
+  "elev": 16,
+  "light": [
+   -0.55,
+   -0.35,
+   0.75
+  ],
+  "fit": [
+   280,
+   110,
+   930,
+   560
+  ]
+ },
+ "zones": [
+  {
+   "fill": "belly",
+   "alpha": "bellyA",
+   "th": [
+    1.6,
+    3.1416
+   ],
+   "soft": 14,
+   "tone": 1.1
+  },
+  {
+   "fill": "throat",
+   "alpha": "bellyA",
+   "th": [
+    1.5,
+    3.1416
+   ],
+   "s": [
+    0.03,
+    0.3
+   ],
+   "soft": 8,
+   "tone": 1.1
+  },
+  {
+   "fill": "hollow",
+   "th": [
+    0,
+    0.42
+   ],
+   "s": [
+    0.54,
+    0.61
+   ],
+   "round": true,
+   "soft": 7,
+   "tone": 0.75
+  },
+  {
+   "fill": "hollowLit",
+   "th": [
+    0,
+    0.42
+   ],
+   "s": [
+    0.62,
+    0.69
+   ],
+   "round": true,
+   "soft": 7,
+   "tone": 1.25
+  }
+ ],
+ "parts": [
+  {
+   "use": "perch",
+   "pts": [
+    [
+     400,
+     632,
+     30
+    ],
+    [
+     560,
+     616,
+     20
+    ],
+    [
+     720,
+     606,
+     20
+    ],
+    [
+     860,
+     590,
+     20
+    ],
+    [
+     930,
+     570,
+     20
+    ]
+   ],
+   "r": [
+    [
+     0,
+     12
+    ],
+    [
+     0.6,
+     10
+    ],
+    [
+     1,
+     6
+    ]
+   ],
+   "cut": true,
+   "stub": {
+    "at": 0.7,
+    "dir": [
+     40,
+     -40,
+     10
+    ],
+    "r": 4.5
+   }
+  },
+  {
+   "use": "kuckuck_nest",
+   "c": [
+    600,
+    478
+   ],
+   "r": 125,
+   "h": 95,
+   "thick": 18,
+   "bands": 2,
+   "straws": 10,
+   "fibers": 64,
+   "seed": 5,
+   "twigs": 6,
+   "taper": 0.4,
+   "strands": 2
+  },
+  {
+   "use": "beak",
+   "at": 0.03,
+   "len": 64,
+   "width": 30,
+   "depth": 26,
+   "gape": 55,
+   "pitch": -8,
+   "drop": 0.42,
+   "pale": "beakPale",
+   "mouth": "orange",
+   "flange": {
+    "fill": "flange",
+    "w": 8
+   }
+  },
+  {
+   "use": "feather",
+   "what": "fluff",
+   "s": [
+    0.02,
+    0.92
+   ],
+   "n": 26,
+   "len": 9,
+   "w": 3.4,
+   "back": 40,
+   "edges": "both",
+   "fill": "body",
+   "alpha": "bodyA"
+  },
+  {
+   "use": "feather",
+   "what": "tail",
+   "at": 0.93,
+   "up": 0.25,
+   "n": 5,
+   "len": 64,
+   "w": 13,
+   "droop": 4,
+   "spread": 12,
+   "roll": 30,
+   "round": 0.25,
+   "fill": "tailF",
+   "alpha": "tailFA"
+  },
+  {
+   "use": "wing",
+   "at": 0.4,
+   "th": -0.8,
+   "len": 190,
+   "depth": 84,
+   "droop": -4,
+   "tilt": 14,
+   "wrap": 0.5,
+   "primaries": {
+    "n": 5,
+    "len": 62,
+    "fringe": {
+     "w": 1.6,
+     "fill": "fringe",
+     "side": "left"
+    }
+   },
+   "greater": {
+    "fringe": {
+     "w": 2.4,
+     "fill": "fringe"
+    }
+   },
+   "tertials": {
+    "fringe": {
+     "w": 2.8,
+     "fill": "fringe"
+    }
+   },
+   "lesser": {
+    "n": 3
+   }
+  },
+  {
+   "use": "pattern",
+   "bands": {
+    "at": {
+     "from": 0.32,
+     "to": 0.9,
+     "n": 15,
+     "width": 0.0045
+    },
+    "th": [
+     0,
+     3.1416
+    ],
+    "fill": "bar",
+    "alpha": "barA",
+    "dark": 0.8,
+    "soft": 0.8
+   }
+  }
+ ],
+ "palette": {
+  "nest": "#8a6c44",
+  "nestA": 0.8,
+  "straw": "#d2b57c",
+  "body": "#7f705f",
+  "bodyA": 0.82,
+  "shade": "#241c15",
+  "edge": "#251c15",
+  "belly": "#d2c4ac",
+  "bellyA": 0.62,
+  "throat": "#ddd0b8",
+  "bar": "#2e251d",
+  "barA": 0.6,
+  "hollow": "#5a4b3c",
+  "hollowLit": "#a6967e",
+  "eyeball": "#140f0c",
+  "iris": [
+   "#4a3a2a",
+   "#241a12",
+   "#0b0705"
+  ],
+  "eyeRing": "#e6cf8e",
+  "beak": "#5a4a3c",
+  "beakPale": "#e8c27a",
+  "orange": "#e5521c",
+  "flange": "#f2b440",
+  "vane": "#6f604f",
+  "flight": "#55483b",
+  "tertial": "#665746",
+  "covert": "#7d6d5b",
+  "fringe": "#cdbb98",
+  "tailF": "#5f5142"
+ },
+ "shinies": {
+  "moon": {
+   "nest": "#8a6c44",
+   "nestA": 0.8,
+   "straw": "#d2b57c",
+   "bar": "#8796ac",
+   "hollow": "#9aa8bc",
+   "hollowLit": "#eef2f7",
+   "orange": "#e8b48a",
+   "flange": "#efe0b0",
+   "iris": [
+    "#5a6478",
+    "#2e3442",
+    "#14171e"
+   ],
+   "eyeRing": "#ffffff",
+   "tailF": "#a6b3c5"
+  },
+  "gold": {
+   "nest": "#8a6c44",
+   "nestA": 0.8,
+   "straw": "#d2b57c",
+   "bar": "#6a3a0a",
+   "barA": 0.6,
+   "hollow": "#8a5a14",
+   "hollowLit": "#f8e8b0",
+   "orange": "#d8501a",
+   "flange": "#f6d878",
+   "eyeRing": "url(#ringGilt)",
+   "tailF": "#9a6a1c"
+  },
+  "blue": {
+   "nest": "#8a6c44",
+   "nestA": 0.8,
+   "straw": "#d2b57c",
+   "bar": "#1d4a9b",
+   "hollow": "#6f92c8",
+   "hollowLit": "#ffffff",
+   "orange": "#2a5aae",
+   "flange": "#c9d6e6",
+   "eyeRing": "#ffffff",
+   "tailF": "#2a58a8"
+  }
+ },
+ "belly": 0.85
+}
