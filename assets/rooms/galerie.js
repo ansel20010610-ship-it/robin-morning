@@ -18,9 +18,9 @@
 // newest; the older ones are still one ‹ › away on each work's own page (museum.js roomHtml).
 //
 // A swipe walks along the wall (galerie.wall0 … wall3, one station apart, the same height and heading; the picture
-// follows the finger: a swipe to the left walks on, deeper into the gallery):
-// for now the picture simply changes (slide(), one block to be replaced as a whole — the owner, 2026-11-30 14:1x: 「我要
-// 彷彿真的在走」; the engine will move the camera itself). A tap on a work opens its page, #/museum/<date> (toWork(),
+// follows the finger: a swipe to the left walks on, deeper into the gallery): the engine walks the camera there by depth
+// (slide() → enfilade.js walkAlong; the owner, 2026-11-30 14:1x: 「我要彷彿真的在走」; 一、8), the frames and the works
+// carried with the wall (along()); where it cannot, the picture simply changes. A tap on a work opens its page, #/museum/<date> (toWork(),
 // also a placeholder for the engine's walk up to the picture; the owner 15:0x: 「轉身我也想要彷彿是真的轉身」); back
 // from it, the wall is where it was. A work not yet seen here is hung on its hook once (salon.js arrive; rm.salon.seen).
 // Empty, the largest frame alone hangs under a dust sheet (the station's `empty` variant, chosen by enfilade.js); the first
@@ -117,9 +117,59 @@ export function overlay(id, d, c) {
   return s;
 }
 
-// ——— walking along the wall (placeholder: the picture simply changes; the engine's camera will replace this block) ———
+// ——— walking along the wall (一、8): the engine walks the camera there by depth (enfilade.js walkAlong); the stretch reached
+// is drawn (L.show) under the walk's last frame, which goes once that stretch is shown. Where the walk cannot be drawn so (no
+// WebGL2, 減少動態, its pictures not on the GPU in time, the GPU lost on the way) the picture simply changes, as before.
 // slide(layer, from, to): from one stretch of wall to the next (`to` − `from` = ±1). Only this block moves the view.
-function slide(L, from, to) { L.show(to); }
+async function slide(L, from, to) {
+  const end = L.along ? await L.along(SECS[from], SECS[to]) : false; // (the engine's walkAlong, handed in with wire's ctx: not imported, one enfilade.js only)
+  if (end === null || L.dead) return; // 走的當中宮殿重畫、離開，或引擎接著走去別站（按收藏、返回）：那邊收拾
+  L.show(to, typeof end === "function" ? end : null);
+}
+
+// 沿牆走時引擎問房間的兩件事（enfilade.js walkAlong 的 along；兩站各自那一面由引擎照牆的平面帶著走）：
+//  px：畫框與作品整段走下來在畫面上移幾 px（畫心四角 q 在兩站的位置差，兩站都看得到的那幾格平均；框面比牆近幾公分，引擎拿它算平面的
+//      深度，畫框才不會在牆上滑）。
+//  each(t, a, b)：走到 t（0＝A、1＝B，照位置）時每一格怎麼畫。兩站裁的那兩塊樣子差一點（框的立體邊兩站看的角度不同），兩頭各用那一站
+//      原本的那塊，出發與到站那一格不跳。一站裁到畫面邊上的框缺一截（box 碰到 0 或 804），切口一走進畫面就破相，所以只在切口還在畫面外、
+//      或離邊 EDGE 以內時用它：兩塊都完整的整段從 A 慢慢換成 B；A 那塊會破的，頭一小段（切口走進 EDGE 以前）就換成 B；B 那塊會破的，
+//      最後一小段才換；兩塊都會破的，B 在頭一小段疊上來、A 到最後一小段才退，中間兩塊疊在同一個位置，缺的那截由另一塊補上。
+//      淡入淡出只動框（.pl-galerie-f）和畫（.pl-galerie-p）這兩小塊、整段夾在 0.004～0.999：動整格（.pl-galerie-w 是整張 804×1748）的透明度，
+//      WebKit 每格開一張整頁大的圖層，走到一半卡 88～109 ms、2→3 那段整個停 2 秒；剛好 0 或 1 換到中間值，那一層也要重做（12-07 量的）。
+const EDGE = 60; // 編輯部自訂：切口離畫面邊 60 px（站圖像素，手機上 30 pt）以內，換的時候看得到也只在邊上一瞬
+export function along(A, B, d) {
+  const VA = VIEW[A], VB = VIEW[B];
+  if (!VA || !VB) return {};
+  const list = works(d).slice(0, CAP), dx = [];
+  list.forEach((w, i) => { const k = shapeOf(w), a = VA.cells[i]?.[k]?.q, b = VB.cells[i]?.[k]?.q; if (a && b) a.forEach((p, j) => dx.push(b[j][0] - p[0])); });
+  const px = dx.length ? dx.reduce((s, v) => s + v, 0) / dx.length : 0, m = px ? Math.min(0.5, EDGE / Math.abs(px)) : 0.5;
+  const cutL = (b) => Boolean(b) && b[0] <= 0.5, cutR = (b) => Boolean(b) && b[2] >= 803.5;
+  const parts = (w) => [...w.children].filter((e) => e.matches(".pl-galerie-f, .pl-galerie-p"));
+  const op = (els, v) => { const s = Math.min(0.999, Math.max(0.004, v)).toFixed(3); for (const e of els) if (e.style.opacity !== s) e.style.opacity = s; };
+  let fade = null;
+  return { px, each(t, oa, ob) {
+    if (!fade) {
+      fade = [];
+      const byI = (o) => new Map([...o.querySelectorAll(".pl-galerie-w[data-i]")].map((el) => [el.dataset.i, el]));
+      const mb = byI(ob);
+      for (const [i, a] of byI(oa)) {
+        const b = mb.get(i);
+        if (!b) continue; // 只有一站畫了它：整段用那一塊（另一站看不到它，所以它的切口一直在畫面外）
+        const k = a.dataset.k, ba = VA.cells[i]?.[k]?.box, bb = VB.cells[i]?.[k]?.box;
+        // 牆往左移（往深處走，px < 0）：A 那塊右邊的切口會走進畫面、B 那塊左邊的切口要到最後才走出去；往回走反過來
+        const aOk = px < 0 ? !cutR(ba) : !cutL(ba), bOk = px < 0 ? !cutL(bb) : !cutR(bb);
+        // B 在 [b0, b1] 疊上來、A 在 [a0, a1] 退（B 那層在上面）：B 先上到幾乎滿、A 才開始退，兩塊各半透明時牆不會透出來
+        const [w0, w1] = aOk && bOk ? [0, 1] : bOk ? [0, m] : [1 - m, 1], L = w1 - w0;
+        const [a0, a1, b0, b1] = aOk || bOk ? [w0 + 0.5 * L, w1, w0, w0 + 0.6 * L] : [1 - m, 1, 0, m];
+        const pa = parts(a), pb = parts(b);
+        for (const e of [...pa, ...pb]) e.style.willChange = "opacity";
+        fade.push([pa, pb, a0, a1, b0, b1]);
+      }
+    }
+    const ss = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+    for (const [pa, pb, a0, a1, b0, b1] of fade) { op(pa, 1 - ss((t - a0) / (a1 - a0))); op(pb, ss((t - b0) / (b1 - b0))); }
+  } };
+}
 
 // ——— a tap on a work (placeholder: its page at once, the app's own cross-fade; the engine's walk up to it will replace this) ———
 function toWork(date, sec) { resume = { date, sec }; location.hash = `#/museum/${date}`; }
@@ -173,12 +223,14 @@ export function wire(root, id, d, c) {
   const stEl = () => root.querySelector(".pl-st");
   const local = (el) => [...el.querySelectorAll("img")].filter((i) => i.src.includes("/" + DIR));
   let token = 0;
+  // end：沿牆走的最後一格（enfilade.js walkAlong），這一段顯示出來的同一刻拿掉
   const L = {
-    show(k) {
+    along: c.walkAlong || null,
+    show(k, end = null) {
       const my = ++token;
       sec = k; root.dataset.galerieSec = String(k);
       tapsFor(SECS[k]);
-      if (k === 0) { side?.remove(); side = null; if (stEl()) stEl().style.visibility = ""; hangDue(root.querySelector(".pl-st .pl-ov")); setTimeout(() => near(k), 400); return; }
+      if (k === 0) { side?.remove(); side = null; if (stEl()) stEl().style.visibility = ""; end?.(); hangDue(root.querySelector(".pl-st .pl-ov")); setTimeout(() => near(k), 400); return; }
       const sid = SECS[k], S = P.ST[sid], m = mixNow();
       const el = document.createElement("div"); el.className = "pl-galerie-side"; el.dataset.id = sid; el.style.visibility = "hidden";
       el.innerHTML = `<img class="pl-im" src="${DIR + S.slots[m.a]}" alt="" draggable="false"><img class="pl-im b" src="${DIR + S.slots[m.b]}" style="opacity:${f(m.t)}" alt="" draggable="false"><div class="pl-ov">${hang(sid, d, m, ctx(sid))}</div>`;
@@ -187,6 +239,7 @@ export function wire(root, id, d, c) {
         if (my !== token || !el.isConnected) { el.remove(); return; }
         el.style.visibility = ""; side?.remove(); side = el;
         if (stEl()) stEl().style.visibility = "hidden";
+        end?.();
         hangDue(side);
         setTimeout(() => near(k), 400);
       });
@@ -200,6 +253,7 @@ export function wire(root, id, d, c) {
       const urls = [P.ST[sid].slots[m.a], P.ST[sid].slots[m.b], ...Object.keys(ASPECT).flatMap((q) => VIEW[sid]?.sprite[q] ? [VIEW[sid].sprite[q].slots[m.a], VIEW[sid].sprite[q].slots[m.b]] : [])];
       for (const u of new Set(urls)) { const i = new Image(); i.decoding = "async"; i.src = DIR + u; i.decode?.().catch(() => {}); }
     }
+    c.alongReady?.(SECS[k], [k - 1, k + 1].filter((j) => j >= 0 && j <= reach(d)).map((j) => SECS[j])); // 往兩邊沿牆走的圖先上 GPU（一、8）
   };
   const go = (dir) => {
     if (root.classList.contains("moving")) return;
@@ -214,6 +268,7 @@ export function wire(root, id, d, c) {
   });
   root.querySelector(".pl-hot")?.after(taps);
   gone.push(() => { token++; taps.remove(); side?.remove(); side = null; if (stEl()) stEl().style.visibility = ""; delete root.dataset.galerieSec; });
+  gone.push(() => { L.dead = true; }); // 走到一半被收掉（引擎接著走去別站、宮殿重畫）：走完不再擺這一段
 
   // a swipe left walks on along the wall (deeper into the gallery), right walks back; the palace's own swipe is up and down
   let x0 = null, y0 = 0, t0 = 0;

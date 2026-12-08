@@ -66,6 +66,7 @@
  "masks": null,
  "anchors": [],
  "hotspots": [],
+ "label": "美術館",
  "depth": {
   "file": "galerie.wall0/depth.a611a849.bin",
   "step": 2,

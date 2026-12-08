@@ -120,6 +120,19 @@ function hotspots(id, d) {
 function stationHtml(id, d, mix) {
   return `<div class="pl-st" data-id="${id}"><img class="pl-im" src="${src(id, mix.a)}" alt="" draggable="false"><img class="pl-im b" src="${src(id, mix.b)}" style="opacity:${f(mix.t)}" alt="" draggable="false"><div class="pl-ov">${overlays(id, d, mix)}</div></div>`;
 }
+// ——— 門檻兩側的直排金字（一、8；社長 12-06 23:2x「在子畫面那側要有直的金字注記子畫面的方向與內容」）———
+// 門檻站上，有內頁站的那一側寫那一站的名字（suite.js ST[id].label，房間的 STATIONS 給的，不在這裡手寫）。左右照 yaw 判，跟
+// pageToward 同一條：yaw 比門檻大（+90，左牆）寫在畫面左側，小（−90，右牆）寫在右側；loc 的 x 不準（版畫室畫架 x −0.65 在右牆）。
+// 前廳的平面圖 yaw 0，不算側邊。樣子：社長 12-07 20:2x「直排金字選旁邊一條線的」——字靠畫面邊那一側一條細金線（線中間一個朝外
+// 的小尖，編輯部自訂）。只在門檻站、站定時看得到，跟房名同一套（style.css .pl-side 看 .pl 的 data-kind 與 .moving）；不收點擊。
+function sideHtml(ax) {
+  if (P.ST[ax]?.kind !== "axis") return "";
+  return [[1, "l"], [-1, "r"]].map(([sg, s]) => { const pg = pageToward(ax, sg), t = pg && P.ST[pg].label; return t ? `<div class="pl-sd" data-s="${s}"><b>${esc(t)}</b><i></i></div>` : ""; }).join("");
+}
+function sideAt(at) { // arrived: the words of this room's threshold (at a page they stay, hidden)
+  const el = live.root.querySelector(".pl-side"), ax = axisOf(at);
+  if (el && el.dataset.at !== ax) { el.dataset.at = ax; el.innerHTML = sideHtml(ax); }
+}
 
 // d: { drawers: app.js's DRAWERS, bird (a 特供版 phone), at: a station id, enter }
 const emptyRooms = (d) => new Set(Object.entries(DRAWER).filter(([, k]) => d.drawers.some(([dk, , n]) => dk === k && !n)).map(([room]) => room));
@@ -132,6 +145,7 @@ export function enfiladeHtml(d) {
     <div class="pl-hot">${hotspots(d.at, d)}</div>
     <a class="sc-back pl-back"${b ? "" : " hidden"} href="${esc(ADDR[b] || "#/saved")}" aria-label="退回${esc(P.NAMES?.[P.ST[b]?.room]?.[0] || "前廳")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
     <div class="pl-name" data-room="${esc(P.ST[d.at]?.room || "")}"${NAME_OFF.has(d.at) ? ' style="opacity:0"' : ""} aria-live="polite">${nameHtml(P.ST[d.at]?.room)}</div>
+    <div class="pl-side" data-at="${esc(axisOf(d.at))}" aria-hidden="true">${sideHtml(axisOf(d.at))}</div>
   </div>`;
 }
 
@@ -502,7 +516,7 @@ function glRig(kind, A, B, mix) {
     for (const k of [...GLR.keys()]) if (k.startsWith(base)) { GLR.delete(k); RIGS.delete(k); stale = true; }
     PENDING++;
     let failed = false; // (a picture or a depth that would not load: not kept as "cannot", made again the next time it is wanted)
-    p = (kind === "step" ? stepRig(A, B, mix) : turnRig(A, B, mix)).catch((e) => { console.warn("move by depth off:", e?.message); failed = true; return null; }).then((r) => {
+    p = (kind === "step" ? stepRig(A, B, mix) : kind === "wall" ? wallRig(A, B, mix) : turnRig(A, B, mix)).catch((e) => { console.warn("move by depth off:", e?.message); failed = true; return null; }).then((r) => {
       PENDING--; MAKING.delete(p);
       if (r) r.ep = ep;
       if (r && GLR.get(key) === p) RIGS.set(key, r);
@@ -543,6 +557,13 @@ async function turnRig(A, S, mix) {
   const all = await viewsOf(ws ? [...list, { id: A + "~wide", src: ws, wide: true }] : list, mix);
   return all && { kind: "turn", A, S, path: all.filter((x) => !x.wide), wide: all.find((x) => x.wide)?.v || null, wideId: A + "~wide", L, dw, lam };
 }
+// 沿牆走（一、8）：同一面牆上的兩站（長廊畫廊 wall0…wall3），A 在前、B 在深處（loc[1] 小的在前；往回走用同一副，方向在走的那一段）。
+// 只有兩張站圖，沒有路上的關鍵格與廣角圖：兩站 1.9 m、牆在 5 m，兩張各看得到 4 m 寬的牆，走到一半畫面上每一點至少有一張看得到。
+async function wallRig(A, B, mix) {
+  if (!glReady(W, H)) return null;
+  const all = await viewsOf([{ id: A, src: srcOf(A), m: 0 }, { id: B, src: srcOf(B), m: 1 }], mix);
+  return all && { kind: "wall", A, B, path: all };
+}
 // how much each picture is believed at a pose: the two on either side of it along the move (each wholly itself at its own
 // pose), and on a step the next threshold's wide look a little, to fill what neither sees (walkgl.js: a picture only counts
 // where it sees the nearest surface; one that is sharper there counts for more)
@@ -560,6 +581,9 @@ function weightsAt(r, pose) {
     // the wide look rendered where the next (else this) look stands, a little, inside the stretch between the two (none at either end)
     const [a, b] = l.map((x) => r.path.find((y) => y.id === x.id)), wv = b.wv || a.wv;
     if (wv) { const t = l[1].w; l.push({ view: wv.v, w: 0.05 * clamp(t / 0.15) * clamp((1 - t) / 0.1), id: wv.id }); }
+  } else if (r.kind === "wall") { // 沿牆走：照走到哪裡，兩站各信多少（各在自己那一站時全信自己）
+    const ya = P.ST[r.A].loc[1], yb = P.ST[r.B].loc[1];
+    l = bracket(r.path, "m", clamp((pose[1] - ya) / (yb - ya || 1)));
   } else {
     const lam = r.lam({ loc: pose, yaw: pose[2] });
     l = bracket(r.path, "lam", lam);
@@ -578,6 +602,8 @@ function weightsAt(r, pose) {
 // as the walk is done; on a step it stays (the thresholds stand at one height; were two not, it would go along the step evenly).
 function segPose(s, u) {
   const SA = P.ST[s.A];
+  // 沿牆走（一、8）：從 A 側移到 B（不轉頭；兩頭緩＝走一間的 "both"），眼高照走的比例
+  if (s.kind === "wall") { const SB = P.ST[s.B], e = herm3(u, 0, 0); return [SA.loc[0] + (SB.loc[0] - SA.loc[0]) * e, SA.loc[1] + (SB.loc[1] - SA.loc[1]) * e, SA.yaw || 0, zAlong(SA.loc[2], SB.loc[2], e)]; }
   if (s.kind === "step") { const e = herm3(u, s.m0, s.m1), m = s.L * (s.fw ? e : 1 - e), SB = P.ST[s.B]; return [SA.loc[0], SA.loc[1] + m, SA.yaw || 0, zAlong(SA.loc[2], SB?.loc[2], s.L ? m / s.L : 0)]; }
   const SS = P.ST[s.S], v = s.out ? 1 - u : u, a = clamp(v / 0.85), sig = s.m0 ? herm5(a, s.m0) : ss5(a), phi = ss5((v - 0.05) / 0.95);
   return [SA.loc[0] + (SS.loc[0] - SA.loc[0]) * smooth(sig), SA.loc[1] + (SS.loc[1] - SA.loc[1]) * sig, (SA.yaw || 0) + ((SS.yaw || 0) - (SA.yaw || 0)) * phi, zAlong(SA.loc[2], SS.loc[2], sig)];
@@ -645,7 +671,7 @@ function warm(r, kind) {
   if (WARM.has(r) || document.hidden) return false; // (not while the app is in the background: no work sent to the GPU then)
   const g = glNow();
   if (!g || r.ep !== glEpoch()) return false;
-  const s = kind === "step" ? { kind, A: r.A, B: r.B, L: r.M, fw: true, m0: 0, m1: 0 } : { kind, A: r.A, S: r.S, m0: 0 }, pose = segPose(s, 0.5);
+  const s = kind === "step" ? { kind, A: r.A, B: r.B, L: r.M, fw: true, m0: 0, m1: 0 } : kind === "wall" ? { kind, A: r.A, B: r.B } : { kind, A: r.A, S: r.S, m0: 0 }, pose = segPose(s, 0.5);
   glWarm(g, pose, weightsAt(r, pose), { F: F_PX, c: VP });
   WARM.add(r);
   return true;
@@ -719,9 +745,9 @@ async function glRun(segs, rigs, to, mix, last = true) {
   return true;
 }
 // ——— 快速走（社長 12-06 21:2x「按收藏要退回前聽 以及按平面圖要快速進入房間 走路速度要很快」）———
-// 兩種「跳到別處」的走法整趟照下面的速度：在宮殿裡（房間、內頁站、子畫面）按下方導覽列的「收藏」走回前廳門檻（rushHome，app.js 呼叫），
-// 和在近看平面圖點一間房走進去（從 PLAN_AT 出發、有直走的那一趟）。一樣是一間一間走過去（直走、轉身照舊），只是快；平常一步一步
-// 滑著走、點門洞、返回箭頭的速度不動（另一種讀法「全部走路都加快」沒做）。
+// 在宮殿裡（房間、內頁站、子畫面）按下方導覽列的「收藏」走回前廳門檻（rushHome，app.js 呼叫），整趟照下面的速度。一樣是一間一間
+// 走過去（直走、轉身照舊），只是快；平常一步一步滑著走、點門洞、返回箭頭的速度不動（另一種讀法「全部走路都加快」沒做）。
+// 近看平面圖點一間房，原本也是這樣快走進去；一、8 起不走了，直接換場、房名飛下來（社長 12-06 23:2x，見下面 flyCut）。
 // 速度：社長 12-06 又說「我說的走路要快但也不要太快」，預覽站給了三種樣張（甲 整趟約 2 秒／乙 約 3 秒／丙 照遠近），他 22:1x 挑「丙」，
 // 樣張開關（?walk=、localStorage rm.palace.walk）已拿掉。丙：直走每公尺 90 ms，整趟上限 4 秒（前廳門檻到錢幣陳列室門檻約 3.5 秒）。
 //   轉身（轉回門檻、轉向那一間的內頁站）每次 turn ms（編輯部自訂），其餘給直走、照各段長短分；每一段都不比平常慢。
@@ -741,8 +767,9 @@ function rushTimes(segs) {
 // the station whose address it goes on from) — the walk home that follows is the fast one; from a room's page opened close, the palace
 // is drawn at that station first (homeFrom), then walked home from. At the antechamber's threshold, or not in the palace: nothing.
 let HOME = { t: 0, at: null };
+// （單張郵票 #/stamp/<日期> 是郵票冊 #/stamps 翻開的一張，網址少一個 s：先當成 #/stamps/<日期>，削到 #/stamps＝郵票冊站；一、8）
 function stationAt(h) {
-  for (let x = String(h || "").replace(/\/+$/, ""); ; x = x.slice(0, x.lastIndexOf("/"))) { const id = station(x); if (id || x.lastIndexOf("/") <= 1) return id; }
+  for (let x = String(h || "").replace(/\/+$/, "").replace(/^#\/stamp\//, "#/stamps/"); ; x = x.slice(0, x.lastIndexOf("/"))) { const id = station(x); if (id || x.lastIndexOf("/") <= 1) return id; }
 }
 export function rushHome(h) {
   const at = stationAt(h);
@@ -752,6 +779,85 @@ export function rushHome(h) {
 const homeLive = () => HOME.at && performance.now() - HOME.t < 4000; // (4 s: 收藏 may wait for 我的書架's data before it is drawn)
 export const homeFrom = () => (homeLive() && !mounted() && station(location.hash) === P.ORDER[0] ? HOME.at : null);
 const takeHome = (to) => { const ok = to === P.ORDER[0] && homeLive(); if (to === P.ORDER[0]) HOME = { t: 0, at: null }; return Boolean(ok); };
+
+// ——— 點平面圖：直接換場，房名飛下來（一、8；社長 12-06 23:2x「我希望點平面圖快速進到房間是 字變大 變成下方房名 畫面直接轉換成那間房間。
+// 然後點平面圖之後不要進子畫面」）———
+// 近看平面圖點一間蓋好的房（rooms/vorzimmer.js 的熱區開那一間的門檻：#/saved/<key>，前廳 #/saved）：不走路，畫面直接換成那一間的門檻站。
+// 平面圖上那一間的中文刻在平面圖的圖裡（每個字的方框由 rooms/vorzimmer.js 的 planWords 給），由一份 DOM 接手：.pl-name 的複本（.pl-fly），
+// 中文一字一個 span，各自從刻字的地方、差不多的大小飛到畫面下方房名的位置，放大成房名；全部落地的那一格換成真的 .pl-name——複本跟真的
+// 同一套樣式、排在同一個位置，落地時兩邊一樣（不閃、不疊兩層）。只動 transform 與 opacity。以下編輯部自訂：
+// - 換畫面：短淡出，不硬切。那一間的門檻站先畫在平面圖底下，平面圖 FLY.fade 毫秒淡掉（字一離開平面圖，底下就是那一間）；硬切的話，
+//   字還貼在平面圖的位置背景就換了，像跳了一格。
+// - 飛字：整個詞一起飛 FLY.ms（1.0 秒），字距跟著放大；先慢慢離開平面圖、中段快、落地放慢。FLY.stagger 是一字晚幾毫秒出發：試過 30 ms，
+//   五個字在半路斜成一排、像散掉，定 0。頭一成淡入（刻在圖上的字在底下，跟著平面圖淡掉）。德文那一行（平面圖上在中文上面、房名在下面）
+//   不跟著飛，後半段淡入。
+// - 換之前先把那一間的圖解好（最多等 FLY.prep 毫秒，等不到照換：圖晚到就晚出現）；等的時候畫面不動（字還沒出現、真的房名藏著）。
+//   只解這一間，不預先解全部房間（iPhone 記憶體）。
+// - 播放列開著（html.dock-on，房名本來就藏著）：字照樣起飛，飛到一半（45%～80%）淡掉，不落地；德文不出現。倒回平面圖時不飛字、只淡出。
+// - 減少動態：go() 照舊直接換站，不飛字、不淡出。
+// - 回平面圖：換過去以後還沒走開（沒有走路、轉身）就按瀏覽器返回，倒著來一次——房名縮回平面圖上的字、在字上淡掉，那一間淡回平面圖。
+//   別的路回平面圖（前廳門檻點平面圖、走開以後再返回）照舊走路、轉身；返回箭頭與往上滑在門檻是退回上一間，不變。
+// - 換的當中再點（瀏覽器返回、收藏、門洞）照走路的規矩：記在 queued，落地以後從那一站接著走（收藏照舊快走回前廳）。
+// - 內頁站只在門檻以外，沒有房名：換到內頁站（舊的歷史紀錄才會）只淡出，不飛字。
+const FLY = { ms: 1000, stagger: 0, fade: 420, prep: 1200 };
+async function flyCut(from, to, me) {
+  const back = to === PLAN_AT, at = back ? from : to, root = live.root, mix = live.mix || nowMix();
+  const room = P.ST[at]?.room, words = P.NAMES?.[room], boxes = P.ST[at]?.kind === "axis" ? ROOMS[P.ST[PLAN_AT].room]?.planWords?.(room) : null;
+  const dock = document.documentElement.classList.contains("dock-on"), name = root.querySelector(".pl-name");
+  const flying = Boolean(name && words && boxes && [...words[0]].length === boxes.length && !(back && dock));
+  const anims = [], old = live.box.querySelector(".pl-st");
+  let el = null;
+  try {
+    live.nameA?.cancel(); clearTimeout(live.nameT); live.carry?.remove(); live.carry = null;
+    const tmp = document.createElement("div"); tmp.innerHTML = stationHtml(to, live.data, mix);
+    const st = tmp.firstElementChild;
+    live.box.insertBefore(st, old); // 畫在底下（上面的站蓋著，看不到），圖解好才開始淡出
+    if (old) anims.push(old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FLY.fade, easing: "ease-in-out", fill: "forwards" }));
+    // 往前：真的房名換好字、藏到落地（data-kind 剛換成門檻，style.css 的淡入在藏著的時候跑完）；往回：有複本接手才藏
+    if (name && !back) { name.style.visibility = "hidden"; name.dataset.room = room || ""; name.innerHTML = nameHtml(room); }
+    if (flying) { // 這一段同步做完（go() 換了 data-kind 的同一格）：真的房名立刻藏起來，複本擺在起點（往回：就在真的房名上）
+      el = document.createElement("div"); el.className = "pl-name pl-fly"; el.setAttribute("aria-hidden", "true");
+      el.innerHTML = `<b>${[...words[0]].map((c) => `<span>${esc(c)}</span>`).join("")}</b><i>${esc(words[1])}</i>`;
+      root.append(el);
+      name.style.visibility = "hidden";
+      const R = root.getBoundingClientRect(), k = root.clientWidth / W, b = el.querySelector("b"), fs = parseFloat(getComputedStyle(b).fontSize) || 19;
+      const spans = [...b.children], total = FLY.ms + FLY.stagger * (spans.length - 1), Z = "translate(0px, 0px) scale(1)";
+      spans.forEach((s, j) => {
+        const r = s.getBoundingClientRect(), [x, y, e] = boxes[j], sc = (e * k) / fs; // 字的方框（字級 e、圖的像素）→ 畫面上；span 的左緣與上下中心對上去
+        const A = `translate(${f(x * k - (r.left - R.left))}px, ${f(y * k + (e * k) / 2 - (r.top - R.top) - (sc * r.height) / 2)}px) scale(${sc.toFixed(4)})`;
+        const o = { duration: FLY.ms, delay: j * FLY.stagger, fill: "both" };
+        anims.push(s.animate([{ transform: back ? Z : A }, { transform: back ? A : Z }], { ...o, easing: back ? "cubic-bezier(.45, 0, .35, 1)" : "cubic-bezier(.5, 0, .18, 1)" }));
+        const op = back ? [[1, 0], [1, 0.8], [0, 1]] : dock ? [[0, 0], [1, 0.12], [1, 0.45], [0, 0.8], [0, 1]] : [[0, 0], [1, 0.12], [1, 1]];
+        anims.push(s.animate(op.map(([opacity, offset]) => ({ opacity, offset })), o));
+      });
+      const de = el.querySelector("i");
+      if (dock && !back) de.style.opacity = "0";
+      else anims.push(de.animate((back ? [[1, 0], [0, 0.35], [0, 1]] : [[0, 0], [0, 0.55], [1, 1]]).map(([opacity, offset]) => ({ opacity, offset })), { duration: total, fill: "both" }));
+    }
+    anims.forEach((a) => a.pause()); // 停在第一格（fill both），圖解好才一起走
+    await Promise.race([Promise.all([...st.querySelectorAll("img")].map((i) => (i.decode ? i.decode().catch(() => {}) : 0))), new Promise((r) => setTimeout(r, FLY.prep))]);
+    if (!still(me) || live.at !== to) return;
+    anims.forEach((a) => a.play());
+    // 保險：動畫該走完了還沒走完（頁面沒在畫——量測時視窗被蓋住碰過；不然宮殿一直 busy、什麼都點不動），直接跳到最後一格交棒
+    const stuck = setTimeout(() => anims.forEach((a) => { try { a.finish(); } catch { /* cancelled */ } }), FLY.ms * 3);
+    await Promise.all(anims.map((a) => a.finished.catch(() => {})));
+    clearTimeout(stuck);
+    if (!still(me) || live.at !== to) return;
+    // 交棒：同一格裡真的房名出來、複本拿掉、上一站拿掉（之後 settle 的 nameAt 照門檻／平面圖定房名的透明度）
+    name && (name.style.visibility = ""); el?.remove(); old?.remove();
+    live.flew = back ? null : to; live.root.classList.remove("moving");
+    arrived();
+  } catch (e) { // 出錯：那一站直接畫好、熱區回來（跟走路出錯一樣）
+    console.warn("cut off, drawn at once:", e?.message);
+    if (!still(me) || live.at !== to) return;
+    anims.forEach((a) => { try { a.cancel(); } catch { /* ignore */ } });
+    el?.remove(); if (name) name.style.visibility = "";
+    live.box.querySelectorAll(".pl-st, .pl-walk").forEach((x) => x.remove());
+    try { const t = document.createElement("div"); t.innerHTML = stationHtml(to, live.data, live.mix || nowMix()); live.box.append(t.firstElementChild); } catch { /* the taps at least */ }
+    live.root.classList.remove("moving");
+    arrived();
+  }
+}
 
 // the parts of a move from one station to another: turn back to the threshold, the steps, turn to the page
 // (rush: the fast walk above — every part shorter, none longer than it is now)
@@ -797,7 +903,12 @@ function go(to, rushIn = false) {
   // end and back), nor the palace drawn again under it (app.js draws the page when this says false)
   if (live.busy) { live.queued = to; live.queuedRush = rushIn || home; return true; }
   if (live.at === to) return false;
-  const from = live.at, rush = rushIn || home || (from === PLAN_AT && axisOf(from) !== axisOf(to)), { segs, i0, i1 } = planOf(from, to, rush), me = live;
+  // 點平面圖直接換場（flyCut，一、8）：從近看平面圖到別間，或點了平面圖上的前廳；和換過去以後還沒走開就回平面圖（瀏覽器返回；在前廳門檻
+  // 點平面圖不算，照舊轉身）。data-plan-tap：rooms/vorzimmer.js 點熱區時記的「時間 網址」，2 秒內、網址對得上才算；讀了就清
+  const [tt, th] = String(live.root.dataset.planTap || "").split(" "), tap = Date.now() - Number(tt) < 2000 ? th : null, flew = live.flew;
+  delete live.root.dataset.planTap; live.flew = null;
+  const from = live.at, cut = from === PLAN_AT ? axisOf(to) !== axisOf(from) || tap === ADDR[to] : to === PLAN_AT && flew === from && tap !== ADDR[to];
+  const rush = rushIn || home, { segs, i0, i1 } = planOf(from, to, rush), me = live;
   live.at = to; live.root.dataset.at = to; live.busy = true; live.queued = null; live.queuedRush = false;
   live.root.dataset.kind = P.ST[to]?.kind || ""; // 房名只在門檻顯示（社長 12-06 挑丙；style.css .pl[data-kind]）
   live.root.querySelector(".pl-hot").innerHTML = "";
@@ -806,6 +917,7 @@ function go(to, rushIn = false) {
   if (calm() || swiped() || i0 < 0 || i1 < 0) { live.box.innerHTML = stationHtml(to, live.data, live.mix || nowMix()); settle(); return true; }
   live.root.classList.add("moving");
   live.unwire?.(); live.unwire = null; // the room's taps and close look go as the move begins (they are drawn again on arriving)
+  if (cut) { flyCut(from, to, me); return true; }
   // the room's name, as each part's first frame is drawn (by depth or as before): a step's (nameStep, step k of n); a turn's
   // only when the move is that turn alone (nameTurn: to or from a station without the name). `ms`: how long it runs drawn so
   const n = segs.filter((s) => s.kind === "step").length;
@@ -892,9 +1004,10 @@ function settle() {
   live.carry?.remove(); live.carry = null;
   live.unwire?.(); live.unwire = null;
   const R = ROOMS[P.ST[live.at]?.room];
-  if (R?.wire) live.unwire = R.wire(live.root, live.at, live.data, { mix: live.mix || nowMix(), quadMatrix, bbox, lit, W, H, st: P.ST[live.at] }) || null;
+  if (R?.wire) live.unwire = R.wire(live.root, live.at, live.data, { mix: live.mix || nowMix(), quadMatrix, bbox, lit, W, H, st: P.ST[live.at], walkAlong, alongReady }) || null; // 沿牆走兩支交給房間（一、8；房間不 import 這個模組：版本化後會載成兩份）
   live.root.querySelector(".pl-hot").innerHTML = hotspots(live.at, live.data);
   nameAt(live.at);
+  sideAt(live.at); // 門檻兩側的直排金字（一、8）：換成這一間的；看不看得到照 style.css .pl-side
   paint();
   setTimeout(() => { if (live) ready(live.at); }, 300); // 站定 0.3 秒，趁空備好下一步（建議 8，編輯部自訂）(收藏 left meanwhile: live let go)
 }
@@ -928,6 +1041,7 @@ function ready(at) {
     }
     if (!mounted() || live.at !== at || live.moving || live.busy) return;
     const keep = new Set(jobs.map(([k, A, B]) => rigKey(k, A, B, mix)));
+    if (alongWall(at)) for (const k of wallKeys(at, mix)) keep.add(k); // 站在有好幾站的牆前：沿牆走的（房間要的，alongReady）留著——只留這個時段的（前一個時段的用不到，佔著 GPU）
     for (const [k, p] of [...GLR]) if (!keep.has(k) && !MAKING.has(p)) { GLR.delete(k); RIGS.delete(k); }
     if (!PENDING) glKeep(viewKeys());
   })().catch(() => {});
@@ -973,6 +1087,138 @@ function swipe(dx, dy, ms = 0) {
   if (dy > 0) { const door = (S.hot || []).find(isDoor); if (door) location.hash = doorTo(door); return Boolean(door); }
   const b = backOf(live.at);
   return Boolean(b) && stepBack(b);
+}
+
+// ——— 沿牆走（一、8；社長 11-30「我要彷彿真的在走」）———
+// 同一面牆有好幾站（長廊畫廊 wall0…wall3，共同底子/走路規格.md 第三節第 6 點）：牆面上的左右滑歸房間（rooms/galerie.js slide()），
+// 房間叫 walkAlong(A, B)，相機照深度從這一站側移到那一站（不轉頭）。引擎只記門檻與內頁站（live.at 一直是 wall0），走到牆的第幾段由
+// 房間記，這裡不改 live.at、不改網址。
+// 疊在圖上的 DOM：兩站各自那一面（房間的 overlay，跟站上畫的同一份）各成一層，照牆的平面（單應性；正對著牆側移就是平移）跟著走。
+// 房間模組可以 export along(A, B, d) → { px, each }：px＝它的東西整段走下來在畫面上移幾 px（引擎拿來算那個平面的深度；沒給就用 A
+// 的深度檔畫面中段那面牆）；each(t, a, b)＝走到 t（0＝A、1＝B，照位置）時兩層裡各顯示什麼（例：畫框在一站被畫面邊切掉一截，就用另一站的）。
+// 時間照走一間的規則：每公尺 230 ms、最少 650 ms、兩頭緩（社長 12-05「走路速度加快一點」那一套；沿牆一段 1.9 m＝650 ms），編輯部自訂。
+// 回傳 Promise：false＝走不了、畫面沒動（沒有 WebGL2、?nogl=1、減少動態、正在走、圖等 GL_WAIT 還沒上 GPU、第一格前出錯、走到一半繪圖
+// 環境掉了）→ 房間照舊直接換圖；null＝走的當中宮殿重畫或離開，或走完（走不了也一樣）時有排隊的網址（按收藏、瀏覽器返回…）由引擎從這一格接著走 →
+// 房間什麼都不做；函式 end＝走到了：最後一格（就是 B 站原本的樣子）留在最上面，房間把 B 那一面擺好、解碼、顯示後叫 end() 拿掉它。
+// 走的當中（含等圖那 GL_WAIT）busy＋.moving：再滑、返回箭頭、點畫都不收，跟引擎自己的走路一樣；網址照 go() 排隊。
+const ALONG = { perM: 230, min: 650, hold: 2000 }; // hold：走到了、end() 一直沒來（解碼卡住）時最多擋手勢這麼久（編輯部自訂）
+let ALONG_N = 0; // 開始過的沿牆走（只有最後一次的收 .moving）
+const yOrder = (A, B) => (P.ST[A].loc[1] <= P.ST[B].loc[1] ? [A, B] : [B, A]); // GPU 上那一副：前面那站在前（來回共用）
+function wallD(q, dp) { // 一張深度檔在畫面中段（站圖 x 100～700、y 300～1100）的中位數：正對的那面牆
+  const v = [];
+  for (let y = 300; y <= 1100; y += 100) for (let x = 100; x <= 700; x += 100) { const k = qAt(q, dp.w, dp.h, dp.step, x, y); if (k > 0) v.push(1 / k); }
+  v.sort((a, b) => a - b);
+  return v.length ? v[v.length >> 1] : 0;
+}
+// 一段沿牆走備好：GPU 上的兩張圖（wait ms 內等不到就 null）、兩站的 DOM 層（圖解碼好）、平面的深度；draw(u) 畫時間比例 u 那一格
+async function alongMake(A, B, mix, wait = 0) {
+  const SA = P.ST[A], SB = P.ST[B], [lo, hi] = yOrder(A, B), p = glRig("wall", lo, hi, mix);
+  const r = await (wait ? Promise.race([p, new Promise((res) => setTimeout(() => res(null), wait))]) : p);
+  if (!r || r.ep !== glEpoch() || !mounted()) return null;
+  const L = Math.hypot(SB.loc[0] - SA.loc[0], SB.loc[1] - SA.loc[1]), seg = { kind: "wall", A, B, ms: Math.max(ALONG.min, L * ALONG.perM) };
+  const own = ROOMS[SA.room]?.along?.(A, B, live.data) || {}, LA = layerOf(A, mix), LB = layerOf(B, mix);
+  let d = own.px ? (F_PX * L) / Math.abs(own.px) : 0;
+  if (!(d > 0) && SA.depth) { const q = await depthOf(DIR + SA.depth.file).catch(() => null); if (q) d = wallD(q, SA.depth); }
+  if (!(d > 0)) d = SA.masks?.d_wall || 4;
+  for (const X of [LA, LB]) { X.o.style.transformOrigin = "0 0"; X.tf = ""; }
+  await Promise.all([LA, LB].flatMap((X) => [...X.o.querySelectorAll("img")].map((i) => (i.decode ? i.decode().catch(() => {}) : 0))));
+  const g = glNow(), dy = SB.loc[1] - SA.loc[1];
+  const draw = (u, tone) => { // false：畫不出來（繪圖環境掉了）
+    const pose = segPose(seg, u);
+    if (!g || !glDraw(g, pose, weightsAt(r, pose), { F: F_PX, c: VP, dbg: PROBE.dbg, tone })) return false;
+    for (const X of [LA, LB]) { const tf = m3d(homog(X.pose, pose, d), 0, 0); if (tf !== X.tf) { X.o.style.transform = tf; X.tf = tf; } }
+    own.each?.(clamp(dy ? (pose[1] - SA.loc[1]) / dy : u), LA.o, LB.o);
+    live.pose = pose;
+    return true;
+  };
+  return { r, seg, LA, LB, d, g, draw };
+}
+export function walkAlong(A, B) {
+  const SA = P.ST[A], SB = P.ST[B];
+  if (!mounted() || !SA || !SB || A === B || SA.room !== SB.room || (SA.yaw || 0) !== (SB.yaw || 0) || P.ST[live.at]?.room !== SA.room) return Promise.resolve(false);
+  if (live.moving || live.busy || calm() || swiped() || glStale() || !glNow()) return Promise.resolve(false);
+  const me = live, at = live.at, mix = live.mix || nowMix(), n = ++ALONG_N, root = live.root;
+  live.busy = true; root.classList.add("moving");
+  const free = () => { if (still(me)) { live.busy = false; live.moving = null; if (n === ALONG_N) root.classList.remove("moving"); } };
+  // 走不了（畫面照原樣）：走的當中排隊的網址（按收藏、瀏覽器返回…；go() 已回報處理過，app.js 不會畫）跟 arrived() 一樣從這裡接著走，
+  // 回 null（房間不再擺那一段）；沒有排隊的回 false（房間照舊直接換圖）
+  const off = () => {
+    free();
+    if (!still(me)) return false;
+    const q = live.queued, qr = live.queuedRush; live.queued = null; live.queuedRush = false;
+    if (q && q !== live.at) { go(q, qr); return null; }
+    return false;
+  };
+  let wrap = null, hid = [];
+  return (async () => {
+    const m = await alongMake(A, B, mix, GL_WAIT);
+    if (!still(me) || live.at !== at) return null;
+    if (!m) return off();
+    const tone = toneNow();
+    if (warm(m.r, "wall")) { await new Promise((r2) => requestAnimationFrame(() => r2())); if (!still(me) || live.at !== at) return null; }
+    wrap = document.createElement("div"); wrap.className = "pl-walk pl-glw pl-along";
+    wrap.append(m.g.canvas, m.LA.o, m.LB.o);
+    live.box.append(wrap);
+    if (!m.draw(0, tone)) { wrap.remove(); return off(); }
+    live.carry?.remove(); live.carry = null;
+    live.box.querySelectorAll(".pl-walk").forEach((w) => { if (w !== wrap) w.remove(); }); // 上一步留下的最後一格
+    hid = [...live.box.children].filter((e) => e !== wrap && e.style.visibility !== "hidden"); // 站上那一面（.pl-st，或房間疊的那一段牆）走的時候不畫
+    hid.forEach((e) => { e.style.visibility = "hidden"; });
+    const T = m.seg.ms;
+    const done = await new Promise((fin) => {
+      let t0 = null;
+      const late = setTimeout(() => fin(still(me) ? "late" : null), T + 1500); // 時鐘停了（App 到背景；宮殿被拿掉時 bye 取消了下一格）
+      const tick = (now) => {
+        if (!still(me) || live.at !== at) { clearTimeout(late); return fin(null); }
+        if (t0 === null) t0 = now;
+        const t = Math.min(T, now - t0);
+        if (!m.draw(t / T, tone)) { clearTimeout(late); return fin(false); }
+        if (t < T) live.moving = requestAnimationFrame(tick); else { clearTimeout(late); fin(true); }
+      };
+      live.moving = requestAnimationFrame(tick);
+    });
+    if (!still(me) || live.at !== at) return null;
+    if (done === false) { wrap.remove(); hid.forEach((e) => { e.style.visibility = ""; }); return off(); }
+    if (done === "late") { if (live.moving > 0) cancelAnimationFrame(live.moving); m.draw(1, tone); }
+    live.carry = wrap; live.busy = false; live.moving = null; // 最後一格留著，房間的 end（或下一步）接手
+    const q = live.queued, qr = live.queuedRush; live.queued = null; live.queuedRush = false;
+    if (q && q !== live.at) { root.classList.remove("moving"); go(q, qr); return null; }
+    let ended = false;
+    const hold = setTimeout(() => { if (n === ALONG_N && still(me) && !live.busy && !ended) root.classList.remove("moving"); }, ALONG.hold);
+    return () => {
+      if (ended) return;
+      ended = true; clearTimeout(hold);
+      wrap.remove();
+      if (live === me && live.carry === wrap) live.carry = null;
+      if (n === ALONG_N && still(me) && !live.busy) root.classList.remove("moving");
+    };
+  })().catch((e) => {
+    console.warn("walk along off, drawn at once:", e?.message);
+    if (!still(me) || live.at !== at) return null;
+    wrap?.remove(); hid.forEach((x) => { x.style.visibility = ""; });
+    if (live.moving > 0) cancelAnimationFrame(live.moving);
+    return off();
+  });
+}
+// 這面牆（A 那一面、同一條線上的站）相鄰兩站的沿牆走，在 mix 這個時段的 key（alongReady 與 ready() 留哪些備圖照這份）
+function wallKeys(A, mix) {
+  const SA = P.ST[A], line = Object.keys(P.ST).filter((s) => P.ST[s].room === SA.room && (P.ST[s].yaw || 0) === (SA.yaw || 0) && P.ST[s].loc[0] === SA.loc[0]).sort((a, b) => P.ST[a].loc[1] - P.ST[b].loc[1]);
+  return new Set(line.slice(1).map((s, j) => rigKey("wall", line[j], s, mix)));
+}
+// 房間站定在牆的某一段（rooms/galerie.js near）：往兩邊走的那兩段先備好（圖上 GPU、先畫一次到看不見的地方）。這面牆走過的段留著
+// （同一個時段）：再走回來不用重備——重備那一下主執行緒停過 0.9 秒（12-07 量到）；別間、別的時段的放掉
+export function alongReady(A, near) {
+  if (!mounted() || !P.ST[A] || live.moving || live.busy || document.hidden || calm() || glStale() || !glNow()) return;
+  const mix = live.mix || nowMix(), want = new Set(), me = live, kept = wallKeys(A, mix);
+  for (const B of near) {
+    if (!P.ST[B] || B === A) continue;
+    const [lo, hi] = yOrder(A, B);
+    want.add(rigKey("wall", lo, hi, mix));
+    glRig("wall", lo, hi, mix).then((r) => { if (r && still(me) && !live.moving && !live.busy) warm(r, "wall"); }, () => {});
+  }
+  let freed = false;
+  for (const [k, p] of [...GLR]) if (k.startsWith("wall:") && !want.has(k) && !kept.has(k) && !MAKING.has(p)) { GLR.delete(k); RIGS.delete(k); freed = true; }
+  if (freed && !PENDING) glKeep(viewKeys());
 }
 
 let BYE = false;
@@ -1086,6 +1332,19 @@ export function planPoses(from, to, dt = 50) {
   for (const s of segs) { for (let t = 0; t < s.ms; t += dt) out.push([T + t, s.kind, ...segPose(s, t / s.ms).map((v) => +v.toFixed(4))]); T += s.ms; }
   const s = segs[segs.length - 1]; if (s) out.push([T, s.kind, ...segPose(s, 1).map((v) => +v.toFixed(4))]);
   return out;
+}
+// probe only（一、8）：沿牆走停在 u（時間的比例）那一格：GPU 的畫面加兩站的 DOM 層，跟走的時候同一個 draw（房間的 each 也照跑）。
+// 站上那一面藏起來；holdEnd() 收掉（房間疊的那一段牆要重畫才回來，探針之後換頁或重載）
+export async function holdAlong(u, A = "galerie.wall0", B = "galerie.wall1") {
+  if (!mounted()) return null;
+  const m = await alongMake(A, B, live.mix || nowMix());
+  if (!m) return { how: "none" };
+  HOLD?.wrap.remove(); HOLD = null; live.box.querySelectorAll(".pl-walk").forEach((w) => w.remove());
+  const wrap = document.createElement("div"); wrap.className = "pl-walk pl-glw pl-along";
+  wrap.append(m.g.canvas, m.LA.o, m.LB.o); live.box.append(wrap);
+  [...live.box.children].forEach((e) => { if (e !== wrap) e.style.visibility = "hidden"; });
+  const ok = m.draw(u, toneNow());
+  return { how: ok ? "gl" : "lost", pose: live.pose, d: m.d, ms: m.seg.ms };
 }
 export const glInfo = () => ({ rigs: [...GLR.keys()], pose: live?.pose || null, gpu: glStats() });
 export function holdEnd() { HOLD?.wrap.remove(); HOLD = null; live?.box.querySelectorAll(".pl-walk").forEach((w) => w.remove()); const st = live?.box.querySelector(".pl-st"); if (st) st.style.visibility = ""; }
