@@ -4,6 +4,8 @@
 // 圖：畫師的分層在 art/<畫法>/{molch2,scene,page}/，還沒交的用 art/_stub/ 的灰色替身（READY 那張表決定）。
 // 動畫只動 transform 與 opacity；prefers-reduced-motion 時直接切換。離開這頁（app.js 的 cleanup）時拆掉所有監聽、
 // 計時器、動畫，關掉 AudioContext。
+// 生靈（molch2）的圖一律經 art.js 讀（三、10 起；新舊兩種 manifest 都對）；場景、紙、molch3 剪影照這裡原本的讀法。
+import { artInfo, artEl, artSrcs, layerUrl, decodeUrls, decodeEl, SHINY as SHINY_COLOR } from "./art.js";
 
 // 抄自 sp4 1afd2e5 assets/bailing/species.json：molch2、families.pluvia、rarity uncommon＝少見（v0 第 4 節）。
 // 種類表定稿、整套做的時候改讀那份檔，這裡不再抄。
@@ -31,23 +33,23 @@ const READY = {
 const STYLES = ["kupfer", "oel"]; // 甲、乙
 const KEY = "rm.bailing.try.style";
 export const VIEWS = [["sketch", "速寫"], ["engraving", "銅版"], ["plate", "典藏"], ["shiny", "異色"]];
-export const SHINY = [["shiny-moon", "#EEF0F4"], ["shiny-gold", "#D9A93C"], ["shiny-blue", "#2F5597"]]; // 月光白→金箔→青花
+export const SHINY = Object.entries(SHINY_COLOR).map(([k, c]) => [`shiny-${k}`, c]); // 月光白→金箔→青花（色票只寫在 art.js；這個舊形狀留給還在 import 的人）
 
 // 版面（舞台座標：寬 402、從頁頂安全區往下算；社長的 iPhone 是 402×874、上 62／下 34）。
 // 可點的東西都在舞台 y 638 以上（＝畫面 CSS y 700，留給播放列與 home 條），避開左下 x 4～48。
 const W = 402;
-const SCOPE = { x: 11, y: 50, d: 380, lens: 340 };
-const LENS = { x: SCOPE.x + (SCOPE.d - SCOPE.lens) / 2, y: SCOPE.y + (SCOPE.d - SCOPE.lens) / 2 };
-const RADAR = { x: 83, y: 438, w: 236, h: 72, cells: [26, 92, 158], cy: 10, cs: 52 };
-const SLOT_C = { x: 201, y: 576 }; // 中間那格（手上的那一樣）的中心
-const SLOT_S = { x: 292, y: 604 }; // 銀響環收在托上的位置
-const BELL_SIDE = { x: 344, y: 612 }; // 換上銀環時，鈴退到托的右邊
-const HOVER = { x: 201, y: LENS.y + 96 }; // 拋出去的鈴懸在哪
-const NEED_H = 748; // 舞台要放得下的高度
+export const SCOPE = { x: 11, y: 50, d: 380, lens: 340 };
+export const LENS = { x: SCOPE.x + (SCOPE.d - SCOPE.lens) / 2, y: SCOPE.y + (SCOPE.d - SCOPE.lens) / 2 };
+export const RADAR = { x: 83, y: 438, w: 236, h: 72, cells: [26, 92, 158], cy: 10, cs: 52 };
+export const SLOT_C = { x: 201, y: 576 }; // 中間那格（手上的那一樣）的中心
+export const SLOT_S = { x: 292, y: 604 }; // 銀響環收在托上的位置
+export const BELL_SIDE = { x: 344, y: 612 }; // 換上銀環時，鈴退到托的右邊
+export const HOVER = { x: 201, y: LENS.y + 96 }; // 拋出去的鈴懸在哪
+export const NEED_H = 748; // 舞台要放得下的高度
 // 圖鑑頁：畫師的紙（1200×1800）縮成寬 372 的一張卡（底在 y 604），放在頁頂銅牌下面；「再來一次」銅牌整塊放在卡的下面
 // （608～638，仍在舞台 y 640＝畫面 CSS y 702 以上）
-const SHEET = { x: 15, y: 46, w: 372 };
-const AGAIN = { w: 168, h: 30, y: 608 };
+export const SHEET = { x: 15, y: 46, w: 372 };
+export const AGAIN = { w: 168, h: 30, y: 608 };
 // 蠑螈那一框下緣三樣東西的位置（相對 creature 框：蠟印中心離左邊、身長脾氣離左邊、郵戳左上角離右下角）
 export const UNDER = { kupfer: { seal: 38.2, cap: 75, pm: [-66, -51] }, oel: { seal: 16, cap: 52, pm: [-68, -62] } };
 
@@ -65,7 +67,7 @@ function readStyle() { try { const v = localStorage.getItem(KEY); return STYLES.
 function saveStyle(v) { try { localStorage.setItem(KEY, v); } catch { /* 私密模式：只是不記 */ } }
 function seeded(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 // 一圈不規則的點連成平滑的閉合路徑（蠟印外緣）
-function blobPath(cx, cy, r, n, amp, seed) {
+export function blobPath(cx, cy, r, n, amp, seed) {
   const R = seeded(seed), pts = [];
   for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, rr = r + (R() - 0.5) * 2 * amp + amp * 0.6 * Math.sin(a * 3 + 1.3); pts.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a)]); }
   let d = `M${f1(pts[0][0])} ${f1(pts[0][1])}`;
@@ -75,7 +77,7 @@ function blobPath(cx, cy, r, n, amp, seed) {
   }
   return d + "Z";
 }
-const polar = (cx, cy, r, a) => [f1(cx + r * Math.cos(a)), f1(cy + r * Math.sin(a))];
+export const polar = (cx, cy, r, a) => [f1(cx + r * Math.cos(a)), f1(cy + r * Math.sin(a))];
 
 // ——— 器物（自己用 SVG 畫；兩種畫法共用同一套） ———
 // 共用的漸層：放在頁面裡一個不佔位的 <svg>，其他行內 SVG 用 url(#bl-…) 指過去。
@@ -127,7 +129,7 @@ function screw(cx, cy, r, rot) {
     + `<line x1="${f1(cx - dx)}" y1="${f1(cy - dy)}" x2="${f1(cx + dx)}" y2="${f1(cy + dy)}" stroke="#2a1704" stroke-width="${f1(r * 0.32)}" stroke-linecap="round"/><line x1="${f1(cx - dx + 0.5)}" y1="${f1(cy - dy + 0.6)}" x2="${f1(cx + dx + 0.5)}" y2="${f1(cy + dy + 0.6)}" stroke="#ffe9b0" stroke-opacity=".5" stroke-width=".45"/>`;
 }
 // 觀測鏡的銅框（380×380，鏡片半徑 170）
-function bezelSvg() {
+export function bezelSvg() {
   const C = 190;
   let knurl = "", knurlHi = "", rosette = "", beads = "";
   for (let i = 0; i < 200; i++) {
@@ -161,7 +163,7 @@ ${screws}${jewels}
 </svg>`;
 }
 // 鏡片上的玻璃：邊緣暗角、銅框落在玻璃上的影子、左上的反光
-function glassSvg() {
+export function glassSvg() {
   return `<svg class="bl-glass" viewBox="0 0 340 340" aria-hidden="true">
 <circle cx="170" cy="170" r="170" fill="url(#bl-lensVig)"/>
 <path d="M170 0A170 170 0 0 0 0 170A170 170 0 0 1 170 8A170 170 0 0 1 340 170A170 170 0 0 0 170 0Z" fill="#0a0602" opacity=".5"/>
@@ -171,7 +173,7 @@ function glassSvg() {
 </svg>`;
 }
 // 三格剪影雷達的銅板（236×72）
-function radarSvg() {
+export function radarSvg() {
   let wins = "";
   RADAR.cells.forEach((x) => { wins += `<rect x="${x - 3}" y="${RADAR.cy - 3}" width="${RADAR.cs + 6}" height="${RADAR.cs + 6}" rx="7" fill="url(#bl-brassD)"/><rect x="${x - 1.2}" y="${RADAR.cy - 1.2}" width="${RADAR.cs + 2.4}" height="${RADAR.cs + 2.4}" rx="6" fill="#0c0703"/><rect x="${x - 3}" y="${RADAR.cy - 3}" width="${RADAR.cs + 6}" height="${RADAR.cs + 6}" rx="7" fill="none" stroke="url(#bl-bevel)" stroke-width="1.2" transform="rotate(180 ${x + RADAR.cs / 2} ${RADAR.cy + RADAR.cs / 2})"/>`; });
   const scroll = (x, flip) => `<g transform="translate(${x} 36) scale(${flip ? -1 : 1} 1)" fill="none" stroke-linecap="round"><path d="M0 -14C-8 -14 -10 -4 -4 -2C0 -1 1 -6 -2 -7M0 14C-8 14 -10 4 -4 2C0 1 1 6 -2 7M-6 0H6" stroke="#3b2306" stroke-opacity=".7" stroke-width=".9"/><path d="M0 -14C-8 -14 -10 -4 -4 -2C0 -1 1 -6 -2 -7M0 14C-8 14 -10 4 -4 2C0 1 1 6 -2 7M-6 0H6" stroke="#fff3c8" stroke-opacity=".35" stroke-width=".5" transform="translate(.5 .6)"/></g>`;
@@ -184,9 +186,9 @@ ${wins}${screw(12.5, 36, 4.2, 30)}${screw(223.5, 36, 4.2, 110)}${scroll(10.5, fa
 </svg>`;
 }
 // 每一格上面的玻璃反光
-const cellGlass = `<svg class="bl-cell-glass" viewBox="0 0 52 52" aria-hidden="true"><path d="M3 18C6 9 13 4 24 3C14 7 8 12 6 22Z" fill="#fff" opacity=".22"/><rect x=".5" y=".5" width="51" height="51" rx="5.5" fill="none" stroke="#000" stroke-opacity=".7"/></svg>`;
+export const cellGlass = `<svg class="bl-cell-glass" viewBox="0 0 52 52" aria-hidden="true"><path d="M3 18C6 9 13 4 24 3C14 7 8 12 6 22Z" fill="#fff" opacity=".22"/><rect x=".5" y=".5" width="51" height="51" rx="5.5" fill="none" stroke="#000" stroke-opacity=".7"/></svg>`;
 // 托盤：黃銅框、酒紅絨布（340×100）
-function traySvg() {
+export function traySvg() {
   return `<svg class="bl-tray-svg" viewBox="0 0 340 100" aria-hidden="true">
 <rect x="0" y="10" width="340" height="88" rx="10" fill="#120804" opacity=".55"/>
 <rect x="0" y="6" width="340" height="88" rx="10" fill="url(#bl-brassA)"/><rect x="0" y="6" width="340" height="88" rx="10" fill="url(#bl-brassB)" opacity=".55"/>
@@ -199,7 +201,7 @@ ${screw(7.5, 50, 3.4, 15)}${screw(332.5, 50, 3.4, 75)}
 </svg>`;
 }
 // 雨露花蜜小瓶（56×104）：軟木塞、封蠟、麻繩、銅頸圈、玻璃（折射、高光）、琥珀液面
-function vialSvg() {
+export function vialSvg() {
   const body = "M21 31L21 40C21 46 4 50 4 70C4 90 16 101 28 101C40 101 52 90 52 70C52 50 35 46 35 40L35 31Z";
   const inner = "M23 41C23 47 7 51 7 70C7 88 17 98.4 28 98.4C39 98.4 49 88 49 70C49 51 33 47 33 41Z";
   let pores = ""; const R = seeded(7); for (let i = 0; i < 14; i++) pores += `<circle cx="${f1(20 + R() * 16)}" cy="${f1(7 + R() * 12)}" r="${f1(0.35 + R() * 0.5)}"/>`;
@@ -222,7 +224,7 @@ function vialSvg() {
 </svg>`;
 }
 // 黃銅鈴（90×120）：烏木柄、銅頸圈、鈴身、刻花、鈴舌
-function bellSvg() {
+export function bellSvg() {
   const body = "M30 43C28 58 24 74 16 92C12 100 8 104 6 108C6 111 12 113.4 45 113.4C78 113.4 84 111 84 108C82 104 78 100 74 92C66 74 62 58 60 43Z";
   const eng = (d) => `<path d="${d}" fill="none" stroke="#2e1a03" stroke-opacity=".82" stroke-width=".78" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff2c4" stroke-opacity=".42" stroke-width=".4" stroke-linecap="round" transform="translate(.45 .55)"/>`;
   let petals = ""; for (let i = 0; i < 8; i++) petals += `<ellipse cx="45" cy="74.4" rx="1.9" ry="4.4" transform="rotate(${i * 45} 45 79)"/>`;
@@ -245,7 +247,7 @@ ${eng(vine)}<g fill="none" stroke="#3a2205" stroke-opacity=".7" stroke-width=".5
 </svg>`;
 }
 // 銀響環（64×64）：銀圈（管狀的明暗）、鏨花帶、頂上一顆藍寶石、裡面掛三顆小響鈴
-function silverSvg() {
+export function silverSvg() {
   let jingles = "";
   [242, 270, 298].forEach((deg, i) => {
     const a = (deg * Math.PI) / 180, [x, y] = polar(32, 30, 17.2, a), by = y + (i === 1 ? 7.4 : 6);
@@ -265,7 +267,7 @@ ${jingles}
 </svg>`;
 }
 // 黃金共鳴環（200×200）
-function ringSvg() {
+export function ringSvg() {
   let ticks = "";
   for (let i = 0; i < 48; i++) { const a = (i / 48) * Math.PI * 2, [x0, y0] = polar(100, 100, i % 4 ? 85.6 : 83.4, a), [x1, y1] = polar(100, 100, 88.6, a); ticks += `M${x0} ${y0}L${x1} ${y1}`; }
   let diamonds = "";
@@ -274,9 +276,9 @@ function ringSvg() {
 <path d="${ticks}" stroke="#f1cf85" stroke-width=".7" opacity=".85"/>${diamonds}
 <circle cx="100" cy="100" r="95" fill="none" stroke="#fbe6bb" stroke-width=".5" stroke-dasharray="1.5 6" opacity=".8"/></svg>`;
 }
-const ringGlowSvg = `<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="url(#bl-ringGlow)"/></svg>`;
+export const ringGlowSvg = `<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="url(#bl-ringGlow)"/></svg>`;
 // 細金星（四角星＋光芒）
-const starSvg = `<svg viewBox="-30 -30 60 60" aria-hidden="true"><circle r="16" fill="url(#bl-star)"/><path d="M0 -29L3 -3L29 0L3 3L0 29L-3 3L-29 0L-3 -3Z" fill="#f8e2a8"/><path d="M0 -20L1.4 -1.4L20 0L1.4 1.4L0 20L-1.4 1.4L-20 0L-1.4 -1.4Z" fill="#fffaf0"/><path d="M0 -14L1.2 -1.2L14 0L1.2 1.2L0 14L-1.2 1.2L-14 0L-1.2 -1.2Z" fill="#fff" transform="rotate(45)"/></svg>`;
+export const starSvg = `<svg viewBox="-30 -30 60 60" aria-hidden="true"><circle r="16" fill="url(#bl-star)"/><path d="M0 -29L3 -3L29 0L3 3L0 29L-3 3L-29 0L-3 -3Z" fill="#f8e2a8"/><path d="M0 -20L1.4 -1.4L20 0L1.4 1.4L0 20L-1.4 1.4L-20 0L-1.4 -1.4Z" fill="#fffaf0"/><path d="M0 -14L1.2 -1.2L14 0L1.2 1.2L0 14L-1.2 1.2L-14 0L-1.2 -1.2Z" fill="#fff" transform="rotate(45)"/></svg>`;
 // 深紅蠟印（120×120）：不規則的蠟緣、厚度、壓下去的凹面、珠邊、水滴裡盤著一隻蠑螈（雨滴印，sp4 families.pluvia.seal.look）
 export function sealSvg(id) {
   const outer = blobPath(60, 60, 53, 34, 3.4, 11), lip = blobPath(60, 61.6, 51.6, 34, 3.2, 11);
@@ -313,7 +315,7 @@ export function postmarkSvg(date) {
 </g></svg>`;
 }
 // 刻字銅牌（再來一次）
-function plaqueSvg(text, w, h) {
+export function plaqueSvg(text, w, h) {
   const fs = 17;
   return `<svg class="bl-plaque-svg" viewBox="0 0 ${w} ${h}" aria-hidden="true">
 <path d="M8 0H${w - 8}L${w} 8V${h - 8}L${w - 8} ${h}H8L0 ${h - 8}V8Z" fill="#120804" opacity=".5" transform="translate(1.4 2.4)"/>
@@ -342,18 +344,18 @@ export const closeSvg = `<svg class="bl-x-svg" viewBox="0 0 34 34" aria-hidden="
 // ——— 維也納的流金（brief「維也納的流金感」）：金是錘紋金箔，光從邊緣流過去。流光是預先畫好的一條光帶，
 // 整層只動 transform／opacity；錘紋（bl-hammer）是靜態的，跟流光分在不同的層，流光動時不重算濾鏡。
 // 觀測鏡框上的一段光弧（380×380，跟框同一個圓心；整片繞圓心轉）
-const flowSvg = (() => {
+export const flowSvg = (() => {
   const a0 = (-128 * Math.PI) / 180, a1 = (-52 * Math.PI) / 180;
   const [ox0, oy0] = polar(190, 190, 189, a0), [ox1, oy1] = polar(190, 190, 189, a1), [ix1, iy1] = polar(190, 190, 171, a1), [ix0, iy0] = polar(190, 190, 171, a0);
   const [hx0, hy0] = polar(190, 190, 184.4, a0 + 0.18), [hx1, hy1] = polar(190, 190, 184.4, a1 - 0.18);
   return `<svg class="bl-flow-svg" viewBox="0 0 380 380" aria-hidden="true"><path d="M${ox0} ${oy0}A189 189 0 0 1 ${ox1} ${oy1}L${ix1} ${iy1}A171 171 0 0 0 ${ix0} ${iy0}Z" fill="url(#bl-flow)"/><path d="M${hx0} ${hy0}A184.4 184.4 0 0 1 ${hx1} ${hy1}" fill="none" stroke="url(#bl-flow)" stroke-width="1.6"/></svg>`;
 })();
 // 鈴身上掠過的一道光（跟 bellSvg 同一個 viewBox，疊在上面；只有光帶在動）
-const bellSheenSvg = `<svg class="bl-sheen-svg" viewBox="0 0 90 120" aria-hidden="true"><defs><clipPath id="bl-bellClip"><path d="M30 43C28 58 24 74 16 92C12 100 8 104 6 108C6 111 12 113.4 45 113.4C78 113.4 84 111 84 108C82 104 78 100 74 92C66 74 62 58 60 43Z"/></clipPath></defs><g clip-path="url(#bl-bellClip)"><g class="bl-sheen-band"><rect x="-30" y="30" width="26" height="100" fill="url(#bl-flow)" transform="skewX(-18)"/></g></g></svg>`;
+export const bellSheenSvg = `<svg class="bl-sheen-svg" viewBox="0 0 90 120" aria-hidden="true"><defs><clipPath id="bl-bellClip"><path d="M30 43C28 58 24 74 16 92C12 100 8 104 6 108C6 111 12 113.4 45 113.4C78 113.4 84 111 84 108C82 104 78 100 74 92C66 74 62 58 60 43Z"/></clipPath></defs><g clip-path="url(#bl-bellClip)"><g class="bl-sheen-band"><rect x="-30" y="30" width="26" height="100" fill="url(#bl-flow)" transform="skewX(-18)"/></g></g></svg>`;
 // 月桂葉（一片）：葉形、中肋
 const leaf = (x, y, rot, len = 9, wd = 3.4) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)})"><path d="M0 0C${f1(wd)} ${f1(-len * 0.3)} ${f1(wd * 0.9)} ${f1(-len * 0.75)} 0 ${f1(-len)}C${f1(-wd * 0.9)} ${f1(-len * 0.75)} ${f1(-wd)} ${f1(-len * 0.3)} 0 0Z"/><path d="M0 -.6V${f1(-len + 1)}" stroke="#5a3608" stroke-opacity=".55" stroke-width=".45" fill="none"/></g>`;
 // 銀響環的托：鍍金的叉形小座，兩臂托住環的下緣，臂上兩對月桂（80×64，環心在 40,30）
-function holderSvg() {
+export function holderSvg() {
   const arm = "M40 54C35 54 28 53.6 23.6 49.6C21.6 47.8 20.4 46 20.2 44.4L18 45.6C18.6 48 20 50.4 22.4 52.4C27.4 56.4 34.6 57.4 40 57.4C45.4 57.4 52.6 56.4 57.6 52.4C60 50.4 61.4 48 62 45.6L59.8 44.4C59.6 46 58.4 47.8 56.4 49.6C52 53.6 45 54 40 54Z";
   return `<svg class="bl-holder-svg" viewBox="0 0 80 64" aria-hidden="true">
 <ellipse cx="40" cy="62.2" rx="17" ry="2.4" fill="#000" opacity=".5"/>
@@ -385,7 +387,7 @@ export function laurelSvg() {
 export const WOOD = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="402" height="874" viewBox="0 0 402 874"><filter id="w" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .09" numOctaves="4" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 .1  0 0 0 0 .05  0 0 0 0 .02  1.6 -.6 0 0 -.18"/></filter><filter id="v" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0025 .012" numOctaves="2" seed="21"/><feColorMatrix type="matrix" values="0 0 0 0 .55  0 0 0 0 .3  0 0 0 0 .12  0 0 0 1.4 -.55"/></filter><filter id="p" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .03" numOctaves="2" seed="3"/><feColorMatrix type="matrix" values="0 0 0 0 .03  0 0 0 0 .01  0 0 0 0 0  0 0 0 1 -.4"/></filter><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".06"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient><rect width="402" height="874" fill="#3b2411"/><rect width="402" height="874" filter="url(#v)"/><rect width="402" height="874" filter="url(#w)"/><rect width="402" height="874" filter="url(#p)"/><g><rect y="0" width="402" height="218" fill="url(#s)"/><rect y="218" width="402" height="218" fill="url(#s)"/><rect y="436" width="402" height="218" fill="url(#s)"/><rect y="654" width="402" height="220" fill="url(#s)"/></g><path d="M0 218.5H402M0 436.5H402M0 654.5H402" stroke="#120802" stroke-width="1.4" opacity=".8"/><path d="M0 220H402M0 438H402M0 656H402" stroke="#c99a5a" stroke-width=".6" opacity=".22"/></svg>`);
 
 // ——— 聲音：Web Audio 合成，第一次點擊後才開 ———
-function makeAudio() {
+export function makeAudio() {
   let ctx = null, out = null, noise = null;
   const AC = typeof window !== "undefined" && (window.AudioContext || window.webkitAudioContext);
   const unlock = () => {
@@ -451,8 +453,8 @@ function makeAudio() {
 // ——— 震動：iPhone 沒有 navigator.vibrate；iOS 18 起，在使用者手勢裡點一下隱藏的 <input type="checkbox" switch> 的
 // label 會輕震一下（計時器觸發的那幾下多半震不到，紀錄裡照實寫）。
 // 有 vibrate 的瀏覽器（Android）在使用者還沒真的點過畫面前不准震，Chrome 還會記一筆錯誤，所以先看 userActivation。
-const canVibrate = () => typeof navigator.vibrate === "function" && (!navigator.userActivation || navigator.userActivation.hasBeenActive);
-function makeHaptic(label) {
+export const canVibrate = () => typeof navigator.vibrate === "function" && (!navigator.userActivation || navigator.userActivation.hasBeenActive);
+export function makeHaptic(label) {
   return () => {
     try { if (typeof navigator.vibrate === "function") { if (canVibrate()) navigator.vibrate(14); return; } } catch { /* ignore */ }
     try { label.click(); } catch { /* ignore */ }
@@ -496,7 +498,7 @@ export function mountTry() {
   </div>
   <div class="bl-radar" style="left:${RADAR.x}px;top:${RADAR.y}px;width:${RADAR.w}px;height:${RADAR.h}px" aria-hidden="true">
     ${radarSvg()}
-    ${RADAR.cells.map((x, i) => `<div class="bl-cell${i === 1 ? " bl-cell-mid" : ""}" style="left:${x}px;top:${RADAR.cy}px;width:${RADAR.cs}px;height:${RADAR.cs}px"><div class="bl-cell-in"><img class="bl-cell-paper" alt="" data-art="page:paper.svg">${i === 1 ? `<img class="bl-cell-plate" alt="" data-art="molch2:plate.svg"><img class="bl-cell-glow" alt="" data-art="molch2:silhouette.svg"><img class="bl-cell-sil" alt="" data-art="molch2:silhouette.svg">` : ""}</div>${cellGlass}</div>`).join("")}
+    ${RADAR.cells.map((x, i) => `<div class="bl-cell${i === 1 ? " bl-cell-mid" : ""}" style="left:${x}px;top:${RADAR.cy}px;width:${RADAR.cs}px;height:${RADAR.cs}px"><div class="bl-cell-in"><img class="bl-cell-paper" alt="" data-art="page:paper.svg">${i === 1 ? `<i class="bl-cell-plate"></i><img class="bl-cell-glow" alt="" data-art="molch2:silhouette.svg"><img class="bl-cell-sil" alt="" data-art="molch2:silhouette.svg">` : ""}</div>${cellGlass}</div>`).join("")}
   </div>
   <div class="bl-tray">
     <div class="bl-tray-bed" style="left:31px;top:${SLOT_C.y - 30}px">${traySvg()}</div>
@@ -585,24 +587,28 @@ export function mountTry() {
     const real = !dir.startsWith("_stub") && has(m, file, part);
     return new URL(`./art/${real ? dir : `_stub/${part}`}/${file}`, import.meta.url).href;
   };
-  let M = { molch2: {}, scene: {}, page: {}, molch3: {} };
+  let M = { molch2: {}, scene: {}, page: {}, molch3: {} }, A = null; // A＝molch2 這種畫法的圖資訊（art.js artInfo）
   async function loadStyle(s) {
-    const [molch2, sc, pg] = await Promise.all([manifest(s, "molch2"), manifest(s, "scene"), manifest(s, "page")]);
-    return { molch2, scene: sc, page: pg, molch3: {} }; // 下一階剪影照頁面 next 框擺，不讀它的 manifest
+    const [info, sc, pg] = await Promise.all([artInfo("molch2", { style: s }), manifest(s, "scene"), manifest(s, "page")]);
+    return { info, molch2: info.manifest, scene: sc, page: pg, molch3: {} }; // 下一階剪影照頁面 next 框擺，不讀它的 manifest
   }
-  const decode = (src) => new Promise((res) => { const im = new Image(); im.decoding = "async"; im.src = src; (im.decode ? im.decode() : Promise.reject()).then(res, () => { if (im.complete) res(); else { im.onload = im.onerror = () => res(); } }); });
+  // 蠑螈的分層與剪影：網址問 art.js（層名照這頁的骨架；manifest 沒有那層才退回替身）
+  const molchUrl = (info, file) => (file === "silhouette.svg" ? artSrcs(info, { view: "silhouette" })[0] : layerUrl(info, file.replace(/\.svg$/, "")))
+    || new URL(`./art/_stub/molch2/${file}`, import.meta.url).href;
   async function applyStyle(s, first) {
     const mm = await loadStyle(s);
     if (dead) return;
     const srcs = new Map();
-    $$("img[data-art]").forEach((img) => { const [part, file] = img.dataset.art.split(":"); srcs.set(img, urlOf(s, part, file, mm[part])); });
-    const all = [...new Set(srcs.values())];
-    // 一次最多解 4 張（畫師的圖一張幾百 KB；同時要太多，預覽用的小伺服器會斷線）
-    const pool = async () => { while (all.length && !dead) await decode(all.shift()); };
-    await Promise.race([Promise.all([pool(), pool(), pool(), pool()]), new Promise((r) => later(r, first ? 4000 : 2600))]);
+    $$("img[data-art]").forEach((img) => { const [part, file] = img.dataset.art.split(":"); srcs.set(img, part === "molch2" ? molchUrl(mm.info, file) : urlOf(s, part, file, mm[part])); });
+    // 雷達中格翻開後的典藏：art.js 給的新元素（新格式是幾層疊起來的 <div>）
+    const cellPlate = artEl(mm.info, { view: "plate" }); cellPlate.classList.add("bl-cell-plate");
+    // 一次最多解 4 張（art.js 的隊；畫師的圖一張幾百 KB；同時要太多，預覽用的小伺服器會斷線）
+    await Promise.race([Promise.all([decodeUrls([...srcs.values()]), decodeEl(cellPlate)]), new Promise((r) => later(r, first ? 4000 : 2600))]);
     if (dead || s !== style) return;
-    M = mm;
+    M = mm; A = mm.info;
     srcs.forEach((src, img) => { if (img.src !== src) img.src = src; });
+    const oldPlate = mid.querySelector(".bl-cell-plate");
+    if (oldPlate) { cellPlate.style.opacity = oldPlate.style.opacity; oldPlate.replaceWith(cellPlate); }
     layout();
     showView(view, true);
   }
@@ -663,7 +669,7 @@ export function mountTry() {
     const ex = left + eye[0] * a, ey = top + eye[1] * a;
     ripples.forEach((r) => { r.style.left = `${f1(ex)}px`; r.style.top = `${f1(ey)}px`; });
     // 雷達格：照外框把生靈放大到填滿那一格
-    const fitBox = (img, b, vb, w, h, fill) => { const sc = Math.min((w * fill) / (b[2] - b[0]), (h * fill) / (b[3] - b[1])); img.style.cssText = `left:${f1(w / 2 - ((b[0] + b[2]) / 2) * sc)}px;top:${f1(h / 2 - ((b[1] + b[3]) / 2) * sc)}px;width:${f1(vb[0] * sc)}px;height:${f1(vb[1] * sc)}px;${img.style.opacity ? `opacity:${img.style.opacity};` : ""}`; };
+    const fitBox = (img, b, vb, w, h, fill) => { const sc = Math.min((w * fill) / (b[2] - b[0]), (h * fill) / (b[3] - b[1])); img.style.cssText = `position:absolute;left:${f1(w / 2 - ((b[0] + b[2]) / 2) * sc)}px;top:${f1(h / 2 - ((b[1] + b[3]) / 2) * sc)}px;width:${f1(vb[0] * sc)}px;height:${f1(vb[1] * sc)}px;${img.style.opacity ? `opacity:${img.style.opacity};` : ""}`; };
     mid.querySelectorAll(".bl-cell-sil, .bl-cell-glow, .bl-cell-plate").forEach((img) => fitBox(img, bb, cvb, RADAR.cs, RADAR.cs, 0.92));
     // 圖鑑頁：全照畫師 page manifest 的方框（creature／title／text／next）
     const pm = M.page || {}, pvb = pick(pm.viewBox, 2) || [1200, 1800], ps = SHEET.w / pvb[0];
@@ -942,29 +948,36 @@ export function mountTry() {
     return `translate(${f1(dx)}px, ${f1(dy)}px) scale(${f1((RADAR.cs / w) * 1000) / 1000}, ${f1((RADAR.cs / h) * 1000) / 1000})`;
   };
 
-  // 圖鑑頁上的圖：速寫・銅版・典藏・異色（異色點一次換一色）；manifest 寫「做不到」的不出那籤
-  const derivedOk = (key) => { const d = M.molch2?.derived || {}; const v = d[key] ?? d[key.split("-")[0]]; return v !== "做不到" && has(M.molch2, `${key}.svg`, "molch2"); };
-  let pvFront = "a";
+  // 圖鑑頁上的圖：速寫・銅版・典藏・異色（異色點一次換一色）；art.js 說這一種沒有的看法不出那籤。
+  // 每換一次都拿 art.js 的新元素換掉後面那張（同一個 <img> 只改 # 不會重畫），再照舊兩張交叉淡入（只動 opacity）。
+  const viewOk = (k2) => !!A && A.views.includes(k2);
+  let pvFront = "a", pvSeq = 0;
   async function showView(v, instant) {
     const tabs = root.querySelectorAll(".bl-tab");
-    const shinyKeys = SHINY.filter(([k2]) => derivedOk(k2));
-    tabs.forEach((t) => { const k2 = t.dataset.view; t.hidden = k2 === "shiny" ? !shinyKeys.length : !derivedOk(k2); });
-    if (v !== "shiny" && !derivedOk(v)) v = ["engraving", "plate", "sketch"].find(derivedOk) || "plate";
+    const shinyKeys = A ? A.shiny : [];
+    tabs.forEach((t) => { const k2 = t.dataset.view; t.hidden = k2 === "shiny" ? !shinyKeys.length : !viewOk(k2); });
+    if (v === "shiny" ? !shinyKeys.length : !viewOk(v)) v = ["engraving", "plate", "sketch"].find(viewOk) || "plate";
     view = v;
-    let key = v;
-    if (v === "shiny" && shinyKeys.length) { const [k2, color] = shinyKeys[shinyAt % shinyKeys.length]; key = k2; root.querySelector(".bl-swatch").style.background = color; }
+    const want = { view: v, alt: SP.zh };
+    if (v === "shiny") { const k2 = shinyKeys[shinyAt % shinyKeys.length]; want.view = "plate"; want.shiny = k2; root.querySelector(".bl-swatch").style.background = SHINY_COLOR[k2]; }
     tabs.forEach((t) => { const on = t.dataset.view === v; t.classList.toggle("is-on", on); t.setAttribute("aria-selected", String(on)); });
-    const src = urlOf(style, "molch2", `${key}.svg`, M.molch2);
-    const front = root.querySelector(`.bl-pv-${pvFront}`), back = root.querySelector(`.bl-pv-${pvFront === "a" ? "b" : "a"}`);
-    if (front.src === src) return;
-    await decode(src);
-    if (dead) return;
-    if (instant) { front.src = src; set(front, null, 1); set(back, null, 0); return; }
-    back.src = src; back.alt = front.alt; front.alt = "";
-    set(back, null, 0);
-    play(back, [{ opacity: 0 }, { opacity: 1 }], { duration: 360 });
+    if (!A) return;
+    const backK = pvFront === "a" ? "b" : "a";
+    const front = root.querySelector(`.bl-pv-${pvFront}`), back = root.querySelector(`.bl-pv-${backK}`);
+    const my = ++pvSeq; // 還在解碼的上一次點擊就作廢（最後點的那一籤說了算）
+    if (front.dataset.blArt === artSrcs(A, want).join(" ")) return;
+    const el = artEl(A, want);
+    el.classList.add("bl-pv", `bl-pv-${instant ? pvFront : backK}`);
+    await decodeEl(el);
+    if (dead || my !== pvSeq) return;
+    const still = (e) => { try { e.getAnimations?.().forEach((a) => a.cancel()); } catch { /* ignore */ } };
+    if (instant) { still(front); still(back); front.replaceWith(el); set(el, null, 1); set(back, null, 0); return; }
+    set(el, null, 0);
+    back.replaceWith(el);
+    front.setAttribute("aria-hidden", "true");
+    play(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 360 });
     play(front, [{ opacity: 1 }, { opacity: 0 }], { duration: 360 });
-    pvFront = pvFront === "a" ? "b" : "a";
+    pvFront = backK;
   }
 
   // ——— 安撫、換環 ———
