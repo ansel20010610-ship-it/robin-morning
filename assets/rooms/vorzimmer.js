@@ -55,7 +55,8 @@ function rackHtml(d, mix) {
   const R = rackFor(d);
   if (!R) return "";
   const [x0, y0, x1, y1] = RACK.box, box = `left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px`;
-  return `<img class="pl-vorzimmer-rack" src="${DIR + R[mix.a]}" style="${box}" alt="" draggable="false"><img class="pl-vorzimmer-rack" src="${DIR + R[mix.b]}" style="${box};opacity:${f(mix.t)}" alt="" draggable="false">`;
+  const dd = RACK.d ? ` data-d="${RACK.d}"` : ""; // its depth (m): the engine's moves (push in, walk) carry it with the picture (fasten)
+  return `<img class="pl-vorzimmer-rack"${dd} src="${DIR + R[mix.a]}" style="${box}" alt="" draggable="false"><img class="pl-vorzimmer-rack"${dd} src="${DIR + R[mix.b]}" style="${box};opacity:${f(mix.t)}" alt="" draggable="false">`;
 }
 
 export function overlay(id, d, ctx) {
