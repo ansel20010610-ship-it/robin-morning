@@ -40,7 +40,11 @@
   "eyes",
   "rain"
  ],
- "shiny": {},
+ "shiny": {
+  "moon": "#moon",
+  "gold": "#gold",
+  "blue": "#blue"
+ },
  "paper": "#efe2c4",
  "ink": "#291f17",
  "derived": {
@@ -48,14 +52,14 @@
   "sketch": "同一原稿",
   "engraving": "同一原稿",
   "plate": "不另出檔：stack 那幾層（body＋eyes＋rain）照順序疊起來",
-  "shiny": "沒有異色",
-  "layers": "同一原稿；每層自帶1套顏色（不帶 #＝原色）"
+  "shiny": "不另出檔：同一組分層，網址後面帶 #moon／#gold／#blue（見 shiny）",
+  "layers": "同一原稿；每層自帶4套顏色（不帶 #＝原色，帶 #moon／#gold／#blue＝異色）"
  },
  "bytes": {
-  "body.svg": 428088,
-  "eyes.svg": 10816,
-  "lids.svg": 3231,
-  "rain.svg": 96248,
+  "body.svg": 516525,
+  "eyes.svg": 12224,
+  "lids.svg": 4199,
+  "rain.svg": 97021,
   "silhouette.svg": 13283,
   "sketch.svg": 87365,
   "engraving.svg": 317744,

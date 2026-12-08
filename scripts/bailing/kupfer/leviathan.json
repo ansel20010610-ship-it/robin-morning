@@ -544,5 +544,136 @@
   "eyes": "body",
   "lids": "body"
  },
- "regal": "丙"
+ "regal": "丙",
+ "shinies": {
+  "moon": {
+   "body": "#e6ecf5",
+   "bodyA": 0.9,
+   "shade": "#6c7f99",
+   "edge": "#56657c",
+   "sky": "#f1f6fb",
+   "sheen": "#ffffff",
+   "eyeball": "#2c3038",
+   "iris": [
+    "#eef0f6",
+    "#b9c3d6",
+    "#6c7890"
+   ],
+   "eyeGlow": "#f6f0d8",
+   "toe": "#a9b4c6",
+   "belly": "#f6f8fb",
+   "back": "#c3cede",
+   "fin": "#d9cfa8",
+   "finA": 0.7,
+   "rain": "#b9c4d4",
+   "ground": "#f6f8fa",
+   "mist": "#f1f5fa",
+   "gill": "#56657c",
+   "silver": "#e3dcae",
+   "silverA": 0.6,
+   "glow": false
+  },
+  "gold": {
+   "body": "url(#goldBody)",
+   "bodyA": 1,
+   "shade": "#5a2a06",
+   "edge": "#4a2205",
+   "sky": "#fff0b8",
+   "sheen": "#fffbea",
+   "eyeball": "#33240c",
+   "iris": [
+    "#fde892",
+    "#e3ab3a",
+    "#965f0e"
+   ],
+   "eyeGlow": "#fff0b0",
+   "toe": "#8a5a14",
+   "belly": "url(#goldBody)",
+   "back": "#b8800e",
+   "backA": 0.85,
+   "fin": "url(#goldBody)",
+   "finA": 0.8,
+   "rain": "#c8a868",
+   "ground": "#fbf5e4",
+   "mist": "#e8c878",
+   "gill": "#5a3a0c",
+   "silver": "#f0c040",
+   "silverA": 0.5,
+   "leaf": true,
+   "hammer": true,
+   "glazeA": [
+    0.26,
+    0.3,
+    0.34
+   ],
+   "bellyA": 0.85,
+   "mistA": 0.7
+  },
+  "blue": {
+   "body": "#f2f6f8",
+   "bodyA": 0.7,
+   "shade": "#86a0c6",
+   "edge": "#5f7aa6",
+   "sky": "#ffffff",
+   "sheen": "#ffffff",
+   "eyeball": "#26324a",
+   "iris": [
+    "#9fb8e0",
+    "#3a62a8",
+    "#173a78"
+   ],
+   "eyeGlow": "#9fb8e0",
+   "toe": "#4a72b8",
+   "belly": "#f7f9fb",
+   "back": "#1d4a9b",
+   "backA": 0.6,
+   "fin": "#2f5aa0",
+   "finA": 0.65,
+   "rain": "#6f92c8",
+   "ground": "#fbfbf7",
+   "mist": "#f6f9fc",
+   "gill": "#1d4a9b",
+   "silver": "#c9d6ee",
+   "silverA": 0.6,
+   "glow": false
+  }
+ },
+ "goldBody": [
+  [
+   "0",
+   "#7a4a06"
+  ],
+  [
+   ".12",
+   "#b07a12"
+  ],
+  [
+   ".28",
+   "#e0a92a"
+  ],
+  [
+   ".42",
+   "#f7d45e"
+  ],
+  [
+   ".5",
+   "#fff0b0"
+  ],
+  [
+   ".58",
+   "#f0c040"
+  ],
+  [
+   ".72",
+   "#b8800e"
+  ],
+  [
+   ".86",
+   "#e2ae2e"
+  ],
+  [
+   "1",
+   "#8a560a"
+  ]
+ ]
 }
