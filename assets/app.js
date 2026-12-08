@@ -3192,6 +3192,7 @@ async function route(ev) {
   if (efStation(h) && (efMounted() || efStation(h) === "vorzimmer.axis")) morph = null; // 宮殿穿堂: the palace moves its own camera
   if (document.querySelector("body > .pl-sv-veil, body > .pl-sv-leave") || (/^#\/shelf\/[^/]+$/.test(h) && /^#\/shelf\/[^/]+$/.test(cameFrom))) morph = null; // 宮殿穿堂 二、1 書房 (#/shelf, #/marks): into a page the engine pushed in on (its veil on top) or back out (subview.js's leave layer), the engine's camera is the move; a book swapped on the desk (#/shelf/<slug> to the next) is the page's own slide. A cross-fade there only cost a frame, and its draw, run later, came in over a page tapped meanwhile (收藏 as the veil went up: #/saved with the book on screen)
   if (/^#\/records\/./.test(h) && /^#\/records\/./.test(cameFrom)) morph = null; // 宮殿穿堂 二、2: between the records pages (crate, desk, turntable) the page makes its own move (records.js)
+  if (/^#\/museum\/./.test(h) && /^#\/museum\/./.test(cameFrom) && efStation("#/museum")) morph = null; // 宮殿穿堂 二、4: one museum work to the next (museum.js museumWorkView) is the wall sliding under the finger; a cross-fade there would also swallow the next swipe while it ran
   lastTapped = null;
   plateLater = Boolean(art && morph?.to);
   const draw = async () => {
