@@ -1,0 +1,663 @@
+{
+ "id": "palme1",
+ "note": "椰殼小芽（三、8 花一 palme 線一階）：半顆棕色毛椰殼當身體（主幹一個單元、殼口朝下、頂往後仰 14°、caps），殼上三個圓眼＝一隻真眼（eye.far hide）＋兩個閉著的眼孔（pattern rings＋閉眼線）；從睜開那隻眼的上緣冒出摺扇嫩芽（plant fan，自成 sprout 層）；殼面椰纖（tuft flat）、縱紋（pattern streaks）、殼口一圈白椰肉。原稿由 接力單_附件/三8_1208/畫師/palme/_試稿/gen1.py 產生。",
+ "outputs": [
+  "layers",
+  "pages"
+ ],
+ "view": {
+  "elev": 22.0,
+  "light": [
+   -0.5,
+   -0.3,
+   0.8
+  ],
+  "fit": [
+   230,
+   70,
+   970,
+   850
+  ]
+ },
+ "caps": true,
+ "spine": [
+  [
+   600.0,
+   522.4,
+   242.6
+  ],
+  [
+   600.0,
+   532.3,
+   232.9
+  ],
+  [
+   600.0,
+   547.2,
+   218.3
+  ],
+  [
+   600.0,
+   571.9,
+   194.1
+  ],
+  [
+   600.0,
+   609.1,
+   157.7
+  ],
+  [
+   600.0,
+   646.2,
+   121.3
+  ],
+  [
+   600.0,
+   683.4,
+   84.9
+  ],
+  [
+   600.0,
+   720.5,
+   48.5
+  ],
+  [
+   600.0,
+   750.2,
+   19.4
+  ],
+  [
+   600.0,
+   770.0,
+   0.0
+  ]
+ ],
+ "radius": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0.015,
+   30,
+   30
+  ],
+  [
+   0.05,
+   60,
+   58
+  ],
+  [
+   0.11,
+   90,
+   88
+  ],
+  [
+   0.2,
+   118,
+   115
+  ],
+  [
+   0.32,
+   140,
+   137
+  ],
+  [
+   0.46,
+   156,
+   153
+  ],
+  [
+   0.6,
+   165,
+   162
+  ],
+  [
+   0.72,
+   168,
+   165
+  ],
+  [
+   0.82,
+   166,
+   163
+  ],
+  [
+   0.9,
+   160,
+   157
+  ],
+  [
+   0.96,
+   150,
+   147
+  ],
+  [
+   1,
+   141,
+   138
+  ]
+ ],
+ "belly": 1.0,
+ "layers": [
+  "shadow",
+  "body",
+  "sprout",
+  "eyes",
+  "lids"
+ ],
+ "follow": {
+  "eyes": "body",
+  "lids": "body"
+ },
+ "pivots": {
+  "body": [
+   600.0,
+   770.0
+  ],
+  "sprout": 0.17
+ },
+ "wet": {
+  "*": 0.08
+ },
+ "stipple": 0.9,
+ "hatch": {
+  "main": {
+   "ring": {
+    "h": 9.5
+   },
+   "long": {
+    "h": 3.6,
+    "c": 0.0
+   }
+  }
+ },
+ "tone": {
+  "skin": 0.74,
+  "stripe": 0.45,
+  "amb": 0.34,
+  "spec": 14,
+  "hl0": 0.42,
+  "hl1": 0.78
+ },
+ "eye": {
+  "s": 0.205,
+  "theta": 0.4,
+  "r": 17.0,
+  "protrude": 0.02,
+  "up": 0.0,
+  "dome": 0.85,
+  "pupil": "round",
+  "far": "hide",
+  "ring": {
+   "w": 4.2,
+   "fill": "eyeRing",
+   "alpha": "eyeRingA"
+  }
+ },
+ "zones": [
+  {
+   "fill": "shellDeep",
+   "alpha": "shellDeepA",
+   "th": [
+    1.2,
+    3.1416
+   ],
+   "s": [
+    0.0,
+    1.0
+   ],
+   "soft": 14,
+   "tone": 0.92
+  },
+  {
+   "fill": "shellDeep",
+   "alpha": "shellDeepA",
+   "th": [
+    0,
+    3.1416
+   ],
+   "s": [
+    0.0,
+    0.06
+   ],
+   "soft": 8,
+   "tone": 0.9
+  },
+  {
+   "fill": "socket",
+   "alpha": "socketA",
+   "signed": true,
+   "th": [
+    -0.62,
+    -0.18000000000000002
+   ],
+   "s": [
+    0.145,
+    0.265
+   ],
+   "round": true,
+   "soft": 4,
+   "tone": 0.8
+  },
+  {
+   "fill": "meat",
+   "alpha": "meatA",
+   "th": [
+    0,
+    3.1416
+   ],
+   "s": [
+    0.985,
+    1.0
+   ],
+   "soft": 1.5,
+   "tone": 1.7
+  }
+ ],
+ "palette": {
+  "body": "#7b5633",
+  "bodyA": 0.84,
+  "shade": "#20140a",
+  "edge": "#1a1008",
+  "sky": "#d8d2c0",
+  "sheen": "#fbf2e0",
+  "shellDeep": "#4e321b",
+  "shellDeepA": 0.86,
+  "socket": "#3a2412",
+  "socketA": 0.9,
+  "meat": "#f4ecd8",
+  "meatA": 0.9,
+  "pore": "#2a1a0c",
+  "poreA": 0.9,
+  "poreRim": "#5e3e20",
+  "poreRimA": 0.88,
+  "eyeball": "#0f0a06",
+  "iris": [
+   "#6a4a1e",
+   "#33220c",
+   "#090603"
+  ],
+  "eyeRing": "#a8865a",
+  "eyeRingA": 0.85,
+  "fibD": "#4a2f17",
+  "fibDA": 0.85,
+  "fib": "#8a6238",
+  "fibA": 0.85,
+  "fibL": "#c09a64",
+  "fibLA": 0.85,
+  "folium": "#9cc45a",
+  "foliumA": 0.86,
+  "stalk": "#8fb455",
+  "stalkA": 0.86,
+  "gild": true,
+  "glow": false
+ },
+ "gilt": [
+  [
+   "0",
+   "#6b400e"
+  ],
+  [
+   ".22",
+   "#a8741f"
+  ],
+  [
+   ".42",
+   "#d9ab45"
+  ],
+  [
+   ".58",
+   "#f3d98c"
+  ],
+  [
+   ".7",
+   "#fff4cf"
+  ],
+  [
+   ".82",
+   "#e2b752"
+  ],
+  [
+   "1",
+   "#8c5a15"
+  ]
+ ],
+ "goldBody": [
+  [
+   "0",
+   "#7a4a06"
+  ],
+  [
+   ".12",
+   "#b07a12"
+  ],
+  [
+   ".28",
+   "#e0a92a"
+  ],
+  [
+   ".42",
+   "#f7d45e"
+  ],
+  [
+   ".5",
+   "#fff0b0"
+  ],
+  [
+   ".58",
+   "#f0c040"
+  ],
+  [
+   ".72",
+   "#b8800e"
+  ],
+  [
+   ".86",
+   "#e2ae2e"
+  ],
+  [
+   "1",
+   "#8a560a"
+  ]
+ ],
+ "parts": [
+  {
+   "use": "pattern",
+   "streaks": {
+    "n": 170,
+    "seed": 5,
+    "s": [
+     0.05,
+     0.98
+    ],
+    "th": [
+     0,
+     3.1
+    ],
+    "len": [
+     0.04,
+     0.16
+    ],
+    "w": 2.2,
+    "dark": 0.95
+   }
+  },
+  {
+   "use": "pattern",
+   "spots": {
+    "pts": [
+     [
+      0.205,
+      0.4,
+      17
+     ],
+     [
+      0.345,
+      0.0,
+      16
+     ]
+    ],
+    "fill": "poreRim",
+    "dark": 0.6
+   }
+  },
+  {
+   "use": "pattern",
+   "spots": {
+    "pts": [
+     [
+      0.208,
+      0.4,
+      11
+     ],
+     [
+      0.348,
+      0.0,
+      10
+     ]
+    ],
+    "fill": "pore",
+    "dark": 0.9
+   }
+  },
+  {
+   "use": "tuft",
+   "body": "flat",
+   "s": [
+    0.08,
+    0.95
+   ],
+   "th": [
+    1.05,
+    2.5
+   ],
+   "sweep": [
+    0.9,
+    0.4,
+    0.15
+   ],
+   "n": 24,
+   "per": 3,
+   "len": 46,
+   "r": 1.0,
+   "curl": 0.6,
+   "droop": 0.35,
+   "spread": 0.8,
+   "fills": [
+    "fibD",
+    "fib",
+    "fibL"
+   ],
+   "seed": 11
+  },
+  {
+   "use": "tuft",
+   "body": "flat",
+   "s": [
+    0.08,
+    0.95
+   ],
+   "th": [
+    -2.5,
+    -1.05
+   ],
+   "sweep": [
+    0.9,
+    -0.4,
+    0.15
+   ],
+   "n": 24,
+   "per": 3,
+   "len": 46,
+   "r": 1.0,
+   "curl": 0.6,
+   "droop": 0.35,
+   "spread": 0.8,
+   "fills": [
+    "fibD",
+    "fib",
+    "fibL"
+   ],
+   "seed": 7
+  },
+  {
+   "use": "tuft",
+   "body": "flat",
+   "s": [
+    0.0,
+    0.07
+   ],
+   "th": [
+    -3.1,
+    3.1
+   ],
+   "sweep": [
+    -0.5,
+    0.3,
+    -0.6
+   ],
+   "n": 8,
+   "per": 3,
+   "len": 36,
+   "r": 0.9,
+   "curl": 0.8,
+   "droop": 0.4,
+   "spread": 0.9,
+   "fills": [
+    "fibD",
+    "fib",
+    "fibL"
+   ],
+   "seed": 23
+  },
+  {
+   "use": "plant",
+   "layer": "sprout",
+   "after": "body",
+   "shadow": true,
+   "silhouette": true,
+   "stems": [
+    {
+     "name": "sprStem",
+     "from": {
+      "at": 0.15,
+      "th": -0.4,
+      "dir": [
+       1.0,
+       0.25,
+       0.6
+      ],
+      "len": 42
+     },
+     "r": [
+      [
+       0,
+       6.5
+      ],
+      [
+       1,
+       4.5
+      ]
+     ]
+    }
+   ],
+   "leaves": [
+    {
+     "type": "fan",
+     "name": "spr",
+     "from": {
+      "at": 0.11499999999999999,
+      "th": -0.27999999999999997,
+      "dir": [
+       1.0,
+       0.45,
+       1.25
+      ],
+      "len": 180
+     },
+     "n": 9,
+     "w": 11,
+     "spread": 56,
+     "pleat": 4,
+     "droop": 10,
+     "normal": [
+      0.15,
+      -1,
+      0.25
+     ]
+    }
+   ]
+  }
+ ],
+ "shinies": {
+  "moon": {
+   "body": "#d4d9e0",
+   "bodyA": 0.74,
+   "shade": "#66748a",
+   "edge": "#5b687a",
+   "sky": "#f1f6fb",
+   "sheen": "#ffffff",
+   "shellDeep": "#9aa6b6",
+   "socket": "#7a8698",
+   "meat": "#ffffff",
+   "pore": "#4a5466",
+   "poreRim": "#a8b2c0",
+   "eyeball": "#22262e",
+   "iris": [
+    "#4a5262",
+    "#262b36",
+    "#101318"
+   ],
+   "eyeRing": "#eef2f6",
+   "fibD": "#8b97a8",
+   "fib": "#c2cad6",
+   "fibL": "#eef2f6",
+   "folium": "#d6e2da",
+   "stalk": "#c8d4cc"
+  },
+  "gold": {
+   "body": "url(#goldBody)",
+   "bodyA": 1,
+   "shade": "#5a2a06",
+   "edge": "#4a2205",
+   "sky": "#fff0b8",
+   "sheen": "#fffbea",
+   "shellDeep": "#8a5a12",
+   "socket": "#5a3608",
+   "meat": "#fff3c4",
+   "pore": "#4a2a06",
+   "poreRim": "#b8862a",
+   "eyeball": "#1c1206",
+   "iris": [
+    "#3a250a",
+    "#1f1405",
+    "#0c0803"
+   ],
+   "eyeRing": "#f3d27a",
+   "fibD": "#6e4a0e",
+   "fib": "#b8862a",
+   "fibL": "#f3d27a",
+   "folium": "#d8b04a",
+   "stalk": "#c89a32",
+   "leaf": true,
+   "hammer": true,
+   "glazeA": [
+    0.26,
+    0.3,
+    0.34
+   ]
+  },
+  "blue": {
+   "body": "#f0f4f7",
+   "bodyA": 0.62,
+   "shade": "#84a0c6",
+   "edge": "#7490b6",
+   "sky": "#ffffff",
+   "sheen": "#ffffff",
+   "shellDeep": "#4f78bc",
+   "shellDeepA": 0.8,
+   "socket": "#2a4f9a",
+   "meat": "#ffffff",
+   "pore": "#163f8f",
+   "poreRim": "#4a72b8",
+   "eyeball": "#14203a",
+   "iris": [
+    "#2b4a8a",
+    "#16306a",
+    "#0a1838"
+   ],
+   "eyeRing": "#dfe7f2",
+   "fibD": "#163f8f",
+   "fibDA": 0.95,
+   "fib": "#1f4fa6",
+   "fibA": 0.95,
+   "fibL": "#4a72b8",
+   "fibLA": 0.95,
+   "folium": "#3a66b4",
+   "foliumA": 0.92,
+   "stalk": "#2a5aa8"
+  }
+ }
+}
