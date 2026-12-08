@@ -190,7 +190,8 @@ export function mountBook(startId) {
   const idxOf = (id) => slots.findIndex((s) => s.id === id);
   const INFO = new Map(); // id → Promise<art.js 的圖資訊>
   const info = (id) => { let p = INFO.get(id); if (!p) { p = artInfo(id).catch(() => null); INFO.set(id, p); } return p; };
-  const nameOf = (id) => (DX[id]?.seen ? DX[id].zh : "？？？");
+  const known = (d) => !!(d && (d.seen || d.got)); // 進化、孵出來的那一種 dex 的 seen 是 false（沒「遇見」過），但收到了就算認得
+  const nameOf = (id) => (known(DX[id]) ? DX[id].zh : "？？？");
 
   // ——— 版面量測：窄一點的手機整張紙等比縮 ———
   let cur = 0, W = W0, k = 1, vh = 600;
@@ -266,7 +267,7 @@ export function mountBook(startId) {
   <div class="bl-bk-seal" style="left:${f1(rc.x + U.seal - 25)}px;top:${f1(rc.y + rc.h - 16 - 25)}px"><div class="bl-bk-laurel">${laurelSvg()}</div>${sealSvg()}</div>
   <div class="bl-bk-ttl" style="${box(rt)}"><h2 class="bl-bk-zh">${esc(sp.zh)}</h2><p class="bl-bk-de">${esc(sp.de)}</p><p class="bl-bk-la">${esc(sp.latin)}</p><p class="bl-bk-fam"><span>${esc(fam.zh)}</span><span class="bl-bk-dot">·</span><span class="bl-bk-famde">${esc(fam.de)}</span><span class="bl-bk-rar">${esc(RAR[sp.rarity] || "")}</span></p></div>
   <div class="bl-bk-txt${evo ? "" : " is-wide"}" style="${box(rx)}">${where ? `<p class="bl-bk-row"><b>出沒</b><span>${esc(where)}</span></p>` : ""}${evoRow ? `<p class="bl-bk-row bl-bk-evorow"><b>進化</b><span>${dropsHtml(d.drops, evo.drops, ready)}</span></p>` : ""}</div>
-  ${evo ? `<div class="bl-bk-evo" style="${box(rn)}"></div><span class="bl-bk-q${nd.seen ? " is-name" : ""}" style="left:${f1(q.x)}px;top:${f1(q.y)}px">${esc(nameOf(evo.to))}</span>` : ""}
+  ${evo ? `<div class="bl-bk-evo" style="${box(rn)}"></div><span class="bl-bk-q${known(nd) ? " is-name" : ""}" style="left:${f1(q.x)}px;top:${f1(q.y)}px">${esc(nameOf(evo.to))}</span>` : ""}
 </div>`;
   }
   // 收到的那一頁：背面
@@ -298,7 +299,7 @@ export function mountBook(startId) {
   const cellName = (zh) => { const a = [...zh]; if (a.length <= 4) return esc(zh); const h = Math.ceil(a.length / 2); return `${esc(a.slice(0, h).join(""))}<br>${esc(a.slice(h).join(""))}`; };
   function cellHtml(id) {
     const d = DX[id], st = d.got ? "got" : d.seen ? "seen" : "none";
-    return `<button type="button" class="bl-bk-cell is-${st}" data-go="${esc(id)}" aria-label="${d.seen ? esc(d.zh) : "還沒遇見"}"><span class="bl-bk-cf"><span class="bl-bk-ca"></span></span><span class="bl-bk-cn">${d.seen ? cellName(d.zh) : ""}</span></button>`;
+    return `<button type="button" class="bl-bk-cell is-${st}" data-go="${esc(id)}" aria-label="${known(d) ? esc(d.zh) : "還沒遇見"}"><span class="bl-bk-cf"><span class="bl-bk-ca"></span></span><span class="bl-bk-cn">${known(d) ? cellName(d.zh) : ""}</span></button>`;
   }
   function tocHtml() {
     const b = bodyBox();
@@ -318,7 +319,7 @@ export function mountBook(startId) {
     else {
       const d = p.d = DX[s.id];
       p.stage = d.got ? "got" : d.seen ? "sketch" : "blank";
-      el.setAttribute("aria-label", d.seen ? d.zh : "還沒遇見");
+      el.setAttribute("aria-label", known(d) ? d.zh : "還沒遇見");
       if (p.stage === "got") {
         p.evo = s.sp.evolve && SPD[s.sp.evolve.to] ? s.sp.evolve : null;
         p.inds = individuals(d);
@@ -382,7 +383,7 @@ export function mountBook(startId) {
     const to = p.evo.to, nd = DX[to], holder = p.el.querySelector(".bl-bk-evo");
     if (!holder) return;
     let el;
-    if (!nd.seen && SIL[to]) { el = document.createElement("img"); el.alt = ""; el.decoding = "async"; el.src = url(`./art/${SIL[to]}`); }
+    if (!known(nd) && SIL[to]) { el = document.createElement("img"); el.alt = ""; el.decoding = "async"; el.src = url(`./art/${SIL[to]}`); }
     else {
       const A = await info(to);
       if (!A) return;
@@ -418,6 +419,7 @@ export function mountBook(startId) {
     if (p.form) want.form = p.form;
     if (v === "shiny") { const k2 = p.shinies[p.shinyAt % p.shinies.length]; want.view = "plate"; want.shiny = k2; const sw = p.el.querySelector(".bl-bk-swatch"); if (sw) sw.style.background = SHINY[k2]; }
     tabs.forEach((t) => { const on = t.dataset.view === v; t.classList.toggle("is-on", on); t.setAttribute("aria-selected", String(on)); });
+    const fr = p.el.querySelector(".bl-bk-forms"); if (fr) fr.hidden = v !== "plate"; // 形態是淡彩的顏色：只有典藏看得出來（art.js 只在典藏帶形態；異色時只帶異色）
     syncGleam();
     const backK = p.front === "a" ? "b" : "a";
     const front = p.el.querySelector(`.bl-bk-pv[data-k="${p.front}"]`), back = p.el.querySelector(`.bl-bk-pv[data-k="${backK}"]`);
@@ -589,10 +591,12 @@ export function mountBook(startId) {
   // 跳到遠的一頁（目錄的小格、進化）：先把那一頁擺在隔壁滑過去，到了再在同一格換回牠真正的位置（不會飛過中間幾十頁）
   async function jump(n) {
     if (moving || n === cur || n < 0 || n >= slots.length) return;
+    const from = slots[cur]?.id;
     const dir = n > cur ? 1 : -1, via = cur + dir;
     moving = true;
     if (via !== n) { const nb = built.get(via); if (nb?.el.isConnected) nb.el.remove(); }
     const p = attach(n);
+    if (n === 0 && from) { const c = p.el.querySelector(`.bl-bk-cell[data-go="${CSS.escape(from)}"]`), lf = c?.closest(".bl-bk-tocleaf"); if (lf) p.el.scrollTop = lf.offsetTop; } // 回目錄：翻到剛才那一種所在的那一族
     p.transit = true; p.el.style.left = `${via * W}px`;
     arrows(n); setHash(n);
     await capped(p.ready || Promise.resolve(), 1200);

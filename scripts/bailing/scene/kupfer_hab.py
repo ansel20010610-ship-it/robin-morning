@@ -7,7 +7,7 @@ import math
 import random
 
 from common import (Ink, Dots, Noise, J, fmt, svg_doc, rect_poly, smooth, clamp, pathd, bezier, scan, rot,
-                    iv_union, iv_sub)
+                    iv_union, iv_sub, circle_poly, hatch)
 from kupfer import INK, PAPER, f_paper, f_wash
 
 GOLD_DEFS = ('<linearGradient id="{id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="240" y2="160" spreadMethod="reflect">'
@@ -1283,3 +1283,594 @@ def circle_poly_(cx, cy, r, n=28, jit=0.0, rnd=None):
         rr = r * (1 + (rnd.uniform(-jit, jit) if rnd else 0))
         out.append((cx + math.cos(a) * rr, cy + math.sin(a) * rr))
     return out
+
+
+# ======================================================================
+#  夜空 sky-night（畫成最後的顏色，疊在 tint 之上）：只蓋露台的天（照 t_skyline 剪，屋頂鐘樓石瓶都留著），月亮不畫（位置寫進 manifest，畫面自己放）
+# ======================================================================
+
+SKY_MOON = {"cx": 404, "cy": 236, "r": 34}
+
+
+def star_d(x, y, r, k=0.28):
+    """四芒星：長芒 r、腰 r*k。"""
+    pts = []
+    for i in range(8):
+        a = math.pi / 4 * i - math.pi / 2
+        rr = r if i % 2 == 0 else r * k
+        pts.append((x + math.cos(a) * rr, y + math.sin(a) * rr))
+    return 'M' + ' '.join(J(px, py) for px, py in pts) + 'Z'
+
+
+def sky_night():
+    rnd = random.Random(2026)
+    nz = Noise(907)
+    ink, gold = Ink(), Ink()
+    dots = Dots()
+    sky = [(x, t_skyline(x) + 1.6) for x in range(0, 1201, 2)]
+    sky_d = 'M0 0' + ''.join('L' + J(x, y) for x, y in sky) + 'L1200 0Z'
+    # 排線：橫向細線，頂上密而粗、近地平線疏而淡（夜裡天頂最深）
+    y = 5.0
+    k = 0
+    while y < T.CAP_TOP:
+        pts = []
+        x = -12.0
+        ph = k * 0.41
+        while x <= 1212:
+            pts.append((x, y + 0.9 * math.sin(x / 260.0 + ph) + (nz.v(x / 150.0, y / 36.0) - 0.5) * 1.2))
+            x += 14
+
+        def wf(i, x, yy):
+            if yy > t_skyline(x) - 2:
+                return 0
+            dm = math.hypot(x - SKY_MOON['cx'], yy - SKY_MOON['cy'])
+            glow = math.exp(-(dm / 150.0) ** 2)          # 月亮周圍排線讓開，透出亮
+            d = 0.35 + 1.25 * (1 - smooth(30, 470, yy)) + 0.25 * (nz.fbm(x / 300.0, yy / 50.0, 3) - 0.5)
+            d *= 1 - 0.85 * glow
+            return d if d > 0.12 else 0
+
+        rl(ink, pts, wf)
+        y += 6.2
+        k += 1
+    # 星：大的四芒星描金，小的點刻；避開月亮、太靠地平線的少放
+    stars = []
+    tries = 0
+    while len(stars) < 120 and tries < 4000:
+        tries += 1
+        x, y = rnd.uniform(40, 1160), rnd.uniform(30, 500)
+        if y > t_skyline(x) - 18 or math.hypot(x - SKY_MOON['cx'], y - SKY_MOON['cy']) < SKY_MOON['r'] * 3.3:
+            continue
+        if math.hypot(x - 600, y - 600) > 596:
+            continue
+        if rnd.random() < smooth(260, 480, y) * 0.7:
+            continue
+        if any(math.hypot(x - a, y - b) < 34 for a, b, _ in stars):
+            continue
+        stars.append((x, y, rnd.random()))
+    big, mid = [], []
+    for x, y, r in stars:
+        if r > 0.9:
+            big.append(star_d(x, y, rnd.uniform(9, 12)))
+        elif r > 0.6:
+            mid.append(star_d(x, y, rnd.uniform(4.5, 6.5), 0.32))
+        else:
+            dots.add(x, y, rnd.uniform(2.2, 3.6))
+    # 銀河：一條斜帶的細點（右上往左下，避開月亮）
+    for _ in range(420):
+        t = rnd.random()
+        cx, cy = 1180 - 760 * t, 40 + 300 * t
+        off = rnd.gauss(0, 36)
+        x, y = cx + off * 0.37, cy + off * 0.93
+        if y > t_skyline(x) - 14 or math.hypot(x - SKY_MOON['cx'], y - SKY_MOON['cy']) < SKY_MOON['r'] * 3.5:
+            continue
+        dots.add(x, y, rnd.uniform(1.0, 1.9))
+    defs = (GOLD_DEFS.format(id='ksngold')
+            + '<linearGradient id="ksnsky" x1="0" y1="0" x2="0" y2="1200" gradientUnits="userSpaceOnUse">'
+              '<stop offset="0" stop-color="#1b2138"/><stop offset=".2" stop-color="#262f4d"/>'
+              '<stop offset=".36" stop-color="#3b4463"/><stop offset=".46" stop-color="#5f5c6c"/></linearGradient>'
+            + f'<radialGradient id="ksnmoon" cx="{SKY_MOON["cx"]}" cy="{SKY_MOON["cy"]}" r="230" gradientUnits="userSpaceOnUse">'
+              '<stop offset="0" stop-color="#d9d2b8" stop-opacity=".45"/><stop offset=".45" stop-color="#8f90a0" stop-opacity=".18"/>'
+              '<stop offset="1" stop-color="#9aa0b8" stop-opacity="0"/></radialGradient>'
+            + f'<clipPath id="ksnclip"><path d="{sky_d}"/></clipPath>'
+            + f_paper('ksnpap', 1200, 1200, seed=6))
+    body = (f'<g clip-path="url(#ksnclip)">'
+            f'<rect width="1200" height="{int(T.CAP_TOP) + 4}" fill="url(#ksnsky)"/>'
+            f'<rect width="1200" height="{int(T.CAP_TOP) + 4}" fill="url(#ksnmoon)"/>'
+            f'<path d="{ink.d()}" fill="#0b0f20" opacity=".75"/>'
+            + dots.svg('#efe6cc', .9)
+            + f'<path d="{"".join(mid)}" fill="#f4ecd2"/>'
+            + f'<path d="{"".join(big)}" fill="url(#ksngold)" stroke="#2a1d10" stroke-width=".8" stroke-opacity=".5"/>'
+            f'<rect width="1200" height="{int(T.CAP_TOP) + 4}" filter="url(#ksnpap)" opacity=".28"/>'
+            '</g>')
+    return svg_doc(1200, 1200, body, defs)
+
+
+# ======================================================================
+#  霧 fog：三處共用，蓋滿鏡片、會左右飄（±6%）；本來就柔，用漸層畫團，加幾道白色細排線當雕版的霧
+# ======================================================================
+
+def fog():
+    rnd = random.Random(77)
+    nz = Noise(515)
+    defs, banks = [], []
+    # 霧團：低處濃、上面淡（霧貼著地）
+    spec = [(-60, 620, 500, 120, .62), (430, 690, 540, 130, .66), (1000, 650, 500, 120, .62), (160, 880, 560, 150, .58),
+            (900, 920, 560, 160, .6), (520, 1100, 760, 200, .7), (620, 480, 700, 80, .42), (80, 410, 400, 60, .3),
+            (1100, 390, 360, 60, .3)]
+    for i, (cx, cy, rx, ry, op) in enumerate(spec):
+        defs.append(f'<radialGradient id="kfg{i}"><stop offset="0" stop-color="#f3efe4" stop-opacity="{op}"/>'
+                    f'<stop offset=".55" stop-color="#efe9dc" stop-opacity="{op * .55:.2f}"/>'
+                    f'<stop offset="1" stop-color="#ebe5d6" stop-opacity="0"/></radialGradient>')
+        banks.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="url(#kfg{i})"/>')
+    # 雕版的霧：一段一段的白色細長刀（只在霧團裡）
+    ink = Ink()
+    y = 330.0
+    while y < 1200:
+        x = -80.0
+        while x < 1280:
+            ln = rnd.uniform(60, 220)
+            dens = (0.35 + 0.65 * smooth(380, 900, y)) * nz.fbm(x / 260.0, y / 40.0, 3)
+            if dens > 0.42:
+                ink.lens(x, y + rnd.uniform(-1.5, 1.5), x + ln, y + rnd.uniform(-2, 2), rnd.uniform(0.7, 1.6) * (0.6 + dens))
+            x += ln + rnd.uniform(20, 90)
+        y += rnd.uniform(9, 15)
+    body = ''.join(banks) + f'<path d="{ink.d()}" fill="#fbf8ef" opacity=".7"/>'
+    return svg_doc(1200, 1200, body, ''.join(defs))
+
+
+# ======================================================================
+#  晨晝暮夜的疊色（manifest 的 tints；一層 div：background、opacity、mix-blend-mode）
+# ======================================================================
+
+TINTS = {
+    "dawn": {"color": "#e2b2b4", "opacity": 0.32, "blend": "multiply"},
+    "day": {"color": "#fff2d4", "opacity": 0.12, "blend": "multiply"},
+    "dusk": {"color": "#cf7440", "opacity": 0.42, "blend": "multiply"},
+    "night": {"color": "#1d284a", "opacity": 0.66, "blend": "multiply"},
+}
+
+
+# ======================================================================
+#  蹤跡圖 trace/<類>.svg：種類表約 100 種 trace.kind 歸成 12 類，一類一張（240×240、透明底、不放字）
+#  觀測鏡上只有約 30 CSS px 大：輪廓用粗的收尖墨線（6–8 單位），排線 ≥ 2.4 單位，描金給亮處。
+# ======================================================================
+
+TRACE_CLASSES = {   # 類 → (檔名, 這一類收哪些 kind)
+    "足印": ("foot.svg", "腳印 爪印 趾印 蹄印 雪印 齒痕 小坑 土洞 水窩"),
+    "羽": ("feather.svg", "落羽 冠羽 金羽 月羽 火羽 羽絲"),
+    "毛絲": ("hair.svg", "絨毛 落毛 霜毛 鬃毛 鬍鬚 鬚 金線 銀絲 絲"),
+    "鱗殼": ("scale.svg", "鱗片 星鱗 落鞘 蛻皮 蛻殼 空殼 蛋殼 栗殼 食繭"),
+    "刻痕": ("scratch.svg", "刮痕 刻痕 夾痕 爪痕 磨痕 擺痕 焦痕 啃痕 蛀痕"),
+    "拖痕": ("trail.svg", "拖痕 爬痕 滾痕 光痕 泥痕 黏痕 水痕 螺印 坐痕 沙窩"),
+    "水": ("water.svg", "水珠 水紋 泥渦 虹痕 霧痕 指印"),
+    "光影": ("light.svg", "光斑 光點 反光 餘光 熱印 玻璃 墨影"),
+    "凝滴": ("drop.svg", "樹脂 蠟滴 燭淚 蜜漬 杯痕 琥珀屑"),
+    "粉屑": ("powder.svg", "花粉 糖粉 糖粒 鱗粉 粉 木屑 苔屑 墨點 泥點"),
+    "草菌": ("plant.svg", "菌圈 菌皮 菌絲 花環 松果 椰纖 葉痕 風跡 根鬚 雪洞 鹿角"),
+    "聲物": ("sound.svg", "鐘樂 滴答 餘音 香味 音片 鐘銅 信紙 字跡 藏物"),
+}
+
+
+def taper(n, w, a=0.18, b=0.18, lo=0.15):
+    """n+1 個點的寬度：中段 w，兩端各 a、b 的長度收尖。"""
+    out = []
+    for i in range(n + 1):
+        t = i / n
+        k = min(1.0, t / a if a else 1.0, (1 - t) / b if b else 1.0)
+        out.append(max(lo, w * math.sin(k * math.pi / 2)))
+    return out
+
+
+def tstroke(ink, pts, w, a=0.18, b=0.18):
+    ink.ribbon(pts, taper(len(pts) - 1, w, a, b))
+
+
+def bz(p0, p1, p2, p3, n=24):
+    return bezier(p0, p1, p2, p3, n)
+
+
+def thatch(ink, poly, ang, sp, w, step=6.0):
+    hatch(ink, [poly], ang, sp, lambda x, y: w, step=step)
+
+
+def trace_doc(cls, washes, ink, gold, dots=None, top='', under=None):
+    gid = 'bltr' + TRACE_CLASSES[cls][0].split('.')[0]
+    defs = GOLD_DEFS.format(id=gid + 'g')
+    body = (''.join(f'<path d="{d}" fill="{c}" opacity="{o}"/>' for c, o, d in washes)
+            + (f'<path d="{under.d()}" fill="url(#{gid}g)"/>' if under else '')   # 描金的實心面：墨線排線蓋在上面
+            + (f'<path d="{ink.d()}" fill="{INK}"/>' if ink else '')
+            + (dots.svg(INK) if dots else '')
+            + (f'<path d="{gold.d()}" fill="url(#{gid}g)"/>' if gold else '')
+            + top)
+    return svg_doc(240, 240, body, defs)
+
+
+def tr_foot():
+    ink, gold = Ink(), Ink()
+    dots = Dots()
+    W = []
+    rnd = random.Random(3)
+    def print_(cx, cy, ang, s):
+        c, si = math.cos(ang), math.sin(ang)
+        P = lambda x, y: (cx + (x * c - y * si) * s, cy + (x * si + y * c) * s)
+        # 三趾＋後趾：收尖的粗刀，趾端一點描金
+        for tx, ty, kx in ((-32, -40, -8), (0, -54, 0), (32, -40, 8)):
+            pts = bz(P(0, 0), P(tx * .35 + kx, ty * .4), P(tx * .8, ty * .8), P(tx, ty), 16)
+            tstroke(ink, pts, 7.5 * s, 0.06, 0.35)
+            gold.ribbon(bz(P(tx * .55, ty * .55), P(tx * .7, ty * .7), P(tx * .85, ty * .85), P(tx * .95, ty * .95), 6), [0.15, 1.4 * s, 1.6 * s, 1.4 * s, 1 * s, .5 * s, .15])
+        tstroke(ink, bz(P(0, 2), P(-1, 10), P(-3, 18), P(-4, 24), 8), 6 * s, 0.1, 0.6)
+        W.append(pathd(circle_poly(*P(0, -14), 30 * s, 18, .1, rnd)))
+        for _ in range(7):
+            a, r = rnd.uniform(0, 6.28), rnd.uniform(28, 44) * s
+            dots.add(cx + math.cos(a) * r, cy + math.sin(a) * r * .8, rnd.uniform(2.2, 3.4))
+    print_(78, 184, -0.3, 1.3)
+    print_(160, 96, -0.3, 1.3)
+    return trace_doc("足印", [('#8a6f4c', .28, ''.join(W))], ink, gold, dots)
+
+
+def tr_feather():
+    ink, gold = Ink(), Ink()
+    W = []
+    # 羽軸：左下到右上，微彎；描金
+    sh = bz((52, 206), (92, 150), (140, 82), (196, 30), 40)
+    def side(sgn, wmax):
+        outer = []
+        for i, (x, y) in enumerate(sh):
+            t = i / (len(sh) - 1)
+            if t < 0.16:
+                continue
+            dx, dy = sh[min(i + 1, len(sh) - 1)][0] - sh[max(i - 1, 0)][0], sh[min(i + 1, len(sh) - 1)][1] - sh[max(i - 1, 0)][1]
+            L = math.hypot(dx, dy) or 1
+            nx, ny = -dy / L * sgn, dx / L * sgn
+            w = wmax * math.sin(math.pi * min(1, (t - 0.16) / 0.84)) ** 0.7
+            outer.append((x + nx * w - dx / L * w * .35, y + ny * w - dy / L * w * .35))
+        return outer
+    for sgn, wmax in ((1, 50), (-1, 38)):
+        o = side(sgn, wmax)
+        base = [p for i, p in enumerate(sh) if i / (len(sh) - 1) >= 0.16]
+        W.append(pathd(base + o[::-1]))
+        # 羽枝：從羽軸斜出去的細刀（雕版的密排線）
+        for j in range(0, len(o), 1):
+            x0, y0 = base[j]
+            x1, y1 = o[j]
+            if (j % 7) == 3:   # 羽枝裂開的缺口
+                continue
+            tstroke(ink, [(x0, y0), ((x0 + x1) / 2 + sgn * 1.5, (y0 + y1) / 2 + 1.5), (x1, y1)], 3.0 if sgn > 0 else 2.6, 0.05, 0.6)
+        tstroke(ink, o, 5.5, 0.15, 0.3)
+    # 下端的絨
+    for k in range(6):
+        a = -2.2 + k * 0.32
+        tstroke(ink, bz(sh[6], (sh[6][0] + 14 * math.cos(a), sh[6][1] + 14 * math.sin(a)), (sh[6][0] + 22 * math.cos(a + .3), sh[6][1] + 22 * math.sin(a + .3)), (sh[6][0] + 28 * math.cos(a + .5), sh[6][1] + 28 * math.sin(a + .5)), 8), 2.4, 0.1, 0.7)
+    tstroke(ink, sh, 9.5, 0.04, 0.6)
+    gold.ribbon(sh[2:-4], taper(len(sh[2:-4]) - 1, 4.2, .1, .5))
+    return trace_doc("羽", [('#8c7354', .6, W[0]), ('#a88c64', .5, W[1])], ink, gold)
+
+
+def tr_hair():
+    ink, gold = Ink(), Ink()
+    rnd = random.Random(11)
+    root = (70, 196)
+    for k in range(9):
+        a = -1.25 + k * 0.11 + rnd.uniform(-.03, .03)
+        L = rnd.uniform(150, 190)
+        p3 = (root[0] + math.cos(a) * L, root[1] + math.sin(a) * L)
+        c1 = (root[0] + math.cos(a + .35) * L * .35, root[1] + math.sin(a + .35) * L * .35)
+        c2 = (p3[0] - 40 + k * 3, p3[1] + 30)
+        pts = bz(root, c1, c2, p3, 30)
+        if k == 4:
+            gold.ribbon(pts, taper(30, 7.0, .05, .5))
+        else:
+            tstroke(ink, pts, 4.6 + (1.8 if k in (1, 6) else 0), 0.05, 0.55)
+    # 根部束起：一圈細線＋墨點
+    tstroke(ink, bz((54, 192), (62, 206), (80, 204), (88, 188), 10), 5.5, .2, .2)
+    # 一根捲曲的落單細毛
+    pts = [(150 + 26 * math.cos(t / 6) * (1 - t / 40), 186 + 20 * math.sin(t / 6) * (1 - t / 40) - t * .6) for t in range(0, 34)]
+    tstroke(ink, pts, 4.4, .1, .6)
+    return trace_doc("毛絲", [('#a8977a', .45, pathd(bz(root, (120, 150), (190, 60), (205, 30), 10) + bz((205, 30), (160, 50), (100, 110), root, 10)))], ink, gold)
+
+
+def tr_scale():
+    ink, gold = Ink(), Ink()
+    W = []
+    def scale(cx, cy, r, rot_, col, op, rings=4):
+        pts = []
+        for i in range(41):
+            t = i / 40 * math.pi * 2
+            # 上圓下尖（盾形）
+            x = math.sin(t) * r * (1 - 0.18 * (1 + math.cos(t)) / 2)
+            y = -math.cos(t) * r * (1.12 if math.cos(t) < 0 else 0.9)
+            c, s = math.cos(rot_), math.sin(rot_)
+            pts.append((cx + x * c - y * s, cy + x * s + y * c))
+        W.append((col, op, pathd(pts)))
+        tstroke(ink, pts, 6.5, 0.02, 0.02)
+        for k in range(1, rings):
+            f = 1 - k / rings
+            ring = [(cx + (x - cx) * f, cy + (y - cy) * f + (1 - f) * r * .45) for x, y in pts[4:37]]
+            tstroke(ink, ring, 2.6, .12, .12)
+        # 右下的陰影排線
+        sh = [(cx + (x - cx) * .9, cy + (y - cy) * .9) for x, y in pts]
+        hatch(ink, [sh], 0.9, 5.6, lambda x, y: 2.5 if (x - cx) + (y - cy) * .4 > r * .25 else 0, step=7)
+        # 亮邊描金
+        gold.ribbon(pts[29:39], taper(9, 4.2, .25, .25))
+    scale(96, 140, 60, -0.35, '#6f7f8c', .5)
+    scale(150, 96, 52, 0.3, '#8b9aa6', .45, 3)
+    return trace_doc("鱗殼", W, ink, gold)
+
+
+def tr_scratch():
+    ink, gold = Ink(), Ink()
+    rnd = random.Random(5)
+    W = [pathd([(30, 150), (70, 70), (200, 46), (214, 128), (176, 206), (60, 214)])]
+    # 石面：淡淡的橫排線
+    hatch(ink, [[(30, 150), (70, 70), (200, 46), (214, 128), (176, 206), (60, 214)]], 0.12, 11, lambda x, y: 1.2 + 0.9 * (y > 150), step=14)
+    for k in range(4):
+        x0, y0 = 70 + k * 28, 64 + k * 6
+        pts = bz((x0, y0), (x0 + 12, y0 + 40), (x0 + 22, y0 + 90), (x0 + 30 + k * 2, y0 + 126), 24)
+        tstroke(ink, pts, 8.5, .25, .5)
+        gold.ribbon([(x - 5, y + 1) for x, y in pts[3:18]], taper(14, 2.2, .3, .3))
+        for _ in range(3):   # 刮起的碎屑
+            t = rnd.uniform(.6, 1)
+            x, y = pts[int(t * 24)]
+            ink.lens(x + 4, y, x + 10, y + 3, 1.6)
+    return trace_doc("刻痕", [('#a99a82', .4, W[0])], ink, gold)
+
+
+def tr_trail():
+    ink, gold = Ink(), Ink()
+    dots = Dots()
+    rnd = random.Random(8)
+    mid = [(30 + t * 1.55, 196 - t * 1.0 + 22 * math.sin(t / 18)) for t in range(0, 105)]
+    def off(d):
+        out = []
+        for i in range(len(mid)):
+            a, b = mid[max(i - 1, 0)], mid[min(i + 1, len(mid) - 1)]
+            dx, dy = b[0] - a[0], b[1] - a[1]
+            L = math.hypot(dx, dy) or 1
+            out.append((mid[i][0] - dy / L * d, mid[i][1] + dx / L * d))
+        return out
+    A, B = off(15), off(-15)
+    W = [pathd(A + B[::-1])]
+    tstroke(ink, A, 6.0, .3, .05)
+    tstroke(ink, B, 6.0, .3, .05)
+    tstroke(ink, mid, 2.6, .3, .05)
+    for i in range(4, len(mid) - 2, 5):
+        x, y = mid[i]
+        dots.add(x + rnd.uniform(-9, 9), y + rnd.uniform(-9, 9), rnd.uniform(2.2, 3))
+    # 盡頭的小圓球（描金）
+    ex, ey = mid[-1][0] + 18, mid[-1][1] - 8
+    ball = circle_poly(ex, ey, 17, 28)
+    under = Ink()
+    under.poly(ball)
+    tstroke(ink, ball + ball[:2], 4.2, .02, .02)
+    hatch(ink, [ball], -0.6, 4.2, lambda x, y: 2.4 if (x - ex) + (y - ey) > 3 else 0, step=4)
+    return trace_doc("拖痕", [('#8f7656', .4, W[0])], ink, gold, dots, under=under)
+
+
+def tr_water():
+    ink, gold = Ink(), Ink()
+    W = []
+    cx, cy = 120, 160
+    for k, (rx, ry) in enumerate(((26, 9), (52, 18), (80, 28), (106, 38))):
+        ring = [(cx + rx * math.cos(t * math.pi / 30), cy + ry * math.sin(t * math.pi / 30)) for t in range(61)]
+        if k == 3:
+            W.append(('#6e8aa0', .3, pathd(ring)))
+        # 前半圈粗、後半圈細（光從左上）
+        ws = [max(.2, (4.6 - k * .7) * (0.45 + 0.55 * max(0, math.sin(t * math.pi / 30 + .5)))) for t in range(61)]
+        ink.ribbon(ring, ws)
+    W.append(('#8fb0c4', .35, pathd([(cx + 52 * math.cos(t * math.pi / 20), cy + 18 * math.sin(t * math.pi / 20)) for t in range(40)])))
+    # 落下的水珠
+    drop = [(120, 42)] + bz((120, 42), (104, 70), (100, 90), (120, 96), 10)[1:] + bz((120, 96), (140, 90), (136, 70), (120, 42), 10)[1:]
+    W.append(('#7d9cb4', .55, pathd(drop)))
+    tstroke(ink, drop, 5.0, .02, .02)
+    gold.ribbon(bz((112, 66), (109, 74), (109, 82), (113, 88), 6), taper(6, 3.6, .3, .3))
+    hatch(ink, [drop], 0.5, 4.0, lambda x, y: 2.4 if x > 122 else 0, step=4)
+    return trace_doc("水", W, ink, gold)
+
+
+def tr_light():
+    ink, gold = Ink(), Ink()
+    dots = Dots()
+    cx, cy = 120, 120
+    for k in range(16):
+        a = k * math.pi / 8 + 0.1
+        L = 92 if k % 2 == 0 else 58
+        p0 = (cx + math.cos(a) * 30, cy + math.sin(a) * 30)
+        p1 = (cx + math.cos(a) * L, cy + math.sin(a) * L)
+        gold.ribbon([p0, ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2), p1], [0.3, 6.5 if k % 2 == 0 else 4.2, 0.3])
+        ink.ribbon([(p0[0] + math.cos(a + 1.57) * 4, p0[1] + math.sin(a + 1.57) * 4), (p1[0] * .55 + p0[0] * .45 + math.cos(a + 1.57) * 4, p1[1] * .55 + p0[1] * .45 + math.sin(a + 1.57) * 4), (p1[0] * .8 + p0[0] * .2 + math.cos(a + 1.57) * 2, p1[1] * .8 + p0[1] * .2 + math.sin(a + 1.57) * 2)], [0.2, 1.4, 0.2])
+    core = circle_poly(cx, cy, 24, 36)
+    under = Ink()
+    under.poly(core)
+    hatch(ink, [core], -0.7, 4.4, lambda x, y: 2.4 if (x - cx) + (y - cy) > 6 else 0, step=4)
+    tstroke(ink, core + core[:2], 3.6, .02, .02)
+    for k in range(36):   # 點刻的光暈圈
+        a = k * math.pi / 18
+        dots.add(cx + math.cos(a) * 104, cy + math.sin(a) * 104, 3.0)
+    return trace_doc("光影", [('#f3dc9a', .55, pathd(circle_poly(cx, cy, 70, 40)))], ink, gold, dots, under=under)
+
+
+def tr_drop():
+    ink, gold = Ink(), Ink()
+    W = []
+    # 一大滴凝固的樹脂（琥珀色），下面一攤
+    drop = [(116, 34)] + bz((116, 34), (84, 92), (70, 132), (96, 160), 16)[1:] + bz((96, 160), (122, 182), (162, 160), (150, 120), 16)[1:] + bz((150, 120), (142, 92), (128, 66), (116, 34), 12)[1:]
+    pool = [(46 + 150 * (0.5 + 0.5 * math.cos(t)) , 196 + 16 * math.sin(t)) for t in [i * math.pi / 30 for i in range(61)]]
+    W.append(('#c88a2e', .55, pathd(pool)))
+    W.append(('#d9952c', .8, pathd(drop)))
+    tstroke(ink, pool, 4.6, .02, .02)
+    tstroke(ink, drop, 6.0, .02, .02)
+    hatch(ink, [drop], 0.6, 4.6, lambda x, y: 2.6 if x > 124 + (y - 120) * .3 else 0, step=4)
+    gold.ribbon(bz((102, 84), (92, 104), (90, 124), (98, 140), 10), taper(10, 6, .25, .3))
+    gold.poly(circle_poly(132, 132, 5.5, 12))
+    # 裡頭封著的小腳印
+    for dx, dy, a in ((-8, 0, -.5), (0, -4, 0), (8, 0, .5)):
+        ink.lens(124, 150, 124 + dx + math.sin(a) * 10, 150 - 12 + dy, 1.9)
+    return trace_doc("凝滴", W, ink, gold)
+
+
+def tr_powder():
+    ink, gold = Ink(), Ink()
+    dots = Dots()
+    rnd = random.Random(21)
+    W = [pathd([(40, 186), (70, 150), (110, 128), (150, 136), (190, 160), (212, 188), (120, 200)])]
+    # 一小撮：點刻堆（下密上疏），散出去的細點，幾顆描金亮粒
+    for _ in range(300):
+        x = rnd.gauss(124, 38)
+        top = 186 - 56 * math.exp(-((x - 120) / 46) ** 2)
+        y = rnd.uniform(top, 192)
+        if 36 < x < 214:
+            dots.add(x, y, rnd.uniform(2.4, 4.2) * (0.7 + 0.5 * (y - top) / (192 - top + 1)))
+    for _ in range(46):
+        a, r = rnd.uniform(3.4, 6.0), rnd.uniform(70, 110)
+        dots.add(124 + math.cos(a) * r, 176 + math.sin(a) * r * .9, rnd.uniform(1.8, 3.0))
+    sp = []
+    for x, y in ((92, 152), (140, 140), (170, 168), (118, 70), (60, 120), (186, 96)):
+        sp.append(star_d(x, y, rnd.uniform(9, 13), .26))
+    tstroke(ink, bz((40, 192), (90, 200), (160, 200), (214, 192), 20), 3.6, .2, .2)
+    top = f'<path d="{"".join(sp)}" fill="url(#bltrpowderg)" stroke="{INK}" stroke-width="1.4" stroke-opacity=".7"/>'
+    return trace_doc("粉屑", [('#c9a35a', .35, W[0])], ink, gold, dots, top)
+
+
+def tr_plant():
+    ink, gold = Ink(), Ink()
+    W = []
+    # 一朵小蕈（帽、菌褶、柄）＋旁邊一片落葉
+    cap = bz((54, 120), (60, 58), (166, 52), (176, 118), 24) + bz((176, 118), (150, 126), (82, 128), (54, 120), 16)[1:]
+    stem = [(100, 124), (96, 196), (138, 198), (132, 124)]
+    leaf = bz((150, 206), (170, 170), (208, 160), (224, 168), 14) + bz((224, 168), (212, 196), (180, 214), (150, 206), 14)[1:]
+    W.append(('#b0542f', .7, pathd(cap)))
+    W.append(('#e7d9b6', .8, pathd(stem)))
+    W.append(('#7d8f4c', .55, pathd(leaf)))
+    tstroke(ink, cap, 6.0, .02, .02)
+    tstroke(ink, [(100, 126), (97, 160), (96, 196)], 5.0, .05, .2)
+    tstroke(ink, [(132, 126), (135, 160), (138, 196)], 5.0, .05, .2)
+    tstroke(ink, bz((80, 198), (100, 204), (140, 206), (160, 198), 10), 4.5, .2, .2)
+    hatch(ink, [cap], 0.5, 4.6, lambda x, y: 2.6 if x > 128 else 0, step=4)
+    for k in range(9):   # 菌褶
+        x = 64 + k * 13
+        ink.lens(x, 121, x + (x - 115) * .08, 127, 1.3)
+    for cx, cy, r in ((90, 82, 8), (126, 72, 7), (152, 92, 6.5)):   # 白疣
+        W.append(('#f4ecd8', 1, pathd(circle_poly(cx, cy, r, 12))))
+        tstroke(ink, circle_poly(cx, cy, r, 12) + circle_poly(cx, cy, r, 12)[:2], 2.4, .02, .02)
+    tstroke(ink, leaf, 3.6, .02, .02)
+    tstroke(ink, bz((152, 205), (176, 188), (200, 176), (222, 169), 10), 2.6, .1, .3)
+    return trace_doc("草菌", W, ink, gold)
+
+
+def tr_sound():
+    ink, gold = Ink(), Ink()
+    W = []
+    # 一只小鐘＋左右各三道聲紋
+    bell = (bz((120, 58), (96, 60), (92, 92), (88, 126), 12) + bz((88, 126), (84, 146), (72, 150), (70, 158), 6)[1:]
+            + [(170, 158)] + bz((170, 158), (168, 150), (156, 146), (152, 126), 6)[1:] + bz((152, 126), (148, 92), (144, 60), (120, 58), 12)[1:])
+    under = Ink()
+    under.poly(bell)
+    tstroke(ink, bell, 6.0, .02, .02)
+    hatch(ink, [bell], 1.2, 4.4, lambda x, y: 2.5 if x > 132 else 0, step=4)
+    tstroke(ink, bz((76, 152), (100, 146), (140, 146), (164, 152), 10), 3.0, .1, .1)
+    clap = circle_poly(120, 168, 9, 16)
+    under.poly(clap)
+    tstroke(ink, clap + clap[:2], 3.6, .02, .02)
+    tstroke(ink, bz((112, 56), (112, 40), (128, 40), (128, 56), 10), 5.0, .1, .1)
+    for side_ in (-1, 1):
+        for k in range(3):
+            r = 74 + k * 20
+            pts = [(120 + side_ * r * math.cos(a), 110 + r * math.sin(a)) for a in [(-0.55 + 1.1 * i / 16) for i in range(17)]]
+            tstroke(ink, pts, 5.0 - k * 1.0, .3, .3)
+    gold.ribbon(bz((104, 70), (100, 90), (98, 112), (94, 136), 10), taper(10, 5, .25, .3))
+    return trace_doc("聲物", W, ink, gold, under=under)
+
+
+TRACE_DRAW = {"足印": tr_foot, "羽": tr_feather, "毛絲": tr_hair, "鱗殼": tr_scale, "刻痕": tr_scratch, "拖痕": tr_trail,
+              "水": tr_water, "光影": tr_light, "凝滴": tr_drop, "粉屑": tr_powder, "草菌": tr_plant, "聲物": tr_sound}
+
+
+# ======================================================================
+#  產出：python3 scripts/bailing/scene/kupfer_hab.py [edge terrace fog sky trace]（不給就全部）
+#  scene/manifest.json 只「加」新鍵（habitats、tints、fog、skyNight、order、bytes 補新檔），舊鍵一字不改；
+#  build.py kupfer 重跑會整檔重寫 manifest，之後要再跑這支把新鍵補回來。
+# ======================================================================
+
+def _write(path, text):
+    import gzip
+    import os
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(text)
+    b = text.encode('utf-8')
+    return len(b), len(gzip.compress(b, 9))
+
+
+def main(argv):
+    import json
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    root = os.path.abspath(os.path.join(here, '..', '..', '..'))
+    art = os.path.join(root, 'assets', 'bailing', 'art', 'kupfer')
+    want = set(argv) or {'edge', 'terrace', 'fog', 'sky', 'trace'}
+    out = {}
+    if 'edge' in want:
+        out['edge.svg'] = _write(os.path.join(art, 'scene', 'edge.svg'), edge_bg())
+    if 'terrace' in want:
+        out['terrace.svg'] = _write(os.path.join(art, 'scene', 'terrace.svg'), terrace_bg())
+    if 'fog' in want:
+        out['fog.svg'] = _write(os.path.join(art, 'scene', 'fog.svg'), fog())
+    if 'sky' in want:
+        out['sky-night.svg'] = _write(os.path.join(art, 'scene', 'sky-night.svg'), sky_night())
+    for k, (raw, gz) in out.items():
+        print(f'scene/{k}\t{raw}\t{gz}')
+    # scene/manifest.json：只加新鍵
+    mp = os.path.join(art, 'scene', 'manifest.json')
+    man = json.load(open(mp, encoding='utf-8'))
+    NEW = ('habitats', 'tints', 'fog', 'skyNight', 'order')
+    old = {k: json.dumps(v, ensure_ascii=False) for k, v in man.items() if k != 'bytes' and k not in NEW}
+    old_bytes = {k: v for k, v in man.get('bytes', {}).items() if k in ('scene/bg.svg', 'scene/moss.svg', 'scene/rain.svg', 'scene/drip.svg')}
+    man['habitats'] = {
+        "eaves": {"bg": "bg.svg", "stage": man['stage'], "moss": True, "drip": True},
+        "edge": {"bg": "edge.svg", "stage": stage_at(E.FEET, E.CENTER)},
+        "terrace": {"bg": "terrace.svg", "stage": stage_at(T.FEET, T.CENTER)},
+    }
+    man['tints'] = TINTS
+    man['fog'] = {"file": "fog.svg", "x": 0, "y": 0, "w": 1200, "h": 1200, "opacity": 0.85}
+    man['skyNight'] = {"file": "sky-night.svg", "x": 0, "y": 0, "w": 1200, "h": 1200, "habitats": ["terrace"],
+                       "moon": dict(SKY_MOON)}
+    man['order'] = ["bg", "stage", "tint", "skyNight", "fog", "rain", "drip"]   # 夜空（含月亮）蓋在疊色上面：星月不被壓暗
+    by = man.setdefault('bytes', {})
+    for f in ('edge.svg', 'terrace.svg', 'fog.svg', 'sky-night.svg'):
+        p = os.path.join(art, 'scene', f)
+        if os.path.exists(p):
+            by['scene/' + f] = os.path.getsize(p)
+    for k, v in old.items():
+        assert json.dumps(man[k], ensure_ascii=False) == v, k
+    for k, v in old_bytes.items():
+        assert by[k] == v, k
+    with open(mp, 'w', encoding='utf-8') as f:
+        f.write(json.dumps(man, ensure_ascii=False, indent=1) + '\n')
+    # 蹤跡
+    if 'trace' in want:
+        sp = json.load(open(os.path.join(root, 'assets', 'bailing', 'species.json'), encoding='utf-8'))
+        sp = sp['species'] if isinstance(sp, dict) else sp
+        kinds_needed = sorted({s['trace']['kind'] for s in sp if s.get('trace') and s['trace'].get('kind')})
+        kinds = {}
+        for cls, (fn, ks) in TRACE_CLASSES.items():
+            for k in ks.split():
+                assert k not in kinds, f'{k} 重複'
+                kinds[k] = cls
+        miss = [k for k in kinds_needed if k not in kinds]
+        extra = [k for k in kinds if k not in kinds_needed]
+        tot = 0
+        for cls, (fn, _) in TRACE_CLASSES.items():
+            raw, gz = _write(os.path.join(art, 'trace', fn), TRACE_DRAW[cls]())
+            tot += raw
+            print(f'trace/{fn}\t{raw}\t{gz}\t{cls}')
+        tm = {"classes": {c: fn for c, (fn, _) in TRACE_CLASSES.items()}, "kinds": {k: kinds[k] for k in kinds_needed if k in kinds}}
+        raw, gz = _write(os.path.join(art, 'trace', 'manifest.json'), json.dumps(tm, ensure_ascii=False, indent=1) + '\n')
+        tot += raw
+        print(f'trace/ 合計 {tot}（含 manifest {raw}）；kind {len(kinds_needed)} 種，漏 {len(miss)} {miss}，種類表沒有的 {extra}')
+        assert not miss
+        assert tot <= 80 * 1024, tot
+
+
+if __name__ == '__main__':
+    import sys
+    main(sys.argv[1:])

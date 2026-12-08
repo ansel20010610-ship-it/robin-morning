@@ -20,7 +20,7 @@
 //   Stir＝{ uid: "日期|key"（meet 用它）, key, kind: base|weather|legend, status: wait|caught|fled,
 //           id, tier: common|uncommon|rare|legendary, legend: bool, shiny: null|"moon"|"gold"|"blue"（art.js 的異色鍵）,
 //           size: null|"giant"|"palm", form: 形態 key|null, habitat: eaves|edge|terrace|null, temper: 一句脾氣,
-//           music, fork: 曲子招來／音叉一線, forced: 被 __blForce 改過, isNew: 還沒收過這一種, seen: 遇過這一種,
+//           music, fork: 曲子招來／音叉一線, forced: 被 __blForce 改過, isNew: 還沒收過這一種, seen: 遇過或收過這一種,
 //           trace: { kind, text, known }（蹤跡先行，規則見下）}
 // G.clock()                    此刻 { cal, date, t, slot, until }（不抓網路；天氣沒載過就用天文算的日出日落）。
 //
@@ -487,7 +487,7 @@ function stirView(x) {
     uid: `${x.date}|${x.key}`, key: x.key, kind: x.kind, status: x.status,
     id: x.id, tier: x.tier, legend: x.legend, shiny: x.shiny, size: x.size, form: x.form, habitat: x.habitat, temper: x.temper,
     music: x.music, fork: x.fork, forced: x.forced,
-    isNew: S.state.got[x.id] === undefined, seen: S.state.seen[x.id] !== undefined, trace: traceOf(x.id),
+    isNew: S.state.got[x.id] === undefined, seen: S.state.seen[x.id] !== undefined || S.state.got[x.id] !== undefined, trace: traceOf(x.id),
   };
 }
 
@@ -749,7 +749,7 @@ export function dex(id) {
   const st = S.state, sd = SPD[id];
   const count = st.count[id] || 0;
   const got = st.got[id] !== undefined;
-  const seen = st.seen[id] !== undefined;
+  const seen = st.seen[id] !== undefined || got; // 進化、孵出、琥珀來的種沒有 seen 紀錄，收到就算認得
   const weathers = [...(st.seen[id] || [])];
   const full = researchSet().has(id);
   const L = o.line ? W.lines[o.line] : null;
