@@ -4,8 +4,8 @@
 // 紅花緞嵌板（白灰泥、金邊框著）上掛一座櫻桃木信插，弓形頂、鍍金細邊、頂上一顆鍍金小頂飾；前面低低的插袋，上面一排鍍金小欄杆。
 // - 收進來的每一篇是一張剪報，插在信插上：剪報的上緣塞在一條鍍金橫桿後面（房間那座的橫桿），一張一條，最後收的在最上面。
 //   剪報上印欄名、日期（讀過的旁邊一個紅鉛筆勾）、標題、dek、更正、縮圖（照舊頁的欄位與字）；點一張開文章。
-// - 插袋固定在畫面下緣（播放列那條線上面），剪報往上捲時從插袋裡抽上來、往下捲時沉進插袋；插袋正面的銅牌刻「收進來的・N 篇」。
-//   張數少時剪報站在插袋上，弓形頂在畫面上方；張數多時整座信插上下捲（捲動的那塊自己設 touch-action: pan-y，上下滑歸捲動，
+// - 信插最下面是插袋，正面的銅牌刻「收進來的・N 篇」。張數少時整座信插（弓形頂、剪報、插袋）掛在嵌板中間；張數多時插袋黏在畫面下緣
+//   （sticky，播放列那條線上面），剪報往上捲時從插袋後面抽上來、往下捲時沉進去，捲到底插袋回到最後一張下面。整座信插上下捲（捲動的那塊自己設 touch-action: pan-y，上下滑歸捲動，
 //   不是往上滑返回；捲不動時——0、1 篇——照 subview 往上滑返回）。
 // - 0 篇：插袋上插一張空白小卡，寫舊頁那一句與「或者先隨手翻一篇 →」。
 // - 點一篇進文章、再退回：回到剛剛捲到的地方（route() 的 places 記的是 window 的捲動，這頁是內捲，所以自己記；只在文章之間走時留著，
@@ -19,12 +19,14 @@
 // 樣式由這支注入一次（同 shelf.js、records.js），不另開 css 檔。
 // 介面：vorzimmerLetters(main, { rows, site }) → cleanup。rows 照 app.js savedRows() 的順序（最後收的在前），每筆
 //   { href, col, date, read, title, dek, corr, thumb }（date 是排好的字，corr 是更正那一句或 ""，thumb 是縮圖網址或 ""）。
-// 數字（第一屏 6 張、捲近 900 px、插袋 60 px、剪報寬 84～93%、歪 ±0.8°）都是編輯部自訂。
+// 數字（第一屏 6 張、捲近 900 px：LETTERS；插袋 60 px、剪報寬 84～93%、歪 ±0.8°）都是編輯部自訂。
 import { esc } from "../util.js";
 import { mountSub } from "./subview.js";
 
 const L = "pl-vorzimmer-lt";
-const FIRST = 6, NEAR = 900;
+// 編輯部自訂的數字（verify_room 第 9 項把 assets/palace/vorzimmer.*.js 當索引檔讀：這一塊照 JSON 寫，讀得懂；沒有裁圖、沒有 box）
+export const LETTERS = {"first": 6, "near": 900};
+const FIRST = LETTERS.first, NEAR = LETTERS.near;
 const BACK_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="rgba(30,8,4,.6)" stroke-width="3.6"/><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.6"/></svg>`;
 const GOLD = "linear-gradient(180deg, #fff0b6 0%, #e3bb62 26%, #a5742a 55%, #e7c46c 80%, #8a5a1c 100%)";
 const GOLD_H = "linear-gradient(90deg, #8a5a1c, #e7c46c 18%, #fff0b6 34%, #c99a3c 52%, #f3d78e 72%, #a5742a 90%, #7a5418)";
@@ -55,8 +57,8 @@ html:has(.${L}), html:has(.${L}) body { background: #3a0a12; }
 .${L}-size::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: var(--sv-dark, 0); background: rgba(14, 3, 4, .62); }
 /* 嵌板的金邊與外面的白灰泥（兩側，固定）*/
 .${L}-frame { position: absolute; top: 0; bottom: 0; z-index: 3; width: 9px; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, .05), rgba(0, 0, 0, 0) 60%), url(assets/shelf/white_stucco.jpg) 0 0 / 200px auto, #dcd8d2; }
-.${L}-frame.l { left: 0; box-shadow: 1px 0 0 #b98a33, 2px 0 0 #f3d98a, 3px 0 0 #8a6220, 5px 0 4px rgba(20, 0, 4, .45); }
-.${L}-frame.r { right: 0; box-shadow: -1px 0 0 #b98a33, -2px 0 0 #f3d98a, -3px 0 0 #8a6220, -5px 0 4px rgba(20, 0, 4, .45); }
+.${L}-fl { left: 0; box-shadow: 1px 0 0 #b98a33, 2px 0 0 #f3d98a, 3px 0 0 #8a6220, 5px 0 4px rgba(20, 0, 4, .45); }
+.${L}-fr { right: 0; box-shadow: -1px 0 0 #b98a33, -2px 0 0 #f3d98a, -3px 0 0 #8a6220, -5px 0 4px rgba(20, 0, 4, .45); }
 .${L}-frame::after { content: ""; position: absolute; inset: 0; opacity: var(--sv-dark, 0); background: rgba(10, 4, 2, .7); }
 
 /* ——— 信插：弓形頂＋背板（櫻桃木、鍍金細邊）——— */
@@ -145,7 +147,8 @@ export function vorzimmerLetters(main, { rows = [], site = "" } = {}) {
   const clip = (r, i) => {
     const p = pose(r.href), src = r.thumb ? esc(r.thumb) : "";
     const th = src ? `<span class="${L}-th"><img ${i < FIRST ? `src="${src}"` : `data-src="${src}"`} alt="" decoding="async" referrerpolicy="no-referrer"></span>` : "";
-    return `<li class="${L}-li"><a class="${L}-clip${r.read ? ` ${L}-read` : ""}" href="${esc(r.href)}" style="--w:${p.w};--dx:${p.dx};--r:${p.r}">`
+    const cls = `${L}-clip${r.read ? ` ${L}-read` : ""}`;
+    return `<li class="${L}-li"><a class="${cls}" href="${esc(r.href)}" style="--w:${p.w};--dx:${p.dx};--r:${p.r}">`
       + `<span class="${L}-m"><span class="${L}-k">${esc(r.col)}</span><span class="${L}-d">${esc(r.date)}</span>${r.read ? TICK : ""}</span>`
       + `<span class="${L}-row"><span class="${L}-t"><b class="${L}-h">${esc(r.title)}</b>${r.dek ? `<span class="${L}-dek">${esc(r.dek)}</span>` : ""}${r.corr ? `<span class="${L}-corr"><b>更正</b>${esc(r.corr)}</span>` : ""}</span>${th}</span></a><i class="${L}-rod" aria-hidden="true"></i></li>`;
   };
@@ -154,7 +157,7 @@ export function vorzimmerLetters(main, { rows = [], site = "" } = {}) {
     <div class="${L}-scroll"><div class="${L}-size"><div class="${L}-board"><div class="${L}-crown">${FINIAL}<i></i></div>
       <div class="${L}-back-board"><ol class="${L}-list">${N ? rows.map(clip).join("") : empty}</ol></div>
       <div class="${L}-pocket" aria-hidden="true"><i class="${L}-gal"></i><i class="${L}-front"></i><span class="${L}-plate"><i>Gesammelt</i><b>收進來的${N ? `・${N} 篇` : ""}</b></span></div></div></div></div>
-    <i class="${L}-frame l" aria-hidden="true"></i><i class="${L}-frame r" aria-hidden="true"></i>
+    <i class="${L}-frame ${L}-fl" aria-hidden="true"></i><i class="${L}-frame ${L}-fr" aria-hidden="true"></i>
     <i class="${L}-vig" aria-hidden="true"></i>
     <a class="sc-back ${L}-back" data-sv-back href="#/saved" aria-label="返回">${BACK_ICON}</a></div>`;
   const root = main.querySelector(`.${L}`), sc = root.querySelector(`.${L}-scroll`);
