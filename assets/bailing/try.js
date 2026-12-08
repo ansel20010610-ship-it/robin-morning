@@ -4,6 +4,8 @@
 // 圖：畫師的分層在 art/<畫法>/{molch2,scene,page}/，還沒交的用 art/_stub/ 的灰色替身（READY 那張表決定）。
 // 動畫只動 transform 與 opacity；prefers-reduced-motion 時直接切換。離開這頁（app.js 的 cleanup）時拆掉所有監聽、
 // 計時器、動畫，關掉 AudioContext。
+// 生靈（molch2）的圖一律經 art.js 讀（三、10 起；新舊兩種 manifest 都對）；場景、紙、molch3 剪影照這裡原本的讀法。
+import { artInfo, artEl, artSrcs, layerUrl, decodeUrls, decodeEl, SHINY as SHINY_COLOR } from "./art.js";
 
 // 抄自 sp4 1afd2e5 assets/bailing/species.json：molch2、families.pluvia、rarity uncommon＝少見（v0 第 4 節）。
 // 種類表定稿、整套做的時候改讀那份檔，這裡不再抄。
@@ -31,7 +33,7 @@ const READY = {
 const STYLES = ["kupfer", "oel"]; // 甲、乙
 const KEY = "rm.bailing.try.style";
 export const VIEWS = [["sketch", "速寫"], ["engraving", "銅版"], ["plate", "典藏"], ["shiny", "異色"]];
-export const SHINY = [["shiny-moon", "#EEF0F4"], ["shiny-gold", "#D9A93C"], ["shiny-blue", "#2F5597"]]; // 月光白→金箔→青花
+export const SHINY = Object.entries(SHINY_COLOR).map(([k, c]) => [`shiny-${k}`, c]); // 月光白→金箔→青花（色票只寫在 art.js；這個舊形狀留給還在 import 的人）
 
 // 版面（舞台座標：寬 402、從頁頂安全區往下算；社長的 iPhone 是 402×874、上 62／下 34）。
 // 可點的東西都在舞台 y 638 以上（＝畫面 CSS y 700，留給播放列與 home 條），避開左下 x 4～48。
@@ -496,7 +498,7 @@ export function mountTry() {
   </div>
   <div class="bl-radar" style="left:${RADAR.x}px;top:${RADAR.y}px;width:${RADAR.w}px;height:${RADAR.h}px" aria-hidden="true">
     ${radarSvg()}
-    ${RADAR.cells.map((x, i) => `<div class="bl-cell${i === 1 ? " bl-cell-mid" : ""}" style="left:${x}px;top:${RADAR.cy}px;width:${RADAR.cs}px;height:${RADAR.cs}px"><div class="bl-cell-in"><img class="bl-cell-paper" alt="" data-art="page:paper.svg">${i === 1 ? `<img class="bl-cell-plate" alt="" data-art="molch2:plate.svg"><img class="bl-cell-glow" alt="" data-art="molch2:silhouette.svg"><img class="bl-cell-sil" alt="" data-art="molch2:silhouette.svg">` : ""}</div>${cellGlass}</div>`).join("")}
+    ${RADAR.cells.map((x, i) => `<div class="bl-cell${i === 1 ? " bl-cell-mid" : ""}" style="left:${x}px;top:${RADAR.cy}px;width:${RADAR.cs}px;height:${RADAR.cs}px"><div class="bl-cell-in"><img class="bl-cell-paper" alt="" data-art="page:paper.svg">${i === 1 ? `<i class="bl-cell-plate"></i><img class="bl-cell-glow" alt="" data-art="molch2:silhouette.svg"><img class="bl-cell-sil" alt="" data-art="molch2:silhouette.svg">` : ""}</div>${cellGlass}</div>`).join("")}
   </div>
   <div class="bl-tray">
     <div class="bl-tray-bed" style="left:31px;top:${SLOT_C.y - 30}px">${traySvg()}</div>
@@ -585,24 +587,28 @@ export function mountTry() {
     const real = !dir.startsWith("_stub") && has(m, file, part);
     return new URL(`./art/${real ? dir : `_stub/${part}`}/${file}`, import.meta.url).href;
   };
-  let M = { molch2: {}, scene: {}, page: {}, molch3: {} };
+  let M = { molch2: {}, scene: {}, page: {}, molch3: {} }, A = null; // A＝molch2 這種畫法的圖資訊（art.js artInfo）
   async function loadStyle(s) {
-    const [molch2, sc, pg] = await Promise.all([manifest(s, "molch2"), manifest(s, "scene"), manifest(s, "page")]);
-    return { molch2, scene: sc, page: pg, molch3: {} }; // 下一階剪影照頁面 next 框擺，不讀它的 manifest
+    const [info, sc, pg] = await Promise.all([artInfo("molch2", { style: s }), manifest(s, "scene"), manifest(s, "page")]);
+    return { info, molch2: info.manifest, scene: sc, page: pg, molch3: {} }; // 下一階剪影照頁面 next 框擺，不讀它的 manifest
   }
-  const decode = (src) => new Promise((res) => { const im = new Image(); im.decoding = "async"; im.src = src; (im.decode ? im.decode() : Promise.reject()).then(res, () => { if (im.complete) res(); else { im.onload = im.onerror = () => res(); } }); });
+  // 蠑螈的分層與剪影：網址問 art.js（層名照這頁的骨架；manifest 沒有那層才退回替身）
+  const molchUrl = (info, file) => (file === "silhouette.svg" ? artSrcs(info, { view: "silhouette" })[0] : layerUrl(info, file.replace(/\.svg$/, "")))
+    || new URL(`./art/_stub/molch2/${file}`, import.meta.url).href;
   async function applyStyle(s, first) {
     const mm = await loadStyle(s);
     if (dead) return;
     const srcs = new Map();
-    $$("img[data-art]").forEach((img) => { const [part, file] = img.dataset.art.split(":"); srcs.set(img, urlOf(s, part, file, mm[part])); });
-    const all = [...new Set(srcs.values())];
-    // 一次最多解 4 張（畫師的圖一張幾百 KB；同時要太多，預覽用的小伺服器會斷線）
-    const pool = async () => { while (all.length && !dead) await decode(all.shift()); };
-    await Promise.race([Promise.all([pool(), pool(), pool(), pool()]), new Promise((r) => later(r, first ? 4000 : 2600))]);
+    $$("img[data-art]").forEach((img) => { const [part, file] = img.dataset.art.split(":"); srcs.set(img, part === "molch2" ? molchUrl(mm.info, file) : urlOf(s, part, file, mm[part])); });
+    // 雷達中格翻開後的典藏：art.js 給的新元素（新格式是幾層疊起來的 <div>）
+    const cellPlate = artEl(mm.info, { view: "plate" }); cellPlate.classList.add("bl-cell-plate");
+    // 一次最多解 4 張（art.js 的隊；畫師的圖一張幾百 KB；同時要太多，預覽用的小伺服器會斷線）
+    await Promise.race([Promise.all([decodeUrls([...srcs.values()]), decodeEl(cellPlate)]), new Promise((r) => later(r, first ? 4000 : 2600))]);
     if (dead || s !== style) return;
-    M = mm;
+    M = mm; A = mm.info;
     srcs.forEach((src, img) => { if (img.src !== src) img.src = src; });
+    const oldPlate = mid.querySelector(".bl-cell-plate");
+    if (oldPlate) { cellPlate.style.opacity = oldPlate.style.opacity; oldPlate.replaceWith(cellPlate); }
     layout();
     showView(view, true);
   }
@@ -663,7 +669,7 @@ export function mountTry() {
     const ex = left + eye[0] * a, ey = top + eye[1] * a;
     ripples.forEach((r) => { r.style.left = `${f1(ex)}px`; r.style.top = `${f1(ey)}px`; });
     // 雷達格：照外框把生靈放大到填滿那一格
-    const fitBox = (img, b, vb, w, h, fill) => { const sc = Math.min((w * fill) / (b[2] - b[0]), (h * fill) / (b[3] - b[1])); img.style.cssText = `left:${f1(w / 2 - ((b[0] + b[2]) / 2) * sc)}px;top:${f1(h / 2 - ((b[1] + b[3]) / 2) * sc)}px;width:${f1(vb[0] * sc)}px;height:${f1(vb[1] * sc)}px;${img.style.opacity ? `opacity:${img.style.opacity};` : ""}`; };
+    const fitBox = (img, b, vb, w, h, fill) => { const sc = Math.min((w * fill) / (b[2] - b[0]), (h * fill) / (b[3] - b[1])); img.style.cssText = `position:absolute;left:${f1(w / 2 - ((b[0] + b[2]) / 2) * sc)}px;top:${f1(h / 2 - ((b[1] + b[3]) / 2) * sc)}px;width:${f1(vb[0] * sc)}px;height:${f1(vb[1] * sc)}px;${img.style.opacity ? `opacity:${img.style.opacity};` : ""}`; };
     mid.querySelectorAll(".bl-cell-sil, .bl-cell-glow, .bl-cell-plate").forEach((img) => fitBox(img, bb, cvb, RADAR.cs, RADAR.cs, 0.92));
     // 圖鑑頁：全照畫師 page manifest 的方框（creature／title／text／next）
     const pm = M.page || {}, pvb = pick(pm.viewBox, 2) || [1200, 1800], ps = SHEET.w / pvb[0];
@@ -942,29 +948,36 @@ export function mountTry() {
     return `translate(${f1(dx)}px, ${f1(dy)}px) scale(${f1((RADAR.cs / w) * 1000) / 1000}, ${f1((RADAR.cs / h) * 1000) / 1000})`;
   };
 
-  // 圖鑑頁上的圖：速寫・銅版・典藏・異色（異色點一次換一色）；manifest 寫「做不到」的不出那籤
-  const derivedOk = (key) => { const d = M.molch2?.derived || {}; const v = d[key] ?? d[key.split("-")[0]]; return v !== "做不到" && has(M.molch2, `${key}.svg`, "molch2"); };
-  let pvFront = "a";
+  // 圖鑑頁上的圖：速寫・銅版・典藏・異色（異色點一次換一色）；art.js 說這一種沒有的看法不出那籤。
+  // 每換一次都拿 art.js 的新元素換掉後面那張（同一個 <img> 只改 # 不會重畫），再照舊兩張交叉淡入（只動 opacity）。
+  const viewOk = (k2) => !!A && A.views.includes(k2);
+  let pvFront = "a", pvSeq = 0;
   async function showView(v, instant) {
     const tabs = root.querySelectorAll(".bl-tab");
-    const shinyKeys = SHINY.filter(([k2]) => derivedOk(k2));
-    tabs.forEach((t) => { const k2 = t.dataset.view; t.hidden = k2 === "shiny" ? !shinyKeys.length : !derivedOk(k2); });
-    if (v !== "shiny" && !derivedOk(v)) v = ["engraving", "plate", "sketch"].find(derivedOk) || "plate";
+    const shinyKeys = A ? A.shiny : [];
+    tabs.forEach((t) => { const k2 = t.dataset.view; t.hidden = k2 === "shiny" ? !shinyKeys.length : !viewOk(k2); });
+    if (v === "shiny" ? !shinyKeys.length : !viewOk(v)) v = ["engraving", "plate", "sketch"].find(viewOk) || "plate";
     view = v;
-    let key = v;
-    if (v === "shiny" && shinyKeys.length) { const [k2, color] = shinyKeys[shinyAt % shinyKeys.length]; key = k2; root.querySelector(".bl-swatch").style.background = color; }
+    const want = { view: v, alt: SP.zh };
+    if (v === "shiny") { const k2 = shinyKeys[shinyAt % shinyKeys.length]; want.view = "plate"; want.shiny = k2; root.querySelector(".bl-swatch").style.background = SHINY_COLOR[k2]; }
     tabs.forEach((t) => { const on = t.dataset.view === v; t.classList.toggle("is-on", on); t.setAttribute("aria-selected", String(on)); });
-    const src = urlOf(style, "molch2", `${key}.svg`, M.molch2);
-    const front = root.querySelector(`.bl-pv-${pvFront}`), back = root.querySelector(`.bl-pv-${pvFront === "a" ? "b" : "a"}`);
-    if (front.src === src) return;
-    await decode(src);
-    if (dead) return;
-    if (instant) { front.src = src; set(front, null, 1); set(back, null, 0); return; }
-    back.src = src; back.alt = front.alt; front.alt = "";
-    set(back, null, 0);
-    play(back, [{ opacity: 0 }, { opacity: 1 }], { duration: 360 });
+    if (!A) return;
+    const backK = pvFront === "a" ? "b" : "a";
+    const front = root.querySelector(`.bl-pv-${pvFront}`), back = root.querySelector(`.bl-pv-${backK}`);
+    const my = ++pvSeq; // 還在解碼的上一次點擊就作廢（最後點的那一籤說了算）
+    if (front.dataset.blArt === artSrcs(A, want).join(" ")) return;
+    const el = artEl(A, want);
+    el.classList.add("bl-pv", `bl-pv-${instant ? pvFront : backK}`);
+    await decodeEl(el);
+    if (dead || my !== pvSeq) return;
+    const still = (e) => { try { e.getAnimations?.().forEach((a) => a.cancel()); } catch { /* ignore */ } };
+    if (instant) { still(front); still(back); front.replaceWith(el); set(el, null, 1); set(back, null, 0); return; }
+    set(el, null, 0);
+    back.replaceWith(el);
+    front.setAttribute("aria-hidden", "true");
+    play(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 360 });
     play(front, [{ opacity: 1 }, { opacity: 0 }], { duration: 360 });
-    pvFront = pvFront === "a" ? "b" : "a";
+    pvFront = backK;
   }
 
   // ——— 安撫、換環 ———

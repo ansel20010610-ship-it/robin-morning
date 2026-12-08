@@ -1,15 +1,15 @@
 // 百靈誌「三隻生靈的圖鑑頁」（#/bailing/book，可帶 /<id>；編輯部自訂，2026-12-08）。
-// 字全部在執行時讀 species.json（種類表），這裡不抄字；圖三隻都先用甲畫法 molch2 的圖（交代好的替身）。
+// 字全部在執行時讀 species.json（種類表），這裡不抄字；生靈的圖一律經 art.js 讀（還沒有圖的種借甲畫法 molch2，交代好的替身）。
 // 版面：正面＝試玩頁那張圖鑑紙（圖、名字、這一隻的身長脾氣、郵戳、蠟印、出沒、進化）；往下捲是同一張紙的背面
 // （同一張 paper.svg 拿掉橢圓框與兩條分隔線：出處、球探報告、蹤跡）。左右滑或點兩邊的銅鈕換一隻。
 // 只有這個檔、book.css、sw.js 的 SHELL 與 app.js route() 的一行屬於這頁；class 前綴 bl-bk-（try.css 若還留在頁面上，
 // 它沒有範圍的規則也碰不到這裡）。動畫只動 transform 與 opacity；prefers-reduced-motion 時直接切換。
 // 離開這頁（app.js 的 cleanup）時拆掉所有監聽、計時器、動畫與 blob 網址。
-import { defsSvg, sealSvg, laurelSvg, postmarkSvg, closeSvg, twToday, WOOD, VIEWS, SHINY, UNDER } from "./try.js";
+import { defsSvg, sealSvg, laurelSvg, postmarkSvg, closeSvg, twToday, WOOD, VIEWS, UNDER } from "./try.js";
+import { artInfo, artEl, artSrcs, decodeUrls, decodeEl, SHINY } from "./art.js";
 
 const ORDER = ["molch2", "fuenfton1", "schwan"]; // 編輯部自訂的挑法：欄位形狀各不同
-const ART = "kupfer/molch2"; // 三隻的圖都先用它
-const SIL = { molch3: "kupfer/molch3" }; // 下一階剪影已經畫好的；沒畫的用 ART 的剪影
+const SIL = { molch3: "kupfer/molch3" }; // 下一階剪影已經畫好、但還沒有 manifest 的（art.js 讀不到，照舊直接指檔）；其餘問 art.js
 // 中文：棲地與時辰照《百靈誌_系統設計_v0》第 3 節；天氣、季節、月相、郵戳天氣是編輯部自訂（species.json 沒寫中文）
 const HAB = { eaves: "窗簷", edge: "溫室林緣", terrace: "露台" };
 const SLOT = { dawn: "晨", day: "晝", dusk: "暮", night: "夜" };
@@ -117,11 +117,10 @@ export function mountBook(startId) {
       a.cancel();
     }, () => { anims.delete(a); });
   }
-  const decode = (src) => new Promise((res) => { const im = new Image(); im.decoding = "async"; im.src = src; (im.decode ? im.decode() : Promise.reject()).then(res, () => { if (im.complete) res(); else { im.onload = im.onerror = () => res(); } }); });
 
   // ——— 一隻一頁 ———
-  let D = null, PM = {}, papers = { front: "", plain: "", noOval: "" };
-  const pages = []; // { sp, panel, leaves, view, shinyAt, front }
+  let D = null, PM = {}, papers = { front: "", plain: "", noOval: "" }, INFO = {}; // INFO：id → art.js 的圖資訊
+  const pages = []; // { sp, info, panel, leaves, view, shinyAt, front }
   let cur = 0, W = W0, k = 1;
 
   function frontHtml(sp, i) {
@@ -147,7 +146,7 @@ export function mountBook(startId) {
   <div class="bl-bk-seal" style="left:${f1(rc.x + U.seal - 25)}px;top:${f1(rc.y + rc.h - 16 - 25)}px"><div class="bl-bk-laurel">${laurelSvg()}</div>${sealSvg()}</div>
   <div class="bl-bk-ttl" style="${box(rt)}"><h2 class="bl-bk-zh">${esc(sp.zh)}</h2><p class="bl-bk-de">${esc(sp.de)}</p><p class="bl-bk-la">${esc(sp.latin)}</p><p class="bl-bk-fam"><span>${esc(fam.zh)}</span><span class="bl-bk-dot">·</span><span class="bl-bk-famde">${esc(fam.de)}</span><span class="bl-bk-rar">${esc(RAR[sp.rarity] || "")}</span></p></div>
   <div class="bl-bk-txt${evo ? "" : " is-wide"}" style="${box(rx)}"><p class="bl-bk-row"><b>出沒</b><span>${esc(whereText(sp, D))}</span></p>${evo ? `<p class="bl-bk-row"><b>進化</b><span>要 ${esc(evo.drops)} 滴靈露</span></p>` : ""}</div>
-  ${evo ? `<div class="bl-bk-evo" style="${box(rn)}" aria-label="下一階：還沒見過"><img alt="" data-src="${url(`./art/${SIL[evo.to] || ART}/silhouette.svg`)}"></div><span class="bl-bk-q" aria-hidden="true" style="left:${f1(q.x)}px;top:${f1(q.y)}px">？？？</span>` : ""}
+  ${evo ? `<div class="bl-bk-evo" style="${box(rn)}" aria-label="下一階：還沒見過"><img alt="" data-src="${SIL[evo.to] ? url(`./art/${SIL[evo.to]}/silhouette.svg`) : (INFO[evo.to] && artSrcs(INFO[evo.to], { view: "silhouette" })[0]) || ""}"></div><span class="bl-bk-q" aria-hidden="true" style="left:${f1(q.x)}px;top:${f1(q.y)}px">？？？</span>` : ""}
 </div>`;
   }
   function backHtml(sp, i) {
@@ -219,24 +218,33 @@ export function mountBook(startId) {
     });
   }
 
-  // ——— 圖：速寫・銅版・典藏・異色（異色點一次換一色），三隻都用 ART ———
-  const artUrl = (key) => url(`./art/${ART}/${key}.svg`);
+  // ——— 圖：速寫・銅版・典藏・異色（異色點一次換一色），經 art.js（沒有自己圖的種借 molch2）———
+  // art.js 說這一種沒有的看法不出那籤；每換一次都拿新元素換掉後面那張（同一個 <img> 只改 # 不會重畫），照舊交叉淡入（只動 opacity）。
   async function showView(p, v, instant) {
+    const A = p.info, ok = (k2) => A.views.includes(k2);
+    const tabs = p.panel.querySelectorAll(".bl-bk-tab");
+    tabs.forEach((t) => { const k2 = t.dataset.view; t.hidden = k2 === "shiny" ? !A.shiny.length : !ok(k2); });
+    if (v === "shiny" ? !A.shiny.length : !ok(v)) v = ["engraving", "plate", "sketch"].find(ok) || "plate";
     p.view = v;
-    let key = v;
-    if (v === "shiny") { const [k2, color] = SHINY[p.shinyAt % SHINY.length]; key = k2; p.panel.querySelector(".bl-bk-swatch").style.background = color; }
-    p.panel.querySelectorAll(".bl-bk-tab").forEach((t) => { const on = t.dataset.view === v; t.classList.toggle("is-on", on); t.setAttribute("aria-selected", String(on)); });
-    const src = artUrl(key);
-    const front = p.panel.querySelector(`.bl-bk-pv[data-k="${p.front}"]`), back = p.panel.querySelector(`.bl-bk-pv[data-k="${p.front === "a" ? "b" : "a"}"]`);
-    if (front.src === src) return;
-    await decode(src);
-    if (dead) return;
-    if (instant) { front.src = src; front.style.opacity = "1"; back.style.opacity = "0"; return; }
-    back.src = src; back.alt = front.alt; front.alt = "";
-    back.style.opacity = "0";
-    play(back, [{ opacity: 0 }, { opacity: 1 }], { duration: 360 });
+    const want = { view: v, alt: p.sp.zh };
+    if (v === "shiny") { const k2 = A.shiny[p.shinyAt % A.shiny.length]; want.view = "plate"; want.shiny = k2; p.panel.querySelector(".bl-bk-swatch").style.background = SHINY[k2]; }
+    tabs.forEach((t) => { const on = t.dataset.view === v; t.classList.toggle("is-on", on); t.setAttribute("aria-selected", String(on)); });
+    const backK = p.front === "a" ? "b" : "a";
+    const front = p.panel.querySelector(`.bl-bk-pv[data-k="${p.front}"]`), back = p.panel.querySelector(`.bl-bk-pv[data-k="${backK}"]`);
+    const my = p.seq = (p.seq || 0) + 1; // 還在解碼的上一次點擊就作廢
+    if (front.dataset.blArt === artSrcs(A, want).join(" ")) return;
+    const el = artEl(A, want);
+    el.classList.add("bl-bk-pv"); el.dataset.k = instant ? p.front : backK;
+    await decodeEl(el);
+    if (dead || my !== p.seq) return;
+    const still = (e) => { try { e.getAnimations?.().forEach((a) => a.cancel()); } catch { /* ignore */ } };
+    if (instant) { still(front); still(back); front.replaceWith(el); el.style.opacity = "1"; back.style.opacity = "0"; return; }
+    el.style.opacity = "0";
+    back.replaceWith(el);
+    front.setAttribute("aria-hidden", "true");
+    play(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 360 });
     play(front, [{ opacity: 1 }, { opacity: 0 }], { duration: 360 });
-    p.front = p.front === "a" ? "b" : "a";
+    p.front = backK;
   }
 
   // ——— 換一隻 ———
@@ -326,13 +334,18 @@ export function mountBook(startId) {
   (async () => {
     let paperText = "";
     try {
-      const [sp, pm, txt] = await Promise.all([
+      const [sp, pm, txt, infos] = await Promise.all([
         fetch(url("./species.json")).then((r) => (r.ok ? r.json() : Promise.reject(new Error("species.json")))),
         fetch(url("./art/kupfer/page/manifest.json")).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
         fetch(url("./art/kupfer/page/paper.svg")).then((r) => (r.ok ? r.text() : "")).catch(() => ""),
+        Promise.all(ORDER.map((id) => artInfo(id))),
         cssReady(),
       ]);
       D = sp; PM = pm; paperText = txt;
+      infos.forEach((a) => { INFO[a.id] = a; });
+      // 下一階的剪影也問 art.js（SIL 裡的照舊直接指檔）
+      const evoIds = [...new Set(ORDER.map((id) => D.species.find((s) => s.id === id)?.evolve?.to).filter((to) => to && !SIL[to] && !INFO[to]))];
+      (await Promise.all(evoIds.map((id) => artInfo(id)))).forEach((a) => { INFO[a.id] = a; });
     } catch { /* 讀不到種類表：只留書桌與關閉 */ }
     if (dead) return;
     if (D) {
@@ -340,17 +353,16 @@ export function mountBook(startId) {
       const blob = (o) => { if (!paperText) return papers.front; const u = URL.createObjectURL(new Blob([stripPaper(paperText, PM, o)], { type: "image/svg+xml" })); blobs.push(u); return u; };
       papers.noOval = blob({ oval: true, rules: false });
       papers.plain = blob({ oval: true, rules: true });
-      ORDER.forEach((id) => { const sp = D.species.find((s) => s.id === id); if (sp) pages.push({ sp, evo: sp.evolve && D.species.some((s) => s.id === sp.evolve.to), view: "engraving", shinyAt: 0, front: "a" }); });
+      ORDER.forEach((id) => { const sp = D.species.find((s) => s.id === id); if (sp) pages.push({ sp, info: INFO[id], evo: sp.evolve && D.species.some((s) => s.id === sp.evolve.to), view: "engraving", shinyAt: 0, front: "a" }); });
       cur = Math.max(0, ORDER.filter((id) => pages.some((p) => p.sp.id === id)).indexOf(startId));
       build();
       fit();
       arrows();
-      // 圖：紙三種、剪影、四籤裡的銅版；一次最多解 4 張，最多等 4 秒
+      // 圖：紙三種、剪影、四籤裡的銅版；一次最多解 4 張（art.js 的隊），最多等 4 秒
       const imgs = [...root.querySelectorAll("img[data-paper], img[data-src]")];
       const srcOf = (im) => (im.dataset.paper ? papers[im.dataset.paper] : im.dataset.src);
-      const all = [...new Set([...imgs.map(srcOf), artUrl("engraving")])];
-      const pool = async () => { while (all.length && !dead) await decode(all.shift()); };
-      await Promise.all([capped(Promise.all([pool(), pool(), pool(), pool()]), 4000), capped(fonts(), 2500)]);
+      const all = [...imgs.map(srcOf), ...pages.flatMap((p) => artSrcs(p.info, { view: "engraving" }))];
+      await Promise.all([capped(decodeUrls(all), 4000), capped(fonts(), 2500)]);
       if (dead) return;
       imgs.forEach((im) => { im.src = srcOf(im); });
       await Promise.all(pages.map((p) => showView(p, "engraving", true)));
