@@ -25,41 +25,41 @@
  },
  "alpha": false,
  "slots": {
-  "sunrise": "turn.muenzkabinett.album.22~drape/sunrise.ff63808e.webp",
-  "morning": "turn.muenzkabinett.album.22~drape/morning.8d248093.webp",
-  "noon": "turn.muenzkabinett.album.22~drape/noon.44bc94db.webp",
-  "afternoon": "turn.muenzkabinett.album.22~drape/afternoon.9a0207e5.webp",
-  "golden": "turn.muenzkabinett.album.22~drape/golden.34aa851d.webp",
-  "dusk": "turn.muenzkabinett.album.22~drape/dusk.cc6ef716.webp",
-  "night": "turn.muenzkabinett.album.22~drape/night.aa3bd5f8.webp"
+  "sunrise": "turn.muenzkabinett.album.22~drape/sunrise.3240c8bd.webp",
+  "morning": "turn.muenzkabinett.album.22~drape/morning.ed8785b9.webp",
+  "noon": "turn.muenzkabinett.album.22~drape/noon.3b18a397.webp",
+  "afternoon": "turn.muenzkabinett.album.22~drape/afternoon.9363e4f5.webp",
+  "golden": "turn.muenzkabinett.album.22~drape/golden.c4d6d859.webp",
+  "dusk": "turn.muenzkabinett.album.22~drape/dusk.ab5f4090.webp",
+  "night": "turn.muenzkabinett.album.22~drape/night.aa6212ae.webp"
  },
  "bytes": {
   "sunrise": {
-   "bytes": 74322,
+   "bytes": 74258,
    "quality": 86
   },
   "morning": {
-   "bytes": 68358,
+   "bytes": 68300,
    "quality": 86
   },
   "noon": {
-   "bytes": 68352,
+   "bytes": 68218,
    "quality": 86
   },
   "afternoon": {
-   "bytes": 69032,
+   "bytes": 69216,
    "quality": 86
   },
   "golden": {
-   "bytes": 72410,
+   "bytes": 72308,
    "quality": 86
   },
   "dusk": {
-   "bytes": 70088,
+   "bytes": 70080,
    "quality": 86
   },
   "night": {
-   "bytes": 76766,
+   "bytes": 76330,
    "quality": 86
   }
  },
