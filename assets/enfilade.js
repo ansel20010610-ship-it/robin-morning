@@ -9,7 +9,7 @@
 // one WebGL2 canvas; see 「moves by depth」 below). Without WebGL2 (or ?nogl=1) the step is the picture drawn three times
 // by depth and enlarged, the turn a slide: only transform and opacity move, on canvases made before the move is taken.
 // The data is assets/palace/suite.js (written by 共同底子/blender/post/suite.py, never by hand).
-import { esc, twNow, ROBIN_PATHS } from "./util.js";
+import { esc, twNow, ROBIN_PATHS, store } from "./util.js";
 import { lightAt, swiped } from "./salon.js";
 import { sunTimes } from "./wetter.js";
 import { advent } from "./feasts.js";
@@ -89,6 +89,23 @@ function candles(date) {
   return [0, 7, 14, 21].filter((k) => new Date(Date.parse(first) + k * 864e5).toISOString().slice(0, 10) <= date).length;
 }
 const countLine = (room, by) => { const x = by[DRAWER[room]]; return x ? (x.count ? `${x.count} ${x.unit}` : x.unit) : ""; };
+// ——— 新到小銅點（二、5；社長 2026-11-25 挑的樣張，舊客廳 salon.js newDot）：通往有新東西那一間的門，門楣下那塊銅牌上緣正中亮一顆金點 ———
+// 哪一間有新到：app.js drawEnfilade 給的 d.fresh（museum／records／prints，freshIn 的日期），再對一次 rm.salon.seen——長廊在宮殿裡就清
+// （galerie.js），d 是進宮殿那一刻的，走回來時可能已經看過了。清只在原本 saw() 的時機（頁面 arrive、長廊），路過門檻不清。
+// 只亮在讀得清的銅牌（有字的那些）；畫在銅牌裡面，跟它同一個深度、同一個轉換，走路轉身時跟著動、讀不清時跟著淡掉。
+// 樣子照 newDot：一圈暖光（半徑 2.9 顆）、偏右下一點的影子、球面金（亮點在左上）；球的直徑在手機上約 8.5 點（圖 17 px），不跟著銅牌大小變。
+// 畫成 CSS 漸層（不用 SVG 漸層 id：走路時同一塊銅牌會有好幾份）。只是畫著，不動。
+const ND_PX = 8.5; // 球的半徑，圖的像素（手機 8.5 點寬，dpr 2 的圖 1 點＝2 px）
+function isNew(d, room) {
+  const k = DRAWER[room], f = d.fresh?.[k];
+  return Boolean(f) && !(store.get("salon.seen", null)?.[k] || []).includes(f);
+}
+function newDot(w, px) { // w：銅牌盒子的寬（單位）；px：它在圖上有多寬
+  const R = (ND_PX * w) / px, g = 2.9 * R, f2 = (n) => f(n);
+  return `<i class="pl-nd" aria-hidden="true" style="position:absolute;left:${f2(w / 2 - g)}px;top:${f2(-g)}px;width:${f2(2 * g)}px;height:${f2(2 * g)}px;border-radius:50%;background:radial-gradient(closest-side, rgba(255,226,150,.85), rgba(255,206,110,.35) 45%, rgba(255,200,100,0))">`
+    + `<i style="position:absolute;left:${f2(g - 1.023 * R + 0.097 * R)}px;top:${f2(g - 1.023 * R + 0.177 * R)}px;width:${f2(2.046 * R)}px;height:${f2(2.046 * R)}px;border-radius:50%;background:rgba(40,20,0,.45)"></i>`
+    + `<i style="position:absolute;left:${f2(g - R)}px;top:${f2(g - R)}px;width:${f2(2 * R)}px;height:${f2(2 * R)}px;border-radius:50%;background:radial-gradient(circle ${f2(1.4 * R)}px at 38% 34%, #fffbe8, #f6d36a 35%, #c08a1e 80%, #7a520c)"></i></i>`;
+}
 
 function overlays(id, d, mix) {
   const S = P.ST[id], by = Object.fromEntries(d.drawers.map(([k, name, count, unit]) => [k, { name, count, unit }]));
@@ -97,7 +114,7 @@ function overlays(id, d, mix) {
     const t = countLine(p.room, by), [x0, , x1] = bbox(p.quad);
     if (!t || x1 - x0 < 80) continue; // too far to be read: the brass as it was rendered
     const w = Math.round(p.size[0] * 1000), h = Math.round(p.size[1] * 1000), fs = Math.min(86, (w * 0.8) / Math.max(2.2, [...t].length * 0.92));
-    s += `<div class="pl-plaque" data-pid="${esc(p.id)}"${p.d ? ` data-d="${p.d}"` : ""} style="width:${w}px;height:${h}px;font-size:${f(fs)}px;--l:${f(lit(p, mix))};transform:${quadMatrix(w, h, p.quad)}"><span>${esc(t)}</span></div>`;
+    s += `<div class="pl-plaque" data-pid="${esc(p.id)}"${p.d ? ` data-d="${p.d}"` : ""} style="width:${w}px;height:${h}px;font-size:${f(fs)}px;--l:${f(lit(p, mix))};transform:${quadMatrix(w, h, p.quad)}"><span>${esc(t)}</span>${isNew(d, p.room) ? newDot(w, x1 - x0) : ""}</div>`;
   }
   const n = candles(twNow().date);
   (S.flames || []).slice(0, n).forEach((fl, i) => {
