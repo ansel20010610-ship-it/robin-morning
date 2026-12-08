@@ -25,16 +25,41 @@
  },
  "alpha": false,
  "slots": {
-  "noon": "kartenzimmer.maps/noon.b8c8b6c9.webp",
-  "night": "kartenzimmer.maps/night.eb9c6cde.webp"
+  "sunrise": "kartenzimmer.maps/sunrise.df85ba60.webp",
+  "morning": "kartenzimmer.maps/morning.3611d167.webp",
+  "noon": "kartenzimmer.maps/noon.361f89a4.webp",
+  "afternoon": "kartenzimmer.maps/afternoon.9d4e042d.webp",
+  "golden": "kartenzimmer.maps/golden.82aeb255.webp",
+  "dusk": "kartenzimmer.maps/dusk.1d8e3b4f.webp",
+  "night": "kartenzimmer.maps/night.dec8a35d.webp"
  },
  "bytes": {
+  "sunrise": {
+   "bytes": 65058,
+   "quality": 86
+  },
+  "morning": {
+   "bytes": 94836,
+   "quality": 86
+  },
   "noon": {
-   "bytes": 94070,
+   "bytes": 94068,
+   "quality": 86
+  },
+  "afternoon": {
+   "bytes": 91134,
+   "quality": 86
+  },
+  "golden": {
+   "bytes": 76862,
+   "quality": 86
+  },
+  "dusk": {
+   "bytes": 70224,
    "quality": 86
   },
   "night": {
-   "bytes": 92794,
+   "bytes": 93002,
    "quality": 86
   }
  },
@@ -93,10 +118,35 @@
     2.1333333333333333
    ],
    "light": {
+    "sunrise": [
+     81,
+     50,
+     32
+    ],
+    "morning": [
+     116,
+     79,
+     49
+    ],
     "noon": [
      116,
      79,
      50
+    ],
+    "afternoon": [
+     107,
+     71,
+     43
+    ],
+    "golden": [
+     95,
+     56,
+     31
+    ],
+    "dusk": [
+     87,
+     53,
+     40
     ],
     "night": [
      111,
@@ -158,10 +208,35 @@
     2.1333333333333333
    ],
    "light": {
+    "sunrise": [
+     92,
+     56,
+     34
+    ],
+    "morning": [
+     124,
+     87,
+     57
+    ],
     "noon": [
      128,
      90,
      61
+    ],
+    "afternoon": [
+     122,
+     83,
+     52
+    ],
+    "golden": [
+     109,
+     65,
+     34
+    ],
+    "dusk": [
+     103,
+     61,
+     43
     ],
     "night": [
      124,
@@ -172,5 +247,13 @@
   }
  ],
  "hotspots": [],
- "label": "地圖掛毯"
+ "label": "地圖掛毯",
+ "depth": {
+  "file": "kartenzimmer.maps/depth.93140cdd.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 2.404296875
+ }
 }

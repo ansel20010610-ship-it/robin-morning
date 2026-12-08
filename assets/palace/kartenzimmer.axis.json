@@ -25,16 +25,41 @@
  },
  "alpha": true,
  "slots": {
-  "noon": "kartenzimmer.axis/noon.35f630a1.webp",
-  "night": "kartenzimmer.axis/night.b7fb2998.webp"
+  "sunrise": "kartenzimmer.axis/sunrise.6d9659e8.webp",
+  "morning": "kartenzimmer.axis/morning.43467ad8.webp",
+  "noon": "kartenzimmer.axis/noon.b1359555.webp",
+  "afternoon": "kartenzimmer.axis/afternoon.51273576.webp",
+  "golden": "kartenzimmer.axis/golden.4f03783a.webp",
+  "dusk": "kartenzimmer.axis/dusk.08d01664.webp",
+  "night": "kartenzimmer.axis/night.f7c5e9c0.webp"
  },
  "bytes": {
+  "sunrise": {
+   "bytes": 150372,
+   "quality": 86
+  },
+  "morning": {
+   "bytes": 173964,
+   "quality": 86
+  },
   "noon": {
-   "bytes": 175768,
+   "bytes": 175892,
+   "quality": 86
+  },
+  "afternoon": {
+   "bytes": 172218,
+   "quality": 86
+  },
+  "golden": {
+   "bytes": 166316,
+   "quality": 86
+  },
+  "dusk": {
+   "bytes": 158178,
    "quality": 86
   },
   "night": {
-   "bytes": 162330,
+   "bytes": 162374,
    "quality": 86
   }
  },
@@ -339,10 +364,35 @@
     0.16
    ],
    "light": {
+    "sunrise": [
+     92,
+     52,
+     26
+    ],
+    "morning": [
+     126,
+     76,
+     28
+    ],
     "noon": [
      130,
      78,
      28
+    ],
+    "afternoon": [
+     128,
+     76,
+     28
+    ],
+    "golden": [
+     171,
+     94,
+     27
+    ],
+    "dusk": [
+     224,
+     163,
+     113
     ],
     "night": [
      233,
@@ -644,10 +694,35 @@
     0.16
    ],
    "light": {
+    "sunrise": [
+     86,
+     53,
+     28
+    ],
+    "morning": [
+     121,
+     80,
+     33
+    ],
     "noon": [
      123,
      81,
      34
+    ],
+    "afternoon": [
+     123,
+     80,
+     33
+    ],
+    "golden": [
+     148,
+     84,
+     31
+    ],
+    "dusk": [
+     215,
+     142,
+     81
     ],
     "night": [
      229,
@@ -949,10 +1024,35 @@
     0.16
    ],
    "light": {
+    "sunrise": [
+     145,
+     95,
+     39
+    ],
+    "morning": [
+     176,
+     139,
+     80
+    ],
     "noon": [
      176,
      139,
      81
+    ],
+    "afternoon": [
+     175,
+     135,
+     74
+    ],
+    "golden": [
+     176,
+     116,
+     46
+    ],
+    "dusk": [
+     209,
+     141,
+     82
     ],
     "night": [
      227,
@@ -988,10 +1088,35 @@
    "route": "#/wish",
    "label": "許願池",
    "light": {
+    "sunrise": [
+     167,
+     134,
+     101
+    ],
+    "morning": [
+     184,
+     175,
+     157
+    ],
     "noon": [
      175,
      167,
      150
+    ],
+    "afternoon": [
+     177,
+     166,
+     146
+    ],
+    "golden": [
+     159,
+     136,
+     105
+    ],
+    "dusk": [
+     105,
+     83,
+     74
     ],
     "night": [
      106,
@@ -1005,7 +1130,7 @@
    "kind": "item",
    "quad": [
     [
-     -47.71,
+     25.89,
      1075.68
     ],
     [
@@ -1017,7 +1142,7 @@
      1274.59
     ],
     [
-     -47.71,
+     25.89,
      1274.59
     ]
    ],
@@ -1049,7 +1174,7 @@
     ]
    ],
    "size_m": [
-    0.92,
+    0.5796,
     0.92
    ],
    "center": [
@@ -1065,10 +1190,35 @@
    ],
    "face_lon": 121.0,
    "light": {
+    "sunrise": [
+     105,
+     70,
+     41
+    ],
+    "morning": [
+     139,
+     104,
+     64
+    ],
     "noon": [
      148,
      112,
      71
+    ],
+    "afternoon": [
+     142,
+     106,
+     64
+    ],
+    "golden": [
+     124,
+     83,
+     42
+    ],
+    "dusk": [
+     102,
+     67,
+     45
     ],
     "night": [
      119,
@@ -1171,5 +1321,13 @@
    "route": "#/wish",
    "label": "許願池"
   }
- ]
+ ],
+ "depth": {
+  "file": "kartenzimmer.axis/depth.6a01d4f2.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 2.404296875
+ }
 }
