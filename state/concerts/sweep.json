@@ -1,47 +1,12 @@
 {
-  "last": "2026-12-07",
-  "date": "2026-12-07",
+  "last": "2026-12-09",
+  "date": "2026-12-09",
   "sources": {
-    "newaspect": {
-      "urls": [
-        "https://www.newaspect.org.tw"
-      ],
-      "seen": [
-        {
-          "title": "2026蕭邦計畫",
-          "verdict": "不收",
-          "why": "已演完（8月）"
-        },
-        {
-          "title": "2026阿格麗希音樂節在台灣",
-          "verdict": "不收",
-          "why": "11月已演完"
-        },
-        {
-          "title": "2026皮亞佐拉五重奏",
-          "verdict": "不收",
-          "why": "查不到2027場次與日期，下次再看"
-        },
-        {
-          "title": "2027向貝多芬致敬-吉爾特伯格",
-          "verdict": "已列入",
-          "id": "giltburg-beethoven-tso-2027"
-        },
-        {
-          "title": "煦春聞笛2027楊智越長笛演奏會",
-          "verdict": "不收",
-          "why": "2分，查不到演出日期與曲目，個人獨奏會"
-        },
-        {
-          "title": "博赫丹盧茨小提琴",
-          "verdict": "不收",
-          "why": "尚未啟售，查不到日期與曲目，下次再看"
-        }
-      ]
-    },
     "mna": {
       "urls": [
-        "https://www.mna.com.tw/concerts.html"
+        "https://www.mna.com.tw/concerts.html",
+        "https://www.mna.com.tw/concerts.html?page=2",
+        "https://www.mna.com.tw/concerts_detail.html?id=777"
       ],
       "seen": [
         {
@@ -57,85 +22,155 @@
         {
           "title": "Currentzis and Utopia Orchestra",
           "verdict": "不收",
-          "why": "11/25已演完"
+          "why": "頁面日期 11/25 已過"
         },
         {
           "title": "Yuja Wang and Mahler Chamber Orchestra",
           "verdict": "不收",
-          "why": "11/21已演完"
+          "why": "頁面日期 11/21 已過"
+        },
+        {
+          "title": "Thielemann and Staatskapelle Berlin",
+          "verdict": "不收",
+          "why": "頁面日期 11/21 已過"
+        },
+        {
+          "title": "DIANA KRALL",
+          "verdict": "不收",
+          "why": "爵士演唱，不在範圍"
         },
         {
           "title": "INTERSTELLAR LIVE",
           "verdict": "不收",
-          "why": "電影配樂，不收"
+          "why": "電影配樂"
         },
         {
           "title": "進擊的巨人世界巡演",
           "verdict": "不收",
-          "why": "動漫配樂，不收"
+          "why": "動漫配樂"
         }
+      ]
+    },
+    "newaspect": {
+      "urls": [
+        "https://www.newaspect.org.tw"
       ],
-      "error": "只讀了第1頁，第2頁沒開"
+      "seen": [
+        {
+          "title": "2027向貝多芬致敬-吉爾特伯格",
+          "verdict": "已列入",
+          "id": "giltburg-beethoven-tso-2027"
+        },
+        {
+          "title": "2026蕭邦計畫",
+          "verdict": "不收",
+          "why": "已演完"
+        },
+        {
+          "title": "2026阿格麗希音樂節在台灣",
+          "verdict": "不收",
+          "why": "已演完"
+        },
+        {
+          "title": "2026皮亞佐拉五重奏",
+          "verdict": "不收",
+          "why": "下次再看：查不到場次與日期"
+        },
+        {
+          "title": "博赫丹盧茨小提琴",
+          "verdict": "不收",
+          "why": "下次再看：尚未啟售，缺日期與曲目"
+        }
+      ]
+    },
+    "ntt": {
+      "urls": [
+        "https://npac-ntt.org"
+      ],
+      "error": "網站維護中，沒有節目資訊"
     },
     "news": {
       "queries": [
-        "交響樂團 來台 2027 國家音樂廳 訪台",
-        "貝九 12月 2026 音樂會 台灣",
+        "交響樂團 來台 2027 音樂會",
         "訪台 音樂會 國家音樂廳",
         "歌劇院 來台",
         "鋼琴家 來台 獨奏會",
         "音樂劇 原版 來台",
-        "聖誕 音樂會 國家音樂廳",
-        "跨年 音樂會 衛武營",
-        "新年音樂會 台中"
+        "跨年 音樂會 衛武營 新年音樂會 台中 貝九 12月",
+        "聖誕 音樂會 國家音樂廳 2026"
       ],
       "urls": [
-        "https://udn.com/news/story/7270/9659928"
+        "https://news.tvbs.com.tw/life/4031649"
       ],
       "seen": [
+        {
+          "title": "MJ 麥可・傑克森（百老匯音樂劇）2027/4 台北流行音樂中心",
+          "verdict": "不收",
+          "why": "下次再看：缺演出日期與票價"
+        },
         {
           "title": "烏克蘭國家歌劇院管弦樂團貝九",
           "verdict": "已列入",
           "id": "ukraine-opera-beethoven9-2026"
         },
         {
-          "title": "郎朗獨奏會",
+          "title": "萊比錫布商大廈管弦樂團",
+          "verdict": "已列入",
+          "id": "bach-st-matthew-leipzig-2027"
+        },
+        {
+          "title": "FFXIV 交響音樂會 2027/4",
+          "verdict": "不收",
+          "why": "電玩配樂"
+        },
+        {
+          "title": "郎朗鋼琴獨奏會",
           "verdict": "已列入",
           "id": "lang-lang-recital-2026"
         },
         {
-          "title": "《或有幸福結局》來台",
+          "title": "2026 台北愛樂聖誕《彌賽亞》",
           "verdict": "不收",
-          "why": "查不到場次與日期，下次再看"
+          "why": "2025 年場次，已過"
         }
       ]
     },
     "ntch": {
       "auto": true,
-      "n": 135
+      "n": 136
     },
     "wwy": {
       "auto": true,
-      "n": 123
+      "n": 122
     },
-    "ntt": {
-      "auto": true,
-      "n": 39
+    "udn": {
+      "urls": [
+        "https://www.udnfunlife.com"
+      ],
+      "seen": [
+        {
+          "title": "史瑞克音樂劇",
+          "verdict": "不收",
+          "why": "11/20–29 已演完"
+        }
+      ],
+      "error": "HTTP 429 讀不到；另以 WebSearch 只看到已演完的《史瑞克》，沒有 2027 節目"
     },
     "tanart": {
       "urls": [
         "https://www.arsformosa.com.tw/h/News?key=895669656116"
       ],
+      "error": "30 秒沒有回應，讀不到"
+    },
+    "kham": {
+      "urls": [
+        "https://kham.com.tw"
+      ],
       "seen": [
         {
-          "title": "普雷特涅夫鋼琴獨奏會",
+          "title": "西貢小姐全本巡演周邊",
           "verdict": "不收",
-          "why": "2025年6月已演完，清單日期是發文日"
-        },
-        {
-          "title": "中國國家京劇院",
-          "verdict": "不收",
-          "why": "戲曲不收"
+          "why": "下次再看：只有周邊商品，缺演出日期"
         }
       ]
     },
@@ -145,7 +180,7 @@
       ],
       "seen": [
         {
-          "title": "梅第揚巴赫無伴奏組曲",
+          "title": "梅第揚",
           "verdict": "已列入",
           "id": "mei-bach-suites-2027"
         },
@@ -170,64 +205,47 @@
           "id": "bavouzet-recital-2027"
         },
         {
-          "title": "馬丁．賈西亞．賈西亞鋼琴獨奏會（2027/5/15 台北）",
+          "title": "馬丁．賈西亞．賈西亞鋼琴獨奏會 5/15 台北",
           "verdict": "不收",
-          "why": "查不到曲目與場次頁，未評分，留待下次"
+          "why": "下次再看：查不到曲目與場次頁"
         },
         {
-          "title": "周善祥鋼琴獨奏會（2027/6/7）",
+          "title": "周善祥鋼琴獨奏會 6/7 台北",
           "verdict": "不收",
-          "why": "3分，台北場需4分以上"
+          "why": "下次再看：查不到曲目與演出者資料"
         }
       ]
-    },
-    "kham": {
-      "urls": [
-        "https://www.kham.com.tw"
-      ],
-      "seen": [
-        {
-          "title": "西貢小姐周邊商品",
-          "verdict": "不收",
-          "why": "只有周邊商品，查不到台灣場次"
-        }
-      ]
-    },
-    "udn": {
-      "urls": [
-        "https://www.udnfunlife.com"
-      ],
-      "error": "HTTP 429 Too Many Requests"
     }
   },
   "looked": {
-    "mna": "2026-12-05",
-    "pbc": "2026-12-07",
-    "newaspect": "2026-12-07",
+    "mna": "2026-12-09",
+    "pbc": "2026-12-09",
+    "newaspect": "2026-12-09",
     "tanart": "2026-12-07",
-    "kham": "2026-12-07",
+    "kham": "2026-12-09",
     "udn": "2026-12-01",
-    "ntch": "2026-12-07",
+    "ntch": "2026-12-09",
     "ntt": "2026-12-07",
-    "wwy": "2026-12-07",
-    "news": "2026-12-07"
+    "wwy": "2026-12-09",
+    "news": "2026-12-09"
   },
   "order": [
-    "newaspect",
     "mna",
+    "newaspect",
+    "ntt",
     "news",
-    "tanart",
     "udn",
-    "pbc",
-    "kham"
+    "tanart",
+    "kham",
+    "pbc"
   ],
   "asked": {
     "news": 1,
     "udn": 1
   },
   "calls": [
-    "05:35",
-    "05:35",
-    "05:35"
+    "05:36",
+    "05:37",
+    "05:37"
   ]
 }

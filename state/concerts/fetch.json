@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-08",
-  "complete": true,
-  "note": "",
-  "incomplete_since": null,
+  "date": "2026-12-09",
+  "complete": false,
+  "note": "讀不到臺中國家歌劇院節目表（沒有節目卡）",
+  "incomplete_since": "2026-12-09",
   "dropped": {
     "ntch:30383": {
       "title": "《神隱少女》舞台劇",
@@ -67,7 +67,15 @@
     "ntch:30281": {
       "title": "2027TIFA 提亞戈．羅提吉斯《心際效應》",
       "shows": [
-        "2027-05-07 台北"
+        "2027-05-07 台北",
+        "2027-05-08 台北"
+      ],
+      "why": "戲劇類，標題沒有「音樂劇」或「歌劇」"
+    },
+    "ntch:31896": {
+      "title": "2027TIFA 提亞戈．羅提吉斯《銘記在心》",
+      "shows": [
+        "2027-05-08 台北"
       ],
       "why": "戲劇類，標題沒有「音樂劇」或「歌劇」"
     },
@@ -126,33 +134,17 @@
       ],
       "why": "戲劇類，標題沒有「音樂劇」或「歌劇」"
     },
-    "ntt:c-IuYLfpR2sD9": {
-      "title": "《這一頁，寫下我們》2026 台中少年兒童合唱團音樂會",
+    "wwy:6a0e6fb8f2bf2c0008d547c9": {
+      "title": "《張正傑親子音樂會》",
       "shows": [
-        "2026-12-11 台中"
-      ],
-      "why": "標題含「兒童」"
-    },
-    "ntt:c-cqzTyN0EFrW": {
-      "title": "親子公益音樂劇《部落英雄 大冒險2.0》",
-      "shows": [
-        "2027-01-02 台中",
-        "2027-01-03 台中"
-      ],
-      "why": "標題含「親子」"
-    },
-    "ntt:c-z5PUCALWGBK": {
-      "title": "2027聽孩子在唱歌 米可吉他親子音樂會",
-      "shows": [
-        "2027-02-13 台中"
+        "2027-05-08 高雄"
       ],
       "why": "標題含「親子」"
     }
   },
   "program_asked": {
     "gilbert-ndr-elbphil-2027": "2026-12-08",
-    "zimerman-recital-2027": "2026-12-08",
-    "boecker-recital-2027": "2026-12-08"
+    "zimerman-recital-2027": "2026-12-08"
   },
   "recheck": {
     "sweep:newaspect:博赫丹盧茨小提琴": {
@@ -218,29 +210,29 @@
     "opentix": {
       "ok": true,
       "note": "",
-      "new": 9,
-      "pages": 75,
-      "left": 0,
+      "new": 17,
+      "pages": 80,
+      "left": 3,
       "newest": "2026-12-07"
     },
     "venues": {
-      "ok": true,
-      "note": "",
+      "ok": false,
+      "note": "臺中國家歌劇院節目表（沒有節目卡）",
       "read": {
         "ntch": {
           "ok": true,
-          "n": 135,
+          "n": 136,
           "note": ""
         },
         "wwy": {
           "ok": true,
-          "n": 123,
+          "n": 122,
           "note": ""
         },
         "ntt": {
-          "ok": true,
-          "n": 38,
-          "note": ""
+          "ok": false,
+          "n": 0,
+          "note": "沒有節目卡"
         },
         "bach": {
           "ok": true,
@@ -251,12 +243,6 @@
     }
   },
   "log": [
-    {
-      "date": "2026-11-25",
-      "feed": true,
-      "opentix": true,
-      "venues": true
-    },
     {
       "date": "2026-11-26",
       "feed": true,
@@ -334,6 +320,12 @@
       "feed": true,
       "opentix": true,
       "venues": true
+    },
+    {
+      "date": "2026-12-09",
+      "feed": true,
+      "opentix": true,
+      "venues": false
     }
   ]
 }
