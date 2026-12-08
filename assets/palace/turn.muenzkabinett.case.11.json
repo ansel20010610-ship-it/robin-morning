@@ -25,41 +25,41 @@
  },
  "alpha": true,
  "slots": {
-  "sunrise": "turn.muenzkabinett.case.11/sunrise.88a94f9f.webp",
-  "morning": "turn.muenzkabinett.case.11/morning.ba01a6a6.webp",
-  "noon": "turn.muenzkabinett.case.11/noon.ca96319c.webp",
-  "afternoon": "turn.muenzkabinett.case.11/afternoon.9c2a70ee.webp",
-  "golden": "turn.muenzkabinett.case.11/golden.dce37344.webp",
-  "dusk": "turn.muenzkabinett.case.11/dusk.34b2fa58.webp",
-  "night": "turn.muenzkabinett.case.11/night.b517d860.webp"
+  "sunrise": "turn.muenzkabinett.case.11/sunrise.20828006.webp",
+  "morning": "turn.muenzkabinett.case.11/morning.bbb705dd.webp",
+  "noon": "turn.muenzkabinett.case.11/noon.50b95315.webp",
+  "afternoon": "turn.muenzkabinett.case.11/afternoon.b634c7d2.webp",
+  "golden": "turn.muenzkabinett.case.11/golden.db33278b.webp",
+  "dusk": "turn.muenzkabinett.case.11/dusk.5dc5c6b7.webp",
+  "night": "turn.muenzkabinett.case.11/night.953592e3.webp"
  },
  "bytes": {
   "sunrise": {
-   "bytes": 165370,
+   "bytes": 165168,
    "quality": 86
   },
   "morning": {
-   "bytes": 161816,
+   "bytes": 162022,
    "quality": 86
   },
   "noon": {
-   "bytes": 161222,
+   "bytes": 161860,
    "quality": 86
   },
   "afternoon": {
-   "bytes": 162006,
+   "bytes": 162284,
    "quality": 86
   },
   "golden": {
-   "bytes": 165798,
+   "bytes": 165782,
    "quality": 86
   },
   "dusk": {
-   "bytes": 156016,
+   "bytes": 156796,
    "quality": 86
   },
   "night": {
-   "bytes": 149066,
+   "bytes": 152616,
    "quality": 86
   }
  },
@@ -390,14 +390,14 @@
      47
     ],
     "dusk": [
-     183,
+     182,
      132,
      91
     ],
     "night": [
      193,
      149,
-     113
+     112
     ]
    }
   },
@@ -695,39 +695,39 @@
    ],
    "light": {
     "sunrise": [
-     97,
-     58,
+     96,
+     57,
      28
     ],
     "morning": [
-     129,
+     127,
      84,
      37
     ],
     "noon": [
-     132,
-     87,
+     130,
+     86,
      38
     ],
     "afternoon": [
-     130,
+     129,
      84,
      36
     ],
     "golden": [
-     164,
-     93,
+     163,
+     92,
      29
     ],
     "dusk": [
-     209,
+     208,
      145,
      92
     ],
     "night": [
-     218,
-     163,
-     118
+     219,
+     164,
+     119
     ]
    }
   },
@@ -1040,22 +1040,22 @@
      49
     ],
     "afternoon": [
-     133,
+     132,
      92,
      47
     ],
     "golden": [
-     144,
-     86,
+     143,
+     85,
      38
     ],
     "dusk": [
-     194,
-     122,
-     60
+     197,
+     124,
+     63
     ],
     "night": [
-     210,
+     211,
      142,
      85
     ]
@@ -1380,14 +1380,14 @@
      57
     ],
     "dusk": [
-     203,
-     138,
-     85
+     197,
+     132,
+     78
     ],
     "night": [
-     213,
-     144,
-     86
+     216,
+     147,
+     90
     ]
    }
   },
@@ -1424,7 +1424,7 @@
      101
     ],
     "morning": [
-     184,
+     183,
      174,
      155
     ],
@@ -1449,9 +1449,291 @@
      77
     ],
     "night": [
-     103,
-     61,
-     32
+     105,
+     64,
+     35
+    ]
+   }
+  },
+  {
+   "id": "kartenzimmer.tap_world",
+   "kind": "item",
+   "quad": [
+    [
+     175.12,
+     722.01
+    ],
+    [
+     239.75,
+     776.26
+    ],
+    [
+     239.75,
+     1034.63
+    ],
+    [
+     175.12,
+     1026.52
+    ]
+   ],
+   "depth_m": 7.656,
+   "visible": 0.0,
+   "on_screen": 1.0,
+   "route": null,
+   "label": "地圖掛毯",
+   "world": [
+    [
+     -3.1500000000000004,
+     50.010000000000005,
+     4.05
+    ],
+    [
+     -3.1500000000000004,
+     51.290000000000006,
+     4.05
+    ],
+    [
+     -3.1500000000000004,
+     51.290000000000006,
+     1.9166666666666665
+    ],
+    [
+     -3.1500000000000004,
+     50.010000000000005,
+     1.9166666666666665
+    ]
+   ],
+   "size_m": [
+    1.28,
+    2.1333333333333333
+   ],
+   "light": {
+    "sunrise": [
+     78,
+     37,
+     26
+    ],
+    "morning": [
+     68,
+     36,
+     26
+    ],
+    "noon": [
+     68,
+     36,
+     26
+    ],
+    "afternoon": [
+     69,
+     36,
+     26
+    ],
+    "golden": [
+     71,
+     36,
+     26
+    ],
+    "dusk": [
+     52,
+     37,
+     27
+    ],
+    "night": [
+     53,
+     38,
+     28
+    ]
+   }
+  },
+  {
+   "id": "kartenzimmer.tap_asia",
+   "kind": "item",
+   "quad": [
+    [
+     256.89,
+     790.65
+    ],
+    [
+     300.37,
+     827.16
+    ],
+    [
+     300.37,
+     1042.23
+    ],
+    [
+     256.89,
+     1036.77
+    ]
+   ],
+   "depth_m": 9.323,
+   "visible": 0.0,
+   "on_screen": 1.0,
+   "route": null,
+   "label": "地圖掛毯",
+   "world": [
+    [
+     -3.1500000000000004,
+     51.71,
+     4.05
+    ],
+    [
+     -3.1500000000000004,
+     52.99,
+     4.05
+    ],
+    [
+     -3.1500000000000004,
+     52.99,
+     1.9166666666666665
+    ],
+    [
+     -3.1500000000000004,
+     51.71,
+     1.9166666666666665
+    ]
+   ],
+   "size_m": [
+    1.28,
+    2.1333333333333333
+   ],
+   "light": {
+    "sunrise": [
+     105,
+     57,
+     36
+    ],
+    "morning": [
+     94,
+     52,
+     33
+    ],
+    "noon": [
+     94,
+     52,
+     33
+    ],
+    "afternoon": [
+     96,
+     53,
+     34
+    ],
+    "golden": [
+     97,
+     53,
+     34
+    ],
+    "dusk": [
+     74,
+     46,
+     28
+    ],
+    "night": [
+     74,
+     47,
+     28
+    ]
+   }
+  },
+  {
+   "id": "kartenzimmer.globe",
+   "kind": "item",
+   "quad": [
+    [
+     448.66,
+     1072.3
+    ],
+    [
+     505.91,
+     1072.22
+    ],
+    [
+     505.91,
+     1164.02
+    ],
+    [
+     448.66,
+     1163.09
+    ]
+   ],
+   "depth_m": 10.11,
+   "visible": 0.0,
+   "on_screen": 1.0,
+   "route": null,
+   "label": "地球儀",
+   "world": [
+    [
+     -1.7396000047683715,
+     53.49000076293945,
+     1.619999966621399
+    ],
+    [
+     -1.1600000047683716,
+     53.49000076293945,
+     1.619999966621399
+    ],
+    [
+     -1.1600000047683716,
+     53.49000076293945,
+     0.699999966621399
+    ],
+    [
+     -1.7396000047683715,
+     53.49000076293945,
+     0.699999966621399
+    ]
+   ],
+   "size_m": [
+    0.5796,
+    0.92
+   ],
+   "center": [
+    -1.6200000047683716,
+    53.95000076293945,
+    1.159999966621399
+   ],
+   "radius": 0.46,
+   "axis": [
+    0.3258492648601532,
+    0.22816210985183716,
+    0.9174771308898926
+   ],
+   "face_lon": 121.0,
+   "light": {
+    "sunrise": [
+     145,
+     102,
+     77
+    ],
+    "morning": [
+     144,
+     110,
+     89
+    ],
+    "noon": [
+     143,
+     109,
+     88
+    ],
+    "afternoon": [
+     144,
+     108,
+     85
+    ],
+    "golden": [
+     141,
+     100,
+     74
+    ],
+    "dusk": [
+     104,
+     77,
+     59
+    ],
+    "night": [
+     99,
+     74,
+     59
     ]
    }
   }
@@ -1574,7 +1856,7 @@
   }
  ],
  "depth": {
-  "file": "turn.muenzkabinett.case.11/depth.21f51720.bin",
+  "file": "turn.muenzkabinett.case.11/depth.a2a09ed0.bin",
   "step": 2,
   "w": 402,
   "h": 874,
