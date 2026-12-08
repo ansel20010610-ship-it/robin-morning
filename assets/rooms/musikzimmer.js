@@ -114,14 +114,13 @@ export function wire(root, id, d, c) {
   const ims = () => [...root.querySelectorAll(".pl-st .pl-im")];
   const taps = document.createElement("div"); taps.className = "pl-musikzimmer-tap";
   const links = [];
-  if (cr) { const [x0, y0, x1, y1] = inSafe((([a, b, c2, d2]) => [a - 14, b - 18, c2 + 14, d2 + 10])(bb(cr.quad))); links.push(["#/records/crate", count(d) ? `唱片箱：${count(d)} 張唱片` : "唱片箱：還沒有唱片", [x0, y0, x1, y1], cr.id]); }
-  if (ph && r && !empty(d)) { const [x0, y0, x1, y1] = inSafe((([a, b, c2, d2]) => [a - 8, b - 10, c2 + 8, d2 + 6])(bb(ph.quad))); links.push([`#/records/${r.date}`, `留聲機：放《${bare(r.work)}》`, [x0, y0, x1, y1], ph.id]); }
+  if (cr) { const [x0, y0, x1, y1] = inSafe((([a, b, c2, d2]) => [a - 14, b - 18, c2 + 14, d2 + 10])(bb(cr.quad))); links.push(["#/records/crate", count(d) ? `唱片箱：${count(d)} 張唱片` : "唱片箱：還沒有唱片", [x0, y0, x1, y1], { href: "#/records/crate", item: "musikzimmer.crate" }]); }
+  if (ph && r && !empty(d)) { const [x0, y0, x1, y1] = inSafe((([a, b, c2, d2]) => [a - 8, b - 10, c2 + 8, d2 + 6])(bb(ph.quad))); links.push([`#/records/${r.date}`, `留聲機：放《${bare(r.work)}》`, [x0, y0, x1, y1], { href: `#/records/${r.date}`, item: "musikzimmer.phono" }]); }
   taps.innerHTML = links.map(([href, label, [x0, y0, x1, y1]]) => `<a href="${esc(href)}" style="${pc([x0, y0, x1 - x0, y1 - y0])}" aria-label="${esc(label)}"></a>`).join("");
   [...taps.querySelectorAll("a")].forEach((a, i) => a.addEventListener("click", (e) => {
     e.preventDefault();
     if (root.classList.contains("moving") || !root.isConnected) return;
-    const [href, , , it] = links[i];
-    enter(c, { href, item: it }); // 站上點：引擎照深度往唱片箱／留聲機推近（musikzimmer.crate／musikzimmer.phono）
+    enter(c, links[i][3]); // 站上點：引擎照深度往唱片箱／留聲機推近（item 寫成字面：重算.sh push_targets 照它排推近關鍵格）
   }));
   root.querySelector(".pl-hot")?.after(taps);
   gone.push(() => taps.remove());
