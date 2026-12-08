@@ -1,0 +1,363 @@
+{
+ "id": "schnecke2",
+ "note": "鸚鵡螺蝸（二階）：照 schnecke1 的身體加粗、殼換成平盤的對數螺線（parts/shell.mjs，spire 0、外圈包住內圈），白底赤褐放射紋、殼口一圈珍珠光；身體深灰帶細點。",
+ "extends": "schnecke1",
+ "spine": [
+  [
+   250,
+   478,
+   92
+  ],
+  [
+   290,
+   512,
+   78
+  ],
+  [
+   340,
+   552,
+   60
+  ],
+  [
+   402,
+   588,
+   44
+  ],
+  [
+   472,
+   610,
+   36
+  ],
+  [
+   565,
+   622,
+   32
+  ],
+  [
+   665,
+   628,
+   30
+  ],
+  [
+   765,
+   632,
+   27
+  ],
+  [
+   845,
+   634,
+   21
+  ],
+  [
+   905,
+   634,
+   14
+  ],
+  [
+   950,
+   633,
+   8
+  ],
+  [
+   980,
+   632,
+   3
+  ]
+ ],
+ "radius": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0.008,
+   25,
+   22
+  ],
+  [
+   0.03,
+   40,
+   36
+  ],
+  [
+   0.07,
+   49,
+   45
+  ],
+  [
+   0.14,
+   52,
+   48
+  ],
+  [
+   0.25,
+   57,
+   49
+  ],
+  [
+   0.45,
+   61,
+   46
+  ],
+  [
+   0.62,
+   56,
+   39
+  ],
+  [
+   0.78,
+   45,
+   29
+  ],
+  [
+   0.9,
+   30,
+   17
+  ],
+  [
+   0.97,
+   14,
+   8
+  ],
+  [
+   1,
+   0,
+   0
+  ]
+ ],
+ "warts": {
+  "n": 70,
+  "s0": 0.03,
+  "s1": 0.97,
+  "t": [
+   0.15,
+   2.0
+  ],
+  "r": [
+   2.6,
+   4.6
+  ],
+  "h": 0.9,
+  "seed": 9
+ },
+ "stipple": {
+  "*": 1.7
+ },
+ "parts": [
+  {
+   "use": "pattern",
+   "bands": {
+    "at": {
+     "from": 0.24,
+     "to": 0.94,
+     "n": 12,
+     "width": 0.022
+    },
+    "th": [
+     2.1,
+     3.1416
+    ],
+    "dark": 0.55
+   },
+   "streaks": {
+    "n": 46,
+    "seed": 6,
+    "s": [
+     0.04,
+     0.95
+    ],
+    "th": [
+     0.1,
+     1.9
+    ],
+    "len": [
+     0.05,
+     0.12
+    ],
+    "w": 1.6,
+    "dark": 0.7
+   }
+  },
+  {
+   "use": "shell",
+   "at": [
+    665,
+    494,
+    130
+   ],
+   "axis": [
+    0.1,
+    -1,
+    0.15
+   ],
+   "turns": 2.6,
+   "W": 3.0,
+   "r": 178,
+   "cr": 0.56,
+   "ca": 0.36,
+   "spire": 0,
+   "phase": -75,
+   "hand": 1,
+   "order": "u",
+   "shadow": false,
+   "before": "body",
+   "hatchW": 0.75,
+   "diag": false,
+   "rays": {
+    "every": 20,
+    "w": 0.42,
+    "from": 0.42,
+    "to": 0.985,
+    "fill": "ray",
+    "dark": 0.95,
+    "soft": 1.6,
+    "wave": 0.3
+   },
+   "lip": {
+    "fill": "lip",
+    "r": 0.14,
+    "mouth": "mouth"
+   },
+   "umbilicus": {
+    "r": 10,
+    "fill": "mouth"
+   }
+  },
+  {
+   "use": "appendage",
+   "type": "feeler",
+   "name": "hi",
+   "before": "body",
+   "after": "body",
+   "at": 0.03,
+   "th": 0.5,
+   "joints": [
+    [
+     34,
+     18,
+     52
+    ],
+    [
+     30,
+     12,
+     48
+    ],
+    [
+     18,
+     6,
+     40
+    ]
+   ],
+   "r": 8.5,
+   "tip": 0.5,
+   "wave": 4,
+   "knob": {
+    "r": 10,
+    "fill": "eyeDot"
+   }
+  },
+  {
+   "use": "appendage",
+   "type": "feeler",
+   "name": "lo",
+   "before": "body",
+   "after": "body",
+   "at": 0.012,
+   "th": 1.25,
+   "joints": [
+    [
+     30,
+     8,
+     -2
+    ],
+    [
+     18,
+     5,
+     -10
+    ]
+   ],
+   "r": 7,
+   "tip": 0.5
+  }
+ ],
+ "palette": {
+  "body": "#4f5257",
+  "bodyA": 0.86,
+  "shade": "#16181c",
+  "edge": "#121418",
+  "sky": "#b9c3cc",
+  "sheen": "#f4f2ec",
+  "shell": "#f5efe2",
+  "shellA": 0.8,
+  "ray": "#a4462a",
+  "lip": "#efe7ee",
+  "lipA": 0.95,
+  "mouth": "#2a2220",
+  "feeler": "#5a5d63",
+  "feelerA": 0.9,
+  "eyeDot": "#121212",
+  "toe": "#5a5d63"
+ },
+ "shinies": {
+  "moon": {
+   "body": "#d2dbe6",
+   "bodyA": 0.72,
+   "shade": "#6c7f99",
+   "edge": "#7c8ba2",
+   "sky": "#f1f6fb",
+   "sheen": "#ffffff",
+   "shell": "#f4f7fa",
+   "shellA": 0.72,
+   "ray": "#b9c6d8",
+   "lip": "#ffffff",
+   "mouth": "#5a6578",
+   "feeler": "#c3cdd9",
+   "eyeDot": "#3c4048",
+   "toe": "#c3cdd9",
+   "ground": "#f6f8fa",
+   "glow": false
+  },
+  "gold": {
+   "body": "url(#goldBody)",
+   "bodyA": 1,
+   "shade": "#5a2a06",
+   "edge": "#4a2205",
+   "sky": "#fff0b8",
+   "sheen": "#fffbea",
+   "shell": "url(#goldBody)",
+   "shellA": 1,
+   "ray": "#8a2312",
+   "lip": "#fff4cf",
+   "mouth": "#4a2205",
+   "feeler": "url(#goldBody)",
+   "eyeDot": "#33240c",
+   "toe": "url(#goldBody)",
+   "leaf": true,
+   "hammer": true,
+   "glazeA": [
+    0.26,
+    0.3,
+    0.34
+   ]
+  },
+  "blue": {
+   "body": "#f2f6f8",
+   "bodyA": 0.55,
+   "shade": "#86a0c6",
+   "edge": "#7690b6",
+   "sky": "#ffffff",
+   "sheen": "#ffffff",
+   "shell": "#f7f9fb",
+   "shellA": 0.7,
+   "ray": "#1d4a9b",
+   "lip": "#ffffff",
+   "mouth": "#26324a",
+   "feeler": "#dde5ec",
+   "eyeDot": "#1d2a4a",
+   "toe": "#dde5ec",
+   "ground": "#fbfbf7",
+   "glow": false
+  }
+ }
+}
