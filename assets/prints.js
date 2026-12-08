@@ -126,6 +126,8 @@ const H1 = 640, E1 = 604;                              // 皮革夾的舞台高�
 const MW = 168, MH = 252, MX = [16, 206], MY = 96, ROWH = 270; // 攤開的小張
 const PAPER = [238, 229, 207], INK = [44, 28, 15];      // 蝕刻：紙與 sepia 油墨（canvas 算的）
 
+// 樣式注入整份文件（app.js 一開就載 prints.js）：class 不能跟版畫室房間的撞（rooms/kupferstich.* 用 -plate、-zh、-sheet、-bare、-tap）。
+// 12-08 撞過：這裡的 -plate（版框壓痕）、-zh 蓋到畫架下的黃銅牌，銅牌變一塊白方塊、字浮在上面 → 改名 -pmark、-nzh。
 const KS_STYLE = `
 .${KS}-sv { position: relative; overflow: hidden; outline: none; contain: strict; isolation: isolate; color: #2e2214; background: #22314c;
   height: calc(100vh - var(--nav-h) - var(--dock-h) - env(safe-area-inset-bottom)); }
@@ -171,15 +173,15 @@ button.${KS}-brass { cursor: pointer; -webkit-appearance: none; appearance: none
   background: radial-gradient(120% 90% at 30% 15%, #fbf7ec, #f2ead6 60%, #e7dcc2); box-shadow: inset 0 0 0 1px rgba(150, 120, 80, .14), 0 1px 1px rgba(0, 0, 0, .35), 0 14px 26px -10px rgba(0, 0, 0, .65); }
 .${KS}-sh { width: ${SW}px; height: ${SH}px; will-change: transform; }
 .${KS}-mi { width: ${MW}px; height: ${MH}px; margin: 0; padding: 0; border: 0; font: inherit; text-align: center; cursor: pointer; -webkit-appearance: none; appearance: none; box-shadow: inset 0 0 0 1px rgba(150, 120, 80, .14), 0 1px 1px rgba(0, 0, 0, .35), 0 10px 18px -8px rgba(0, 0, 0, .7); }
-.${KS}-plate { position: absolute; left: 27px; top: 24px; width: 252px; height: 312px; z-index: 1; background: rgba(232, 222, 196, .45);
+.${KS}-pmark { position: absolute; left: 27px; top: 24px; width: 252px; height: 312px; z-index: 1; background: rgba(232, 222, 196, .45);
   box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .9), inset -1px -1px 0 rgba(120, 95, 60, .32), 0 0 0 1px rgba(150, 120, 80, .16), 1px 1px 2px rgba(120, 95, 60, .22); }
 .${KS}-etch { position: absolute; left: 6px; top: 6px; width: 240px; height: 300px; overflow: hidden; background: rgb(${PAPER}); }
 .${KS}-etch canvas, .${KS}-etch img { position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s ease-out; }
 .${KS}-etch .${KS}-in { opacity: 1; }
 .${KS}-etch.raw::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(238, 229, 207, .42), rgba(238, 229, 207, .42)), repeating-linear-gradient(118deg, rgba(70, 45, 20, .14) 0 .7px, rgba(0, 0, 0, 0) .7px 2.8px); box-shadow: inset 0 0 14px 5px rgb(${PAPER}); }
 .${KS}-warm { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: calc(var(--sv-warm, 0) * .9); background: linear-gradient(rgba(255, 196, 120, .17), rgba(255, 170, 90, .13)); }
-.${KS}-zh, .${KS}-en, .${KS}-hd, .${KS}-pn { position: absolute; z-index: 3; left: 14px; right: 14px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.${KS}-zh { top: 350px; font: 600 19px/1.3 var(--serif); letter-spacing: .32em; padding-left: .32em; color: #2e2214; }
+.${KS}-nzh, .${KS}-en, .${KS}-hd, .${KS}-pn { position: absolute; z-index: 3; left: 14px; right: 14px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.${KS}-nzh { top: 350px; font: 600 19px/1.3 var(--serif); letter-spacing: .32em; padding-left: .32em; color: #2e2214; }
 .${KS}-en { top: 378px; font: italic 500 14px/1.25 var(--latin); letter-spacing: .08em; color: #5a4630; }
 .${KS}-en.solo { top: 356px; font-size: 19px; color: #3a2a18; }
 .${KS}-hd { top: 404px; left: 30px; right: 30px; white-space: normal; font: 500 12px/1.6 var(--serif); letter-spacing: .12em; color: #4a3420; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-wrap: balance; }
@@ -188,12 +190,12 @@ button.${KS}-brass { cursor: pointer; -webkit-appearance: none; appearance: none
 .${KS}-pn .c { flex: 0 1 auto; margin: 0 12px; overflow: hidden; text-overflow: ellipsis; }
 .${KS}-tissue { position: absolute; left: 0; right: 0; top: 0; height: 58%; z-index: 4; pointer-events: none; background: linear-gradient(160deg, rgba(255, 255, 255, .42), rgba(250, 246, 236, .18)); clip-path: polygon(0 0, 100% 0, 100% 26%, 0 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6); }
 .${KS}-shade { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: #0c1424; opacity: 0; }
-.${KS}-mi .${KS}-plate { left: 11px; top: 11px; width: 146px; height: 181px; }
+.${KS}-mi .${KS}-pmark { left: 11px; top: 11px; width: 146px; height: 181px; }
 .${KS}-mi .${KS}-etch { left: 3px; top: 3px; width: 140px; height: 175px; }
-.${KS}-mi .${KS}-zh { top: 201px; left: 6px; right: 6px; font-size: 13.5px; letter-spacing: .14em; padding-left: .14em; }
+.${KS}-mi .${KS}-nzh { top: 201px; left: 6px; right: 6px; font-size: 13.5px; letter-spacing: .14em; padding-left: .14em; }
 .${KS}-mi .${KS}-en { top: 222px; left: 6px; right: 6px; font-size: 11px; letter-spacing: .04em; }
 .${KS}-mi .${KS}-en.solo { top: 210px; font-size: 13px; }
-.${KS}-blank .${KS}-plate { background: rgba(232, 222, 196, .3); }
+.${KS}-blank .${KS}-pmark { background: rgba(232, 222, 196, .3); }
 .${KS}-empty { position: absolute; left: 0; right: 0; top: 118px; z-index: 3; margin: 0; text-align: center; font: 600 15px/1.9 var(--serif); letter-spacing: .1em; color: #3a2a18; }
 /* 攤開：上下捲 */
 .${KS}-scroll { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; }
@@ -229,7 +231,7 @@ const fitZh = (s, maxW, base, sp) => Math.max(10, Math.min(base, Math.floor(maxW
 const fitEn = (s, maxW, base, sp) => Math.max(8, Math.min(base, Math.floor(maxW / Math.max(1, [...s].length * (.48 + sp)))));
 function namesHtml(a, mini) {
   const zh = nameZh(a), en = buildingName(a), wide = mini ? MW - 14 : SW - 34;
-  if (zh) return `<b class="${KS}-zh" style="font-size:${fitZh(zh, wide, mini ? 13.5 : 19, mini ? .14 : .32)}px">${esc(zh)}</b>${en ? `<span class="${KS}-en" style="font-size:${fitEn(en, wide, mini ? 11 : 14, mini ? .04 : .08)}px">${esc(en)}</span>` : ""}`;
+  if (zh) return `<b class="${KS}-nzh" style="font-size:${fitZh(zh, wide, mini ? 13.5 : 19, mini ? .14 : .32)}px">${esc(zh)}</b>${en ? `<span class="${KS}-en" style="font-size:${fitEn(en, wide, mini ? 11 : 14, mini ? .04 : .08)}px">${esc(en)}</span>` : ""}`;
   const t = en || a.title || "";
   return t ? `<span class="${KS}-en solo" style="font-size:${fitEn(t, wide, mini ? 13 : 19, .08)}px">${esc(t)}</span>` : "";
 }
@@ -274,7 +276,7 @@ export function printsFolioView(main, { list, fresh = "", seen = () => {}, back 
       <button type="button" class="${KS}-flip" data-sv-turn="1" aria-label="較舊的一張" style="left:268px;top:${E1 - 46}px">›</button>
       <button type="button" class="${KS}-die" data-ks-die aria-label="隨機抽一張" style="left:324px;top:${E1 - 39}px"><i></i><i></i><i></i></button>`
     : `<span class="${KS}-brass" style="left:107px;top:${E1 - 45}px;width:176px;height:42px">${N ? `<span class="${KS}-cut">Radierungen</span><b>${RN}</b>` : `<b class="zh">還沒有版畫</b>`}</span>`;
-  const blank = `<div class="${KS}-sh ${KS}-blank" style="transform:translate(${SX}px,${SY}px) rotate(-.6deg)"><span class="${KS}-plate"></span><i class="${KS}-warm"></i><p class="${KS}-empty">讀完一篇建築，<br>就會收進一張版畫。</p><i class="${KS}-tissue"></i></div>`;
+  const blank = `<div class="${KS}-sh ${KS}-blank" style="transform:translate(${SX}px,${SY}px) rotate(-.6deg)"><span class="${KS}-pmark"></span><i class="${KS}-warm"></i><p class="${KS}-empty">讀完一篇建築，<br>就會收進一張版畫。</p><i class="${KS}-tissue"></i></div>`;
   main.innerHTML = `<div class="${KS}-sv" tabindex="-1" aria-label="版畫冊${N > 1 ? "，左右滑換一張" : ""}" data-mode="${mode}" data-at="${at}"><h1 class="${KS}-sr">版畫冊</h1><p class="${KS}-sr" aria-live="polite" data-live></p>
     <i class="${KS}-leather"></i><i class="${KS}-north"></i><i class="${KS}-dim"></i><i class="${KS}-lamp"></i><i class="${KS}-rule"></i>
     <i class="${KS}-tie l"><i></i></i><i class="${KS}-tie r"><i></i></i>
@@ -335,7 +337,7 @@ export function printsFolioView(main, { list, fresh = "", seen = () => {}, back 
   const sheets = new Map();
   const sheetHtml = (k) => { const q = list[k], w = whereLine(q.a);
     return `<a class="${KS}-sh" href="#/a/${esc(q.date)}/architecture" data-k="${k}" aria-label="${esc(label(q.a))}：${esc(q.a.title)}，第 ${N - k} 張">
-      <span class="${KS}-plate"><span class="${KS}-etch"></span></span><i class="${KS}-warm"></i>${namesHtml(q.a, false)}
+      <span class="${KS}-pmark"><span class="${KS}-etch"></span></span><i class="${KS}-warm"></i>${namesHtml(q.a, false)}
       <span class="${KS}-hd">${esc(q.a.title)}</span>
       <span class="${KS}-pn"><span class="l">N° ${ROMAN(N - k)}</span>${w ? `<span class="c">${esc(w)}</span>` : ""}<span class="r">${esc(dateLine(q.date))}</span></span>
       <i class="${KS}-tissue"></i><i class="${KS}-shade"></i></a>`; };
@@ -427,7 +429,7 @@ export function printsFolioView(main, { list, fresh = "", seen = () => {}, back 
     allL.innerHTML = `<div class="${KS}-scroll"><div class="${KS}-size"><div class="${KS}-stage" style="height:${H2}px">
       <button type="button" class="${KS}-brass" data-ks-all aria-label="收回畫夾" style="left:107px;top:26px;width:176px;height:42px"><span class="${KS}-cut">Alle</span><b>${RN}</b></button>
       <button type="button" class="${KS}-die" data-ks-die aria-label="隨機抽一張" style="left:300px;top:31px"><i></i><i></i><i></i></button>
-      ${list.map((q, k) => { const m = miniAt(list, k); return `<button type="button" class="${KS}-mi" data-k="${k}" aria-label="${esc(label(q.a))}" style="transform:translate(${n1(m.x)}px,${m.y}px) rotate(${m.r.toFixed(2)}deg);z-index:${N - k}"><span class="${KS}-plate"><span class="${KS}-etch"></span></span><i class="${KS}-warm"></i>${namesHtml(q.a, true)}</button>`; }).join("")}
+      ${list.map((q, k) => { const m = miniAt(list, k); return `<button type="button" class="${KS}-mi" data-k="${k}" aria-label="${esc(label(q.a))}" style="transform:translate(${n1(m.x)}px,${m.y}px) rotate(${m.r.toFixed(2)}deg);z-index:${N - k}"><span class="${KS}-pmark"><span class="${KS}-etch"></span></span><i class="${KS}-warm"></i>${namesHtml(q.a, true)}</button>`; }).join("")}
     </div></div></div>`;
     sc = allL.querySelector(`.${KS}-scroll`); size = allL.querySelector(`.${KS}-size`); stage2 = allL.querySelector(`.${KS}-stage`);
     stage2.dataset.h = String(H2);

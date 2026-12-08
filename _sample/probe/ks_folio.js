@@ -42,7 +42,7 @@
     const rows = hit.map((e) => { const b = e.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight) return null; const nm = (e.className.baseVal ?? e.className).toString().replace(/pl-kupferstich-/g, "").split(" ")[0]; const vis = e.matches(`.${KS}-mi`) ? b.top < line - 20 : true; const end = e.matches(`.${KS}-mi`) && Number(e.dataset.k) >= r.querySelectorAll(`.${KS}-mi`).length - 2 && sc0(r); const bad = vis && (!e.matches(`.${KS}-mi`) || end) && (Math.min(b.bottom, innerHeight) > line + .5 || (b.left < 48 && b.bottom > innerHeight - 140)); return `${bad ? "紅" : "對"} ${nm} y${b.top.toFixed(0)}–${b.bottom.toFixed(0)} x${b.left.toFixed(0)}–${b.right.toFixed(0)}`; }).filter(Boolean);
     const bk = document.querySelector("[data-sv-back]"), bb = bk?.getBoundingClientRect(), top0 = bb && document.elementFromPoint(bb.left + bb.width / 2, bb.top + bb.height / 2);
     if (bb && !(top0 && bk.contains(top0))) rows.push(`紅 返回鍵被蓋住（最上面是 ${top0?.className || top0?.tagName}）`);
-    const cut = [...r.querySelectorAll(`.${KS}-zh, .${KS}-en, .${KS}-brass b, .${KS}-pn .c`)].filter((e) => !e.closest(`.${KS}-off`) && e.offsetParent && e.scrollWidth > e.clientWidth + 1).map((e) => `「${e.textContent}」${e.scrollWidth}>${e.clientWidth}`);
+    const cut = [...r.querySelectorAll(`.${KS}-nzh, .${KS}-en, .${KS}-brass b, .${KS}-pn .c`)].filter((e) => !e.closest(`.${KS}-off`) && e.offsetParent && e.scrollWidth > e.clientWidth + 1).map((e) => `「${e.textContent}」${e.scrollWidth}>${e.clientWidth}`);
     ok(`geo ${name}`, !rows.some((x) => x.startsWith("紅")), `線 ${line.toFixed(0)}｜${rows.slice(0, 14).join("｜")}${cut.length ? `｜被截的字 ${cut.join("、")}` : "｜沒有被截的字"}`);
   };
   const W = innerWidth, Hh = innerHeight;
