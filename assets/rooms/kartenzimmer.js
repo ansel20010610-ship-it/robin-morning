@@ -11,7 +11,7 @@
 //   the close look of one tapestry (ROUTE below; app.js viewWorld draws it with mapsHtml／wireMaps): the cloth itself, a gold knot for
 //     every place read, a tap on a knot gives its name, a second tap opens the piece; the two tapestries side by side, swiped (subview.js);
 //   on the wall the same knots on both tapestries (overlay), and the taps: a tapestry → the engine's camera takes it in (enterSub, 二、1)
-//     → its close look; at the threshold the globe → the close look of MAPPE-MONDE.
+//     → its close look; at the threshold the globe → a step toward it (lift, below) → the close look of MAPPE-MONDE.
 // The news-country page as it was has its own route (app.js viewWorld), from a 快訊's 「這則帶你去了」.
 // 子畫面規格：畫出來、不算圖；明暗跟時段（--sv-dark 四周暗下來、--sv-warm 燈下暖黃）；可點的在 CSS y 702 以上；只動 transform、opacity。
 // 掛毯的圖就是房間裡那兩幅的貼圖，金結的位置照同一套投影算（下面 pos），所以站上那兩幅的金結跟推近以後的這一頁是同一個位置。
@@ -123,7 +123,7 @@ export function wireMaps(root, which, list) {
       },
     },
   });
-  return () => { root.removeEventListener("click", onTap); close(); for (const im of root.querySelectorAll("img")) im.removeAttribute("src"); stop(); };
+  return () => { root.removeEventListener("click", onTap); close(); stop(); }; // 圖不拿掉：返回時這一頁還在淡出、拉回（拿掉就剩金結浮在空框上，12-08 23:2x 看到）
 }
 
 if (typeof document !== "undefined" && !document.querySelector(`style[data-room="${K}-maps"]`)) {
@@ -179,8 +179,39 @@ export function overlay(id, d, c) {
   }).join("");
 }
 
-// ——— a tap: the engine's camera takes it in (enterSub; 二、1, as 書房's 劃線本). Without the engine's (an older one): the page opens at once ———
+// ——— a tap on a tapestry: the engine's camera takes it in (enterSub; 二、1, as 書房's 劃線本). Without the engine's (an older one): the page opens at once ———
 const enter = (c, spec) => (c.enterSub ? c.enterSub(spec) : ((location.hash = spec.href), Promise.resolve("cut")));
+
+// ——— a tap on the globe: a step toward it, then its close look (as kupferstich.js does for the portfolio; the rough version 21:50 「ok」).
+// Not the engine's push: the globe stands at the picture's left edge, and a camera moved in on it shows what the still never saw (the
+// streaks at the doorway and under the stand, 12-08 23:2x). Moving in on it needs rendered push keyframes (as 前廳's letter rack, 二、5). ———
+const LIFT_MS = 380, LIFT_K = 1.45;
+function lift(root, [px, py], href) {
+  const s = root.querySelector(".pl-st"), from = location.hash;
+  if (!s || calm()) { location.hash = href; return null; }
+  root.classList.add("moving");
+  s.style.transformOrigin = `${f(px)}px ${f(py)}px`;
+  const a = s.animate([{ transform: "scale(1)" }, { transform: `scale(${LIFT_K})` }], { duration: LIFT_MS, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+  let done = false, timer = 0;
+  const end = () => { done = true; clearTimeout(timer); removeEventListener("hashchange", stop); };
+  const undo = () => { a.cancel(); s.style.transformOrigin = ""; };
+  function stop() {
+    if (done) return;
+    end(); undo();
+    if (root.dataset.at === AXIS) root.classList.remove("moving");
+  }
+  function go() {
+    if (done) return;
+    if (!(root.isConnected && root.dataset.at === AXIS && location.hash === from)) { stop(); return; }
+    end();
+    location.hash = href;
+    setTimeout(() => { if (root.isConnected && root.dataset.at === AXIS) { undo(); root.classList.remove("moving"); } }, 1500);
+  }
+  addEventListener("hashchange", stop);
+  timer = setTimeout(go, LIFT_MS + 250);
+  a.finished.then(go, () => {});
+  return stop;
+}
 
 export function wire(root, id, d, c) {
   if (id !== AXIS && id !== MAPS) return null;
@@ -190,10 +221,18 @@ export function wire(root, id, d, c) {
     : SHEETS.map((w) => [`kartenzimmer.tap_${w}`, ROUTE[w], `地圖掛毯 ${w === "world" ? "MAPPE-MONDE" : "ASIA ORIENTALIS"}，走近看`]);
   const taps = document.createElement("div"); taps.className = "pl-kartenzimmer-tap";
   taps.innerHTML = targets.map(([it, href, label]) => { const a = item(st, it); return a ? `<a href="${href}" data-it="${it}" style="${pc(inSafe(bb(a.quad).map((v, i) => v + (i < 2 ? -10 : 10))))}" aria-label="${esc(label)}"></a>` : ""; }).join("");
+  let stopLift = null;
   const onTap = (e) => {
     const a = e.target.closest("a[data-it]"); if (!a) return;
     e.preventDefault();
     if (root.classList.contains("moving") || !root.isConnected) return;
+    if (a.dataset.it === "kartenzimmer.globe") {
+      const g = item(st, "kartenzimmer.globe"), r = inSafe(bb(g.quad)), b = root.getBoundingClientRect(), k = b.width / 804;
+      const p = e.detail && k > 0 ? [(e.clientX - b.left) / k, (e.clientY - b.top) / k] : null;
+      const inside = p && p[0] >= r[0] && p[0] <= r[2] && p[1] >= r[1] && p[1] <= r[3];
+      stopLift = lift(root, inside ? p : [(r[0] + r[2]) / 2, (r[1] + r[3]) / 2], a.getAttribute("href"));
+      return;
+    }
     enter(c, { href: a.getAttribute("href"), item: a.dataset.it });
   };
   taps.addEventListener("click", onTap);
@@ -209,6 +248,6 @@ export function wire(root, id, d, c) {
   const mo = new MutationObserver(sync);
   if (id === MAPS) ims().forEach((im) => mo.observe(im, { attributes: true, attributeFilter: ["src", "style"] }));
   let off = false;
-  function undo() { if (off) return; off = true; mo.disconnect(); taps.removeEventListener("click", onTap); taps.remove(); }
+  function undo() { if (off) return; off = true; stopLift?.(); mo.disconnect(); taps.removeEventListener("click", onTap); taps.remove(); }
   return undo;
 }
