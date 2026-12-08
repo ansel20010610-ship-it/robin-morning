@@ -18,5 +18,12 @@
       "literature"
     ],
     "note": "精簡：civilization（格魯希，timeline）、mystery（印度河文字，number）；第 1 班正刊三欄齊全，未接手；validate 無機器腔 WARN，僅 mystery 字數 WARN"
+  },
+  "3": {
+    "finished_at": "2026-12-09T03:05:25+08:00",
+    "missing": [
+      "news"
+    ],
+    "note": "精簡：literature；football 比賽夜初稿，未派試讀"
   }
 }
