@@ -758,6 +758,8 @@ const INK = '#291f17';
 const INK_KEY = [R.palette, ...Object.values(R.shinies || {}), ...Object.values(R.forms || {})].some((p) => p && p.inkLine != null);
 let INK_PAGE = false; // 正在出銅版頁（單張、沒有片段）
 const inkA = (prop) => !INK_KEY ? ` ${prop}="${INK}"` : INK_PAGE ? ` ${prop}="${R.palette.inkLine || INK}"` : paint({ [prop]: 'inkLine' });
+// 同一個元素要兩個以上屬性都上墨色（例如 fill＋stroke）：照片段換時併成一個 style（分開呼叫 inkA 會寫出兩個 style 屬性、整層壞掉）；不換時跟逐個呼叫一樣
+const inkAs = (...props) => !INK_KEY || INK_PAGE ? props.map(inkA).join('') : paint(Object.fromEntries(props.map((p) => [p, 'inkLine'])));
 const L = m.L, uN = m.uN, uT = m.uT, UNDER = R.seams ? R.seams.under : 0, OVER = R.seams ? R.seams.over : 0;
 const kHead = (u) => u > uN ? 1 - 0.15 * clamp((u - uN) / OVER) : 1;
 const kBody = (u) => u < uN ? 1 - 0.22 * clamp((uN - u) / UNDER) : u > uT ? 1 - 0.15 * clamp((u - uT) / OVER) : 1;
@@ -1875,7 +1877,9 @@ function shadowSVG(id, withWash = true) {
   // 三、8 共用部位：投影可換色（琥珀、玻璃投淡金影）。原稿 "shadowTint": { fill:調色盤鍵, alpha:0.24, lines:0.75（排線濃淡，0＝不畫）, lineFill?:調色盤鍵 }，
   //   只改彩稿的投影層（銅版照舊墨線）；異色、形態照調色盤換。沒寫逐位不變。
   const ST = withWash && R.shadowTint;
-  if (withWash) s += ST ? `<path d="${d}"${paint({ fill: ST.fill })} fill-opacity="${fmt2(ST.alpha ?? 0.24)}" filter="url(#${id}b)" style="mix-blend-mode:multiply"/>` : `<path d="${d}" fill="#3b3128" fill-opacity=".24" filter="url(#${id}b)" style="mix-blend-mode:multiply"/>`;
+  // 換色投影照片段換時 paint 會帶 style，併進同一個 style（兩個 style 屬性整層壞掉）；不換色跟以前逐位一樣
+  const stF = ST ? paint({ fill: ST.fill }) : '', stS = stF.includes(' style="') ? stF.replace(' style="', ' style="mix-blend-mode:multiply;') + ` fill-opacity="${fmt2(ST && (ST.alpha ?? 0.24))}" filter="url(#${id}b)"` : `${stF} fill-opacity="${fmt2(ST && (ST.alpha ?? 0.24))}" filter="url(#${id}b)" style="mix-blend-mode:multiply"`;
+  if (withWash) s += ST ? `<path d="${d}"${stS}/>` : `<path d="${d}" fill="#3b3128" fill-opacity=".24" filter="url(#${id}b)" style="mix-blend-mode:multiply"/>`;
   if (!ST || (ST.lines ?? 0.75) > 0) s += `<g mask="url(#${id}m)"><path d="${lines}"${ST && ST.lineFill ? paint({ stroke: ST.lineFill }) : inkA('stroke')} stroke-width=".85" stroke-opacity="${ST ? fmt2(ST.lines ?? 0.75) : '.75'}" fill="none"/></g>`;
   return { defs, s };
 }
@@ -1988,7 +1992,7 @@ function sketchSVG() {
 // ---------------------------------------------------------------- 寫檔
 // 發光（三、8 共用部位，社長挑 R1 甲）：原稿寫 lumen（或 parts/glow.mjs 加的）才載入 lumen.mjs，沒寫逐位不變；層名 halo／bloom 要在 layers
 if (R.lumen && !['halo', 'bloom'].some((n) => LAYERS.includes(n))) throw new Error('原稿有 lumen（發光），layers 要有 "halo"、"bloom"（stack 也要；follow 寫跟哪一層動）');
-const LUMEN = R.lumen ? (await import(pathToFileURL(path.join(HERE, 'lumen.mjs')).href)).default({ R, P2, m, L, CAM, UNITS_D, paint, strokesQ, QG, rng, fmt, inkA }) : null;
+const LUMEN = R.lumen ? (await import(pathToFileURL(path.join(HERE, 'lumen.mjs')).href)).default({ R, P2, m, L, CAM, UNITS_D, paint, strokesQ, QG, rng, fmt, inkA, inkAs }) : null;
 const written = {};
 function write(name, str) { fs.writeFileSync(path.join(OUT, name), str); written[name] = Buffer.byteLength(str); }
 const outputs = R.outputs || ['layers', 'pages'];
