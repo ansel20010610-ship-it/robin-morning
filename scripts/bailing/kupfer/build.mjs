@@ -191,6 +191,11 @@ class Tube {
       }
       Lat.push(l); Up.push(cross(T[i], l));
     }
+    // ---- 三、9 核心三件之一 square（12-08，R3 丙；窗 5 同意）：截面繞中軸轉 roll（弧度），方截面的面朝向用；沒寫＝照舊 ----
+    if (o.roll) for (let i = 0; i < this.n; i++) {
+      const c = cos(o.roll), sn = sin(o.roll), l = Lat[i], u = Up[i];
+      Lat[i] = add(mul(l, c), mul(u, sn)); Up[i] = sub(mul(u, c), mul(l, sn));
+    }
     this.T = T; this.Lat = Lat; this.Up = Up;
     const s = o.prof.map((r) => r[0]);
     const fa = monotone(s, o.prof.map((r) => r[1])), fb = monotone(s, o.prof.map((r) => r[2]));
@@ -208,6 +213,10 @@ class Tube {
   }
   S(u, th, k = 1) {
     const f = this.fr(u), c = cos(th), zb = c < 0 ? c * this.belly : c;
+    if (this.sq) { // 三、9 square：sq＝超橢圓指數（2＝橢圓，7～12＝圓角方截面）；沿光線取半徑。模組的管寫 new ctx.Tube({…, sq, roll})
+      const r = pow(pow(abs(sin(th)), this.sq) + pow(abs(c), this.sq), -1 / this.sq);
+      return add(f.C, add(mul(f.Lat, k * f.a * sin(th) * r), mul(f.Up, k * f.b * zb * r)));
+    }
     return add(f.C, add(mul(f.Lat, k * f.a * sin(th)), mul(f.Up, k * f.b * zb)));
   }
   Ng(u, th) {
@@ -287,7 +296,7 @@ function shadeN(N, P, m = 0, albK = 1, ao = 0, wet = 1) {
 // ---------------------------------------------------------------- 立起這隻生靈
 function build() {
   const pts = R.spine.map(fromScreen);
-  const main = new Tube({ name: 'main', pts, prof: R.radius, frame: 'z', belly: R.belly ?? 1, rs: R.radiusScale || 1 });
+  const main = new Tube({ name: 'main', pts, prof: R.radius, frame: 'z', belly: R.belly ?? 1, rs: R.radiusScale || 1, ...(R.square ? { sq: R.square.p ?? 8, roll: (R.square.roll ?? 0) * PI / 180 } : {}) }); // 三、9 square：原稿 "square":{ p, roll（度）}＝方截面主幹
   const L = main.L;
   // 沒有 seams 的：整根主幹一個單元（見下面的單元段），頸縫＝0、尾縫＝L
   const uN = R.seams ? R.seams.neck * L : 0, uT = R.seams ? R.seams.tail * L : L;
@@ -1268,7 +1277,7 @@ const grainFilter = (id, seed = 4) =>
   `<feColorMatrix in="t" values="0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .07 -1.3 0 0 0 .66" result="g"/>` +
   `<feColorMatrix in="t" values="0 0 0 0 .94 0 0 0 0 .89 0 0 0 0 .78 1.4 0 0 0 -.86" result="w"/>` +
   `<feTurbulence type="fractalNoise" baseFrequency=".013" numOctaves="3" seed="${seed + 5}" result="b"/>` +
-  `<feColorMatrix in="b" values="0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .07 .8 0 0 0 -.36" result="bl"/>` +
+  `<feColorMatrix in="b" values="0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .07 ${R.grainBlot == null ? '.8' : fmt(0.8 * R.grainBlot)} 0 0 0 ${R.grainBlot == null ? '-.36' : fmt(-0.36 * R.grainBlot)}" result="bl"/>` + // 三、9 grainBlot：紙紋大斑的濃淡倍數（白身體上像髒斑；0＝不要；沒寫＝照舊）
   `<feMerge><feMergeNode in="bl"/><feMergeNode in="g"/><feMergeNode in="w"/></feMerge></filter>`;
 // 錘紋：金箔上一個個小錘痕的明暗與閃光
 const hammerFilter = (id, region) =>
@@ -1887,16 +1896,24 @@ function unitsSVG(name, id) {
   const us = units.filter((U) => U.layer === name);
   // 只在某些片段出現的單元（onlyIn）包一層開關，紙紋也自己帶（不算進整層的紙紋範圍，免得藏起來時那裡還有紙紋）
   const plain = [];
+  // 三、9 單元 grain:false（單元或它的 kind 寫）：這個單元不上紙紋。層裡有這種單元時整層紙紋改用 mask（照畫的次序：後畫的有紙紋單元壓上去照樣有紙紋）；沒有＝照舊 clipPath
+  const noGr = (U) => U.grain === false || (U.K && U.K.grain === false), useMask = us.some(noGr), mk = [];
   us.forEach((U, i) => {
     const uid = `${id}u${i}`, c = U.onlyIn ? only(onlyKey(U.onlyIn)) : '';
     if (c == null) return;
     const r = unitColorSVG(U, uid); defs += r.defs;
-    if (!c) { s += r.s; if (!U.inner && !clearOf(U)) plain.push(U.flat ? `<use href="#${uid}f" xlink:href="#${uid}f"/>` : `<path d="${polyD(U.poly)}"/>`); return; }
+    if (!c) { s += r.s; if (useMask) { if (noGr(U)) mk.push(`<path d="${polyD(U.poly)}" fill="#000"/>`); else if (!U.inner && !clearOf(U)) mk.push(`<path d="${polyD(U.poly)}" fill="#fff"/>`); } else if (!U.inner && !clearOf(U)) plain.push(U.flat ? `<use href="#${uid}f" xlink:href="#${uid}f"/>` : `<path d="${polyD(U.poly)}"/>`); return; }
+    if (noGr(U)) { s += `<g${c}>${r.s}</g>`; return; }
     defs += `<clipPath id="${uid}g"><path d="${polyD(U.poly)}"/></clipPath>`;
     s += `<g${c}>${r.s}<rect width="1200" height="900" filter="url(#${id}gr)" clip-path="url(#${uid}g)" opacity=".55"/></g>`;
   });
-  defs += `<clipPath id="${id}all">${plain.join('')}</clipPath>`;
-  s += `<rect width="1200" height="900" filter="url(#${id}gr)" clip-path="url(#${id}all)" opacity=".55"/>`;
+  if (useMask) {
+    defs += `<mask id="${id}all" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="900">${mk.join('')}</mask>`;
+    s += `<rect width="1200" height="900" filter="url(#${id}gr)" mask="url(#${id}all)" opacity=".55"/>`;
+  } else {
+    defs += `<clipPath id="${id}all">${plain.join('')}</clipPath>`;
+    s += `<rect width="1200" height="900" filter="url(#${id}gr)" clip-path="url(#${id}all)" opacity=".55"/>`;
+  }
   return { defs, s: `<g id="${id}" style="isolation:isolate">${s}</g>` };
 }
 // 一個分層檔：檔頭 <style>＋異色標記（用到哪些鍵才寫哪些）、defs、本體；沒有用到調色盤的（投影）跟 svgDoc 一樣
