@@ -647,15 +647,15 @@
    ]
   },
   "blue": {
-   "body": "#f2f6f8",
-   "bodyA": 0.6,
+   "body": "#3a62a8",
+   "bodyA": 0.55,
    "shade": "#86a0c6",
    "edge": "#5f7aa6",
    "sky": "#ffffff",
    "sheen": "#ffffff",
    "belly": "#f7f9fb",
-   "plum": "#1d4a9b",
-   "plumA": 0.55,
+   "plum": "#0f2e6a",
+   "plumA": 1,
    "eyeball": "#26324a",
    "iris": [
     "#9fb8e0",

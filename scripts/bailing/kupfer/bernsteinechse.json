@@ -672,9 +672,9 @@
    "coreA": 0.7
   },
   "blue": {
-   "body": "#f2f6f8",
+   "body": "#6f92c8",
    "bodyA": 0.5,
-   "shade": "#86a0c6",
+   "shade": "#3a62a8",
    "edge": "#7690b6",
    "sky": "#ffffff",
    "sheen": "#ffffff",
@@ -684,15 +684,15 @@
     "#cf9e36",
     "#86601a"
    ],
-   "toe": "#dde5ec",
+   "toe": "#4a72b8",
    "ground": "#fbfbf7",
    "glow": false,
    "belly": "#ffffff",
    "bellyA": 0.55,
    "bubble": "#ffffff",
    "straw": "#1d4a9b",
-   "core": "#ffffff",
-   "coreA": 0.5
+   "core": "#0f3a8a",
+   "coreA": 1
   }
  },
  "gilt": [

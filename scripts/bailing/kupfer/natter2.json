@@ -420,8 +420,8 @@
    "crownF": "#fff0b0"
   },
   "blue": {
-   "body": "#f2f6f8",
-   "bodyA": 0.55,
+   "body": "#1d4a9b",
+   "bodyA": 0.72,
    "shade": "#86a0c6",
    "edge": "#7690b6",
    "sky": "#ffffff",
@@ -438,7 +438,8 @@
    "glow": false,
    "crown": "#d9ac46",
    "crownA": 0.95,
-   "crownF": "#d9ac46"
+   "crownF": "#d9ac46",
+   "bellyA": 0.95
   }
  }
 }

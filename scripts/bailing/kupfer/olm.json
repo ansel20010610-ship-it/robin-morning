@@ -655,17 +655,18 @@
    "blush": "#c98a2a"
   },
   "blue": {
-   "body": "#f2f6f8",
-   "bodyA": 0.55,
+   "body": "#3a62a8",
+   "bodyA": 0.62,
    "shade": "#86a0c6",
    "edge": "#7690b6",
    "sky": "#ffffff",
    "sheen": "#ffffff",
-   "toe": "#dde5ec",
-   "gill": "#1d4a9b",
+   "toe": "#2f5aa0",
+   "gill": "#0f2e6a",
    "ground": "#fbfbf7",
    "glow": false,
-   "blush": "#c9d8ee"
+   "blush": "#fbfbf7",
+   "blushA": 0.6
   }
  },
  "gilt": [
