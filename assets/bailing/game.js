@@ -33,7 +33,8 @@
 //   回 { result: caught|fled|stay, caught, fled, shakes, item: 真的用了哪一樣, p, throws, done, next, fx, made, indiv }
 //     shakes：收到＝3（搖三下）；沒收到＝1 或 2（第幾下掙脫；差越多越早，v0 第 5 節）。
 //     stay：牠還在，next＝下一拋的預設道具，可以再拋。caught／fled：done=true，這處標成收到／逃走、存檔、更新「一眼」，
-//     fx＝這次遭遇的整串事件（見下）；made＝這次多出來的個體（收到的、孵出的…），indiv＝收到的那一隻。
+//     fx＝這一拋的事件（每拋各一串，畫面照它播）；all＝done 時才有：這次遭遇從第一拋到結束的整串（含前幾拋的 silver_used／gold_used，見下）；
+//     made＝這次多出來的個體（收到的、孵出的…），indiv＝收到的那一隻。
 // G.leave(uid)                 不拋了、走開：牠留在原處（status 仍是 wait），下次 meet 重新開始。
 // G.suggestItem(uid)           進行中的遭遇此刻預設拿哪一樣。
 //
@@ -717,6 +718,7 @@ export function throwBell(uid, { item, timing = false } = {}) {
   const fx = [];
   const res = E.throwOnce(W, st, enc, { item: used, timing: tm }, rng, fx);
   h.throws++;
+  (h.fxAll || (h.fxAll = [])).push(...fx);
   const out = { result: res, caught: res === "caught", fled: res === "fled", shakes: res === "caught" ? 3 : roll - p > (1 - p) / 2 ? 1 : 2,
     item: used, p, throws: h.throws, done: false, next: null, fx, made: [], indiv: null };
   if (res === "stay") {
@@ -731,6 +733,7 @@ export function throwBell(uid, { item, timing = false } = {}) {
   out.made = collect(before, fx, stir, stir.ctx, gc).map(copy);
   out.indiv = out.made.find((x) => x.via === "catch") || null;
   synth(before, fx);
+  out.all = [...h.fxAll, ...fx.filter((e) => !h.fxAll.includes(e))]; // 整串（含前幾拋的 silver_used／gold_used）
   live.delete(uid);
   out.done = true;
   save();
