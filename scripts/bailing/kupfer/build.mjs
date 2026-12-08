@@ -1018,10 +1018,12 @@ function unitWash(U) {
   const glaze = [0.62, 0.74, 0.86].map((th) => regionPolys(t, U.u0, U.u1, (u, a) => t.shadeS(u, a).D > th, 3));
   if (!wet) return { glaze, sky: [], lift: [], gilt: [], core: [], glow: [] }; // 啞光：沒有反光、提白、熔金、描金
   const sky = regionPolys(t, U.u0, U.u1, (u, a) => t.shadeS(u, a).sp > 0.16);
-  const glow = !U.K.glow ? [] : (U.layer === 'head' ? [0.4, 0.56] : [0.3, 0.47]).map((th) => regionPolys(t, U.u0, U.u1, (u, a) => t.shade(u, a).sp > th, 2.2));
+  // 流金（三、8 補件，編輯部自訂 12-08）：管有 giltShade（larva gildFlow 設的）時，熔金、描金照它的明暗算（節的鼓起不算進去：金沿身體流成一道，不在每節亮處各冒一塊）；沒有＝照舊
+  const tg = t.giltShade ? Object.assign(Object.create(t), { shade: t.giltShade }) : t;
+  const glow = !U.K.glow ? [] : (U.layer === 'head' ? [0.4, 0.56] : [0.3, 0.47]).map((th) => regionPolys(tg, U.u0, U.u1, (u, a) => tg.shade(u, a).sp > th, 2.2));
   const lift = [0.36, 0.5].map((th) => regionPolys(t, U.u0, U.u1, (u, a) => t.shade(u, a).sp > th, 2));
   // 描金：沿身體流過濕亮帶的細金線（不是一塊金）
-  const gilt = !U.K.gilt ? [] : longHatch(t, U.u0, U.u1, { h: 3.0, W: 1.9, c: 0, ds: 2.6, g: (q) => smooth(0.34, 0.8, q.sp) * (1 - 0.4 * q.m) * wet });
+  const gilt = !U.K.gilt ? [] : longHatch(tg, U.u0, U.u1, { h: 3.0, W: 1.9, c: 0, ds: 2.6, g: (q) => smooth(0.34, 0.8, q.sp) * (1 - 0.4 * q.m) * wet });
   const core = regionPolys(t, U.u0, U.u1, (u, a) => t.shade(u, a).sp > 0.8, 2);
   return { glaze, sky, lift, gilt, core, glow };
 }
