@@ -50,6 +50,9 @@ const WX_ZH = { clear: "晴", cloudy: "陰", fog: "霧", rain: "雨", storm: "�
 const SHINY_KEY = { moon: "moonwhite", gold: "goldleaf", blue: "blueware" }; // art.js 的異色鍵 → species.json rules.shiny.kinds
 const TENSE = { common: 1, uncommon: 1, rare: 2, legendary: 2 }; // 現身時的緊張：0 calm、1 wild、2 tight（撒一口降一級、掙脫一次升一級）
 const RING_ST = ["calm", "wild", "tight"];
+// 生靈吃的色調（只在場景色調是「一個顏色＋multiply」時）：場景照 manifest 的 tints[時辰].opacity，生靈只吃這裡的淡一點的值
+// （夜裡 0.66 蓋在生靈上太暗，遭遇員 12-08 回報）。manifest 那一筆有 creature（0–1）就用它；沒有就用這張表；表上沒有的時辰照場景。
+const CR_TINT = { night: 0.36, dusk: 0.3 };
 const PERIOD = 1150; // 按住時環一縮一放的週期（照試玩頁）
 const RM = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -58,6 +61,16 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = (v, n) => (Array.isArray(v) && v.length >= n && v.slice(0, n).every((x) => Number.isFinite(x)) ? v : null);
 // 這頁自己的 SVG id 一律換成 bl-mt-*（url(#…)、href="#…" 跟著換）
 const rid = (s) => s.replace(/(\bid=")bl-/g, "$1bl-mt-").replace(/url\(#bl-/g, "url(#bl-mt-").replace(/(href=")#bl-/g, "$1#bl-mt-");
+// "#rgb"／"#rrggbb"／"rgb(r,g,b)" → [r,g,b]；認不得回 null
+const rgbOf = (v) => {
+  const t = String(v || "").trim();
+  let m = /^#([0-9a-f]{3})$/i.exec(t);
+  if (m) return [...m[1]].map((h) => parseInt(h + h, 16));
+  m = /^#([0-9a-f]{6})$/i.exec(t);
+  if (m) return [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16));
+  m = /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i.exec(t);
+  return m ? [m[1], m[2], m[3]].map(Number) : null;
+};
 const kindOf = (n) => (/shadow/i.test(n) ? "shadow" : /lid/i.test(n) ? "lids" : /eye/i.test(n) ? "eyes" : /head/i.test(n) ? "head"
   : /tail/i.test(n) ? "tail" : /wing/i.test(n) ? "wing" : /body|torso/i.test(n) ? "body" : "other");
 
@@ -189,7 +202,7 @@ ${ph > 0.015 && ph < 0.985 ? `<path d="${lit}" fill="#f4ead0"/><path d="${lit}" 
 // ——— 頁面 ———
 export function openMeet(uid, { onClose } = {}) {
   const root = document.createElement("section");
-  root.className = "bl-try bl-meet";
+  root.className = "bl-try bl-meet is-boot is-boot-fx";
   root.dataset.style = "kupfer";
   root.dataset.phase = "load";
   root.setAttribute("aria-label", "百靈誌・遭遇");
@@ -1112,6 +1125,12 @@ export function openMeet(uid, { onClose } = {}) {
   const links = [css(new URL("./try.css", import.meta.url).href, "bl-try"), css(new URL("./meet.css", import.meta.url).href, "bl-meet")];
   const cssReady = () => Promise.all(links.map((l) => new Promise((res) => { if (l.sheet) res(); else { l.addEventListener("load", res, { once: true }); l.addEventListener("error", res, { once: true }); later(res, 2500); } })));
   set(tray, "translateY(30px)", 0); set(radar, null, 0);
+  // 第一次畫分幾格（WebKit 量過：整包一格畫完 100～160 ms）：這一格只畫鏡框與鏡片（底下觀測鏡的鏡框在同一處，看起來沒變），
+  // 下一格才鋪桌面與燈（is-boot 拿掉），再下一格鏡片裡的景淡入，再下一格托盤與雷達，最後一格共鳴環與蠟印那兩層（is-boot-fx，
+  // 都還是透明的）。托盤、雷達要淡入那一格才給畫。
+  tray.style.visibility = "hidden"; radar.style.visibility = "hidden";
+  const nextFrame = () => new Promise((res) => raf(() => res()));
+  const deskOn = nextFrame().then(nextFrame).then(() => { if (!dead) root.classList.remove("is-boot"); });
   [skyEl, air, fogL, wet].forEach((el) => set(el, null, 0)); // 跟底圖一起淡入（鏡片大小，不是整頁）
   (async () => {
     await cssReady();
@@ -1145,12 +1164,28 @@ export function openMeet(uid, { onClose } = {}) {
       skyEl.dataset.wx = wx?.cat || "";
     }
     const tint = hab.tint;
+    let lowT = null;
     if (tint) {
       const t = mk("div", "bl-mt-tint"), o = typeof tint === "object" ? tint : { color: tint }, f = typeof tint === "object" ? fileOf(tint) : /\.(svg|png|webp)$/i.test(tint) ? tint : null;
       t.style.background = f ? `url('${sceneUrl(f)}') 0 0/100% 100%` : o.color || o.fill || "transparent";
-      t.style.opacity = String(Number.isFinite(o.opacity) ? o.opacity : Number.isFinite(o.alpha) ? o.alpha : 0.3);
-      if (o.blend || o.mode || !f) t.style.mixBlendMode = o.blend || o.mode || "multiply";
+      const op = Number.isFinite(o.opacity) ? o.opacity : Number.isFinite(o.alpha) ? o.alpha : 0.3;
+      t.style.opacity = String(op);
+      const blend = o.blend || o.mode || (f ? null : "multiply");
+      if (blend) t.style.mixBlendMode = blend;
       air.append(t);
+      // 生靈吃淡一點的色調：上面這層（蓋在生靈與苔上）改用淡的濃度；差的那一截做成生靈「底下」一層實色 multiply（景照舊一樣暗）。
+      // 兩層相乘＝場景原本的色調：底層每個色版 = (1 − op·(1 − c)) ／ (1 − cr·(1 − c))。窗簷的苔在生靈前面，苔上另蓋一層同色、
+      // 照苔的形狀遮罩的底層，苔跟景一樣暗。只有「一個顏色＋multiply」才這樣分；圖檔或別的混合法照原樣一層。
+      const rgb = !f && blend === "multiply" ? rgbOf(o.color || o.fill) : null;
+      const crOp = Number.isFinite(o.creature) ? o.creature : CR_TINT[sc.slot];
+      if (rgb && Number.isFinite(crOp) && crOp >= 0 && crOp < op) {
+        t.style.opacity = String(crOp);
+        const low = rgb.map((c) => Math.round(Math.min(1, (1 - op * (1 - c / 255)) / (1 - crOp * (1 - c / 255))) * 255));
+        const lowCss = `rgb(${low.join(",")})`;
+        lowT = mk("div", "bl-mt-tint bl-mt-tintlow"); lowT.style.background = lowCss; lowT.style.mixBlendMode = "multiply";
+        scene.insertBefore(lowT, cr);
+        if (hab.moss) { const mt = mk("i", "bl-mt-mosst"); mt.style.background = lowCss; mt.style.setProperty("-webkit-mask-image", `url('${hab.moss}')`); mt.style.setProperty("mask-image", `url('${hab.moss}')`); mossImg.after(mt); }
+      }
     }
     if (hab.fog && hab.fog.url) {
       const r = hab.fog.rect || { x: 0, y: 0, w: vb0[0], h: vb0[1] }, w = mk("div", "bl-mt-fogw"), f = mk("img");
@@ -1173,10 +1208,16 @@ export function openMeet(uid, { onClose } = {}) {
     const urls = [hab.bg, hab.moss, hab.rain, hab.drip, hab.fog?.url, hab.sky?.url].filter(Boolean);
     await Promise.race([Promise.all([decodeUrls(urls), ...crImgs.map((e) => decodeEl(e)), ...cellEls.map((e) => decodeEl(e))]), wait(4000)]);
     if (dead || finished) return;
+    await deskOn; await nextFrame();
+    if (dead || finished) return;
     bg.src = hab.bg;
-    [bg, skyEl, air, fogL, wet].forEach((el) => play(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "ease-out" }));
+    [bg, lowT, skyEl, air, fogL, wet].filter(Boolean).forEach((el) => play(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "ease-out" }));
+    await nextFrame();
+    if (dead || finished) return;
+    radar.style.visibility = ""; tray.style.visibility = "";
     play(radar, [{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: "ease-out" });
     play(tray, [{ transform: "translateY(30px)", opacity: 0 }, { transform: "translateY(0px)", opacity: 1 }], { duration: 420, easing: "cubic-bezier(.2,.8,.3,1)" });
+    nextFrame().then(() => { if (!dead) root.classList.remove("is-boot-fx"); });
     blinkLoop(); mossLoop();
     await wait(420);
     if (dead || finished) return;

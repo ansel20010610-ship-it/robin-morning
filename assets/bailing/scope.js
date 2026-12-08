@@ -251,7 +251,8 @@ export function mountScope() {
   const root = document.createElement("section");
   root.className = "bl-sc";
   root.setAttribute("aria-label", "百靈誌 觀測鏡");
-  root.style.opacity = "0";
+  root.style.opacity = "0.001"; // 不是 0：開頁前幾格就先把桌面畫進這一層（看不出來），淡入那一格不用一次全畫
+  root.classList.add("is-boot");
   const sx = SCOPE.x, sy = SCOPE.y, cx = DIAL.cx, cy = DIAL.cy;
   const habPos = HABS.map((h, i) => { const a = ((i - 1) * DIAL.a * Math.PI) / 180; return [f1(cx + DIAL.r * Math.sin(a)), f1(cy - DIAL.r * Math.cos(a))]; });
   root.innerHTML = `${defsSvg()}${habDefs}
@@ -367,7 +368,21 @@ export function mountScope() {
     srcs.push(rain);
     return srcs;
   }
-  const showImgs = () => $$("img[data-src]").forEach((im) => { if (im.dataset.src && im.getAttribute("src") !== im.dataset.src) im.src = im.dataset.src; });
+  const showImgs = (el) => [...(el || root).querySelectorAll("img[data-src]")].forEach((im) => { if (im.closest(".bl-sc-pane.is-later") || !im.dataset.src || im.getAttribute("src") === im.dataset.src) return; im.src = im.dataset.src; });
+  // 開頁那一下只畫看得到的那一處：另兩處（is-later，visibility:hidden、圖還沒給 src）等淡入完再一處一處亮出來，
+  // 第一次開 app 時三張大場景圖不擠在同一格畫（WebKit 量過：擠在一起那格 120 ms 以上）。一動（拖、點銅章、自己轉）就全部立刻亮。
+  function revealPane(h) {
+    const p = panes[h];
+    if (!p || !p.classList.contains("is-later")) return;
+    p.classList.toggle("is-later", false);
+    showImgs(p);
+  }
+  const revealAll = () => HABS.forEach(revealPane);
+  function revealLater() {
+    const left = HABS.filter((h) => panes[h].classList.contains("is-later")).sort((a, b) => Math.abs(HABS.indexOf(a) - cur) - Math.abs(HABS.indexOf(b) - cur));
+    if (!left.length) return;
+    later(() => raf(() => { revealPane(left[0]); revealLater(); }), 260);
+  }
 
   // 色調：tints[時辰] = { color, opacity, blend }（也收字串顏色、{ file } 圖）
   function tintCss(t) {
@@ -587,6 +602,7 @@ export function mountScope() {
   // 室內那一處（manifest habitats[棲地].rain === false，溫室林緣）雨天不畫落雨
   function dry() { root.classList.toggle("is-dry", (habM(HABS[cur]) || {}).rain === false); }
   function goTo(i, instant) {
+    if (shown || !instant) revealAll(); // 開頁時那次 instant 不算；之後任何一轉都先讓三處都在
     i = Math.max(0, Math.min(HABS.length - 1, i));
     cur = i; lastHab = HABS[i]; markDial(); dry();
     halt();
@@ -618,6 +634,7 @@ export function mountScope() {
       if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
       if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
       d.on = true; dragged = true; touched = true;
+      revealAll();
       halt(); d.p0 = pos; d.x0 = e.clientX;
       try { lens.setPointerCapture(e.pointerId); } catch { /* ignore */ }
       closeSlip();
@@ -696,6 +713,7 @@ export function mountScope() {
   const cssReady = () => new Promise((res) => { const l = document.querySelector("link[data-bl-scope]"); if (l.sheet) res(); else { l.addEventListener("load", res, { once: true }); l.addEventListener("error", res, { once: true }); later(res, 2500); } });
   const json = (p) => Promise.race([fetch(ART(p)).then((r) => (r.ok ? r.json() : {})).catch(() => ({})), wait(3000).then(() => ({}))]); // 最多等 3 秒：抓不到就當沒有這些鍵
   const capped = (p, ms) => Promise.race([p, wait(ms)]);
+  const frame = () => new Promise((res) => raf(() => res()));
   setPos(0); markDial();
   (async () => {
     const [sm, tm] = await Promise.all([json("scene/manifest.json"), json("trace/manifest.json"), cssReady()]);
@@ -711,13 +729,20 @@ export function mountScope() {
     const w = r && (r.stirs || []).find((s) => s.status === "wait");
     const start = w ? habOf(w) : lastHab || "eaves";
     if (!touched) goTo(HABS.indexOf(start), true);
+    if (!touched) HABS.forEach((h, i) => { if (i !== cur) panes[h].classList.add("is-later"); });
     await capped(decodeUrls(srcs), 4000);
     if (dead) return;
+    // 分格畫：桌面（上面已經在畫）→ 鏡框、方位盤 → 鏡片裡那一處的景 → 才開始淡入；每一步隔一整格
+    await frame(); await frame();
+    if (dead) return;
+    root.classList.remove("is-boot");
+    await frame(); await frame();
+    if (dead) return;
     showImgs();
-    await wait(30);
+    await frame(); await frame();
     if (dead) return;
     shown = true;
-    play(root, [{ opacity: 0 }, { opacity: 1 }], { duration: 380 });
+    play(root, [{ opacity: 0 }, { opacity: 1 }], { duration: 380 }).then(() => { if (!dead) revealLater(); });
     // 第一份 look 比淡入晚到（天氣慢）：記號到了自己淡入；還沒碰過畫面的話，鏡子順順轉到有動靜的那一處
     if (!r) first.then((r2) => { if (dead || !r2 || touched || moving || pos !== cur) return; const w2 = (r2.stirs || []).find((s) => s.status === "wait"); if (w2) goTo(HABS.indexOf(habOf(w2))); });
     later(tick, 30000);

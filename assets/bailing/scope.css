@@ -5,7 +5,8 @@ html.bl-sc-on, html.bl-sc-on body { overflow: hidden; }
 html.bl-sc-on .nav { visibility: hidden; } /* 蓋住 app 的底列 */
 html.bl-sc-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播放列照舊浮在最上面、貼底 */
 
-.bl-sc { position: fixed; inset: 0; z-index: 31; overflow: hidden; overflow: clip; background: #1c1108; color: #2a1d10; contain: strict;
+/* will-change：整頁一直是同一個合成層，開頁淡入完、動畫拿掉時不換層重畫整頁（WebKit 量過：第一次開那一下 120 ms） */
+.bl-sc { position: fixed; inset: 0; z-index: 31; overflow: hidden; overflow: clip; background: #1c1108; color: #2a1d10; contain: strict; will-change: opacity;
   touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
   font-family: "Noto Serif TC", "Songti TC", serif; line-height: 1.5; }
 .bl-sc img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; display: block; pointer-events: none; -webkit-user-drag: none; }
@@ -41,6 +42,8 @@ html.bl-sc-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播
 /* 三處棲地排成一條；只動 transform */
 .bl-sc-strip { position: absolute; left: 0; top: 0; height: 100%; will-change: transform; }
 .bl-sc-pane { position: absolute; top: 0; overflow: hidden; overflow: clip; }
+.bl-sc.is-boot .bl-sc-stage { visibility: hidden; } /* 開頁頭幾格只畫桌面（scope.js 分格畫） */
+.bl-sc-pane.is-later { visibility: hidden; } /* 開頁時看不到的那兩處：淡入完才一處一處亮（scope.js revealLater） */
 .bl-sc-scene, .bl-sc-marks { position: absolute; }
 .bl-sc-gap { position: absolute; z-index: 1; top: 0; margin-left: -10px; padding: 0 10px; box-sizing: content-box; pointer-events: none;
   background: linear-gradient(90deg, rgba(14, 8, 3, 0), #140b04 18%, #20140a 50%, #140b04 82%, rgba(14, 8, 3, 0)); }
@@ -140,8 +143,10 @@ html.bl-sc-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播
 .bl-sc-x { position: absolute; right: 10px; top: 0; width: 42px; height: 42px; pointer-events: auto; }
 .bl-sc-x svg { position: absolute; left: 4px; top: 4px; width: 34px; height: 34px; }
 
-/* 遭遇開著：後面這頁的動畫先停 */
-.bl-sc.is-away *, .bl-sc.is-away *::before, .bl-sc.is-away *::after { animation-play-state: paused !important; }
+/* 遭遇開著：後面這頁的動畫先停。只點名有 CSS 動畫的那幾個（不用 *：那會連鏡框 SVG 幾百個節點一起重算樣式、
+   連帶重畫錘紋濾鏡，WebKit 量過進遭遇那一格多 40～60 ms） */
+.bl-sc.is-away :is(.bl-sc-flow, .bl-sc-moss, .bl-sc-rainw, .bl-sc-dripw, .bl-sc-fogw, .bl-sc-fog-drift, .bl-sc-fog-a, .bl-sc-fog-b,
+  .bl-sc-rain, .bl-sc-drip-hang, .bl-sc-drip-fall, .bl-sc-mark-glow, .bl-sc-spark) { animation-play-state: paused !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .bl-sc *, .bl-sc *::before, .bl-sc *::after { animation: none !important; transition: none !important; }
