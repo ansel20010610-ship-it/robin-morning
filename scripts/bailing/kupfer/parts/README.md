@@ -4,6 +4,7 @@
 > **凍結（12-08）**：三、7 共用部位做完。build.mjs、beak、feather、wing、pattern、fin、appendage、glass、frog 只給參數，不改程式。要改先在接力單提。
 > 參數全表在本檔最後「參數表」。40 種各從哪組參數起手，見 `接力單_附件/三7_1208/共用部位/參數表.md`。
 > 看圖用 `look.mjs`，見「一鍵看圖」。
+> **三、8 補件（12-08 20:xx，工作樹 ar8fix）**：larva 胸足／趾鉤／頭殼／流金、pattern grains 的 fill／op、limbs before／after 跟著搬層＋認模組單元、regal 補異色標記；卡上補了 eye.far、th／sweep 方向、goldBody、leaf、tube 實測。都是有寫才開，已畫的逐位不變。紀錄 `接力單_附件/三8_1208/共用部位/補件_2000/紀錄.md`。
 > **三、8 核心（12-08）加了四個開關**，都是有寫才開、沒寫逐位不變：`caps`（直立管端面）、扁片 `marks`／`dots`（片上花紋）、limbs 的 `before`／`after`（腿的次序）、調色盤 `inkLine`（刻線墨色）。對照表 `接力單_附件/三8_1208/核心/缺口表_三8.md`。
 
 一條進化線的畫師只動兩樣東西：自己的原稿 `scripts/bailing/kupfer/<id>.json`，需要新部位時再加 `parts/<名>.mjs`。`build.mjs` 不用改。
@@ -71,7 +72,7 @@ export default function (ctx, spec) {           // spec＝原稿 parts 裡那一
   ]
   ```
 - 欄位：
-  - `th`：截面角度範圍。0＝背中線，π＝腹中線，預設兩側對稱（用 |th|）。`"signed": true` 照正負算，負＝近側。
+  - `th`：截面角度範圍。0＝背中線，π＝腹中線，預設兩側對稱（用 |th|）。`"signed": true` 照正負算，負＝近側（**頭朝左**的身體；頭朝右時反過來，負＝遠側。見下面「th 與 sweep 的方向」）。
   - `s`：沿這根管的位置（0 吻端～1 尾尖），沒寫＝整根。
   - `soft`：交界的柔度（畫面 px，預設 5）。
   - `round: true`：在 `th`×`s` 那個範圍裡畫成橢圓（一塊斑）。
@@ -79,6 +80,15 @@ export default function (ctx, spec) {           // spec＝原稿 parts 裡那一
 - 後寫的區蓋前面的。
 - `fill`／`alpha` 是調色盤的鍵，`shinies`、`forms` 照樣換得了。`alpha` 沒寫就用單元本身的不透明度。
 - 側上方看下去，腹面大多在陰影裡、看不太到。要顯眼的分界放在背上或上半側。
+
+### th 與 sweep 的方向（三、8 補件，照 build.mjs 的管框架實算）
+
+- 主幹每一點的截面框：T＝中軸往 s 增加的方向（吻端→尾端）；Lat＝`norm(Z×T)`（水平、跟中軸垂直）；th 0＝`T×Lat`＝**世界的「上」投到截面上**（截面上最朝天的那邊）；th 正＝Lat 那側。
+- 橫放：頭朝左（s 往右增）→ th 0 朝天、th 正＝遠側、負＝近側；頭朝右 → th 正＝近側、負＝遠側。
+- 斜放（頭高尾低或反過來）：th 0 仍是「截面上最朝天」那邊，跟著中軸傾斜，不是畫面上方。
+- 直立（s 0 在頂、往下長，像 moos1、waldkauz）：頂端**往後仰**（遠處）→ th 0 朝看的人（略朝上）、th 正＝畫面右；頂端往前傾 → th 0 朝遠處。
+- **離垂直 11.5° 以內**（中軸水平分量 < 0.2）框會換算法：th 0 改朝遠處（+y）、th 正改朝畫面左。直立的身體至少往後仰 12°（README C 寫 10～20°，取 12 以上），不然朝鏡頭的臉、苔、眼位會整個翻到背面。
+- tuft `sweep:[a,b,c]`＝a·T＋b·Lat＋c·(th 0)：直立往後仰的身上 a 正＝往下（負＝往上立）、b 正＝畫面右、c 正＝朝看的人；橫放頭朝左 a 正＝往尾、b 正＝往遠側、c 正＝朝天。（tuft 檔頭寫的「往近側」只對頭朝右的身體。）
 
 ### 3. 眼圈 `eye.ring`
 
@@ -184,7 +194,7 @@ export default function (ctx, spec) {           // spec＝原稿 parts 裡那一
 | `layers`／`stack`／`follow`／`pivots` | 預設 shadow／tail／body／head／eyes／lids | 鳥要 `wing`、`branch` 層就自己寫全 |
 | `limbs` | `[{ name, side, at, root, joints, prof, toes? }]` | 核心四肢（管）。蛙類用 frog 模組 |
 | `eye` | `{ s, theta, r, protrude, up, dome, pupil?, ring? }` | 沒寫＝無眼 |
-| `eye.far` | 不寫／`"hide"`／`"clip"` | **新**。hide＝不畫遠側眼（鳥、魚、蛇）；clip＝照畫、被頭的外形遮掉（蛙蟾，閉眼也跟著閉） |
+| `eye.far` | 不寫／`"hide"`／`"clip"` | **新**。不寫＝兩眼都畫在最上面（**正面朝人的臉要兩眼都看得到就是不寫**）；hide＝不畫 th 正那隻（「遠側」＝th 正，見「th 與 sweep 的方向」）；clip＝那隻只留**伸出頭外形**的部分（蛙蟾頭頂的眼丘，閉眼也跟著閉）——兩眼都在臉正面時那隻整顆在外形裡，會整顆不見（moos 畫師 m1a／m1b 踩過） |
 | `eye.glow` | `{ fill:"eyeGlow", r:2.4, alpha:0.7 }` | **新**。燈一樣的眼（柔光暈），調色盤要有 eyeGlow |
 | `eye.ring` | `{ w, fill:"eyeRing", alpha? }` | 眼圈 |
 | `wet` | 1；數字或 `{ "*":…, 單元名／kind:… }` | 濕亮（0 啞光） |
@@ -192,10 +202,12 @@ export default function (ctx, spec) {           // spec＝原稿 parts 裡那一
 | `zones` | `[{ fill, alpha?, th, s?, soft:5, round?, signed?, units?, onlyIn?, tone? }]` | 底色分區。**新** `tone`：1.15＝淺一點（排線疏、點刻少），0.85＝深 |
 | `stripes` | 蠑螈的赤紋 | 沒寫、調色盤也沒有 stripe 鍵＝不出赤紋層（**新**：不用再寫空的 stripe 鍵） |
 | `mouth`、`gular`、`nostril`、`parotoid`、`costal`、`warts`、`pores`、`tailRings`、`crown` | 照 molch2／molch3 | 兩棲專用的細節，有寫才畫 |
-| `gilt`、`shinies`、`forms` | 照 nacht2 | 描金漸層、異色（#moon／#gold／#blue）、形態（#form-鍵） |
+| `gilt`、`shinies`、`forms` | 照 nacht2 | 描金漸層、異色（#moon／#gold／#blue）、形態（#form-鍵）。#gold 的 `body:"url(#goldBody)"` 要原稿**自己帶** `goldBody` 色標表（照 nacht2 抄），沒帶就停下 |
+| 調色盤 `leaf`、`gild`、`glow`、`hammer` | 旗標 | **保留鍵**（核心當開關讀，值會被轉成是／否）：`leaf`＝金箔異色的箔縫、`gild`＝描金、`glow`＝熔金、`hammer`＝錘紋。**葉子的顏色別叫 leaf**（寫成 `leafC`、`foliage`…），不然顏色沒了、還開了箔縫 |
+| `layers`／`follow`（沒有 seams 時） | 要自己寫 | 沒有 seams＝主幹一整個單元在 body 層，預設的 layers 裡 tail／head 兩層是空的、眼睛預設跟 head 動：**要寫** `"layers":["shadow","body","eyes","lids"]`、`"follow":{"eyes":"body","lids":"body"}`（mondspinner1、moos1 照這樣） |
 | `parts` | `[{ use, …, onlyIn?, wet?, shadow?, silhouette?, stipple?, inner? }]` | 掛模組；這幾個共用開關寫在那一項＝整個模組都照它 |
 | `caps` | 不寫／`true` | **三、8 新**。直立管的端面：整圈看得到的截面不取輪廓點，端頭沿外形補齊（不再裂成 V）；平切的端面畫成橢圓。整隻的管（主幹、四肢、模組的管）都開；模組的管也可以自己寫 `new ctx.Tube({…, cap:true})`。見下面「直立的身體」 |
-| `limbs[].before`／`after` | 單元名 | **三、8 新**。這條腿（連趾）搬到那個單元前／後畫。六足有 seams 時，遠側腿寫 `"before":"tail"` 才不會壓在腹（tail 單元）上 |
+| `limbs[].before`／`after` | 單元名 | **三、8 新**。這條腿（連趾）搬到那個單元前／後畫，**也搬進那個單元的層**（補件 12-08：有 seams 時腹在 tail 層、腿在 body 層，只換次序蓋不過層的疊放）。六足有 seams 時，遠側腿寫 `"before":"tail"`＝畫在腹後面（代價：跟著 tail 層的樞軸動）。也可以寫部位模組的單元名（`elytra`、`larvaHead`…）：甲蟲近側腿寫 `"after":"elytra"` 壓在殼緣上。圖 `補件_2000/六足seams_變體.png` |
 | `palette.inkLine` | 色 | **三、8 新**。刻線墨色（排線、外框、眼、投影線），`shinies`／`forms` 可以各自改（例：#blue 給深鈷）。不叫 `ink`：elster、戴勝的調色盤已經有 `ink`（黑羽）。regal 只認預設墨色，寫了 inkLine 的那套金線套不上 |
 
 單元（模組回的）可以多寫的新欄位：
@@ -239,7 +251,7 @@ export default function (ctx, spec) {           // spec＝原稿 parts 裡那一
 - 圖：`wing_變體.png`。張開的翅片數多，注意 1600 KB。
 
 **pattern**（花紋）
-- `line`、`patches`：照舊，見檔頭。
+- `line`、`patches`：照舊，見檔頭。`line.pts` 的 `[s, 中心角, 半寬]`：**中心角與半寬都是弧度**（截面角），不是世界單位。
 - **新** `bands`：`{ at:[[s0,s1]…] 或 {from,to,n,width}, th:[0,π], fill?, dark?, soft:3 }`。
 - **新** `spots`：`{ pts:[[s,th,r]…] 或 row:{from,to,n,r}, fill?, dark? }`。
 - **新** `streaks`：`{ n:30, seed, s, th, len:[0.03,0.08], w:2, dark:0.8 }`，只刻線。
@@ -247,6 +259,7 @@ export default function (ctx, spec) {           // spec＝原稿 parts 裡那一
 - **新** `gradient`：`{ s, th, fills:[…], soft:14, signed }`。
 - **新** `scales`：`{ s, th, size:18, depth:2 }`，size 不要小於 15。
 - `fill`＝上色，每塊約 5 KB；`dark`＝只刻線，不加大小。dark 的方向照 tone.stripe。
+- **淺色斑**（分區、spots、dome 白點都一樣）：分區是乘在紙上的底色，最淺只到紙色，排線照刻，淺斑在灰身上會被排線吃掉。繞法：那塊寫 `tone` 1.6～1.8（排線退掉）；比紙還白的小點用 grains 的 fill（畫在排線上面）。圖 `補件_2000/grains_補件_變體.png`。
 - 圖：`pattern_變體.png`。
 
 **fin**（鰭，**新**）共用：`fill:"fin", alpha:"finA", rays:{ step:4, W:0.8, angle? }, wet:0.6, layer／after／before, name`。
@@ -309,6 +322,7 @@ export default function (ctx, spec) {           // spec＝原稿 parts 裡那一
 | `lumen` | 一個或一串光源，見 `lumen.mjs` 檔頭 | 向量暈光（社長挑甲）。layers 與 stack 要有 `halo`、`bloom`，follow 寫跟哪層動 |
 | `grains`（pattern 加進來） | 見 pattern 10 | 主幹貼面顆粒：墨點或提白點 |
 
+- regal 丙＋lumen：halo 層四套光色一樣時，build 不寫異色標記；regal 注入流金規則時會補上 `<g id="moon"/>`…（補件 12-08）。光的異色照原稿 shinies 的 `lumen`／`lumenCore`，沒寫沿用原色。
 - 線法的 `stipple` 是**點距**（越小越密、檔案越大）：館內 3～3.6。寫 0.6 一隻會到 10 MB（三、8 踩過）。
 - 鈍頭正對看的人（水滴前端、蛹頭）出黑刺：原稿寫 `"caps": true`，不用改核心。
 
@@ -318,18 +332,18 @@ export default function (ctx, spec) {           // spec＝原稿 parts 裡那一
 
 | 模組 | 做什麼 | 主要參數 | 大小（實測，除非寫推算） |
 |---|---|---|---|
-| `tuft` | 毛、苔、垂絲、鬃（社長挑丙 strand） | `s, th, roots?, up, sweep, n, per, len, r, curl, droop, spread, fills, leafP, body:"flat"\|"tube"` | 扁片毛一根約 2.2 KB（苔 120 根 +277 KB、絨毛 160 根 +303 KB、垂絲 46 根 +88 KB）；tube 一根約 6.5 KB。獅鬃 150 根約 330 KB（推算）。毛長在身體正面看不太出來，長在外形邊上才讀得到 |
+| `tuft` | 毛、苔、垂絲、鬃（社長挑丙 strand） | `s, th, roots?, up, sweep, n, per, len, r, curl, droop, spread, fills, leafP, body:"flat"\|"tube"` | 一根的錢**跟長度走**（補件 12-08 實測，moos1 含三套異色、無小葉，136 根相減）：flat len 60 約 3.2 KB、len 100 約 4.2 KB（len 50 的苔約 2.2 KB）；**tube len 60 約 12.8 KB、len 100 約 18 KB**（原寫 6.5 KB 偏低；r 1.8 對 0.95 只差 2%）。moos1 改 tube、根數照 R2 丙（22×3＋小葉）：len 100 1,772 KB、len 60 1,605 KB，**都超 1600**（flat 定稿 1,424 KB）。獅鬃 150 根 flat 約 500～600 KB（推算）。毛長在身體正面看不太出來，長在外形邊上才讀得到。並排圖 `補件_2000/tuft_tube_並排402.png` |
 | `plant` | 莖、寬葉、窄葉、羽狀葉、扇葉、鱗莖、花苞 | `stems[], leaves[{type}], bulbs[]`；`pts` 或 `from` | 莖＋寬葉×2 +127 KB；羽狀＋扇＋窄葉×2＋花苞 +445 KB |
 | `bloom` | 花瓣圈、花盤＋籽螺旋、萼片、雄蕊 | `items[{ at, face, petals, disc, sepals, stamens }]` | 三朵 +406 KB；向日葵約 250 KB |
 | `branch` | 鹿角、樹枝、根鬚，末端小葉／芽 | `root\|on, dir, len, r, depth, fork, angle, shrink, thin, bend, droop, twist, side, max, tips` | 一根管約 8～15 KB |
 | `dome` | 菌帽、鈴花、杯、半球殼，帶柄、白點、色帶 | `items[{ at\|on, axis, lean, shape, h, r, flare, stem, spots, bands }]` | 六個殼含柄約 +210 KB |
 | `scale` | 松果鱗、栗刺、樺皮、音梳 | `shape, s, th, rows, per, len?, w?, lift, jitter, taper, rimFill` | 松果 41 片 +103 KB、栗刺 81 根 +92 KB、音梳 8 片 +26 KB |
-| `larva` | 節溝、頭殼、背甲板、腹足、尾角（身體仍是主幹） | `segs, head, plates{mode}, prolegs, horn` | 節溝 0 KB；毛蟲整隻 300 KB、螢幼 370 KB |
+| `larva` | 節溝、頭殼、背甲板、腹足、尾角（身體仍是主幹）；補件：胸足、趾鉤、硬頭殼、流金 | `segs, head{shell, ocelli, mouth}, plates{mode}, legs, prolegs{hooks}, horn, gildFlow` | 節溝 0 KB；毛蟲整隻 300 KB、螢幼 370 KB；頭殼＋大顎＋胸足 3＋腹足 5（趾鉤）約 +42 KB（mondspinner1 實測）。**開描金要寫 `gildFlow:true`**，不然每節鼓起的亮處各冒一塊橘金斑。胸足用 `legs`，別掛兩次 larva（單元名撞、節溝畫兩次）。起手 `lv_a.json` 的調色盤寫的是 `skin`，**沒作用**（身體色鍵是 `body`）。圖 `補件_2000/larva_補件_變體.png` |
 | `elytra` | 翅鞘殼：縫、縱溝、刻點、殼緣、放射金紋、圓斑 | `s, grow, lift, tip, shoulder, suture, grooves, pits, rim, rays, spots, gilt` | 整隻含身體 540 KB 起；放射紋一道約 50 KB |
 | `insectwing` | 蛾蝶翅（lepi）、膜翅（membrane），攤開／屋脊／翅芽（社長挑丙） | `mode, pose, fore{at, ang, len, w, th, eye, bars}, hind, sides, scale, dihedral, margin, velvet, veins, dust` | 孔雀蛺蝶 431 KB、屋脊 440 KB、膜翅 325 KB、翅芽 312 KB（整隻） |
 | `glow` | 發光節、圓光、光尾、星塵（包 lumen，社長挑甲） | `type: segment\|point\|trail\|dust` | 一個光源 2～6 KB；光尾約 6 KB |
 | `pattern` 9 `eyes` | 主幹上幾枚同心眼紋＋亮點 | `[{ at, r, fills, dark, glint }]` | 一圈一塊分區約 5 KB |
-| `pattern` 10 `grains` | 主幹貼面顆粒（砂糖、粗皮、銀點） | `{ n, s, th, r, seed, light? }` | 一點約 30 bytes |
+| `pattern` 10 `grains` | 主幹貼面顆粒（砂糖、粗皮、銀點） | `{ n, s, th, r, seed, light?, fill?, op? }` | 一點約 30 bytes。`light` 點顏色固定 sheen、不透明度 0.7×wet、半徑最大 1.3：wet 低就看不到。**銀白細點寫 `fill`／`op`**（補件）：自己顏色、不綁 wet、半徑照 r、畫在排線上面、裁在外形裡（不溢出），例 `{ n:900, r:[0.7,1.3], fill:"sheen", op:0.85 }` |
 
 `glass`、`appendage` 照借（三、7 的），三、8 沒改。`scarab`、`mandible`、`lacewing` 是專屬，留給那幾條線的畫師。
 

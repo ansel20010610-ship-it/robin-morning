@@ -774,16 +774,22 @@ if (R.seams) {
 }
 // 肢的次序（三、8 核心，編輯部自訂 12-08；六足、蛛形用）：原稿 limbs[] 那一條寫 "before":"<單元名>" 或 "after":"<單元名>"
 //   ＝這條腿（連趾）搬到那個單元前／後畫。例：遠側後腿寫 before:"tail"＝畫在腹（尾那個單元）後面，不壓在腹上。沒寫＝照舊（遠側在身前、近側在身後）。
-{
-  const moving = units.filter((U) => U.limb && (U.limb.LM.before || U.limb.LM.after));
-  for (const U of moving) {
-    const LM = U.limb.LM, grp = units.filter((V) => V === U || (V.kind === 'toe' && V.name.startsWith(LM.name + 'Toe')));
-    for (const V of grp) units.splice(units.indexOf(V), 1);
-    const ref = LM.before || LM.after, j = units.findIndex((V) => V.name === ref);
-    if (j < 0) throw new Error(`limbs 的 ${LM.name}：${LM.before ? 'before' : 'after'}「${ref}」找不到（核心單元是 tail／body／head 與各肢名）`);
-    units.splice(LM.before ? j : j + 1, 0, ...grp);
+//   三、8 補件（12-08）：腿（連趾）跟著搬進那個單元的層（有 seams 時腹在 tail 層、腿在 body 層，只搬單元次序蓋不過層的疊放次序；
+//   搬進 tail 層＝遠側腿真的在腹後面，代價是跟著 tail 層的樞軸動）；那個名字是部位模組的單元（larva、elytra…）時，等模組單元插好再搬。
+const LIMB_LATER = [];
+function moveLimb(U, final) {
+  const LM = U.limb.LM, grp = units.filter((V) => V === U || (V.kind === 'toe' && V.name.startsWith(LM.name + 'Toe')));
+  const ref = LM.before || LM.after;
+  if (!units.some((V) => V.name === ref)) {
+    if (!final) { LIMB_LATER.push(U); return; }
+    throw new Error(`limbs 的 ${LM.name}：${LM.before ? 'before' : 'after'}「${ref}」找不到（核心單元是 tail／body／head 與各肢名，部位模組的單元寫它的 name）`);
   }
+  for (const V of grp) units.splice(units.indexOf(V), 1);
+  const j = units.findIndex((V) => V.name === ref);
+  for (const V of grp) V.layer = units[j].layer;
+  units.splice(LM.before ? j : j + 1, 0, ...grp);
 }
+for (const U of units.filter((U) => U.limb && (U.limb.LM.before || U.limb.LM.after))) moveLimb(U, false);
 function pushLimb(l) {
   for (const t of l.toes) units.push({ name: t.name, layer: 'body', kind: 'toe', t, u0: 0, u1: t.L, outline: [{ pts: () => contourSide(t, 0, t.L, 'A').concat(contourSide(t, t.L, 0, 'B')), rampIn: 5, rampOut: 5 }] });
   const t = l.leg, u0 = max(0, t.uExit - 5);
@@ -949,13 +955,18 @@ function mainDetails(u0, u1) {
     }
   }
   // 顆粒（三、8：pattern 的 grains 加進 R.grains；沒寫＝不畫）：墨點（砂糖、粗皮）或提白點（light：銀點，要 wet 才看得到）
+  //   三、8 補件（編輯部自訂 12-08；有寫 fill 或 op 才走這條，沒寫逐位不變）：自己的顏色（調色盤鍵，異色照換）、不透明度、半徑（畫面 px，不夾到 1.3），
+  //   不綁 wet；只進彩稿、裁在單元外形裡（不溢出外框）。
+  const grainsC = [];
   for (const G of R.grains || []) {
     const gr = rng(G.seed ?? 1), [sa, sb] = G.s || [0.1, 0.9], [ta, tb] = G.th || [-2.6, 2.6], [r0, r1] = G.r || [0.8, 1.6];
+    const cg = (G.fill != null || G.op != null) ? { fill: G.fill || 'sheen', op: G.op ?? 0.9, cls: [r0, (r0 + r1) / 2, r1], dots: [] } : null;
     for (let i = 0; i < (G.n ?? 200); i++) {
       const u = mix(sa, sb, gr()) * L, th = mix(ta, tb, gr()), rr = mix(r0, r1, gr());
       if (!inR(u) || !t.inArc(th, t.arcAt(u), 0.05)) continue;
-      (G.light ? liftDots : dots).push({ p: P2(t.S(u, th)), r: rr });
+      (cg ? cg.dots : G.light ? liftDots : dots).push({ p: P2(t.S(u, th)), r: rr });
     }
+    if (cg && cg.dots.length) grainsC.push(cg);
   }
   // 尾環
   const TR = R.tailRings;
@@ -974,7 +985,7 @@ function mainDetails(u0, u1) {
       gold.push(...lineOn((u) => edge(u, 1.4), a, b, 1.6 / K(), (u, q) => { const s0 = m.stripeAt(u).find((x) => x.p === pc); if (!s0) return 0; const p = P2(t.S(q[0], q[1])), cc = P2(t.S(u, s0.c)), nv = n2(sub2(p, cc)); return (0.5 + 0.9 * noise1(u / 9, 90 + side + pc.seed)) * smooth(0.45, 0.62, noise1(u / 16, 95 + side + pc.seed)) * smooth(0.05, 0.6, nv[0] * L2[0] + nv[1] * L2[1]) * smooth(0, 8, min(u - pc.ua, pc.ub - u)); }));
     }
   }
-  return { strokes, dots, lifts, liftDots, gold };
+  return { strokes, dots, lifts, liftDots, gold, ...(grainsC.length ? { grainsC } : {}) };
 }
 
 // 一個單元的墨線（排線、點刻、細節）
@@ -1018,10 +1029,12 @@ function unitWash(U) {
   const glaze = [0.62, 0.74, 0.86].map((th) => regionPolys(t, U.u0, U.u1, (u, a) => t.shadeS(u, a).D > th, 3));
   if (!wet) return { glaze, sky: [], lift: [], gilt: [], core: [], glow: [] }; // 啞光：沒有反光、提白、熔金、描金
   const sky = regionPolys(t, U.u0, U.u1, (u, a) => t.shadeS(u, a).sp > 0.16);
-  const glow = !U.K.glow ? [] : (U.layer === 'head' ? [0.4, 0.56] : [0.3, 0.47]).map((th) => regionPolys(t, U.u0, U.u1, (u, a) => t.shade(u, a).sp > th, 2.2));
+  // 流金（三、8 補件，編輯部自訂 12-08）：管有 giltShade（larva gildFlow 設的）時，熔金、描金照它的明暗算（節的鼓起不算進去：金沿身體流成一道，不在每節亮處各冒一塊）；沒有＝照舊
+  const tg = t.giltShade ? Object.assign(Object.create(t), { shade: t.giltShade }) : t;
+  const glow = !U.K.glow ? [] : (U.layer === 'head' ? [0.4, 0.56] : [0.3, 0.47]).map((th) => regionPolys(tg, U.u0, U.u1, (u, a) => tg.shade(u, a).sp > th, 2.2));
   const lift = [0.36, 0.5].map((th) => regionPolys(t, U.u0, U.u1, (u, a) => t.shade(u, a).sp > th, 2));
   // 描金：沿身體流過濕亮帶的細金線（不是一塊金）
-  const gilt = !U.K.gilt ? [] : longHatch(t, U.u0, U.u1, { h: 3.0, W: 1.9, c: 0, ds: 2.6, g: (q) => smooth(0.34, 0.8, q.sp) * (1 - 0.4 * q.m) * wet });
+  const gilt = !U.K.gilt ? [] : longHatch(tg, U.u0, U.u1, { h: 3.0, W: 1.9, c: 0, ds: 2.6, g: (q) => smooth(0.34, 0.8, q.sp) * (1 - 0.4 * q.m) * wet });
   const core = regionPolys(t, U.u0, U.u1, (u, a) => t.shade(u, a).sp > 0.8, 2);
   return { glaze, sky, lift, gilt, core, glow };
 }
@@ -1546,6 +1559,7 @@ for (const U of PART_UNITS) {
   else { const j = last((V) => V.layer === U.layer); at = j < 0 ? units.length : j + 1; }
   units.splice(at, 0, U);
 }
+for (const U of LIMB_LATER) moveLimb(U, true); // limbs 的 before／after 指部位模組單元的（三、8 補件）
 
 // 預先算好每個單元的幾何（各頁共用）
 // 赤紋那一層（stripe 底色＋罩）：原稿有 stripes，或調色盤有 stripe 鍵才畫（三、7 共用部位：沒有赤紋的生靈不用再寫兩個用不到的鍵）
@@ -1718,6 +1732,7 @@ function unitColorSVG(U, id) {
   { const d = U.wet ? strokesD(U.ink.det.lifts) : ''; if (d) s += `<path d="${d}"${paint({ fill: 'sheen' })} fill-opacity="${wo('.5', 0.5)}"/>`; }
   s += inkSVG(U);
   if (U.wet) s += dotsSVG(U.ink.det.liftDots, paint({ stroke: 'sheen' }), [0.6, 0.9, 1.3], U.wet === 1 ? 0.7 : wo('', 0.7));
+  for (const G of U.ink.det.grainsC || []) s += dotsSVG(G.dots, paint({ stroke: G.fill }), G.cls, G.op); // grains 寫了 fill／op 的（三、8 補件）
   // 描金：濕亮的高光帶上一層錘紋金（手工圖版用金粉提亮），中心留一點白
   const gd = only('gild');
   if (gd != null && U.wash.gilt.length) {
