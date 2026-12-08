@@ -1878,6 +1878,7 @@ function unitsSVG(name, id) {
 // 一個分層檔：檔頭 <style>＋異色標記（用到哪些鍵才寫哪些）、defs、本體；沒有用到調色盤的（投影）跟 svgDoc 一樣
 function layerDoc(name) {
   USED = new Set();
+  if (LUMEN && LUMEN.owns(name)) { const x = LUMEN.layer(name); return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" ${VB}>${variantHead()}<defs>${x.defs}</defs>${x.s}</svg>\n`; } // 發光自己的層（lumen.mjs）
   const r = layerSVG(name, 'a'), grads = namedGradients();
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" ${VB}>${variantHead()}<defs>${r.defs}${grads}</defs>${r.s}</svg>\n`;
 }
@@ -1944,6 +1945,9 @@ function sketchSVG() {
 }
 
 // ---------------------------------------------------------------- 寫檔
+// 發光（三、8 共用部位，社長挑 R1 甲）：原稿寫 lumen（或 parts/glow.mjs 加的）才載入 lumen.mjs，沒寫逐位不變；層名 halo／bloom 要在 layers
+if (R.lumen && !['halo', 'bloom'].some((n) => LAYERS.includes(n))) throw new Error('原稿有 lumen（發光），layers 要有 "halo"、"bloom"（stack 也要；follow 寫跟哪一層動）');
+const LUMEN = R.lumen ? (await import(pathToFileURL(path.join(HERE, 'lumen.mjs')).href)).default({ R, P2, m, L, CAM, UNITS_D, paint, strokesQ, QG, rng, fmt, inkA }) : null;
 const written = {};
 function write(name, str) { fs.writeFileSync(path.join(OUT, name), str); written[name] = Buffer.byteLength(str); }
 const outputs = R.outputs || ['layers', 'pages'];
