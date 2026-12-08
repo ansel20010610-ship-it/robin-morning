@@ -838,7 +838,39 @@ function stipOf(U) {
 function kindOf(U) {
   const k = KINDS[U.kind];
   if (!k) throw new Error(`單元的 kind「${U.kind}」沒有登記（有：${Object.keys(KINDS).join('、')}；部位模組用 ctx.kind() 登記）`);
-  return { ...KIND_DEFAULT, ...k };
+  const H = R.hatch && (R.hatch[U.name] ?? R.hatch[U.kind]);
+  return H ? { ...KIND_DEFAULT, ...k, hatch: hatchOver(k.hatch, H) } : { ...KIND_DEFAULT, ...k };
+}
+// 三、8 共用部位（社長 12-08 挑 R5 乙「玻璃器版畫」，從 r8r5 搬）：原稿 "hatch": { "<單元名或 kind>": { "ring": { h?, W?, d?:[d0,d1], gam?, rim?:[r0,r1], rimW? }, "long": false|{…}, "diag": false|{…} } }
+//   覆寫那一種線法的排線（主幹固定是 main 線法，原稿原本改不了）。d＝照明暗（swell(D,d0,d1)）；rim＝照「表面朝不朝看的人」（1-|N·V|，邊上＝1）：
+//   邊密中空，玻璃器版畫那樣。兩個都寫取大的；false＝那一層不畫；沒寫的項目照原本的。沒寫 hatch 逐位不變。
+const HATCH_OVER = new Map();
+function hatchOver(base, H) {
+  const key = JSON.stringify(H) + '|' + Object.keys(KINDS).find((n) => KINDS[n].hatch === base);
+  if (HATCH_OVER.has(key)) return HATCH_OVER.get(key);
+  const out = {};
+  for (const n of ['ring', 'long', 'diag']) {
+    const o = H[n];
+    if (o === false) continue;
+    if (!o) { if (base && base[n]) out[n] = base[n]; continue; }
+    const b = (base && base[n]) || base.ring, gam = o.gam ?? 1.25, rimW = o.rimW ?? 1;
+    const g = (o.d || o.rim) ? (q) => max(o.d ? swell(q.D, o.d[0], o.d[1], gam) : 0, o.rim ? rimW * swell(1 - abs(dot(q.N, V)), o.rim[0], o.rim[1], 1) : 0) : b.g;
+    out[n] = { ...b, ...o, g };
+  }
+  HATCH_OVER.set(key, out);
+  return out;
+}
+// 三、8 共用部位（R5 乙）：原稿 "clear": { "<單元名或 kind 或 *>": 數字 }，單元也可以自己帶 clear。紙底淡掉多少：0＝照舊、1＝不墊紙底（後面、裡面的東西透上來）。
+//   有 clear 的單元另外：不擋先畫的單元（彩稿、銅版、速寫）、銅版不塗白底、扁片也適用、不上紙紋（紙紋在透明殼上像髒斑）。沒寫 clear 逐位不變。
+//   （R5 丙的漸層 { lit, dark } 與 rimLight 沒挑，不搬。）
+function clearOf(U) {
+  if (U.clear != null) return U.clear; const C = R.clear; if (!C) return 0;
+  return C[U.name] ?? C[U.kind] ?? C['*'] ?? 0;
+}
+function groundSVG(U, el) { // 紙底：inner 不墊；clear 照比例淡
+  if (U.inner) return '';
+  const c = clearOf(U), g = paint({ fill: 'ground' });
+  return !c ? el(g) : c >= 1 ? '' : el(g + ` fill-opacity="${fmt2(1 - c)}"`);
 }
 
 // 沿管面上一條曲線畫一條會斷的線：fn(x)→[u, th]（看不到的地方回 null 或落在背面就斷）；wfn(x, [u,th])→線寬，太細就斷
@@ -1393,7 +1425,7 @@ function flatInkSVG(U, op) {
 // 彩稿：外形定義一次，用 <use> 疊 紙底→底色（相乘）→一層陰影→（濕的才有）一層亮→墨線→外框
 function flatColorSVG(U, id) {
   const use = (att) => `<use href="#${id}f" xlink:href="#${id}f"${att}/>`;
-  let s = U.inner ? '' : use(paint({ fill: 'ground' }));
+  let s = groundSVG(U, (a) => use(a));
   s += `<g style="mix-blend-mode:multiply">` + use(paint({ fill: U.fill || U.K.fill, 'fill-opacity': U.alpha || U.K.alpha }));
   let defs = `<path id="${id}f" d="${polyD(U.poly)}"/>`;
   const marks = (over) => { // 扁片上的花紋（flatMarks）：裁在片形裡
@@ -1620,7 +1652,7 @@ function unitColorSVG(U, id) {
   const ubb = bboxOf([U.poly]);
   let defs = `<clipPath id="${cp}"><path d="${P}"/></clipPath><filter id="${id}s" x="${fmt(ubb[0] - 8)}" y="${fmt(ubb[1] - 8)}" width="${fmt(ubb[2] - ubb[0] + 16)}" height="${fmt(ubb[3] - ubb[1] + 16)}" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="${U.K.blur}"/></filter>`;
   // inner（身體裡面的東西：腸、氣泡、草屑）不墊紙底：底下身體的淡彩與排線透上來
-  let s = `<g clip-path="url(#${cp})">` + (U.inner ? '' : `<path d="${P}"${paint({ fill: 'ground' })}/>`);
+  let s = `<g clip-path="url(#${cp})">` + groundSVG(U, (a) => `<path d="${P}"${a}/>`);
   // 錘紋（金箔）：濾鏡每個單元一份；有的異色才有時，濾鏡照樣定義，開關交給檔頭規則（filter:var(--hm)）；kind 寫 hammer:false 的不錘
   const hm = U.K.hammer === false ? null : only('hammer');
   if (hm != null) { const bb = bboxOf([U.poly]); defs += hammerFilter(`${id}h`, `x="${fmt(bb[0] - 4)}" y="${fmt(bb[1] - 4)}" width="${fmt(bb[2] - bb[0] + 8)}" height="${fmt(bb[3] - bb[1] + 8)}" filterUnits="userSpaceOnUse"`); }
@@ -1693,7 +1725,7 @@ function unitColorSVG(U, id) {
 }
 function unitInkOnlySVG(U, id) {
   const P = polyD(U.poly);
-  let s = `<g clip-path="url(#${id}c)"><path d="${P}" fill="#fff"/>` + inkSVG(U) + `</g>`;
+  let s = `<g clip-path="url(#${id}c)">` + (clearOf(U) ? '' : `<path d="${P}" fill="#fff"/>`) + inkSVG(U) + `</g>`;
   s += QG(`<path d="${strokesQ(U.out, 2.6)}"${inkA('fill')}/>`);
   return { defs: `<clipPath id="${id}c"><path d="${P}"/></clipPath>`, s };
 }
@@ -1777,7 +1809,7 @@ function occluder(prefix, units) { // units＝這一頁要畫的單元（銅版�
     return ` mask="url(#${prefix}${name})"`;
   };
   // inner（身體裡面的東西）不擋先畫的排線；eye.far:'clip' 的遠側眼也不擋（它在頭後面）
-  o.after = (i, bb) => units.map((U, j) => (j > i && !U.inner && ov(U.bb, bb) ? `${prefix}p${j}` : null)).filter(Boolean)
+  o.after = (i, bb) => units.map((U, j) => (j > i && !U.inner && !clearOf(U) && ov(U.bb, bb) ? `${prefix}p${j}` : null)).filter(Boolean)
     .concat(EYES.map((E, j) => (!E.e.clip && ov(E.bb, bb) ? `${prefix}q${j}` : null)).filter(Boolean));
   o.all = () => units.map((U, j) => (U.inner ? null : `${prefix}p${j}`)).filter(Boolean).concat(EYES.map((E, j) => (E.e.clip ? null : `${prefix}q${j}`)).filter(Boolean));
   // eye.far:'clip'：頭的外形（外擴 2 px，頭的外框線留在眼丘上面）以外才看得到
@@ -1807,8 +1839,11 @@ function shadowSVG(id, withWash = true) {
   let lines = '';
   for (let y = ceil(bb[1] / 3.8) * 3.8; y <= bb[3] + 12; y += 3.8) lines += `M${fmt(bb[0] - 20)} ${fmt(y)}h${fmt(bb[2] - bb[0] + 40)}`;
   let s = '';
-  if (withWash) s += `<path d="${d}" fill="#3b3128" fill-opacity=".24" filter="url(#${id}b)" style="mix-blend-mode:multiply"/>`;
-  s += `<g mask="url(#${id}m)"><path d="${lines}"${inkA('stroke')} stroke-width=".85" stroke-opacity=".75" fill="none"/></g>`;
+  // 三、8 共用部位：投影可換色（琥珀、玻璃投淡金影）。原稿 "shadowTint": { fill:調色盤鍵, alpha:0.24, lines:0.75（排線濃淡，0＝不畫）, lineFill?:調色盤鍵 }，
+  //   只改彩稿的投影層（銅版照舊墨線）；異色、形態照調色盤換。沒寫逐位不變。
+  const ST = withWash && R.shadowTint;
+  if (withWash) s += ST ? `<path d="${d}"${paint({ fill: ST.fill })} fill-opacity="${fmt2(ST.alpha ?? 0.24)}" filter="url(#${id}b)" style="mix-blend-mode:multiply"/>` : `<path d="${d}" fill="#3b3128" fill-opacity=".24" filter="url(#${id}b)" style="mix-blend-mode:multiply"/>`;
+  if (!ST || (ST.lines ?? 0.75) > 0) s += `<g mask="url(#${id}m)"><path d="${lines}"${ST && ST.lineFill ? paint({ stroke: ST.lineFill }) : inkA('stroke')} stroke-width=".85" stroke-opacity="${ST ? fmt2(ST.lines ?? 0.75) : '.75'}" fill="none"/></g>`;
   return { defs, s };
 }
 
@@ -1832,7 +1867,7 @@ function unitsSVG(name, id) {
     const uid = `${id}u${i}`, c = U.onlyIn ? only(onlyKey(U.onlyIn)) : '';
     if (c == null) return;
     const r = unitColorSVG(U, uid); defs += r.defs;
-    if (!c) { s += r.s; if (!U.inner) plain.push(U.flat ? `<use href="#${uid}f" xlink:href="#${uid}f"/>` : `<path d="${polyD(U.poly)}"/>`); return; }
+    if (!c) { s += r.s; if (!U.inner && !clearOf(U)) plain.push(U.flat ? `<use href="#${uid}f" xlink:href="#${uid}f"/>` : `<path d="${polyD(U.poly)}"/>`); return; }
     defs += `<clipPath id="${uid}g"><path d="${polyD(U.poly)}"/></clipPath>`;
     s += `<g${c}>${r.s}<rect width="1200" height="900" filter="url(#${id}gr)" clip-path="url(#${uid}g)" opacity=".55"/></g>`;
   });
