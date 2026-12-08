@@ -22,9 +22,22 @@
 // 整只目鏡（.bl-sc-scope）從小鏡的位置用 transform（translate＋scale，鏡片中心對中心）長到原位，桌面（.bl-sc-back，一層）、
 // 方位盤、鏡柱、頁頂兩顆鈕用 opacity 跟上；首頁留在底下。鏡片裡先放小鏡那張鏡面（向量，放大不糊）撐著，
 // 長完先呼叫 behind() 清掉底下的首頁、換上 bl-sc-on（藏底列），這一處的景解碼好畫上去，才把它淡掉。沒有 zoom（直接開 #/bailing、減少動態）照原本分格畫＋淡入。只放大進來，關閉不縮回。
+//
+// 三、11（天象員，2026-12-08，編輯部自訂）：世界連動畫在窗外，不寫字、不放計數。
+//   夜空：G.sky() 的月齡畫月（盈虧照真的）、此刻台中頭頂（up）的星座畫成銅版星圖（描金細線連星；位置照真的方位與高度投影到露台那片天，
+//     形狀與轉向照真的星；天際線照 sky-night.svg 的 clipPath 剪掉，星不畫在房子上）。只有夜裡、只有露台（skyNight 列到的棲地）有。
+//     新月：整片窗景再暗一層、星圖最亮；滿月：一層月光（偏銀的淡亮）、星圖淡一點、月旁一圈描金暈。白天不畫星。
+//     星夜獸（帶 star 的種）在等、而且牠的星座在頭頂：那座星的金線亮起來、慢慢呼吸；牠那一處棲地多幾顆金星在閃；
+//     牠在露台的話，從那座星最亮的一顆垂一縷金色星光到牠的蹤跡記號。
+//   遷徙日（G.migration().today）：三處窗景的天邊都有一列列遠遠飛過的鳥影，偶爾一根羽毛飄過鏡前。
+//   學會委託信（society.js，學會員寫；這裡只呼叫）：開頁淡入完才動態載入（載不到就沒有這封信、不壞）；書桌左下（方位盤左邊）放 letterSeal()，
+//     點它 openLetter()。右下角照舊留給三、15 的問號。每天第一次打開、有今天復原的琥珀 → playAmberRevived(今天復原的個體)，
+//     演過的記在 localStorage rm.bailing.so.seen 的 amber 欄 { date: 遊戲日期, uids: [...] }（game 存檔外；同一隻同一天只演一次，別的欄不動）。
+//   進遭遇：點記號／紙條那一下（使用者手勢裡）先叫 meet.js 的 prime()，讓遭遇的聲音在 iPhone 上一現身就響得出來。
 import * as G from "./game.js";
 import { defsSvg, closeSvg, WOOD, SCOPE as TRY_SCOPE } from "./try.js";
 import { decodeUrls } from "./art.js";
+import { jdLocalMidnight } from "./astro.js";
 
 const HABS = ["eaves", "edge", "terrace"];
 const HAB_ZH = { eaves: "窗簷", edge: "溫室林緣", terrace: "露台" }; // 只給讀屏（aria-label），畫面上不寫
@@ -42,6 +55,11 @@ const POST = { x: 190, y: SCOPE.y + SCOPE.d - 12, w: 22, h: 560 - (SCOPE.y + SCO
 // 沒有 habitats[棲地].stage 的蹤跡位置：舊 stage 方框（放生靈 1200×900 那張圖）裡的幾個點（比例），先到先選、之後不動
 const SPOTS = [[0.5, 0.7], [0.24, 0.8], [0.76, 0.78], [0.38, 0.9], [0.62, 0.88]];
 const MARK = 48; // 蹤跡記號的熱區（CSS px）
+// 遷徙日的鳥影：每一處兩列 [高度（場景 y）, 幾隻, 大小, 飛過一趟幾秒, 起跑（負的＝已經飛到半路）, 反方向]
+const MIG_AT = { eaves: [[250, 9, 0.95, 23, -6, false], [360, 7, 0.62, 33, -21, true], [170, 5, 1.35, 15, -11, false]],
+  edge: [[150, 7, 0.8, 27, -4, true], [250, 9, 0.6, 35, -19, false], [95, 5, 1.3, 16, -9, true]],
+  terrace: [[300, 11, 1, 24, -9, false], [175, 7, 0.66, 34, -2, true], [120, 5, 1.35, 15, -13, false]] };
+const LETTER = { x: 10, y: 560, w: 66, h: 60 }; // 學會的信：書桌左下、方位盤左邊（右下角 x ≥ 330、y ≥ 556 留給三、15）
 
 const RM = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const TAU = Math.PI * 2;
@@ -229,6 +247,10 @@ const habDefs = `<svg class="bl-defs" width="0" height="0" aria-hidden="true" fo
 <radialGradient id="bl-sc-well" cx=".42" cy=".36" r=".7"><stop offset="0" stop-color="#4a3210"/><stop offset=".7" stop-color="#24160a"/><stop offset="1" stop-color="#140b04"/></radialGradient>
 <radialGradient id="bl-sc-ivory" cx=".42" cy=".36" r=".72"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#f3e3b8"/><stop offset="1" stop-color="#d9bf86"/></radialGradient>
 <radialGradient id="bl-sc-moonGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6dc" stop-opacity=".55"/><stop offset=".5" stop-color="#f3e2b0" stop-opacity=".18"/><stop offset="1" stop-color="#f3e2b0" stop-opacity="0"/></radialGradient>
+<radialGradient id="bl-sc-starGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3cf" stop-opacity=".7"/><stop offset=".4" stop-color="#f0cd78" stop-opacity=".22"/><stop offset="1" stop-color="#f0cd78" stop-opacity="0"/></radialGradient>
+<linearGradient id="bl-sc-starGilt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6dc"/><stop offset=".45" stop-color="#f3d690"/><stop offset="1" stop-color="#c48f32"/></linearGradient>
+<linearGradient id="bl-sc-lineGilt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9c46e"/><stop offset=".5" stop-color="#fbe7b0"/><stop offset="1" stop-color="#d2a24a"/></linearGradient>
+<linearGradient id="bl-sc-threadG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf" stop-opacity=".9"/><stop offset=".7" stop-color="#f0cd78" stop-opacity=".45"/><stop offset="1" stop-color="#f0cd78" stop-opacity="0"/></linearGradient>
 </defs></svg>`;
 const sparkSvg = `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="url(#bl-star)" opacity=".7"/><path d="M8 .8L9.1 6.9L15.2 8L9.1 9.1L8 15.2L6.9 9.1L.8 8L6.9 6.9Z" fill="#fff4d0"/></svg>`;
 // 還沒有蹤跡圖時的記號：一圈線刻（描金雙圈、八道刻、中間一顆小菱）
@@ -254,14 +276,81 @@ function moonSvg(age, idn) {
     : `M50 0A50 50 0 0 0 50 100A${rx} 50 0 0 ${k > 0 ? 1 : 0} 50 0Z`;
   let hatch = "";
   for (let y = 6; y < 96; y += 4.2) hatch += `M0 ${f1(y)}H100`;
+  // 滿月前後（亮九成以上）：月旁一圈描金暈（兩道細圈＋一圈短刻，像銅版畫裡的月華）
+  let halo = "";
+  if (ill > 0.9) {
+    let tk = "";
+    for (let i = 0; i < 48; i++) { const a = (i / 48) * TAU, [x0, y0] = P(50, 50, 66, a), [x1, y1] = P(50, 50, i % 2 ? 69 : 71.5, a); tk += `M${x0} ${y0}L${x1} ${y1}`; }
+    halo = `<g opacity="${f1((ill - 0.9) * 10 * 0.8)}"><circle cx="50" cy="50" r="63" fill="none" stroke="#f1d58c" stroke-opacity=".55" stroke-width="1"/><path d="${tk}" stroke="#f1d58c" stroke-opacity=".5" stroke-width=".9"/><circle cx="50" cy="50" r="75" fill="none" stroke="#f1d58c" stroke-opacity=".3" stroke-width=".7" stroke-dasharray="1.4 3.2"/></g>`;
+  }
   return `<svg viewBox="-60 -60 220 220" aria-hidden="true" focusable="false"><defs><clipPath id="bl-sc-moonC-${idn}"><circle cx="50" cy="50" r="50"/></clipPath></defs>
-<circle cx="50" cy="50" r="110" fill="url(#bl-sc-moonGlow)" opacity="${f1(0.15 + 0.85 * ill)}"/>
+<circle cx="50" cy="50" r="110" fill="url(#bl-sc-moonGlow)" opacity="${f1(0.15 + 0.85 * ill)}"/>${halo}
 <circle cx="50" cy="50" r="50" fill="#141a2c" opacity=".55"/>
 <path d="${hatch}" stroke="#8d99c0" stroke-opacity=".25" stroke-width="1.1" clip-path="url(#bl-sc-moonC-${idn})"/>
 ${ph > 0.015 && ph < 0.985 ? `<path d="${lit}" fill="#f4ead0"/><path d="${lit}" fill="none" stroke="#c9ad6c" stroke-width="1.4"/>` : ""}
 <g clip-path="url(#bl-sc-moonC-${idn})" fill="#d8c79a" opacity=".55"><circle cx="38" cy="36" r="7"/><circle cx="62" cy="58" r="9"/><circle cx="44" cy="70" r="5"/></g>
 <circle cx="50" cy="50" r="50" fill="none" stroke="#c9ad6c" stroke-opacity=".6" stroke-width="1.2"/>
 </svg>`;
+}
+
+// ——— 三、11 星圖：七個星座的主要星（J2000 赤經〔時〕、赤緯〔度〕、星等）與連線；p＝只畫點不連線（昴宿） ———
+const CAT = {
+  Lyr: { s: [[18.615, 38.78, 0], [18.739, 39.67, 4.7], [18.746, 37.61, 4.3], [18.908, 36.9, 4.3], [18.982, 32.69, 3.2], [18.835, 33.36, 3.5]], l: [[0, 1], [0, 2], [2, 3], [3, 4], [4, 5], [5, 2]] },
+  Ori: { s: [[5.919, 7.41, 0.5], [5.419, 6.35, 1.6], [5.679, -1.94, 1.8], [5.604, -1.2, 1.7], [5.533, -0.3, 2.2], [5.796, -9.67, 2.1], [5.242, -8.2, 0.1], [5.585, 9.93, 3.4]], l: [[0, 1], [0, 2], [1, 4], [4, 3], [3, 2], [2, 5], [4, 6], [7, 0], [7, 1]] },
+  Per: { s: [[3.405, 49.86, 1.8], [3.136, 40.96, 2.1], [3.715, 47.79, 3], [3.964, 40.01, 2.9], [3.08, 53.51, 2.9], [2.845, 55.9, 3.8], [3.902, 31.88, 2.9], [3.086, 38.84, 3.4]], l: [[5, 4], [4, 0], [0, 2], [2, 3], [3, 6], [0, 1], [1, 7]] },
+  Leo: { s: [[10.14, 11.97, 1.4], [10.122, 16.76, 3.5], [10.333, 19.84, 2], [10.278, 23.42, 3.4], [9.879, 26.01, 3.9], [9.764, 23.77, 3], [11.235, 20.52, 2.6], [11.237, 15.43, 3.3], [11.818, 14.57, 2.1]], l: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [2, 6], [6, 8], [8, 7], [7, 0], [6, 7]] },
+  UMa: { s: [[11.062, 61.75, 1.8], [11.031, 56.38, 2.4], [11.897, 53.69, 2.4], [12.257, 57.03, 3.3], [12.9, 55.96, 1.8], [13.399, 54.93, 2.2], [13.792, 49.31, 1.9]], l: [[0, 1], [1, 2], [2, 3], [3, 0], [3, 4], [4, 5], [5, 6]] },
+  Peg: { s: [[23.079, 15.21, 2.5], [23.063, 28.08, 2.4], [0.14, 29.09, 2.1], [0.221, 15.18, 2.8], [22.691, 10.83, 3.4], [22.17, 6.2, 3.5], [21.736, 9.88, 2.4]], l: [[0, 1], [1, 2], [2, 3], [3, 0], [0, 4], [4, 5], [5, 6]] },
+  Tau: { s: [[4.599, 16.51, 0.9], [5.438, 28.61, 1.7], [5.627, 21.14, 3], [4.478, 15.87, 3.4], [4.33, 15.63, 3.7], [4.382, 17.54, 3.8], [4.477, 19.18, 3.5], [4.011, 12.49, 3.4],
+    [3.791, 24.11, 4.4, 1], [3.819, 24.05, 4.8, 1], [3.747, 24.11, 4.8, 1], [3.763, 24.37, 4.8, 1], [3.772, 23.95, 4.9, 1], [3.754, 24.47, 4.9, 1]], l: [[7, 4], [4, 5], [5, 6], [6, 1], [4, 3], [3, 0], [0, 2]] },
+};
+const RAD = Math.PI / 180;
+const mod = (a, b) => ((a % b) + b) % b;
+// 地平座標：高度（度）、方位角（弧度，北 0、東 π/2）；GMST 跟 astro.js starAltitude 同一條式子
+function altAz(raH, dec, jd, lat, lon) {
+  const gmst = mod(18.697374558 + 24.06570982441908 * (jd - 2451545.0), 24);
+  const H = RAD * mod(gmst + lon / 15 - raH, 24) * 15, d = RAD * dec, p = RAD * lat;
+  const alt = Math.asin(Math.sin(p) * Math.sin(d) + Math.cos(p) * Math.cos(d) * Math.cos(H));
+  const az = Math.atan2(-Math.cos(d) * Math.sin(H), Math.sin(d) * Math.cos(p) - Math.cos(d) * Math.sin(p) * Math.cos(H));
+  return [alt / RAD, az];
+}
+// 投影到露台那片天（場景座標 1200×1200）：以天頂為心、北在上、東在左（面向南看出去）。星座的「位置」照高度與方位壓進天際線以上那一條
+// （RX×RY 的橢圓，最低 35° 在最外圈），星座的「形狀」不壓扁（每度 K/ZMAX 個單位），轉向照真的。
+const SKY = { cx: 600, yz: 252, rx: 390, ry: 150, k: 470, zmax: 55, lensR: 430, yMax: 372 };
+// 星座的中心壓進鏡片裡、天際線以上（太靠上會被鏡框切掉）
+function skyCenter(cu, cv) {
+  let X = SKY.cx + SKY.rx * cu, Y = Math.min(SKY.yMax, SKY.yz + SKY.ry * cv);
+  const dx = X - 600, dy = Y - 600, d = Math.hypot(dx, dy);
+  if (d > SKY.lensR) { X = 600 + (dx / d) * SKY.lensR; Y = 600 + (dy / d) * SKY.lensR; }
+  return [X, Y];
+}
+const plane = (alt, az) => { const r = (90 - alt) / SKY.zmax; return [-r * Math.sin(az), -r * Math.cos(az)]; };
+// 一顆星：銅版畫的四芒星（長芒、短芒）＋中心一點；亮的加一團柔光（漸層，不用濾鏡）
+function starMark(x, y, mag, kin) {
+  const r = Math.max(2.6, 11.5 - 2.1 * mag) * (kin ? 1.18 : 1), s = f1(r * 0.28);
+  const d = `M${f1(x)} ${f1(y - r)}L${f1(x + s)} ${f1(y - s)}L${f1(x + r * 0.62)} ${f1(y)}L${f1(x + s)} ${f1(y + s)}L${f1(x)} ${f1(y + r)}L${f1(x - s)} ${f1(y + s)}L${f1(x - r * 0.62)} ${f1(y)}L${f1(x - s)} ${f1(y - s)}Z`;
+  return (mag < 2.2 ? `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r * 2.3)}" fill="url(#bl-sc-starGlow)" opacity="${kin ? 0.95 : 0.6}"/>` : "")
+    + `<path d="${d}" fill="url(#bl-sc-starGilt)" stroke="#5a3a0c" stroke-opacity=".55" stroke-width=".6"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(Math.max(1.2, r * 0.2))}" fill="#fffaf0"/>`;
+}
+// 遷徙日的鳥影：一列 V 字（遠處的鳥只是一撇一捺的線刻，翅膀高低不一）
+function flockSvg(n, seed) {
+  let d = "", w = 0;
+  for (let i = 0; i < n; i++) {
+    const side = i % 2 ? 1 : -1, row = Math.ceil(i / 2), x = 30 + side * row * 13 + ((hash(seed + i) % 5) - 2), y = 6 + row * 7.5 + ((hash(seed + "y" + i) % 4) - 1.5);
+    const up = (hash(seed + "w" + i) % 3) - 1, wy = f1(y - 3.6 - up * 1.6), s = 4.4 + (hash(seed + "s" + i) % 3) * 0.5;
+    d += `M${f1(x - s)} ${f1(y + up * 0.8)}Q${f1(x - s * 0.45)} ${wy} ${f1(x)} ${f1(y)}Q${f1(x + s * 0.45)} ${wy} ${f1(x + s)} ${f1(y + up * 0.8)}`;
+    w = Math.max(w, Math.abs(x - 30) + s);
+  }
+  return `<svg viewBox="0 0 60 ${f1(10 + Math.ceil(n / 2) * 7.5)}" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="var(--bl-sc-bird)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+// 飄過鏡前的一根羽毛（線刻，羽軸描金）
+const plumeSvg = `<svg viewBox="0 0 24 40" aria-hidden="true" focusable="false"><path d="M12 2C17 8 18.4 18 14 30L12.4 37L11 30C6.4 19 7 8 12 2Z" fill="#efe4c8" fill-opacity=".85" stroke="#3b2a14" stroke-opacity=".6" stroke-width=".6"/><path d="M12 3C12.6 14 12.6 26 12 38" fill="none" stroke="#c89a3c" stroke-width=".9"/><path d="M12.2 9L15.6 6.8M12.3 13L16.6 10.6M12.4 17L17 14.8M12.4 21L16.8 19M12.3 25L15.6 23.6M12.1 9.6L8.8 7.6M12.1 13.6L7.8 11.6M12.1 17.6L7.6 16M12.1 21.6L8 20.4M12 25.6L8.8 24.8" stroke="#3b2a14" stroke-opacity=".38" stroke-width=".45"/></svg>`;
+// 閃的小金星（星夜獸那一處、星座最亮的那顆）
+const twkSvg = `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0L9 7L16 8L9 9L8 16L7 9L0 8L7 7Z" fill="#f6d78e"/><path d="M8 3.2L8.5 7.5L12.8 8L8.5 8.5L8 12.8L7.5 8.5L3.2 8L7.5 7.5Z" fill="#fff8e4"/></svg>`;
+const SEEN_KEY = "rm.bailing.so.seen";
+const readSeen = () => { try { const v = JSON.parse(localStorage.getItem(SEEN_KEY) || "null"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; } };
+function writeSeenAmber(rec) {
+  try { const v = readSeen(); v.amber = rec; localStorage.setItem(SEEN_KEY, JSON.stringify(v)); } catch { /* 私密模式：照演、只是不記 */ }
 }
 
 // ——— 版面 ———
@@ -298,6 +387,7 @@ export function mountScope(zoom) {
     ${capSvg}
     ${HABS.map((h, i) => `<button type="button" class="bl-sc-hab" data-h="${h}" aria-label="${HAB_ZH[h]}" style="left:${habPos[i][0]}px;top:${habPos[i][1]}px">${habSvg(h, false)}${habSvg(h, true)}<i class="bl-sc-spark">${sparkSvg}</i></button>`).join("")}
   </div>
+  <button type="button" class="bl-sc-letter" style="left:${LETTER.x}px;top:${LETTER.y}px;width:${LETTER.w}px;height:${LETTER.h}px" aria-label="學會的信" hidden></button>
 </div>
 <div class="bl-sc-top">
   <button type="button" class="bl-sc-book" aria-label="圖鑑">${bookSvg}</button>
@@ -336,6 +426,7 @@ export function mountScope(zoom) {
 
   // ——— 場景：manifest 的鍵（場景員 12-08）有就用，沒有就三處都用 bg.svg、不套色調 ———
   let SM = {}, TM = {}, vb = [1200, 1200], sc = LENS / 1200;
+  const skyClip = { url: null, ready: false, d: null, vb: null }; // 三、11：露台夜空的天際線（sky-night.svg 的 clipPath）
   const habOf = (s) => (HABS.includes(s.habitat) ? s.habitat : slot === "night" ? "terrace" : "eaves"); // 傳說沒有棲地：夜在露台，其餘在窗簷
   const habM = (h) => (SM.habitats && typeof SM.habitats === "object" && SM.habitats[h]) || null;
   const inHab = (v, h) => !v || !Array.isArray(v.habitats) || v.habitats.includes(h);
@@ -359,17 +450,27 @@ export function mountScope(zoom) {
         srcs.push(u);
       }
       scene.insertAdjacentHTML("beforeend", `<div class="bl-sc-tint"></div>`);
+      // 三、11 月色：新月再暗一層、滿月一層偏銀的月光（只在夜裡；月光的中心對著月亮，沒有月亮的那兩處從左上斜照進來）
+      const sky = SM.skyNight, hasSky = !!(sky && fileOf(sky) && inHab(sky, h));
+      const mm = hasSky && sky.moon && [sky.moon.cx, sky.moon.cy, sky.moon.r].every(Number.isFinite) ? sky.moon : null;
+      scene.insertAdjacentHTML("beforeend", `<div class="bl-sc-lunar" style="--bl-sc-mx:${mm ? f1((mm.cx / v[0]) * 100) : 22}%;--bl-sc-my:${mm ? f1((mm.cy / v[1]) * 100) : 4}%"><i class="bl-sc-lunar-new"></i><i class="bl-sc-lunar-full"></i></div>`);
       // 夜空：疊在色調「上面」（manifest order：bg、stage、tint、skyNight、fog、rain、drip；星月不被乘暗）；只在它列的棲地，月亮位置留給這裡畫
-      const sky = SM.skyNight;
-      if (sky && fileOf(sky) && inHab(sky, h)) {
+      if (hasSky) {
         const u = sceneUrl(sky), r = rect(sky) || { x: 0, y: 0, w: v[0], h: v[1] };
-        scene.insertAdjacentHTML("beforeend", `<div class="bl-sc-night"><img alt="" data-src="${esc(u)}" style="${box(r)}"><i class="bl-sc-moon"></i></div>`);
+        scene.insertAdjacentHTML("beforeend", `<div class="bl-sc-night"><img alt="" data-src="${esc(u)}" style="${box(r)}"><div class="bl-sc-stars"></div><i class="bl-sc-moon"></i></div>`);
         srcs.push(u);
-        const m = sky.moon && [sky.moon.cx, sky.moon.cy, sky.moon.r].every(Number.isFinite) ? sky.moon : null;
+        skyClip.url = skyClip.url || u;
         const mo = scene.querySelector(".bl-sc-moon");
-        if (m) mo.style.cssText = `left:${f1((m.cx - m.r * 2.2) * sc)}px;top:${f1((m.cy - m.r * 2.2) * sc)}px;width:${f1(m.r * 4.4 * sc)}px;height:${f1(m.r * 4.4 * sc)}px`;
+        if (mm) mo.style.cssText = `left:${f1((mm.cx - mm.r * 2.2) * sc)}px;top:${f1((mm.cy - mm.r * 2.2) * sc)}px;width:${f1(mm.r * 4.4 * sc)}px;height:${f1(mm.r * 4.4 * sc)}px`;
         else mo.remove();
       }
+      // 星夜獸那一處多的星光（夜裡、牠的星座在頭頂才有；apply 畫）
+      scene.insertAdjacentHTML("beforeend", `<div class="bl-sc-astra"></div>`);
+      // 遷徙日：天邊兩列遠遠飛過的鳥影、一根羽毛飄過（is-mig 才顯示；高度照這一處的天，露台的天最寬）
+      const fl = MIG_AT[h] || MIG_AT.eaves;
+      scene.insertAdjacentHTML("beforeend", `<div class="bl-sc-mig">`
+        + fl.map(([y, n, s, dur, del, rev], j) => `<div class="bl-sc-flock${rev ? " is-rev" : ""}" style="top:${f1(y * sc)}px;width:${f1(60 * s)}px;animation-duration:${dur}s;animation-delay:${del}s"><div class="bl-sc-flock-in" style="animation-delay:${-j * 1.3}s">${flockSvg(n, h + j)}</div></div>`).join("")
+        + `<i class="bl-sc-plume" style="left:${f1(v[0] * sc * 0.62)}px">${plumeSvg}</i></div>`);
       // 簷滴（窗簷；下雨才出來）
       if (hm.drip || (!SM.habitats && h === "eaves")) {
         const u = sceneUrl(typeof hm.drip === "string" || hm.drip?.file ? hm.drip : "drip.svg");
@@ -503,6 +604,164 @@ export function mountScope(zoom) {
     for (const h of HABS) habBtns[h].classList.toggle("has-stir", [...stirs.values()].some((s) => habOf(s) === h));
   }
 
+  // ——— 三、11 天象：星圖、月色、星夜獸的星光、遷徙日（都畫在窗外，不寫字） ———
+  // 露台那片天的天際線：sky-night.svg 自己的 clipPath（窗 2 改圖時跟著走）；抓不到就剪在 y 400 以上
+  function loadClip() {
+    if (!skyClip.url) { skyClip.ready = true; return Promise.resolve(); }
+    return Promise.race([fetch(skyClip.url).then((r) => (r.ok ? r.text() : "")).catch(() => ""), wait(3000).then(() => "")]).then((t) => {
+      const m = /<clipPath[^>]*>\s*<path[^>]*?\sd="([^"]+)"/.exec(t || ""), vbm = /viewBox="([-\d.\s]+)"/.exec(t || "");
+      const vbv = vbm ? vbm[1].trim().split(/\s+/).map(Number) : null;
+      skyClip.d = m ? m[1] : null; skyClip.vb = vbv && vbv.length === 4 && vbv.every(Number.isFinite) ? vbv : null; skyClip.ready = true;
+    });
+  }
+  let skyKey = "", astraKey = "", lastSky = null;
+  function kinOf(sk) {
+    const out = { stars: new Set(), habs: new Set(), marks: [] };
+    if (!sk || !sk.night) return out;
+    const by = new Map((sk.astra || []).map((a) => [a.id, a]));
+    for (const s of stirs.values()) {
+      const a = by.get(s.id);
+      if (!a || !a.up) continue;
+      out.stars.add(a.star); out.habs.add(habOf(s)); out.marks.push({ uid: s.uid, star: a.star });
+    }
+    return out;
+  }
+  // 星圖畫在露台那一處的 .bl-sc-stars（夜空那一層裡、月亮底下）。位置與形狀照 jd（十分鐘換一次）
+  function drawSky(sk) {
+    lastSky = sk;
+    const sh = HABS.find((h) => panes[h].querySelector(".bl-sc-stars")), host = sh ? panes[sh].querySelector(".bl-sc-stars") : null;
+    if (sk && sk.moon) root.dataset.lunar = sk.moon.new ? "new" : sk.moon.full ? "full" : "mid";
+    if (!host) return;
+    if (!sk || !sk.night || !skyClip.ready) { if (host.childElementCount) host.textContent = ""; skyKey = ""; return; }
+    let c = null; try { c = G.clock().cal; } catch { return; }
+    const jd = jdLocalMidnight(c.date) + c.minutes / 1440, kin = kinOf(sk);
+    const key = `${(sk.up || []).join()}|${Math.round(jd * 144)}|${[...kin.stars].join()}|${kin.marks.map((m) => m.uid).join()}`;
+    if (key === skyKey) return;
+    skyKey = key;
+    const D = (() => { try { return G.speciesData(); } catch { return null; } })(), ST = (D && D.stars) || {}, RS = (D && D.rules && D.rules.star) || {};
+    const lat = num(RS.lat, 24.1477), lon = num(RS.lon, 120.6736);
+    const r = rect(SM.skyNight) || { x: 0, y: 0, w: vb[0], h: vb[1] };
+    const cvb = skyClip.vb || [0, 0, r.w, r.h];
+    const toSky = (x, y) => [f1(cvb[0] + ((x - r.x) * cvb[2]) / r.w), f1(cvb[1] + ((y - r.y) * cvb[3]) / r.h)]; // 場景座標 → 夜空那張圖的座標
+    let under = "", body = "", html = "";
+    const bright = [];
+    for (const k0 of sk.up || []) {
+      const cat = CAT[k0], ctr = ST[k0];
+      if (!cat || !ctr) continue;
+      const [ca, cz] = altAz(ctr.ra_h, ctr.dec, jd, lat, lon), [cu, cv] = plane(ca, cz);
+      const [X, Y] = skyCenter(cu, cv);
+      const pos = cat.s.map(([ra, de]) => { const [a, z] = altAz(ra, de, jd, lat, lon), [u, v] = plane(a, z); return toSky(X + SKY.k * (u - cu), Y + SKY.k * (v - cv)); });
+      const isKin = kin.stars.has(k0);
+      const d = cat.l.map(([i, j]) => `M${pos[i][0]} ${pos[i][1]}L${pos[j][0]} ${pos[j][1]}`).join("");
+      if (isKin) under += `<path d="${d}" stroke="#f6dc98" stroke-opacity=".22" stroke-width="10" stroke-linecap="round"/>`;
+      body += `<g class="bl-sc-cg${isKin ? " is-kin" : ""}" data-k="${k0}"><path d="${d}" fill="none" stroke="url(#bl-sc-lineGilt)" stroke-opacity="${isKin ? 0.95 : 0.5}" stroke-width="${isKin ? 3.2 : 2.1}" stroke-linecap="round"/>`
+        + cat.s.map(([, , mag, p], i) => (p ? `<circle cx="${pos[i][0]}" cy="${pos[i][1]}" r="2.4" fill="#fff1c8" opacity=".85"/>` : starMark(pos[i][0], pos[i][1], mag, isKin))).join("") + "</g>";
+      const order = cat.s.map((s0, i) => i).filter((i) => !cat.s[i][3]).sort((i, j) => cat.s[i][2] - cat.s[j][2]);
+      bright.push({ k: k0, kin: isKin, cand: order.map((i) => pos[i]), at: null, cx: X, cy: Y });
+    }
+    const clip = skyClip.d ? `<clipPath id="bl-sc-skyclip"><path d="${esc(skyClip.d)}"/></clipPath>` : `<clipPath id="bl-sc-skyclip"><rect x="${cvb[0]}" y="${cvb[1]}" width="${cvb[2]}" height="${f1((400 - r.y) * cvb[3] / r.h)}"/></clipPath>`;
+    host.style.cssText = box(r);
+    host.innerHTML = `<svg class="bl-sc-starsvg" viewBox="${cvb.join(" ")}" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs>${clip}</defs><g clip-path="url(#bl-sc-skyclip)">${under}${body}</g></svg>`;
+    // 在天上（天際線以上、鏡片裡）才放閃的金星與呼吸的光
+    const cp = host.querySelector("#bl-sc-skyclip > *");
+    const inSky = (p) => { const [x, y] = p; if (Math.hypot(x - cvb[2] / 2, y - cvb[3] / 2) > cvb[2] * 0.47) return false; try { if (cp && typeof cp.isPointInFill === "function") return cp.isPointInFill(new DOMPoint(x, y)); } catch { /* 舊瀏覽器 */ } return y < 400; };
+    const px = (p) => [f1((p[0] - cvb[0]) * (r.w * sc) / cvb[2]), f1((p[1] - cvb[1]) * (r.h * sc) / cvb[3])];
+    bright.forEach((b, i) => {
+      if (b.kin) { const c2 = toSky(b.cx, b.cy), [gx, gy] = px(c2); html += `<i class="bl-sc-kin" style="left:${gx}px;top:${gy}px"></i>`; }
+      b.at = b.cand.find((p) => inSky(p)) || null; // 最亮、而且在天上（沒被房子擋住）的那一顆
+      if (!b.at) return;
+      const [tx, ty] = px(b.at);
+      html += `<i class="bl-sc-twk${b.kin ? " is-kin" : ""}" style="left:${tx}px;top:${ty}px;animation-delay:${f1(-i * 1.7)}s">${twkSvg}</i>`;
+    });
+    host.insertAdjacentHTML("beforeend", html);
+    // 星夜獸在露台：從牠那座星最亮的一顆垂一縷星光到牠的記號
+    const ast = panes[sh].querySelector(".bl-sc-astra");
+    ast.querySelectorAll(".bl-sc-thread").forEach((e) => e.remove());
+    for (const m of kin.marks) {
+      const mk = marks.get(m.uid), b = bright.find((x) => x.k === m.star);
+      if (!mk || mk.h !== sh || !b || !b.at) continue;
+      const sx = r.x + ((b.at[0] - cvb[0]) * r.w) / cvb[2], sy = r.y + ((b.at[1] - cvb[1]) * r.h) / cvb[3];
+      const mx = parseFloat(mk.el.style.left) / sc, my = parseFloat(mk.el.style.top) / sc - 70;
+      if (!(my > sy + 40)) continue;
+      const qx = (sx + mx) / 2 + (mx > sx ? -60 : 60), qy = (sy + my) / 2;
+      ast.insertAdjacentHTML("afterbegin", `<svg class="bl-sc-thread" viewBox="0 0 ${vb[0]} ${vb[1]}" aria-hidden="true" focusable="false"><path d="M${f1(sx)} ${f1(sy)}Q${f1(qx)} ${f1(qy)} ${f1(mx)} ${f1(my)}" fill="none" stroke="url(#bl-sc-threadG)" stroke-opacity=".55" stroke-width="2.2"/><path d="M${f1(sx)} ${f1(sy)}Q${f1(qx)} ${f1(qy)} ${f1(mx)} ${f1(my)}" fill="none" stroke="url(#bl-sc-threadG)" stroke-width="7.5" stroke-linecap="round" stroke-dasharray=".1 19"/></svg>`);
+    }
+  }
+  // 星夜獸那一處棲地多幾顆閃的金星（位置照牠的 uid 定，這次開著不動）
+  function drawAstra(sk) {
+    const kin = kinOf(sk), key = [...kin.habs].sort().join() + "|" + kin.marks.map((m) => m.uid).join();
+    if (key === astraKey) return;
+    astraKey = key;
+    for (const h of HABS) {
+      const ast = panes[h].querySelector(".bl-sc-astra");
+      ast.querySelectorAll(".bl-sc-mote").forEach((e) => e.remove());
+      if (!kin.habs.has(h)) continue;
+      const seed = kin.marks.map((m) => m.uid).join();
+      let html = "";
+      for (let i = 0; i < 9; i++) {
+        const a = hash(`${seed}|${h}|${i}`), x = 0.14 + ((a % 1000) / 1000) * 0.72, y = 0.08 + (((a >>> 10) % 1000) / 1000) * 0.62, s = 9 + ((a >>> 20) % 9);
+        html += `<i class="bl-sc-mote" style="left:${f1(x * vb[0] * sc)}px;top:${f1(y * vb[1] * sc)}px;width:${s}px;height:${s}px;animation-delay:${f1(-((a >>> 4) % 40) / 10)}s;animation-duration:${f1(2.4 + ((a >>> 8) % 18) / 10)}s">${twkSvg}</i>`;
+      }
+      ast.insertAdjacentHTML("beforeend", html);
+    }
+  }
+  function drawWorld() {
+    let sk = null, mig = false;
+    try { sk = G.sky(); } catch { sk = null; }
+    try { mig = !!G.migration().today; } catch { mig = false; }
+    root.classList.toggle("is-mig", mig);
+    drawAstra(sk);
+    drawSky(sk);
+    updateLetter();
+  }
+
+  // ——— 三、11 學會（society.js；學會員寫，這裡只呼叫）———
+  let soMod = null, soP = null, letterKey = "", letterBusy = false, amberBusy = false;
+  const letterBtn = $(".bl-sc-letter");
+  function loadSociety() {
+    if (!soP) soP = import("./society.js").then((m) => { soMod = m; return m; }, () => null);
+    return soP;
+  }
+  async function updateLetter() {
+    const so = soMod;
+    if (!so || typeof so.letterSeal !== "function") return;
+    let L = null;
+    try { L = G.letter(); } catch { return; }
+    const k = `${L.key}|${L.done ? 1 : 0}`;
+    if (k === letterKey) return;
+    letterKey = k;
+    let el = null;
+    try { el = await so.letterSeal(); } catch { el = null; }
+    if (dead || letterKey !== k) return;
+    letterBtn.textContent = "";
+    if (!(el instanceof Element)) { letterBtn.hidden = true; return; }
+    letterBtn.append(el);
+    letterBtn.setAttribute("aria-label", L.done ? "學會的信（已完成）" : "學會的信");
+    if (letterBtn.hidden) { letterBtn.hidden = false; raf(() => raf(() => letterBtn.classList.add("is-on"))); }
+  }
+  async function openLetterNow() {
+    if (letterBusy || !soMod || typeof soMod.openLetter !== "function") return;
+    letterBusy = true;
+    try { await soMod.openLetter(); } catch { /* 學會那頁出錯：回觀測鏡照常 */ }
+    letterBusy = false;
+    if (!dead) { letterKey = ""; updateLetter(); }
+  }
+  // 今天復原的琥珀：同一天、同一隻只演一次（rm.bailing.so.seen 的 amber 欄）
+  async function maybeAmber() {
+    if (amberBusy || meeting || !shown || dead || !soMod || typeof soMod.playAmberRevived !== "function") return;
+    let A = null, gd = null;
+    try { A = G.amber(); gd = G.clock().date; } catch { return; }
+    const today = (A && A.today) || [];
+    if (!today.length) return;
+    const seen = readSeen().amber, had = seen && seen.date === gd && Array.isArray(seen.uids) ? seen.uids : [];
+    const fresh = today.filter((x) => x && !had.includes(x.uid));
+    if (!fresh.length) return;
+    amberBusy = true;
+    writeSeenAmber({ date: gd, uids: [...had, ...fresh.map((x) => x.uid)] });
+    try { await soMod.playAmberRevived(fresh); } catch { /* 演不出來就算了，記號已經記下 */ }
+    amberBusy = false;
+  }
+
   // ——— 資料：G.look() 的結果畫上去 ———
   function apply(r) {
     if (!r) return;
@@ -515,6 +774,7 @@ export function mountScope(zoom) {
     if (open && !stirs.has(open)) closeSlip();
     else if (open) slipText(stirs.get(open)); // 認不認得可能變了
     sparks();
+    drawWorld(); // 三、11：星圖、月色、星夜獸的星光、遷徙日、學會的信
   }
   let seq = 0, at = null; // at＝畫面上這份是哪個遊戲日期與時辰
   async function refresh() {
@@ -522,7 +782,7 @@ export function mountScope(zoom) {
     let r = null;
     try { await G.ready(); r = await G.look(); } catch { r = null; } // 沒網路、存檔壞了：game.js 自己照常開；真的出錯就維持原樣，不跳訊息
     if (dead || my !== seq) return null;
-    if (r) { at = `${r.date}|${r.slot}`; apply(r); }
+    if (r) { at = `${r.date}|${r.slot}`; apply(r); maybeAmber(); }
     return r;
   }
   // 時辰到了就重看（每 30 秒看一次時鐘，不抓網路）
@@ -532,6 +792,7 @@ export function mountScope(zoom) {
     let c = null;
     try { c = G.clock(); } catch { return; }
     if (at && `${c.date}|${c.slot}` !== at) refresh();
+    else if (lastSky && lastSky.night) { try { drawSky(G.sky()); } catch { /* 星圖十分鐘轉一次：沒換就不重畫 */ } }
   }
 
   // ——— 紙條 ———
@@ -565,6 +826,7 @@ export function mountScope(zoom) {
   // ——— 現身：交給遭遇（meet.js）———
   async function summon(uid) {
     if (meeting || !stirs.has(uid)) return;
+    if (meetMod && typeof meetMod.prime === "function") { try { meetMod.prime(); } catch { /* 沒有聲音照常 */ } } // 還在點下去那一下（手勢）裡：先把遭遇的聲音叫醒
     meeting = uid;
     const m = marks.get(uid);
     closeSlip();
@@ -708,6 +970,7 @@ export function mountScope(zoom) {
     if (t.closest(".bl-sc-x")) { location.hash = "#/"; return; }
     if (t.closest(".bl-sc-book")) { location.hash = "#/bailing/book"; return; }
     if (meeting) return;
+    if (t.closest(".bl-sc-letter")) { closeSlip(); openLetterNow(); return; }
     const hb = t.closest(".bl-sc-hab");
     if (hb) { closeSlip(); goTo(HABS.indexOf(hb.dataset.h)); return; }
     const mk = t.closest(".bl-sc-mark");
@@ -764,6 +1027,7 @@ export function mountScope(zoom) {
     dry();
     fit();
     const srcs = sceneSetup();
+    loadClip().then(() => { if (!dead && lastSky) drawSky(lastSky); }); // 天際線到了才畫星圖（不等它開頁）
     const first = refresh();
     const r = await capped(first, 1600);
     if (dead) return;
@@ -797,6 +1061,7 @@ export function mountScope(zoom) {
       if (dead) return;
       if (ph) ph.remove();
       revealLater();
+      later(() => loadSociety().then(() => { if (!dead) { updateLetter(); maybeAmber(); } }), 420);
       return;
     }
     // 分格畫：桌面（上面已經在畫）→ 鏡框、方位盤 → 鏡片裡那一處的景 → 才開始淡入；每一步隔一整格
@@ -810,6 +1075,7 @@ export function mountScope(zoom) {
     if (dead) return;
     shown = true;
     play(root, [{ opacity: 0 }, { opacity: 1 }], { duration: 380 }).then(() => { if (!dead) revealLater(); });
+    later(() => loadSociety().then(() => { if (!dead) { updateLetter(); maybeAmber(); } }), 800); // 學會的信：開頁淡入完才載（不拖慢開頁）
     // 第一份 look 比淡入晚到（天氣慢）：記號到了自己淡入；還沒碰過畫面的話，鏡子順順轉到有動靜的那一處
     if (!r) first.then((r2) => { if (dead || !r2 || touched || moving || pos !== cur) return; const w2 = (r2.stirs || []).find((s) => s.status === "wait"); if (w2) goTo(HABS.indexOf(habOf(w2))); });
     later(tick, 30000);

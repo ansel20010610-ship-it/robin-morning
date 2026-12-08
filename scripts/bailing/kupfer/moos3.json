@@ -1,0 +1,974 @@
+{
+ "id": "moos3",
+ "note": "鹿角樹王（三、8 moos 線三階）：挺直站著的老樹幹身形（主幹一個單元、直立往後仰、caps），樹皮厚裂（pattern streaks）、披苔（分區＋tuft flat）；頭頂兩支鹿角長成真的枝椏（branch，分岔面朝畫面、枝尖新葉），角根一圈小白花（bloom，前一階花冠剩下的）；根腳往外撐（branch）。",
+ "outputs": [
+  "layers",
+  "pages"
+ ],
+ "view": {
+  "elev": 18.0,
+  "light": [
+   -0.5,
+   -0.3,
+   0.8
+  ],
+  "fit": [
+   200,
+   40,
+   1000,
+   850
+  ]
+ },
+ "caps": true,
+ "spine": [
+  [
+   584.8,
+   278.9,
+   414.8
+  ],
+  [
+   585.7,
+   303.9,
+   390.2
+  ],
+  [
+   587.1,
+   341.5,
+   353.2
+  ],
+  [
+   589.4,
+   404.1,
+   291.6
+  ],
+  [
+   591.7,
+   466.7,
+   230.0
+  ],
+  [
+   593.9,
+   529.3,
+   168.3
+  ],
+  [
+   596.2,
+   591.9,
+   106.7
+  ],
+  [
+   598.2,
+   646.1,
+   53.3
+  ],
+  [
+   599.4,
+   679.5,
+   20.4
+  ],
+  [
+   600.0,
+   696.2,
+   4.0
+  ]
+ ],
+ "radius": [
+  [
+   0,
+   0.0,
+   0.0
+  ],
+  [
+   0.02,
+   29.6,
+   27.9
+  ],
+  [
+   0.05,
+   51.5,
+   48.4
+  ],
+  [
+   0.09,
+   62.4,
+   58.7
+  ],
+  [
+   0.14,
+   70.2,
+   66.0
+  ],
+  [
+   0.25,
+   72.5,
+   68.2
+  ],
+  [
+   0.4,
+   68.6,
+   64.5
+  ],
+  [
+   0.55,
+   67.1,
+   63.1
+  ],
+  [
+   0.7,
+   70.2,
+   66.0
+  ],
+  [
+   0.82,
+   78.0,
+   73.3
+  ],
+  [
+   0.9,
+   92.0,
+   86.5
+  ],
+  [
+   0.95,
+   107.6,
+   101.2
+  ],
+  [
+   0.98,
+   112.3,
+   105.6
+  ],
+  [
+   0.995,
+   101.4,
+   95.3
+  ],
+  [
+   1,
+   0.0,
+   0.0
+  ]
+ ],
+ "belly": 1.0,
+ "layers": [
+  "shadow",
+  "body",
+  "eyes",
+  "lids"
+ ],
+ "follow": {
+  "eyes": "body",
+  "lids": "body"
+ },
+ "wet": {
+  "*": 0.03
+ },
+ "stipple": 1.0,
+ "hatch": {
+  "main": {
+   "long": {
+    "c": 0.7
+   }
+  }
+ },
+ "eye": {
+  "s": 0.2,
+  "theta": 0.3,
+  "r": 8.0,
+  "protrude": 0.06,
+  "up": 0.0,
+  "dome": 0.8,
+  "pupil": "round"
+ },
+ "zones": [
+  {
+   "fill": "hollow",
+   "alpha": "hollowA",
+   "th": [
+    0.1,
+    0.52
+   ],
+   "s": [
+    0.165,
+    0.245
+   ],
+   "round": true,
+   "soft": 5,
+   "tone": 0.75
+  },
+  {
+   "fill": "mossDeep",
+   "alpha": "mossDeepA",
+   "th": [
+    0.9,
+    3.1416
+   ],
+   "s": [
+    0.03,
+    0.34
+   ],
+   "soft": 12,
+   "tone": 0.9
+  },
+  {
+   "fill": "mossDeep",
+   "alpha": "mossDeepA",
+   "th": [
+    0,
+    3.1416
+   ],
+   "s": [
+    0,
+    0.07
+   ],
+   "soft": 10,
+   "tone": 0.9
+  },
+  {
+   "fill": "mossDeep",
+   "alpha": "mossDeepA",
+   "th": [
+    0,
+    3.1416
+   ],
+   "s": [
+    0.86,
+    1
+   ],
+   "soft": 14,
+   "tone": 0.9
+  },
+  {
+   "fill": "moss",
+   "alpha": "mossA",
+   "signed": true,
+   "th": [
+    -1.4,
+    -0.6
+   ],
+   "s": [
+    0.42,
+    0.62
+   ],
+   "round": true,
+   "soft": 10,
+   "tone": 1.0
+  },
+  {
+   "fill": "moss",
+   "alpha": "mossA",
+   "signed": true,
+   "th": [
+    0.7,
+    1.5
+   ],
+   "s": [
+    0.6,
+    0.8
+   ],
+   "round": true,
+   "soft": 10,
+   "tone": 1.0
+  },
+  {
+   "fill": "mossDeep",
+   "alpha": "mossDeepA",
+   "signed": true,
+   "th": [
+    0.25,
+    1.1
+   ],
+   "s": [
+    0.28,
+    0.4
+   ],
+   "round": true,
+   "soft": 10,
+   "tone": 0.95
+  },
+  {
+   "fill": "moss",
+   "alpha": "mossA",
+   "signed": true,
+   "th": [
+    -0.6,
+    0.1
+   ],
+   "s": [
+    0.66,
+    0.84
+   ],
+   "round": true,
+   "soft": 12,
+   "tone": 1.0
+  },
+  {
+   "fill": "mossDeep",
+   "alpha": "mossDeepA",
+   "signed": true,
+   "th": [
+    -1.2,
+    -0.5
+   ],
+   "s": [
+    0.26,
+    0.36
+   ],
+   "round": true,
+   "soft": 10,
+   "tone": 0.95
+  }
+ ],
+ "tone": {
+  "skin": 0.76,
+  "stripe": 0.45,
+  "amb": 0.34,
+  "spec": 14,
+  "hl0": 0.42,
+  "hl1": 0.78
+ },
+ "palette": {
+  "body": "#6a5a49",
+  "bodyA": 0.82,
+  "shade": "#1e1810",
+  "edge": "#18130c",
+  "sky": "#cfd6c8",
+  "sheen": "#fbf4e4",
+  "hollow": "#2e2216",
+  "hollowA": 0.9,
+  "rub": "#e6d8b8",
+  "rubA": 0.8,
+  "eyeball": "#0e0b09",
+  "iris": [
+   "#3a2a18",
+   "#1a120b",
+   "#050403"
+  ],
+  "bark": "#6a5a49",
+  "barkA": 0.84,
+  "antler": "#8b7558",
+  "antlerA": 0.85,
+  "folium": "#7fb04a",
+  "foliumA": 0.85,
+  "moss": "#4f9a32",
+  "mossA": 0.84,
+  "mossDeep": "#2f6424",
+  "mossDeepA": 0.86,
+  "mossLit": "#a9d462",
+  "mossLitA": 0.86,
+  "petal": "#fbf8f0",
+  "petalA": 0.88,
+  "stamen": "#e2c55a",
+  "stamenA": 0.9,
+  "gild": true,
+  "glow": false
+ },
+ "gilt": [
+  [
+   "0",
+   "#6b400e"
+  ],
+  [
+   ".22",
+   "#a8741f"
+  ],
+  [
+   ".42",
+   "#d9ab45"
+  ],
+  [
+   ".58",
+   "#f3d98c"
+  ],
+  [
+   ".7",
+   "#fff4cf"
+  ],
+  [
+   ".82",
+   "#e2b752"
+  ],
+  [
+   "1",
+   "#8c5a15"
+  ]
+ ],
+ "parts": [
+  {
+   "use": "branch",
+   "name": "geweihR",
+   "root": [
+    632.6,
+    303.9,
+    395.0
+   ],
+   "dir": [
+    0.40927698638463017,
+    0.07276035313504536,
+    0.9095044141880669
+   ],
+   "seed": 4,
+   "after": "body",
+   "len": 120.0,
+   "r": 10.0,
+   "depth": 3,
+   "fork": 2,
+   "angle": 40.0,
+   "shrink": 0.74,
+   "thin": 0.66,
+   "bend": 0.25,
+   "twist": 0,
+   "side": 1,
+   "max": 16,
+   "fill": "antler",
+   "alpha": "antlerA",
+   "kind": "bark",
+   "tips": {
+    "leaf": {
+     "len": 20.0,
+     "w": 7,
+     "fill": "folium",
+     "alpha": "foliumA"
+    }
+   }
+  },
+  {
+   "use": "branch",
+   "name": "geweihL",
+   "root": [
+    546.8,
+    308.6,
+    395.0
+   ],
+   "dir": [
+    -0.40927698638463017,
+    0.07276035313504536,
+    0.9095044141880669
+   ],
+   "seed": 9,
+   "after": "body",
+   "len": 120.0,
+   "r": 10.0,
+   "depth": 3,
+   "fork": 2,
+   "angle": 40.0,
+   "shrink": 0.74,
+   "thin": 0.66,
+   "bend": 0.25,
+   "twist": 0,
+   "side": 1,
+   "max": 16,
+   "fill": "antler",
+   "alpha": "antlerA",
+   "kind": "bark",
+   "tips": {
+    "leaf": {
+     "len": 20.0,
+     "w": 7,
+     "fill": "folium",
+     "alpha": "foliumA"
+    }
+   }
+  },
+  {
+   "use": "bloom",
+   "items": [
+    {
+     "name": "geweihRF0",
+     "at": [
+      620.2,
+      295.9,
+      405.5
+     ],
+     "face": [
+      -0.49969694934787134,
+      -0.2956035008947041,
+      0.8141999318786669
+     ],
+     "spin": 0,
+     "petals": {
+      "n": 5,
+      "len": 13.0,
+      "w": 8.0,
+      "cup": 0.3,
+      "fill": "petal",
+      "alpha": "petalA"
+     },
+     "disc": {
+      "r": 1.8,
+      "fill": "stamen",
+      "alpha": "stamenA"
+     }
+    },
+    {
+     "name": "geweihRF1",
+     "at": [
+      636.1,
+      305.1,
+      399.2
+     ],
+     "face": [
+      0.30312241337407925,
+      -0.8146362407559055,
+      0.4944538378426851
+     ],
+     "spin": 23,
+     "petals": {
+      "n": 5,
+      "len": 13.0,
+      "w": 8.0,
+      "cup": 0.3,
+      "fill": "petal",
+      "alpha": "petalA"
+     },
+     "disc": {
+      "r": 1.8,
+      "fill": "stamen",
+      "alpha": "stamenA"
+     }
+    },
+    {
+     "name": "geweihRF2",
+     "at": [
+      649.5,
+      307.8,
+      392.1
+     ],
+     "face": [
+      0.9780392448141226,
+      -0.15613563480447923,
+      0.13806121521855144
+     ],
+     "spin": 46,
+     "petals": {
+      "n": 5,
+      "len": 13.0,
+      "w": 8.0,
+      "cup": 0.3,
+      "fill": "petal",
+      "alpha": "petalA"
+     },
+     "disc": {
+      "r": 1.8,
+      "fill": "stamen",
+      "alpha": "stamenA"
+     }
+    },
+    {
+     "name": "geweihRF3",
+     "at": [
+      641.8,
+      300.2,
+      394.1
+     ],
+     "face": [
+      0.5923414235015021,
+      0.7698728611471052,
+      0.23754455513310388
+     ],
+     "spin": 69,
+     "petals": {
+      "n": 5,
+      "len": 13.0,
+      "w": 8.0,
+      "cup": 0.3,
+      "fill": "petal",
+      "alpha": "petalA"
+     },
+     "disc": {
+      "r": 1.8,
+      "fill": "stamen",
+      "alpha": "stamenA"
+     }
+    },
+    {
+     "name": "geweihRF4",
+     "at": [
+      623.7,
+      292.9,
+      402.4
+     ],
+     "face": [
+      -0.3209497708965241,
+      0.6836769795649271,
+      0.65542126313879
+     ],
+     "spin": 92,
+     "petals": {
+      "n": 5,
+      "len": 13.0,
+      "w": 8.0,
+      "cup": 0.3,
+      "fill": "petal",
+      "alpha": "petalA"
+     },
+     "disc": {
+      "r": 1.8,
+      "fill": "stamen",
+      "alpha": "stamenA"
+     }
+    },
+    {
+     "name": "geweihLF0",
+     "at": [
+      530.7,
+      312.8,
+      392.7
+     ],
+     "face": [
+      -0.9407802542999814,
+      -0.2956035008947041,
+      0.16598519023713304
+     ],
+     "spin": 0,
+     "petals": {
+      "n": 5,
+      "len": 13.0,
+      "w": 8.0,
+      "cup": 0.3,
+      "fill": "petal",
+      "alpha": "petalA"
+     },
+     "disc": {
+      "r": 1.8,
+      "fill": "stamen",
+      "alpha": "stamenA"
+     }
+    },
+    {
+     "name": "geweihLF1",
+     "at": [
+      546.0,
+      308.6,
+      400.4
+     ],
+     "face": [
+      -0.16903811176098826,
+      -0.8146362407559053,
+      0.5547917735685759
+     ],
+     "spin": 23,
+     "petals": {
+      "n": 5,
+      "len": 13.0,
+      "w": 8.0,
+      "cup": 0.3,
+      "fill": "petal",
+      "alpha": "petalA"
+     },
+     "disc": {
+      "r": 1.8,
+      "fill": "stamen",
+      "alpha": "stamenA"
+     }
+    },
+    {
+     "name": "geweihLF2",
+     "at": [
+      560.2,
+      299.5,
+      405.7
+     ],
+     "face": [
+      0.5453066145884128,
+      -0.1561356348044792,
+      0.8235668519496924
+     ],
+     "spin": 46,
+     "petals": {
+      "n": 5,
+      "len": 13.0,
+      "w": 8.0,
+      "cup": 0.3,
+      "fill": "petal",
+      "alpha": "petalA"
+     },
+     "disc": {
+      "r": 1.8,
+      "fill": "stamen",
+      "alpha": "stamenA"
+     }
+    },
+    {
+     "name": "geweihLF3",
+     "at": [
+      553.6,
+      298.1,
+      401.3
+     ],
+     "face": [
+      0.21505379261759186,
+      0.7698728611471052,
+      0.6008724023866963
+     ],
+     "spin": 69,
+     "petals": {
+      "n": 5,
+      "len": 13.0,
+      "w": 8.0,
+      "cup": 0.3,
+      "fill": "petal",
+      "alpha": "petalA"
+     },
+     "disc": {
+      "r": 1.8,
+      "fill": "stamen",
+      "alpha": "stamenA"
+     }
+    },
+    {
+     "name": "geweihLF4",
+     "at": [
+      535.4,
+      306.3,
+      393.2
+     ],
+     "face": [
+      -0.7033984025903443,
+      0.6836769795649271,
+      0.19446458506969921
+     ],
+     "spin": 92,
+     "petals": {
+      "n": 5,
+      "len": 13.0,
+      "w": 8.0,
+      "cup": 0.3,
+      "fill": "petal",
+      "alpha": "petalA"
+     },
+     "disc": {
+      "r": 1.8,
+      "fill": "stamen",
+      "alpha": "stamenA"
+     }
+    }
+   ],
+   "after": "body"
+  },
+  {
+   "use": "pattern",
+   "streaks": {
+    "n": 60,
+    "seed": 3,
+    "s": [
+     0.08,
+     0.98
+    ],
+    "th": [
+     0,
+     3.1
+    ],
+    "len": [
+     0.1,
+     0.35
+    ],
+    "w": 5.0,
+    "dark": 1.0
+   }
+  },
+  {
+   "use": "tuft",
+   "body": "flat",
+   "s": [
+    0.08,
+    0.3
+   ],
+   "th": [
+    0.9,
+    2.2
+   ],
+   "sweep": [
+    0.8,
+    0.4,
+    -0.1
+   ],
+   "len": 30.0,
+   "n": 10,
+   "per": 3,
+   "r": 0.9,
+   "curl": 0.7,
+   "droop": 0.55,
+   "spread": 0.8,
+   "leafP": 0.08,
+   "seed": 31
+  },
+  {
+   "use": "tuft",
+   "body": "flat",
+   "s": [
+    0.08,
+    0.3
+   ],
+   "th": [
+    -2.2,
+    -0.9
+   ],
+   "sweep": [
+    0.8,
+    -0.4,
+    -0.1
+   ],
+   "len": 30.0,
+   "n": 10,
+   "per": 3,
+   "r": 0.9,
+   "curl": 0.7,
+   "droop": 0.55,
+   "spread": 0.8,
+   "leafP": 0.08,
+   "seed": 29
+  },
+  {
+   "use": "tuft",
+   "body": "flat",
+   "s": [
+    0.0,
+    0.05
+   ],
+   "th": [
+    -3.1,
+    3.1
+   ],
+   "sweep": [
+    0.3,
+    0.6,
+    0.6
+   ],
+   "len": 26.0,
+   "n": 8,
+   "per": 3,
+   "r": 0.9,
+   "curl": 0.8,
+   "droop": 0.5,
+   "spread": 0.9,
+   "leafP": 0.1,
+   "seed": 50
+  }
+ ],
+ "goldBody": [
+  [
+   "0",
+   "#7a4a06"
+  ],
+  [
+   ".12",
+   "#b07a12"
+  ],
+  [
+   ".28",
+   "#e0a92a"
+  ],
+  [
+   ".42",
+   "#f7d45e"
+  ],
+  [
+   ".5",
+   "#fff0b0"
+  ],
+  [
+   ".58",
+   "#f0c040"
+  ],
+  [
+   ".72",
+   "#b8800e"
+  ],
+  [
+   ".86",
+   "#e2ae2e"
+  ],
+  [
+   "1",
+   "#8a560a"
+  ]
+ ],
+ "shinies": {
+  "moon": {
+   "body": "#d2d8df",
+   "bodyA": 0.74,
+   "shade": "#66748a",
+   "edge": "#5b687a",
+   "sky": "#f1f6fb",
+   "sheen": "#ffffff",
+   "hollow": "#8a96a6",
+   "rub": "#ffffff",
+   "eyeball": "#22262e",
+   "iris": [
+    "#4a5262",
+    "#262b36",
+    "#101318"
+   ],
+   "bark": "#c6ced8",
+   "antler": "#e6eaef",
+   "folium": "#c8d4cc",
+   "moss": "#b8c8bc",
+   "mossDeep": "#8b9c96",
+   "mossLit": "#eef4ec",
+   "petal": "#ffffff",
+   "stamen": "#d8dde6"
+  },
+  "gold": {
+   "body": "url(#goldBody)",
+   "bodyA": 1,
+   "shade": "#5a2a06",
+   "edge": "#4a2205",
+   "sky": "#fff0b8",
+   "sheen": "#fffbea",
+   "hollow": "#7a4a0e",
+   "rub": "#fff3c4",
+   "eyeball": "#1c1206",
+   "iris": [
+    "#3a250a",
+    "#1f1405",
+    "#0c0803"
+   ],
+   "bark": "#b07a1e",
+   "antler": "#e0b04a",
+   "folium": "#c89a32",
+   "moss": "#b8862a",
+   "mossDeep": "#6e4a0e",
+   "mossLit": "#f3d27a",
+   "petal": "#fbe7a6",
+   "stamen": "#c88a1a",
+   "leaf": true,
+   "hammer": true,
+   "glazeA": [
+    0.26,
+    0.3,
+    0.34
+   ]
+  },
+  "blue": {
+   "body": "#f0f4f7",
+   "bodyA": 0.62,
+   "shade": "#84a0c6",
+   "edge": "#7490b6",
+   "sky": "#ffffff",
+   "sheen": "#ffffff",
+   "hollow": "#2a4f9a",
+   "hollowA": 0.9,
+   "rub": "#ffffff",
+   "eyeball": "#14203a",
+   "iris": [
+    "#2b4a8a",
+    "#16306a",
+    "#0a1838"
+   ],
+   "bark": "#dfe7f2",
+   "barkA": 0.75,
+   "antler": "#2a5aa8",
+   "antlerA": 0.9,
+   "folium": "#3a66b4",
+   "moss": "#1f4fa6",
+   "mossA": 0.95,
+   "mossDeep": "#163f8f",
+   "mossDeepA": 0.95,
+   "mossLit": "#4a72b8",
+   "mossLitA": 0.95,
+   "petal": "#f8fbff",
+   "stamen": "#1f4fa6"
+  }
+ }
+}
