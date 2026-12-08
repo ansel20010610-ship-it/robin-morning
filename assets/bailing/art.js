@@ -3,7 +3,10 @@
 //
 // 圖在 art/<畫法>/<種 id>/：manifest.json＋各張 SVG。畫法預設 kupfer（甲）；oel（乙）只有 try.js 的樣張在比較。
 // 這一種沒有自己的 manifest.json → 借 molch2 的圖，info.real = false（畫面知道是替身）。
-// 借的時候瀏覽器主控台會記一筆那個 manifest.json 的 404（探路的代價；三、7～9 每批交圖後就沒有）。
+// 有圖的清單：先讀 art/<畫法>/index.json（窗 2 的產生器寫：有圖的 id 陣列；也收 { ids: [...] }），整個 app 只抓一次。
+//   有這份：不在清單上的種直接當沒圖（借 molch2），不探它的 manifest（目錄頁一次 120 種，不能探 119 次）。
+//   沒有這份（404）或讀不出來：照舊每種探一次 manifest，沒有的會在主控台記一筆 404。斷線不記，下次再抓。
+// 替身的剪影不借：real=false 的種要剪影，回一個中性的空位元素（120 種都是同一隻蠑螈剪影會誤導）；速寫、銅版、典藏、異色照借。
 // manifest 兩種形狀都認：
 //   新格式（三、7 瘦身起）：有 stack。典藏＝stack 那幾層照順序疊起來；異色、形態＝同一組分層，網址後面帶
 //     manifest.shiny[k]（如 "#moon"）、manifest.forms[key]（如 "#form-summer"）。
@@ -25,6 +28,7 @@
 //   rules.shiny.kinds 的 moonwhite｜goldleaf｜blueware）。form：形態 key。異色、形態只對 plate 有用；
 //   兩個都給時只帶異色。要的看法沒有 → 退回 plate、engraving、sketch、silhouette 第一個有的；要的異色或形態沒有 → 原色。
 //   單張回 <img>；典藏、異色、形態（新格式）回 <div>，裡面每層一張 <img>，絕對定位疊滿。
+//   替身（real=false）的剪影回空的 <div>（data-bl-empty，沒有網址；artSrcs 回 []）。
 //   元素自帶 inline 樣式 position:absolute; left/top 0; 寬高 100%; pointer-events:none，所以父層要是定位過的框；
 //   要自己擺就改 style.left／top／width／height 個別屬性（或 cssText 裡也寫 position:absolute），疊層 <div> 才不會掉回文件流。
 //   元素上的 data-bl-art＝artSrcs(...) 用空白接起來（比對「是不是同一張」）；data-bl-view＝實際用了哪個看法；
@@ -67,6 +71,20 @@ function getManifest(style, id) {
   return p;
 }
 
+// ——— 有圖的清單（index.json）：抓一次就記住；404 或壞檔記成「沒有清單」（照舊探），斷線不記 ———
+const indexes = new Map(); // "kupfer" → Promise<Set | null>
+const idSet = (v) => { const a = Array.isArray(v) ? v : Array.isArray(v?.ids) ? v.ids : null; return a ? new Set(a.filter((x) => typeof x === "string")) : null; };
+function getIndex(style) {
+  let p = indexes.get(style);
+  if (!p) {
+    p = fetch(new URL(`${style}/index.json`, BASE).href)
+      .then((r) => (r.ok ? r.json().then(idSet, () => null) : null))
+      .catch(() => { indexes.delete(style); return null; });
+    indexes.set(style, p);
+  }
+  return p;
+}
+
 const nums = (v, n) => (Array.isArray(v) && v.length >= n && v.slice(0, n).every((x) => Number.isFinite(x)) ? v.slice(0, n) : null);
 const names = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === "string" && /^[\w-]+$/.test(x)) : null);
 const plain = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
@@ -74,8 +92,10 @@ const frag = (v) => { const s = typeof v === "string" ? v.trim() : ""; return s 
 
 export async function artInfo(id, { style = "kupfer" } = {}) {
   const sid = String(id ?? "");
-  const own = /^[\w-]+$/.test(sid) ? await getManifest(style, sid) : null;
-  const m = own || (sid === STAND_IN ? null : await getManifest(style, STAND_IN)) || {};
+  const idx = /^[\w-]+$/.test(style) ? await getIndex(style) : null;
+  const listed0 = (x) => !idx || idx.has(x); // 沒有清單＝每種都探
+  const own = /^[\w-]+$/.test(sid) && listed0(sid) ? await getManifest(style, sid) : null;
+  const m = own || (sid === STAND_IN || !listed0(STAND_IN) ? null : await getManifest(style, STAND_IN)) || {};
   const dir = `${style}/${own ? sid : STAND_IN}`;
   const bytes = plain(m.bytes);
   const listed = (f) => !!bytes && Object.prototype.hasOwnProperty.call(bytes, f);
@@ -112,6 +132,7 @@ function resolve(info, o = {}) {
   let view = VIEWS.includes(o.view) ? o.view : "plate";
   if (!info.views.includes(view)) view = FALLBACK.find((v) => info.views.includes(v)) || null;
   if (!view) return { view: "", srcs: [], stacked: false, shiny: "", form: "" };
+  if (view === "silhouette" && !info.real) return { view, srcs: [], stacked: false, shiny: "", form: "", empty: true }; // 替身不借剪影
   if (view !== "plate") return { view, srcs: [fileUrl(info, `${view}.svg`)], stacked: false, shiny: "", form: "" };
   const k = ALIAS[o.shiny] || o.shiny;
   const shiny = info.shiny.includes(k) ? k : "";
@@ -139,7 +160,7 @@ export function artEl(info, o = {}) {
     if (o.alt) { el.setAttribute("role", "img"); el.setAttribute("aria-label", o.alt); }
     for (const s of r.srcs) el.append(img(s, ""));
   } else if (r.srcs.length) el = img(r.srcs[0], o.alt || "");
-  else { el = document.createElement("div"); el.style.cssText = FILL; } // 連 molch2 都讀不到：留一個空框，不壞版面
+  else { el = document.createElement("div"); el.style.cssText = FILL; el.dataset.blEmpty = ""; } // 替身的剪影，或連 molch2 都讀不到：中性的空位，不壞版面
   el.dataset.blArt = r.srcs.join(" ");
   el.dataset.blView = r.view;
   if (r.shiny) el.dataset.blShiny = r.shiny;

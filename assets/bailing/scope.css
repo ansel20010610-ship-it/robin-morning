@@ -1,0 +1,149 @@
+/* 百靈誌「完整觀測鏡」（#/bailing，assets/bailing/scope.js；三、10 第二波，2026-12-08，編輯部自訂）。
+   全部在 .bl-sc 底下，class 前綴 bl-sc-；會動的只有 transform 與 opacity。html.bl-sc-on 只在這頁開著時掛上。
+   字最小 12 px；右下角（舞台 x ≥ 330、y ≥ 556）什麼都不放，留給三、15 的問號。 */
+html.bl-sc-on, html.bl-sc-on body { overflow: hidden; }
+html.bl-sc-on .nav { visibility: hidden; } /* 蓋住 app 的底列 */
+html.bl-sc-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播放列照舊浮在最上面、貼底 */
+
+.bl-sc { position: fixed; inset: 0; z-index: 31; overflow: hidden; overflow: clip; background: #1c1108; color: #2a1d10; contain: strict;
+  touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  font-family: "Noto Serif TC", "Songti TC", serif; line-height: 1.5; }
+.bl-sc img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; display: block; pointer-events: none; -webkit-user-drag: none; }
+.bl-sc button { -webkit-appearance: none; appearance: none; background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; display: block; }
+.bl-sc button:focus-visible { outline: 1.5px solid #e9bd66; outline-offset: 3px; }
+.bl-sc svg { display: block; overflow: visible; }
+.bl-sc .bl-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.bl-sc-probe { position: absolute; left: 0; bottom: 0; width: 1px; height: var(--bl-sb, env(safe-area-inset-bottom, 0px)); visibility: hidden; pointer-events: none; }
+
+/* 書桌、燈；夜裡書桌暗一點（時辰畫在畫面裡，不寫字） */
+.bl-sc-desk { position: absolute; inset: 0; background-size: cover; background-position: 50% 0; }
+.bl-sc-lamp { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(110% 62% at 16% 6%, rgba(255, 190, 110, .2), rgba(255, 190, 110, 0) 62%),
+              radial-gradient(130% 95% at 50% 40%, rgba(0, 0, 0, 0) 42%, rgba(8, 4, 1, .72) 100%); }
+.bl-sc-shade { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1.4s ease-in-out;
+  background: radial-gradient(120% 80% at 50% 34%, rgba(6, 5, 14, .18), rgba(4, 3, 10, .78)); }
+.bl-sc[data-slot="dawn"] .bl-sc-shade { opacity: .14; }
+.bl-sc[data-slot="dusk"] .bl-sc-shade { opacity: .38; }
+.bl-sc[data-slot="night"] .bl-sc-shade { opacity: .72; }
+
+/* 舞台：寬 402，從頁頂安全區往下；窄一點的手機整塊等比縮（scope.js fit） */
+.bl-sc-stage { position: absolute; left: 50%; top: var(--bl-st, env(safe-area-inset-top, 0px)); width: 402px; height: 812px; transform: translateX(-50%); transform-origin: 50% 0; }
+
+/* 目鏡 */
+.bl-sc-scope { position: absolute; z-index: 1; border-radius: 50%; box-shadow: 0 20px 34px -8px rgba(0, 0, 0, .75), 0 4px 8px rgba(0, 0, 0, .55); }
+.bl-sc-lens { position: absolute; border-radius: 50%; overflow: hidden; overflow: clip; background: #141009; -webkit-mask-image: -webkit-radial-gradient(white, black); transform: translateZ(0); touch-action: none; cursor: grab; }
+.bl-sc-bezel, .bl-sc-glass { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.bl-sc-glass { z-index: 3; }
+.bl-sc-flow { position: absolute; inset: 0; pointer-events: none; opacity: 0; animation: bl-sc-flow 9s cubic-bezier(.45, .05, .55, .95) 1.4s infinite; will-change: transform, opacity; }
+.bl-sc-flow svg { width: 100%; height: 100%; }
+@keyframes bl-sc-flow { 0% { transform: rotate(-70deg); opacity: 0; } 6% { opacity: .95; } 40% { transform: rotate(205deg); opacity: .9; } 47%, 100% { transform: rotate(235deg); opacity: 0; } }
+
+/* 三處棲地排成一條；只動 transform */
+.bl-sc-strip { position: absolute; left: 0; top: 0; height: 100%; will-change: transform; }
+.bl-sc-pane { position: absolute; top: 0; overflow: hidden; overflow: clip; }
+.bl-sc-scene, .bl-sc-marks { position: absolute; }
+.bl-sc-gap { position: absolute; z-index: 1; top: 0; margin-left: -10px; padding: 0 10px; box-sizing: content-box; pointer-events: none;
+  background: linear-gradient(90deg, rgba(14, 8, 3, 0), #140b04 18%, #20140a 50%, #140b04 82%, rgba(14, 8, 3, 0)); }
+.bl-sc-gap::before, .bl-sc-gap::after { content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, rgba(233, 189, 102, 0), rgba(233, 189, 102, .55) 30%, rgba(233, 189, 102, .55) 70%, rgba(233, 189, 102, 0)); }
+.bl-sc-gap::before { left: calc(50% - 6px); }
+.bl-sc-gap::after { left: calc(50% + 5px); }
+.bl-sc-tint { position: absolute; inset: 0; pointer-events: none; }
+.bl-sc-night { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease-in-out; pointer-events: none; }
+.bl-sc[data-slot="night"] .bl-sc-night { opacity: 1; }
+.bl-sc[data-slot="night"][data-wx="cloudy"] .bl-sc-night, .bl-sc[data-slot="night"][data-wx="fog"] .bl-sc-night { opacity: .32; }
+.bl-sc[data-slot="night"][data-wx="rain"] .bl-sc-night, .bl-sc[data-slot="night"][data-wx="storm"] .bl-sc-night { opacity: .1; }
+.bl-sc-moon { position: absolute; }
+.bl-sc-moon svg { width: 100%; height: 100%; }
+.bl-sc-moss { position: absolute; inset: 0; animation: bl-sc-moss 6.5s ease-in-out infinite; }
+@keyframes bl-sc-moss { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(1.1deg); } 62% { transform: rotate(-.8deg); } }
+
+/* 雨與簷滴（下雨才有；動畫停在看不見的時候） */
+.bl-sc-rainw, .bl-sc-dripw { display: none; position: absolute; inset: 0; pointer-events: none; }
+.bl-sc-rainw { z-index: 2; overflow: hidden; overflow: clip; }
+.bl-sc.is-rain .bl-sc-rainw, .bl-sc.is-rain .bl-sc-dripw { display: block; animation: bl-sc-in 1.2s ease-out both; }
+@keyframes bl-sc-in { from { opacity: 0; } to { opacity: 1; } }
+.bl-sc-rain-a, .bl-sc-rain-b { position: absolute; inset: 0; }
+.bl-sc-rain-b { opacity: .5; transform: scale(1.45); }
+.bl-sc-rain { position: absolute; left: 0; top: -100%; width: 100%; height: 200%; animation: bl-sc-rain 1.3s linear infinite; will-change: transform; }
+.bl-sc .bl-sc-rain img { height: 50%; }
+.bl-sc .bl-sc-rain img + img { top: 50%; }
+.bl-sc-rain-b .bl-sc-rain { animation-duration: .86s; }
+.bl-sc[data-wx="storm"] .bl-sc-rain { animation-duration: .82s; }
+.bl-sc[data-wx="storm"] .bl-sc-rain-b { opacity: .8; }
+.bl-sc[data-wx="storm"] .bl-sc-rain-b .bl-sc-rain { animation-duration: .58s; }
+@keyframes bl-sc-rain { from { transform: translateY(0); } to { transform: translateY(50%); } }
+.bl-sc-drip-hang { animation: bl-sc-drip-hang 3.8s linear infinite; }
+.bl-sc-drip-fall { opacity: 0; animation: bl-sc-drip-fall 3.8s cubic-bezier(.5, 0, .9, .6) infinite; }
+@keyframes bl-sc-drip-hang { 0%, 58% { opacity: 1; } 59%, 72% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes bl-sc-drip-fall { 0%, 58% { opacity: 0; transform: translateY(0); } 59% { opacity: 1; transform: translateY(0); } 76% { opacity: 0; transform: translateY(11%); } 100% { opacity: 0; transform: translateY(11%); } }
+
+/* 霧：manifest 的 fog 圖，慢慢飄；沒有圖就兩團柔霧（本來就柔，用漸層不用濾鏡） */
+.bl-sc-fogw { display: none; position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; overflow: clip; }
+.bl-sc.is-fog .bl-sc-fogw { display: block; animation: bl-sc-in 1.6s ease-out both; }
+.bl-sc-fog-drift { position: absolute; animation: bl-sc-drift 26s ease-in-out infinite alternate; }
+.bl-sc-fog-a, .bl-sc-fog-b { position: absolute; top: 18%; width: 170%; height: 82%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(238, 232, 218, .8), rgba(232, 226, 210, .45) 55%, rgba(232, 226, 210, 0)); }
+.bl-sc-fog-a { left: -55%; animation: bl-sc-drift 24s ease-in-out infinite alternate; }
+.bl-sc-fog-b { left: -15%; top: 40%; opacity: .75; animation: bl-sc-drift 31s ease-in-out -9s infinite alternate-reverse; }
+@keyframes bl-sc-drift { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
+
+/* 蹤跡記號 */
+.bl-sc-mark { position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; touch-action: none; }
+.bl-sc-mark-glow { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 244, 214, .8), rgba(240, 200, 110, .34) 48%, rgba(233, 189, 102, 0)); animation: bl-sc-glow 2.8s ease-in-out infinite; will-change: transform, opacity; }
+@keyframes bl-sc-glow { 0%, 100% { opacity: .3; transform: scale(.86); } 50% { opacity: .92; transform: scale(1.06); } }
+.bl-sc-mark-in { position: absolute; inset: 4px; transition: transform .38s cubic-bezier(.2, .7, .3, 1.35); }
+.bl-sc-mark-in svg, .bl-sc .bl-sc-mark-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bl-sc .bl-sc-mark-art { left: 5px; top: 5px; width: calc(100% - 10px); height: calc(100% - 10px); object-fit: contain; }
+.bl-sc-mark.is-open .bl-sc-mark-in { transform: scale(1.16); }
+.bl-sc-mark.is-open .bl-sc-mark-glow { animation-duration: 1.5s; }
+
+/* 鏡柱（目鏡接到方位盤；紙條掛出來時蓋在它前面） */
+.bl-sc-postw { position: absolute; z-index: 0; pointer-events: none; }
+.bl-sc-post { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* 蹤跡紙條：掛在目鏡下面；點它（或再點記號）牠就現身 */
+.bl-sc-slip { position: absolute; z-index: 2; opacity: 0; visibility: hidden; transform: translateY(-8px) scale(.98); transform-origin: 50% 0;
+  transition: opacity .28s ease-out, transform .36s cubic-bezier(.2, .7, .3, 1), visibility 0s linear .36s; pointer-events: none;
+  background: linear-gradient(180deg, #f5ead0, #ead9b2); border-radius: 2px;
+  box-shadow: 0 12px 20px -10px rgba(0, 0, 0, .78), 0 2px 5px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(255, 252, 240, .5); }
+.bl-sc-slip.is-on { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition: opacity .28s ease-out, transform .36s cubic-bezier(.2, .7, .3, 1), visibility 0s; }
+.bl-sc-slip::before, .bl-sc-slip::after { content: ""; position: absolute; pointer-events: none; }
+.bl-sc-slip::before { inset: 4px; border: 1px solid rgba(110, 74, 28, .55); }
+.bl-sc-slip::after { inset: 6.5px; border: .5px solid rgba(110, 74, 28, .38); }
+.bl-sc-slip-in { position: absolute; inset: 9px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #3d2c1c; }
+.bl-sc-slip-name { display: block; font-family: "Shippori Mincho B1", "Noto Serif TC", serif; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: .24em; padding-left: .24em; color: #24170b; }
+.bl-sc-slip-rule { display: block; width: 46px; height: 1px; margin: 4px 0 5px; background: linear-gradient(90deg, rgba(168, 116, 31, 0), #a8741f 30%, #e2b964 50%, #a8741f 70%, rgba(168, 116, 31, 0)); }
+.bl-sc-slip-text { display: block; font-size: 14px; line-height: 1.55; letter-spacing: .03em; }
+
+/* 方位盤：三枚銅章，亮的那枚是現在看的那一處；那一處有動靜，章上閃一顆小星 */
+.bl-sc-dial { position: absolute; z-index: 2; }
+.bl-sc-dial-plate, .bl-sc-dial-cap { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.bl-sc-needle { position: absolute; width: 14px; height: 50px; transform-origin: 7px 50px; pointer-events: none; will-change: transform; }
+.bl-sc-needle svg { width: 100%; height: 100%; }
+.bl-sc-hab { position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; }
+.bl-sc-hab svg { position: absolute; left: 4px; top: 4px; width: 40px; height: 40px; }
+.bl-sc-hab-lit { opacity: 0; transition: opacity .35s ease-out; }
+.bl-sc-hab.is-on .bl-sc-hab-lit { opacity: 1; }
+.bl-sc-ink-fill { fill: var(--bl-sc-ink); stroke: none; }
+.bl-sc-spark { position: absolute; right: 1px; top: 1px; width: 15px; height: 15px; opacity: 0; pointer-events: none; }
+.bl-sc-spark svg { position: static; width: 100%; height: 100%; }
+.bl-sc-hab.has-stir .bl-sc-spark { animation: bl-sc-twinkle 2.6s ease-in-out infinite; }
+@keyframes bl-sc-twinkle { 0%, 100% { opacity: .25; transform: scale(.7) rotate(0deg); } 45% { opacity: 1; transform: scale(1) rotate(20deg); } 60% { opacity: .7; transform: scale(.9) rotate(26deg); } }
+
+/* 頁頂：左上圖鑑（線刻小書）、右上關閉 */
+.bl-sc-top { position: absolute; left: 0; right: 0; top: calc(var(--bl-st, env(safe-area-inset-top, 0px)) + 6px); height: 42px; z-index: 7; pointer-events: none; }
+.bl-sc-book { position: absolute; left: 10px; top: 0; width: 46px; height: 42px; pointer-events: auto; }
+.bl-sc-book svg { position: absolute; left: 1px; top: 1px; width: 44px; height: 40px; }
+.bl-sc-x { position: absolute; right: 10px; top: 0; width: 42px; height: 42px; pointer-events: auto; }
+.bl-sc-x svg { position: absolute; left: 4px; top: 4px; width: 34px; height: 34px; }
+
+/* 遭遇開著：後面這頁的動畫先停 */
+.bl-sc.is-away *, .bl-sc.is-away *::before, .bl-sc.is-away *::after { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-sc *, .bl-sc *::before, .bl-sc *::after { animation: none !important; transition: none !important; }
+  .bl-sc-mark-glow { opacity: .7; }
+  .bl-sc-hab.has-stir .bl-sc-spark { opacity: 1; }
+  .bl-sc.is-rain .bl-sc-rainw, .bl-sc.is-rain .bl-sc-dripw, .bl-sc.is-fog .bl-sc-fogw { opacity: 1; }
+}
