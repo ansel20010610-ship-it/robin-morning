@@ -113,7 +113,7 @@
     await sleep(300);
     return okd;
   };
-  const shot = async (name) => { if (dir) { await grab(`${dir}/${slotLabel}_${name}.png`); log(`截圖 ${slotLabel}_${name}.png｜${scene()}`); } };
+  const shot = async (name) => { if (dir) { const hid = document.hidden, vis = document.visibilityState; await grab(`${dir}/${slotLabel}_${name}.png`); log(`截圖 ${slotLabel}_${name}.png｜hidden ${hid} ${vis}｜${scene()}`); } };
   const inDone = (h) => () => location.hash === h && !veil() && Boolean(svRoot());
   const outDone = () => location.hash === "#/shelf" && still("bibliothek.shelf");
   const toWall = async () => {
@@ -166,8 +166,7 @@
         ok("e", shownBook() === titleOf(slug), `冷開畫面上是《${shownBook()}》＝網址那本《${titleOf(slug)}》`);
         await run("back book cold", backBtn, `#/shelf/${slug}→#/shelf`, () => location.hash === "#/shelf" && still("bibliothek.shelf"), { dirn: "out" });
         ok("e", location.hash === "#/shelf" && still("bibliothek.shelf") && !svRoot(), "冷開書頁按返回：回到書牆站、沒有幕／leave 層、不在移動中");
-        // 冷開→換本→返回：重新冷開一次（reload，網址留著）
-        sessionStorage.setItem("e2", "1"); history.replaceState(null, "", `#/shelf/${slug}`); location.reload(); return; // 同一個網址（pl_probe 的 h）：不會再換一次網址
+        // 冷開→換本→返回是另一次啟動（--flow e2,e3 --cold <第二、三本>）：在這裡 reload 的話歷史裡已經多一筆 #/shelf，不是真的冷開
       }
       continue;
     }
@@ -177,6 +176,7 @@
       ok("e2", await until(() => svRoot() && !veil(), 8000), `冷開（第二次載入）${location.hash} 書頁掛上`);
       await sleep(1500);
       const hl = history.length;
+      log(`e2 冷開：navigation index ${globalThis.navigation?.currentEntry?.index}、history ${history.length}`);
       await swipeX(false); // 往右＝前一本
       await until(() => bookHash() && bookHash() !== slug && svRoot(), 4000); await sleep(1200);
       ok("e2", Boolean(prev) && bookHash() === prev.slug && shownBook() === prev.title && history.length === hl, `冷開後往右換本：網址 ${location.hash}、畫面《${shownBook()}》、歷史 ${hl}→${history.length}`);
