@@ -1779,6 +1779,8 @@ console.log('total'.padEnd(18), String(tot).padStart(8), String(totz).padStart(8
 // 只在寫進工作樹時更新；有 manifest.json 的夾才算，不含 _ 開頭的與 page、scene。
 if (!argVal('--out')) {
   const root = path.join(WT, 'assets/bailing/art/kupfer');
-  const ids = fs.readdirSync(root).filter((d) => !d.startsWith('_') && d !== 'page' && d !== 'scene' && fs.existsSync(path.join(root, d, 'manifest.json'))).sort();
+  // 只算 species.json 裡有的種（三、10 的 trace 蹤跡圖等共用夾也有 manifest.json）
+  const spIds = new Set((JSON.parse(fs.readFileSync(path.join(WT, 'assets/bailing/species.json'), 'utf8')).species || []).map((x) => x.id));
+  const ids = fs.readdirSync(root).filter((d) => !d.startsWith('_') && d !== 'page' && d !== 'scene' && spIds.has(d) && fs.existsSync(path.join(root, d, 'manifest.json'))).sort();
   fs.writeFileSync(path.join(root, 'index.json'), JSON.stringify(ids) + '\n');
 }
