@@ -29,8 +29,13 @@ const ADDR = Object.fromEntries(Object.entries(ROUTES).map(([r, id]) => [id, r])
 // the page at an address, if it is a station of the palace: the station's id, else null
 export const station = (h) => ROUTES[String(h || "").replace(/\/+$/, "")] || null;
 // Each history entry, as it is made, keeps the address it was made from (before app.js's route() stamps it: this module is
-// evaluated first): a step back within the palace is the browser's own back when the entry before is where it goes back to
-if (typeof addEventListener === "function") addEventListener("hashchange", (e) => { if (history.state == null) { try { history.replaceState({ efPrev: new URL(e.oldURL).hash || "#/" }, ""); } catch { /* ignore */ } } });
+// evaluated first): a step back within the palace is the browser's own back when the entry before is where it goes back to.
+// LASTHASH：最近一次換網址從哪裡到哪裡（子畫面退回房間站時，引擎認「是不是從 enterSub 進去的那一頁回來」用；二、1）
+let LASTHASH = { from: "", to: "" };
+if (typeof addEventListener === "function") addEventListener("hashchange", (e) => {
+  try { LASTHASH = { from: new URL(e.oldURL).hash || "#/", to: new URL(e.newURL).hash || "#/" }; } catch { /* ignore */ }
+  if (history.state == null) { try { history.replaceState({ efPrev: new URL(e.oldURL).hash || "#/" }, ""); } catch { /* ignore */ } }
+});
 // which drawer of 收藏 (app.js DRAWERS) a room's brass counts
 const DRAWER = { bibliothek: "shelf", musikzimmer: "records", galerie: "museum", kupferstich: "prints", schreibkabinett: "poems",
   muenzkabinett: "medals", kartenzimmer: "world" };
@@ -516,7 +521,7 @@ function glRig(kind, A, B, mix) {
     for (const k of [...GLR.keys()]) if (k.startsWith(base)) { GLR.delete(k); RIGS.delete(k); stale = true; }
     PENDING++;
     let failed = false; // (a picture or a depth that would not load: not kept as "cannot", made again the next time it is wanted)
-    p = (kind === "step" ? stepRig(A, B, mix) : kind === "wall" ? wallRig(A, B, mix) : turnRig(A, B, mix)).catch((e) => { console.warn("move by depth off:", e?.message); failed = true; return null; }).then((r) => {
+    p = (kind === "step" ? stepRig(A, B, mix) : kind === "wall" ? wallRig(A, B, mix) : kind === "push" ? pushRig(A, mix) : turnRig(A, B, mix)).catch((e) => { console.warn("move by depth off:", e?.message); failed = true; return null; }).then((r) => {
       PENDING--; MAKING.delete(p);
       if (r) r.ep = ep;
       if (r && GLR.get(key) === p) RIGS.set(key, r);
@@ -564,6 +569,12 @@ async function wallRig(A, B, mix) {
   const all = await viewsOf([{ id: A, src: srcOf(A), m: 0 }, { id: B, src: srcOf(B), m: 1 }], mix);
   return all && { kind: "wall", A, B, path: all };
 }
+// 推近（二、1 共同鏡頭）：只有這一站自己的圖（跟轉身到這一站那一副共用 GPU 上的同一張）；相機從站往那樣東西走（pushPose）
+async function pushRig(A, mix) {
+  if (!glReady(W, H)) return null;
+  const all = await viewsOf([{ id: A, src: srcOf(A) }], mix);
+  return all && { kind: "push", A, path: all };
+}
 // how much each picture is believed at a pose: the two on either side of it along the move (each wholly itself at its own
 // pose), and on a step the next threshold's wide look a little, to fill what neither sees (walkgl.js: a picture only counts
 // where it sees the nearest surface; one that is sharper there counts for more)
@@ -584,6 +595,8 @@ function weightsAt(r, pose) {
   } else if (r.kind === "wall") { // 沿牆走：照走到哪裡，兩站各信多少（各在自己那一站時全信自己）
     const ya = P.ST[r.A].loc[1], yb = P.ST[r.B].loc[1];
     l = bracket(r.path, "m", clamp((pose[1] - ya) / (yb - ya || 1)));
+  } else if (r.kind === "push") { // 推近：只有這一站自己那一張
+    l = [{ view: r.path[0].v, w: 1, id: r.path[0].id }];
   } else {
     const lam = r.lam({ loc: pose, yaw: pose[2] });
     l = bracket(r.path, "lam", lam);
@@ -604,6 +617,8 @@ function segPose(s, u) {
   const SA = P.ST[s.A];
   // 沿牆走（一、8）：從 A 側移到 B（不轉頭；兩頭緩＝走一間的 "both"），眼高照走的比例
   if (s.kind === "wall") { const SB = P.ST[s.B], e = herm3(u, 0, 0); return [SA.loc[0] + (SB.loc[0] - SA.loc[0]) * e, SA.loc[1] + (SB.loc[1] - SA.loc[1]) * e, SA.yaw || 0, zAlong(SA.loc[2], SB.loc[2], e)]; }
+  // 推近／拉回（二、1）：從 s.P0 沿直線到 s.P1（位置與眼高；不轉頭），兩頭緩
+  if (s.kind === "push") { const e = herm3(u, 0, 0); return s.P0.map((v, i) => (i === 2 ? v : v + (s.P1[i] - v) * e)); }
   if (s.kind === "step") { const e = herm3(u, s.m0, s.m1), m = s.L * (s.fw ? e : 1 - e), SB = P.ST[s.B]; return [SA.loc[0], SA.loc[1] + m, SA.yaw || 0, zAlong(SA.loc[2], SB?.loc[2], s.L ? m / s.L : 0)]; }
   const SS = P.ST[s.S], v = s.out ? 1 - u : u, a = clamp(v / 0.85), sig = s.m0 ? herm5(a, s.m0) : ss5(a), phi = ss5((v - 0.05) / 0.95);
   return [SA.loc[0] + (SS.loc[0] - SA.loc[0]) * smooth(sig), SA.loc[1] + (SS.loc[1] - SA.loc[1]) * sig, (SA.yaw || 0) + ((SS.yaw || 0) - (SA.yaw || 0)) * phi, zAlong(SA.loc[2], SS.loc[2], sig)];
@@ -671,7 +686,8 @@ function warm(r, kind) {
   if (WARM.has(r) || document.hidden) return false; // (not while the app is in the background: no work sent to the GPU then)
   const g = glNow();
   if (!g || r.ep !== glEpoch()) return false;
-  const s = kind === "step" ? { kind, A: r.A, B: r.B, L: r.M, fw: true, m0: 0, m1: 0 } : kind === "wall" ? { kind, A: r.A, B: r.B } : { kind, A: r.A, S: r.S, m0: 0 }, pose = segPose(s, 0.5);
+  const s = kind === "step" ? { kind, A: r.A, B: r.B, L: r.M, fw: true, m0: 0, m1: 0 } : kind === "wall" ? { kind, A: r.A, B: r.B } : { kind, A: r.A, S: r.S, m0: 0 };
+  const pose = kind === "push" ? poseOf(P.ST[r.A]) : segPose(s, 0.5);
   glWarm(g, pose, weightsAt(r, pose), { F: F_PX, c: VP });
   WARM.add(r);
   return true;
@@ -768,8 +784,19 @@ function rushTimes(segs) {
 // is drawn at that station first (homeFrom), then walked home from. At the antechamber's threshold, or not in the palace: nothing.
 let HOME = { t: 0, at: null };
 // （單張郵票 #/stamp/<日期> 是郵票冊 #/stamps 翻開的一張，網址少一個 s：先當成 #/stamps/<日期>，削到 #/stamps＝郵票冊站；一、8）
+// 削到底都不是站（#/marks 不在 #/shelf 底下）：照站上 items／熱區的 route 反查——哪一個內頁站上的東西點了開這一頁（或它上面一層），就是那一站
+// （二、1）。只查內頁站：門檻的熱區是門洞與花園玻璃（#/wish），每一間門檻都有，不算誰的子畫面。錨點的 route 在 suite.js 沒寫的，房間模組
+// 可以 export routes＝{ 錨點 id: 網址 } 補（routeOf；例：書房的劃線本）。
+const routeOf = (S, a) => a.route || ROOMS[S.room]?.routes?.[a.id] || null;
 function stationAt(h) {
-  for (let x = String(h || "").replace(/\/+$/, "").replace(/^#\/stamp\//, "#/stamps/"); ; x = x.slice(0, x.lastIndexOf("/"))) { const id = station(x); if (id || x.lastIndexOf("/") <= 1) return id; }
+  const x0 = String(h || "").replace(/\/+$/, "").replace(/^#\/stamp\//, "#/stamps/");
+  for (let x = x0; ; x = x.slice(0, x.lastIndexOf("/"))) { const id = station(x); if (id) return id; if (x.lastIndexOf("/") <= 1) break; }
+  for (let x = x0; x.length > 2; x = x.slice(0, x.lastIndexOf("/"))) {
+    const id = Object.keys(P.ST).find((k) => { const S = P.ST[k]; return S.kind === "page" && [...(S.items || []).map((a) => routeOf(S, a)), ...(S.hot || []).map((a) => a.route)].includes(x); });
+    if (id) return id;
+    if (x.lastIndexOf("/") <= 1) break;
+  }
+  return null;
 }
 export function rushHome(h) {
   const at = stationAt(h);
@@ -1004,7 +1031,7 @@ function settle() {
   live.carry?.remove(); live.carry = null;
   live.unwire?.(); live.unwire = null;
   const R = ROOMS[P.ST[live.at]?.room];
-  if (R?.wire) live.unwire = R.wire(live.root, live.at, live.data, { mix: live.mix || nowMix(), quadMatrix, bbox, lit, W, H, st: P.ST[live.at], walkAlong, alongReady }) || null; // 沿牆走兩支交給房間（一、8；房間不 import 這個模組：版本化後會載成兩份）
+  if (R?.wire) live.unwire = R.wire(live.root, live.at, live.data, { mix: live.mix || nowMix(), quadMatrix, bbox, lit, W, H, st: P.ST[live.at], walkAlong, alongReady, enterSub, pullBack }) || null; // 沿牆走（一、8）、推近進子畫面與拉回（二、1）交給房間（房間不 import 這個模組：版本化後會載成兩份）
   live.root.querySelector(".pl-hot").innerHTML = hotspots(live.at, live.data);
   nameAt(live.at);
   sideAt(live.at); // 門檻兩側的直排金字（一、8）：換成這一間的；看不看得到照 style.css .pl-side
@@ -1026,6 +1053,7 @@ function ready(at) {
   const ax = axisOf(at), i = P.ORDER.indexOf(ax), mix = live.mix || nowMix(); // at a room's page, the steps from its threshold
   for (const [id, e] of Object.entries(P.ST)) if (e.axis === at || id === P.ST[at]?.axis) mixImages(id, mix).catch(() => {}); // the room's pages, decoded
   const jobs = [];
+  if (P.ST[at]?.kind === "page" && P.ST[at].items?.length) jobs.push(["push", at, at]); // 推近（二、1）：只是這一站自己那張，轉身到這裡時已在 GPU 上
   if (i >= 0 && i + 1 < P.ORDER.length) jobs.push(["step", ax, P.ORDER[i + 1]]);
   if (i > 0) jobs.push(["step", P.ORDER[i - 1], ax]);
   for (const a of [P.ORDER[i], P.ORDER[i - 1], P.ORDER[i + 1]].filter(Boolean)) for (const [id, e] of Object.entries(P.ST)) if (e.kind === "page" && e.axis === a) jobs.push(["turn", a, id]);
@@ -1221,6 +1249,307 @@ export function alongReady(A, near) {
   if (freed && !PENDING) glKeep(viewKeys());
 }
 
+// ——— 推近進子畫面、退回時拉回（二、1 共同鏡頭；社長 11-30「我要彷彿真的在走」「也要是流暢查看」）———
+// 規格：共同底子/子畫面規格.md「進出鏡頭」；幕 .pl-sv-veil 與離開層 .pl-sv-leave 的約定在 assets/palace/subview.js 檔頭。
+// 房間點了東西叫 enterSub(spec)（經 wire 的 ctx；房間不 import 這個模組）。兩種起點，第一格都跟當下的畫面一樣：
+//   站上點：spec = { href, item }（item＝這一站 suite.js items 的錨點 id，用它的 quad 與 d）。有 WebGL2 → 相機照深度往它走（不轉頭；pushPlan），
+//     停在它約佔畫面寬七成那一格；它不在正中就順著走過去（側移、眼高跟著，但不超過站圖看得到的範圍）。GPU 上的圖等 GL_WAIT 沒好、沒有
+//     WebGL2、第一格畫不出 → 放大站圖本身（.pl-st，照同一個終點；不複製圖塊）。
+//   近看裡點：spec = { href, layer, rect }（layer＝房間自己放大的那一層，蓋滿宮殿、用圖的像素座標，例：書房的 .pl-bibliothek-zoom；
+//     rect＝[x0, y0, x1, y1] 那樣東西在那一層裡的框）。不接 GL，照那一層繼續放大到那樣東西（fit2d）。
+//   減少動態：直接換網址。
+// 停下的最後一格整個搬到 body 底下的 .pl-sv-veil（固定、蓋住宮殿那一塊；z-index 28＝跟 leave 層一樣在頁面之上、播放列與分頁列之下；inert），
+// 再換網址。子畫面掛上後 subview.js 標 data-sv="taken"、淡掉、拿掉；沒人接（「翻書中……」等資料、「這本書還沒讀完」、還沒改成 mountSub 的舊頁）
+// SUBV.cap 毫秒後自己淡掉拿掉（標了 taken 的再等一次才拿）。
+// 移動中 busy＋.moving：手勢、再點、返回箭頭不收；網址照 go() 排隊。推完時有排隊的（按收藏、瀏覽器返回…）就不進子畫面：倒回站上、從那裡走
+// 排隊的。走不了（GPU 等不到又放大不了、出錯）：有排隊的走排隊的，沒有就直接換網址。宮殿被拆、網址已經換了：什麼都不做。
+// 回傳 Promise："gl"（照深度推近）、"2d"（放大站圖）、"zoom"（近看那一層）、"cut"（直接換網址）、null（沒進：正在動、宮殿不在、排隊的接手）。
+// 房間拿到什麼都不用做。
+// 拉回：引擎記著最後一次 enterSub（SUB：哪一站、哪一種起點、哪個網址）。app.js 回到那一站重畫宮殿（wireEnfilade）時，剛剛那一次換網址是從那個
+// 子畫面（或同一層的另一個：書頁左右翻到 #/shelf/<另一本>）回來的，才拉回：
+//   站上點的：引擎自己來——先畫推近停下那一格（GL；GPU 等 SUBV.wait 還沒好就用放大站圖那一格），接走 body 底下的 .pl-sv-leave（標 taken、
+//     SUBV.fade 毫秒淡掉、拿掉後叫 __svRelease()），再倒著走回站上。
+//   近看裡點的：房間把近看擺回來以後叫 pullBack({ layer, rect })（rect＝「現在這一本」在近看裡的框；沒有就給 null，只淡掉 leave 層），引擎把那一層
+//     放大到停下那一格、接走 leave 層、再縮回去。房間 SUBV.wait＋300 毫秒內沒叫，leave 層照樣快淡掉。
+//   拉回的當中 busy＋.moving；完了才走排隊的網址、備下一步（ready）。iOS 從邊緣滑回（swiped）、減少動態：不拉，leave 層當場拿掉。
+// 不是從 enterSub 進去的（冷開子畫面再返回、03／05／07 現在的推近）：照舊直接畫站，有 .pl-sv-leave 也接走、SUBV.quick 毫秒淡掉。
+// 數字都是編輯部自訂：推近 700 ms、近看放大 600 ms、拉回 650 ms、leave 層淡 200 ms（不是從 enterSub 進去的 160 ms）、幕最多 2500 ms、
+// GPU 拉回時最多等 700 ms；停在七成寬（近看：七成寬或可見高度的 55%，取小的，最多 3 倍）、離它至少 0.35 m；在眼睛下方（上方）超過 10° 的東西，
+// 停下時角度壓到一半、不小於 10°（書房的劃線本在立桌上：停下時在畫面 y 約 1257／1748，不跑到分頁列後面）。
+const SUBV = { fill: 0.7, ms: 700, zoomMs: 600, pullMs: 650, fade: 200, quick: 160, cap: 2500, wait: 700, zmax: 3, fillH: 0.55, near: 0.35, tilt: 10 };
+let SUB = null; // 最後一次 enterSub：{ at, href, kind: "item" | "zoom", item }
+const SUBNOW = { in: null, out: null }; // 量測用（subInfo）：最近一次推近／拉回 { how, t0 第一格, t1 到了 }
+export const subInfo = () => SUBNOW;
+const nap = (ms) => new Promise((r) => setTimeout(() => r(null), ms));
+const raf = () => new Promise((r) => requestAnimationFrame(() => r()));
+// 站上點的推近：起點 P0（站）、終點 P1（[x, y, yaw, 眼高]），s＝它在終點放大幾倍，c→to＝它的中心在畫面上從哪裡到哪裡（放大站圖照這兩個）。
+// 側移不超過往前的 VP[0]/F 倍、眼高降不超過 (H − VP[1])/F 倍（升不超過 VP[1]/F 倍）：同一顆鏡頭、不轉頭時，這樣終點看到的每一點都在站圖的
+// 視野裡，畫面邊不破洞（條件跟深度無關）；留 5%。
+function pushPlan(at, it) {
+  const S = P.ST[at], P0 = poseOf(S), [x0, y0, x1, y1] = bbox(it.quad), Z = Number(it.d) || S.masks?.d_wall || 3;
+  const c = [(x0 + x1) / 2, (y0 + y1) / 2], X = ((c[0] - VP[0]) / F_PX) * Z, Yd = ((c[1] - VP[1]) / F_PX) * Z; // 右、下為正（公尺）
+  const d1 = Math.max(Math.min(SUBV.near, Z * 0.85), Math.min(Z * 0.85, (Z * (x1 - x0)) / (SUBV.fill * W))), m = Z - d1;
+  const lat = Math.max(-(VP[0] / F_PX) * m * 0.95, Math.min(((W - VP[0]) / F_PX) * m * 0.95, X));
+  const th0 = Math.atan2(Yd, Z), lim = rad(SUBV.tilt), th1 = Math.abs(th0) <= lim ? th0 : Math.sign(th0) * Math.max(lim, Math.abs(th0) / 2);
+  const dz = Math.max(-(VP[1] / F_PX) * m * 0.95, Math.min(((H - VP[1]) / F_PX) * m * 0.95, Yd - Math.tan(th1) * d1)); // 眼睛往下移多少
+  const yw = rad(P0[2]), P1 = [P0[0] + Math.cos(yw) * lat - Math.sin(yw) * m, P0[1] + Math.sin(yw) * lat + Math.cos(yw) * m, P0[2], P0[3] - dz];
+  return { P0, P1, s: Z / d1, c, to: [VP[0] + ((X - lat) / d1) * F_PX, VP[1] + ((Yd - dz) / d1) * F_PX] };
+}
+// 平面放大：c 放大 s 倍搬到 to（translate(tx, ty) scale(s)，原點 0 0），宮殿看得到的那一塊（寬 W、高 hv，圖的像素）一直蓋滿
+function fitT(s, c, to, hv) {
+  s = Math.max(1, s);
+  return { s, c, tx: Math.min(0, Math.max(W - s * W, to[0] - s * c[0])), ty: Math.min(0, Math.max(hv - s * H, to[1] - s * c[1])) };
+}
+const fit2d = (r, hv) => fitT(Math.min(SUBV.zmax, (SUBV.fill * W) / Math.max(1, r[2] - r[0]), (SUBV.fillH * hv) / Math.max(1, r[3] - r[1])), [(r[0] + r[2]) / 2, (r[1] + r[3]) / 2], [W / 2, hv * 0.45], hv);
+// 一路的關鍵格（給 WAAPI，跑在合成執行緒）：倍數照指數變（看起來等速放大），中心沿直線走，每一格都蓋滿；兩頭緩
+function zoomFrames(T, hv, out) {
+  const n = 16, kf = [], c = T.c, ex = T.tx + T.s * c[0], ey = T.ty + T.s * c[1];
+  for (let k = 0; k <= n; k++) {
+    const e = herm3(k / n, 0, 0), v = out ? e : 1 - e, s = Math.exp(Math.log(T.s) * v);
+    const tx = Math.min(0, Math.max(W - s * W, c[0] + (ex - c[0]) * v - s * c[0])), ty = Math.min(0, Math.max(hv - s * H, c[1] + (ey - c[1]) * v - s * c[1]));
+    kf.push({ transform: `translate(${f(tx)}px, ${f(ty)}px) scale(${s.toFixed(5)})`, offset: k / n });
+  }
+  return kf;
+}
+async function play(el, kf, ms) { // 關鍵格走完（藏著的分頁動畫不報完：計時兜底）；最後一格寫進 style
+  el.style.transformOrigin = "0 0";
+  let a = null;
+  try { a = el.animate(kf, { duration: ms, easing: "linear", fill: "forwards" }); } catch { /* none */ }
+  if (a) await Promise.race([a.finished.catch(() => {}), nap(ms + 300)]);
+  el.style.transform = kf[kf.length - 1].transform;
+  try { a?.cancel(); } catch { /* gone */ }
+}
+const hvOf = (root) => { const k = root.clientWidth / W || 0.5; return root.clientHeight / k || H; };
+// 停下的最後一格搬上幕：宮殿那一塊的天空（複本）、整個 .pl-box（站、房間的層、GL 那一格的拷貝）、返回鍵（複本）；宮殿接著被 app.js 換掉
+function veilUp() {
+  const root = live.root, R = root.getBoundingClientRect();
+  const v = document.createElement("div"); v.className = "pl-sv-veil"; v.inert = true; v.setAttribute("aria-hidden", "true");
+  v.style.cssText = `position:fixed;left:${R.left}px;top:${R.top}px;width:${R.width}px;height:${R.height}px;z-index:28;overflow:hidden;pointer-events:none;background:#1c140e;--k:${(root.clientWidth / W).toFixed(5)}`;
+  const sky = root.querySelector(".pl-sky"), bk = root.querySelector(".pl-back");
+  if (sky) v.append(sky.cloneNode(true));
+  v.append(live.box);
+  if (bk && !bk.hidden) v.append(bk.cloneNode(true));
+  document.body.append(v);
+  const free = () => { for (const c of v.querySelectorAll("canvas")) { c.width = 0; c.height = 0; } for (const im of v.querySelectorAll("img")) { im.removeAttribute("srcset"); im.removeAttribute("src"); } };
+  const gone = () => { v.remove(); free(); };
+  const check = (again) => setTimeout(() => {
+    if (!v.isConnected) { free(); return; } // 子畫面接走、拿掉了
+    if (v.getAttribute("data-sv") === "taken") { if (again) gone(); else check(true); return; } // 正在淡：再等一次，還在就直接拿
+    if (calm()) { gone(); return; }
+    let fin = false; const end = () => { if (!fin) { fin = true; gone(); } };
+    try { v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: "ease-out", fill: "forwards" }).finished.then(end, end); } catch { end(); }
+    setTimeout(end, 400);
+  }, SUBV.cap);
+  check(false);
+  return v;
+}
+export function enterSub(spec = {}) {
+  const href = String(spec.href || "");
+  if (!mounted() || !href || station(href)) return Promise.resolve(null);
+  const root = live.root;
+  if (live.busy || live.moving || root.classList.contains("moving")) return Promise.resolve(null);
+  const me = live, at = live.at, S = P.ST[at], h0 = location.hash;
+  const it = spec.item ? (S?.items || []).find((a) => a.id === spec.item && a.quad) || null : null;
+  const zl = !it && spec.layer?.isConnected && Array.isArray(spec.rect) ? spec.layer : null;
+  if (calm() || swiped() || (!it && !zl)) { SUBNOW.in = { how: "cut", t0: 0, t1: performance.now() }; location.hash = href; return Promise.resolve("cut"); }
+  live.busy = true; root.classList.add("moving");
+  const here = () => still(me) && live.at === at;
+  const free = () => { live.busy = false; live.moving = null; root.classList.remove("moving"); };
+  const queued = () => { const q = live.queued, qr = live.queuedRush; live.queued = null; live.queuedRush = false; if (q && q !== live.at) { go(q, qr); return true; } return false; };
+  let wrap = null, el = null, st = null, T0 = 0;
+  const undo = () => { wrap?.remove(); wrap = null; if (st) st.style.visibility = ""; if (el) el.style.transform = ""; };
+  const cut = () => { // 走不了：畫面照原樣
+    if (!here()) return null;
+    undo(); free();
+    if (queued()) return null;
+    SUBNOW.in = { how: "cut", t0: 0, t1: performance.now() };
+    if (location.hash === h0) location.hash = href;
+    return "cut";
+  };
+  const land = (how) => { // 推到了：有排隊的就倒回站上走排隊的；不然最後一格搬上幕、換網址
+    if (!here()) return null;
+    if (live.queued || location.hash !== h0) { undo(); free(); queued(); return null; }
+    SUB = { at, href, kind: it ? "item" : "zoom", item: it?.id || null };
+    SUBNOW.in = { how, t0: T0, t1: performance.now() };
+    veilUp();
+    location.hash = href;
+    return how;
+  };
+  return (async () => {
+    const mix = live.mix || nowMix(), hv = hvOf(root);
+    if (zl) { el = zl; T0 = performance.now(); await play(el, zoomFrames(fit2d(spec.rect, hv), hv, true), SUBV.zoomMs); return land("zoom"); }
+    const plan = pushPlan(at, it);
+    const r = !glStale() && glNow() ? await Promise.race([glRig("push", at, at, mix), nap(GL_WAIT)]) : null;
+    if (!here()) return null;
+    const g = r && r.ep === glEpoch() ? glNow() : null;
+    if (g && glAlive(g)) { // 照深度推近
+      const tone = toneNow();
+      if (warm(r, "push")) { await raf(); if (!here()) return null; }
+      const L = layerOf(at, mix), q = S.depth ? await depthOf(DIR + S.depth.file).catch(() => null) : null;
+      await Promise.all([...L.o.querySelectorAll("img")].map((i) => (i.decode ? i.decode().catch(() => {}) : 0)));
+      if (!here()) return null;
+      wrap = document.createElement("div"); wrap.className = "pl-walk pl-glw pl-push";
+      wrap.append(g.canvas, L.o); live.box.append(wrap); fasten(L, q);
+      const seg = { kind: "push", P0: plan.P0, P1: plan.P1 };
+      const draw = (u) => { const pose = segPose(seg, u); if (!glDraw(g, pose, weightsAt(r, pose), { F: F_PX, c: VP, dbg: PROBE.dbg, tone })) return false; carryLayer(L, pose, true); live.pose = pose; return true; };
+      if (draw(0)) {
+        T0 = performance.now();
+        live.carry?.remove(); live.carry = null;
+        live.box.querySelectorAll(".pl-walk").forEach((w) => { if (w !== wrap) w.remove(); });
+        st = live.box.querySelector(".pl-st"); if (st) st.style.visibility = "hidden";
+        const T = SUBV.ms;
+        const done = await new Promise((fin) => {
+          let t0 = null;
+          const late = setTimeout(() => fin(here() ? "late" : null), T + 600); // 時鐘停了（App 到背景）
+          const tick = (now) => {
+            if (!here()) { clearTimeout(late); return fin(null); }
+            if (t0 === null) t0 = now;
+            const t = Math.min(T, now - t0);
+            if (!draw(t / T)) { clearTimeout(late); return fin(false); }
+            if (t < T) live.moving = requestAnimationFrame(tick); else { clearTimeout(late); fin(true); }
+          };
+          live.moving = requestAnimationFrame(tick);
+        });
+        if (!here()) return null;
+        if (done === "late" && live.moving > 0) cancelAnimationFrame(live.moving);
+        live.moving = null;
+        if (done === true || (done === "late" && draw(1))) {
+          // 最後一格：GL 的畫布在同一格裡（還沒送上畫面、緩衝還在）拷進一張 2D 畫布——GL 那張是共用的，宮殿一離開就收回
+          const snap = document.createElement("canvas"); snap.width = W; snap.height = H;
+          let ok = true;
+          try { snap.getContext("2d").drawImage(g.canvas, 0, 0); } catch { ok = false; }
+          if (ok) { g.canvas.replaceWith(snap); return land("gl"); }
+        }
+      }
+      undo(); // 畫不出、繪圖環境掉了：放大站圖接著做
+    }
+    el = live.box.querySelector(".pl-st");
+    if (!el) return cut();
+    T0 = performance.now();
+    await play(el, zoomFrames(fitT(plan.s, plan.c, plan.to, hv), hv, true), SUBV.ms);
+    return land("2d");
+  })().catch((e) => { console.warn("enter sub off, cut:", e?.message); return cut(); });
+}
+
+// 退回：是不是從 enterSub 進去的那一頁回到這一站（網址就是這一站的，剛剛那一次換網址從那個子畫面、或同一層的另一個來）
+const bare = (h) => String(h || "").replace(/\/+$/, "");
+function subBack(at) {
+  const s = SUB;
+  if (!s || s.at !== at || station(location.hash) !== at || bare(LASTHASH.to) !== bare(location.hash)) return null;
+  const from = bare(LASTHASH.from), h = bare(s.href), up = h.slice(0, h.lastIndexOf("/"));
+  return from === h || (up.length > 2 && from.startsWith(`${up}/`) && !from.slice(up.length + 1).includes("/")) ? s : null;
+}
+const takeLeave = () => { const ls = [...document.querySelectorAll("body > .pl-sv-leave")]; ls.forEach((l) => l.setAttribute("data-sv", "taken")); return ls; };
+function fadeLeave(ls, ms) { // 淡掉、拿掉（叫它的 __svRelease：subview.js 放圖）
+  return Promise.all(ls.map((l) => new Promise((done) => {
+    let fin = false;
+    const end = () => { if (fin) return; fin = true; if (l.__svRelease) l.__svRelease(); else l.remove(); done(); };
+    if (!ms || calm() || !l.isConnected) { end(); return; }
+    try { l.animate([{ opacity: getComputedStyle(l).opacity }, { opacity: 0 }], { duration: ms, easing: "ease-out", fill: "forwards" }).finished.then(end, end); } catch { end(); }
+    setTimeout(end, ms + 150);
+  })));
+}
+function subFree(me) { // 拉回完了：手勢回來、排隊的網址、備下一步
+  if (!still(me)) return;
+  live.busy = false; live.moving = null; live.pullWait = null; live.root.classList.remove("moving");
+  if (SUBNOW.out && !SUBNOW.out.t1) SUBNOW.out.t1 = performance.now();
+  const q = live.queued, qr = live.queuedRush; live.queued = null; live.queuedRush = false;
+  if (q && q !== live.at) { go(q, qr); return; }
+  const at = live.at;
+  setTimeout(() => { if (live === me) ready(at); }, 300);
+}
+// 平面拉回：el 先擺在停下那一格，leave 層淡掉，再縮回去
+async function pull2d(el, T, hv, ls, here) {
+  const kf = zoomFrames(T, hv, false);
+  el.style.transformOrigin = "0 0"; el.style.transform = kf[0].transform;
+  SUBNOW.out = { how: el.classList.contains("pl-st") ? "2d" : "zoom", t0: performance.now(), t1: 0 };
+  await fadeLeave(ls, SUBV.fade);
+  if (!here()) return;
+  await play(el, kf, SUBV.pullMs);
+  el.style.transform = "";
+}
+// wireEnfilade 畫好站以後：從 enterSub 進去的就拉回，不是的有 leave 層就快淡掉
+function subArrive(root) {
+  if (!mounted() || live.root !== root) return;
+  const me = live, at = live.at, sb = subBack(at), ls = takeLeave();
+  if (!sb) { if (ls.length) fadeLeave(ls, SUBV.quick); return; }
+  SUB = null;
+  SUBNOW.out = { how: "none", t0: performance.now(), t1: 0 };
+  if (calm() || swiped()) { SUBNOW.out = { how: "cut", t0: 0, t1: performance.now() }; fadeLeave(ls, 0); return; }
+  live.busy = true; root.classList.add("moving");
+  const here = () => still(me) && live.at === at;
+  if (sb.kind === "zoom") { // 房間把近看擺回來以後叫 pullBack
+    const t = setTimeout(() => { if (here() && me.pullWait?.t === t) { fadeLeave(ls, SUBV.quick); subFree(me); } }, SUBV.wait + 300);
+    me.pullWait = { ls, t, here };
+    return;
+  }
+  let wrap = null, st = null;
+  (async () => {
+    const S = P.ST[at], it = (S.items || []).find((a) => a.id === sb.item && a.quad), mix = live.mix || nowMix();
+    if (!it) { await fadeLeave(ls, SUBV.quick); return; }
+    const plan = pushPlan(at, it);
+    const r = !glStale() && glNow() ? await Promise.race([glRig("push", at, at, mix), nap(SUBV.wait)]) : null;
+    if (!here()) return;
+    const g = r && r.ep === glEpoch() ? glNow() : null;
+    if (g && glAlive(g)) { // 照深度倒著走
+      const tone = toneNow();
+      if (warm(r, "push")) { await raf(); if (!here()) return; }
+      const L = layerOf(at, mix), q = S.depth ? await depthOf(DIR + S.depth.file).catch(() => null) : null;
+      await Promise.all([...L.o.querySelectorAll("img")].map((i) => (i.decode ? i.decode().catch(() => {}) : 0)));
+      if (!here()) return;
+      wrap = document.createElement("div"); wrap.className = "pl-walk pl-glw pl-push";
+      wrap.append(g.canvas, L.o); live.box.append(wrap); fasten(L, q);
+      const seg = { kind: "push", P0: plan.P1, P1: plan.P0 };
+      const draw = (u) => { const pose = segPose(seg, u); if (!glDraw(g, pose, weightsAt(r, pose), { F: F_PX, c: VP, dbg: PROBE.dbg, tone })) return false; carryLayer(L, pose, true); live.pose = pose; return true; };
+      if (draw(0)) {
+        SUBNOW.out = { how: "gl", t0: performance.now(), t1: 0 };
+        st = live.box.querySelector(".pl-st"); if (st) st.style.visibility = "hidden";
+        await fadeLeave(ls, SUBV.fade);
+        if (!here()) return;
+        const T = SUBV.pullMs;
+        await new Promise((fin) => {
+          let t0 = null;
+          const late = setTimeout(fin, T + 600);
+          const tick = (now) => {
+            if (!here()) { clearTimeout(late); return fin(); }
+            if (t0 === null) t0 = now;
+            const t = Math.min(T, now - t0);
+            if (!draw(t / T)) { clearTimeout(late); return fin(); } // 繪圖環境掉了：站上那張就是終點
+            if (t < T) live.moving = requestAnimationFrame(tick); else { clearTimeout(late); fin(); }
+          };
+          live.moving = requestAnimationFrame(tick);
+        });
+        if (!here()) return;
+        if (live.moving > 0) cancelAnimationFrame(live.moving);
+        if (st) st.style.visibility = "";
+        await raf();
+        wrap.remove(); wrap = null;
+        return;
+      }
+      wrap.remove(); wrap = null;
+    }
+    const el = live.box.querySelector(".pl-st"); // GPU 還沒好：放大站圖那一格起
+    if (el) await pull2d(el, fitT(plan.s, plan.c, plan.to, hvOf(root)), hvOf(root), ls, here); else await fadeLeave(ls, SUBV.quick);
+  })().catch((e) => {
+    console.warn("pull back off:", e?.message);
+    if (!here()) return;
+    wrap?.remove(); if (st) st.style.visibility = "";
+    const el = live.box.querySelector(".pl-st"); if (el) el.style.transform = "";
+    fadeLeave(ls, 0);
+  }).then(() => subFree(me));
+}
+// 房間的近看擺回來了（書房 resume）：那一層從停下那一格縮回去（見上面「拉回」）
+function pullBack(spec = {}) {
+  const me = live, w = me?.pullWait;
+  if (!mounted() || !w) return Promise.resolve(false);
+  me.pullWait = null; clearTimeout(w.t);
+  const el = spec?.layer, r = spec?.rect;
+  if (!el?.isConnected || !Array.isArray(r) || !w.here()) return fadeLeave(w.ls, SUBV.quick).then(() => { subFree(me); return false; });
+  const hv = hvOf(me.root);
+  return pull2d(el, fit2d(r, hv), hv, w.ls, w.here).then(() => true, (e) => { console.warn("pull back off:", e?.message); el.style.transform = ""; fadeLeave(w.ls, 0); return false; })
+    .then((ok) => { subFree(me); return ok; });
+}
+
 let BYE = false;
 // A palace no longer on screen (drawn again, or 收藏 left): what it holds let go — the room's own taps and watchers (its
 // wire()), its clock and window listeners, a move under way; and the GPU's pictures, the canvas taken out of the old DOM
@@ -1278,6 +1607,7 @@ export function wireEnfilade(root, d) {
   root.addEventListener("touchcancel", () => { y0 = null; }, { passive: true });
   root.addEventListener("touchend", (e) => gEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY), { passive: true });
   settle();
+  subArrive(root); // 子畫面退回這一站（二、1）：從 enterSub 進去的拉回；不是的，有 leave 層就快淡掉
   if (d.enter && !calm() && !swiped()) { // arriving from another tab: the camera settles a step forward as the light comes up (not after the browser's own swipe back: it slid the page in already)
     const st = box.querySelector(".pl-st"), vp = P.ST[d.at].vp;
     st.style.transformOrigin = `${vp[0]}px ${vp[1]}px`;
@@ -1301,13 +1631,13 @@ async function hold(kind, A, B, pose) {
     frame(r2, [r2.c0, r2.c1, r2.c2, r2.cB, r2.cW, r2.cF], clamp((pose[1] - P.ST[A].loc[1]) / r2.move));
     return "2d";
   }
-  const g = glReady(W, H), key = `${kind}:${A}>${B}`;
+  const g = glReady(W, H), key = `${kind}:${A}>${B}`, ids = A === B ? [A] : [A, B]; // (推近：同一站)
   if (!HOLD || HOLD.key !== key || !HOLD.wrap.isConnected) {
     HOLD?.wrap.remove();
     const wrap = document.createElement("div"); wrap.className = "pl-walk pl-glw";
-    const layers = [A, B].map((id) => layerOf(id, mix));
+    const layers = ids.map((id) => layerOf(id, mix));
     wrap.append(g.canvas, ...layers.map((L) => L.o)); live.box.append(wrap);
-    const qs = await Promise.all([A, B].map((id) => (P.ST[id].depth ? depthOf(DIR + P.ST[id].depth.file).catch(() => null) : null)));
+    const qs = await Promise.all(ids.map((id) => (P.ST[id].depth ? depthOf(DIR + P.ST[id].depth.file).catch(() => null) : null)));
     layers.forEach((L, i) => fasten(L, qs[i]));
     live.box.querySelector(".pl-st").style.visibility = "hidden";
     HOLD = { key, wrap, layers, tone: toneNow() };
@@ -1321,6 +1651,13 @@ export async function holdAt(p, A = P.ORDER[0], B = P.ORDER[1]) {
   return hold("step", A, B, [SA.loc[0], SA.loc[1] + (SB.loc[1] - SA.loc[1]) * p, SA.yaw || 0, zAlong(SA.loc[2], SB.loc[2], p)]);
 }
 export const holdPose = (pose, kind = "turn", A = "bibliothek.axis", B = "bibliothek.shelf") => hold(kind, A, B, pose.length > 3 ? pose : [...pose.slice(0, 3), P.ST[A]?.loc[2]]);
+// probe only（二、1）：推近停在 u（0＝站、1＝停下那一格）那一格，回傳 { how, pose, plan }
+export function holdPush(u, item = "bibliothek.marks", at = live?.at) {
+  const it = (P.ST[at]?.items || []).find((a) => a.id === item);
+  if (!mounted() || !it) return Promise.resolve({ how: "none" });
+  const plan = pushPlan(at, it), pose = segPose({ kind: "push", P0: plan.P0, P1: plan.P1 }, u);
+  return hold("push", at, at, pose).then((how) => ({ how, pose, plan }));
+}
 export function holdTurn(u, A = "bibliothek.axis", S = "bibliothek.shelf", m0 = 0, out = false) {
   const pose = segPose({ kind: "turn", A, S, m0, out, ms: TURN_MS }, u);
   return hold("turn", A, S, pose).then((how) => ({ how, pose }));

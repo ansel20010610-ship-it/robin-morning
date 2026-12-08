@@ -11,8 +11,10 @@
 //
 // ——— opts ———
 // back（必填）房間站的網址，例 "#/shelf"。
-//   返回＝上一筆歷史就是它（history.state.efPrev：enfilade.js 在每筆新歷史記著從哪個網址來）就 history.back()，不然 location.hash = back
-//   （冷開）。比對時兩邊都去掉結尾的 /（同 enfilade.js 的 station()）。
+//   返回＝跟 app.js 的 wireBack 一樣：這一頁載入以後換過網址（站內走過）就 history.back()——回到點進來的那一頁（例：從連載「全書完」點進
+//   一本書，返回回連載），不然（冷開）location.hash = back。另外瀏覽器有 Navigation API 時，這一筆是這個分頁的第一筆（冷開後只用
+//   location.replace 換過，例：書頁左右翻）也照 back，不 history.back()（退無可退）。回到的是不是房間站，由離開時的網址定（下面「離開」）。
+//   （12-08 二、1 改：原本只在上一筆就是 back 時才 history.back()；從連載點進來的書返回會跑去書房。）
 //   觸發：root 裡 [data-sv-back] 的 click（左下返回鍵，照 .sc-back：left 4、bottom 5、44×44，x 4～48）；往上滑（起手是直向，放開時比按下
 //   高 60 px 以上；翻頁中不收）。返回鍵只帶 data-sv-back：**不要**同時帶 data-back、也不要再叫 app.js 的 wireBack()（會退兩步）。
 //   這裡在 root 的捕獲階段先接住並擋下，所以就算忘了也只退一步。
@@ -101,6 +103,10 @@ if (typeof document !== "undefined" && !document.querySelector("style[data-pl-sv
 
 const minutes = () => (Number.isFinite(window.__efMinutes) ? window.__efMinutes : twNow().minutes);
 const norm = (h) => String(h || "").replace(/\/+$/, "");
+// 站內走過沒有（返回用；同 app.js 的 routed：這一頁載入以後換過幾次網址）
+let MOVES = 0;
+if (typeof addEventListener === "function") addEventListener("hashchange", () => { MOVES++; });
+const walked = () => { const i = globalThis.navigation?.currentEntry?.index; return MOVES > 0 && !(Number.isInteger(i) && i <= 0); };
 // 這一刻（或 m 分）的 { dark, warm }，0..1，照 LIGHT 在 slotMix 的兩個時段之間內插
 export function svLight(m = minutes()) {
   const { rise, set } = sunTimes(), { a, b, t } = slotMix(m, rise, set), A = LIGHT[a] || LIGHT.noon, B = LIGHT[b] || LIGHT.noon;
@@ -248,8 +254,7 @@ export function mountSub(root, opts = {}) {
   function goBack() {
     if (S.off || S.leaving) return;
     S.leaving = true; later(() => { S.leaving = false; }, 1000); // 沒換成頁（不該發生）就再收
-    if (!back) { history.back(); return; }
-    if (norm(history.state?.efPrev) === back) history.back(); else location.hash = backRaw;
+    if (walked() || !back) history.back(); else location.hash = backRaw;
   }
 
   // ——— 手指（PointerEvent，照前例 wireStampsAlbum）———
