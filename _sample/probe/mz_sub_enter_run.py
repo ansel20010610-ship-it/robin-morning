@@ -38,6 +38,7 @@ ap.add_argument('--front', action='store_true', help='二、2 整合：新到那
 ap.add_argument('--calm', action='store_true', help='減少動態（pl_probe.js calm=1：只改 matchMedia）')
 ap.add_argument('--go', default='mz_sub_enter', help='別支探針（例 mz_sub_cold：冷開，要配 --h）')
 ap.add_argument('--h', default='/records', help='開哪個網址（冷開用；預設 /records）')
+ap.add_argument('--q', action='append', default=[], help='多給探針的參數 k=v（可給多次；例 mz_sub_box 的 date=2026-11-17、mz_sub_shots 的 dock=130）')
 a = ap.parse_args()
 tree, out = Path(a.tree).resolve(), Path(a.out)
 out.mkdir(parents=True, exist_ok=True)
@@ -74,6 +75,9 @@ for slot in a.slots.split(','):
         params['unveil'] = 1
     if a.pu:
         params['pu'] = a.pu
+    for kv in a.q:
+        k, _, v = kv.partition('=')
+        params[k] = v
     h = '/' + a.h.lstrip('#/')
     params['h'] = h.lstrip('/')
     pre = env_now()
