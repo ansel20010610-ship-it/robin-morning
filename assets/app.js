@@ -2606,6 +2606,7 @@ function viewStamp(date) {
 // without it the list stands alone. viewSaved counts the countries for its entrance.
 const placeName = (c) => S.index.places?.[c] || c;
 function viewWorld() {
+  if (efStation(location.hash)) { drawEnfilade(efStation(location.hash)); document.title = `地圖室｜${S.cfg.title}`; return; } // 宮殿穿堂 (派工 08): #/world is the map room's threshold (kartenzimmer.axis) once it is built; the page as it was is #/world/map
   const { read, today } = worldState(publishedIssues(), readSet());
   const row = (e, i) => `<li><a class="sv" href="#/a/${e.latest[0].date}/news" style="--i:${i}"><span class="no" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
     <span class="t"><span class="m"><span class="k">${e.n} 則</span><span class="d">${esc(fmtDate(e.latest[0].date, "short"))}</span></span><b>${esc(placeName(e.code))}</b>
@@ -2620,7 +2621,7 @@ function viewWorld() {
 }
 // 這則帶你去了: under a 快訊, the countries its items named, as the one way from an article into 你讀過的世界.
 const placesLine = (entry, column) => column === "news" && Array.isArray(entry?.places) && entry.places.length
-  ? `<p class="small places">這則帶你去了：<a href="#/world">${esc(entry.places.map(placeName).join("、"))}</a></p>` : "";
+  ? `<p class="small places">這則帶你去了：<a href="#/world/map">${esc(entry.places.map(placeName).join("、"))}</a></p>` : "";
 
 // 年代尺 (Zeitleiste): the hairline under an article's meta line becomes a scale of years — a tick a century, a gray dot
 // for each article of the same column this phone has read, the gold one for this article and its year under it. The

@@ -1,0 +1,5 @@
+/* 地圖室 Kartenzimmer (宮殿穿堂, 派工 08): the tap on the globe. In picture pixels inside
+   .pl-box (enfilade.js); only transform and opacity move. */
+.pl-kartenzimmer-tap { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 804 / 1748; pointer-events: none; z-index: 1; }
+.pl-kartenzimmer-tap a { position: absolute; display: block; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.pl.moving .pl-kartenzimmer-tap a { pointer-events: none; }
