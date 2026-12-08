@@ -636,13 +636,13 @@ function strokesD(strokes, ds = 3.2) {
   }
   return d;
 }
-function dotsSVG(dots, color, cls = [0.55, 0.8, 1.1, 1.5], op = 0.9) {
+function dotsSVG(dots, colorAtt, cls = [0.55, 0.8, 1.1, 1.5], op = 0.9) { // colorAtt：' stroke="#…"' 或 paint({ stroke: … })
   const groups = cls.map(() => '');
   for (const q of dots) {
     let k = 0; while (k < cls.length - 1 && q.r > (cls[k] + cls[k + 1]) / 2) k++;
     groups[k] += 'M' + seq([round(q.p[0] * 10) / 10, round(q.p[1] * 10) / 10]) + 'h.1';
   }
-  return groups.map((d, i) => d ? `<path d="${d}" stroke="${color}" stroke-opacity="${op}" stroke-width="${fmt(cls[i] * 2)}" stroke-linecap="round" fill="none"/>` : '').join('');
+  return groups.map((d, i) => d ? `<path d="${d}"${colorAtt} stroke-opacity="${op}" stroke-width="${fmt(cls[i] * 2)}" stroke-linecap="round" fill="none"/>` : '').join('');
 }
 
 // ---------------------------------------------------------------- 單元（一個管＝一個單元）
@@ -998,58 +998,127 @@ const EYES = m.eyes.map(eyeParts);
 EYES.forEach((E) => { E.dome = domeInk(E, headPoly); });
 const SHADOW = shadowPolys(1), SHADOW_IN = shadowPolys(0.78);
 const LAYERS = ['shadow', 'tail', 'body', 'head', 'eyes', 'lids'];
+const STACK = ['shadow', 'tail', 'body', 'head', 'eyes']; // 典藏＝這幾層照順序疊起來（不另出檔）
+
+// ---------------------------------------------------------------- 四套顏色共用一份分層
+// 每個分層檔自己帶全部顏色：預設＝原稿 palette；網址後面加 #<異色名>（原稿 shinies 的鍵，如 #moon）就換那一套。
+// 做法：檔頭 <style> 在根上定 CSS 變數，最前面放 <g id="<異色名>"/> 空標記，
+// 「#moon:target~*」改後面兄弟（含 defs）的變數；顏色寫成 style="fill:var(--body)"（屬性 fill="var()" 不行）。
+// 各套都一樣的值照舊寫成屬性；只有某幾套才畫的東西（熔金、箔縫、錘紋…）用旗標 class 開關。
+// 變數名單、旗標都從原稿 palette／shinies 讀，下一種生靈只寫原稿就有四套。
+const SHINY_NAMES = Object.keys(R.shinies || {});
+const PALS = [R.palette, ...SHINY_NAMES.map((k) => ({ ...R.palette, ...R.shinies[k] }))].map((p) => {
+  const o = { ...p, ground: p.ground || PAPER, glazeA: p.glazeA || [0.24, 0.28, 0.32],
+    gild: p.gild !== false, glow: p.gild !== false && p.glow !== false, leaf: !!p.leaf, hammer: !!p.hammer };
+  for (const [k, v] of Object.entries(o)) if (Array.isArray(v)) { v.forEach((x, i) => { o[k + i] = x; }); delete o[k]; }
+  return o;
+});
+const KEY = {};
+for (const k of new Set(PALS.flatMap((p) => Object.keys(p)))) {
+  const vals = PALS.map((p) => p[k]);
+  KEY[k] = { vals, same: vals.every((x) => x === vals[0]), flag: vals.every((x) => typeof x === 'boolean') };
+}
+let USED = new Set(); // 這個檔用到的鍵（每個分層檔重來）
+const useKey = (key) => {
+  const k = KEY[key];
+  if (!k || k.vals.some((x) => x == null)) throw new Error(`原稿 palette／shinies 少了「${key}」`);
+  USED.add(key); return k;
+};
+// 一個元素的上色：props＝{ CSS 屬性: 調色盤的鍵（陣列寫 iris0、glazeA1…） }；more＝另外要放進 style 的宣告
+function paint(props, more = '') {
+  let a = ''; const st = more ? [more] : [];
+  for (const [prop, key] of Object.entries(props)) {
+    const k = useKey(key);
+    if (k.same) a += ` ${prop}="${k.vals[0]}"`; else st.push(`${prop}:var(--${key})`);
+  }
+  return a + (st.length ? ` style="${st.join(';')}"` : '');
+}
+// 只有某幾套才畫的東西：每套都畫→''；每套都不畫→null（不出）；有的畫有的不畫→class（由檔頭的規則開關）
+function only(flag) {
+  const k = useKey(flag);
+  if (k.same) return k.vals[0] ? '' : null;
+  return ` class="f-${flag}"`;
+}
+const FLAG_CSS = { hammer: ['filter:var(--hm)', 'filter:none'] }; // 錘紋開關的是濾鏡；其他旗標開關 display
+const flagCss = (f, on) => (FLAG_CSS[f] || ['display:inline', 'display:none'])[on ? 0 : 1];
+function variantHead() {
+  const used = [...USED].filter((k) => !KEY[k].same), vars = used.filter((k) => !KEY[k].flag), flags = used.filter((k) => KEY[k].flag);
+  if (!used.length) return '';
+  let css = vars.length ? `:root{${vars.map((k) => `--${k}:${KEY[k].vals[0]}`).join(';')}}` : '';
+  for (const f of flags) css += `.f-${f}{${flagCss(f, KEY[f].vals[0])}}`;
+  SHINY_NAMES.forEach((name, j) => {
+    const v = j + 1, d = vars.filter((k) => KEY[k].vals[v] !== KEY[k].vals[0]).map((k) => `--${k}:${KEY[k].vals[v]}`);
+    if (d.length) css += `#${name}:target~*{${d.join(';')}}`;
+    for (const f of flags) if (KEY[f].vals[v] !== KEY[f].vals[0]) css += `#${name}:target~* .f-${f}{${flagCss(f, KEY[f].vals[v])}}`;
+  });
+  return `<style>${css}</style>` + SHINY_NAMES.map((n) => `<g id="${n}"/>`).join('');
+}
+// 調色盤裡寫 url(#名字) 的（如金箔的 goldBody），照原稿同名的色標表出漸層
+function namedGradients() {
+  const names = new Set();
+  for (const k of USED) for (const v of KEY[k].vals) { const mm = /^url\(#([\w-]+)\)$/.exec(String(v)); if (mm) names.add(mm[1]); }
+  return [...names].map((n) => {
+    if (!Array.isArray(R[n])) throw new Error(`調色盤用到 url(#${n})，原稿卻沒有 ${n} 的色標表`);
+    return `<linearGradient id="${n}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="210" y2="260" spreadMethod="reflect">${gradStops(R[n])}</linearGradient>`;
+  }).join('');
+}
 
 function inkSVG(U, op = 0.93) {
   const d = strokesQ(U.ink.strokes) + strokesQ(U.ink.det.strokes);
   return QG(`<path d="${d}" fill="${INK}" fill-opacity="${op}"/>`) + dotsQ(U.ink.dots, INK, undefined, op);
 }
-function unitColorSVG(U, pal, id) {
+function unitColorSVG(U, id) {
   const cp = `${id}c`, P = polyD(U.poly);
   const ubb = bboxOf([U.poly]);
   let defs = `<clipPath id="${cp}"><path d="${P}"/></clipPath><filter id="${id}s" x="${fmt(ubb[0] - 8)}" y="${fmt(ubb[1] - 8)}" width="${fmt(ubb[2] - ubb[0] + 16)}" height="${fmt(ubb[3] - ubb[1] + 16)}" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="${U.kind === 'toe' ? 0.8 : 2.2}"/></filter>`;
-  let s = `<g clip-path="url(#${cp})"><path d="${P}" fill="${pal.ground || PAPER}"/>`;
-  const bodyFill = U.kind === 'toe' ? pal.toe : pal.body;
-  const hamm = pal.hammer ? ` filter="url(#${id}h)"` : '';
-  if (pal.hammer) { const bb = bboxOf([U.poly]); defs += hammerFilter(`${id}h`, `x="${fmt(bb[0] - 4)}" y="${fmt(bb[1] - 4)}" width="${fmt(bb[2] - bb[0] + 8)}" height="${fmt(bb[3] - bb[1] + 8)}" filterUnits="userSpaceOnUse"`); }
+  let s = `<g clip-path="url(#${cp})"><path d="${P}"${paint({ fill: 'ground' })}/>`;
+  // 錘紋（金箔）：濾鏡每個單元一份；有的異色才有時，濾鏡照樣定義，開關交給檔頭規則（filter:var(--hm)）
+  const hm = only('hammer');
+  if (hm != null) { const bb = bboxOf([U.poly]); defs += hammerFilter(`${id}h`, `x="${fmt(bb[0] - 4)}" y="${fmt(bb[1] - 4)}" width="${fmt(bb[2] - bb[0] + 8)}" height="${fmt(bb[3] - bb[1] + 8)}" filterUnits="userSpaceOnUse"`); }
+  const bodyAtt = paint({ fill: U.kind === 'toe' ? 'toe' : 'body', 'fill-opacity': 'bodyA' }, hm ? `--hm:url(#${id}h)` : '') + (hm === '' ? ` filter="url(#${id}h)"` : hm || '');
   s += `<g style="mix-blend-mode:multiply">`;
   if (U.kind === 'main') {
     defs += `<mask id="${id}m" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="900"><rect width="1200" height="900" fill="#fff"/><path d="${polysD(U.stripeHole)}" fill="#000"/></mask>`;
-    s += `<g mask="url(#${id}m)"><path d="${P}" fill="${bodyFill}" fill-opacity="${pal.bodyA}"${hamm}/></g>`;
-  } else s += `<path d="${P}" fill="${bodyFill}" fill-opacity="${pal.bodyA}"${hamm}/>`;
-  const gA = pal.glazeA || [0.24, 0.28, 0.32];
-  { let g = ''; U.wash.glaze.forEach((ps, i) => { const d = polysD(ps); if (d) g += `<path d="${d}" fill="${pal.shade}" fill-opacity="${gA[i]}"/>`; }); if (g) s += `<g filter="url(#${id}s)">${g}</g>`; }
+    s += `<g mask="url(#${id}m)"><path d="${P}"${bodyAtt}/></g>`;
+  } else s += `<path d="${P}"${bodyAtt}/>`;
+  { let g = ''; U.wash.glaze.forEach((ps, i) => { const d = polysD(ps); if (d) g += `<path d="${d}"${paint({ fill: 'shade', 'fill-opacity': 'glazeA' + i })}/>`; }); if (g) s += `<g filter="url(#${id}s)">${g}</g>`; }
   if (U.kind === 'main') {
     const d = polysD(U.stripeWash);
-    s += `<path d="${d}" fill="${pal.stripe}" fill-opacity=".92"/>`;
-    s += `<path d="${d}" fill="none" stroke="${pal.stripeEdge}" stroke-width="1.6" stroke-opacity=".5"/>`;
+    s += `<path d="${d}"${paint({ fill: 'stripe' })} fill-opacity=".92"/>`;
+    s += `<path d="${d}" fill="none"${paint({ stroke: 'stripeEdge' })} stroke-width="1.6" stroke-opacity=".5"/>`;
   }
-  s += `<path d="${U.out.map((o) => polyD(o.p, false)).join('')}" fill="none" stroke="${pal.edge}" stroke-width="7" stroke-opacity=".26"/>`;
+  s += `<path d="${U.out.map((o) => polyD(o.p, false)).join('')}" fill="none"${paint({ stroke: 'edge' })} stroke-width="7" stroke-opacity=".26"/>`;
   s += `</g>`;
-  if (pal.leaf) {
+  const lf = only('leaf');
+  if (lf != null) {
     const ls = leafSeams(U);
-    s += `<path d="${strokesD(ls, 3)}" fill="#6e4a10" fill-opacity=".42"/>`;
-    s += `<path d="${strokesD(ls.map((x) => ({ p: x.p.map((q) => [q[0] + L2[0] * 0.9, q[1] + L2[1] * 0.9]), w: x.w.map((w) => w * 0.7) })), 3)}" fill="#fff4cf" fill-opacity=".45"/>`;
-  }
-  { let g = ''; const d = polysD(U.wash.sky); if (d) g += `<path d="${d}" fill="${pal.sky}" fill-opacity=".3"/>`;
-    U.wash.lift.forEach((ps, i) => { const d2 = polysD(ps); if (d2) g += `<path d="${d2}" fill="${pal.sheen}" fill-opacity="${[0.2, 0.3][i]}"/>`; });
-    if (g) s += `<g filter="url(#${id}s)"${U.kind === 'main' ? ` mask="url(#${id}m)"` : ''}>${g}</g>`; }
-  // 熔金：濕亮帶上一層半透明的暖金（模糊邊），上面再描金線
-  if (pal.gild !== false && pal.glow !== false && U.wash.glow.length) {
-    let g = ''; U.wash.glow.forEach((ps, i) => { const d2 = polysD(ps); if (d2) g += `<path d="${d2}" fill="url(#${id.replace(/u\d+$/, '')}gilt)" fill-opacity="${fmt([0.42, 0.55][i] * (U.layer === 'head' ? 0.6 : 1))}"/>`; });
-    if (g) s += `<g style="mix-blend-mode:screen"${U.kind === 'main' ? ` mask="url(#${id}m)"` : ''}><g filter="url(#${id}s)">${g}</g></g>`;
-  }
-  { const d = strokesD(U.ink.det.lifts); if (d) s += `<path d="${d}" fill="${pal.sheen}" fill-opacity=".5"/>`; }
-  s += inkSVG(U);
-  s += dotsSVG(U.ink.det.liftDots, pal.sheen, [0.6, 0.9, 1.3], 0.7);
-  // 描金：濕亮的高光帶上一層錘紋金（手工圖版用金粉提亮），中心留一點白
-  if (pal.gild !== false && U.wash.gilt.length) {
-    const gd = strokesQ(U.wash.gilt, 2.6);
-    if (gd) {
-      s += QG(`<path d="${gd}" fill="url(#${id.replace(/u\d+$/, '')}giltq)"/>`);
+    if (ls.length) {
+      s += `<path d="${strokesD(ls, 3)}" fill="#6e4a10" fill-opacity=".42"${lf}/>`;
+      s += `<path d="${strokesD(ls.map((x) => ({ p: x.p.map((q) => [q[0] + L2[0] * 0.9, q[1] + L2[1] * 0.9]), w: x.w.map((w) => w * 0.7) })), 3)}" fill="#fff4cf" fill-opacity=".45"${lf}/>`;
     }
   }
-  { const d = polysD(U.wash.core); if (d) s += `<g filter="url(#${id}s)"><path d="${d}" fill="${pal.sheen}" fill-opacity=".85"/></g>`; }
-  if (pal.gild !== false && U.ink.det.gold.length) s += QG(`<path d="${strokesQ(U.ink.det.gold, 2)}" fill="url(#${id.replace(/u\d+$/, '')}giltq)"/>`);
+  { let g = ''; const d = polysD(U.wash.sky); if (d) g += `<path d="${d}"${paint({ fill: 'sky' })} fill-opacity=".3"/>`;
+    U.wash.lift.forEach((ps, i) => { const d2 = polysD(ps); if (d2) g += `<path d="${d2}"${paint({ fill: 'sheen' })} fill-opacity="${[0.2, 0.3][i]}"/>`; });
+    if (g) s += `<g filter="url(#${id}s)"${U.kind === 'main' ? ` mask="url(#${id}m)"` : ''}>${g}</g>`; }
+  // 熔金：濕亮帶上一層半透明的暖金（模糊邊），上面再描金線（原稿 gild／glow 為 false 的那套不畫）
+  const gw = only('glow');
+  if (gw != null && U.wash.glow.length) {
+    let g = ''; U.wash.glow.forEach((ps, i) => { const d2 = polysD(ps); if (d2) g += `<path d="${d2}" fill="url(#${id.replace(/u\d+$/, '')}gilt)" fill-opacity="${fmt([0.42, 0.55][i] * (U.layer === 'head' ? 0.6 : 1))}"/>`; });
+    if (g) s += `<g${gw} style="mix-blend-mode:screen"${U.kind === 'main' ? ` mask="url(#${id}m)"` : ''}><g filter="url(#${id}s)">${g}</g></g>`;
+  }
+  { const d = strokesD(U.ink.det.lifts); if (d) s += `<path d="${d}"${paint({ fill: 'sheen' })} fill-opacity=".5"/>`; }
+  s += inkSVG(U);
+  s += dotsSVG(U.ink.det.liftDots, paint({ stroke: 'sheen' }), [0.6, 0.9, 1.3], 0.7);
+  // 描金：濕亮的高光帶上一層錘紋金（手工圖版用金粉提亮），中心留一點白
+  const gd = only('gild');
+  if (gd != null && U.wash.gilt.length) {
+    const d = strokesQ(U.wash.gilt, 2.6);
+    if (d) {
+      s += QG(`<path d="${d}" fill="url(#${id.replace(/u\d+$/, '')}giltq)"${gd}/>`);
+    }
+  }
+  { const d = polysD(U.wash.core); if (d) s += `<g filter="url(#${id}s)"><path d="${d}"${paint({ fill: 'sheen' })} fill-opacity=".85"/></g>`; }
+  if (gd != null && U.ink.det.gold.length) s += QG(`<path d="${strokesQ(U.ink.det.gold, 2)}" fill="url(#${id.replace(/u\d+$/, '')}giltq)"${gd}/>`);
   s += `</g>`;
   s += QG(`<path d="${strokesQ(U.out, 2.6)}" fill="${INK}" fill-opacity=".96"/>`);
   return { defs, s };
@@ -1061,37 +1130,37 @@ function unitInkOnlySVG(U, id) {
   return { defs: `<clipPath id="${id}c"><path d="${P}"/></clipPath>`, s };
 }
 
-function eyesColorSVG(pal, id, closed = false) {
+function eyesColorSVG(id, closed = false) {
   let defs = giltDefs(id + 'gilt'), s = '';
   EYES.forEach((E, i) => {
     const eid = `${id}${i}`, disc = circlePoly(E.dc, E.dr, 64);
     if (closed) {
       const lid = expandPoly(E.opening, E.c, 1.8);
-      s += `<g style="isolation:isolate"><path d="${polyD(lid)}" fill="${pal.ground || PAPER}"/><path d="${polyD(lid)}" fill="${pal.body}" fill-opacity="${pal.bodyA}" style="mix-blend-mode:multiply"/>`;
+      s += `<g style="isolation:isolate"><path d="${polyD(lid)}"${paint({ fill: 'ground' })}/><path d="${polyD(lid)}"${paint({ fill: 'body', 'fill-opacity': 'bodyA' }, 'mix-blend-mode:multiply')}/>`;
       s += `<path d="${polyD(lid)}" fill="url(#${eid}lg)"/>`;
-      defs += `<radialGradient id="${eid}lg" gradientUnits="userSpaceOnUse" cx="${fmt(E.c[0] + L2[0] * E.r * 0.35)}" cy="${fmt(E.c[1] + L2[1] * E.r * 0.35)}" r="${fmt(E.r * 1.2)}"><stop offset="0" stop-color="${pal.sheen}" stop-opacity=".45"/><stop offset=".6" stop-color="${pal.sheen}" stop-opacity="0"/><stop offset="1" stop-color="${pal.shade}" stop-opacity=".35"/></radialGradient>`;
+      defs += `<radialGradient id="${eid}lg" gradientUnits="userSpaceOnUse" cx="${fmt(E.c[0] + L2[0] * E.r * 0.35)}" cy="${fmt(E.c[1] + L2[1] * E.r * 0.35)}" r="${fmt(E.r * 1.2)}"><stop offset="0"${paint({ 'stop-color': 'sheen' })} stop-opacity=".45"/><stop offset=".6"${paint({ 'stop-color': 'sheen' })} stop-opacity="0"/><stop offset="1"${paint({ 'stop-color': 'shade' })} stop-opacity=".35"/></radialGradient>`;
       s += `<path d="${strokesD(eyeInk(E, true).strokes, 1.6)}" fill="${INK}" fill-opacity=".92"/></g>`;
       return;
     }
     defs += `<clipPath id="${eid}o"><path d="${polyD(E.opening)}"/></clipPath>`;
-    defs += `<radialGradient id="${eid}g" gradientUnits="userSpaceOnUse" cx="${fmt(E.pc[0])}" cy="${fmt(E.pc[1])}" r="${fmt(E.r * 0.95)}"><stop offset="0" stop-color="${pal.iris[0]}"/><stop offset=".55" stop-color="${pal.iris[1]}"/><stop offset="1" stop-color="${pal.iris[2]}"/></radialGradient>`;
+    defs += `<radialGradient id="${eid}g" gradientUnits="userSpaceOnUse" cx="${fmt(E.pc[0])}" cy="${fmt(E.pc[1])}" r="${fmt(E.r * 0.95)}"><stop offset="0"${paint({ 'stop-color': 'iris0' })}/><stop offset=".55"${paint({ 'stop-color': 'iris1' })}/><stop offset="1"${paint({ 'stop-color': 'iris2' })}/></radialGradient>`;
     const hlD = [E.dc[0] + L2[0] * E.dr * 0.42, E.dc[1] + L2[1] * E.dr * 0.42];
-    defs += `<radialGradient id="${eid}dh" gradientUnits="userSpaceOnUse" cx="${fmt(hlD[0])}" cy="${fmt(hlD[1])}" r="${fmt(E.dr * 0.62)}"><stop offset="0" stop-color="${pal.sheen}" stop-opacity=".55"/><stop offset="1" stop-color="${pal.sheen}" stop-opacity="0"/></radialGradient>`;
-    defs += `<radialGradient id="${eid}ds" gradientUnits="userSpaceOnUse" cx="${fmt(E.dc[0] - L2[0] * E.dr * 0.5)}" cy="${fmt(E.dc[1] - L2[1] * E.dr * 0.5)}" r="${fmt(E.dr * 1.05)}"><stop offset="0" stop-color="${pal.shade}" stop-opacity=".5"/><stop offset="1" stop-color="${pal.shade}" stop-opacity="0"/></radialGradient>`;
+    defs += `<radialGradient id="${eid}dh" gradientUnits="userSpaceOnUse" cx="${fmt(hlD[0])}" cy="${fmt(hlD[1])}" r="${fmt(E.dr * 0.62)}"><stop offset="0"${paint({ 'stop-color': 'sheen' })} stop-opacity=".55"/><stop offset="1"${paint({ 'stop-color': 'sheen' })} stop-opacity="0"/></radialGradient>`;
+    defs += `<radialGradient id="${eid}ds" gradientUnits="userSpaceOnUse" cx="${fmt(E.dc[0] - L2[0] * E.dr * 0.5)}" cy="${fmt(E.dc[1] - L2[1] * E.dr * 0.5)}" r="${fmt(E.dr * 1.05)}"><stop offset="0"${paint({ 'stop-color': 'shade' })} stop-opacity=".5"/><stop offset="1"${paint({ 'stop-color': 'shade' })} stop-opacity="0"/></radialGradient>`;
     s += `<g style="isolation:isolate">`;
     // 眼瞼的隆起
-    s += `<path d="${polyD(disc)}" fill="${pal.ground || PAPER}"/><g style="mix-blend-mode:multiply"><path d="${polyD(disc)}" fill="${pal.body}" fill-opacity="${pal.bodyA}"/><path d="${polyD(disc)}" fill="url(#${eid}ds)"/></g>`;
+    s += `<path d="${polyD(disc)}"${paint({ fill: 'ground' })}/><g style="mix-blend-mode:multiply"><path d="${polyD(disc)}"${paint({ fill: 'body', 'fill-opacity': 'bodyA' })}/><path d="${polyD(disc)}" fill="url(#${eid}ds)"/></g>`;
     s += `<path d="${polyD(disc)}" fill="url(#${eid}dh)"/>`;
     s += `<path d="${strokesD(E.dome.slice(0, -1), 2)}" fill="${INK}" fill-opacity=".9"/>`;
     // 眼球
-    s += `<g clip-path="url(#${eid}o)"><path d="${polyD(E.opening)}" fill="${pal.eyeball}"/>`;
+    s += `<g clip-path="url(#${eid}o)"><path d="${polyD(E.opening)}"${paint({ fill: 'eyeball' })}/>`;
     s += `<path d="${polyD(E.iris)}" fill="url(#${eid}g)"/>`;
     const sh = E.opening.map((p) => [p[0], p[1] + E.r * 0.3]);
     s += `<path d="${polyD(E.opening)}${polyD(sh)}" fill="#000" fill-opacity=".4" fill-rule="evenodd"/>`;
     const ink = eyeInk(E);
     s += `<path d="${strokesD(ink.strokes.filter((x) => !x.solid), 1.6)}" fill="${INK}" fill-opacity=".9"/>`;
     s += `<path d="${polyD(E.pupil)}" fill="#0d0a08"/>`;
-    s += dotsSVG(ink.dots, INK, [0.45, 0.7, 0.95]);
+    s += dotsSVG(ink.dots, ` stroke="${INK}"`, [0.45, 0.7, 0.95]);
     s += `<path d="${polyD(circlePoly(E.hl, E.r * 0.17, 16))}" fill="#fffdf6" fill-opacity=".95"/>`;
     s += `<path d="${polyD(circlePoly([E.hl[0] + E.r * 0.32, E.hl[1] + E.r * 0.24], E.r * 0.07, 10))}" fill="#fffdf6" fill-opacity=".8"/>`;
     s += `</g>`;
@@ -1144,26 +1213,23 @@ function shadowSVG(id, withWash = true) {
   return { defs, s };
 }
 
-function layerSVG(name, pal, pre) {
+function layerSVG(name, pre) {
   const id = pre + name;
   if (name === 'shadow') return shadowSVG(id);
-  if (name === 'eyes') return eyesColorSVG(pal, id);
-  if (name === 'lids') return eyesColorSVG(pal, id, true);
+  if (name === 'eyes') return eyesColorSVG(id);
+  if (name === 'lids') return eyesColorSVG(id, true);
   let defs = grainFilter(id + 'gr', 4) + giltDefs(id + 'gilt'), s = '';
   const us = units.filter((U) => U.layer === name);
-  us.forEach((U, i) => { const r = unitColorSVG(U, pal, `${id}u${i}`); defs += r.defs; s += r.s; });
+  us.forEach((U, i) => { const r = unitColorSVG(U, `${id}u${i}`); defs += r.defs; s += r.s; });
   defs += `<clipPath id="${id}all">${us.map((U) => `<path d="${polyD(U.poly)}"/>`).join('')}</clipPath>`;
   s += `<rect width="1200" height="900" filter="url(#${id}gr)" clip-path="url(#${id}all)" opacity=".55"/>`;
   return { defs, s: `<g id="${id}" style="isolation:isolate">${s}</g>` };
 }
-function goldDefs(pal) {
-  if (!String(pal.body).includes('goldBody')) return '';
-  return `<linearGradient id="goldBody" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="210" y2="260" spreadMethod="reflect">${gradStops(R.goldBody)}</linearGradient>`;
-}
-function plateSVG(pal, pre) {
-  let defs = goldDefs(pal), s = '';
-  for (const n of ['shadow', 'tail', 'body', 'head', 'eyes']) { const r = layerSVG(n, pal, pre); defs += r.defs; s += r.s; }
-  return svgDoc(defs, s);
+// 一個分層檔：檔頭 <style>＋異色標記（用到哪些鍵才寫哪些）、defs、本體；沒有用到調色盤的（投影）跟 svgDoc 一樣
+function layerDoc(name) {
+  USED = new Set();
+  const r = layerSVG(name, 'a'), grads = namedGradients();
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" ${VB}>${variantHead()}<defs>${r.defs}${grads}</defs>${r.s}</svg>\n`;
 }
 function engravingSVG() {
   const oc = occluder('e'), sh = shadowSVG('es', false);
@@ -1221,14 +1287,12 @@ function sketchSVG() {
 const written = {};
 function write(name, str) { fs.writeFileSync(path.join(OUT, name), str); written[name] = Buffer.byteLength(str); }
 const outputs = R.outputs || ['layers', 'pages'];
-const pal0 = R.palette;
-if (outputs.includes('layers')) for (const n of LAYERS) { const r = layerSVG(n, pal0, 'a'); write(n + '.svg', svgDoc(r.defs, r.s)); }
+if (outputs.includes('layers')) for (const n of LAYERS) write(n + '.svg', layerDoc(n));
 if (outputs.includes('pages') || outputs.includes('silhouette')) write('silhouette.svg', silhouetteSVG());
 if (outputs.includes('pages')) {
   write('sketch.svg', sketchSVG());
   write('engraving.svg', engravingSVG());
-  write('plate.svg', plateSVG(pal0, 'a'));
-  for (const [k, v] of Object.entries(R.shinies || {})) write(`shiny-${k}.svg`, plateSVG({ ...pal0, ...v }, k[0]));
+  // 典藏、異色不另出檔：典藏＝STACK 那幾層疊起來；異色＝同一組分層網址帶 #<異色名>（見 manifest 的 stack／shiny）
 }
 const r1 = (x) => round(x * 10) / 10;
 const near = EYES.find((E) => E.e.sd < 0) || EYES[0];
@@ -1240,11 +1304,14 @@ const manifest = {
   bbox: bboxOf(silhouettePolys(m)).map((x) => round(x)),
   follow: { eyes: 'head', lids: 'head' },
   order: LAYERS,
+  stack: STACK,
+  shiny: Object.fromEntries(SHINY_NAMES.map((k) => [k, '#' + k])),
   paper: PAPER, ink: INK,
   derived: outputs.includes('pages') ? {
-    silhouette: '同一原稿', sketch: '同一原稿', engraving: '同一原稿', plate: '同一原稿',
-    'shiny-moon': '同一原稿', 'shiny-gold': '同一原稿', 'shiny-blue': '同一原稿',
-    layers: '同一原稿（plate.svg＝shadow＋tail＋body＋head＋eyes 疊起來）',
+    silhouette: '同一原稿', sketch: '同一原稿', engraving: '同一原稿',
+    plate: `不另出檔：stack 那幾層（${STACK.join('＋')}）照順序疊起來`,
+    shiny: SHINY_NAMES.length ? `不另出檔：同一組分層，網址後面帶 ${SHINY_NAMES.map((k) => '#' + k).join('／')}（見 shiny）` : '沒有異色',
+    layers: `同一原稿；每層自帶${SHINY_NAMES.length + 1}套顏色（不帶 #＝原色${SHINY_NAMES.length ? '，帶 ' + SHINY_NAMES.map((k) => '#' + k).join('／') + '＝異色' : ''}）`,
   } : { silhouette: '同一原稿' },
   bytes: {},
 };
