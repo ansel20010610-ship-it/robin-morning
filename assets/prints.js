@@ -249,12 +249,12 @@ function etchOnto(cv, im, dpr) {
     const ey = Math.min(y, H - 1 - y);
     for (let x = 0; x < W; x++, i++) {
       let v = Math.min(1, Math.max(0, (lum[i] - lo) / span));
-      v = .45 * v + .55 * v * v * (3 - 2 * v); // S 形：中間調拉開
+      v = .3 * v + .7 * v * v * (3 - 2 * v); // S 形：中間調拉開（舊頁 contrast(1.7) 的黑，這裡收斂一點）
       if (v < .8 && (x + y * .58) % per < wid) v *= .84;              // 一個方向的線（暗一點的地方才刻）
       if (v < .48 && (x - y * .9 + 1e5) % per2 < wid) v *= .8;          // 最暗處再交叉一次
       const e = Math.min(x, W - 1 - x, ey) / edge;
       if (e < 1) { const k = e * e * (3 - 2 * e); v = 1 - (1 - v) * k; } // 四周淡進紙
-      const j = i * 4, u = Math.pow(v, .92);
+      const j = i * 4, u = Math.pow(v, 1.1);
       px[j] = INK[0] + (PAPER[0] - INK[0]) * u; px[j + 1] = INK[1] + (PAPER[1] - INK[1]) * u; px[j + 2] = INK[2] + (PAPER[2] - INK[2]) * u; px[j + 3] = 255;
     }
   }
