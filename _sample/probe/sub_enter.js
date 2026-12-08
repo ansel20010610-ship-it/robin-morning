@@ -1,5 +1,5 @@
 // 二、1 共同鏡頭：書房的進出（點劃線本＝站上點、近看裡點一本書＝近看裡點、書頁左右翻、返回拉回、在劃線本按收藏），用真的 PointerEvent 走。
-// ?go=sub_enter&slot=<標籤>&t=<台北分鐘>[&n=2][&dir=<截圖夾>][&sim=0][&vt=0][&pu=0,0.2,…]
+// ?go=sub_enter&slot=<標籤>&t=<台北分鐘>[&n=2][&dir=<截圖夾>][&sim=0][&vt=0][&pu=0,0.2,…][&cold=1]
 // sim（預設 1）：劃線本、書頁還是舊頁（另一位施工員正在改成 mountSub），探針替它們掛 subview.js 的 mountSub（模擬接法）：
 //   root＝main 裡那一頁的外框（.wrap.marks／.sc-page）、back "#/shelf"；書頁 pages＝書架上的書（同 app.js 的 shelf()），settle 用 location.replace
 //   換成 #/shelf/<相鄰那本>（不加歷史，派工說的做法）。app.js 是換頁時才叫上一頁的 cleanup；這裡由 hashchange 的捕獲聽者先叫（at-target 時捕獲的
@@ -174,6 +174,22 @@
     document.querySelector(".pl-bibliothek-away")?.click();
     await until(() => !pl()?.classList.contains("moving") && !document.querySelector(".pl-bibliothek-tap.close:not([hidden])"), 4000);
     await sleep(1200);
+  }
+
+  // ⑥a 一到書牆就點（cold=1；二、1 關鍵格）：先回前廳（書牆那幾副 GPU 上的圖被收掉），再走回書牆，站定的那一刻（still）就點劃線本——
+  // 路上的關鍵格那一副（pushk）還在備的時候：看第一格多慢、用了幾張（停頓那一行的「路上的關鍵格 N 張」；0＝只用站圖）
+  if (q.get("cold") === "1") {
+    for (let k = 1; k <= N; k++) {
+      location.hash = "#/saved";
+      await until(() => still("vorzimmer.axis"), 20000); await sleep(2500);
+      location.hash = "#/shelf";
+      if (!(await until(() => still("bibliothek.shelf") && document.querySelector('.pl-bibliothek-tap a[data-do="marks"]'), 20000))) { out.push(`紅 cold 第 ${k} 次沒走到書牆（${scene()}）`); break; }
+      const mk = document.querySelector('.pl-bibliothek-tap a[data-do="marks"]');
+      await run(`enter marks cold ${k}`, async () => { await tap(mk); }, "#/shelf→#/marks", inDone("#/marks"), { tail: 900 });
+      await sleep(900);
+      await run(`back marks cold ${k}`, async () => { if (SIM && svRoot()) { const r = svRoot().getBoundingClientRect(); await drag(r.left + r.width / 2, r.top + r.height * 0.62, r.left + r.width / 2 + 4, r.top + r.height * 0.62 - 200); } else history.back(); }, "#/marks→#/shelf", outDone, { tail: 900, dirn: "out" });
+      await sleep(1200);
+    }
   }
 
   // ⑥b 推近中按收藏（排隊的出口）：點劃線本 200 ms 後點分頁列的收藏 → 不進子畫面、快走回前廳
