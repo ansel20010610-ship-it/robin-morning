@@ -4,8 +4,9 @@
 // is the ceremony (the plate is pressed in, the seal comes down, gold leaf falls); every later one just opens the book.
 // The record keeps everything the plate needs (title, author, dates), so the shelf outlives the next book's serial.json.
 // It lives on this phone only (localStorage), like the stamps and the read set.
-import { esc, store, ROBIN_PATHS } from "./util.js";
+import { esc, store, ROBIN_PATHS, toast } from "./util.js";
 import { calm, rain } from "./motion.js";
+import { mountSub } from "./palace/subview.js";
 
 const KEY = "serial.shelf";
 export const shelf = () => { const s = store.get(KEY, []); return Array.isArray(s) ? s.filter((e) => e && typeof e.slug === "string" && typeof e.done === "string") : []; };
@@ -55,8 +56,9 @@ const DEFS = `<svg class="shelf-defs" width="0" height="0" aria-hidden="true"><d
 </defs></svg>`;
 
 // The corner ornaments of the plate and the cover: a lozenge with two scrolls and two rules running out of it.
-const corner = (x, y, r, s) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 0 L4 -4 L8 0 L4 4Z"/><path d="M8 0 C16 0 20 -6 15 -9 C11 -11 9 -6 13 -5" fill="none" stroke="url(#sg)" stroke-width="1"/><path d="M0 8 C0 16 6 20 9 15 C11 11 6 9 5 13" fill="none" stroke="url(#sg)" stroke-width="1"/><path d="M10 4 L26 4 M4 10 L4 26" stroke="url(#sg)" stroke-width=".7"/><circle cx="29" cy="4" r="1.3"/><circle cx="4" cy="29" r="1.3"/></g>`;
-const corners = (w, h, s) => corner(4 + 8 * s, 4 + 8 * s, 0, s) + corner(w - 4 - 8 * s, 4 + 8 * s, 90, s) + corner(w - 4 - 8 * s, h - 4 - 8 * s, 180, s) + corner(4 + 8 * s, h - 4 - 8 * s, 270, s);
+// `g`: the gold the scrolls and rules are drawn in (二、1's pages pass their own gradient, or a shadow colour for the emboss under it).
+const corner = (x, y, r, s, g = "url(#sg)") => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 0 L4 -4 L8 0 L4 4Z"/><path d="M8 0 C16 0 20 -6 15 -9 C11 -11 9 -6 13 -5" fill="none" stroke="${g}" stroke-width="1"/><path d="M0 8 C0 16 6 20 9 15 C11 11 6 9 5 13" fill="none" stroke="${g}" stroke-width="1"/><path d="M10 4 L26 4 M4 10 L4 26" stroke="${g}" stroke-width=".7"/><circle cx="29" cy="4" r="1.3"/><circle cx="4" cy="29" r="1.3"/></g>`;
+const corners = (w, h, s, g) => corner(4 + 8 * s, 4 + 8 * s, 0, s, g) + corner(w - 4 - 8 * s, 4 + 8 * s, 90, s, g) + corner(w - 4 - 8 * s, h - 4 - 8 * s, 180, s, g) + corner(4 + 8 * s, h - 4 - 8 * s, 270, s, g);
 
 // The cover of the bound book: tooled frame, the robin in a rayed medallion, title, author, the years it was read.
 function coverSvg(e) {
