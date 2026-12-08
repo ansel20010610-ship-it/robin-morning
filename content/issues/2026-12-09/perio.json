@@ -1,0 +1,166 @@
+{
+ "column": "perio",
+ "date": "2026-12-09",
+ "title": "植體周圍炎開刀有效，可是 5 年內三到四成會回來",
+ "dek": "非手術壓不下來的植體周圍炎，翻開來清乾淨就沒事了嗎？囊袋確實會淺，麻煩在後面五年。",
+ "brief": "植體周圍炎做完非手術還沒達標，EFP 指引建議開刀，翻瓣清創或切除性手術都可以。Karlsson 等的統合分析顯示囊袋平均降 2.2 毫米，但指引整理同一批資料，5 年內 32%–44% 的植體復發或惡化。多填骨粉做重建，12 個月的囊袋深度沒有比較好。",
+ "takeaway": "植體周圍炎非手術沒達標，翻瓣清創或切除性手術能讓囊袋平均再降 2.2 毫米、出血明顯變少；但 5 年內 32%–44% 復發或惡化，開完刀一定要排定期維護。",
+ "chairside": "您這支植牙周圍的發炎，清潔治療後還沒穩下來，下一步可以考慮手術，把牙齦翻開、清乾淨再縫回去。研究裡平均來說，植牙旁邊的縫會變淺、出血變少；但幾年內再發炎的人不少，所以手術後一定要固定回來清潔檢查。",
+ "topic_key": "perio:doi:10.1111/jcpe.13732",
+ "form": "flow",
+ "voice": "colleague",
+ "updated_at": "2026-12-09T00:58:00+08:00",
+ "spoiler": null,
+ "disclaimer": "醫學教學導讀，非個別診療建議。",
+ "hero": {
+  "type": "svg",
+  "title": "植體周圍炎手術的三種做法",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 470\">\n<rect class=\"paper\" x=\"0\" y=\"0\" width=\"720\" height=\"470\"/>\n<text class=\"ink\" x=\"20\" y=\"30\" font-size=\"17\" font-weight=\"bold\">植體周圍炎手術的三種做法</text>\n<text class=\"muted\" x=\"20\" y=\"52\" font-size=\"12\">植體縱切面示意，不按比例；三種都要翻瓣、清掉發炎組織、清潔植體表面</text>\n<text class=\"ink\" x=\"127\" y=\"88\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\">1　翻瓣清創</text>\n<rect class=\"soft\" stroke-width=\"1.5\" x=\"93\" y=\"108\" width=\"68\" height=\"46\" rx=\"10\"/>\n<text class=\"muted\" x=\"127\" y=\"136\" font-size=\"11\" text-anchor=\"middle\">牙冠</text>\n<rect class=\"muted\" fill-opacity=\"0.35\" stroke-width=\"1.5\" x=\"111\" y=\"154\" width=\"32\" height=\"210\" rx=\"6\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"105\" y1=\"170\" x2=\"149\" y2=\"175\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"105\" y1=\"184\" x2=\"149\" y2=\"189\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"105\" y1=\"198\" x2=\"149\" y2=\"203\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"105\" y1=\"212\" x2=\"149\" y2=\"217\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"105\" y1=\"226\" x2=\"149\" y2=\"231\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"105\" y1=\"240\" x2=\"149\" y2=\"245\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"105\" y1=\"254\" x2=\"149\" y2=\"259\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"105\" y1=\"268\" x2=\"149\" y2=\"273\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"105\" y1=\"282\" x2=\"149\" y2=\"287\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"105\" y1=\"296\" x2=\"149\" y2=\"301\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"105\" y1=\"310\" x2=\"149\" y2=\"315\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"105\" y1=\"324\" x2=\"149\" y2=\"329\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"105\" y1=\"338\" x2=\"149\" y2=\"343\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"105\" y1=\"352\" x2=\"149\" y2=\"357\"/>\n<path class=\"gold\" fill-opacity=\"0.35\" stroke-width=\"1.2\" d=\"M24 200 L71 200 L103 250 L105 250 L105 390 L24 390 Z\"/>\n<path class=\"gold\" fill-opacity=\"0.35\" stroke-width=\"1.2\" d=\"M230 200 L183 200 L151 250 L149 250 L149 390 L230 390 Z\"/>\n<path class=\"soft\" stroke-width=\"1.5\" d=\"M24 200 L71 200 Q97 196 105 158 Q77 164 24 176 Z\"/>\n<path class=\"soft\" stroke-width=\"1.5\" d=\"M230 200 L183 200 Q157 196 149 158 Q177 164 230 176 Z\"/>\n<text class=\"accent\" x=\"127\" y=\"414\" font-size=\"13\" text-anchor=\"middle\">瓣放回原來的位置縫合</text>\n<text class=\"ink\" x=\"362\" y=\"88\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\">2　切除性手術</text>\n<rect class=\"soft\" stroke-width=\"1.5\" x=\"328\" y=\"108\" width=\"68\" height=\"46\" rx=\"10\"/>\n<text class=\"muted\" x=\"362\" y=\"136\" font-size=\"11\" text-anchor=\"middle\">牙冠</text>\n<rect class=\"muted\" fill-opacity=\"0.35\" stroke-width=\"1.5\" x=\"346\" y=\"154\" width=\"32\" height=\"210\" rx=\"6\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"340\" y1=\"170\" x2=\"384\" y2=\"175\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"340\" y1=\"184\" x2=\"384\" y2=\"189\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"340\" y1=\"198\" x2=\"384\" y2=\"203\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"340\" y1=\"212\" x2=\"384\" y2=\"217\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"340\" y1=\"226\" x2=\"384\" y2=\"231\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"340\" y1=\"240\" x2=\"384\" y2=\"245\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"340\" y1=\"254\" x2=\"384\" y2=\"259\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"340\" y1=\"268\" x2=\"384\" y2=\"273\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"340\" y1=\"282\" x2=\"384\" y2=\"287\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"340\" y1=\"296\" x2=\"384\" y2=\"301\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"340\" y1=\"310\" x2=\"384\" y2=\"315\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"340\" y1=\"324\" x2=\"384\" y2=\"329\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"340\" y1=\"338\" x2=\"384\" y2=\"343\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"340\" y1=\"352\" x2=\"384\" y2=\"357\"/>\n<path class=\"gold\" fill-opacity=\"0.35\" stroke-width=\"1.2\" d=\"M259 236 L338 244 L340 250 L340 390 L259 390 Z\"/>\n<path class=\"gold\" fill-opacity=\"0.35\" stroke-width=\"1.2\" d=\"M465 236 L386 244 L384 250 L384 390 L465 390 Z\"/>\n<path class=\"soft\" stroke-width=\"1.5\" d=\"M259 236 L338 244 L340 226 Q322 218 259 214 Z\"/>\n<path class=\"soft\" stroke-width=\"1.5\" d=\"M465 236 L386 244 L384 226 Q402 218 465 214 Z\"/>\n<text class=\"accent\" x=\"362\" y=\"414\" font-size=\"13\" text-anchor=\"middle\">修整骨頭，瓣往根尖方向放</text>\n<text class=\"ink\" x=\"597\" y=\"88\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\">3　重建手術</text>\n<rect class=\"soft\" stroke-width=\"1.5\" x=\"563\" y=\"108\" width=\"68\" height=\"46\" rx=\"10\"/>\n<text class=\"muted\" x=\"597\" y=\"136\" font-size=\"11\" text-anchor=\"middle\">牙冠</text>\n<rect class=\"muted\" fill-opacity=\"0.35\" stroke-width=\"1.5\" x=\"581\" y=\"154\" width=\"32\" height=\"210\" rx=\"6\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"575\" y1=\"170\" x2=\"619\" y2=\"175\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"575\" y1=\"184\" x2=\"619\" y2=\"189\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"575\" y1=\"198\" x2=\"619\" y2=\"203\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"575\" y1=\"212\" x2=\"619\" y2=\"217\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"575\" y1=\"226\" x2=\"619\" y2=\"231\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"575\" y1=\"240\" x2=\"619\" y2=\"245\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"575\" y1=\"254\" x2=\"619\" y2=\"259\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"575\" y1=\"268\" x2=\"619\" y2=\"273\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"575\" y1=\"282\" x2=\"619\" y2=\"287\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"575\" y1=\"296\" x2=\"619\" y2=\"301\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"575\" y1=\"310\" x2=\"619\" y2=\"315\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"575\" y1=\"324\" x2=\"619\" y2=\"329\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"575\" y1=\"338\" x2=\"619\" y2=\"343\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"575\" y1=\"352\" x2=\"619\" y2=\"357\"/>\n<path class=\"gold\" fill-opacity=\"0.35\" stroke-width=\"1.2\" d=\"M494 200 L541 200 L573 250 L575 250 L575 390 L494 390 Z\"/>\n<path class=\"gold\" fill-opacity=\"0.35\" stroke-width=\"1.2\" d=\"M700 200 L653 200 L621 250 L619 250 L619 390 L700 390 Z\"/>\n<circle class=\"accent\" cx=\"570\" cy=\"205\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"564\" cy=\"205\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"558\" cy=\"205\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"552\" cy=\"205\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"570\" cy=\"212\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"564\" cy=\"212\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"558\" cy=\"212\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"552\" cy=\"212\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"570\" cy=\"219\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"564\" cy=\"219\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"558\" cy=\"219\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"570\" cy=\"226\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"564\" cy=\"226\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"570\" cy=\"233\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"570\" cy=\"240\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"624\" cy=\"205\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"630\" cy=\"205\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"636\" cy=\"205\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"642\" cy=\"205\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"624\" cy=\"212\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"630\" cy=\"212\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"636\" cy=\"212\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"642\" cy=\"212\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"624\" cy=\"219\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"630\" cy=\"219\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"636\" cy=\"219\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"624\" cy=\"226\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"630\" cy=\"226\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"624\" cy=\"233\" r=\"2.2\"/>\n<circle class=\"accent\" cx=\"624\" cy=\"240\" r=\"2.2\"/>\n<path class=\"soft\" stroke-width=\"1.5\" d=\"M494 200 L541 200 Q567 196 575 158 Q547 164 494 176 Z\"/>\n<path class=\"soft\" stroke-width=\"1.5\" d=\"M700 200 L653 200 Q627 196 619 158 Q647 164 700 176 Z\"/>\n<text class=\"accent\" x=\"597\" y=\"414\" font-size=\"13\" text-anchor=\"middle\">缺損填骨替代材料，再縫合</text>\n<rect class=\"gold\" fill-opacity=\"0.35\" x=\"20\" y=\"436\" width=\"14\" height=\"12\"/><text class=\"muted\" x=\"40\" y=\"447\" font-size=\"11\">齒槽骨</text>\n<rect class=\"soft\" stroke-width=\"1\" x=\"100\" y=\"436\" width=\"14\" height=\"12\"/><text class=\"muted\" x=\"120\" y=\"447\" font-size=\"11\">牙齦（黏膜）</text>\n<circle class=\"accent\" cx=\"214\" cy=\"442\" r=\"3\"/><text class=\"muted\" x=\"224\" y=\"447\" font-size=\"11\">骨替代材料</text>\n<text class=\"muted\" x=\"310\" y=\"447\" font-size=\"11\">第 1 圖植體旁 V 形的空白是骨缺損，第 3 圖把它填起來</text>\n</svg>",
+  "caption": "植體縱切面示意，不按比例。三種手術都要翻瓣、清掉發炎組織、清潔植體表面；差別在收尾：翻瓣清創把瓣放回原位縫合，切除性手術修整骨頭並把瓣往根尖方向放，重建手術在骨缺損裡填骨替代材料再縫合。依 EFP 2023 年植體周圍疾病 S3 指引 R8.6、R8.7 的介入說明與 Derks 等 2022 年試驗的術式描述繪製。",
+  "credit": "本報原創圖解"
+ },
+ "body": [
+  {
+   "type": "p",
+   "text": "植體周圍炎開了刀，囊袋平均淺 2.2 毫米，出血也少很多。可是追到 5 年，治療過的植體有 **32% 到 44%** 又復發或惡化，14% 到 21% 最後還是拔掉。2.2 毫米是今天這篇論文算的，後兩個數字出自歐洲牙周病學聯盟 EFP 2023 年的指引，用的是同一批研究。"
+  },
+  {
+   "type": "p",
+   "text": "這篇是瑞典哥德堡大學 **Karlsson、Derks 等四人的系統性回顧**，2022 年 11 月線上刊出，是 EFP 為 2023 年植體周圍疾病 S3 指引委託的回顧之一。"
+  },
+  {
+   "type": "p",
+   "text": "先把順序擺好。指引要你先做非手術，6 到 12 週後再評估：植體上探測深度 5 毫米以內、出血點不超過 1 個、沒有流膿，就進維護。沒做到，**建議開刀**，A 級。病人自己清不乾淨、也維持不住的，指引說先別開。"
+  },
+  {
+   "type": "quote",
+   "text": "植體周圍炎病人做完非手術治療，若沒有達到終點（探測深度 5 毫米以內、出血點不超過 1 個），我們建議做翻瓣清創或切除性手術，因為兩種方式都有效。",
+   "original": "In peri-implantitis patients in whom endpoints of non-surgical therapy (PD ≤5 mm and ≤ 1 point of BOP) have not been achieved, we recommend performing access flap or resective surgery as both modalities are effective.",
+   "cite": "Herrera 等 2023，EFP 植體周圍疾病 S3 指引 R8.6（證據品質中等，A 級）；本文自譯"
+  },
+  {
+   "type": "p",
+   "text": "文獻搜到 2022 年 3 月，只收前瞻研究，最後 13 組病人，指引算出共 649 人，追 1 到 5 年。只有兩篇追到 5 年，失訪都超過 20%。X 光骨頭只多 0.2 毫米，統計上跟零分不開，說不上有長回來。術前囊袋越深，降得越多。最大的弱點是**直接拿手術跟非手術比的證據不足**，指引因此只把證據品質評為中等。"
+  },
+  {
+   "type": "table",
+   "title": "植體周圍炎開刀之後，數字一次看",
+   "head": [
+    "項目",
+    "結果",
+    "出處"
+   ],
+   "rows": [
+    [
+     "囊袋深度減少（翻瓣清創＋切除性手術）",
+     "平均 2.2 毫米（95% CI 1.8–2.7）",
+     "Karlsson 等 2023，13 個前瞻病人群組，追蹤 1–5 年"
+    ],
+    [
+     "探診出血（BOP%）減少",
+     "出血點比例平均少 27.0 個百分點（95% CI 19.8–34.2）",
+     "同上"
+    ],
+    [
+     "X 光骨高度",
+     "平均多 0.2 毫米（95% CI −0.0 至 0.5）",
+     "同上"
+    ],
+    [
+     "術前平均囊袋每深 1 毫米",
+     "囊袋多降 0.7 毫米（95% CI 0.5–0.9）",
+     "同上"
+    ],
+    [
+     "5 年內復發或惡化",
+     "治療過的植體 32%–44%",
+     "EFP 2023 指引 R8.6 對同一批資料的整理"
+    ],
+    [
+     "5 年後植體拔除",
+     "14%–21%（短期內少）",
+     "同上"
+    ],
+    [
+     "重建手術比翻瓣清創，囊袋深度",
+     "12 個月差 0.39 毫米，p = 0.325，無顯著差異",
+     "Donos 等 2023，4 個試驗、262 人"
+    ],
+    [
+     "重建手術比翻瓣清創，X 光骨高度",
+     "12 個月多 0.75 毫米，p = 0.022",
+     "同上"
+    ]
+   ],
+   "caption": "前四列依 Karlsson 等 2023 年摘要；復發與拔除比例依 EFP 2023 年 S3 指引 R8.6 段落（只有兩個研究追蹤到 5 年）；後兩列依 Donos 等 2023 年摘要與指引 R8.7 段落。依原文數據整理，非原表轉載。"
+  },
+  {
+   "type": "p",
+   "text": "做法照 Derks 自己 2022 年那個 6 個中心、138 人的隨機試驗，切口和縫線參考 Roccuzzo 2024 年的病例。術前，先做完非手術，全口菌斑分數 20% 以下才排刀；試驗開刀前 3 天開始吃 Amoxicillin，750 毫克一天兩次，共 10 天，但指引不建議手術搭配全身抗生素；假牙能拆就拆。切口是牙冠頂一道直線，留住近心的牙間乳頭，翻全厚瓣，把骨缺損裡的發炎組織清乾淨。植體表面用鈦刮匙加旋轉鈦刷，邊做邊沖生理食鹽水；Roccuzzo 的病例另外上 24% EDTA，再上 1% 氯己定凝膠，但指引建議術中別用氯己定清植體表面。收尾分三條路：翻瓣清創把瓣放回原位；切除性手術修骨或做植體成形術，就是把露出來的螺紋磨平，瓣往根尖放，代價是可能留鈦屑、細植體可能斷、頰側退縮較多；重建就在缺損裡填 Bio-Oss Collagen 到骨嵴高度。都盡量讓創緣密合，4-0 Vicryl 縫。術後，2 週拆線前術區不刷，用 0.2% 氯己定漱口。"
+  },
+  {
+   "type": "p",
+   "text": "那多填骨粉值不值得？Donos 等收了 7 個隨機試驗，其中 4 個合併計算，12 個月囊袋深度只差 0.39 毫米，沒有顯著差異。Derks 的試驗兩組囊袋都降 3.7 毫米。指引的意思是兩種都行，重建最好用在 3 毫米以上的骨內缺損，證據等級低。"
+  },
+  {
+   "type": "p",
+   "text": "同一個試驗再分析，術前囊袋深度是最重要的預測因子，抽菸、術後 6 週菌斑多的人結果也較差。12 個月時完全不出血不流膿的植體只有 25.9%。指引明講，治療過的病人要排**植體周圍支持性照護**，就是定期回診維護，用來降低復發和掉植體的機會。"
+  },
+  {
+   "type": "paper",
+   "citation": "Karlsson K, Trullenque-Eriksson A, Tomasi C, Derks J. Efficacy of access flap and pocket elimination procedures in the management of peri-implantitis: A systematic review and meta-analysis. *J Clin Periodontol*. 2023;50(Suppl 26):244–284.",
+   "doi": "10.1111/jcpe.13732",
+   "pmid": "36217689",
+   "link": "https://doi.org/10.1111/jcpe.13732",
+   "evidence": "系統性回顧與統合分析：13 個前瞻病人群組、649 人，追蹤 1–5 年",
+   "design": "系統性回顧與統合分析：檢索 Central、MEDLINE、EMBASE 至 2022 年 3 月，收前瞻臨床研究；主要結果為探測深度與探診出血的減少；EFP 2023 年 S3 指引 R8.6 的依據",
+   "sample": "13 個前瞻病人群組（EFP 指引記為 649 人），追蹤 1–5 年，只有兩個追蹤到 5 年；沒有直接比較手術與非手術的研究",
+   "question": "植體周圍炎用翻瓣清創或切除囊袋的手術治療，囊袋、出血與骨高度能改善多少，之後會不會復發？",
+   "access": "依 PubMed 摘要，及 EFP 2023 年 S3 指引全文（列日大學典藏的出版社 PDF）引用本回顧的 R8.5、R8.6 段落整理；回顧全文未讀"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Efficacy of access flap and pocket elimination procedures in the management of peri-implantitis: A systematic review and meta-analysis",
+   "publisher": "Journal of Clinical Periodontology（Karlsson K、Trullenque-Eriksson A、Tomasi C、Derks J）",
+   "date": "2022-11-03",
+   "url": "https://doi.org/10.1111/jcpe.13732",
+   "note": "主角文獻。J Clin Periodontol 2023;50 Suppl 26:244–284（PubMed 36217689 efetch 與 Crossref 核對，線上 2022-11-03，CC BY-NC-ND）。讀 PubMed 摘要；Wiley 全文頁回 403，未讀全文。"
+  },
+  {
+   "title": "Prevention and treatment of peri-implant diseases—The EFP S3 level clinical practice guideline",
+   "publisher": "Journal of Clinical Periodontology（Herrera D、Berglundh T、Schwarz F 等）",
+   "date": "2023-06-04",
+   "url": "https://doi.org/10.1111/jcpe.13823",
+   "note": "J Clin Periodontol 2023;50 Suppl 26:4–76（PMID 37271498）。全文讀列日大學 ORBi 典藏的出版社 PDF（https://orbi.uliege.be/handle/2268/341347）：1.1.2（植體周圍沒有牙骨質與牙周韌帶）、1.1.3（盛行率 22%）、4.3.3（植體周圍炎診斷）、4.4、R7.1、R7.3（非手術終點與 6–12 週再評估）、R8.1–R8.8（第 8 章手術治療）。"
+  },
+  {
+   "title": "The efficacy of bone reconstructive therapies in the management of peri-implantitis. A systematic review and meta-analysis",
+   "publisher": "Journal of Clinical Periodontology（Donos N、Calciolari E、Ghuman M、Baccini M、Sousa V、Nibali L）",
+   "date": "2023-02-13",
+   "url": "https://doi.org/10.1111/jcpe.13775",
+   "note": "J Clin Periodontol 2023;50 Suppl 26:285–316（PMID 36635029）。依摘要與 EFP 2023 指引 R8.7–R8.9 段落轉述。"
+  },
+  {
+   "title": "Reconstructive surgical therapy of peri-implantitis: A multicenter randomized controlled clinical trial",
+   "publisher": "Clinical Oral Implants Research（Derks J、Ortiz-Vigón A、Guerrero A 等）",
+   "date": "2022-07-26",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9544523/",
+   "note": "Clin Oral Implants Res 2022;33(9):921–944（PMID 35804491，CC BY-NC）。讀全文（Europe PMC 全文 XML）：摘要、2.4 術式（全厚瓣、鈦刮匙與旋轉鈦刷加生理食鹽水、Bio-Oss Collagen 填到骨嵴、初期閉合、0.2% 氯己定、2 週拆線）、結果。"
+  },
+  {
+   "title": "Factors influencing outcomes of surgical therapy of peri-implantitis: A secondary analysis of 1-year results from a randomized clinical study",
+   "publisher": "Journal of Clinical Periodontology（Ichioka Y、Trullenque-Eriksson A、Ortiz-Vigón A 等）",
+   "date": "2023-07-17",
+   "url": "https://doi.org/10.1111/jcpe.13848",
+   "note": "J Clin Periodontol 2023;50(10):1282–1304（PMID 37461197）。依摘要；另讀 EFP《JCP Digest》第 118 期摘要（bsperio.org.uk 所存 PDF）的囊袋閉合 70.6%。"
+  },
+  {
+   "title": "Surgical treatment of peri-implantitis",
+   "publisher": "British Dental Journal（Roccuzzo M、Mirra D、Roccuzzo A）",
+   "date": "2024-05-24",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11126382/",
+   "note": "Br Dent J 2024;236(10):803–808（PMID 38789758，CC BY 4.0），敘述性回顧，只取術式描述。讀全文（Europe PMC 全文 XML）：翻瓣清創步驟、植體成形術、重建手術的病人與部位條件、圖 2 與圖 5 病例（牙冠頂水平切口保留近心乳頭、24% EDTA 與 1% 氯己定凝膠各 2 分鐘、4-0 Vicryl 縫線）。"
+  }
+ ]
+}
