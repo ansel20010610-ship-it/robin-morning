@@ -1,0 +1,61 @@
+{
+ "viewBox": [
+  1200,
+  900
+ ],
+ "pivots": {},
+ "eye": [
+  137.6,
+  266.5
+ ],
+ "eyes": [
+  {
+   "c": [
+    137.6,
+    266.5
+   ],
+   "r": 13.4
+  }
+ ],
+ "bbox": [
+  40,
+  160,
+  1330,
+  740
+ ],
+ "follow": {
+  "eyes": "body",
+  "lids": "body"
+ },
+ "order": [
+  "body",
+  "eyes",
+  "lids",
+  "rain"
+ ],
+ "stack": [
+  "body",
+  "eyes",
+  "rain"
+ ],
+ "shiny": {},
+ "paper": "#efe2c4",
+ "ink": "#291f17",
+ "derived": {
+  "silhouette": "同一原稿",
+  "sketch": "同一原稿",
+  "engraving": "同一原稿",
+  "plate": "不另出檔：stack 那幾層（body＋eyes＋rain）照順序疊起來",
+  "shiny": "沒有異色",
+  "layers": "同一原稿；每層自帶1套顏色（不帶 #＝原色）"
+ },
+ "bytes": {
+  "body.svg": 427057,
+  "eyes.svg": 10816,
+  "lids.svg": 3231,
+  "rain.svg": 95382,
+  "silhouette.svg": 13283,
+  "sketch.svg": 87365,
+  "engraving.svg": 317744
+ }
+}
