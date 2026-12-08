@@ -2,10 +2,10 @@
   "column": "football",
   "date": "2026-12-09",
   "title": "Raphinha 78 分鐘破門，巴薩 2 比 1 贏曼城",
-  "dek": "歐冠第 6 輪，諾坎普。Fermín 第 34 分鐘先進，Haaland 第 73 分鐘追平，Raphinha 第 78 分鐘射進致勝球，巴薩 15 分排榜首，曼城掉出前 8。",
+  "dek": "歐冠第 6 輪，諾坎普。Fermín 第 34 分鐘先進，Haaland 第 73 分鐘追平，Raphinha 第 78 分鐘射進致勝球，巴薩 15 分暫居榜首，曼城掉出前 8。",
   "brief": "巴薩今天凌晨在諾坎普 2 比 1 贏曼城，Fermín López 第 34 分鐘、Raphinha 第 78 分鐘進球，曼城的 Haaland 第 73 分鐘曾經追平。賽後巴薩 15 分，ESPN 榜單排歐冠聯賽階段第 1，曼城 10 分掉到第 10、出了前 8 直接晉級區。賽後記者會的報導寫稿時還沒出來，下一場是 12 月 13 日凌晨 1 點 30 分客場 Málaga。",
   "topic_key": "football:2026-12-09",
-  "updated_at": "2026-12-09T06:04:28+08:00",
+  "updated_at": "2026-12-09T06:12:38+08:00",
   "form": "scene",
   "voice": "fan",
   "spoiler": null,
@@ -23,7 +23,7 @@
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Erling_Haaland_2023.jpg/1280px-Erling_Haaland_2023.jpg",
     "width": 1280,
     "height": 1600,
-    "alt": "身穿黑底紅直條紋 9 號曼城球衣的金髮球員在草地上轉身奔跑，背景是看台上的觀眾與場邊廣告板。",
+    "alt": "身穿黑底紅斜條紋 9 號曼城球衣的金髮球員在草地上轉身奔跑，背景是看台上的觀眾與場邊廣告板。",
     "caption": "哈蘭德（Erling Haaland），Jacek Stanislawek 攝於 2023 年 2 月 22 日歐冠十六強首回合曼城客場對 RB Leipzig。資料照片，非當日比賽畫面。",
     "credit": "Jacek Stanislawek／Wikimedia Commons",
     "license": "CC BY-SA 4.0",
@@ -42,7 +42,7 @@
     },
     {
       "type": "p",
-      "text": "為什麼這場重要：歐冠現在不分小組，36 隊各踢 8 場，**前 8 名直接進十六強**，第 9 到 24 名 2 月要多打一輪附加賽。賽後巴薩 6 場 5 勝 1 敗，15 分，ESPN 的榜單排第 1。曼城是英超球隊，今年夏天由 Enzo Maresca 接手 Guardiola 的位子；他們賽前 10 分排第 8，現在 10 分掉到第 10，出了直接晉級區。"
+      "text": "為什麼這場重要：歐冠現在不分小組，36 隊各踢 8 場，**前 8 名直接進十六強**，第 9 到 24 名 2 月要多打一輪附加賽。賽後巴薩 6 場 5 勝 1 敗，15 分，ESPN 的積分榜排第 1。曼城是英超球隊，由 Enzo Maresca 接手 Guardiola 的位子；他們賽前 10 分排第 8，現在 10 分掉到第 10，出了直接晉級區。"
     },
     {
       "type": "h",
@@ -62,7 +62,7 @@
     },
     {
       "type": "p",
-      "text": "還有一個爭議，只有 Goal 有寫，ESPN 的紀錄裡沒有。第 43 分鐘，Anderson 和 Gerard Martín 搶 50-50 的球，巴薩球員認為 Anderson 用手臂打到 Martín 的臉，Turpin 沒給第二張黃牌，Goal 寫全場噓聲。西班牙 SER 電台的裁判專家 Iturralde González 說，這比較像莽撞，不是粗暴，不是第二張黃牌。第 50 分鐘，Maresca 把 Anderson 換下，Goal 另一篇說他在板凳上一腳把水瓶砸在座位上。"
+      "text": "還有一個爭議，只有 Goal 有寫，ESPN 的紀錄裡沒有。第 43 分鐘，Anderson 和 Gerard Martín 搶 50-50 的球，巴薩球員認為 Anderson 用手臂打到 Martín 的臉，Turpin 沒給第二張黃牌，Goal 寫全場鼓譟，高喊要第二張黃牌。西班牙 SER 電台的裁判專家 Iturralde González 說，這比較像莽撞，不是粗暴，不是第二張黃牌。第 50 分鐘，Maresca 把 Anderson 換下，Goal 另一篇說他在板凳上把水瓶砸向座椅。"
     },
     {
       "type": "p",
@@ -70,7 +70,7 @@
     },
     {
       "type": "p",
-      "text": "第 73 分鐘，定位球之後，Haaland 近距離頭球進左下角，1 比 1。ESPN 賽前算過，他再進 1 球，就是曼城第一位在歐冠進到 40 球的人；照那個算法，這球就是第 40 球。他賽前本季 19 場 17 球。"
+      "text": "第 73 分鐘，定位球之後，Haaland 近距離頭球進左下角，1 比 1。ESPN 賽前算過他在歐冠正賽累積的進球，再進 1 球，就是曼城第一個到 40 球的人，這球一進，就是他的第 40 球。他賽前在英超加歐冠 18 場進 17 球。"
     },
     {
       "type": "p",
@@ -78,7 +78,7 @@
     },
     {
       "type": "p",
-      "text": "最後 10 分鐘巴薩換了三次人：第 84 分鐘 Gabriel Jesus 換下 Adeyemi、Balde 換下 Fermín，第 89 分鐘 Gavi 換下 Olmo。Jesus 在曼城踢過 6 個賽季。補時 90+2 分鐘，曼城後衛 Khusanov 近距離頭球打中右門柱，是 Semenyo 角球後的傳中。補時約 4 分鐘後終場。"
+      "text": "最後 10 分鐘巴薩換了三次人：第 84 分鐘 Gabriel Jesus 換下 Adeyemi、Balde 換下 Fermín，第 89 分鐘 Gavi 換下 Olmo。Jesus 在曼城踢過 6 個賽季。補時 90+2 分鐘，曼城後衛 Khusanov 近距離頭球，是 Semenyo 角球後的傳中，ESPN 紀錄寫被 Joan García 撲出，UEFA 的摘要提到球門柱。補時約 4 分鐘後終場。"
     },
     {
       "type": "timeline",
@@ -141,15 +141,15 @@
         },
         {
           "when": "90+2'",
-          "label": "曼城 Khusanov 頭球打中右門柱",
-          "note": "Semenyo 角球後傳中"
+          "label": "曼城 Khusanov 近距離頭球",
+          "note": "Semenyo 角球後傳中。ESPN 寫被 García 撲出，UEFA 摘要提到球門柱"
         }
       ],
       "caption": "ESPN 歐冠比賽紀錄（event 401915285）、官網比賽頁核對比分與進球者；12 月 9 日 05:50 左右讀取。"
     },
     {
       "type": "p",
-      "text": "數字是巴薩比較好看：控球 57.4% 比 42.6%，射門 16 比 8，射正 6 比 5，角球 5 比 4，傳球 556 次（準確 491 次）比 403 次（準確 340 次）。犯規曼城 18 次、巴薩 14 次。射正只差一次，曼城射正 5 次，進 1 球。"
+      "text": "數字是巴薩比較好看：控球約 57.5% 比 42.5%，射門 16 比 8，射正 6 比 6，角球 5 比 4，傳球 556 次（準確 491 次）比 402 次（準確 339 次）。犯規曼城 18 次、巴薩 14 次。曼城 8 次射門有 6 次射正，進 1 球，García 撲了 5 次。"
     },
     {
       "type": "p",
@@ -256,7 +256,7 @@
           "12 月 9 日 04:00 作客 1–2 巴薩"
         ]
       ],
-      "caption": "ESPN 歐冠積分榜 API，12 月 9 日台灣時間 05:59 左右查閱；這張表是第 6 輪踢到一半的快照，皇馬、Como、Liverpool、貝蒂斯、Arsenal 還有 5 場，其餘 6 場；12 月 10 日的比賽會再動榜。AEK Athens 對 Galatasaray 查閱時尚未終場，不影響前十。同分比進失球差。前 8 名直接進十六強，9 到 24 名打 2 月附加賽。"
+      "caption": "ESPN 歐冠積分榜 API，12 月 9 日台灣時間 05:59 左右查閱；這張表是第 6 輪踢到一半的快照，皇馬、Como、Liverpool、貝蒂斯、Arsenal 還有 5 場，其餘 6 場；12 月 10 日的比賽會再動榜。AEK Athens 對 Galatasaray 查閱時尚未終場（後來終場 3–3），不影響前十。同分比進失球差。前 8 名直接進十六強，9 到 24 名打 2 月附加賽。"
     },
     {
       "type": "p",
@@ -284,7 +284,7 @@
     },
     {
       "type": "p",
-      "text": "傷兵名單照舊。Pedri 右側內收肌輕傷，官網名單那篇列他缺陣；12 月 6 日官網醫療報告寫「輕微右側腹股溝傷」，只提 12 月 19 日對 Real Sociedad 那場還沒排除他能不能上。Yamal 大腿後側傷，ESPN 寫缺到 1 月。De Jong 小腿傷。Xavi Espart 腳踝傷、Roony Bardghji 十字韌帶傷、Hamza Abdelkarim 大腿傷。Christensen 比較複雜：官網列缺陣，ESPN 寫存疑，Goal 說還在隊外練。"
+      "text": "傷兵名單照舊。Pedri 右側內收肌輕傷，官網名單那篇列他缺陣；12 月 6 日官網醫療報告寫「輕微右側腹股溝傷」，只提 12 月 19 日對 Real Sociedad 那場還沒排除他能不能上。Yamal 肌肉傷，ESPN 寫他今年剩下的比賽都缺陣。De Jong 小腿傷。Xavi Espart 腳踝傷、Roony Bardghji 十字韌帶傷、Hamza Abdelkarim 大腿傷。Christensen 比較複雜：官網列缺陣，ESPN 寫存疑，Goal 說還在隊外練。"
     },
     {
       "type": "table",
@@ -321,7 +321,7 @@
           "—"
         ]
       ],
-      "caption": "賽前公布的名單：巴薩官網「Squad to face Manchester City」（12 月 8 日），官網陣容頁分位置；Orien、Campos 不在陣容頁，位置不明。缺陣：官網賽前預覽、ESPN 賽前指南、Goal 三處說法合併，Bernal 已確認可出賽；Pedri 缺陣見官網名單文字。名單不等於先發，先發十一人開球前約一小時才公布。"
+      "caption": "賽前公布的名單：巴薩官網「Squad to face Manchester City」（12 月 8 日），官網陣容頁分位置；Orien、Campos 不在陣容頁，位置不明；Guillem Víctor 也不在官網陣容頁，上表把他放後衛，是依官網名單文章的排序。缺陣：官網賽前預覽、ESPN 賽前指南、Goal 三處說法合併，Bernal 已確認可出賽；Pedri 缺陣見官網名單文字。名單不等於先發，先發十一人開球前約一小時才公布。"
     },
     {
       "type": "h",
@@ -329,7 +329,7 @@
     },
     {
       "type": "p",
-      "text": "巴薩女足今天凌晨 1 點在 Estadi Johan Cruyff 打 Liga F 第 13 輪，4 比 1 贏 Espanyol。Clàudia Pina 第 9 分鐘接 Graham 與 Aitana 的一二傳後推射先進；Renee Van Asten 第 31 分鐘在遠門柱接 Graham 的角球，2 比 0。Espanyol 的 Ona Baradad 第 78 分鐘反擊進一球。Pina 第 89 分鐘十二碼（Rosalía 在禁區被犯規）、補時最後再進一球（Pajor 助攻），帽子戲法。官網文字寫那球是 90+6 分鐘，官網比賽摘要與 ESPN 寫 90+7 分鐘。這 4 球讓巴薩女足累積到 2,000 個聯賽進球，仍居榜首。"
+      "text": "巴薩女足今天凌晨 1 點在 Estadi Johan Cruyff 打 Liga F，4 比 1 贏 Espanyol。Clàudia Pina 第 9 分鐘接 Graham 與 Aitana 的一二傳後推射先進；Renee Van Asten 第 31 分鐘在遠門柱接 Graham 的角球，2 比 0。Espanyol 的 Ona Baradad 第 78 分鐘反擊進一球。Pina 第 89 分鐘十二碼（Rosalía 在禁區被犯規）、補時最後再進一球（Pajor 助攻），帽子戲法。官網文字寫那球是 90+6 分鐘，官網比賽摘要與 ESPN 寫 90+7 分鐘。這 4 球讓巴薩女足累積到 2,000 個聯賽進球，仍居榜首。"
     },
     {
       "type": "h",
@@ -363,7 +363,7 @@
         },
         {
           "headline": "Man United 1 比 1 RB Leipzig，Pochettino 的歐冠首勝還要等",
-          "summary": "Mason Mount 第 33 分鐘先進，Leipzig 的 Ridle Baku 第 63 分鐘追平。曼聯球員這天下午 4 點多就自己開車到老特拉福，比開球早了三個多小時，因為 12 月 6 日球迷抗議，把球隊困在訓練基地，害對 Coventry 的英超延後 95 分鐘開球。Pochettino 說：「這樣好多了。」",
+          "summary": "Mason Mount 第 33 分鐘先進，Leipzig 的 Ridle Baku 第 63 分鐘追平。曼聯球員 12 月 8 日當地下午 4 點多就自己開車到老特拉福，比開球早了三個多小時，因為 12 月 6 日球迷抗議，把球隊困在訓練基地，害對 Coventry 的英超延後 95 分鐘開球。Pochettino 說：「這樣好多了。」",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/match/_/gameId/401915371",
           "when": "12 月 9 日 04:00 開球，已終場",
@@ -373,8 +373,8 @@
           ]
         },
         {
-          "headline": "曼城執行長 Soriano 在諾坎普說：「當然不擔心」",
-          "summary": "英超獨立委員會 958 頁的判決全文 12 月 6 日公開，曼城所有指控都被判有罪，委員會說執行長 Soriano 與主席 Khaldoon Al Mubarak「誤導」聆訊，董事 Simon Pearce「故意說謊」。曼城已上訴，新的委員會本月審理，最晚 12 月 24 日結束，結果在結束後 30 天內出來，可能罰款、扣分，甚至逐出英超。Soriano 曾任巴薩副主席，這次回到諾坎普，接受加泰隆尼亞媒體 Sport 訪問，被問擔不擔心制裁，他答：「Of course not.」",
+          "headline": "曼城執行長 Soriano 賽前被問制裁：「當然不擔心」",
+          "summary": "英超獨立委員會 958 頁的判決全文 12 月 6 日公開，曼城所有指控都被判有罪，委員會說執行長 Soriano 與主席 Khaldoon Al Mubarak「誤導」聆訊，董事 Simon Pearce「故意說謊」。曼城已上訴，新的委員會本月審理，最晚 12 月 24 日結束，結果在結束後 30 天內出來，可能罰款、扣分，甚至逐出英超。Soriano 曾任巴薩副主席，週二賽前接受加泰隆尼亞媒體 Sport 訪問，被問擔不擔心制裁，他答：「Of course not.」",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/story/_/id/50724243/man-city-ceo-ferran-soriano-premier-league-report-financial",
           "when": "12 月 9 日 04:24",
