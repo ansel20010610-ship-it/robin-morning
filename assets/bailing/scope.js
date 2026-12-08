@@ -17,7 +17,7 @@
 // 遭遇的介面（遭遇員）：import("./meet.js") 的 openMeet(uid, { onClose })；結束時 onClose({ uid, result, fx })。
 // 回傳值若是函式（或有 close()），這頁拆掉時會呼叫它收掉遭遇畫面。
 import * as G from "./game.js";
-import { defsSvg, closeSvg, WOOD } from "./try.js";
+import { defsSvg, closeSvg, WOOD, SCOPE as TRY_SCOPE } from "./try.js";
 import { decodeUrls } from "./art.js";
 
 const HABS = ["eaves", "edge", "terrace"];
@@ -28,11 +28,11 @@ const RAINY = new Set(["rain", "storm"]);
 // 版面（舞台座標：寬 402、從頁頂安全區往下算；社長的 iPhone 是 402×874、上 62／下 34）。
 // 可點的東西都在舞台 y 640 以上（＝畫面 CSS y 702，下面留給播放列與 home 條）；右下角 x ≥ 330、y ≥ 556 留空（三、15）。
 const W0 = 402, NEED_H = 748; // 窄一點、矮一點的手機整塊等比縮（同 try.js）
-const SCOPE = { x: 11, y: 42, d: 380 }, LENS = 340, RING = (SCOPE.d - LENS) / 2; // 銅框 380、鏡片 340
+const SCOPE = { x: TRY_SCOPE.x, y: TRY_SCOPE.y, d: TRY_SCOPE.d }, LENS = TRY_SCOPE.lens, RING = (SCOPE.d - LENS) / 2; // 銅框 380、鏡片 340；位置跟遭遇（try.js 的 SCOPE）同一處，進遭遇時鏡子不跳
 const GAP = 56, STEP = LENS + GAP; // 兩處棲地之間的窗間柱
-const SLIP = { x: 36, y: 430, w: 330, h: 90 }; // 蹤跡紙條（掛在目鏡與方位盤之間，蓋在鏡柱前面）
+const SLIP = { x: 36, y: 436, w: 330, h: 84 }; // 蹤跡紙條（掛在目鏡與方位盤之間，蓋在鏡柱前面）
 const DIAL = { x: 81, y: 522, w: 240, h: 118, cx: 120, cy: 108, R: 104, r: 70, a: 38 }; // 方位盤：扇形半徑 104，三枚銅章在半徑 70、-38°／0°／38°
-const POST = { x: 190, y: 410, w: 22, h: 150 }; // 目鏡底下的鏡柱（接到方位盤）
+const POST = { x: 190, y: SCOPE.y + SCOPE.d - 12, w: 22, h: 560 - (SCOPE.y + SCOPE.d - 12) }; // 目鏡底下的鏡柱（接到方位盤）
 // 沒有 habitats[棲地].stage 的蹤跡位置：舊 stage 方框（放生靈 1200×900 那張圖）裡的幾個點（比例），先到先選、之後不動
 const SPOTS = [[0.5, 0.7], [0.24, 0.8], [0.76, 0.78], [0.38, 0.9], [0.62, 0.88]];
 const MARK = 48; // 蹤跡記號的熱區（CSS px）
@@ -269,7 +269,7 @@ export function mountScope() {
     <div class="bl-sc-flow" aria-hidden="true">${flowSvg}</div>
   </div>
   <div class="bl-sc-postw" style="left:${POST.x}px;top:${POST.y}px;width:${POST.w}px;height:${POST.h}px">${postSvg}</div>
-  <button type="button" class="bl-sc-slip" style="left:${SLIP.x}px;top:${SLIP.y}px;width:${SLIP.w}px;height:${SLIP.h}px" tabindex="-1"><span class="bl-sc-slip-in"></span></button>
+  <button type="button" class="bl-sc-slip" style="left:${SLIP.x}px;top:${SLIP.y}px;width:${SLIP.w}px;height:${SLIP.h}px" tabindex="-1" aria-hidden="true"><span class="bl-sc-slip-in"></span></button>
   <div class="bl-sc-dial" style="left:${DIAL.x}px;top:${DIAL.y}px;width:${DIAL.w}px;height:${DIAL.h}px">
     ${dialSvg()}
     <div class="bl-sc-needle" style="left:${cx - 7}px;top:${cy - 50}px">${needleSvg}</div>
@@ -330,7 +330,14 @@ export function mountScope() {
       pane.querySelector(".bl-sc-marks").style.cssText = scene.style.cssText;
       const bg = sceneUrl(hm.bg) || ART("scene/bg.svg");
       scene.querySelector(".bl-sc-bg").dataset.src = bg; srcs.push(bg);
-      // 夜空（只在它列的棲地；月亮位置留給這裡畫）
+      // 苔蘚（窗簷；跟試玩頁同一張，繞 manifest 的 pivot 慢慢晃）
+      if ((hm.moss || (!SM.habitats && h === "eaves")) && SM.moss) {
+        const u = sceneUrl(typeof hm.moss === "string" || hm.moss?.file ? hm.moss : "moss.svg"), pv = Array.isArray(SM.moss.pivot) ? SM.moss.pivot : [962, 932];
+        scene.insertAdjacentHTML("beforeend", `<div class="bl-sc-moss" style="transform-origin:${f1(pv[0] * sc)}px ${f1(pv[1] * sc)}px"><img alt="" data-src="${esc(u)}"></div>`);
+        srcs.push(u);
+      }
+      scene.insertAdjacentHTML("beforeend", `<div class="bl-sc-tint"></div>`);
+      // 夜空：疊在色調「上面」（manifest order：bg、stage、tint、skyNight、fog、rain、drip；星月不被乘暗）；只在它列的棲地，月亮位置留給這裡畫
       const sky = SM.skyNight;
       if (sky && fileOf(sky) && inHab(sky, h)) {
         const u = sceneUrl(sky), r = rect(sky) || { x: 0, y: 0, w: v[0], h: v[1] };
@@ -341,13 +348,6 @@ export function mountScope() {
         if (m) mo.style.cssText = `left:${f1((m.cx - m.r * 2.2) * sc)}px;top:${f1((m.cy - m.r * 2.2) * sc)}px;width:${f1(m.r * 4.4 * sc)}px;height:${f1(m.r * 4.4 * sc)}px`;
         else mo.remove();
       }
-      // 苔蘚（窗簷；跟試玩頁同一張，繞 manifest 的 pivot 慢慢晃）
-      if ((hm.moss || (!SM.habitats && h === "eaves")) && SM.moss) {
-        const u = sceneUrl(typeof hm.moss === "string" || hm.moss?.file ? hm.moss : "moss.svg"), pv = Array.isArray(SM.moss.pivot) ? SM.moss.pivot : [962, 932];
-        scene.insertAdjacentHTML("beforeend", `<div class="bl-sc-moss" style="transform-origin:${f1(pv[0] * sc)}px ${f1(pv[1] * sc)}px"><img alt="" data-src="${esc(u)}"></div>`);
-        srcs.push(u);
-      }
-      scene.insertAdjacentHTML("beforeend", `<div class="bl-sc-tint"></div>`);
       // 簷滴（窗簷；下雨才出來）
       if (hm.drip || (!SM.habitats && h === "eaves")) {
         const u = sceneUrl(typeof hm.drip === "string" || hm.drip?.file ? hm.drip : "drip.svg");
@@ -513,7 +513,7 @@ export function mountScope() {
     open = uid;
     for (const [u, m] of marks) m.el.classList.toggle("is-open", u === uid);
     slipText(s);
-    slip.tabIndex = 0;
+    slip.tabIndex = 0; slip.removeAttribute("aria-hidden");
     slip.setAttribute("aria-label", s.trace && s.trace.text ? s.trace.text : "蹤跡");
     if (was && was !== uid && !RM) play(slipIn, [{ opacity: 0 }, { opacity: 1 }], { duration: 320 });
     slip.classList.add("is-on");
@@ -523,7 +523,7 @@ export function mountScope() {
     open = null;
     for (const m of marks.values()) m.el.classList.remove("is-open");
     slip.classList.remove("is-on");
-    slip.tabIndex = -1;
+    slip.tabIndex = -1; slip.setAttribute("aria-hidden", "true");
   }
 
   // ——— 現身：交給遭遇（meet.js）———
@@ -532,23 +532,30 @@ export function mountScope() {
     meeting = uid;
     const m = marks.get(uid);
     closeSlip();
-    const flare = m ? play(m.el.querySelector(".bl-sc-mark-in"), [{ opacity: 1, transform: "scale(1.16)" }, { opacity: 0, transform: "scale(1.9)" }], { duration: 300, easing: "ease-in" }) : null;
+    const fin = m && m.el.querySelector(".bl-sc-mark-in");
+    if (fin) fin.style.transition = "none"; // 化開的最後一格寫回 style 時，不要再觸發 CSS 的 transform 過場
+    const flare = fin ? play(fin, [{ opacity: 1, transform: "scale(1.16)" }, { opacity: 0, transform: "scale(1.9)" }], { duration: 300, easing: "ease-in" }) : null;
     const mod = meetMod || (await meetP);
     await flare;
     if (dead) return;
-    const back = () => { // 記號回原樣（牠沒走、玩家走開時還在）
-      if (!m) return;
-      const inner = m.el.querySelector(".bl-sc-mark-in");
-      inner.style.opacity = ""; inner.style.transform = "";
+    const back = () => { // 記號回原樣（牠沒走、玩家走開時還在）：從小淡回來，再把 style 清乾淨（is-open 的放大照 CSS）
+      if (!fin) return;
+      fin.style.opacity = "0"; fin.style.transform = "scale(.7)";
+      void fin.offsetWidth;
+      fin.style.transition = "";
+      play(fin, [{ opacity: 0, transform: "scale(.7)" }, { opacity: 1, transform: "scale(1)" }], { duration: 420, easing: "cubic-bezier(.2,.7,.3,1)" })
+        .then(() => { if (dead) return; fin.style.transition = "none"; fin.style.opacity = ""; fin.style.transform = ""; void fin.offsetWidth; fin.style.transition = ""; });
     };
     if (!mod || typeof mod.openMeet !== "function") { meeting = null; back(); return; } // 遭遇還沒接上：什麼都不做
     root.classList.add("is-away");
     let done = false;
-    const onClose = () => {
+    const onClose = (res) => {
       if (done || dead) return;
       done = true; meeting = null; meetOff = null;
       root.classList.remove("is-away");
-      back();
+      // 收到或逃走：那處直接空了（記號已經化開，不再亮回來一下）；走開：記號回原樣，牠還在
+      if (res && (res.result === "caught" || res.result === "fled") && m && marks.get(uid) === m) { marks.delete(uid); m.el.remove(); stirs.delete(uid); sparks(); }
+      else back();
       refresh();
     };
     try {
@@ -685,7 +692,7 @@ export function mountScope() {
     document.head.append(link);
   }
   const cssReady = () => new Promise((res) => { const l = document.querySelector("link[data-bl-scope]"); if (l.sheet) res(); else { l.addEventListener("load", res, { once: true }); l.addEventListener("error", res, { once: true }); later(res, 2500); } });
-  const json = (p) => fetch(ART(p)).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  const json = (p) => Promise.race([fetch(ART(p)).then((r) => (r.ok ? r.json() : {})).catch(() => ({})), wait(3000).then(() => ({}))]); // 最多等 3 秒：抓不到就當沒有這些鍵
   const capped = (p, ms) => Promise.race([p, wait(ms)]);
   setPos(0); markDial();
   (async () => {
