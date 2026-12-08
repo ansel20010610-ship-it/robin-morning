@@ -291,7 +291,7 @@ html:has(.${B}-sv), html:has(.${B}-sv) body, html:has(.${B}-nb), html:has(.${B}-
 .${B}-rd-flow { position: absolute; left: calc(var(--u) * 27); top: calc(var(--u) * 40); width: calc(var(--u) * 332); height: calc(var(--u) * 266); overflow: hidden; column-count: 2; column-gap: calc(var(--u) * 36); column-fill: auto; color: #2b2218;
   font: 400 max(12px, calc(var(--u) * 12.5))/1.72 var(--serif); text-align: justify; }
 .${B}-rd-flow p { margin: 0; text-indent: 2em; }
-.${B}-rd-ch { display: block; margin: 0 0 calc(var(--u) * 10); text-align: center; text-indent: 0; }
+.${B}-rd-flow .${B}-rd-ch { display: block; margin: 0 0 calc(var(--u) * 10); text-align: center; text-indent: 0; }
 .${B}-rd-ch span { display: block; font: 600 max(12px, calc(var(--u) * 12))/1.4 var(--serif); letter-spacing: .2em; padding-left: .2em; white-space: nowrap; color: #8a6c33; }
 .${B}-rd-ch b { display: block; margin-top: calc(var(--u) * 3); font: 700 max(13px, calc(var(--u) * 15))/1.35 var(--serif); letter-spacing: .08em; color: #2b2218; }
 .${B}-rd-gut { position: absolute; left: calc(var(--u) * 178); top: calc(var(--u) * 6); width: calc(var(--u) * 30); height: calc(var(--u) * 334); pointer-events: none;
