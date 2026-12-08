@@ -774,16 +774,22 @@ if (R.seams) {
 }
 // 肢的次序（三、8 核心，編輯部自訂 12-08；六足、蛛形用）：原稿 limbs[] 那一條寫 "before":"<單元名>" 或 "after":"<單元名>"
 //   ＝這條腿（連趾）搬到那個單元前／後畫。例：遠側後腿寫 before:"tail"＝畫在腹（尾那個單元）後面，不壓在腹上。沒寫＝照舊（遠側在身前、近側在身後）。
-{
-  const moving = units.filter((U) => U.limb && (U.limb.LM.before || U.limb.LM.after));
-  for (const U of moving) {
-    const LM = U.limb.LM, grp = units.filter((V) => V === U || (V.kind === 'toe' && V.name.startsWith(LM.name + 'Toe')));
-    for (const V of grp) units.splice(units.indexOf(V), 1);
-    const ref = LM.before || LM.after, j = units.findIndex((V) => V.name === ref);
-    if (j < 0) throw new Error(`limbs 的 ${LM.name}：${LM.before ? 'before' : 'after'}「${ref}」找不到（核心單元是 tail／body／head 與各肢名）`);
-    units.splice(LM.before ? j : j + 1, 0, ...grp);
+//   三、8 補件（12-08）：腿（連趾）跟著搬進那個單元的層（有 seams 時腹在 tail 層、腿在 body 層，只搬單元次序蓋不過層的疊放次序；
+//   搬進 tail 層＝遠側腿真的在腹後面，代價是跟著 tail 層的樞軸動）；那個名字是部位模組的單元（larva、elytra…）時，等模組單元插好再搬。
+const LIMB_LATER = [];
+function moveLimb(U, final) {
+  const LM = U.limb.LM, grp = units.filter((V) => V === U || (V.kind === 'toe' && V.name.startsWith(LM.name + 'Toe')));
+  const ref = LM.before || LM.after;
+  if (!units.some((V) => V.name === ref)) {
+    if (!final) { LIMB_LATER.push(U); return; }
+    throw new Error(`limbs 的 ${LM.name}：${LM.before ? 'before' : 'after'}「${ref}」找不到（核心單元是 tail／body／head 與各肢名，部位模組的單元寫它的 name）`);
   }
+  for (const V of grp) units.splice(units.indexOf(V), 1);
+  const j = units.findIndex((V) => V.name === ref);
+  for (const V of grp) V.layer = units[j].layer;
+  units.splice(LM.before ? j : j + 1, 0, ...grp);
 }
+for (const U of units.filter((U) => U.limb && (U.limb.LM.before || U.limb.LM.after))) moveLimb(U, false);
 function pushLimb(l) {
   for (const t of l.toes) units.push({ name: t.name, layer: 'body', kind: 'toe', t, u0: 0, u1: t.L, outline: [{ pts: () => contourSide(t, 0, t.L, 'A').concat(contourSide(t, t.L, 0, 'B')), rampIn: 5, rampOut: 5 }] });
   const t = l.leg, u0 = max(0, t.uExit - 5);
@@ -1553,6 +1559,7 @@ for (const U of PART_UNITS) {
   else { const j = last((V) => V.layer === U.layer); at = j < 0 ? units.length : j + 1; }
   units.splice(at, 0, U);
 }
+for (const U of LIMB_LATER) moveLimb(U, true); // limbs 的 before／after 指部位模組單元的（三、8 補件）
 
 // 預先算好每個單元的幾何（各頁共用）
 // 赤紋那一層（stripe 底色＋罩）：原稿有 stripes，或調色盤有 stripe 鍵才畫（三、7 共用部位：沒有赤紋的生靈不用再寫兩個用不到的鍵）
