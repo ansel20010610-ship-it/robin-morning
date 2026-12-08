@@ -1243,7 +1243,7 @@ const giltDefs = (id) => !R.gilt ? '' : `<linearGradient id="${id}" gradientUnit
 function flatPiece(o) {
   if (!o || !Array.isArray(o.pts) || o.pts.length < 2) throw new Error('ctx.flat 要有 pts（至少兩個 3D 點：根→尖）');
   if (!Array.isArray(o.w) || !o.w.length) throw new Error('ctx.flat 要有 w：[[s, 左寬, 右寬?]…]');
-  const { pts, w, normal, barbs, rachis, step, marks, dots, ...rest } = o;
+  const { pts, w, normal, barbs, rachis, step, marks, dots, veins, res, ...rest } = o;
   const { C, L: Lr, du } = resample(catmull(pts, 16), step || 1.5);
   const ws = w.length === 1 ? [[0, ...w[0].slice(1)], [1, ...w[0].slice(1)]] : w;
   const fl = monotone(ws.map((r) => r[0]), ws.map((r) => r[1])), fr = monotone(ws.map((r) => r[0]), ws.map((r) => r[2] ?? r[1]));
@@ -1254,10 +1254,10 @@ function flatPiece(o) {
     side.push(norm(sd)); lw.push(max(0, fl(i / (n - 1)))); rw.push(max(0, fr(i / (n - 1))));
   }
   // 外形只取 6～20 站（羽片的邊很順，多了只是檔案大）；羽枝仍照細的羽軸取點
-  const ms = max(6, min(20, round(Lr / 4))), idx = [...Array(ms + 1).keys()].map((k) => round(k * (n - 1) / ms));
+  const ms = res || max(6, min(20, round(Lr / 4))), idx = [...Array(ms + 1).keys()].map((k) => round(k * (n - 1) / ms));
   const outline = idx.map((i) => add(C[i], mul(side[i], lw[i]))).concat(idx.map((i) => sub(C[i], mul(side[i], rw[i]))).reverse());
   const fo = { C, du, side, lw, rw, N, outline, barbs: barbs || {}, rachis: rachis ?? 1.4 };
-  if (marks || dots) { fo.marks = marks || []; fo.dots = dots ? [].concat(dots) : []; } // 扁片上的花紋（三、8，見 flatMarks）；沒寫就沒有這兩欄
+  if (marks || dots || veins) { fo.marks = marks || []; fo.dots = dots ? [].concat(dots) : []; if (veins) fo.veins = [].concat(veins); } // 扁片上的花紋（三、8，見 flatMarks）；沒寫就沒有這兩欄
   return { ...rest, kind: rest.kind || 'flat', flat: fo };
 }
 // 相機定了之後：外形、明暗、羽枝、羽軸
@@ -1293,20 +1293,84 @@ function flatPrep(U) {
 //   round＝在那個 s×v 範圍裡畫橢圓（眼紋一圈一圈疊：大的先寫）；soft＝邊緣柔化（畫面 px，0＝銳利，>0 用模糊，給大片淡彩）；
 //   over＝畫在明暗上面、不相乘（淺色紋在深色翅上才看得到：銀斑、白點）；預設跟底色一樣相乘（深色紋）。
 //   dots＝撒點（畫面 px 半徑）：n 個點照 seed 撒在 s×v 範圍，畫在最上面、不相乘。只在彩稿（分層檔）；銅版、速寫照舊只有羽枝。
+//   三、8 共用部位（社長挑 R6 丙，跟 r8r6 的 deco 合成這一套）：round 的 mark 可寫 grad:[[offset, 鍵, 不透明?]…]＝放射漸層（眼紋、翅根暗暈）、
+//   rings:[比例…]＋ringW＝墨線圈（銅版也有）、knock:true＝羽枝不畫過這塊；dots 可寫 ink:true（墨點，銅版也有：鱗粉）、bias（越近根越密）；
+//   veins:{ n, root:[s,v], to:[s0,s1], bend, fork, forkEvery, W, reach }＝從 root 放射到外緣的彎脈、隔幾條分叉（墨線，銅版也有）。res＝外形站數。
 function flatMarks(U) {
   const F = U.flat, n = F.C.length;
   const at = (s, v) => { const i = clamp(round(s * (n - 1)), 0, n - 1); return add(F.C[i], mul(F.side[i], v >= 0 ? v * F.lw[i] : v * F.rw[i])); };
+  const knock = [];
   U.fmarks = F.marks.map((M) => {
     const [s0, s1] = M.s || [0, 1], [v0, v1] = M.v || [-1, 1], pts = [];
+    if (M.c) { // c:[s, o]＋r：世界單位的圓／橢圓（o＝往左緣 lw 那側的距離，負＝右緣；r＝半徑或 [沿羽軸, 橫]）。跟片寬無關，眼紋、翅根暗暈用
+      const i = clamp(round(M.c[0] * (n - 1)), 0, n - 1), T = norm(sub(F.C[min(n - 1, i + 1)], F.C[max(0, i - 1)])), [ra, rb] = Array.isArray(M.r) ? M.r : [M.r ?? 10, M.r ?? 10];
+      const C0 = add(F.C[i], mul(F.side[i], M.c[1])), ax = mul(T, ra), ay = mul(F.side[i], rb), c = P2(C0), a = P2(add(C0, ax)), b = P2(add(C0, ay));
+      for (let j = 0; j < 40; j++) { const t = TAU * j / 40; pts.push(P2(add(C0, add(mul(ax, cos(t)), mul(ay, sin(t)))))); }
+      const o = { M, d: polyD(pts), A: [a[0] - c[0], a[1] - c[1], b[0] - c[0], b[1] - c[1], c[0], c[1]] };
+      for (const f of M.rings || []) { const p = [], w = []; for (let k = 0; k <= 48; k++) { const t = TAU * k / 48; p.push([o.A[4] + f * (o.A[0] * cos(t) + o.A[2] * sin(t)), o.A[5] + f * (o.A[1] * cos(t) + o.A[3] * sin(t))]); w.push(M.ringW ?? 0.8); } (U.ink.deco ||= []).push({ p, w }); }
+      if (M.knock && inDefault(M)) knock.push(M.knockR ? pts.map((q) => [o.A[4] + (q[0] - o.A[4]) * M.knockR, o.A[5] + (q[1] - o.A[5]) * M.knockR]) : pts);
+      return o;
+    }
     if (M.round) for (let j = 0; j < 40; j++) { const a = TAU * j / 40; pts.push(P2(at(mix(s0, s1, 0.5 + 0.5 * cos(a)), mix(v0, v1, 0.5 + 0.5 * sin(a))))); }
     else { const K2 = 16; for (let j = 0; j <= K2; j++) pts.push(P2(at(mix(s0, s1, j / K2), v1))); for (let j = K2; j >= 0; j--) pts.push(P2(at(mix(s0, s1, j / K2), v0))); }
-    return { M, d: polyD(pts) };
+    const o = { M, d: polyD(pts) };
+    if (M.round && (M.grad || M.rings)) { // 橢圓的畫面仿射框（放射漸層、墨線圈用）：中心＋沿 s、沿 v 的半軸
+      const sc = (s0 + s1) / 2, vc = (v0 + v1) / 2, c = P2(at(sc, vc)), a = P2(at(s1, vc)), b = P2(at(sc, v1));
+      o.A = [a[0] - c[0], a[1] - c[1], b[0] - c[0], b[1] - c[1], c[0], c[1]];
+      for (const f of M.rings || []) { // 墨線圈（彩稿、銅版都有）
+        const p = [], w = []; for (let k = 0; k <= 48; k++) { const t = TAU * k / 48; p.push([o.A[4] + f * (o.A[0] * cos(t) + o.A[2] * sin(t)), o.A[5] + f * (o.A[1] * cos(t) + o.A[3] * sin(t))]); w.push(M.ringW ?? 0.8); }
+        (U.ink.deco ||= []).push({ p, w });
+      }
+    }
+    if (M.knock && inDefault(M)) knock.push(pts);
+    return o;
   });
+  if (knock.length) { // knock：羽枝（排線）不畫過這塊（眼紋要乾淨）；照 1.5 px 取樣切開
+    const out = [];
+    for (const b of U.ink.lines) {
+      const dx = b.b[0] - b.a[0], dy = b.b[1] - b.a[1], nn = max(2, ceil(hypot(dx, dy) / 1.5)); let st = null;
+      for (let k = 0; k <= nn; k++) {
+        const p = [b.a[0] + dx * k / nn, b.a[1] + dy * k / nn], hit = knock.some((P) => inPoly(p, P));
+        if (!hit && st == null) st = k;
+        if ((hit || k === nn) && st != null) { const e = hit ? k - 1 : k; if (e - st >= 1) out.push({ a: [b.a[0] + dx * st / nn, b.a[1] + dy * st / nn], b: [b.a[0] + dx * e / nn, b.a[1] + dy * e / nn], w: b.w }); st = null; }
+      }
+    }
+    U.ink.lines = out;
+  }
   U.fdots = F.dots.map((D0) => {
     const r = rng(D0.seed ?? 1), [s0, s1] = D0.s || [0, 1], [v0, v1] = D0.v || [-1, 1], [r0, r1] = D0.r || [0.6, 1.6], dots = [];
-    for (let k = 0; k < (D0.n ?? 20); k++) { const p = P2(at(mix(s0, s1, r()), mix(v0, v1, r()))); dots.push({ p, r: mix(r0, r1, r() * r()) }); }
+    for (let k = 0, tries = 0; k < (D0.n ?? 20) && tries < (D0.n ?? 20) * 40; tries++) {
+      const s = mix(s0, s1, r()), v = mix(v0, v1, r()), rr = r();
+      if (D0.bias != null && r() > D0.bias + (1 - D0.bias) * (1 - (s - s0) / ((s1 - s0) || 1))) continue; // bias：越近根越密（0＝只在根、1＝平均）
+      const p = P2(at(s, v));
+      if (knock.some((P) => inPoly(p, P))) continue;
+      dots.push({ p, r: mix(r0, r1, rr * rr) }); k++;
+    }
+    if (D0.ink) { U.ink.dots.push(...dots); return null; } // ink：墨點（彩稿、銅版都有；鱗粉）
     return { D: D0, dots };
-  });
+  }).filter(Boolean);
+  for (const Vn of F.veins || []) { // 翅脈／葉脈：從 root 放射到邊緣、會彎、末端可分叉；墨線（彩稿、銅版都有）
+    const nV = Vn.n ?? 8, [rs, rv] = Vn.root || [0.04, 0], [e0, e1] = Vn.to || [0.35, 1], bend = Vn.bend ?? 0.18, fork = Vn.fork ?? 0.75, W0 = Vn.W ?? 0.8;
+    const edge = (q) => { // 外緣上的終點：q 0～1 由前緣（v=+1）沿翅尖繞到後緣（v=−1）
+      const sE = q < 0.5 ? mix(e0, e1, q * 2) : mix(e1, e0, (q - 0.5) * 2), vE = q < 0.5 ? 1 - 0.15 * smooth(0.3, 0.5, q) * 2 : -1 + 0.15 * smooth(0.5, 0.7, q) * 2;
+      return [sE, clamp(vE, -0.97, 0.97) * (Vn.reach ?? 0.97)];
+    };
+    const curve = (a, b, k, wv) => { // s×v 上的二次曲線（往翅尖拱），投到畫面
+      const p = [], w = [], mid = [(a[0] + b[0]) / 2 + bend * (1 - abs(b[1])) * 0.5, (a[1] + b[1]) / 2 * (1 - bend)];
+      for (let j = 0; j <= 14; j++) { const t = j / 14, q = [(1 - t) ** 2 * a[0] + 2 * t * (1 - t) * mid[0] + t * t * b[0], (1 - t) ** 2 * a[1] + 2 * t * (1 - t) * mid[1] + t * t * b[1]]; p.push(P2(at(clamp(q[0]), clamp(q[1], -1, 1)))); w.push(wv * (1 - 0.55 * t)); }
+      let run = { p: [], w: [] }; // 碰到 knock（眼紋）就斷開
+      p.forEach((x, j) => { if (knock.some((P) => inPoly(x, P))) { if (run.p.length > 1) (U.ink.deco ||= []).push(run); run = { p: [], w: [] }; } else { run.p.push(x); run.w.push(w[j]); } });
+      if (run.p.length > 1) (U.ink.deco ||= []).push(run);
+      return p;
+    };
+    for (let i = 0; i < nV; i++) {
+      const q = nV > 1 ? (i + 0.5) / nV : 0.5, [sE, vE] = edge(q), a = [rs, rv];
+      if (fork > 0 && fork < 1 && (Vn.forkEvery ?? 2) > 0 && i % (Vn.forkEvery ?? 2) === 1) { // 叉：主幹走到 fork 處，分成兩支
+        const f = [mix(a[0], sE, fork), mix(a[1], vE, fork)], dq = 0.5 / nV, [s2, v2] = edge(clamp(q + dq * 0.8));
+        curve(a, f, i, W0); curve(f, [sE, vE], i, W0 * 0.6); curve(f, [s2, v2], i, W0 * 0.5);
+      } else curve(a, [sE, vE], i, W0);
+    }
+  }
 }
 function flatShadow(U, w0, polys) {
   const g = U.flat.outline.map((p) => { const q = sub(p, mul(LGT, p[2] / LGT[2])); q[2] = 0; return q; });
@@ -1323,7 +1387,8 @@ function flatInkSVG(U, op) {
   }
   let s = g.map((d, i) => d ? `<path d="${d}"${inkA('stroke')} stroke-opacity="${op}" stroke-width="${fmt(cls[i] * Q)}" stroke-linecap="round" fill="none"/>` : '').join('');
   const r = strokesQ(U.ink.strokes, 7); if (r) s += `<path d="${r}"${inkA('fill')} fill-opacity="${op}"/>`; // 羽軸是直的漸細線：7px 取一點就夠
-  return s ? QG(s) : '';
+  if (U.ink.deco) { const d = strokesQ(U.ink.deco, 2.4); if (d) s += `<path d="${d}"${inkA('fill')} fill-opacity="${op}"/>`; } // 墨線圈、翅脈（flatMarks）
+  return (s ? QG(s) : '') + (U.ink.dots.length ? dotsQ(U.ink.dots, inkA('stroke'), [0.6, 0.9, 1.3, 1.8], op * 0.85) : ''); // 墨點（dots 寫 ink:true 才有）
 }
 // 彩稿：外形定義一次，用 <use> 疊 紙底→底色（相乘）→一層陰影→（濕的才有）一層亮→墨線→外框
 function flatColorSVG(U, id) {
@@ -1337,6 +1402,10 @@ function flatColorSVG(U, id) {
       if (!!M.over !== over) continue;
       const c = M.onlyIn ? only(onlyKey(M.onlyIn)) : ''; if (c == null) continue;
       if (M.soft > 0) { const bb = bboxOf([U.poly]), mg = 3 * M.soft; defs += `<filter id="${id}k${k}" x="${fmt(bb[0] - mg)}" y="${fmt(bb[1] - mg)}" width="${fmt(bb[2] - bb[0] + 2 * mg)}" height="${fmt(bb[3] - bb[1] + 2 * mg)}" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="${M.soft}"/></filter>`; }
+      if (M.grad && U.fmarks[k].A) { // 放射漸層的橢圓（眼紋、暗暈）：向量，不用濾鏡
+        defs += `<radialGradient id="${id}r${k}">${M.grad.map(([o, key, a]) => `<stop offset="${o}"${paint({ 'stop-color': key })}${a == null ? '' : ` stop-opacity="${a}"`}/>`).join('')}</radialGradient>`;
+        g += `<ellipse rx="1" ry="1" transform="matrix(${U.fmarks[k].A.map(fmt).join(' ')})" fill="url(#${id}r${k})"${M.alpha ? paint({ opacity: M.alpha }) : ''}${c}/>`; continue;
+      }
       g += `<path d="${d}"${paint({ fill: M.fill, 'fill-opacity': M.alpha || U.alpha || U.K.alpha })}${M.soft > 0 ? ` filter="url(#${id}k${k})"` : ''}${c}/>`;
     }
     if (!g) return '';
