@@ -1,0 +1,361 @@
+{
+  "column": "civilization",
+  "date": "2026-12-09",
+  "title": "聽見滑鐵盧的砲聲，他照命令往瓦夫爾走",
+  "dek": "拿破崙的一位元帥在二十公里外聽見滑鐵盧開砲，部下勸他趕過去，他說命令不准。聽見砲聲不去，到底算不算他的錯？",
+  "brief": "1815 年 6 月 18 日上午，拿破崙派去追普魯士軍的格魯希元帥，在比利時一個小村子吃早餐時聽見滑鐵盧的砲聲。部下熱拉爾勸他立刻往砲聲走，他說命令要他追普軍，照原路往瓦夫爾去。那天拿破崙輸了，兩人為這頓早餐吵了十幾年。",
+  "form": "timeline",
+  "voice": "lecturer",
+  "topic_key": "civilization:belgium-grouchy-waterloo-1815",
+  "updated_at": "2026-12-09T02:02:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "kind": "portrait",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Emmanuel_de_Grouchy_2.jpg/1280px-Emmanuel_de_Grouchy_2.jpg",
+    "width": 1259,
+    "height": 1940,
+    "alt": "一幅直長的全身油畫像。一名頭髮稀疏、鬢角灰白的男子站在戶外岩石上，左手叉腰，右手搭在一塊鋪著黑布的石頭上，石上放著帽子和一把軍刀。他穿深藍色軍服，肩上是金色肩章，袖口有金色刺繡，胸前斜披一條寬紅色綬帶，掛著幾枚勳章；褲子是紅褐色，側邊有金色飾條。他身後左側站著一匹白馬，右下角堆著幾本書和捲起的紙，背景是陰沉的天空。",
+    "caption": "格魯希的全身像，法國畫家 Jean-Sébastien Rouillard 1835 年畫的油畫。凡爾賽宮藏有 Rouillard 這一年畫的格魯希像（館藏號 MV 1175，215×130 公分），畫題稱他「1831 年法國元帥」：滑鐵盧後他被放逐美國，1831 年才拿回元帥頭銜。畫這張像時，他已經跟部下熱拉爾為滑鐵盧那天早上吵了十幾年。",
+    "credit": "Jean-Sébastien Rouillard；凡爾賽宮館藏資料據 Commons 同作品另一檔（Joconde 資料庫 000PE004850）；本影像上傳來源 napoleononline.ca",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Emmanuel_de_Grouchy_2.jpg",
+    "made": "1835"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "1815 年 6 月 18 日上午十一點左右，比利時有個小村子叫瓦爾安，一位法國元帥在村裡的公證人家吃早餐。他手下一位將軍後來寫信說，自己進門時，看見元帥在吃**草莓**。大約半個鐘頭後，花園裡的人聽見遠處傳來砲聲。雨停之後，砲聲響到地面都在震。那是**滑鐵盧戰役**開打了，戰場在直線大約二十公里外。"
+    },
+    {
+      "type": "p",
+      "text": "這位元帥叫**格魯希**，48 歲，春天才被拿破崙封為元帥。拿破崙那年 3 月從流放的島上回到法國，重新掌權，6 月在比利時要同時對付兩支軍隊：威靈頓帶的英國和盟軍，還有布呂歇爾帶的普魯士軍。16 日他打退普魯士軍，隔天把軍隊分成兩半：自己去打威靈頓，派格魯希帶三萬三千多人去追普魯士軍。"
+    },
+    {
+      "type": "p",
+      "text": "花園裡聽見砲聲時，他手下的將軍**熱拉爾**主張立刻往砲聲走。格魯希不肯，說命令要他追普魯士軍。他照原路往北，去普魯士軍退往的**瓦夫爾**。可是普魯士軍只留下不到他一半的兵力守瓦夫爾，其他部隊下午從側面攻進拿破崙的陣地。那天晚上，拿破崙輸了。聽見砲聲卻不去，到底算不算格魯希的錯？"
+    },
+    {
+      "type": "timeline",
+      "title": "格魯希的兩天，和之後的三十年",
+      "caption": "鐘點依 Ropes（1892）、Kelly（1905）與熱拉爾 1829 年出版的部下報告整理；蘇爾特下午 1 點那封信送到的時間，各家記載從 5 點到 7 點都有。",
+      "items": [
+        {
+          "when": "1815.6.16",
+          "label": "拿破崙在利尼打敗普魯士軍",
+          "note": "普軍連夜往北撤"
+        },
+        {
+          "when": "1815.6.17",
+          "label": "中午前後，拿破崙派格魯希帶三萬三千多人追普軍",
+          "note": "格魯希當面說：追過去會跟大軍分開"
+        },
+        {
+          "when": "1815.6.17",
+          "label": "晚上 10 點，從讓布盧寫信：普軍可能有一路去瓦夫爾",
+          "note": "「也許有一部分要去和威靈頓會合」"
+        },
+        {
+          "when": "1815.6.18",
+          "label": "早上 10 點，參謀長蘇爾特寫信要他往瓦夫爾、靠近主力",
+          "note": "這封信下午 4 點才送到"
+        },
+        {
+          "when": "1815.6.18",
+          "label": "約 11 點，在瓦爾安的公證人家吃早餐",
+          "note": "熱拉爾說：「我看見他在吃草莓」"
+        },
+        {
+          "when": "1815.6.18",
+          "label": "約 11 點半，花園裡聽見滑鐵盧的砲聲",
+          "note": "熱拉爾主張往砲聲走，格魯希不肯"
+        },
+        {
+          "when": "1815.6.18",
+          "label": "下午 1 點，蘇爾特第二封信：好像看見比洛的普軍在聖朗貝爾",
+          "note": "「一刻也別耽擱，靠過來」"
+        },
+        {
+          "when": "1815.6.18",
+          "label": "約 4 點，旺達姆攻瓦夫爾；4 點半，比洛的普軍攻法軍右翼",
+          "note": "守瓦夫爾的普軍不到格魯希一半"
+        },
+        {
+          "when": "1815.6.18",
+          "label": "約 7 點半到 8 點，滑鐵盧的法軍崩潰",
+          "note": "格魯希還在代勒河邊打"
+        },
+        {
+          "when": "1815.6.19",
+          "label": "上午 10 點：「我只能照我收到的命令行事」",
+          "note": "這時他還不知道已經戰敗"
+        },
+        {
+          "when": "1815.6.19",
+          "label": "10 點半得知戰敗，往那慕爾撤",
+          "note": "月底把部隊帶回巴黎"
+        },
+        {
+          "when": "1818",
+          "label": "在費城出書：只收過口頭命令，中午才聽見砲聲",
+          "note": "「這些就是我收到的全部命令」"
+        },
+        {
+          "when": "1819.8.20",
+          "label": "熱拉爾寫信：十一點左右，他在吃草莓",
+          "note": "1829 年收進他出版的文件集"
+        },
+        {
+          "when": "1829",
+          "label": "格魯希改口：建議是 11 點半在瓦爾安提的",
+          "note": "仍說服從命令是對的"
+        },
+        {
+          "when": "1842",
+          "label": "一道 6 月 17 日的書面命令第一次公開",
+          "note": "要他看穿普軍是不是去和英軍會合"
+        },
+        {
+          "when": "1847.5.29",
+          "label": "格魯希過世，80 歲",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "6 月 17 日：他當面說，追過去會落單"
+    },
+    {
+      "type": "p",
+      "text": "17 日中午前後，拿破崙口頭交代格魯希去追。格魯希後來在書裡說，他當場頂了回去：普魯士軍已經領先十七、八個鐘頭，追過去，他會跟大軍分開。拿破崙不愛聽，把命令再說了一遍。同一天還有一道拿破崙口授的書面命令，要他看穿敵人想做什麼：是跟英軍分開，還是要再會合。"
+    },
+    {
+      "type": "p",
+      "text": "兩個人都以為普魯士軍往東退，回自己的補給基地。其實他們往北退到瓦夫爾，那裡離威靈頓不遠。那天下大雨，路很爛，格魯希的部隊一整天走不到十一公里。晚上他寫信給拿破崙，說普魯士軍有一路應該去了瓦夫爾，「也許有一部分要去和威靈頓會合」。"
+    },
+    {
+      "type": "p",
+      "text": "18 日半夜，騎兵回報普魯士軍往瓦夫爾去了，格魯希自己八點半才動身。一位英國軍官後來寫書研究這一仗，特別提了一句：那個季節，三點半天就亮了。"
+    },
+    {
+      "type": "h",
+      "text": "上午十一點半：花園裡的砲聲"
+    },
+    {
+      "type": "p",
+      "text": "十點多，格魯希到了瓦爾安，在公證人家下馬，寫信給拿破崙，說今晚預計在瓦夫爾集結。熱拉爾大約十一點找來。十一點半，砲聲響起。熱拉爾的參謀記下，元帥自己也猜這是「第二場瓦格拉姆」。瓦格拉姆是 1809 年拿破崙打奧地利的一仗，大砲用得特別多，死傷很重。"
+    },
+    {
+      "type": "p",
+      "text": "熱拉爾當場提議往砲聲走，好盡快跟皇帝連上。元帥要是不想全軍去，他願意只帶自己的部隊和一些騎兵去。"
+    },
+    {
+      "type": "svg",
+      "title": "砲聲在西邊，他往瓦夫爾走",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 560\" role=\"img\" aria-label=\"位置示意圖。左邊是滑鐵盧戰場聖讓山與普朗斯努瓦村，右邊是瓦夫爾、瓦爾安與讓布盧，中間一條代勒河由南往北流到瓦夫爾。實線箭頭是格魯希 6 月 18 日實際走的路：從讓布盧往北到瓦爾安，再經 Nil-Saint-Vincent 往西北到瓦夫爾。虛線是熱拉爾主張的方向：從瓦爾安往西北到穆斯蒂過代勒河，再往西到普朗斯努瓦，直線約 20 公里。點線是普魯士軍從瓦夫爾經聖朗貝爾往戰場。\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path class=\"ink\" d=\"M0,0 L10,5 L0,10 z\"/></marker><marker id=\"aa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path class=\"accent\" d=\"M0,0 L10,5 L0,10 z\"/></marker><marker id=\"am\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerUnits=\"userSpaceOnUse\" markerWidth=\"11\" markerHeight=\"11\" orient=\"auto\"><path class=\"muted\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text x=\"16\" y=\"26\" font-size=\"15\" font-weight=\"bold\">1815 年 6 月 18 日：砲聲在西邊，格魯希朝瓦夫爾走</text><text class=\"muted\" x=\"16\" y=\"46\" font-size=\"11\">位置示意，不按比例；依 OpenStreetMap 座標約略換算，路線依 Ropes（1892）、Kelly（1905）的敘述</text><line class=\"muted\" x1=\"606\" y1=\"96\" x2=\"606\" y2=\"68\" stroke-width=\"1.5\" marker-end=\"url(#am)\"/><text class=\"muted\" x=\"606\" y=\"112\" font-size=\"11\" text-anchor=\"middle\">北</text><polyline class=\"soft line\" points=\"300,330 306,290 309,258 311,215 315,180 338,152 371,122 392,72\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text class=\"muted\" x=\"314\" y=\"318\" font-size=\"11\" text-anchor=\"start\">代勒河（Dyle）</text><polyline class=\"muted line\" points=\"363,125 180,199 97,243\" stroke-width=\"2\" stroke-dasharray=\"2 5\" stroke-linecap=\"round\" marker-end=\"url(#am)\"/><circle class=\"muted\" cx=\"180\" cy=\"199\" r=\"3\"/><text class=\"muted\" x=\"180\" y=\"189\" font-size=\"11\" text-anchor=\"middle\">聖朗貝爾</text><text class=\"muted\" x=\"250\" y=\"118\" font-size=\"11\" text-anchor=\"middle\">普軍從瓦夫爾往戰場</text><polyline class=\"accent line\" points=\"492,351 309,255 99,251\" stroke-width=\"2.2\" stroke-dasharray=\"8 6\" marker-end=\"url(#aa)\"/><text class=\"accent\" x=\"200\" y=\"322\" font-size=\"11\" text-anchor=\"middle\">熱拉爾主張：過河往砲聲走</text><text class=\"accent\" x=\"200\" y=\"338\" font-size=\"11\" text-anchor=\"middle\">瓦爾安到普朗斯努瓦直線約 20 公里</text><polyline class=\"ink line\" points=\"496,482 498,363 466,300 379,129\" stroke-width=\"2.4\" stroke-linejoin=\"round\" marker-end=\"url(#ah)\"/><text x=\"452\" y=\"206\" font-size=\"11\" text-anchor=\"start\">格魯希實際走的路</text><text class=\"muted\" x=\"452\" y=\"221\" font-size=\"11\" text-anchor=\"start\">瓦爾安到瓦夫爾直線約 13 公里</text><circle class=\"gold\" cx=\"66\" cy=\"185\" r=\"8\"/><text x=\"66\" y=\"155\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"start\">滑鐵盧戰場</text><text class=\"muted\" x=\"66\" y=\"170\" font-size=\"10.5\" text-anchor=\"start\">聖讓山（Mont-Saint-Jean）</text><circle class=\"gold\" cx=\"87\" cy=\"249\" r=\"5\"/><text x=\"81\" y=\"277\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"start\">普朗斯努瓦</text><text class=\"muted\" x=\"81\" y=\"292\" font-size=\"10.5\" text-anchor=\"start\">普軍約 16:30 起從這側攻</text><circle class=\"accent\" cx=\"371\" cy=\"121\" r=\"6\"/><text x=\"383\" y=\"113\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"start\">瓦夫爾（Wavre）</text><text class=\"muted\" x=\"383\" y=\"128\" font-size=\"10.5\" text-anchor=\"start\">蒂爾曼的普軍守城</text><circle class=\"ink\" cx=\"309\" cy=\"255\" r=\"4\"/><text x=\"317\" y=\"273\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"start\">穆斯蒂的橋</text><circle class=\"ink\" cx=\"315\" cy=\"177\" r=\"4\"/><text x=\"305\" y=\"167\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"end\">利馬勒的橋</text><circle class=\"ink\" cx=\"466\" cy=\"300\" r=\"3.5\"/><text x=\"476\" y=\"304\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"start\">Nil-Saint-Vincent</text><circle class=\"accent\" cx=\"498\" cy=\"355\" r=\"7\"/><text x=\"484\" y=\"381\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"end\">瓦爾安（Walhain）</text><text class=\"muted\" x=\"484\" y=\"396\" font-size=\"10.5\" text-anchor=\"end\">約 11:30 在這裡聽見砲聲</text><circle class=\"ink\" cx=\"496\" cy=\"490\" r=\"4\"/><text x=\"508\" y=\"494\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"start\">讓布盧（Gembloux）</text><text class=\"muted\" x=\"508\" y=\"509\" font-size=\"10.5\" text-anchor=\"start\">17 日晚紮營</text></svg>",
+      "caption": "原創示意，不按比例。地點依 OpenStreetMap 座標約略換算；瓦爾安到普朗斯努瓦、到瓦夫爾的直線距離是用同一組座標自算。實線是格魯希 6 月 18 日實際走的路，依 Kelly（1905）；虛線是熱拉爾主張的方向，經代勒河上的橋過河，依 Ropes（1892）對可行路線的分析，只示意方向，不是當天走過的路；點線是普軍比洛等部往戰場的路。",
+      "credit": "原創圖解"
+    },
+    {
+      "type": "p",
+      "text": "格魯希拒絕了，理由還是命令：追上普魯士軍之後，絕不能讓對方離開視線。他的兒子後來替他說話：父親不覺得建議不好，是不喜歡熱拉爾說話的態度，太傲慢。格魯希把全軍排成一列，沿著大路往瓦夫爾走。"
+    },
+    {
+      "type": "h",
+      "text": "下午：兩封遲到的信"
+    },
+    {
+      "type": "p",
+      "text": "拿破崙的參謀長那天寫了兩封信給他。上午十點那封要他往瓦夫爾走，好靠近主力。這封下午四點左右才送到，格魯希讀了，更相信自己走對了。下午一點那封急得多：他們好像看到一支普魯士軍在戰場側面，「一刻也別耽擱，靠過來」。這封傍晚才到。"
+    },
+    {
+      "type": "p",
+      "text": "四點左右，格魯希的部隊開始攻瓦夫爾。四點半，另一支普魯士軍攻向拿破崙的右翼。第二封信到的時候，攻城的部隊已經開打，抽不出來，格魯希只派熱拉爾帶自己的部隊過河。熱拉爾受傷，被抬下戰場。晚上七點半到八點之間，滑鐵盧的法軍崩潰了。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "map",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Battles_of_Ligny%2C_Quatre_Bras%2C_Wavre%2C_Waterloo.jpg/1280px-Battles_of_Ligny%2C_Quatre_Bras%2C_Wavre%2C_Waterloo.jpg",
+      "src_large": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Battles_of_Ligny%2C_Quatre_Bras%2C_Wavre%2C_Waterloo.jpg/3840px-Battles_of_Ligny%2C_Quatre_Bras%2C_Wavre%2C_Waterloo.jpg",
+      "width": 1280,
+      "height": 1597,
+      "alt": "一張黑白手繪石印地圖，標題 BATTLE OF WATERLOO &c.。最上方是布魯塞爾，中間一大片森林，森林下方是滑鐵盧戰場，紅色、藍色、深色的小長條代表兩軍的陣地。右上方是瓦夫爾，右下角是利尼和弗勒呂斯。右上角有一個表格，列出利尼、四臂村、瓦夫爾、滑鐵盧四場戰役雙方的指揮官和兵力。",
+      "caption": "〈Battle of Waterloo &c.〉，Armand Termt 繪，布魯塞爾 Lith. Royale de Jobard 石印，1815 年。右上角表格列出 6 月 16 到 18 日的四場仗：利尼、四臂村、瓦夫爾、滑鐵盧。格魯希從右下角的利尼一帶往北追，到右上角的瓦夫爾；滑鐵盧戰場在正中間。",
+      "credit": "Armand Termt；Lith. Royale de Jobard（年份與出版地據拿破崙基金會 Gallica 書目）；法國國家圖書館地圖部 GE D-14256（據 Commons）",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Battles_of_Ligny,_Quatre_Bras,_Wavre,_Waterloo.jpg",
+      "made": "1815"
+    },
+    {
+      "type": "detail",
+      "of": "f1",
+      "region": [
+        0.44,
+        0.35,
+        0.42,
+        0.22
+      ],
+      "position": "地圖右側中段，約佔寬度五分之二",
+      "caption": "右上是瓦夫爾，旁邊印著 BATTLE OF WAVRE；一行字 Advance of the Prussians on the 18th 從瓦夫爾往西，經聖朗貝爾（圖上寫 Ch. St Lambert）指向左邊的滑鐵盧戰場。中間由上往下是代勒河上的利馬勒、利姆萊特、奧蒂尼、穆斯蒂，熱拉爾主張過河的地方就在這一段。"
+    },
+    {
+      "type": "h",
+      "text": "6 月 19 日上午十點：他還不知道輸了"
+    },
+    {
+      "type": "p",
+      "text": "第二天十點，格魯希還沒收到拿破崙任何消息。他把將領叫來，說他的指示沒讓他往瓦夫爾以外的地方調動。「不論大軍其他部分發生什麼事，我只能照我收到的命令行事。」半個鐘頭後，戰敗的消息到了。他帶著部隊一路撤回巴黎。那位英國軍官說，這次撤退打得漂亮。"
+    },
+    {
+      "type": "h",
+      "text": "之後三十年：兩個版本"
+    },
+    {
+      "type": "p",
+      "text": "戰後格魯希被放逐，在美國費城住了五年。1818 年他在那裡出書，說自己中午在林子裡跟普軍交火，才聽見砲聲。熱拉爾那時還在後面老遠，怎麼可能給他建議？命令也都是口頭傳的，「這些就是我收到的全部命令」。"
+    },
+    {
+      "type": "figure",
+      "id": "f2",
+      "kind": "document",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Mar%C3%A9chal_Emmanuel_de_Grouchy_-_Observations_sur_la_relation_de_la_campaigne_de_1815_et_r%C3%A9futation_d%27%C3%A9crits_relatifs_%C3%A0_la_bataille_de_Waterloo%2C_1818.pdf/page7-500px-Mar%C3%A9chal_Emmanuel_de_Grouchy_-_Observations_sur_la_relation_de_la_campaigne_de_1815_et_r%C3%A9futation_d%27%C3%A9crits_relatifs_%C3%A0_la_bataille_de_Waterloo%2C_1818.pdf.jpg",
+      "width": 500,
+      "height": 823,
+      "alt": "一本舊書的書名頁，紙色泛黃。最上方是大字 OBSERVATIONS，下面依序印著 SUR LA RELATION DE LA CAMPAGNE DE 1815、Publiée par le Général Gourgaud，再下面是 PAR LE MARECHAL DE GROUCHY。底部寫 PHILADELPHIE、印刷廠地址和 1818。右側蓋著一個紅色圓形的美國國會圖書館印章，左側有手寫的鉛筆編號。",
+      "caption": "格魯希 1818 年在美國費城出版的小冊子《對古爾戈將軍所發表 1815 年戰役記述的觀察》書名頁。古爾戈是陪拿破崙流放聖赫勒拿島的將軍。格魯希在這本書第 13 頁寫：「這些就是告訴我的全部部署，我收到的全部命令。」美國國會圖書館藏本。",
+      "credit": "Emmanuel de Grouchy，Philadelphie：J. F. Hurtel，1818；Library of Congress 藏本，Internet Archive 掃描",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mar%C3%A9chal_Emmanuel_de_Grouchy_-_Observations_sur_la_relation_de_la_campaigne_de_1815_et_r%C3%A9futation_d%27%C3%A9crits_relatifs_%C3%A0_la_bataille_de_Waterloo,_1818.pdf?page=7",
+      "made": "1818",
+      "depicts": "1815 年 6 月"
+    },
+    {
+      "type": "p",
+      "text": "1819 年，熱拉爾寫了那封草莓的信。1820 年，拿破崙的回憶錄挖苦格魯希帶著三萬四千人，18 日「既不在滑鐵盧，也不在瓦夫爾前面」。後半句其實不對，他那天下午就在攻瓦夫爾。1829 年兩人各出一本書互相反駁，格魯希改口，承認建議是 11 點半在瓦爾安提的。可是他還是說，將領該服從命令，也沒人能證明他去了就會贏。"
+    },
+    {
+      "type": "p",
+      "text": "1842 年，6 月 17 日那道書面命令第一次公開，離滑鐵盧已經二十七年。在那之前，格魯希一再否認收過書面命令。1847 年，他過世，80 歲。"
+    },
+    {
+      "type": "h",
+      "text": "哪些確定，哪些是後人說的"
+    },
+    {
+      "type": "p",
+      "text": "草莓出自熱拉爾本人的信，不是後人編的。不過「一邊吃草莓一邊拒絕」是後來的濃縮版，熱拉爾只說進門時看見他在吃。花園那一幕的報告，是熱拉爾的部下寫的，有立場。一位美國歷史學者 1892 年算過，往砲聲走要過的那幾座橋沒人守，路程跟去瓦夫爾差不多，所以他認為格魯希該去。他也認為私人感情很可能影響了決定，但承認後來會怎樣，沒人說得準。那位英國軍官怪格魯希沒遠見，也承認大雨爛路對他很不利。2015 年一本法國的書，質疑讓格魯希一個人扛下敗仗。介紹這本書的文章說，他準時趕到就能扭轉戰局？「一點也不確定」。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Quelques documens sur la bataille de Waterloo, propres à éclairer la question portée devant le public par M. le marquis de Grouchy",
+      "publisher": "Étienne Maurice Gérard 編；Paris：Verdière，1829；Internet Archive（牛津大學藏本，Google 掃描）",
+      "date": "1829",
+      "url": "https://archive.org/details/quelquesdocumen00grougoog",
+      "note": "讀了 OCR 全文的前段：頁 6–9 熱拉爾 1819 年 8 月 20 日致 Simon Lorière 的信（「je l'ai trouvé mangeant des fraises」、屋主是法國人、花園聽砲聲、提議派一個軍去）；頁 12–14 Simon Lorière 的報告（約 11 點半聽見砲聲、細雨、「une seconde bataille de Wagram」、霍勒特指向蘇瓦涅森林約三里格半、熱拉爾的建議原話、19 日格魯希對將領的談話）；頁 15 Hulot 將軍報告（19 日約 10 點仍無皇帝消息）；頁 24 熱拉爾 1820 年致格魯希之子的信。兩份報告都是熱拉爾部下所寫、由熱拉爾出版。"
+    },
+    {
+      "title": "Observations sur la relation de la campagne de 1815, publiée par le Général Gourgaud, et réfutation de quelques-unes des assertions d'autres écrits relatifs à la bataille de Waterloo",
+      "publisher": "Emmanuel de Grouchy；Philadelphie：J. F. Hurtel，1818；Internet Archive（Library of Congress 藏本）",
+      "date": "1818",
+      "url": "https://archive.org/details/observationssurl00grou",
+      "note": "讀了頁 12–16 與頁 26：17 日當面向拿破崙提出異議、「Telles sont les seules dispositions qui m'aient été communiquées, les seuls ordres que j'aie reçu」（頁 13）；在 Sartavalin 一位得過榮譽軍團勳章的老軍人家停下寫信、在利姆萊特林子交火時約中午聽見砲聲、命令要他「de ne jamais les perdre de vue」（頁 14–15）；命令「ne furent transmis que verbalement」（頁 26）。"
+    },
+    {
+      "title": "Fragments historiques relatifs à la campagne de 1815 et à la bataille de Waterloo : de l'influence que peuvent avoir sur l'opinion les documents publiés par M. le comte Gérard",
+      "publisher": "Emmanuel de Grouchy；Paris：Firmin Didot，1829；Internet Archive（楊百翰大學 Harold B. Lee 圖書館藏本）",
+      "date": "1829",
+      "url": "https://archive.org/details/fragmentshistori00grou",
+      "note": "讀了頁 12–14：承認熱拉爾的建議是在 Sart-à-Walhain、18 日 11 點半提出（OCR 把日期讀成「1 1 juin」）；直線 12,100 托瓦茲、六里格以上；「principe d'obéissance passive」；「rien ne constatant que la marche de mon corps d'armée … eût assuré le gain de la bataille」。"
+    },
+    {
+      "title": "Historical Memoirs of Napoleon, Book IX, 1815",
+      "publisher": "Napoleon 口述，B. E. O'Meara 英譯；London：Richard Phillips，1820；Internet Archive（Digital Library of India 掃描）",
+      "date": "1820",
+      "url": "https://archive.org/details/in.ernet.dli.2015.66365",
+      "note": "讀了頁 205：「Marshal Grouchy, with thirty-four thousand men, and one hundred and eight pieces of cannon, discovered the secret which appeared undiscoverable, of not being on the field of battle at Mont St. Jean, on the 18th, nor before Wavres」與地震一句。另一份掃描（india.history.resource.74288）同頁文字相同。"
+    },
+    {
+      "title": "The Campaign of Waterloo: A Military History（第 3 版）",
+      "publisher": "John Codman Ropes；New York：Charles Scribner's Sons，1893；Project Gutenberg #56995",
+      "date": "1893",
+      "url": "https://www.gutenberg.org/ebooks/56995",
+      "note": "讀了第 9–10 章格魯希的追擊、章末附註〈Where was Grouchy when he heard the sound of the cannon〉、〈On Marshal Grouchy and the Bertrand order〉，以及附錄 XXXIII、XXXIV（6 月 18 日 10 點、1 點兩封信法文原文）。霍勒特住 Château Marette、Baltus 與 Valazé、Bertrand 命令 1842 年才由 Pascallet 刊出、4:30 比洛進攻、7:30 齊滕到場，皆出於此。初版 1892 年，序言署 Boston, June 1, 1892。"
+    },
+    {
+      "title": "The Battle of Wavre and Grouchy's Retreat",
+      "publisher": "W. Hyde Kelly；London：John Murray，1905；Project Gutenberg #58174",
+      "date": "1905",
+      "url": "https://www.gutenberg.org/ebooks/58174",
+      "note": "讀了第 2、4、5、7、8 章：格魯希兵力表（33,611 人、96 門砲）；17 日 11:30 收到書面命令、晚上 7 點到讓布盧；18 日 8:30 出發、約 10 點在瓦爾安下馬吃早餐；約 4 點收到 10 點的信、5 點收到 1:30 的信；比洛在瓦夫爾遇火災；19 日 10:30 得知戰敗；撤回巴黎損失 4,000 人、16 門砲。"
+    },
+    {
+      "title": "Battle of Wavre",
+      "publisher": "Wikipedia（英文）",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Wavre",
+      "note": "2026-12-09 查閱：雙方兵力（法 32,000–33,000 人、80 門砲；普 17,000–24,000 人、48 門砲）、各約 2,500 人傷亡、11:30 聽見砲聲、1 點那封信 6 點後送到、19 日 10:30 得知戰敗。"
+    },
+    {
+      "title": "Emmanuel de Grouchy",
+      "publisher": "Wikipédia（法文）",
+      "date": "",
+      "url": "https://fr.wikipedia.org/wiki/Emmanuel_de_Grouchy",
+      "note": "2026-12-09 查閱：4 月 17 日收到元帥證書；約 33,000 人；1815 年 7 月 24 日法令放逐、在費城五年；1819 年 11 月 24 日法令准許回國、1821 年回法；1831 年 11 月 19 日恢復法國元帥；在蘭斯得知拿破崙退位；1847 年 5 月 29 日死於聖艾蒂安，葬拉雪茲神父公墓。草莓一段該條目標為「傳說」，引 Patrice Barrau。"
+    },
+    {
+      "title": "Emmanuel de Grouchy, Marquis de Grouchy",
+      "publisher": "Wikipedia（英文）",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Emmanuel_de_Grouchy,_Marquis_de_Grouchy",
+      "note": "2026-12-09 查閱：1766 年 10 月 23 日生於巴黎；1815 年 4 月 5 日封元帥（與法文版日期不同）；「He was the last Marshal of the Empire to be created by Napoleon」；軍事法庭判死刑的企圖未成；1819 年 11 月獲赦、1820 年 5 月啟程回法；1831 年恢復元帥、1832 年回貴族院。"
+    },
+    {
+      "title": "Étienne Maurice Gérard",
+      "publisher": "Wikipedia（英文）",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/%C3%89tienne_Maurice_G%C3%A9rard",
+      "note": "2026-12-09 查閱：1773 年 4 月 4 日生、1852 年 4 月 17 日卒；1830 年七月革命後任陸軍大臣、法國元帥；1834 年 7 月 18 日至 11 月 10 日任首相。"
+    },
+    {
+      "title": "Waterloo, 18 juin 1815 : Grouchy est-il responsable de la défaite ?（書介）",
+      "publisher": "Fondation Napoléon（napoleon.org）",
+      "date": "",
+      "url": "https://www.napoleon.org/magazine/livres/waterloo-18-juin-1815-grouchy-est-il-responsable-de-la-defaite/",
+      "note": "Pascal Cyr 著，Lemme edit，2015 年。書介未署名、未標日期；讀了全文：質疑格魯希一人負全責，「Rien n'est moins sûr」；書介裡「30 km au sud-est」是轉述流行說法。"
+    },
+    {
+      "title": "Emmanuel de Grouchy (1766 - 1847) : Le dernier Maréchal",
+      "publisher": "Hérodote.net（Benjamin Fayet）",
+      "date": "2020-06-02",
+      "url": "https://www.herodote.net/Le_dernier_Marechal-synthese-419-345.php",
+      "note": "讀了全文：拿破崙 1815 年 3 月 1 日從厄爾巴島回來後封他為帝國元帥；33,000 人追 40,000 普軍；1821 年才回法國；頁面標「Publié ou mis à jour le」2020-06-02。"
+    },
+    {
+      "title": "Nominatim 地名查詢（Walhain-Saint-Paul、Sart-lez-Walhain、Wavre、Plancenoit、Mont-Saint-Jean、Lasne-Chapelle-Saint-Lambert、Céroux-Mousty、Limal、Nil-Saint-Vincent、Gembloux、Ligny、Grand-Place Bruxelles）",
+      "publisher": "OpenStreetMap",
+      "date": "",
+      "url": "https://nominatim.openstreetmap.org/",
+      "note": "2026-12-09 查詢座標，用來畫位置示意圖並自算直線距離：瓦爾安—普朗斯努瓦約 20 公里、瓦爾安—瓦夫爾約 13 公里、Sart-lez-Walhain—聖讓山約 23.6 公里、聖讓山—布魯塞爾大廣場約 18 公里。"
+    },
+    {
+      "title": "Battle of Wagram",
+      "publisher": "Wikipedia（英文）",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Wagram",
+      "note": "2026-12-09 查閱：1809 年 7 月 5–6 日，法軍勝奧地利；「particularly bloody, mainly due to the extensive use of artillery on a flat battlefield」。"
+    },
+    {
+      "title": "Waterloo, 1815: Digital bibliography – 100 titles on Gallica",
+      "publisher": "Fondation Napoléon",
+      "date": "",
+      "url": "https://www.napoleon.org/wp-content/uploads/2016/04/waterloo_textesenligne_online_gallica_en.pdf",
+      "note": "地圖 f1 的著錄：「Termt (Armand), Battle of Waterloo, etc. … Lith. Royale de Jobard (Bruxelles) – 1815」，Gallica ark:/12148/btv1b8492381n。"
+    }
+  ]
+}
