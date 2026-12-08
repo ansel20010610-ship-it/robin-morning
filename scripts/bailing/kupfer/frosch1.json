@@ -545,14 +545,14 @@
   },
   "blue": {
    "body": "#f2f6f8",
-   "bodyA": 0.55,
-   "shade": "#86a0c6",
-   "edge": "#7690b6",
+   "bodyA": 0.9,
+   "shade": "#3a64b8",
+   "edge": "#1d4a9b",
    "sky": "#ffffff",
    "sheen": "#ffffff",
    "belly": "#fbfbf7",
-   "toe": "#dde5ec",
-   "fin": "#dfe8f4",
+   "toe": "#1f4cae",
+   "fin": "#2f5eb6",
    "gut": "#1d4a9b",
    "eyeball": "#26324a",
    "iris": [
@@ -561,7 +561,13 @@
     "#86601a"
    ],
    "ground": "#fbfbf7",
-   "glow": false
+   "glow": false,
+   "finA": 0.65,
+   "glazeA": [
+    0.3,
+    0.36,
+    0.42
+   ]
   }
  },
  "gilt": [

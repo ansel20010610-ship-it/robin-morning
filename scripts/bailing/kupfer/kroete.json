@@ -632,18 +632,18 @@
   },
   "blue": {
    "body": "#f2f6f8",
-   "bodyA": 0.55,
-   "shade": "#86a0c6",
-   "edge": "#7690b6",
+   "bodyA": 0.9,
+   "shade": "#3a64b8",
+   "edge": "#1d4a9b",
    "sky": "#ffffff",
    "sheen": "#ffffff",
-   "belly": "#fbfbf7",
+   "belly": "#2f5eb6",
    "ruby": "#1d4a9b",
-   "rubyGlow": "#86a0c6",
-   "rubyCore": "#5a86d0",
-   "patch": "#3f63a8",
-   "gland": "#e8eef6",
-   "toe": "#dde5ec",
+   "rubyGlow": "#5a86d0",
+   "rubyCore": "#8fb0e8",
+   "patch": "#1440b0",
+   "gland": "#2352b4",
+   "toe": "#1f4cae",
    "eyeball": "#26324a",
    "iris": [
     "#f3d47e",
@@ -651,7 +651,12 @@
     "#86601a"
    ],
    "ground": "#fbfbf7",
-   "glow": false
+   "glow": false,
+   "glazeA": [
+    0.3,
+    0.36,
+    0.42
+   ]
   }
  },
  "gilt": [
