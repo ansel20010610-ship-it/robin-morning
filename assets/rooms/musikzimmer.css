@@ -3,9 +3,8 @@
 .pl-musikzimmer-label { left: 0; top: 0; width: 200px; height: 200px; transform-origin: 0 0; }
 .pl-musikzimmer-gilt { position: absolute; left: 0; top: 0; width: 200px; height: 200px; overflow: visible;
   font-family: "Cormorant SC", "Cormorant Garamond", Georgia, serif; font-weight: 600; }
-.pl-musikzimmer-gilt .w { font-family: "Noto Serif TC", "Songti TC", serif; font-weight: 700; letter-spacing: .08em; }
+.pl-musikzimmer-gilt .pl-musikzimmer-w { font-family: "Noto Serif TC", "Songti TC", serif; font-weight: 700; letter-spacing: .08em; }
 /* the dust sheets of the empty corner, for the one turn they are slid off on: the cloth (moves) and the wall where things were put away (fades) */
-.pl-musikzimmer-drape { left: 0; top: 0; width: 804px; height: 1748px; }
 .pl-musikzimmer-sheet, .pl-musikzimmer-bare { position: absolute; }
 .pl-musikzimmer-sheet { will-change: transform, opacity; }
 .pl-musikzimmer-bare { will-change: opacity; }
