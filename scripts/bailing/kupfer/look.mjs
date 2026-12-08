@@ -45,7 +45,25 @@ if (page && page !== 'lids') srcs = [`svg/${page}.svg`];
 else if (!man) srcs = ['svg/silhouette.svg'];
 else srcs = man.stack.map((n) => `svg/${n === 'eyes' && page === 'lids' ? 'lids' : n}.svg`);
 const imgs = (w) => srcs.map((s) => `<img src="${s}${bust}${hash}" style="position:absolute;left:0;top:0;width:${w}px">`).join('');
-const eye = (man && man.eye) || [600, 450];
+// 頭部 2x 的中心：近側眼；無眼的種（洞螈、水母）取頭那一層的外形框中心（head.svg 第一個 clipPath，就是頭的單元外形），
+//   沒有頭那一層就取 manifest 的 pivots.head，再沒有就整隻的框中心（三、8，主線待補）
+function headCenter() {
+  if (!man) return [600, 450];
+  if (man.eye) return man.eye;
+  const hf = path.join(SVG, 'head.svg');
+  if (man.order.includes('head') && fs.existsSync(hf)) {
+    const mm = /<clipPath id="[^"]*"><path d="M([-\d. ]+?)l([^"z]*)z?"/.exec(fs.readFileSync(hf, 'utf8'));
+    if (mm) {
+      const num = (s) => (s.match(/-?\d*\.?\d+/g) || []).map(Number);
+      let [x, y] = num(mm[1]); const d = num(mm[2]), b = [x, y, x, y];
+      for (let i = 0; i + 1 < d.length; i += 2) { x += d[i]; y += d[i + 1]; b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); }
+      return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
+    }
+  }
+  if (man.pivots && man.pivots.head) return man.pivots.head;
+  return man.bbox ? [(man.bbox[0] + man.bbox[2]) / 2, (man.bbox[1] + man.bbox[3]) / 2] : [600, 450];
+}
+const eye = headCenter();
 
 const html = {
   整隻: { w: 1200, h: 900, body: `<div style="position:absolute;left:0;top:0;width:1200px;height:900px">${imgs(1200)}</div>` },

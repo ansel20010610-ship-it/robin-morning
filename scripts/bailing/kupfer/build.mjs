@@ -661,13 +661,14 @@ function strokesQ(strokes, ds = 3.2) {
   return d;
 }
 const QG = (inner) => `<g transform="scale(.25)">${inner}</g>`;
-function dotsQ(dots, color, cls = [0.55, 0.8, 1.1, 1.5], op = 0.9) {
+function dotsQ(dots, color, cls = [0.55, 0.8, 1.1, 1.5], op = 0.9) { // color：色碼，或已經寫好的屬性（' stroke="…"'／inkA('stroke')）
+  const att = color[0] === ' ' ? color : ` stroke="${color}"`;
   const groups = cls.map(() => '');
   for (const q of dots) {
     let k = 0; while (k < cls.length - 1 && q.r > (cls[k] + cls[k + 1]) / 2) k++;
     groups[k] += 'M' + round(q.p[0] * Q) + ' ' + round(q.p[1] * Q) + 'h1';
   }
-  return QG(groups.map((d, i) => d ? `<path d="${d}" stroke="${color}" stroke-opacity="${op}" stroke-width="${fmt(cls[i] * 2 * Q)}" stroke-linecap="round" fill="none"/>` : '').join(''));
+  return QG(groups.map((d, i) => d ? `<path d="${d}"${att} stroke-opacity="${op}" stroke-width="${fmt(cls[i] * 2 * Q)}" stroke-linecap="round" fill="none"/>` : '').join(''));
 }
 function strokesD(strokes, ds = 3.2) {
   let d = '';
@@ -692,6 +693,12 @@ function dotsSVG(dots, colorAtt, cls = [0.55, 0.8, 1.1, 1.5], op = 0.9) { // col
 // ---------------------------------------------------------------- 單元（一個管＝一個單元）
 const PAPER = '#efe2c4';
 const INK = '#291f17';
+// 刻線墨色（三、8 核心，編輯部自訂 12-08）：調色盤（或 shinies／forms）寫 inkLine＝那一套的墨色（例如 #blue 的深鈷）；
+//   分層檔照片段換，銅版這種單張頁用原色的 inkLine；都沒寫＝照舊 INK，輸出逐位不變。
+//   鍵名不叫 ink：elster、wiedehopf1／2 的調色盤已經有 ink（黑羽的底色）。注意 regal.mjs 只認 INK 這個墨色。
+const INK_KEY = [R.palette, ...Object.values(R.shinies || {}), ...Object.values(R.forms || {})].some((p) => p && p.inkLine != null);
+let INK_PAGE = false; // 正在出銅版頁（單張、沒有片段）
+const inkA = (prop) => !INK_KEY ? ` ${prop}="${INK}"` : INK_PAGE ? ` ${prop}="${R.palette.inkLine || INK}"` : paint({ [prop]: 'inkLine' });
 const L = m.L, uN = m.uN, uT = m.uT, UNDER = R.seams ? R.seams.under : 0, OVER = R.seams ? R.seams.over : 0;
 const kHead = (u) => u > uN ? 1 - 0.15 * clamp((u - uN) / OVER) : 1;
 const kBody = (u) => u < uN ? 1 - 0.22 * clamp((uN - u) / UNDER) : u > uT ? 1 - 0.15 * clamp((u - uT) / OVER) : 1;
@@ -1227,8 +1234,8 @@ function flatInkSVG(U, op) {
     const x = round(b.a[0] * Q), y = round(b.a[1] * Q), dx = round(b.b[0] * Q) - x, dy = round(b.b[1] * Q) - y;
     g[k] += 'M' + x + (y < 0 ? '' : ' ') + y + 'l' + dx + (dy < 0 ? '' : ' ') + dy;
   }
-  let s = g.map((d, i) => d ? `<path d="${d}" stroke="${INK}" stroke-opacity="${op}" stroke-width="${fmt(cls[i] * Q)}" stroke-linecap="round" fill="none"/>` : '').join('');
-  const r = strokesQ(U.ink.strokes, 7); if (r) s += `<path d="${r}" fill="${INK}" fill-opacity="${op}"/>`; // 羽軸是直的漸細線：7px 取一點就夠
+  let s = g.map((d, i) => d ? `<path d="${d}"${inkA('stroke')} stroke-opacity="${op}" stroke-width="${fmt(cls[i] * Q)}" stroke-linecap="round" fill="none"/>` : '').join('');
+  const r = strokesQ(U.ink.strokes, 7); if (r) s += `<path d="${r}"${inkA('fill')} fill-opacity="${op}"/>`; // 羽軸是直的漸細線：7px 取一點就夠
   return s ? QG(s) : '';
 }
 // 彩稿：外形定義一次，用 <use> 疊 紙底→底色（相乘）→一層陰影→（濕的才有）一層亮→墨線→外框
@@ -1240,7 +1247,7 @@ function flatColorSVG(U, id) {
   s += `</g>`;
   if (U.fl.sheenOp > 0.02) s += use(paint({ fill: 'sheen' }) + ` fill-opacity="${fmt2(U.fl.sheenOp)}"`);
   s += flatInkSVG(U, 0.93);
-  s += use(` fill="none" stroke="${INK}" stroke-width="${fmt((U.K.outw[0] + U.K.outw[1]) / 2)}" stroke-opacity=".9"`);
+  s += use(` fill="none"${inkA('stroke')} stroke-width="${fmt((U.K.outw[0] + U.K.outw[1]) / 2)}" stroke-opacity=".9"`);
   return { defs: `<path id="${id}f" d="${polyD(U.poly)}"/>`, s };
 }
 
@@ -1375,7 +1382,7 @@ function onlyKey(list) {
 const ONLY_LISTS = [...units.map((U) => U.onlyIn), ...units.flatMap((U) => zonesOf(U).map((Z) => Z.onlyIn)), R.eye && R.eye.ring && R.eye.ring.onlyIn].filter(Boolean);
 const PALS = [R.palette, ...SHINY_NAMES.map((k) => ({ ...R.palette, ...R.shinies[k] })), ...FORM_NAMES.map((k) => ({ ...R.palette, ...R.forms[k] }))].map((p, j) => {
   const gild = p.gild !== false && !!R.gilt; // 原稿沒有 gilt 色標表就不描金、不熔金
-  const o = { ...p, ground: p.ground || PAPER, glazeA: p.glazeA || [0.24, 0.28, 0.32],
+  const o = { ...p, ...(INK_KEY ? { inkLine: p.inkLine || INK } : {}), ground: p.ground || PAPER, glazeA: p.glazeA || [0.24, 0.28, 0.32],
     gild, glow: gild && p.glow !== false, leaf: !!p.leaf, hammer: !!p.hammer };
   for (const list of ONLY_LISTS) o[onlyKey(list)] = list.includes(VNAMES[j]);
   for (const [k, v] of Object.entries(o)) if (Array.isArray(v)) { v.forEach((x, i) => { o[k + i] = x; }); delete o[k]; }
@@ -1433,7 +1440,7 @@ function namedGradients() {
 
 function inkSVG(U, op = 0.93) {
   const d = strokesQ(U.ink.strokes) + strokesQ(U.ink.det.strokes);
-  return QG(`<path d="${d}" fill="${INK}" fill-opacity="${op}"/>`) + dotsQ(U.ink.dots, INK, undefined, op);
+  return QG(`<path d="${d}"${inkA('fill')} fill-opacity="${op}"/>`) + dotsQ(U.ink.dots, inkA('stroke'), undefined, op);
 }
 function unitColorSVG(U, id) {
   if (U.flat) return flatColorSVG(U, id);
@@ -1509,13 +1516,13 @@ function unitColorSVG(U, id) {
   { const d = polysD(U.wash.core); if (d) s += `<g filter="url(#${id}s)"><path d="${d}"${paint({ fill: 'sheen' })} fill-opacity="${wo('.85', 0.85)}"/></g>`; }
   if (gd != null && U.ink.det.gold.length) s += QG(`<path d="${strokesQ(U.ink.det.gold, 2)}" fill="url(#${id.replace(/u\d+$/, '')}giltq)"${gd}/>`);
   s += `</g>`;
-  s += QG(`<path d="${strokesQ(U.out, 2.6)}" fill="${INK}" fill-opacity=".96"/>`);
+  s += QG(`<path d="${strokesQ(U.out, 2.6)}"${inkA('fill')} fill-opacity=".96"/>`);
   return { defs, s };
 }
 function unitInkOnlySVG(U, id) {
   const P = polyD(U.poly);
   let s = `<g clip-path="url(#${id}c)"><path d="${P}" fill="#fff"/>` + inkSVG(U) + `</g>`;
-  s += QG(`<path d="${strokesQ(U.out, 2.6)}" fill="${INK}"/>`);
+  s += QG(`<path d="${strokesQ(U.out, 2.6)}"${inkA('fill')}/>`);
   return { defs: `<clipPath id="${id}c"><path d="${P}"/></clipPath>`, s };
 }
 
@@ -1536,7 +1543,7 @@ function eyesColorSVG(id, closed = false) {
       s += `<g style="isolation:isolate"><path d="${polyD(lid)}"${paint({ fill: 'ground' })}/><path d="${polyD(lid)}"${paint({ fill: 'body', 'fill-opacity': 'bodyA' }, 'mix-blend-mode:multiply')}/>`;
       s += `<path d="${polyD(lid)}" fill="url(#${eid}lg)"/>`;
       defs += `<radialGradient id="${eid}lg" gradientUnits="userSpaceOnUse" cx="${fmt(E.c[0] + L2[0] * E.r * 0.35)}" cy="${fmt(E.c[1] + L2[1] * E.r * 0.35)}" r="${fmt(E.r * 1.2)}"><stop offset="0"${paint({ 'stop-color': 'sheen' })} stop-opacity=".45"/><stop offset=".6"${paint({ 'stop-color': 'sheen' })} stop-opacity="0"/><stop offset="1"${paint({ 'stop-color': 'shade' })} stop-opacity=".35"/></radialGradient>`;
-      s += `<path d="${strokesD(eyeInk(E, true).strokes, 1.6)}" fill="${INK}" fill-opacity=".92"/></g>`;
+      s += `<path d="${strokesD(eyeInk(E, true).strokes, 1.6)}"${inkA('fill')} fill-opacity=".92"/></g>`;
       return;
     }
     defs += `<clipPath id="${eid}o"><path d="${polyD(E.opening)}"/></clipPath>`;
@@ -1548,7 +1555,7 @@ function eyesColorSVG(id, closed = false) {
     // 眼瞼的隆起
     s += `<path d="${polyD(disc)}"${paint({ fill: 'ground' })}/><g style="mix-blend-mode:multiply"><path d="${polyD(disc)}"${paint({ fill: 'body', 'fill-opacity': 'bodyA' })}/><path d="${polyD(disc)}" fill="url(#${eid}ds)"/></g>`;
     s += `<path d="${polyD(disc)}" fill="url(#${eid}dh)"/>`;
-    s += `<path d="${strokesD(E.dome.slice(0, -1), 2)}" fill="${INK}" fill-opacity=".9"/>`;
+    s += `<path d="${strokesD(E.dome.slice(0, -1), 2)}"${inkA('fill')} fill-opacity=".9"/>`;
     s += ringSVG(E);
     // 眼球
     s += `<g clip-path="url(#${eid}o)"><path d="${polyD(E.opening)}"${paint({ fill: 'eyeball' })}/>`;
@@ -1556,14 +1563,14 @@ function eyesColorSVG(id, closed = false) {
     const sh = E.opening.map((p) => [p[0], p[1] + E.r * 0.3]);
     s += `<path d="${polyD(E.opening)}${polyD(sh)}" fill="#000" fill-opacity=".4" fill-rule="evenodd"/>`;
     const ink = eyeInk(E);
-    s += `<path d="${strokesD(ink.strokes.filter((x) => !x.solid), 1.6)}" fill="${INK}" fill-opacity=".9"/>`;
+    s += `<path d="${strokesD(ink.strokes.filter((x) => !x.solid), 1.6)}"${inkA('fill')} fill-opacity=".9"/>`;
     s += `<path d="${polyD(E.pupil)}" fill="#0d0a08"/>`;
-    s += dotsSVG(ink.dots, ` stroke="${INK}"`, [0.45, 0.7, 0.95]);
+    s += dotsSVG(ink.dots, inkA('stroke'), [0.45, 0.7, 0.95]);
     s += `<path d="${polyD(circlePoly(E.hl, E.r * 0.17, 16))}" fill="#fffdf6" fill-opacity=".95"/>`;
     s += `<path d="${polyD(circlePoly([E.hl[0] + E.r * 0.32, E.hl[1] + E.r * 0.24], E.r * 0.07, 10))}" fill="#fffdf6" fill-opacity=".8"/>`;
     s += `</g>`;
     // 下眼瞼的一道濕光＋輪廓
-    s += `<path d="${strokesD([E.dome[E.dome.length - 1]], 2)}" fill="${INK}" fill-opacity=".95"/>`;
+    s += `<path d="${strokesD([E.dome[E.dome.length - 1]], 2)}"${inkA('fill')} fill-opacity=".95"/>`;
     s += `</g>`;
     // eye.glow（三、7 共用部位，編輯部自訂；利維坦「眼睛是兩盞昏黃的燈」）：睜眼時眼睛外一圈柔光（screen 疊色），只在彩稿
     if (GLOW) {
@@ -1611,9 +1618,9 @@ function eyesInkSVG(oc) {
   let s = '';
   EYES.forEach((E, j) => {
     const ink = eyeInk(E), s0 = s.length;
-    s += `<g${oc.hole('eo' + j, polyD(RING_D ? E.ringO : E.opening))}>${QG(`<path d="${strokesQ(E.dome, 2)}" fill="${INK}"/>`)}</g>`;
-    if (RING_D) s += `<path d="${polyD(E.ringO)}" fill="none" stroke="${INK}" stroke-width=".7" stroke-opacity=".85"/>`; // 眼圈外緣一道細線
-    s += `<g${oc.hole('eh' + j, polyD(circlePoly(E.hl, E.r * 0.17, 16)))}>${QG(`<path d="${strokesQ(ink.strokes.filter((x) => !x.solid), 1.6)}${polyQ(E.pupil)}" fill="${INK}"/>`)}${dotsQ(ink.dots, INK, [0.45, 0.7, 0.95], 1)}</g>`;
+    s += `<g${oc.hole('eo' + j, polyD(RING_D ? E.ringO : E.opening))}>${QG(`<path d="${strokesQ(E.dome, 2)}"${inkA('fill')}/>`)}</g>`;
+    if (RING_D) s += `<path d="${polyD(E.ringO)}" fill="none"${inkA('stroke')} stroke-width=".7" stroke-opacity=".85"/>`; // 眼圈外緣一道細線
+    s += `<g${oc.hole('eh' + j, polyD(circlePoly(E.hl, E.r * 0.17, 16)))}>${QG(`<path d="${strokesQ(ink.strokes.filter((x) => !x.solid), 1.6)}${polyQ(E.pupil)}"${inkA('fill')}/>`)}${dotsQ(ink.dots, inkA('stroke'), [0.45, 0.7, 0.95], 1)}</g>`;
     if (E.e.clip) s = s.slice(0, s0) + `<g${oc.farMask('ef' + j)}>` + s.slice(s0) + `</g>`;
   });
   return s;
@@ -1629,7 +1636,7 @@ function shadowSVG(id, withWash = true) {
   for (let y = ceil(bb[1] / 3.8) * 3.8; y <= bb[3] + 12; y += 3.8) lines += `M${fmt(bb[0] - 20)} ${fmt(y)}h${fmt(bb[2] - bb[0] + 40)}`;
   let s = '';
   if (withWash) s += `<path d="${d}" fill="#3b3128" fill-opacity=".24" filter="url(#${id}b)" style="mix-blend-mode:multiply"/>`;
-  s += `<g mask="url(#${id}m)"><path d="${lines}" stroke="${INK}" stroke-width=".85" stroke-opacity=".75" fill="none"/></g>`;
+  s += `<g mask="url(#${id}m)"><path d="${lines}"${inkA('stroke')} stroke-width=".85" stroke-opacity=".75" fill="none"/></g>`;
   return { defs, s };
 }
 
@@ -1668,14 +1675,16 @@ function layerDoc(name) {
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" ${VB}>${variantHead()}<defs>${r.defs}${grads}</defs>${r.s}</svg>\n`;
 }
 function engravingSVG() {
+  INK_PAGE = true;
   const oc = occluder('e', UNITS_D), sh = shadowSVG('es', false);
   let s = `<g${oc.mask('sh', oc.all())}>${sh.s}</g>`;
   UNITS_D.forEach((U, i) => {
     const mk = oc.mask('m' + i, oc.after(i, U.bb));
-    if (U.flat) { s += `<g${mk}>${flatInkSVG(U, 1)}<use href="#ep${i}" xlink:href="#ep${i}" fill="none" stroke="${INK}" stroke-width="${fmt((U.K.outw[0] + U.K.outw[1]) / 2)}"/></g>`; return; }
-    s += `<g${mk}><g${oc.clip(i)}>${inkSVG(U, 1)}</g>${QG(`<path d="${strokesQ(U.out, 2.6)}" fill="${INK}"/>`)}</g>`;
+    if (U.flat) { s += `<g${mk}>${flatInkSVG(U, 1)}<use href="#ep${i}" xlink:href="#ep${i}" fill="none"${inkA('stroke')} stroke-width="${fmt((U.K.outw[0] + U.K.outw[1]) / 2)}"/></g>`; return; }
+    s += `<g${mk}><g${oc.clip(i)}>${inkSVG(U, 1)}</g>${QG(`<path d="${strokesQ(U.out, 2.6)}"${inkA('fill')}/>`)}</g>`;
   });
   s += eyesInkSVG(oc);
+  INK_PAGE = false;
   return svgDoc(sh.defs + oc.defs, s);
 }
 // 每塊多邊形繞同一方向，nonzero 才會合成一整塊（之前眼睛、冠疣會變成洞）
@@ -1756,7 +1765,7 @@ const manifest = {
   stack: STACK,
   shiny: Object.fromEntries(SHINY_NAMES.map((k) => [k, '#' + k])),
   ...(FORM_NAMES.length ? { forms: Object.fromEntries(FORM_NAMES.map((k) => [k, '#form-' + k])) } : {}),
-  paper: PAPER, ink: INK,
+  paper: PAPER, ink: R.palette.inkLine || INK,
   derived: outputs.includes('pages') ? {
     silhouette: '同一原稿', sketch: '同一原稿', engraving: '同一原稿',
     plate: `不另出檔：stack 那幾層（${STACK.join('＋')}）照順序疊起來`,
