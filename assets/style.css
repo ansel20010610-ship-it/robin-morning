@@ -4028,3 +4028,26 @@ html .pl .pl-name.pl-fly { opacity: 1 !important; visibility: visible !important
 .pl-sd[data-s="l"]::before { left: -4px; border-left-width: 0; border-right: 4px solid #E8CB86; }
 .pl-sd[data-s="r"]::before { right: -4px; border-right-width: 0; border-left: 4px solid #E8CB86; }
 @media (prefers-reduced-motion: reduce) { .pl-side, .pl[data-kind="axis"]:not(.moving) .pl-side { transition: none; } }
+
+/* ——— 百靈誌：首頁的小黃銅觀測鏡（assets/bailing/lens.js；三、10，2026-12-08，編輯部自訂） ———
+   今日氣象之後、外電之前自己一列，像報紙的分隔飾線：左右金線＋細線（首頁現有的用色），中間 68×48 的銅框鏡（向量畫，不用濾鏡）。
+   大小在這裡釘死：列高 48、鏡 68 寬；鏡片裡面換時辰、晃不晃都只換 .bl-lens-face 的內容，外框不動（iPhone Safari 沒有捲動錨定）。
+   晃只動 transform 與 opacity，只在鏡在視野裡（.bl-lens-run）時動；減少動態時不動、剪影照樣看得到。
+   class 一律 bl-lens-*：try.css 有一個單獨的 .bl-lens（試玩頁的鏡片），這裡不用那個名字。 */
+.bl-lens-row { display: flex; align-items: center; height: 48px; margin: 18px 0 -4px; }
+.bl-lens-row::before, .bl-lens-row::after { content: ""; flex: 1 1 0; min-width: 0; height: 4px; box-sizing: border-box; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--rule); }
+.bl-lens-a { flex: 0 0 68px; display: block; width: 68px; height: 48px; -webkit-tap-highlight-color: transparent; }
+.bl-lens-face { display: block; width: 68px; height: 48px; overflow: hidden; }
+.bl-lens-face svg { display: block; width: 68px; height: 48px; }
+.bl-lens-sway, .bl-lens-peek, .bl-lens-glint { transform-box: view-box; transform-origin: 0 0; animation-play-state: paused; }
+.bl-lens-sway { animation: bl-lens-sway 4.6s ease-in-out infinite alternate paused; }
+.bl-lens-peek { animation: bl-lens-peek 6.8s ease-in-out infinite paused; }
+.bl-lens-glint { animation: bl-lens-glint 5.3s linear infinite paused; }
+.bl-lens-run :is(.bl-lens-sway, .bl-lens-peek, .bl-lens-glint) { animation-play-state: running; }
+@keyframes bl-lens-sway { from { transform: rotate(-3.5deg); } to { transform: rotate(4.5deg); } }
+@keyframes bl-lens-peek { 0%, 48%, 100% { transform: rotate(0deg); } 56%, 68% { transform: rotate(-16deg); } 76% { transform: rotate(4deg); } 84% { transform: rotate(0deg); } }
+@keyframes bl-lens-glint { 0%, 88%, 94%, 100% { opacity: 1; } 91% { opacity: .05; } }
+/* 淡入（lens.js wireLens 加 class）：空鏡位第一次畫上鏡子整只淡入；看一眼做完才有動靜時，小鳥淡入。只動 opacity */
+.bl-lens-new > svg, .bl-lens-in .bl-lens-bird { animation: bl-lens-fade .6s ease-out both; }
+@keyframes bl-lens-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .bl-lens-sway, .bl-lens-peek, .bl-lens-glint, .bl-lens-new > svg, .bl-lens-in .bl-lens-bird { animation: none; } }

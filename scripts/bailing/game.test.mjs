@@ -163,8 +163,9 @@ console.log("3 首頁「一眼」紀錄");
   await fresh("test-dev-0005");
   const { sc, s } = await nextWaiting();
   const g = JSON.parse(LS().getItem(K.glance));
-  ok(JSON.stringify(Object.keys(g)) === JSON.stringify(["date", "slot", "until", "waiting"]) && g.date === sc.date && g.slot === sc.slot && g.until === sc.until && g.waiting === sc.waiting,
-    `glance＝${JSON.stringify(g)}，跟這次打開一致`);
+  ok(JSON.stringify(Object.keys(g)) === JSON.stringify(["date", "slot", "until", "waiting", "rise", "set"]) && g.date === sc.date && g.slot === sc.slot && g.until === sc.until && g.waiting === sc.waiting
+    && g.rise === Math.round(sc.wx.rise) && g.set === Math.round(sc.wx.set),
+    `glance＝${JSON.stringify(g)}，跟這次打開一致（rise／set＝那天日出日落）`);
   playOut(s.uid, "bronze");
   const g2 = JSON.parse(LS().getItem(K.glance));
   ok(g2.waiting === sc.waiting - 1, `處理完一處：waiting ${sc.waiting}→${g2.waiting}`);

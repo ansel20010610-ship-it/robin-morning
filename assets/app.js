@@ -20,6 +20,14 @@ import { feastOf, churchSeason } from "./feasts.js";
 import { redDay, weekendDay, dayPart, topFit, carryOf, carried, goldOf, moonPhase, moonSvg, windowSun, lightWindow, creaseHtml, paperAge, tintPaper, paperTone } from "./masthead.js";
 import { adventHtml, wireAdvent } from "./advent.js";
 import { yuelingHtml } from "./yueling.js";
+// 百靈誌首頁的小黃銅觀測鏡（三、10，bailing/lens.js）：不靜態 import（lens.js 不見了首頁照開，主線 12-08）。這裡同步畫固定大小的鏡位
+// （style.css .bl-lens-*：列高 48、鏡 68×48），放 lens.js 上次畫好存下的鏡子（沒存過就是空鏡位）；首頁畫完才 import 它接線、換成活的。
+const lensFrame = () => {
+  let svg = "";
+  try { svg = localStorage.getItem("rm.bailing.lens.html") || ""; } catch {}
+  if (!svg.startsWith("<svg ") || !svg.endsWith("</svg>") || svg.length > 60000) svg = "";
+  return `<div class="bl-lens-row"><a class="bl-lens-a" href="#/bailing" aria-label="百靈誌觀測鏡"><span class="bl-lens-face">${svg}</span></a></div>`;
+};
 import { worldState, drawGlobe } from "./world.js";
 import { renderNest, renderNestSettings, renderNestAlbum, feedNest, syncNest, nestUnseen, nestSeen, liveBird, scrollFlyer, nest, setLookup, nestState, feedNotice } from "./nest.js";
 import { codaHtml, codaVoices, playCoda } from "./jupiter.js";
@@ -1131,6 +1139,7 @@ function viewFront(dateParam) {
     ${adventHtml(issue.date)}
     ${erst ? inhaltBox(issue, arts) : ""}
     ${weatherBox(issue)}
+    ${dateParam ? "" : lensFrame()}
     ${dateParam ? "" : wireBox()}
     ${dateParam ? "" : boerseBox()}
     ${revealBox(issue, arts, read)}
@@ -1160,6 +1169,7 @@ function viewFront(dateParam) {
   lightWindow(main.querySelector(".masthead")); // 窗光, painted at the masthead's size before the first frame
   prefetch(issue);
   wireDigest(issue);
+  if (!dateParam) import("./bailing/lens.js").then((m) => m.wireLens(main)).catch(() => {}); // 百靈誌小觀測鏡：鏡位換成活的；載不到就留著上次的鏡子
   wireAdvent(main); // 降臨節月曆 (advent.js): 1–24 December, drawn above with the page, under 今日禱告
   fillReveal();
   fillWire();
@@ -3315,6 +3325,7 @@ async function drawRoute(h, art, my) {
   else if (h.startsWith("#/settings")) viewSettings();
   else if ((m = h.match(/^#\/concert\/([\w-]+)/))) await viewConcert(m[1], my);
   else if (h.startsWith("#/concerts")) await viewConcerts(my);
+  else if (/^#\/bailing\/?$/.test(h) || h.startsWith("#/bailing/scope")) { const mod = await import("./bailing/scope.js"); if (my === routeSeq) { main.innerHTML = ""; cleanup = mod.mountScope(); document.title = `百靈誌｜${S.cfg.title}`; } } // 百靈誌觀測鏡（三、10：首頁小觀測鏡點進來；全螢幕，掛在 body 上；遭遇在這頁裡開）
   else if (h.startsWith("#/bailing/try")) { const mod = await import("./bailing/try.js"); if (my === routeSeq) { main.innerHTML = ""; cleanup = mod.mountTry(); document.title = `百靈誌｜${S.cfg.title}`; } } // 百靈誌樣張：30 秒遭遇頁（全螢幕，掛在 body 上；#main 有 translate，fixed 會跟著它走）
   else if (h.startsWith("#/bailing/book")) { const mod = await import("./bailing/book.js"); if (my === routeSeq) { main.innerHTML = ""; cleanup = mod.mountBook(h.split("/")[3]); document.title = `百靈誌｜${S.cfg.title}`; } } // 百靈誌三隻圖鑑頁（全螢幕，掛在 body 上；#/bailing/book/<id> 直接開那一隻）
   else viewFront();
@@ -3332,7 +3343,7 @@ function watchUpdates() {
   // another app is about to be pasted), or with the cursor in a field, the reload waits for the next page that is none
   // of those. A cold start asks for the new shell by itself, whatever the page — the care taken where app.js asks
   // (visibilitychange, a tapped notice) did not cover the reload itself (audit 2026-11-11).
-  const busy = () => { const h = location.hash || "#/", a = document.activeElement; return isDetail(h) || /^#\/(settings|nest)/.test(h) || Boolean(a && /^(TEXTAREA|INPUT)$/.test(a.tagName)); };
+  const busy = () => { const h = location.hash || "#/", a = document.activeElement; return isDetail(h) || /^#\/(settings|nest|bailing)/.test(h) || Boolean(a && /^(TEXTAREA|INPUT)$/.test(a.tagName)); };
   const reload = () => { if (reloading) return; if (busy()) { waiting = true; return; } reloading = true; location.reload(); };
   navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) reload(); });
   window.addEventListener("hashchange", () => { if (waiting) reload(); });

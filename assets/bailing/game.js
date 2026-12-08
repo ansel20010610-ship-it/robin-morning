@@ -101,8 +101,9 @@
 // 存檔：rm.bailing.save = { v: SAVE_V, game, created, state: world.js 的 state（整份，三、11／12 的欄位照存）, slots, dex, seq }。
 //   讀不出來（JSON 壞、v 不認得、沒有 state）：原字串另存 rm.bailing.save.bad.<台灣時間 YYYYMMDD-HHMMSS>（同內容只存一份），
 //   這次當新玩家玩、絕不寫回 rm.bailing.save（status().blocked）。寫不進去（私密模式、滿了）照玩，只是不記（status().saved=false）。
-//   每次存檔都更新 rm.bailing.glance = { date, slot, until, waiting }（brief 的格式；date＝遊戲日期，until 跟 t 同算法：
+//   每次存檔都更新 rm.bailing.glance = { date, slot, until, waiting, rise, set }（brief 的格式；date＝遊戲日期，until 跟 t 同算法：
 //   夜的 until 會 >1440，例如 1798＝隔天 05:58；首頁要比，日曆日期＝date 就用此刻分鐘，＝date 隔天就用分鐘＋1440）。
+//   rise／set＝date 那一天台中日出日落（午夜後分鐘，同 riseSet）：首頁小鏡 lens.js 紀錄過期時拿它算時辰（主線 12-08）。
 //   這個時辰還沒打開過（沒抽）就不寫，舊的那份過了 until 自然作廢。
 // 今日曲目：musicKey 一律 null（三、11 才接）。world.js 對 null 的處理是夜裡第一處由音叉一線回應，接上之前會變成「每晚第一處都是音叉」，
 //   所以三、10 先在 beginDay 後把 today.music 標成用過（夜裡不出曲子招來的那一處；樂靈本來就是「其中一處是牠、不多加」，總數不變）。
@@ -548,7 +549,8 @@ function writeGlance() {
   const rec = S.slots[`${gc.date}|${sp.slot}`];
   if (!rec) return; // 這個時辰還沒打開過：不知道
   const waiting = rec.stirs.filter((x) => x.status === "wait").length;
-  lsSet(KEYS.glance, JSON.stringify({ date: gc.date, slot: sp.slot, until: sp.until, waiting }));
+  const [rise, set] = riseSet(gc.date);
+  lsSet(KEYS.glance, JSON.stringify({ date: gc.date, slot: sp.slot, until: sp.until, waiting, rise: Math.round(rise), set: Math.round(set) }));
 }
 
 // ───────────── 個體與事件 ─────────────
