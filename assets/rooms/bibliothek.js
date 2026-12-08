@@ -235,9 +235,13 @@ export function wire(root, id, d, c) {
     wallTaps.hidden = true; closeTaps.hidden = false;
     if (!animate || calm()) { s.style.transform = `scale(${K})`; zl.style.opacity = "1"; return; }
     root.classList.add("moving");
+    // 近看那一層跟著書牆一起放大（同一個定點 O、同一條緩動：每一格都是 scale(書牆倍數／K)），淡進來時跟底下的書牆對齊。
+    // 原本它一出現就是放大完的位置、書牆還在半路：62%～100% 兩張半透明疊著錯開（銅牌、書背雙影），社長 12-08 看成「拉近時晃一下」
+    zl.style.transformOrigin = `${f(O[0])}px ${f(O[1])}px`;
     const a1 = anim(s, [{ transform: "scale(1)" }, { transform: `scale(${K})` }], 720), a2 = anim(zl, [{ opacity: 0 }, { opacity: 0, offset: 0.62 }, { opacity: 1 }], 720);
+    const a3 = anim(zl, [{ transform: `scale(${1 / K})` }, { transform: "scale(1)" }], 720);
     await both(a1, a2, 720);
-    s.style.transform = `scale(${K})`; zl.style.opacity = "1"; a1.cancel(); a2.cancel();
+    s.style.transform = `scale(${K})`; zl.style.opacity = "1"; zl.style.transform = ""; a1.cancel(); a2.cancel(); a3.cancel();
     root.classList.remove("moving");
   }
   async function far(animate) {
@@ -246,9 +250,11 @@ export function wire(root, id, d, c) {
     if (!s || !zl) return;
     if (!animate || calm()) { s.style.transform = ""; zl.style.opacity = "0"; return; }
     root.classList.add("moving");
+    zl.style.transformOrigin = `${f(O[0])}px ${f(O[1])}px`; // 退回也一樣：淡掉的那 180 ms 跟著書牆縮，不錯開
     const a2 = anim(zl, [{ opacity: 1 }, { opacity: 0 }], 180), a1 = anim(s, [{ transform: `scale(${K})` }, { transform: "scale(1)" }], 620);
+    const a3 = anim(zl, [{ transform: "scale(1)" }, { transform: `scale(${1 / K})` }], 620);
     await both(a1, a2, 620);
-    s.style.transform = ""; zl.style.opacity = "0"; a1.cancel(); a2.cancel();
+    s.style.transform = ""; zl.style.opacity = "0"; zl.style.transform = ""; a1.cancel(); a2.cancel(); a3.cancel();
     root.classList.remove("moving");
   }
   wallTaps.querySelector('[data-do="close"]').addEventListener("click", (e) => { e.preventDefault(); if (!root.classList.contains("moving")) near(true); });
