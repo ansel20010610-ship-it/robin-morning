@@ -31,11 +31,12 @@ const CLOTH = { world: "world.c49c11bf.webp", asia: "asia.fb490903.webp" }; // k
 const IMG = (w) => `assets/palace/kartenzimmer.maps~cloth/${CLOTH[w]}`;
 const ROUTE = { world: "#/world/mappemonde", asia: "#/world/asia" }; // 子畫面：一幅一個網址
 export const sheetOf = (hash) => Object.keys(ROUTE).find((w) => ROUTE[w] === hash) || null;
-// 返回回點進來的那一站（三、2 複核）：北牆點掛毯 → #/world/maps；門檻點地球儀 → #/world。subview.js 只在返回後的網址＝back 時才把這一頁
-// 交給引擎淡掉（不然頁面當場消失）；原本一律寫 #/world，從北牆點進來的返回接不上。記在這一筆的 history.state，點進文章再回來也記得；冷開回北牆。
-const BACK_AXIS = "#/world", BACK_MAPS = "#/world/maps";
-let from = null; // wire 的點擊寫：剛剛是從哪一站點進來
-const backOf = () => { const k = history.state?.kartenzimmerBack; return k === BACK_AXIS || k === BACK_MAPS ? k : from === "axis" ? BACK_AXIS : BACK_MAPS; };
+// 返回回點進來的那一站（三、2 複核）：subview.js 只在返回後的網址＝back 時才把這一頁交給引擎淡掉，不然頁面當場消失；原本一律寫門檻的網址，
+// 從北牆掛毯點進來的返回（history.back() 回北牆那一站）接不上。點下去那一刻記下當下的網址（wire 的點擊），記進這一筆的 history.state，
+// 點進文章再回來也記得；冷開照舊回門檻（ROOM）。
+const ROOM = "#/world";
+let cameFrom = null;
+const backOf = () => { const k = history.state?.kartenzimmerBack; return typeof k === "string" && k.startsWith(ROOM) && !sheetOf(k) ? k : cameFrom || ROOM; };
 
 // ——— 位置：貼圖上的百分比（kartenzimmer_tex.py 的 mappemonde_v／asia，再照 woven 等比縮進 110 px 花邊）———
 const TW = 1200, TH = 2000, BAND = 110;
@@ -92,7 +93,7 @@ export function wireMaps(root, which, list) {
   const track = root.querySelector(`.${K}-track`), sheets = [...root.querySelectorAll(`.${K}-sheet`)], dots = [...root.querySelectorAll(`.${K}-dots button`)];
   const kept = Number(history.state?.kartenzimmerSheet); // 換過幅又點進文章、再返回：回到剛剛那一幅（網址不跟著換：同一頁裡翻看）
   let at = Number.isInteger(kept) && SHEETS[kept] ? kept : Math.max(0, SHEETS.indexOf(which)), tag = null;
-  const back = backOf(); from = null;
+  const back = backOf(); cameFrom = null;
   try { history.replaceState({ ...(history.state || {}), kartenzimmerBack: back }, ""); } catch {}
   const place = (x, ms = 0) => { track.style.transition = ms ? `transform ${ms}ms cubic-bezier(.2,.7,.2,1)` : "none"; track.style.transform = `translateX(${f(-x * 100)}%)`; };
   place(at);
@@ -238,11 +239,11 @@ export function wire(root, id, d, c) {
       const g = item(st, "kartenzimmer.globe"), r = inSafe(bb(g.quad)), b = root.getBoundingClientRect(), k = b.width / 804;
       const p = e.detail && k > 0 ? [(e.clientX - b.left) / k, (e.clientY - b.top) / k] : null;
       const inside = p && p[0] >= r[0] && p[0] <= r[2] && p[1] >= r[1] && p[1] <= r[3];
-      from = "axis";
+      cameFrom = location.hash;
       stopLift = lift(root, inside ? p : [(r[0] + r[2]) / 2, (r[1] + r[3]) / 2], a.getAttribute("href"));
       return;
     }
-    from = "maps";
+    cameFrom = location.hash;
     enter(c, { href: a.getAttribute("href"), item: a.dataset.it });
   };
   taps.addEventListener("click", onTap);
