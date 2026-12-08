@@ -1,0 +1,429 @@
+{
+ "id": "pfauenauge",
+ "outputs": [
+  "layers",
+  "pages"
+ ],
+ "view": {
+  "elev": 64,
+  "light": [
+   -0.5,
+   0.45,
+   0.75
+  ],
+  "fit": [
+   30,
+   40,
+   1170,
+   860
+  ]
+ },
+ "spine": [
+  [
+   600,
+   290,
+   30
+  ],
+  [
+   600,
+   304,
+   30
+  ],
+  [
+   600,
+   322,
+   30
+  ],
+  [
+   600,
+   350,
+   30
+  ],
+  [
+   600,
+   390,
+   30
+  ],
+  [
+   600,
+   430,
+   30
+  ],
+  [
+   600,
+   480,
+   30
+  ],
+  [
+   600,
+   530,
+   30
+  ],
+  [
+   600,
+   580,
+   30
+  ],
+  [
+   600,
+   622,
+   30
+  ]
+ ],
+ "radius": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0.015,
+   13,
+   12
+  ],
+  [
+   0.05,
+   21,
+   19
+  ],
+  [
+   0.09,
+   21,
+   19
+  ],
+  [
+   0.12,
+   16,
+   15
+  ],
+  [
+   0.16,
+   27,
+   25
+  ],
+  [
+   0.26,
+   31,
+   29
+  ],
+  [
+   0.36,
+   27,
+   25
+  ],
+  [
+   0.41,
+   21,
+   19
+  ],
+  [
+   0.55,
+   22,
+   20
+  ],
+  [
+   0.75,
+   18,
+   16
+  ],
+  [
+   0.9,
+   11,
+   10
+  ],
+  [
+   0.97,
+   5,
+   5
+  ],
+  [
+   1,
+   0,
+   0
+  ]
+ ],
+ "belly": 1,
+ "seams": {
+  "neck": 0.125,
+  "tail": 0.4,
+  "under": 8,
+  "over": 6
+ },
+ "eye": {
+  "s": 0.06,
+  "theta": 1.25,
+  "r": 12,
+  "protrude": 0.45,
+  "up": 0,
+  "dome": 1.15,
+  "pupil": [
+   0.01,
+   0.01
+  ]
+ },
+ "wet": {
+  "*": 0,
+  "eye": 1
+ },
+ "stipple": 0.6,
+ "layers": [
+  "shadow",
+  "wing",
+  "tail",
+  "body",
+  "head",
+  "eyes",
+  "lids"
+ ],
+ "tone": {
+  "skin": 0.8,
+  "stripe": 0.9,
+  "amb": 0.4,
+  "spec": 16,
+  "hl0": 0.38,
+  "hl1": 0.72
+ },
+ "parts": [
+  {
+   "use": "insectwing",
+   "dust": {
+    "n": 460,
+    "r": [
+     1.6,
+     3.4
+    ],
+    "bias": 0.35
+   },
+   "veins": {
+    "W": 1.35
+   }
+  },
+  {
+   "use": "appendage",
+   "type": "feeler",
+   "at": 0.02,
+   "th": 0.5,
+   "side": "both",
+   "joints": [
+    [
+     46,
+     14,
+     10
+    ],
+    [
+     52,
+     17,
+     8
+    ],
+    [
+     44,
+     12,
+     4
+    ]
+   ],
+   "r": 2.2,
+   "tip": 0.6,
+   "knob": {
+    "r": 5,
+    "fill": "club"
+   },
+   "fill": "feeler",
+   "wet": 0.2
+  }
+ ],
+ "palette": {
+  "body": "#3e2c22",
+  "bodyA": 0.86,
+  "shade": "#1e1612",
+  "edge": "#1e1612",
+  "sky": "#a8b4c0",
+  "sheen": "#fbf6ea",
+  "eyeball": "#2a2018",
+  "iris": [
+   "#4a3a2a",
+   "#2a1f16",
+   "#120c08"
+  ],
+  "feeler": "#2a201a",
+  "feelerA": 0.9,
+  "club": "#d9c9a8",
+  "wing": "#a8402a",
+  "wingA": 0.86,
+  "margin": "#3a2820",
+  "marginA": 0.9,
+  "eyeY": "#e8c860",
+  "eyeK": "#1a1210",
+  "eyeB": "#2f5a94",
+  "eyeG": "#f4ecd8",
+  "eyeA": 0.92,
+  "velvet": "#4a1a10",
+  "eyeH": "#e8d8d0",
+  "eyeB2": "#7ea6d4",
+  "eyeY2": "#d9a84a"
+ },
+ "gilt": [
+  [
+   "0",
+   "#6b400e"
+  ],
+  [
+   ".22",
+   "#a8741f"
+  ],
+  [
+   ".42",
+   "#d9ab45"
+  ],
+  [
+   ".58",
+   "#f3d98c"
+  ],
+  [
+   ".7",
+   "#fff4cf"
+  ],
+  [
+   ".82",
+   "#e2b752"
+  ],
+  [
+   "1",
+   "#8c5a15"
+  ]
+ ],
+ "goldBody": [
+  [
+   "0",
+   "#7a4a06"
+  ],
+  [
+   ".12",
+   "#b07a12"
+  ],
+  [
+   ".28",
+   "#e0a92a"
+  ],
+  [
+   ".42",
+   "#f7d45e"
+  ],
+  [
+   ".5",
+   "#fff0b0"
+  ],
+  [
+   ".58",
+   "#f0c040"
+  ],
+  [
+   ".72",
+   "#b8800e"
+  ],
+  [
+   ".86",
+   "#e2ae2e"
+  ],
+  [
+   "1",
+   "#8a560a"
+  ]
+ ],
+ "shinies": {
+  "moon": {
+   "body": "#d6dbe4",
+   "bodyA": 0.8,
+   "shade": "#5c6e88",
+   "edge": "#6c7b94",
+   "sky": "#f4f7fb",
+   "sheen": "#ffffff",
+   "eyeball": "#3c4048",
+   "iris": [
+    "#f5ebc6",
+    "#d8c792",
+    "#988a5c"
+   ],
+   "feeler": "#6c7486",
+   "club": "#f2ecdc",
+   "wing": "#ece8e0",
+   "wingA": 0.88,
+   "margin": "#7d8596",
+   "marginA": 0.9,
+   "velvet": "#8e98ac",
+   "eyeY": "#e6dcb6",
+   "eyeY2": "#cbbd8c",
+   "eyeK": "#4a5160",
+   "eyeB": "#93a6c6",
+   "eyeB2": "#cfd9ea",
+   "eyeH": "#ffffff",
+   "eyeG": "#ffffff"
+  },
+  "gold": {
+   "body": "url(#goldBody)",
+   "bodyA": 1,
+   "shade": "#5a2a06",
+   "edge": "#4a2205",
+   "sky": "#fff0b8",
+   "sheen": "#fffbea",
+   "eyeball": "#1c1206",
+   "iris": [
+    "#3a250a",
+    "#1f1405",
+    "#0c0803"
+   ],
+   "feeler": "#6b400e",
+   "club": "#f3d98c",
+   "wing": "url(#goldBody)",
+   "wingA": 1,
+   "margin": "#7a4a10",
+   "marginA": 0.95,
+   "velvet": "#5a2a06",
+   "eyeY": "#fff1c4",
+   "eyeY2": "#e8c46a",
+   "eyeK": "#3a2208",
+   "eyeB": "#a8741f",
+   "eyeB2": "#d9ab45",
+   "eyeH": "#fff8e0",
+   "eyeG": "#fffbea",
+   "leaf": true,
+   "hammer": true,
+   "glazeA": [
+    0.26,
+    0.3,
+    0.34
+   ]
+  },
+  "blue": {
+   "body": "#f2f6f8",
+   "bodyA": 0.6,
+   "shade": "#86a0c6",
+   "edge": "#2a4a86",
+   "sky": "#ffffff",
+   "sheen": "#ffffff",
+   "eyeball": "#26324a",
+   "iris": [
+    "#1d2a44",
+    "#121a2c",
+    "#060a12"
+   ],
+   "feeler": "#1d4a9b",
+   "club": "#f2f6f8",
+   "wing": "#f6f7f4",
+   "wingA": 0.9,
+   "margin": "#1d4a9b",
+   "marginA": 0.95,
+   "velvet": "#2a54a8",
+   "eyeY": "#eef2f7",
+   "eyeY2": "#a9bddc",
+   "eyeK": "#122c66",
+   "eyeB": "#1d4a9b",
+   "eyeB2": "#5c84c8",
+   "eyeH": "#ffffff",
+   "eyeG": "#ffffff",
+   "inkLine": "#1d3570"
+  }
+ },
+ "pivots": {
+  "wing": 0.25
+ }
+}
