@@ -73,12 +73,13 @@ function sheetHtml(w, list) {
     <p class="${K}-foot"><b>${NAME[w]}</b><span>${list.length ? (n ? `繡上 ${n} 處` : "這一幅還沒有") : "讀完一篇〈地球上真有這種地方〉，就在這裡繡上一處"}</span></p></div></div>`;
 }
 
+const dotOn = (i, at) => (i === at ? `${K}-on` : ""); // 換幅小圓點：現在這一幅
 export function mapsHtml(which, list) {
   const kept = Number(history.state?.kartenzimmerSheet), at = Number.isInteger(kept) && SHEETS[kept] ? kept : Math.max(0, SHEETS.indexOf(which));
   return `<section class="${K}-tp" aria-label="地圖掛毯"><i class="${K}-dark" aria-hidden="true"></i>
     <div class="${K}-track">${SHEETS.map((w) => sheetHtml(w, list)).join("")}</div>
     <i class="${K}-warm" aria-hidden="true"></i>
-    <nav class="${K}-dots">${SHEETS.map((w, i) => `<button type="button" data-sv-turn="${i ? 1 : -1}" class="${i === at ? `${K}-on` : ""}" aria-label="${NAME[w]}"></button>`).join("")}</nav>
+    <nav class="${K}-dots">${SHEETS.map((w, i) => `<button type="button" data-sv-turn="${i ? 1 : -1}" class="${dotOn(i, at)}" aria-label="${NAME[w]}"></button>`).join("")}</nav>
     <a class="sc-back" data-sv-back href="#/world" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></section>`;
 }
 
