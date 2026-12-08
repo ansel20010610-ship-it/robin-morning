@@ -299,7 +299,7 @@ export function museumWorkView(main, { list, date, site = "" }) {
       im.addEventListener("error", () => im.remove(), { once: true });
     }
   };
-  const make = (k) => {
+  const make = (k, now = false) => { // now：掛上時畫面上的這一件（圖到了就直接是，不淡入：幕還蓋著，或從文章退回）
     if (k < 0 || k >= n) return null;
     let el = bays.get(k);
     if (el) return el;
@@ -308,7 +308,7 @@ export function museumWorkView(main, { list, date, site = "" }) {
     el = t.firstElementChild; el.inert = true; el.setAttribute("aria-hidden", "true");
     track.append(el); bays.set(k, el);
     if (defs && !defs.querySelector("[id^='mf-corner']")) defs.innerHTML = FRAME_DEFS + frameCorners();
-    layBay(el); place(el, k); showImg(el, false);
+    layBay(el); place(el, k); showImg(el, now);
     return el;
   };
   const rest = () => {
@@ -332,11 +332,10 @@ export function museumWorkView(main, { list, date, site = "" }) {
     rest();
   };
   geom(); layFixed();
-  const cur = make(at);
+  const cur = make(at, true);
   for (const el of bays.values()) layBay(el);
   W0 = G.W; root.dataset.galerieLaid = `${G.W}x${G.F}`;
   rest();
-  showImg(cur, true);
 
   // 接手：框＋畫那一組第一格擺在幕上那一幅的畫心上；燈、銅牌、標籤先藏著，「到了」以後一起緩進來
   let handT = null;
