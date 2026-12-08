@@ -28,6 +28,7 @@ export default async function regal({ R, OUT, manifest, written, write }) {
   const style = cfg.style;
   if (!['甲', '乙', '丙'].includes(style)) throw new Error(`regal：style 要是 甲／乙／丙，收到 ${JSON.stringify(R.regal)}`);
   const stats = { lines: 0, frayed: 0, gold: 0 };
+  FRAGS = [...Object.values(manifest.shiny || {}), ...Object.values(manifest.forms || {})].map((v) => String(v).replace(/^#/, '')).filter(Boolean);
   for (const name of manifest.stack) {
     if (SKIP.has(name)) continue;
     const f = path.join(OUT, name + '.svg');
@@ -62,10 +63,15 @@ function inkDefs(p, cfg) {
   return `<linearGradient id="${p}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${x2}" y2="${y2}" spreadMethod="reflect">${st}</linearGradient>`
     + `<linearGradient id="${p}q" href="#${p}" xlink:href="#${p}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${f1(x2 * 4)}" y2="${f1(y2 * 4)}" spreadMethod="reflect"/>`;
 }
+// 這一層原本沒有異色標記（build.mjs 只在用到會換色的鍵時才寫；例：lumen 的 halo 光色四套都一樣），
+//   注入 #gold:target 規則後要補上各片段的 <g id="…"/>，不然 #gold 換不了色、verify 第 8 項也抓不到片段（三、8 補件 12-08）。原本就有的層不動。
+let FRAGS = [];
 function inject(s, p, cfg) {
   const css = `:root{${stopsCSS(p, 'base')}}#gold:target~*{${stopsCSS(p, 'gold')}}`;
   if (s.includes('</style>')) s = s.replace('</style>', css + '</style>');
   else s = s.replace(/(<svg[^>]*>)/, `$1<style>${css}</style>`);
+  const lack = FRAGS.filter((n) => !s.includes(`<g id="${n}"/>`));
+  if (lack.length) s = s.replace('</style>', '</style>' + lack.map((n) => `<g id="${n}"/>`).join(''));
   if (s.includes('<defs>')) return s.replace('<defs>', '<defs>' + inkDefs(p, cfg));
   return s.replace(/(<\/style>(?:<g id="[^"]*"\/>)*)/, `$1<defs>${inkDefs(p, cfg)}</defs>`);
 }
