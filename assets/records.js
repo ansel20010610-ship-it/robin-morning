@@ -48,6 +48,8 @@ export function discHtml(r, size, extra = "") {
 // in the sideboard's brass in Roman figures.
 let frontDate = ""; // the record left in front, so the way back from the turntable finds the crate as it was left
 export const toFront = (date) => { frontDate = date; }; // 新藏品入館: the record just come in goes in front
+// 二、2：箱子最前面那一張（唱片箱頁畫在最前面的同一筆）；app.js 算好傳給宮殿（d.recordsFront），房間不 import 這個模組
+export const frontRecord = (list) => (Array.isArray(list) && list.length ? list[Math.max(0, list.findIndex((r) => r.date === frontDate))] : null);
 const SLEEVE = "min(292px, calc(100vw - 110px))";
 function stackHtml(list, i, dir = "") {
   const top = list[i], back = list.slice(i + 1, i + 6).reverse();
