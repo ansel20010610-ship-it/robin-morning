@@ -5,7 +5,9 @@
 //   換成 #/shelf/<相鄰那本>（不加歷史，派工說的做法）。app.js 是換頁時才叫上一頁的 cleanup；這裡由 hashchange 的捕獲聽者先叫（at-target 時捕獲的
 //   先跑；探針開頭驗一次，沒有就在 LOG 寫出來）。行尾標「（模擬子畫面）」。sim=0：舊頁原樣，沒有 .pl-sv-root，幕由引擎逾時拿掉。
 // vt=0：關掉 document.startViewTransition（預設開著，跟手機一樣）。
-// dir：截圖（GRAB）放這裡：推近停在 20／50／80／100%（holdPush）、近看放大的半路、拉回的半路。
+// dir：截圖（GRAB）放這裡。有 dir 時先跑一輪「截圖輪」（第 0 輪，不記格數：截圖會停 rAF）：站圖本身、推近停在 0／20／50／80／100%（holdPush；
+//   0% 要跟站圖一樣）、推近半路、幕上那一格（暫停模擬掛頁，幕還沒被接走時截）、近看放大的半路、拉回的半路。之後 n 輪才記格數、不截圖。
+// 另外一段「推近中按收藏」：點劃線本 200 ms 後點分頁列的收藏，要停在前廳、網址 #/saved、沒有幕、沒有 .moving（排隊的出口）。
 // 每段一行（verify_room.py 第 8 項的格式）：
 //   HH:MM:SS–HH:MM:SS <標籤>  [標記] start +Nms move nX fpsY maxGapZ slowW | all nX fpsY maxGapZ slowW  #/a→#/b  （沒做到：…）
 //   標記照 enfilade.js subInfo() 實際走的：gl＝照深度推近／拉回；2d＝放大站圖；zoom＝近看那一層放大（2D，不是 gl）；none＝只淡掉；cut＝直接換。
@@ -20,7 +22,7 @@
     { slug: "test-middlemarch", title: "米德鎮的春天", author: "喬治・艾略特", original: "", year: 1872, of: 86, start: "2025-06-01", done: "2025-10-30", shown: true }];
   const want = JSON.stringify(books);
   if (localStorage.getItem("rm.serial.shelf") !== want) { localStorage.setItem("rm.serial.shelf", want); location.reload(); return; }
-  const ef = await import("../../assets/enfilade.js"), sv = await import("../../assets/palace/subview.js");
+  const ef = await import("../../assets/enfilade.js"), sv = await import("../../assets/palace/subview.js"), SUITE = await import("../../assets/palace/suite.js");
   const pl = () => document.querySelector(".pl"), at = () => pl()?.dataset.at;
   const clock = () => new Date(Date.now() + 288e5).toISOString().slice(11, 19);
   const out = [], log = (s) => post("LOG " + s);
@@ -45,7 +47,7 @@
   };
 
   // ——— 模擬子畫面（sim）———
-  let svStop = null, svFor = "";
+  let svStop = null, svFor = "", holdMount = false;
   { const et = new EventTarget(), order = []; et.addEventListener("x", () => order.push("bubble")); et.addEventListener("x", () => order.push("capture"), true); et.dispatchEvent(new Event("x")); log(`at-target 捕獲先跑：${order[0] === "capture"}（${order.join(",")}）`); }
   if (SIM) {
     addEventListener("hashchange", () => { if (svStop) { const s = svStop; svStop = null; svFor = ""; s(); } }, true);
@@ -61,12 +63,12 @@
       }
       svStop = sv.mountSub(root, opts); svFor = h;
     };
-    const tick = () => { const h = location.hash; if (h !== svFor || !svStop) mountFor(h); };
+    const tick = () => { const h = location.hash; if (!holdMount && (h !== svFor || !svStop)) mountFor(h); };
     setInterval(tick, 30);
   }
 
   // ——— 量一段 ———
-  const run = async (label, fn, pair, done, { tail = 900, max = 9000, dirn = "in" } = {}) => {
+  const run = async (label, fn, pair, done, { tail = 900, max = 9000, dirn = "in", rec = true } = {}) => {
     const c0 = clock(), t0 = performance.now(), info0 = ef.subInfo()[dirn];
     await fn();
     const ok = await until(done, max);
@@ -75,7 +77,8 @@
     const t2 = performance.now();
     await sleep(250);
     const inf = ef.subInfo()[dirn], fresh = inf && inf !== info0, how = fresh ? inf.how : "none", st = fresh && inf.t0 ? `+${(inf.t0 - t0).toFixed(0)}ms` : "+0ms";
-    out.push(`${c0}–${clock()} ${label.padEnd(26)} [${how}] start ${st} move ${window.__stat(t0, t1)} | all ${window.__stat(t0, t2 + 200)}  ${pair}${SIM ? "（模擬子畫面）" : ""}${ok ? "" : `  （沒做到：${scene()}）`}  到達 ${(t1 - t0).toFixed(0)} ms`);
+    const line = `${c0}–${clock()} ${label.padEnd(26)} [${how}] start ${st} move ${window.__stat(t0, t1)} | all ${window.__stat(t0, t2 + 200)}  ${pair} ${SIM ? " （模擬子畫面）" : ""}${ok ? "" : `  （沒做到：${scene()}）`}  到達 ${(t1 - t0).toFixed(0)} ms`;
+    if (rec) out.push(line); else log(`截圖輪 ${line}`);
     await sleep(400);
     return ok;
   };
@@ -91,26 +94,35 @@
 
   // 停格：推近停在 20／50／80／100%（截圖看有沒有破相），再回站上
   if (dir) {
-    for (const u of [0.2, 0.5, 0.8, 1]) { const r = await ef.holdPush(u); await sleep(300); await grab(`${dir}/${slotLabel}_push_u${String(Math.round(u * 100)).padStart(3, "0")}.png`); log(`holdPush ${u} ${r.how} pose ${r.pose?.map((v) => v.toFixed(3)).join(",")} plan s ${r.plan?.s.toFixed(2)} to ${r.plan?.to.map((v) => v.toFixed(0)).join(",")}`); }
+    await grab(`${dir}/${slotLabel}_station.png`);
+    for (const u of [0, 0.2, 0.5, 0.8, 1]) { const r = await ef.holdPush(u); await sleep(300); await grab(`${dir}/${slotLabel}_push_u${String(Math.round(u * 100)).padStart(3, "0")}.png`); log(`holdPush ${u} ${r.how} item quad ${JSON.stringify((SUITE.ST["bibliothek.shelf"].items || []).find((x) => x.id === "bibliothek.marks")?.quad || null)} pose ${r.pose?.map((v) => v.toFixed(3)).join(",")} plan s ${r.plan?.s.toFixed(2)} to ${r.plan?.to.map((v) => v.toFixed(0)).join(",")}`); }
     ef.holdEnd(); await sleep(600);
   }
 
-  for (let i = 1; i <= N; i++) {
-    const tg = N === 1 ? "" : ` ${i}`;
+  for (let i = dir ? 0 : 1; i <= N; i++) {
+    const shots = i === 0, tg = shots ? " shots" : N === 1 ? "" : ` ${i}`, rec = !shots;
     if (!(await until(() => still("bibliothek.shelf"), 15000))) { out.push(`紅 第 ${i} 輪開頭不在書牆站（${scene()}）`); break; }
     await sleep(1500);
     // ① 站上點：劃線本
     const mk = document.querySelector('.pl-bibliothek-tap a[data-do="marks"]');
     if (!mk) { out.push("紅 書牆站上找不到劃線本的熱區"); break; }
     let grabbed = false;
-    await run(`enter marks${tg}`, async () => { await tap(mk); if (dir && i === 1) { await sleep(420); await grab(`${dir}/${slotLabel}_enter_marks_mid.png`); grabbed = true; } }, "#/shelf→#/marks", inDone("#/marks"), { tail: 900 });
+    await run(`enter marks${tg}`, async () => {
+      if (shots) holdMount = true;
+      await tap(mk);
+      if (shots) {
+        await sleep(330); await grab(`${dir}/${slotLabel}_enter_marks_mid.png`); grabbed = true;
+        if (await until(() => veil(), 4000)) await grab(`${dir}/${slotLabel}_enter_marks_veil.png`); else log("截圖輪：幕沒出現");
+        holdMount = false;
+      }
+    }, "#/shelf→#/marks", inDone("#/marks"), { tail: 900, rec });
     await sleep(900);
     // ② 返回：在子畫面往上滑（subview.js goBack：站內走過 → history.back()）
     const back = async (label, from) => run(label, async () => {
       if (SIM && svRoot()) { const r = svRoot().getBoundingClientRect(); await drag(r.left + r.width / 2, r.top + r.height * 0.62, r.left + r.width / 2 + 4, r.top + r.height * 0.62 - 200); }
       else history.back();
-      if (dir && i === 1) { await sleep(SIM ? 380 : 300); await grab(`${dir}/${slotLabel}_${label.replace(/\s+\d*$/, "").replace(/\s/g, "_")}_mid.png`); }
-    }, `${from}→#/shelf`, outDone, { tail: 900, dirn: "out" });
+      if (shots) { await sleep(SIM ? 380 : 300); await grab(`${dir}/${slotLabel}_${label.replace(/\s+(shots|\d+)$/, "").replace(/\s/g, "_")}_mid.png`); }
+    }, `${from}→#/shelf`, outDone, { tail: 900, dirn: "out", rec });
     await back(`back marks${tg}`, "#/marks");
     await sleep(1200);
     // ③ 近看（房間自己的放大），再點一本書（近看裡點）
@@ -121,7 +133,7 @@
     await sleep(1200);
     const spine = document.querySelector(`.pl-bibliothek-tap.close a[href="#/shelf/${books[0].slug}"]`);
     if (!spine) { out.push("紅 近看裡找不到第一本書"); break; }
-    await run(`enter book${tg}`, async () => { await tap(spine); if (dir && i === 1) { await sleep(330); await grab(`${dir}/${slotLabel}_enter_book_mid.png`); } }, `#/shelf→#/shelf/${books[0].slug}`, inDone(`#/shelf/${books[0].slug}`), { tail: 900 });
+    await run(`enter book${tg}`, async () => { await tap(spine); if (shots) { await sleep(300); await grab(`${dir}/${slotLabel}_enter_book_mid.png`); } }, `#/shelf→#/shelf/${books[0].slug}`, inDone(`#/shelf/${books[0].slug}`), { tail: 900, rec });
     await sleep(1500);
     // ④ 書頁左右翻（往左拖＝下一本；location.replace，不加歷史）
     let cur = books[0].slug;
@@ -131,19 +143,35 @@
       await drag(r.left + r.width * 0.8, r.top + r.height * 0.45, r.left + r.width * 0.15, r.top + r.height * 0.45 + 6, 240, 12);
       const ok = await until(() => location.hash === `#/shelf/${next}` && svRoot() && svFor === location.hash, 5000), t1 = performance.now();
       await sleep(900); const t2 = performance.now(); await sleep(250);
-      out.push(`${c0}–${clock()} ${`flip book${tg}`.padEnd(26)} [none] start +0ms move ${window.__stat(t0, t1)} | all ${window.__stat(t0, t2 + 200)}  #/shelf/${cur}→#/shelf/${next}（模擬子畫面；舊書頁，翻頁的畫面另一位在做，這行只驗網址與歷史）${ok && history.length === hl ? "" : `  （沒做到：歷史 ${hl}→${history.length}｜${scene()}）`}`);
+      (rec ? out : { push: (l) => log(`截圖輪 ${l}`) }).push(`${c0}–${clock()} ${`flip book${tg}`.padEnd(26)} [none] start +0ms move ${window.__stat(t0, t1)} | all ${window.__stat(t0, t2 + 200)}  #/shelf/${cur}→#/shelf/${next} （模擬子畫面；舊書頁，翻頁的畫面另一位在做，這行只驗網址與歷史）${ok && history.length === hl ? "" : `  （沒做到：歷史 ${hl}→${history.length}｜${scene()}）`}`);
       if (ok) cur = next;
       await sleep(1200);
     }
     // ⑤ 返回：拉回的是現在這一本（近看還在）
     await back(`back book${tg}`, `#/shelf/${cur}`);
     const closeOk = Boolean(document.querySelector(".pl-bibliothek-zoom")) && getComputedStyle(document.querySelector(".pl-bibliothek-zoom")).opacity === "1" && !document.querySelector(".pl-bibliothek-zoom").style.transform;
-    if (!closeOk) out.push(`紅 返回書架後不是近看（${scene()}）`);
+    if (!closeOk) out.push(`紅 第 ${i} 輪返回書架後不是近看（${scene()}）`);
     await sleep(1000);
     // ⑥ 退回書牆
     document.querySelector(".pl-bibliothek-away")?.click();
     await until(() => !pl()?.classList.contains("moving") && !document.querySelector(".pl-bibliothek-tap.close:not([hidden])"), 4000);
     await sleep(1200);
+  }
+
+  // ⑥b 推近中按收藏（排隊的出口）：點劃線本 200 ms 後點分頁列的收藏 → 不進子畫面、快走回前廳
+  {
+    await until(() => still("bibliothek.shelf"), 8000);
+    await sleep(1500);
+    const mk = document.querySelector('.pl-bibliothek-tap a[data-do="marks"]'), nav = document.querySelector('#nav a[href="#/saved"]');
+    const c0 = clock(), t0 = performance.now();
+    await tap(mk); await sleep(130); nav?.click();
+    const ok = await until(() => location.hash === "#/saved" && still("vorzimmer.axis"), 12000), t1 = performance.now();
+    await sleep(800);
+    const inf = ef.subInfo().in;
+    out.push(`${c0}–${clock()} ${"queued saved during push".padEnd(26)} [walk] start +0ms move ${window.__stat(t0, t1)} | all ${window.__stat(t0, t1 + 600)}  #/shelf→#/saved  推近 ${inf?.how || "?"}${ok && !veil() ? "" : `  （沒做到：${scene()}）`}  到達 ${(t1 - t0).toFixed(0)} ms`);
+    location.hash = "#/shelf";
+    await until(() => still("bibliothek.shelf"), 20000);
+    await sleep(1500);
   }
 
   // ⑦ 在劃線本按下方的「收藏」：快走回前廳，起點是書牆（stationAt 由錨點的 route 反查）
