@@ -191,7 +191,7 @@ export function playRecord(scene, motif) {
 // 明暗：mountSub 寫在 root 的 --sv-dark（四周暗下來）與 --sv-warm（燭光、紙面變暖），字的顏色不變。樣式由這支注入一次（同 shelf.js）。
 // 頁面與 app.js 的介面：recordsCrateView／recordsSpreadView／recordsDeckView(main, {…}) → cleanup；app.js 不再叫 wireBack（返回鍵只帶 data-sv-back）。
 const MZ = "pl-musikzimmer";
-const MZ_BACK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>`;
+const MZ_BACK = `<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="rgba(30,12,4,.55)" stroke-width="3.6"/><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.6"/></svg>`;
 const n1 = (v) => (Math.round(v * 10) / 10).toString();
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // ease-in-out (cubic)
@@ -207,24 +207,24 @@ const WOOD = "url(assets/shelf/gen_wood.png) 0 0 / 300px auto"; // 桃花心木�
 const MZ_STYLE = `
 .${MZ}-sv { position: relative; overflow: hidden; outline: none; contain: strict; color: #2b1a10; isolation: isolate;
   height: calc(100vh - var(--nav-h) - var(--dock-h) - env(safe-area-inset-bottom));
-  background: ${DAMASK} 0 0 / 60px 90px, radial-gradient(90% 60% at 50% 30%, #f1e9d9, #e3d6bf 80%), #e6dbc6; }
+  background: ${DAMASK} 0 0 / 60px 90px, radial-gradient(90% 60% at 50% 30%, #ebdfcb, #d6c5aa 85%), #dccdb4; }
 @supports (height: 100svh) { .${MZ}-sv { height: calc(100svh - var(--nav-h) - var(--dock-h) - env(safe-area-inset-bottom)); } }
 html:has(.${MZ}-sv), html:has(.${MZ}-sv) body { background: #24160e; }
+#main > .${MZ}-sv.${MZ}-hand { animation: none; } /* 頁面自己的轉場接著上一頁：不要 app 換頁的淡入（第一格就要是轉場的起點）*/
 .${MZ}-sr { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .${MZ}-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .${MZ}-stage { position: absolute; left: 0; top: 0; width: 390px; transform-origin: 0 0; }
-.${MZ}-back { z-index: 20; color: #8a6424; }
-html:has(.${MZ}-sv) .${MZ}-back { color: #8a6424; }
+.${MZ}-back { z-index: 20; color: #e2bd68; }
 /* 時段：四周暗下來（--sv-dark）、燭光與紙面變暖（--sv-warm）；字的顏色不變 */
 .${MZ}-dim, .${MZ}-glow { position: absolute; inset: 0; z-index: 12; pointer-events: none; }
 .${MZ}-dim { opacity: var(--sv-dark, 0); background: radial-gradient(80% 58% at 50% 44%, rgba(14, 6, 2, 0) 30%, rgba(14, 6, 2, .5) 72%, rgba(8, 3, 1, .8)), rgba(20, 9, 3, .3); }
 .${MZ}-glow { background: radial-gradient(42% 26% at 6% 10%, rgba(255, 196, 110, .22), rgba(255, 180, 90, 0) 70%), radial-gradient(42% 26% at 94% 10%, rgba(255, 196, 110, .22), rgba(255, 180, 90, 0) 70%); opacity: calc(.35 + var(--sv-warm, 0) * .65); }
 .${MZ}-warm { position: absolute; inset: 0; pointer-events: none; opacity: var(--sv-warm, 0); background: radial-gradient(120% 90% at 40% 30%, rgba(255, 190, 100, .18), rgba(255, 160, 70, .12)); }
 /* 換頁的那一層（頁面自己的轉場：淡成牆色，夜裡是燭光下的暗）*/
-.${MZ}-veil { position: absolute; left: -700px; right: -700px; top: -700px; bottom: -900px; z-index: 9; pointer-events: none; opacity: 0; background: radial-gradient(60% 40% at 50% 35%, #f1e9d9, #e1d3ba); }
+.${MZ}-veil { position: absolute; left: -700px; right: -700px; top: -700px; bottom: -900px; z-index: 9; pointer-events: none; opacity: 0; background: radial-gradient(60% 40% at 50% 35%, #ebdfcb, #d6c5aa); }
 .${MZ}-veil::after { content: ""; position: absolute; inset: 0; background: #1c0f07; opacity: calc(var(--sv-dark, 0) * .82); }
 /* 金、木、銅 */
-.${MZ}-wood { background: linear-gradient(rgba(58, 16, 8, .38), rgba(38, 10, 4, .5)), ${WOOD}, #4a1a0e; }
+.${MZ}-wood { background: linear-gradient(rgba(76, 58, 62, .5), rgba(58, 40, 42, .58)), ${WOOD}, #4a2a22; }
 .${MZ}-brass { display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 2px; background: var(--sc-brass-bg);
   box-shadow: inset 0 1px 1px rgba(255, 235, 190, .5), inset 0 -1px 1px rgba(60, 35, 5, .5), 0 1px 0 rgba(255, 230, 170, .25), 0 2px 4px rgba(20, 6, 0, .55); color: #4a3008; text-shadow: 0 1px 0 rgba(255, 240, 200, .5), 0 -.5px 0 rgba(60, 35, 5, .4); }
 .${MZ}-brass > * { display: block; white-space: nowrap; }
@@ -239,11 +239,12 @@ html:has(.${MZ}-sv) .${MZ}-back { color: #8a6424; }
 .${MZ}-slv-head i { display: block; width: 92px; height: 1px; margin: 5px auto 0; background: linear-gradient(90deg, rgba(176, 134, 60, 0), #b0863c 20%, #b0863c 80%, rgba(176, 134, 60, 0)); }
 .${MZ}-slv-win { position: absolute; left: 39px; top: 44px; width: 172px; height: 128px; border-radius: 50%; padding: 3px; box-sizing: border-box; background: ${GOLD};
   box-shadow: 0 0 0 2px #efe5cf, 0 0 0 3.2px rgba(122, 38, 30, .75), 0 2px 5px rgba(60, 30, 10, .3); }
-.${MZ}-slv-win img, .${MZ}-slv-win i { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #e9dcc0; }
-.${MZ}-slv-win img { opacity: 0; transition: opacity .45s ease-out; }
+.${MZ}-slv-win img, .${MZ}-slv-win i { position: relative; z-index: 1; display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #e9dcc0; }
+.${MZ}-slv-win img { position: relative; z-index: 1; opacity: 0; transition: opacity .45s ease-out; }
+.${MZ}-slv-win::before { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #f1e8d4, #d9c9aa); }
 .${MZ}-slv-win img.${MZ}-in { opacity: 1; }
 .${MZ}-slv-win i { background: radial-gradient(circle at 50% 45%, #9a2a25, #6a1616 70%); padding: 18px 50px; box-sizing: border-box; }
-.${MZ}-slv-win::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(80, 50, 10, .45), inset 0 0 12px rgba(60, 35, 10, .25);
+.${MZ}-slv-win::after { content: ""; position: absolute; inset: 3px; z-index: 2; border-radius: 50%; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(80, 50, 10, .45), inset 0 0 12px rgba(60, 35, 10, .25);
   background: linear-gradient(rgba(170, 120, 60, .1), rgba(120, 70, 20, .12)); }
 .${MZ}-slv-name { position: absolute; left: 14px; right: 14px; top: 184px; font-family: var(--serif); font-weight: 700; line-height: 1.15; letter-spacing: .1em; padding-left: .1em; white-space: nowrap; color: #2b1a10; }
 .${MZ}-slv-by { position: absolute; left: 0; right: 0; top: 212px; font: 600 10.5px/1 var(--serif); letter-spacing: .3em; padding-left: .3em; color: #7a2a22; white-space: nowrap; }
@@ -266,9 +267,9 @@ html:has(.${MZ}-sv) .${MZ}-back { color: #8a6424; }
 .${MZ}-rail { position: absolute; left: -500px; width: 1390px; top: 392px; height: 40px; z-index: 0;
   background: linear-gradient(#f6e5ab 0 2px, #c4964a 2px 4px, #6e4a18 4px 5px, rgba(0, 0, 0, 0) 5px 11px, #ecd38c 11px 13px, #a5772c 13px 16px, #5a3c12 16px 17px, rgba(0, 0, 0, 0) 17px 30px, #f1d993 30px 32px, #b3843a 32px 35px, #5a3c12 35px 36px, rgba(0, 0, 0, 0) 36px); }
 .${MZ}-wains { position: absolute; left: -500px; width: 1390px; top: 432px; height: 240px; z-index: 0;
-  background: linear-gradient(rgba(176, 134, 60, 0) 0 22px, #c9a050 22px 23px, rgba(176, 134, 60, 0) 23px 214px, #c9a050 214px 215px, rgba(0, 0, 0, 0) 215px), linear-gradient(#e9dfcc, #dfd2b9); }
+  background: linear-gradient(rgba(176, 134, 60, 0) 0 22px, #c9a050 22px 23px, rgba(176, 134, 60, 0) 23px 214px, #c9a050 214px 215px, rgba(0, 0, 0, 0) 215px), linear-gradient(#e2d4bd, #d3c2a6); }
 .${MZ}-floor { position: absolute; left: -500px; width: 1390px; top: 668px; height: 600px; z-index: 0;
-  background: linear-gradient(#3a1a0c 0 6px, #c9a050 6px 7px, #2a1208 7px 20px, rgba(0, 0, 0, .55) 20px 22px, rgba(0, 0, 0, 0) 60px), linear-gradient(rgba(60, 22, 6, .5), rgba(30, 10, 2, .7)), url(assets/shelf/herringbone_parquet.jpg) 0 0 / 150px auto, #6a3a1a; }
+  background: linear-gradient(#3a1a0c 0 6px, #c9a050 6px 7px, #2a1208 7px 20px, rgba(0, 0, 0, .55) 20px 22px, rgba(0, 0, 0, 0) 60px), linear-gradient(rgba(96, 34, 10, .42), rgba(50, 16, 4, .62)), url(assets/shelf/herringbone_parquet.jpg) 0 0 / 150px auto, #6a3a1a; }
 .${MZ}-tb-shadow { position: absolute; left: 6px; width: 378px; top: 600px; height: 90px; z-index: 1; background: radial-gradient(50% 50% at 50% 40%, rgba(30, 10, 2, .35), rgba(30, 10, 2, 0)); }
 .${MZ}-tb-leg { position: absolute; top: 600px; width: 16px; height: 170px; z-index: 1; clip-path: polygon(0 0, 100% 0, 75% 100%, 25% 100%); }
 .${MZ}-tb-leg::after { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 3px; background: ${GOLD}; }
@@ -291,15 +292,15 @@ html:has(.${MZ}-sv) .${MZ}-back { color: #8a6424; }
 .${MZ}-slot { position: absolute; left: 0; top: 0; width: 250px; height: 250px; transform-origin: 0 0; will-change: transform; pointer-events: auto; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .${MZ}-slot .${MZ}-disc { left: 5px; top: -112px; z-index: -1; }
 .${MZ}-slot .${MZ}-shade { position: absolute; inset: 0; z-index: 2; background: #1e0c05; opacity: 0; pointer-events: none; border-radius: 1.5px; }
-.${MZ}-cr-front { position: absolute; left: 40px; top: 346px; width: 310px; height: 176px; z-index: 3; border-radius: 2px 2px 0 0;
+.${MZ}-cr-front { position: absolute; left: 40px; top: 341px; width: 310px; height: 181px; z-index: 3; border-radius: 2px 2px 0 0;
   box-shadow: inset 0 0 0 1px rgba(20, 5, 0, .55), inset 0 3px 0 rgba(255, 205, 150, .18), 0 -1px 0 rgba(255, 220, 170, .2); }
 .${MZ}-cr-front::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 9px; background: linear-gradient(rgba(255, 210, 150, .22), rgba(0, 0, 0, .25)); border-bottom: 1px solid rgba(214, 172, 88, .8); }
 .${MZ}-cr-front::after { content: ""; position: absolute; left: 14px; right: 14px; top: 20px; bottom: 12px; border: 1px solid rgba(214, 172, 88, .8); border-radius: 2px; box-shadow: 0 0 0 3px rgba(0, 0, 0, 0), 0 0 0 4px rgba(214, 172, 88, .35); pointer-events: none; }
-.${MZ}-cr-lyre { position: absolute; left: 127px; top: 30px; width: 56px; height: 66px; }
-.${MZ}-cr-plate { position: absolute; left: 95px; top: 110px; width: 120px; height: 40px; gap: 3px; }
+.${MZ}-cr-lyre { position: absolute; left: 127px; top: 34px; width: 56px; height: 66px; }
+.${MZ}-cr-plate { position: absolute; left: 95px; top: 114px; width: 120px; height: 40px; gap: 3px; }
 .${MZ}-cr-plate b { font: 600 15px/1 var(--sc-caps); letter-spacing: .14em; padding-left: .14em; }
 .${MZ}-cr-plate b.zh { font: 700 12px/1 var(--serif); letter-spacing: .22em; padding-left: .22em; }
-.${MZ}-flip { position: absolute; top: 108px; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; background: none; color: #e0b862; font: 600 40px/40px var(--latin); text-shadow: 0 1px 0 rgba(0, 0, 0, .6), 0 -1px 0 rgba(255, 230, 170, .25); -webkit-tap-highlight-color: transparent; cursor: pointer; }
+.${MZ}-flip { position: absolute; top: 112px; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; background: none; color: #e0b862; font: 600 40px/40px var(--latin); text-shadow: 0 1px 0 rgba(0, 0, 0, .6), 0 -1px 0 rgba(255, 230, 170, .25); -webkit-tap-highlight-color: transparent; cursor: pointer; }
 .${MZ}-flip.l { left: 40px; } .${MZ}-flip.r { right: 40px; }
 .${MZ}-flip:disabled { opacity: .3; }
 .${MZ}-empty-card { position: absolute; left: 70px; top: 228px; width: 250px; height: 150px; z-index: 2; box-sizing: border-box; padding: 26px 22px 0; text-align: center; transform: rotate(-1.5deg); transform-origin: 50% 100%;
@@ -326,12 +327,12 @@ html:has(.${MZ}-sv) .${MZ}-back { color: #8a6424; }
 .${MZ}-al-empty { position: absolute; left: 50px; top: 150px; width: 290px; height: 160px; transform: rotate(-1.2deg); }
 .${MZ}-al .${MZ}-dim, .${MZ}-al .${MZ}-glow { z-index: 5; }
 .${MZ}-al .${MZ}-veil { z-index: 6; }
-.${MZ}-dk .${MZ}-veil { z-index: 4; }
+.${MZ}-dk .${MZ}-veil { z-index: 5; }
 
 /* ——— 唱盤頁（近看留聲機）——— */
 .${MZ}-dk .${MZ}-stage { height: 760px; }
 .${MZ}-dk-cab { position: absolute; left: -500px; width: 1390px; top: 286px; height: 270px; z-index: 0;
-  background: linear-gradient(rgba(255, 220, 170, .1), rgba(0, 0, 0, 0) 40%), linear-gradient(rgba(40, 10, 4, .5), rgba(70, 22, 10, .25)), ${WOOD}, #4a1a0e; box-shadow: inset 0 1px 0 rgba(255, 220, 170, .25), 0 -2px 6px rgba(60, 30, 10, .2); }
+  background: linear-gradient(#c9a050 0 1.5px, rgba(40, 12, 4, .55) 1.5px 3px, rgba(0, 0, 0, 0) 3px), radial-gradient(34% 16% at 50% 90%, rgba(20, 5, 0, .55), rgba(20, 5, 0, 0)), linear-gradient(rgba(20, 6, 2, .35), rgba(255, 220, 170, .1) 70%, rgba(255, 220, 170, .16)), linear-gradient(rgba(40, 10, 4, .5), rgba(70, 22, 10, .25)), ${WOOD}, #4a1a0e; box-shadow: inset 0 1px 0 rgba(255, 220, 170, .25), 0 -2px 6px rgba(60, 30, 10, .2); }
 .${MZ}-dk-edge { position: absolute; left: -500px; width: 1390px; top: 556px; height: 16px; z-index: 0; background: ${GOLD}; box-shadow: 0 3px 6px rgba(20, 4, 0, .45); }
 .${MZ}-dk-doors { position: absolute; left: -500px; width: 1390px; top: 572px; height: 420px; z-index: 0; background: linear-gradient(rgba(10, 2, 0, .5), rgba(30, 8, 3, .2) 30px, rgba(20, 5, 1, .3)), ${WOOD}, #4a1a0e; }
 .${MZ}-dk-door { position: absolute; top: 600px; width: 150px; height: 300px; z-index: 0; border: 1px solid rgba(214, 172, 88, .75); border-radius: 2px; box-shadow: 0 0 0 4px rgba(0, 0, 0, 0), 0 0 0 5px rgba(214, 172, 88, .3), inset 0 0 12px rgba(10, 2, 0, .4); }
@@ -347,12 +348,12 @@ html:has(.${MZ}-sv) .${MZ}-back { color: #8a6424; }
   box-shadow: 0 0 0 3px #b48a3c, 0 0 0 4px #4a2c08, 0 4px 8px rgba(0, 0, 0, .6); }
 .${MZ}-dk-spindle { position: absolute; left: 166px; top: 156px; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #b9bcc0 50%, #555); }
 .${MZ}-dk-corner { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #fbe7a6, #b8862f 55%, #6a4512); box-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
-.${MZ}-dk-dplane { z-index: 5; pointer-events: none; }
+.${MZ}-dk-dplane { z-index: 6; pointer-events: none; }
 .${MZ}-dk-dplane .${MZ}-disc { left: 50px; top: 40px; }
 .${MZ}-dk-sheen { position: absolute; left: 50px; top: 40px; width: 240px; height: 240px; border-radius: 50%; pointer-events: none;
   background: conic-gradient(from 200deg, rgba(255, 255, 255, 0) 0 8%, rgba(255, 245, 225, .16) 13%, rgba(255, 255, 255, 0) 19% 50%, rgba(255, 245, 225, .12) 63%, rgba(255, 255, 255, 0) 69%); }
 .${MZ}-dk-sheen::after { content: ""; position: absolute; left: 32%; top: 32%; width: 36%; height: 36%; border-radius: 50%; background: radial-gradient(circle at 40% 30%, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 60%); }
-.${MZ}-dk-aplane { z-index: 6; pointer-events: none; }
+.${MZ}-dk-aplane { z-index: 7; pointer-events: none; }
 .${MZ}-arm { position: absolute; left: 290px; top: 30px; width: 40px; height: 40px; transform-origin: 20px 20px; transform: rotate(0deg); transition: transform 1.1s cubic-bezier(.3, .7, .2, 1); }
 .${MZ}-arm-rod { position: absolute; left: 16px; top: 18px; width: 8px; height: 196px; border-radius: 4px; background: linear-gradient(90deg, #7a5214, #f6e3a0 42%, #c99a3c 60%, #6e4a12); box-shadow: 4px 6px 5px -2px rgba(10, 2, 0, .55); }
 .${MZ}-arm-head { position: absolute; left: 9px; top: 204px; width: 22px; height: 32px; border-radius: 3px 3px 6px 6px; background: linear-gradient(90deg, #2a2a2a, #6a6a6a 45%, #1c1c1c); box-shadow: inset 0 0 0 1px rgba(214, 172, 88, .7), 4px 6px 5px -2px rgba(10, 2, 0, .5); }
@@ -372,7 +373,7 @@ html:has(.${MZ}-sv) .${MZ}-back { color: #8a6424; }
 .${MZ}-dk-work.long { font-size: 15px; letter-spacing: .08em; }
 .${MZ}-dk-orig { font: italic 500 11px/1.15 var(--latin); letter-spacing: .02em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .${MZ}-dk-orig:empty { display: none; }
-.${MZ}-dk-read { position: absolute; left: 140px; top: 548px; width: 110px; height: 30px; z-index: 8; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.${MZ}-dk-read { position: absolute; left: 140px; top: 548px; width: 110px; height: 30px; z-index: 4; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .${MZ}-dk-read span { font: 700 11.5px/1 var(--serif); letter-spacing: .34em; padding-left: .34em; }
 .${MZ}-dk-hit { position: absolute; left: 62px; top: 236px; width: 266px; height: 196px; z-index: 8; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .${MZ}-dk-miss { position: absolute; left: 30px; top: 14px; width: 280px; height: 70px; padding: 0 14px; gap: 6px; }
@@ -495,14 +496,13 @@ export function recordsCrateView(main, { list, fresh = "", seen = () => {}, back
     if (live) live.textContent = `${workName(list[at].a).work}，第 ${at + 1} 張，共 ${N} 張`;
   };
   rest();
-  // 跑一段：fn(t) 每格叫一次（t 0..1），ms 後收尾
-  let anim = 0;
+  // 跑一段：fn(t) 每格叫一次（t 0..1），ms 後收尾；幾段可以同時跑（幕淡掉、唱片落下），離開時全部停
+  const anims = new Set();
   const run = (ms, fn) => new Promise((res) => {
-    cancelAnimationFrame(anim);
     if (!ms) { fn(1); res(); return; }
-    const t0 = performance.now();
-    const step = (now) => { if (off) { res(); return; } const t = Math.min(1, (now - t0) / ms); fn(t); if (t < 1) anim = requestAnimationFrame(step); else res(); };
-    anim = requestAnimationFrame(step);
+    const t0 = performance.now(), a = { id: 0 };
+    const step = (now) => { if (off) { anims.delete(a); res(); return; } const t = Math.min(1, (now - t0) / ms); fn(t); if (t < 1) a.id = requestAnimationFrame(step); else { anims.delete(a); res(); } };
+    a.id = requestAnimationFrame(step); anims.add(a);
   });
   const settleTo = (i, dir, ms) => {
     const p0 = p, p1 = dir > 0 ? -1 : dir < 0 ? 1 : 0;
@@ -550,7 +550,7 @@ export function recordsCrateView(main, { list, fresh = "", seen = () => {}, back
         run(460, (t) => { const e = easeOut(t); veil.style.opacity = (1 - e).toFixed(3); if (d) d.style.transform = `translateY(${n1(-90 * (1 - e))}px)`; }).then(() => { veil.style.opacity = ""; if (d) d.style.transform = ""; });
       }
     },
-    onLeave() { off = true; cancelAnimationFrame(anim); ro?.disconnect(); },
+    onLeave() { off = true; for (const a of anims) cancelAnimationFrame(a.id); anims.clear(); ro?.disconnect(); },
   });
   // 新到／從全部唱片回來：那張從上面放進箱子最前面（落下、輕輕擺一下）
   function dropIn(ms) {
@@ -564,8 +564,8 @@ export function recordsCrateView(main, { list, fresh = "", seen = () => {}, back
   }
   // 起手：從全部唱片回來、從唱盤回來，第一格就是轉場的起點（不閃）
   if (N && !calm()) {
-    if (fresh || handed("all")) { lift = { y: -170, r: -3.5 }; place(at, slots.get(at)); if (handed("all")) veil.style.opacity = "1"; }
-    else if (handed("deck", list[at].date)) { veil.style.opacity = "1"; const d = slots.get(at)?.firstElementChild; if (d) d.style.transform = "translateY(-90px)"; }
+    if (fresh || handed("all")) { lift = { y: -170, r: -3.5 }; place(at, slots.get(at)); if (handed("all")) { veil.style.opacity = "1"; root.classList.add(`${MZ}-hand`); } }
+    else if (handed("deck", list[at].date)) { veil.style.opacity = "1"; root.classList.add(`${MZ}-hand`); const d = slots.get(at)?.firstElementChild; if (d) d.style.transform = "translateY(-90px)"; }
   }
   // 點：最前面那張＝放上唱盤；抽屜＝全部唱片、隨機一張
   root.addEventListener("click", (e) => {
@@ -635,7 +635,7 @@ export function recordsSpreadView(main, { list, routed = () => 0, site = "" }) {
     <i class="${MZ}-glow" aria-hidden="true"></i><i class="${MZ}-dim" aria-hidden="true"></i><i class="${MZ}-veil"></i>
     <a class="sc-back ${MZ}-back" data-sv-back href="#/records/crate" aria-label="返回">${MZ_BACK}</a></div>`;
   const root = main.querySelector(`.${MZ}-al`), sc = root.querySelector(`.${MZ}-al-scroll`), size = root.querySelector(`.${MZ}-al-size`), stage = root.querySelector(`.${MZ}-stage`), veil = root.querySelector(`.${MZ}-veil`);
-  const lay = () => { const w = sc.clientWidth || 402, s = Math.max(.5, Math.min((w - 8) / 390, 1.25)); stage.style.transform = `translate(${n1((w - 390 * s) / 2)}px,0) scale(${s.toFixed(4)})`; size.style.height = `${Math.ceil(H * s)}px`; };
+  const lay = () => { const w = sc.clientWidth || 402, s = Math.max(.5, Math.min((w - 8) / 390, 1.25)), h = Math.max(H, Math.ceil((sc.clientHeight || 700) / s)); stage.style.height = `${h}px`; stage.style.transform = `translate(${n1((w - 390 * s) / 2)}px,0) scale(${s.toFixed(4)})`; size.style.height = `${Math.ceil(h * s)}px`; }; // 張數少時書桌也鋪滿整頁
   lay();
   const ro = typeof ResizeObserver === "function" ? new ResizeObserver(lay) : null;
   ro?.observe(root);
@@ -643,7 +643,7 @@ export function recordsSpreadView(main, { list, routed = () => 0, site = "" }) {
   document.title = `全部唱片｜${site}`;
   let off = false, busy = false;
   const fromCrate = handed("crate") && !calm();
-  if (fromCrate) veil.style.opacity = "1";
+  if (fromCrate) { veil.style.opacity = "1"; root.classList.add(`${MZ}-hand`); }
   // 捲動的那塊：上下滑歸捲動（不是往上滑返回）；返回鍵照樣能用
   const own = (e) => { if (sc.scrollHeight > sc.clientHeight + 1) e.stopPropagation(); };
   sc.addEventListener("pointerdown", own);
@@ -725,7 +725,7 @@ export function recordsDeckView(main, { r = null, date = "", linked = false, art
   if (h && h.to === "deck" && dplane) {
     const R = root.getBoundingClientRect(), tx = (h.cx - R.left - G.L) / G.s, ty = (h.cy - R.top - G.T) / G.s, k = h.d / G.s / 240;
     startT = `translate(${n1(tx - 195)}px,${n1(ty - (430 - 140 * k))}px) scale(${k.toFixed(4)}) perspective(1100px) rotateX(0deg)`;
-    dplane.style.transform = startT; veil.style.opacity = "1"; aplane.style.opacity = "0";
+    dplane.style.transform = startT; veil.style.opacity = "1"; aplane.style.opacity = "0"; root.classList.add(`${MZ}-hand`);
   }
   const stop = mountSub(root, {
     back: "#/records",
