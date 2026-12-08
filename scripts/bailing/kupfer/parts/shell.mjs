@@ -10,6 +10,8 @@
 //   rays：{ every:24, w:0.42, from:0.25, to:0.92, fill:"ray", dark:0.7, soft:2, wave:0.25 } 從中心往外的放射紋：每 every 度一道、佔間距的 w；
 //     沿殼從 from 到 to（0 殼尖～1 殼口）；fill＝上色（每道一塊分區，約 5 KB）、dark＝刻線（排線變密，銅版也看得到）；wave＝紋路歪扭幾分。
 //   growth：{ step:5, w:0.5 } 生長線（橫過殼面的細墨線，畫面 px 間距）；lip：{ fill:"lip", r:0.09, alpha?, mouth?:"調色盤鍵", mouthA? } 殼口一圈唇（r＝管徑的幾倍），mouth＝殼口裡面墊一片暗色。
+//     lip 另可：near:度數（只畫朝看的人那段弧）；edge:圈數＋wrap:度數（唇沿殼外緣從殼口往回走 edge 圈、再繞殼口近側 wrap 度，殼疊在身體上、身體從殼底下出來時用，schnecke2）、
+//     push（唇往殼外推，唇粗的幾倍，預設 0.3）、hatchW（唇排線粗細）、glow（唇加亮光）。
 //   umbilicus：{ r:12, fill:"mouth" } 臍孔（盤繞中心墊一小片暗色，平盤的殼用）。
 //   fill／alpha（預設 shell／shellA）、wet（預設 0.7）、layer（預設 shell）、before／after。
 // 回 pivots.shell＝盤繞中心（動畫時殼繞它轉）。
@@ -118,15 +120,24 @@ export default function shell(ctx, spec) {
   // 殼口的唇：繞著管口一圈的細管
   if (spec.lip) {
     const LP = spec.lip, f = t.fr(t.L - 0.01), rr = (LP.r ?? 0.09) * (f.a + f.b) / 2, ring = [];
-    for (let i = 0; i <= 24; i++) { const th = TAU * i / 24; ring.push(add(f.C, add(mul(f.Lat, (f.a + rr * 0.3) * sin(th)), mul(f.Up, (f.b + rr * 0.3) * cos(th))))); }
+    // near：只畫朝看的人那半圈（度數＝弧長，例 200），兩頭收尖——殼口朝下、身體從裡面出來時，遠側那半圈藏在殼壁後面（schnecke2 12-08 改）
+    let th0 = 0, span = TAU;
+    if (LP.near || LP.edge) { const vp = sub(V, mul(f.T, dot(V, f.T))); th0 = Math.atan2(f.a * dot(f.Lat, vp), f.b * dot(f.Up, vp)); span = LP.near * PI / 180; }
+    const po = LP.edge ? (LP.push ?? 0.3) : 0.3, rimPt = (F, th) => add(F.C, add(mul(F.Lat, (F.a + rr * po) * sin(th)), mul(F.Up, (F.b + rr * po) * cos(th)))); // push：唇往殼外推多少（唇粗的幾倍）
+    if (LP.edge) { // edge：唇沿殼外緣（th 0）從殼口往回走 edge 圈，再繞過殼口近側 wrap 度收尖——一道「(」包住從殼底下出來的身體根部
+      const ua = sOfTurn(Th - LP.edge * TAU), ne = 16;
+      for (let i = 0; i <= ne; i++) ring.push(rimPt(t.fr(ua + (t.L - 0.01 - ua) * i / ne), 0));
+      const sg = Math.sign(th0) || 1, nw = max(2, round((LP.wrap ?? 60) / 10));
+      if ((LP.wrap ?? 60) > 0) for (let i = 1; i <= nw; i++) ring.push(rimPt(f, sg * (LP.wrap ?? 60) * PI / 180 * i / nw));
+    } else for (let i = 0; i <= 24; i++) { const th = LP.near ? th0 + span * (i / 24 - 0.5) : TAU * i / 24; ring.push(rimPt(f, th)); }
     if (LP.mouth) { // 殼口裡面（暗的一片扁片，免得從唇圈裡看穿到紙）
       const n = 11, w = [];
       for (let i = 0; i < n; i++) { const q = i / (n - 1) * 2 - 1, h = Math.sqrt(Math.max(0, 1 - q * q)); w.push([(q + 1) / 2, f.a * h, f.a * h]); }
       units.push(ctx.flat({ name: `${t.name}Mouth`, layer, pts: [add(f.C, mul(f.Up, -f.b)), f.C, add(f.C, mul(f.Up, f.b))], w, normal: f.T,
         barbs: { side: 'none' }, rachis: 0, fill: LP.mouth, alpha: LP.mouthA, shadow: false, silhouette: false }));
     }
-    const lt = new Tube({ name: `${t.name}Lip`, pts: ring, prof: [[0, rr, rr], [1, rr, rr]], frame: 'pt', step: 0.8 });
-    ctx.kind('shellLip', { hatch: { ring: { h: 2.6, W: 1.0, g: (s) => swell(s.D, 0.3, 0.92) } }, outw: [0.5, 2.0], stipple: 4, blur: 1, glow: false, gilt: true, fill: 'lip', alpha: 'lipA', wet: 1 });
+    const lt = new Tube({ name: `${t.name}Lip`, pts: ring, prof: LP.edge ? [[0, rr * 0.05, rr * 0.05], [0.2, rr, rr], [0.8, rr, rr], [1, rr * 0.05, rr * 0.05]] : LP.near ? [[0, rr * 0.3, rr * 0.3], [0.1, rr, rr], [0.9, rr, rr], [1, rr * 0.3, rr * 0.3]] : [[0, rr, rr], [1, rr, rr]], frame: 'pt', step: 0.8 });
+    ctx.kind('shellLip', { hatch: { ring: { h: 2.6, W: LP.hatchW ?? 1.0, g: (s) => swell(s.D, 0.3, 0.92) } }, outw: [0.5, 2.0], stipple: 4, blur: 1, glow: !!LP.glow, gilt: true, fill: 'lip', alpha: 'lipA', wet: 1 });
     units.push({ name: lt.name, layer, kind: 'shellLip', t: lt, fill: LP.fill || 'lip', alpha: LP.alpha || 'lipA', rampIn: 0, rampOut: 0, shadow: false });
   }
   if (spec.before) for (const U of units) U.before = spec.before;

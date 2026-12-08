@@ -6,7 +6,7 @@
  "pivots": {
   "shell": [
    715.7,
-   475.9
+   458.3
   ]
  },
  "eye": null,
@@ -20,14 +20,14 @@
  "follow": {},
  "order": [
   "shadow",
-  "shell",
   "body",
+  "shell",
   "head"
  ],
  "stack": [
   "shadow",
-  "shell",
   "body",
+  "shell",
   "head"
  ],
  "shiny": {
@@ -41,17 +41,17 @@
   "silhouette": "同一原稿",
   "sketch": "同一原稿",
   "engraving": "同一原稿",
-  "plate": "不另出檔：stack 那幾層（shadow＋shell＋body＋head）照順序疊起來",
+  "plate": "不另出檔：stack 那幾層（shadow＋body＋shell＋head）照順序疊起來",
   "shiny": "不另出檔：同一組分層，網址後面帶 #moon／#gold／#blue（見 shiny）",
   "layers": "同一原稿；每層自帶4套顏色（不帶 #＝原色，帶 #moon／#gold／#blue＝異色）"
  },
  "bytes": {
   "shadow.svg": 12040,
-  "shell.svg": 571584,
   "body.svg": 232688,
+  "shell.svg": 517910,
   "head.svg": 58067,
-  "silhouette.svg": 19124,
-  "sketch.svg": 130231,
-  "engraving.svg": 500362
+  "silhouette.svg": 16844,
+  "sketch.svg": 122380,
+  "engraving.svg": 489618
  }
 }

@@ -2,6 +2,12 @@
  "id": "schnecke2",
  "note": "鸚鵡螺蝸（二階）：照 schnecke1 的身體加粗、殼換成平盤的對數螺線（parts/shell.mjs，spire 0、外圈包住內圈），白底赤褐放射紋、殼口一圈珍珠光；身體深灰帶細點。",
  "extends": "schnecke1",
+ "layers": [
+  "shadow",
+  "body",
+  "shell",
+  "head"
+ ],
  "spine": [
   [
    250,
@@ -183,7 +189,7 @@
    "use": "shell",
    "at": [
     665,
-    494,
+    480,
     130
    ],
    "axis": [
@@ -197,11 +203,11 @@
    "cr": 0.56,
    "ca": 0.36,
    "spire": 0,
-   "phase": -75,
+   "phase": -48,
    "hand": 1,
    "order": "u",
    "shadow": false,
-   "before": "body",
+   "after": "body",
    "hatchW": 0.75,
    "diag": false,
    "rays": {
@@ -216,8 +222,12 @@
    },
    "lip": {
     "fill": "lip",
-    "r": 0.14,
-    "mouth": "mouth"
+    "r": 0.17,
+    "edge": 0.12,
+    "wrap": 0,
+    "hatchW": 0.55,
+    "push": -0.3,
+    "glow": true
    },
    "umbilicus": {
     "r": 10,
