@@ -6,11 +6,13 @@
 //   跟底下的圖一樣兩個時段淡入淡出，看著引擎換圖跟著換（MutationObserver）；到站後挪到 .pl-ov 底下（降臨環火焰的光暈蓋在它上面）。補圖與熱區的資料是 palace/vorzimmer.data.js
 //   （共同底子/blender/palace/rooms/vorzimmer_tex.py --app 產生）。
 // - 平面圖：點了到近看（#/saved/plan）。
-// 近看站 vorzimmer.plan：每一間一塊熱區（格子，加上從格子邊到房名外緣、至少 44 點高的一條），網址是那一間的；
-//   引擎一路穿堂走過去，還沒蓋好的房間打開它現在的內頁（舞廳、花園還沒有內頁，蓋好以前不給點）。
+// 近看站 vorzimmer.plan：每一間一塊熱區（格子，加上從格子邊到房名外緣、至少 44 點高的一條）。蓋好的房間開那一間的門檻
+//   （#/saved/<key>，前廳是 #/saved；一、8 社長 12-06 23:2x「點平面圖之後不要進子畫面」），引擎不走路、直接換場，平面圖上的字飛下來
+//   變成房名（enfilade.js flyCut；字從哪裡起飛由這裡的 planWords 給）；還沒蓋好的房間打開它現在的內頁（舞廳、花園還沒有內頁，蓋好以前不給點）。
+//   點熱區時在 .pl 記一筆 data-plan-tap（時間與網址），引擎靠它分辨「點平面圖上的前廳」與返回鍵、往上滑（後兩者照舊轉身走回門檻）。
 // 只動 transform 與 opacity；藏起來時不走。
 import { esc, twNow } from "../util.js";
-import { ROUTES } from "../palace/suite.js";
+import { ROUTES, ORDER, ST, NAMES } from "../palace/suite.js";
 import { RACK, PLAN } from "../palace/vorzimmer.data.js";
 
 const DIR = "assets/palace/", SAFE = [24, 130, 780, 1560];
@@ -69,6 +71,22 @@ function hotLink(route, label, rects) {
 }
 const clampSafe = ([x0, y0, x1, y1]) => [Math.max(SAFE[0], x0), Math.max(SAFE[1], y0), Math.min(SAFE[2], x1), Math.min(SAFE[3], y1)];
 const verb = (route) => (route === "#/saved" ? "回到" : ROUTES[route] ? "走進" : "打開");
+// 平面圖上一間的連結：蓋好的（suite.js 的 ORDER 有它的門檻）到它的門檻（前廳 #/saved、其他 #/saved/<key>，跟引擎 enfilade.js ROUTES 同一個規則），
+// 不到內頁站；還沒蓋好的照舊開 PLAN 的 route（原頁）
+const nth = (key) => ORDER.findIndex((id) => ST[id].room === key);
+const hrefOf = (r) => { const i = nth(r.key); return i < 0 ? r.route : i === 0 ? "#/saved" : `#/saved/${r.key}`; };
+// 平面圖上刻的房名（共同底子/blender/palace/rooms/vorzimmer_tex.py labels()：德文在上、中文在下；左邊的靠右對齊、右邊的靠左對齊，
+// 整塊以引線的高度置中）——中文那一行每個字的方框 [左, 上, 字級]，圖的像素座標。PLAN 只有熱區（格子＋到房名外緣的一條，以引線置中），
+// 字的位置照 12-07 那張圖（vorzimmer.plan noon）量：字級 22、字距 0.14 字、跟格子邊隔 21.7（左）／20.7（右）、中文那一行的中心在引線下 8.8，
+// 德文長到折成兩行（超過 14 個字母，現在只有 KUPFERSTICH-／KABINETT）再低 8.2。平面圖重刻字（字級、字距、位置）要重量（編輯部自訂）。
+const WORDS = { em: 22, track: 0.14, inL: 21.7, inR: 20.7, dy: 8.8, dy2: 8.2, wrap: 14 };
+export function planWords(key) {
+  const r = PLAN.find((x) => x.key === key);
+  if (!r || nth(key) < 0) return null;
+  const [c, b] = r.rects, left = b[0] < c[0], zh = [...r.zh], e = WORDS.em, w = zh.length * e + (zh.length - 1) * WORDS.track * e;
+  const x0 = left ? c[0] - WORDS.inL - w : c[2] + WORDS.inR, cy = (b[1] + b[3]) / 2 + WORDS.dy + ((NAMES?.[key]?.[1] || "").length > WORDS.wrap ? WORDS.dy2 : 0);
+  return zh.map((ch, j) => [x0 + j * e * (1 + WORDS.track), cy - e / 2, e]);
+}
 // 還沒有內頁的房間（dims.py 註明：舞廳、花園）：蓋好以前點了會掉到今日頭版（app.js 的 else viewFront），平面圖上先不給點；
 // 那一站算好（suite.js 的 ROUTES 有它）就自己恢復
 const NO_PAGE = new Set(["#/ballsaal", "#/wish"]);
@@ -76,8 +94,8 @@ const NO_PAGE = new Set(["#/ballsaal", "#/wish"]);
 export function wire(root, id, d, ctx) {
   const off = [], hot = document.createElement("div");
   hot.className = "pl-vorzimmer-hot";
-  if (id === "vorzimmer.plan") { // tap a room on the plan: walk the enfilade there (or open its page, if not built yet)
-    hot.innerHTML = PLAN.filter((r) => ROUTES[r.route] || !NO_PAGE.has(r.route)).map((r) => hotLink(r.route, verb(r.route) + r.zh, r.rects)).join("");
+  if (id === "vorzimmer.plan") { // tap a room on the plan: straight to its threshold (or open its page, if not built yet)
+    hot.innerHTML = PLAN.filter((r) => ROUTES[r.route] || !NO_PAGE.has(r.route)).map((r) => hotLink(hrefOf(r), verb(r.route) + r.zh, r.rects)).join("");
   } else if (id === "vorzimmer.axis") {
     const pl = item(ctx.st, "vorzimmer.plan");
     if (pl) hot.innerHTML = hotLink("#/saved/plan", "看平面圖", [clampSafe(ctx.bbox(pl.quad))]);
@@ -125,6 +143,7 @@ export function wire(root, id, d, ctx) {
       // drawn here while the address already names where the link goes (app.js draws 收藏's threshold for #/saved/plan opened
       // cold, or after 下拉更新): the same address would not move, so step back to this station's own address and on again
       const href = e.target.closest("a")?.getAttribute("href");
+      if (href) root.dataset.planTap = `${Date.now()} ${href}`; // 引擎（go）讀了就清：這一步是點這裡的熱區來的（一、8）
       if (href && href === location.hash && ctx.st.route && href !== ctx.st.route) { e.preventDefault(); history.replaceState(history.state, "", ctx.st.route); location.hash = href; }
     });
     root.append(hot);
