@@ -14,7 +14,7 @@
 // 生靈的骨架照 art.js 的 layers()（manifest.order／pivots／follow），層名不寫死：名字裡有 head／tail／wing／body／lid／eye／shadow 的
 //   才給對應的動作（回頭、甩尾、振翅、呼吸、眨眼），其他照疊、跟著整隻動。分層沒有異色（舊格式）時，異色那隻改用整張典藏異色（整隻動）。
 // 場景照這一處的棲地（跟觀測鏡 scope.js 同一套讀法，場景員 12-08 的鍵）：art/kupfer/scene/manifest.json 的
-//   habitats[棲地] = { bg, stage, moss?, drip? }（沒有 habitats＝三處都用 bg.svg，苔與簷滴只在窗簷；傳說沒有棲地：夜在露台、其餘在窗簷）、
+//   habitats[棲地] = { bg, stage, moss?, drip?, rain?（false＝室內，雨天不落雨） }（沒有 habitats＝三處都用 bg.svg，苔與簷滴只在窗簷；傳說沒有棲地：夜在露台、其餘在窗簷）、
 //   tints[時辰] = { color, opacity, blend }、fog = { file, x,y,w,h, opacity, blend }（霧天才疊；沒有圖就兩團柔霧）、
 //   skyNight = { file, x,y,w,h, habitats, moon:{cx,cy,r} }（夜裡、列到的棲地；月相照 look() 的 wx.moonAge）。
 //   由下往上照 manifest.order（場景員 12-08）：bg、生靈（stage）與窗簷的苔、色調、夜空、霧、雨、簷滴（夜空在色調之上）。
@@ -160,7 +160,7 @@ function sceneOf(sm, habitat, slot, cat) {
     bg: sceneUrl(hm.bg) || sceneUrl("bg.svg"),
     moss: hm.moss || old ? sceneUrl(typeof hm.moss === "string" || fileOf(hm.moss) ? hm.moss : "moss.svg") : null,
     mossGeo: sm.moss, mossBase: sm.mossBase,
-    rain: rainy ? sceneUrl(fileOf(hm.rain) || fileOf(sm.rain) || "rain.svg") : null,
+    rain: rainy && hm.rain !== false ? sceneUrl(fileOf(hm.rain) || fileOf(sm.rain) || "rain.svg") : null,
     drip: rainy && (hm.drip || old) ? sceneUrl(typeof hm.drip === "string" || fileOf(hm.drip) ? hm.drip : "drip.svg") : null,
     fog: fog ? { url: sceneUrl(fog), rect: rectOf(fog), opacity: Number.isFinite(fog.opacity) ? fog.opacity : 1, blend: typeof fog.blend === "string" ? fog.blend : null } : null,
     fogSoft: cat === "fog" && !(fog && sceneUrl(fog)),

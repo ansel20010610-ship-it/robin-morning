@@ -80,7 +80,8 @@
     "y": 549,
     "w": 641,
     "h": 481
-   }
+   },
+   "rain": false
   },
   "terrace": {
    "bg": "terrace.svg",

@@ -1827,7 +1827,7 @@ def main(argv):
     old_bytes = {k: v for k, v in man.get('bytes', {}).items() if k in ('scene/bg.svg', 'scene/moss.svg', 'scene/rain.svg', 'scene/drip.svg')}
     man['habitats'] = {
         "eaves": {"bg": "bg.svg", "stage": man['stage'], "moss": True, "drip": True},
-        "edge": {"bg": "edge.svg", "stage": stage_at(E.FEET, E.CENTER)},
+        "edge": {"bg": "edge.svg", "stage": stage_at(E.FEET, E.CENTER), "rain": False},  # 溫室裡：雨天不畫落雨
         "terrace": {"bg": "terrace.svg", "stage": stage_at(T.FEET, T.CENTER)},
     }
     man['tints'] = TINTS

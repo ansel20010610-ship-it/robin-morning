@@ -584,9 +584,11 @@ export function mountScope() {
     moving = null;
     setPos(Number.isFinite(p) ? p : pos);
   }
+  // 室內那一處（manifest habitats[棲地].rain === false，溫室林緣）雨天不畫落雨
+  function dry() { root.classList.toggle("is-dry", (habM(HABS[cur]) || {}).rain === false); }
   function goTo(i, instant) {
     i = Math.max(0, Math.min(HABS.length - 1, i));
-    cur = i; lastHab = HABS[i]; markDial();
+    cur = i; lastHab = HABS[i]; markDial(); dry();
     halt();
     const from = pos;
     if (instant || RM || Math.abs(from - i) < 0.002) { setPos(i); root.classList.remove("is-moving"); return; }
@@ -699,6 +701,7 @@ export function mountScope() {
     const [sm, tm] = await Promise.all([json("scene/manifest.json"), json("trace/manifest.json"), cssReady()]);
     if (dead) return;
     SM = sm && typeof sm === "object" ? sm : {}; TM = tm && typeof tm === "object" ? tm : {};
+    dry();
     fit();
     const srcs = sceneSetup();
     const first = refresh();
