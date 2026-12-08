@@ -377,8 +377,7 @@ async function showLetter(f, animDone) {
   const S = session("letter");
   const done = !animDone && !!L.done;
   S.root.innerHTML = `${defs(S.n)}<div class="bl-so-dim"></div>${rid(letterHtml(L, done), S.n)}`;
-  const sg = signer(L);
-  await Promise.all([css(), handFont(`親愛的台中會友：維也納，${L.text}敬祝${BLESS[L.season] || "時安"}學會祕書謹啟${sg ? sg.short + sg.de : ""}${"〇一二三四五六七八九十月日"}`)]);
+  await Promise.all([css(), letterFonts(L)]);
   if (S.dead) return;
   const paper = S.$(".bl-so-paper"), dim = S.$(".bl-so-dim"), x = S.$(".bl-so-x");
   paper.style.opacity = "0"; dim.style.opacity = "0"; x.style.opacity = "0";
@@ -413,11 +412,48 @@ async function showLetter(f, animDone) {
   ]);
   if (animDone) {
     await opening;
+    const sparks = S.halt ? [] : makeSparks(S, paper); // 金屑趁信攤開後這段靜的時候先擺好（透明），印落下時只動 transform／opacity
     if (!S.halt) await S.wait(520);
-    if (!S.halt) await stampDown(S, paper);
+    if (!S.halt) await stampDown(S, paper, sparks);
     syncSeals(true);
   }
   await S.ended; // 關掉才 resolve
+}
+// 信上用到的字：手寫字（只抓這封信的字）、學會名、金印上的字。list＝[[CSS 字型, 字], …]（字型、字級照 society.css 與圖上的字）
+const handText = (L, sg) => `親愛的台中會友：維也納，${L.text}敬祝${BLESS[L.season] || "時安"}學會祕書謹啟${sg ? sg.short + sg.de : ""}${"〇一二三四五六七八九十月日"}`;
+function letterList(L) {
+  const sg = signer(L), so = L.society || {}, hand = `17px ${HAND}, "Kaiti TC", serif`;
+  return [[hand, handText(L, sg)], [`16px ${HAND}, "Kaiti TC", serif`, handText(L, sg)], ["27px 'Pinyon Script', cursive", sg ? sg.de : ""],
+    ["700 20px 'Shippori Mincho B1', 'Noto Serif TC', serif", so.zh || ""], ["700 18px 'Shippori Mincho B1', 'Noto Serif TC', serif", "已完成"],
+    ["600 13px 'Cormorant SC', 'Cormorant Garamond', serif", so.de || ""], ["600 6.5px 'Cormorant SC', 'Cormorant Garamond', serif", "LERCHENGESELLSCHAFTWIEN"]];
+}
+function letterFonts(L) { return Promise.all([handFont(handText(L, signer(L))), fontLoad(letterList(L).slice(3))]); }
+// 琥珀那段畫上去的字：木盒銅牌、行李籤
+const AMBER_TEXT = [["700 12.5px 'Shippori Mincho B1', 'Noto Serif TC', serif", "百靈博物學會"], ["700 15px 'Cormorant SC', 'Cormorant Garamond', serif", "WIEN"]];
+const amberFonts = () => fontLoad(AMBER_TEXT);
+function fontLoad(list) {
+  const fs = typeof document !== "undefined" ? document.fonts : null;
+  if (!fs || typeof fs.load !== "function") return Promise.resolve();
+  return Promise.all(list.map(([f, t]) => fs.load(f, t).catch(() => null)));
+}
+// 先備字（meet.js 在收到卡停著的時候叫，box＝遭遇頁的根）：信、琥珀一出來那一下，WebKit 才第一次載、第一次拿那幾個網路字型畫字，
+// 量到停 100～500 ms（三、11 順手員）。這裡先載好，再在 box 最底下（桌面整塊蓋住、看不到）用同樣字型、字級把字畫一遍（meet.js paintFonts）
+export function warmUp(evs, box) {
+  const list = Array.isArray(evs) ? evs : [];
+  const jobs = [css()], paint = [];
+  try {
+    const lt = list.find((e) => e && e.t === "letter_done");
+    if (lt) jobs.push(G.ready().then(() => { const L = letterData(lt); paint.push(...letterList(L)); return letterFonts(L); }));
+    if (list.some((e) => e && e.t === "amber_found")) { paint.push(...AMBER_TEXT); jobs.push(amberFonts()); }
+  } catch { /* ignore */ }
+  return Promise.all(jobs).then(() => {
+    if (!box || !box.isConnected || !paint.length) return;
+    const w = document.createElement("div");
+    w.className = "bl-so-fontwarm"; w.setAttribute("aria-hidden", "true");
+    w.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none;color:#1c1108;white-space:nowrap;line-height:1.3";
+    for (const [font, t] of paint) { if (!t) continue; const sp = document.createElement("span"); sp.style.cssText = "display:block"; sp.style.font = font; sp.textContent = [...new Set(t)].join(""); w.append(sp); }
+    box.prepend(w);
+  }).catch(() => null);
 }
 // 德文學會名放不下一行就縮（最小 11 px；裝飾字）
 function fitDe(root) {
@@ -426,8 +462,22 @@ function fitDe(root) {
   let fz = 13; de.style.fontSize = `${fz}px`;
   while (fz > 11 && de.scrollWidth > head.clientWidth + 0.5) { fz -= 0.25; de.style.fontSize = `${fz}px`; }
 }
+// 金屑 12 粒（印的中心，信紙座標；用 offset 算，信紙在動畫裡也一樣）。三、11 順手員：原本在印落下那一格才建，WebKit 那一格多停
+function makeSparks(S, paper) {
+  const st = S.$(".bl-so-stamp");
+  if (!st) return [];
+  let x = st.offsetWidth / 2, y = st.offsetHeight / 2;
+  for (let e = st; e && e !== paper; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
+  const out = [];
+  for (let i = 0; i < 12; i++) {
+    const s = document.createElement("span"); s.className = "bl-so-spark"; s.innerHTML = sparkSvg;
+    s.style.left = `${f1(x - 7)}px`; s.style.top = `${f1(y - 7)}px`; s.style.opacity = "0";
+    paper.append(s); out.push(s);
+  }
+  return out;
+}
 // 完成那一刻：金印從上面壓下來、信紙一震、金屑迸開、金光流過印面；接著金笛送到信尾
-async function stampDown(S, paper) {
+async function stampDown(S, paper, sparks) {
   const st = S.$(".bl-so-stamp"), fl = S.$(".bl-so-flute");
   await S.play(st, [
     { opacity: 0, transform: "translate(10px,-40px) scale(2.1) rotate(-34deg)" },
@@ -436,20 +486,14 @@ async function stampDown(S, paper) {
   ], { duration: 560, easing: "cubic-bezier(.5,0,.75,.4)" });
   if (S.halt) return;
   S.play(paper, [{ transform: "none" }, { transform: "translateY(3px) scale(.994)" }, { transform: "none" }], { duration: 230, easing: "ease-out" });
-  // 金屑：從印的中心迸出去
-  const box = st.getBoundingClientRect(), pb = paper.getBoundingClientRect();
-  const cx = box.left + box.width / 2 - pb.left, cy = box.top + box.height / 2 - pb.top;
-  const sparks = [];
-  for (let i = 0; i < 12; i++) {
-    const s = document.createElement("span"); s.className = "bl-so-spark"; s.innerHTML = sparkSvg;
-    s.style.left = `${f1(cx - 7)}px`; s.style.top = `${f1(cy - 7)}px`; s.style.opacity = "0";
-    paper.append(s); sparks.push(s);
+  // 金屑：從印的中心迸出去（makeSparks 先擺好的那 12 粒）
+  for (let i = 0; i < sparks.length; i++) {
+    const s = sparks[i];
     const a = (i / 12) * Math.PI * 2 + 0.3, r = 52 + (i % 3) * 16, k = 0.6 + (i % 4) * 0.18;
     S.play(s, [{ opacity: 1, transform: "translate(0,0) scale(.4)" }, { opacity: 0, transform: `translate(${f1(Math.cos(a) * r)}px,${f1(Math.sin(a) * r)}px) scale(${f1(k)}) rotate(90deg)` }], { duration: 760, easing: "cubic-bezier(.15,.7,.3,1)" });
   }
   S.play(st.querySelector(".bl-so-shine i"), [{ transform: "translateX(-130%)" }, { transform: "translateX(130%)" }], { duration: 900, delay: 120, easing: "ease-in-out" });
-  await S.wait(700);
-  sparks.forEach((s) => s.remove());
+  await S.wait(700); // 金屑演完是透明的，留在信紙上到信關掉一起拆（當下拆掉 WebKit 要重畫信紙）
   if (S.halt) return;
   // 金笛：從信尾外面滑進來
   await S.play(fl, [{ opacity: 0, transform: "translate(-46px,34px) rotate(-26deg)" }, { opacity: 1, transform: "translate(0,0) rotate(0deg)" }], { duration: 760, easing: "cubic-bezier(.2,.8,.3,1)" });
@@ -522,7 +566,7 @@ async function amberFound() {
   await G.ready().catch(() => {});
   const S = session("amber");
   S.root.innerHTML = `${defs(S.n, AMBER_DEFS)}${rid(stageHtml(`<div class="bl-so-rays">${raysSvg}</div><div class="bl-so-glow">${glowSvg}</div>${crateHtml(`<div class="bl-so-lump">${amberSvg()}</div>`)}`), S.n)}`;
-  await css();
+  await Promise.all([css(), Promise.race([amberFonts(), new Promise((r) => setTimeout(r, 1200))])]);
   const dim = S.$(".bl-so-dim"), x = S.$(".bl-so-x"), lump = S.$(".bl-so-lump"), glow = S.$(".bl-so-glow"), rays = S.$(".bl-so-rays");
   const [back, front, lid, tag, twine] = crateParts(S), crate = [back, front, lid, tag, twine];
   for (const el of [dim, x, lump, glow, rays, ...crate]) el.style.opacity = "0";

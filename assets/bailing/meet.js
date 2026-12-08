@@ -86,6 +86,43 @@ const rgbOf = (v) => {
 const kindOf = (n) => (/shadow/i.test(n) ? "shadow" : /lid/i.test(n) ? "lids" : /eye/i.test(n) ? "eyes" : /head/i.test(n) ? "head"
   : /tail/i.test(n) ? "tail" : /wing/i.test(n) ? "wing" : /body|torso/i.test(n) ? "body" : "other");
 
+// 網路字型先備好（三、11 順手員）：iPhone 同款 WebKit 量到，收到卡、委託信、琥珀一出來那一下各停 100～500 ms，原因是那一刻才
+// 第一次用到那幾個網路字型（Google Fonts 照字分檔）：半路載檔、整頁重排，載好了第一次拿它畫字也很貴（換成系統字就不停）。
+// 所以 ①先載（warmFonts）②再在桌面底下、被桌面整個蓋住看不到的地方，用同樣的字型、字級把那些字畫一遍（paintFonts）。只動畫法，不改字。
+// fontList：[[元素或 CSS 字型字串, 要的字], …] → [[CSS 字型, 不重複的字], …]；元素就照它算好的字型、字級
+export function fontList(pairs) {
+  const out = [];
+  for (const [who, text] of pairs) {
+    const t = [...new Set(String(text ?? ""))].join("");
+    if (!who || !t.trim()) continue;
+    let font = typeof who === "string" ? who : null;
+    if (!font) { try { const cs = getComputedStyle(who); if (cs.fontFamily) font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize || "16px"} ${cs.fontFamily}`; } catch { /* ignore */ } }
+    if (font) out.push([font, t]);
+  }
+  return out;
+}
+export function warmFonts(list) {
+  const fs = typeof document !== "undefined" ? document.fonts : null;
+  if (!fs || typeof fs.load !== "function") return Promise.resolve();
+  return Promise.all(list.map(([font, t]) => fs.load(font, t).catch(() => null)));
+}
+// 在 box 最底下（第一個子元素，後面的桌面整塊蓋過去）用這些字型把字畫一遍；字色同底色。cls 給前綴（bl-mt-／bl-so-）
+export function paintFonts(box, list, cls) {
+  if (!box || !list.length || typeof document === "undefined") return null;
+  const w = document.createElement("div");
+  w.className = cls; w.setAttribute("aria-hidden", "true");
+  w.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none;color:#1c1108;white-space:nowrap;line-height:1.3";
+  for (const [font, t] of list) { const sp = document.createElement("span"); sp.style.cssText = "display:block"; sp.style.font = font; sp.textContent = t; w.append(sp); }
+  box.prepend(w);
+  return w;
+}
+// 一塊裡面每段字（含 SVG 的 text／textPath、圖還沒好時排出來的 alt）＝[元素, 字]，給 warmFonts
+function textPairs(box) {
+  const out = [];
+  if (box) box.querySelectorAll("*").forEach((el) => { let t = el.getAttribute("alt") || ""; for (const n of el.childNodes) if (n.nodeType === 3) t += n.textContent; if (t.trim()) out.push([el, t]); });
+  return out;
+}
+
 const jsonCache = new Map();
 function getJSON(url) {
   if (!jsonCache.has(url)) jsonCache.set(url, fetch(url).then((r) => (r.ok ? r.json().catch(() => null) : null)).catch(() => { jsonCache.delete(url); return null; }));
@@ -1192,6 +1229,23 @@ export function openMeet(uid, { onClose } = {}) {
     }
   }
 
+  // 卡上的字（種名、科、脾氣、出處、曲名、異色與形態牌、郵戳）：開頁時先載好字型，收到那一下不再半路載字
+  let cardList = null;
+  function cardFontList() {
+    const fam = (G.speciesData()?.families || {})[sp.family] || {}, kinds = R?.shiny?.kinds || {};
+    const forms = Array.isArray(sp.forms) ? sp.forms.map((x) => x.zh || "").join("") : "";
+    const tt = stir.music && stir.tune ? tuneTitle(stir.tune) : "";
+    const digits = "0123456789.:・ cm";
+    const pmFont = "600 12px 'Noto Serif TC', serif";
+    return fontList([
+      [$(".bl-zh"), sp.zh], [$(".bl-de"), sp.de], [$(".bl-la"), sp.latin], [$(".bl-mt-fz"), `${fam.zh || ""}·${stir.temper || ""}${Object.values(SIZE_ZH).join("")}${digits}`],
+      [$(".bl-famde"), fam.de], [$(".bl-rar"), RAR_ZH[sp.rarity]], [$(".bl-src"), sp.source], [$(".bl-cap b"), "身長脾氣"], [$(".bl-plate"), sp.zh],
+      ["600 12px 'Noto Serif TC', 'Songti TC', serif", `${Object.values(kinds).join("")}異色${forms}${tt}？`],
+      [pmFont, `台中・${Object.values(WX_ZH).join("")}首次收錄${digits}`], ["400 15px 'Old Standard TT', 'Cormorant Garamond', serif", digits],
+      ...textPairs(page), // 「收好」牌這類已經在頁上的字
+    ]);
+  }
+
   // ——— 五、這一隻的個體卡（照試玩頁的圖鑑紙；從雷達那一格長出來） ———
   const cellTf = () => {
     const w = SHEET.w, h = sheet.offsetHeight || SHEET.w * 1.5, c = cellAt(ci);
@@ -1246,7 +1300,8 @@ export function openMeet(uid, { onClose } = {}) {
       } else if (!dn.seen) nu.textContent = "？？？";
     } else nx.hidden = true;
     nu.hidden = !nu.childNodes.length;
-    await Promise.race([Promise.all(els.map((e) => decodeEl(e))), wait(2500)]);
+    // 圖解碼完、字型也載好（開頁時多半已載，這裡補個體才有的字）才上畫面
+    await Promise.race([Promise.all([...els.map((e) => decodeEl(e)), warmFonts(fontList(textPairs(page)))]), wait(2500)]);
     if (dead) return;
     const from = cellTf();
     set(sheet, from, 0.4); set(veil, null, 0); set(keepBtn, null, 0);
@@ -1274,6 +1329,9 @@ export function openMeet(uid, { onClose } = {}) {
     await wait(500);
     if (dead) return;
     setPhase("page");
+    // 卡片停著讓人看的時候，接下來學會那段（委託信、琥珀）要用的字先載（society.js warmUp；載不到學會就算了）
+    const soEv = fxAll.filter((e) => e && (e.t === "amber_found" || e.t === "letter_done"));
+    if (soEv.length) later(() => { soP.then((so) => { if (!dead && so && typeof so.warmUp === "function") so.warmUp(soEv, root); }); }, 300);
   }
   async function closeCard() {
     if (phase !== "page") return;
@@ -1497,9 +1555,9 @@ export function openMeet(uid, { onClose } = {}) {
     placeItems();
     set(liq, `scaleY(${liqLevel()})`, null); vialState();
     layout();
-    // 先解碼再上畫面（art.js 的隊一次最多 4 張）
+    // 先解碼再上畫面（art.js 的隊一次最多 4 張）；收到卡上會出現的字也一起先載（見 warmFonts）
     const urls = [hab.bg, hab.moss, hab.rain, hab.drip, hab.fog?.url, hab.sky?.url].filter(Boolean);
-    await Promise.race([Promise.all([decodeUrls(urls), ...crImgs.map((e) => decodeEl(e)), ...cellEls.map((e) => decodeEl(e))]), wait(4000)]);
+    await Promise.race([Promise.all([decodeUrls(urls), ...crImgs.map((e) => decodeEl(e)), ...cellEls.map((e) => decodeEl(e)), warmFonts(cardList = cardFontList())]), wait(4000)]);
     if (dead || finished) return;
     await deskOn; await nextFrame();
     if (dead || finished) return;
@@ -1510,7 +1568,8 @@ export function openMeet(uid, { onClose } = {}) {
     radar.style.visibility = ""; tray.style.visibility = "";
     play(radar, [{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: "ease-out" });
     play(tray, [{ transform: "translateY(30px)", opacity: 0 }, { transform: "translateY(0px)", opacity: 1 }], { duration: 420, easing: "cubic-bezier(.2,.8,.3,1)" });
-    nextFrame().then(() => { if (!dead) root.classList.remove("is-boot-fx"); });
+    nextFrame().then(() => { if (!dead) root.classList.remove("is-boot-fx"); })
+      .then(nextFrame).then(nextFrame).then(() => { if (!dead && cardList) paintFonts(root, cardList, "bl-mt-fontwarm"); }); // 卡上的字先在桌面底下畫一遍（見 paintFonts）
     blinkLoop(); mossLoop();
     await wait(420);
     if (dead || finished) return;
