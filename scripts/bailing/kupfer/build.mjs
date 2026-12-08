@@ -1768,6 +1768,7 @@ const manifest = {
 };
 for (const [k, v] of Object.entries(written)) manifest.bytes[k] = v;
 if (outputs.includes('layers')) write('manifest.json', JSON.stringify(manifest, null, 1) + '\n'); // 只出剪影的（下一階）不寫 manifest
+if (R.regal && outputs.includes('layers')) await (await import(pathToFileURL(path.join(HERE, 'regal.mjs')).href)).default({ R, OUT, manifest, written, write }); // 傳說的流金畫風（regal.mjs）；沒寫 regal 不載入
 let tot = 0, totz = 0;
 for (const [k, v] of Object.entries(written)) {
   const z = zlib.gzipSync(fs.readFileSync(path.join(OUT, k)), { level: 9 }).length; tot += v; totz += z;
