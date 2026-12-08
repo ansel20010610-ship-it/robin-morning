@@ -194,6 +194,7 @@ html:has(.${GV}), html:has(.${GV}) body { background: #2a0a10; }
 if (typeof document !== "undefined" && !document.querySelector(`style[data-${GV}]`)) {
   const s = document.createElement("style"); s.setAttribute(`data-${GV}`, ""); s.textContent = GV_STYLE; document.head.append(s);
 }
+if (typeof Image === "function") { const im = new Image(); im.decoding = "async"; im.src = GV_TILE; } // 花緞的遮罩先抓（第一次從牆上點進來，幕淡掉時花已經在）
 const gvN = (v) => (Math.round(v * 10) / 10).toString();
 const gvClamp = (v, a, b) => Math.max(a, Math.min(b, v));
 // 安全區上緣（狀態列）：探一次
