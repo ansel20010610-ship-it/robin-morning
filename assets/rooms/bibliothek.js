@@ -209,7 +209,7 @@ export function wire(root, id, d, c) {
       links.push([`#/shelf/${e.slug}`, `《${e.title}》`, [l, r[1] - 24, rr - l, r[3] - r[1] + 48], r]);
     });
     if (face && L.close.face) { const r = bb(L.close.face); links.push([`#/shelf/${face.slug}`, `《${face.title}》${reading && face.slug === reading.slug ? "，正在讀" : ""}`, [r[0] - 18, r[1] - 20, r[2] - r[0] + 36, r[3] - r[1] + 120], r]); }
-    closeTaps = document.createElement("div"); closeTaps.className = "pl-bibliothek-tap close"; closeTaps.hidden = true;
+    closeTaps = document.createElement("div"); closeTaps.className = "pl-bibliothek-tap pl-bibliothek-close"; closeTaps.hidden = true;
     closeTaps.innerHTML = `<button type="button" class="pl-bibliothek-away" aria-label="退回書牆"></button>` + links.map(([href, label, rect]) => `<a href="${esc(href)}" style="${pc(rect)}" aria-label="${esc(label)}"></a>`).join("");
     [...closeTaps.querySelectorAll("a")].forEach((a, i) => a.addEventListener("click", (e) => {
       e.preventDefault();
