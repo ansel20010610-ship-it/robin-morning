@@ -19,7 +19,7 @@ export default function larva(ctx, sp) {
   const first = R.seams ? 'tail' : 'body', last = R.seams ? 'head' : 'body';
   ctx.kind('proleg', {
     hatch: { ring: { h: 3.0, W: 1.2, g: (s) => swell(s.D, 0.28, 0.92) } },
-    outw: [0.5, 2.0], stipple: 1.2, blur: 1.2, glow: false, gilt: false, fill: 'proleg', alpha: 'prolegA', wet: 0.3, hammer: false,
+    outw: [0.5, 2.0], stipple: 3.2, blur: 1.2, glow: false, gilt: false, fill: 'proleg', alpha: 'prolegA', wet: 0.3, hammer: false,
   }, { shared: true });
   const G = sp.segs;
   if (G) {

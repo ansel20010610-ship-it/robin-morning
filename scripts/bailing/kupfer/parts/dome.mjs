@@ -17,11 +17,11 @@ export default function dome(ctx, sp) {
   const { PI, sin, cos, max } = Math;
   ctx.kind('dome', {
     hatch: { ring: { h: 3.4, W: 1.3, g: (s) => swell(s.D, 0.3, 0.92) }, long: { h: 4.6, W: 1.0, c: 0.1, g: (s) => swell(s.D, 0.55, 0.96, 1) } },
-    outw: [0.7, 2.6], stipple: 2.2, blur: 1.8, glow: false, gilt: false, fill: 'cap', alpha: 'capA', wet: 0.3, hammer: true,
+    outw: [0.7, 2.6], stipple: 3.4, blur: 1.8, glow: false, gilt: false, fill: 'cap', alpha: 'capA', wet: 0.3, hammer: true,
   }, { shared: true });
   ctx.kind('stalk', {
     hatch: { ring: { h: 3.2, W: 1.3, g: (s) => swell(s.D, 0.26, 0.92) }, long: { h: 4.4, W: 1.0, c: 0.1, g: (s) => swell(s.D, 0.5, 0.95, 1) } },
-    outw: [0.6, 2.2], stipple: 1.2, blur: 1.4, glow: false, gilt: false, fill: 'stalk', alpha: 'stalkA', wet: 0.15, hammer: false,
+    outw: [0.6, 2.2], stipple: 3.2, blur: 1.4, glow: false, gilt: false, fill: 'stalk', alpha: 'stalkA', wet: 0.15, hammer: false,
   }, { shared: true });
   const SHAPES = {
     cap: [[0, 0], [0.04, 0.3], [0.15, 0.6], [0.35, 0.83], [0.6, 0.95], [0.85, 1], [1, 0.97]],

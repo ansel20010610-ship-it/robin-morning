@@ -15,7 +15,7 @@ export default function branch(ctx, sp) {
   const { PI, sin, cos, max, abs } = Math;
   ctx.kind('bark', {
     hatch: { ring: { h: 3.4, W: 1.2, g: (s) => swell(s.D, 0.28, 0.92) }, long: { h: 4.2, W: 1.0, c: 0.1, g: (s) => swell(s.D, 0.5, 0.95, 1) } },
-    outw: [0.6, 2.3], stipple: 1.6, blur: 1.4, glow: false, gilt: true, fill: 'bark', alpha: 'barkA', wet: 0.15, hammer: true,
+    outw: [0.6, 2.3], stipple: 3.2, blur: 1.4, glow: false, gilt: true, fill: 'bark', alpha: 'barkA', wet: 0.15, hammer: true,
   }, { shared: true });
   if (sp.tips && sp.tips.leaf) ctx.kind('leaf', { flat: true, outw: [0.45, 1.3], glow: false, gilt: false, fill: 'folium', alpha: 'foliumA', wet: 0.1, hammer: false }, { shared: true });
   const R = rng(sp.seed ?? 5), nm = sp.name || 'br', layer = sp.layer || 'body', ord = sp.before ? { before: sp.before } : sp.after ? { after: sp.after } : {};
