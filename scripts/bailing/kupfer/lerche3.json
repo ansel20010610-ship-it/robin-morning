@@ -1,0 +1,564 @@
+{
+ "id": "lerche3",
+ "extends": "nacht2",
+ "note": "高飛雲雀（甲，三、7 lerche 線）：比雲雀修長、站得更挺，冠羽豎著、喙微張在唱；翅特別長，初級飛羽細長過尾（primaries reach 1.45、fan 6，兩片柳葉）；縱紋只刻淺線、幾乎看不見，整隻偏天空的灰白。從 nacht2 起手，地面站法同 lerche1／2（原稿寫全，不 extends lerche2）。",
+ "spine": [
+  [
+   300,
+   619.3,
+   292
+  ],
+  [
+   322,
+   610.7,
+   301
+  ],
+  [
+   350,
+   611.6,
+   300
+  ],
+  [
+   375,
+   622.2,
+   289
+  ],
+  [
+   396,
+   640.5,
+   270
+  ],
+  [
+   420,
+   663.5,
+   246
+  ],
+  [
+   454,
+   686.6,
+   222
+  ],
+  [
+   498,
+   705.8,
+   202
+  ],
+  [
+   546,
+   717.4,
+   190
+  ],
+  [
+   594,
+   725.1,
+   182
+  ],
+  [
+   638,
+   728.9,
+   178
+  ],
+  [
+   678,
+   730.8,
+   176
+  ],
+  [
+   712,
+   730.8,
+   176
+  ]
+ ],
+ "radius": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0.004,
+   22,
+   24
+  ],
+  [
+   0.015,
+   34,
+   38
+  ],
+  [
+   0.05,
+   42,
+   48
+  ],
+  [
+   0.11,
+   45,
+   51
+  ],
+  [
+   0.2,
+   42,
+   48
+  ],
+  [
+   0.27,
+   44,
+   54
+  ],
+  [
+   0.36,
+   54,
+   70
+  ],
+  [
+   0.47,
+   58,
+   76
+  ],
+  [
+   0.58,
+   57,
+   74
+  ],
+  [
+   0.7,
+   50,
+   62
+  ],
+  [
+   0.8,
+   40,
+   48
+  ],
+  [
+   0.9,
+   30,
+   32
+  ],
+  [
+   0.96,
+   18,
+   18
+  ],
+  [
+   1,
+   0,
+   0
+  ]
+ ],
+ "belly": 1.04,
+ "seams": {
+  "neck": 0.27,
+  "tail": 0.88,
+  "under": 30,
+  "over": 16
+ },
+ "limbs": [
+  {
+   "name": "legFar",
+   "side": "far",
+   "at": 0.58,
+   "root": [
+    0.3,
+    -0.45
+   ],
+   "joints": [
+    [
+     -6,
+     4,
+     -30
+    ],
+    [
+     4,
+     2,
+     -60,
+     6
+    ],
+    [
+     6,
+     0,
+     0,
+     4
+    ]
+   ],
+   "prof": [
+    [
+     0,
+     10,
+     10
+    ],
+    [
+     0.3,
+     6,
+     6
+    ],
+    [
+     0.55,
+     3.4,
+     3.4
+    ],
+    [
+     0.92,
+     3,
+     3
+    ],
+    [
+     1,
+     2.4,
+     2.4
+    ]
+   ],
+   "toes": {
+    "beta": [
+     180,
+     -22,
+     0,
+     22
+    ],
+    "len": [
+     38,
+     22,
+     28,
+     22
+    ],
+    "r": 2.6
+   }
+  },
+  {
+   "name": "legNear",
+   "side": "near",
+   "at": 0.63,
+   "root": [
+    0.3,
+    -0.45
+   ],
+   "joints": [
+    [
+     -6,
+     4,
+     -30
+    ],
+    [
+     20,
+     2,
+     -60,
+     6
+    ],
+    [
+     6,
+     0,
+     0,
+     4
+    ]
+   ],
+   "prof": [
+    [
+     0,
+     10,
+     10
+    ],
+    [
+     0.3,
+     6,
+     6
+    ],
+    [
+     0.55,
+     3.4,
+     3.4
+    ],
+    [
+     0.92,
+     3,
+     3
+    ],
+    [
+     1,
+     2.4,
+     2.4
+    ]
+   ],
+   "toes": {
+    "beta": [
+     180,
+     -22,
+     0,
+     22
+    ],
+    "len": [
+     38,
+     22,
+     28,
+     22
+    ],
+    "r": 2.6
+   }
+  }
+ ],
+ "eye": {
+  "s": 0.11,
+  "theta": 1.32,
+  "r": 12,
+  "protrude": 0.3,
+  "up": 0.08,
+  "dome": 1.14,
+  "pupil": "round",
+  "far": "hide",
+  "ring": {
+   "w": 2.6,
+   "fill": "eyeRing"
+  }
+ },
+ "view": {
+  "elev": 16,
+  "light": [
+   -0.36,
+   -0.22,
+   0.9
+  ],
+  "fit": [
+   110,
+   110,
+   1040,
+   790
+  ]
+ },
+ "tone": {
+  "skin": 0.8,
+  "stripe": 0.45,
+  "amb": 0.4,
+  "spec": 16,
+  "hl0": 0.38,
+  "hl1": 0.72
+ },
+ "layers": [
+  "shadow",
+  "tail",
+  "body",
+  "wing",
+  "head",
+  "eyes",
+  "lids"
+ ],
+ "zones": [
+  {
+   "fill": "belly",
+   "alpha": "bellyA",
+   "th": [
+    1.6,
+    3.1416
+   ],
+   "soft": 12,
+   "tone": 1.15
+  },
+  {
+   "fill": "throat",
+   "alpha": "bellyA",
+   "th": [
+    1.5,
+    3.1416
+   ],
+   "s": [
+    0.04,
+    0.26
+   ],
+   "soft": 7,
+   "tone": 1.15
+  },
+  {
+   "fill": "brow",
+   "alpha": "bellyA",
+   "th": [
+    0.82,
+    1.08
+   ],
+   "s": [
+    0.05,
+    0.25
+   ],
+   "soft": 4,
+   "tone": 1.15
+  },
+  {
+   "fill": "toe",
+   "th": [
+    0,
+    3.1416
+   ],
+   "units": [
+    "legNear",
+    "legFar"
+   ],
+   "soft": 2
+  }
+ ],
+ "parts": [
+  {
+   "use": "beak",
+   "at": 0.04,
+   "len": 72,
+   "width": 13,
+   "depth": 15,
+   "gape": 12,
+   "pitch": -12,
+   "drop": 0.4,
+   "pale": "beakPale",
+   "mouth": "gape",
+   "shape": "cone"
+  },
+  {
+   "use": "feather",
+   "what": "crest",
+   "at": 0.1,
+   "th": 0,
+   "pose": "up",
+   "n": 6,
+   "len": 40,
+   "w": 4.2,
+   "lean": 40,
+   "span": 0.035,
+   "fill": "crest",
+   "alpha": "crestA",
+   "spread": 30
+  },
+  {
+   "use": "feather",
+   "what": "tail",
+   "at": 0.92,
+   "up": 0.1,
+   "n": 6,
+   "len": 165,
+   "w": 17,
+   "droop": 10,
+   "spread": 8,
+   "roll": 28,
+   "round": 0.1,
+   "fork": 0.4,
+   "fill": "tailF",
+   "alpha": "tailFA",
+   "fringe": {
+    "w": 3,
+    "fill": "white"
+   },
+   "under": {
+    "n": 3,
+    "len": 50,
+    "w": 17,
+    "fill": "belly",
+    "alpha": "bellyA",
+    "shape": "lens"
+   }
+  },
+  {
+   "use": "wing",
+   "at": 0.33,
+   "th": -0.95,
+   "len": 400,
+   "depth": 110,
+   "droop": -32,
+   "tilt": 14,
+   "wrap": 0.5,
+   "primaries": {
+    "reach": 1.45,
+    "fan": 6,
+    "w": 9,
+    "fringe": {
+     "w": 1.6,
+     "fill": "fringe",
+     "side": "left"
+    }
+   },
+   "secondaries": {
+    "fringe": {
+     "w": 3.2,
+     "fill": "white"
+    }
+   },
+   "tertials": {
+    "fringe": {
+     "w": 3.5,
+     "fill": "fringe"
+    }
+   },
+   "greater": {
+    "fringe": {
+     "w": 2.5,
+     "fill": "fringe"
+    }
+   },
+   "median": {
+    "fringe": {
+     "w": 2,
+     "fill": "fringe"
+    }
+   },
+   "lesser": {
+    "n": 4
+   }
+  },
+  {
+   "use": "pattern",
+   "streaks": {
+    "n": 34,
+    "seed": 3,
+    "s": [
+     0.08,
+     0.74
+    ],
+    "th": [
+     0.0,
+     0.85
+    ],
+    "len": [
+     0.04,
+     0.1
+    ],
+    "w": 3.5,
+    "dark": 0.3
+   }
+  }
+ ],
+ "palette": {
+  "body": "#b7b2a5",
+  "bodyA": 0.8,
+  "shade": "#3a3a40",
+  "edge": "#2c2a2a",
+  "belly": "#f5f3ee",
+  "bellyA": 0.6,
+  "throat": "#faf8f4",
+  "brow": "#f6f4ee",
+  "crest": "#8f8a80",
+  "crestA": 0.86,
+  "white": "#fbfaf6",
+  "toe": "#cbb2a2",
+  "beak": "#6e6860",
+  "beakPale": "#d6cfc4",
+  "gape": "#d9b26a",
+  "vane": "#a29e94",
+  "flight": "#77746e",
+  "tertial": "#8a867e",
+  "covert": "#aaa69c",
+  "fringe": "#ecebe4",
+  "tailF": "#7e7a72",
+  "tailFA": 0.86,
+  "eyeRing": "#efede6",
+  "sky": "#b4c2d2"
+ },
+ "shinies": {
+  "moon": {
+   "brow": "#ffffff",
+   "crest": "#b4c0d0",
+   "white": "#ffffff"
+  },
+  "gold": {
+   "brow": "#f8e8b0",
+   "crest": "url(#goldBody)",
+   "white": "#fff0b8"
+  },
+  "blue": {
+   "brow": "#ffffff",
+   "crest": "#4a72b8",
+   "white": "#ffffff"
+  }
+ }
+}
