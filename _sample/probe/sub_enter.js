@@ -1,5 +1,5 @@
 // 二、1 共同鏡頭：書房的進出（點劃線本＝站上點、近看裡點一本書＝近看裡點、書頁左右翻、返回拉回、在劃線本按收藏），用真的 PointerEvent 走。
-// ?go=sub_enter&slot=<標籤>&t=<台北分鐘>[&n=2][&dir=<截圖夾>][&sim=0][&vt=0]
+// ?go=sub_enter&slot=<標籤>&t=<台北分鐘>[&n=2][&dir=<截圖夾>][&sim=0][&vt=0][&pu=0,0.2,…]
 // sim（預設 1）：劃線本、書頁還是舊頁（另一位施工員正在改成 mountSub），探針替它們掛 subview.js 的 mountSub（模擬接法）：
 //   root＝main 裡那一頁的外框（.wrap.marks／.sc-page）、back "#/shelf"；書頁 pages＝書架上的書（同 app.js 的 shelf()），settle 用 location.replace
 //   換成 #/shelf/<相鄰那本>（不加歷史，派工說的做法）。app.js 是換頁時才叫上一頁的 cleanup；這裡由 hashchange 的捕獲聽者先叫（at-target 時捕獲的
@@ -109,7 +109,9 @@
   // 停格：推近停在 20／50／80／100%（截圖看有沒有破相），再回站上
   if (dir) {
     await grab(`${dir}/${slotLabel}_station.png`);
-    for (const u of [0, 0.2, 0.5, 0.8, 1]) { const r = await ef.holdPush(u); await sleep(300); await grab(`${dir}/${slotLabel}_push_u${String(Math.round(u * 100)).padStart(3, "0")}.png`); log(`holdPush ${u} ${r.how} item quad ${JSON.stringify((SUITE.ST["bibliothek.shelf"].items || []).find((x) => x.id === "bibliothek.marks")?.quad || null)} pose ${r.pose?.map((v) => v.toFixed(3)).join(",")} plan s ${r.plan?.s.toFixed(2)} to ${r.plan?.to.map((v) => v.toFixed(0)).join(",")}`); }
+    // pu＝停哪幾格（時間的比例，逗號隔開）；預設 0／20／50／80／100%。有路上的關鍵格（push.bibliothek.marks.*）時另加 42／57／70%＝位置約 38／60／78%，落在兩張關鍵格中間
+    const PU = (q.get("pu") || "0,0.2,0.5,0.8,1").split(",").map(Number).filter((x) => x >= 0 && x <= 1);
+    for (const u of PU) { const r = await ef.holdPush(u); await sleep(300); await grab(`${dir}/${slotLabel}_push_u${String(Math.round(u * 100)).padStart(3, "0")}.png`); log(`holdPush ${u} ${r.how} item quad ${JSON.stringify((SUITE.ST["bibliothek.shelf"].items || []).find((x) => x.id === "bibliothek.marks")?.quad || null)} pose ${r.pose?.map((v) => v.toFixed(3)).join(",")} plan s ${r.plan?.s.toFixed(2)} to ${r.plan?.to.map((v) => v.toFixed(0)).join(",")} keys ${(r.keys || []).length} w ${JSON.stringify(r.w || [])}`); }
     ef.holdEnd(); await sleep(600);
   }
 

@@ -25,6 +25,7 @@ ap.add_argument('--n', type=int, default=2)
 ap.add_argument('--out', default=str(RR.R / '房間' / '02_bibliothek' / '量測' / '二1_進出'))
 ap.add_argument('--nogl', action='store_true')
 ap.add_argument('--no-shots', action='store_true')
+ap.add_argument('--pu', default='', help='截圖輪推近停哪幾格（時間的比例，逗號隔開；預設 0,0.2,0.5,0.8,1）')
 ap.add_argument('--vt0', action='store_true', help='關掉 startViewTransition（診斷）')
 ap.add_argument('--only', default='', help='book：只量近看那幾段（診斷用；輸出 diag_<時段>.out，verify_room 不掃）')
 a = ap.parse_args()
@@ -45,6 +46,8 @@ for slot in a.slots.split(','):
         params['only'] = a.only
     if a.vt0:
         params['vt'] = 0
+    if a.pu:
+        params['pu'] = a.pu
     pre = '｜'.join(x.strip() for x in [
         subprocess.run('pmset -g | grep lowpowermode', shell=True, capture_output=True, text=True).stdout,
         subprocess.run('ps -Ao pcpu,comm -r | head -4 | tail -3', shell=True, capture_output=True, text=True).stdout.replace('\n', ' / ')])

@@ -503,7 +503,7 @@ const GLR = new Map(), RIGS = new Map(); // a move's pictures on the GPU, by its
 let PENDING = 0;
 const MAKING = new Set(); // the GLR promises not settled yet
 const rigKey = (kind, A, B, mix) => { const sl = (id) => (srcOf(id) || P.ST[id]).slots; return `${kind}:${A}>${B}|${pairOf(sl(A), mix)}|${pairOf(sl(B), mix)}`; };
-const viewKeys = () => new Set([...RIGS.values()].flatMap((x) => [...x.path.flatMap((y) => [y.v.key, y.wv?.v.key]), x.wide?.key]).filter(Boolean));
+const viewKeys = () => new Set([...RIGS.values()].flatMap((x) => [...[x, ...Object.values(x.lines || {})].flatMap((l) => l.path.flatMap((y) => [y.v.key, y.wv?.v.key])), x.wide?.key]).filter(Boolean)); // (推近：每一樣東西那條路上的關鍵格也留著)
 // the context as it is now (walkgl.js glReady: made anew if the GPU took it away). One made since the moves here were made: they are
 // let go (and each rig keeps the context it was made on, ep: one made on an older one is never drawn)
 let GL_EP = -1;
@@ -521,7 +521,7 @@ function glRig(kind, A, B, mix) {
     for (const k of [...GLR.keys()]) if (k.startsWith(base)) { GLR.delete(k); RIGS.delete(k); stale = true; }
     PENDING++;
     let failed = false; // (a picture or a depth that would not load: not kept as "cannot", made again the next time it is wanted)
-    p = (kind === "step" ? stepRig(A, B, mix) : kind === "wall" ? wallRig(A, B, mix) : kind === "push" ? pushRig(A, mix) : turnRig(A, B, mix)).catch((e) => { console.warn("move by depth off:", e?.message); failed = true; return null; }).then((r) => {
+    p = (kind === "step" ? stepRig(A, B, mix) : kind === "wall" ? wallRig(A, B, mix) : kind === "push" ? pushRig(A, mix) : kind === "pushk" ? pushKeysRig(A, mix) : turnRig(A, B, mix)).catch((e) => { console.warn("move by depth off:", e?.message); failed = true; return null; }).then((r) => {
       PENDING--; MAKING.delete(p);
       if (r) r.ep = ep;
       if (r && GLR.get(key) === p) RIGS.set(key, r);
@@ -569,11 +569,52 @@ async function wallRig(A, B, mix) {
   const all = await viewsOf([{ id: A, src: srcOf(A), m: 0 }, { id: B, src: srcOf(B), m: 1 }], mix);
   return all && { kind: "wall", A, B, path: all };
 }
-// 推近（二、1 共同鏡頭）：只有這一站自己的圖（跟轉身到這一站那一副共用 GPU 上的同一張）；相機從站往那樣東西走（pushPose）
+// 推近（二、1 共同鏡頭）：這一站自己的圖（跟轉身到這一站那一副共用 GPU 上的同一張）；相機從站往那樣東西走（pushPlan）。
+// 路上的關鍵格（push.<錨點>.<位置百分比>，kind walk；共同底子/工具/重算.sh 的 push_keys 照 pushPlan 算的位置）另一副（glRig "pushk"）：
+// 一樣東西一條（lines[錨點]），跟一、8 平面圖側移同一套——照走到哪裡（位置投影到 P0→P1 的比例 lam），前後兩張各信多少。
+// 分開兩副：只有站圖那副一下就好（圖已在 GPU 上），點得快的時候不等關鍵格載完（PUSHK_WAIT 內沒好就照舊只用站圖）；ready() 先備兩副。
+// 只在這些時候用：站顯示的是本來的圖（白布等變體那幾天沒有對應的關鍵格）、每一張都在這一次 pushPlan 的直線上（1 cm 內、同一個 yaw；
+// 錨點的框改過、沒重算就不用）、都載得到；不然那一樣東西照舊只用站圖。最後一張在終點（100%）時，終點就用它的位置（差不到 1 mm），
+// 停下那一格是它原樣。
+const PUSHK_WAIT = 200; // 編輯部自訂：點下去最多等關鍵格那一副多久（ready() 備好了就是 0）
+const pushLam = (P0, P1) => { const d = [0, 1, 3].map((i) => P1[i] - P0[i]), n = d.reduce((s, v) => s + v * v, 0) || 1; return (p) => [0, 1, 3].reduce((s, i, k) => s + (p[i] - P0[i]) * d[k], 0) / n; };
+const pushIds = (it) => (it?.quad ? Object.keys(P.ST).filter((id) => P.ST[id].kind === "walk" && id.startsWith(`push.${it.id}.`)) : []);
+const hasPushKeys = (A) => srcOf(A)?.key === A && (P.ST[A]?.items || []).some((it) => pushIds(it).length);
 async function pushRig(A, mix) {
   if (!glReady(W, H)) return null;
-  const all = await viewsOf([{ id: A, src: srcOf(A) }], mix);
+  const all = await viewsOf([{ id: A, src: srcOf(A), lam: 0 }], mix);
   return all && { kind: "push", A, path: all };
+}
+async function pushKeysRig(A, mix) {
+  if (!glReady(W, H) || !hasPushKeys(A)) return null;
+  const all = await viewsOf([{ id: A, src: srcOf(A), lam: 0 }], mix);
+  if (!all) return null;
+  const r = { kind: "push", A, path: all, lines: {} };
+  for (const it of P.ST[A].items || []) {
+    const ids = pushIds(it);
+    if (!ids.length) continue;
+    const { P0, P1 } = pushPlan(A, it), lam = pushLam(P0, P1), off = (p) => { const k = lam(p); return Math.hypot(...[0, 1, 3].map((i) => p[i] - (P0[i] + (P1[i] - P0[i]) * k))); };
+    const keys = ids.map((id) => ({ id, src: srcOf(id), lam: lam(poseOf(P.ST[id])) })).sort((a, b) => a.lam - b.lam);
+    if (ids.some((id) => Math.abs((P.ST[id].yaw || 0) - P0[2]) > 0.01 || off(poseOf(P.ST[id])) > 0.01) || keys.some((k) => !k.src || k.lam <= 0.01 || k.lam > 1.01)) continue;
+    const vs = await viewsOf([all[0], ...keys], mix).catch(() => null);
+    if (!vs) continue;
+    const last = keys[keys.length - 1];
+    r.lines[it.id] = { kind: "push", A, lam, P0, P1: last.lam > 0.99 ? poseOf(P.ST[last.id]) : P1, path: vs };
+  }
+  return Object.keys(r.lines).length ? r : null;
+}
+// 推近那一樣東西用的一副：關鍵格那副有它就是那一條（同一個 GPU 繪圖環境：ep 跟著），沒有就是 null
+function pushLine(r, item) {
+  const l = r?.lines?.[item];
+  if (!l) return null;
+  l.ep = r.ep;
+  return l;
+}
+// 點下去／拉回時：那一樣東西有路上的關鍵格、PUSHK_WAIT 內備得好就用那一條；不然只有站圖那副（等 wait）；GPU 不能用就 null
+async function pushRigFor(at, item, mix, wait) {
+  if (glStale() || !glNow()) return null;
+  if (hasPushKeys(at)) { const l = pushLine(await Promise.race([glRig("pushk", at, at, mix), nap(PUSHK_WAIT)]), item); if (l) return l; }
+  return Promise.race([glRig("push", at, at, mix), nap(wait)]);
 }
 // how much each picture is believed at a pose: the two on either side of it along the move (each wholly itself at its own
 // pose), and on a step the next threshold's wide look a little, to fill what neither sees (walkgl.js: a picture only counts
@@ -595,8 +636,8 @@ function weightsAt(r, pose) {
   } else if (r.kind === "wall") { // 沿牆走：照走到哪裡，兩站各信多少（各在自己那一站時全信自己）
     const ya = P.ST[r.A].loc[1], yb = P.ST[r.B].loc[1];
     l = bracket(r.path, "m", clamp((pose[1] - ya) / (yb - ya || 1)));
-  } else if (r.kind === "push") { // 推近：只有這一站自己那一張
-    l = [{ view: r.path[0].v, w: 1, id: r.path[0].id }];
+  } else if (r.kind === "push") { // 推近：有路上的關鍵格（pushLine）就照走到哪裡，前後兩張；沒有就只有這一站自己那一張
+    l = r.lam ? bracket(r.path, "lam", r.lam(pose)) : [{ view: r.path[0].v, w: 1, id: r.path[0].id }];
   } else {
     const lam = r.lam({ loc: pose, yaw: pose[2] });
     l = bracket(r.path, "lam", lam);
@@ -686,8 +727,21 @@ function warm(r, kind) {
   if (WARM.has(r) || document.hidden) return false; // (not while the app is in the background: no work sent to the GPU then)
   const g = glNow();
   if (!g || r.ep !== glEpoch()) return false;
+  if (r.kind === "push") { // 推近：站與每一條路上的每一張都上一次 GPU（一畫兩張：在相鄰兩張中間）
+    const ls = r.lines ? Object.values(r.lines) : [r];
+    glWarm(g, poseOf(P.ST[r.A]), [{ view: r.path[0].v, w: 1, id: r.A }], { F: F_PX, c: VP });
+    for (const l of ls) {
+      for (let i = 1; i < l.path.length; i += 2) {
+        const a = l.path[i], b = l.path[i + 1] || l.path[i - 1], k = (a.lam + b.lam) / 2, pose = l.P0.map((v, j) => (j === 2 ? v : v + (l.P1[j] - v) * k));
+        glWarm(g, pose, [{ view: a.v, w: 0.5, id: a.id }, { view: b.v, w: 0.5, id: b.id }], { F: F_PX, c: VP });
+      }
+      WARM.add(l);
+    }
+    WARM.add(r);
+    return true;
+  }
   const s = kind === "step" ? { kind, A: r.A, B: r.B, L: r.M, fw: true, m0: 0, m1: 0 } : kind === "wall" ? { kind, A: r.A, B: r.B } : { kind, A: r.A, S: r.S, m0: 0 };
-  const pose = kind === "push" ? poseOf(P.ST[r.A]) : segPose(s, 0.5);
+  const pose = segPose(s, 0.5);
   glWarm(g, pose, weightsAt(r, pose), { F: F_PX, c: VP });
   WARM.add(r);
   return true;
@@ -1057,7 +1111,7 @@ function ready(at) {
   for (const [id, e] of Object.entries(P.ST)) if (e.axis === at || id === P.ST[at]?.axis) mixImages(id, mix).catch(() => {}); // the room's pages, decoded
   const jobs = [];
   // 推近（二、1）：站上有東西點了開子畫面的（錨點有 route，例：書房的劃線本）才備；只是這一站自己那張，轉身到這裡時已在 GPU 上
-  if (P.ST[at]?.kind === "page" && (P.ST[at].items || []).some((a) => { const r = routeOf(P.ST[at], a); return r && !openRoutes().has(r); })) jobs.push(["push", at, at]);
+  if (P.ST[at]?.kind === "page" && (P.ST[at].items || []).some((a) => { const r = routeOf(P.ST[at], a); return r && !openRoutes().has(r); })) { jobs.push(["push", at, at]); if (hasPushKeys(at)) jobs.push(["pushk", at, at]); }
   if (i >= 0 && i + 1 < P.ORDER.length) jobs.push(["step", ax, P.ORDER[i + 1]]);
   if (i > 0) jobs.push(["step", P.ORDER[i - 1], ax]);
   for (const a of [P.ORDER[i], P.ORDER[i - 1], P.ORDER[i + 1]].filter(Boolean)) for (const [id, e] of Object.entries(P.ST)) if (e.kind === "page" && e.axis === a) jobs.push(["turn", a, id]);
@@ -1386,7 +1440,7 @@ export function enterSub(spec = {}) {
     const mix = live.mix || nowMix(), hv = hvOf(root);
     if (zl) { el = zl; T0 = performance.now(); await play(el, zoomFrames(fit2d(spec.rect, hv), hv, true), SUBV.zoomMs); return land("zoom"); }
     const plan = pushPlan(at, it);
-    const r = !glStale() && glNow() ? await Promise.race([glRig("push", at, at, mix), nap(GL_WAIT)]) : null;
+    const r = await pushRigFor(at, it.id, mix, GL_WAIT); // 有路上的關鍵格（劃線本）就用那一條
     if (!here()) return null;
     const g = r && r.ep === glEpoch() ? glNow() : null;
     if (g && glAlive(g)) { // 照深度推近
@@ -1397,7 +1451,7 @@ export function enterSub(spec = {}) {
       if (!here()) return null;
       wrap = document.createElement("div"); wrap.className = "pl-walk pl-glw pl-push";
       wrap.append(g.canvas, L.o); live.box.append(wrap); fasten(L, q);
-      const seg = { kind: "push", P0: plan.P0, P1: plan.P1 };
+      const seg = { kind: "push", P0: plan.P0, P1: r.P1 || plan.P1 }; // (有終點那張關鍵格：停在它的位置)
       const draw = (u) => { const pose = segPose(seg, u); if (!glDraw(g, pose, weightsAt(r, pose), { F: F_PX, c: VP, dbg: PROBE.dbg, tone })) return false; carryLayer(L, pose, true); live.pose = pose; return true; };
       if (draw(0)) {
         T0 = performance.now();
@@ -1495,7 +1549,7 @@ function subArrive(root) {
     const S = P.ST[at], it = (S.items || []).find((a) => a.id === sb.item && a.quad), mix = live.mix || nowMix();
     if (!it) { await fadeLeave(ls, SUBV.quick); return; }
     const plan = pushPlan(at, it);
-    const r = !glStale() && glNow() ? await Promise.race([glRig("push", at, at, mix), nap(SUBV.wait)]) : null;
+    const r = await pushRigFor(at, it.id, mix, SUBV.wait);
     if (!here()) return;
     const g = r && r.ep === glEpoch() ? glNow() : null;
     if (g && glAlive(g)) { // 照深度倒著走
@@ -1506,7 +1560,7 @@ function subArrive(root) {
       if (!here()) return;
       wrap = document.createElement("div"); wrap.className = "pl-walk pl-glw pl-push";
       wrap.append(g.canvas, L.o); live.box.append(wrap); fasten(L, q);
-      const seg = { kind: "push", P0: plan.P1, P1: plan.P0 };
+      const seg = { kind: "push", P0: r.P1 || plan.P1, P1: plan.P0 };
       const draw = (u) => { const pose = segPose(seg, u); if (!glDraw(g, pose, weightsAt(r, pose), { F: F_PX, c: VP, dbg: PROBE.dbg, tone })) return false; carryLayer(L, pose, true); live.pose = pose; return true; };
       if (draw(0)) {
         SUBNOW.out = { how: "gl", t0: performance.now(), t1: 0 };
@@ -1634,9 +1688,9 @@ export function wireEnfilade(root, d) {
 // height, A's when not given);
 // holdTurn: the turn from threshold A to page S at u of its time (m0: met at speed, out: the way back). Each returns "gl" or "2d".
 let HOLD = null;
-async function hold(kind, A, B, pose) {
+async function hold(kind, A, B, pose, item) {
   if (!mounted()) return null;
-  const mix = live.mix || nowMix(), r = await glRig(kind, A, B, mix);
+  const mix = live.mix || nowMix(), r = kind === "push" && item ? (pushLine(await glRig("pushk", A, A, mix), item) || (await glRig(kind, A, B, mix))) : await glRig(kind, A, B, mix);
   if (!r) {
     if (kind !== "step") return "none";
     const r2 = await rig(A, B, mix), wrap = document.createElement("div"); wrap.className = "pl-walk"; wrap.style.cssText = `--vx:${f(r2.vp[0])}px;--vy:${f(r2.vp[1])}px`;
@@ -1665,12 +1719,14 @@ export async function holdAt(p, A = P.ORDER[0], B = P.ORDER[1]) {
   return hold("step", A, B, [SA.loc[0], SA.loc[1] + (SB.loc[1] - SA.loc[1]) * p, SA.yaw || 0, zAlong(SA.loc[2], SB.loc[2], p)]);
 }
 export const holdPose = (pose, kind = "turn", A = "bibliothek.axis", B = "bibliothek.shelf") => hold(kind, A, B, pose.length > 3 ? pose : [...pose.slice(0, 3), P.ST[A]?.loc[2]]);
-// probe only（二、1）：推近停在 u（0＝站、1＝停下那一格）那一格，回傳 { how, pose, plan }
-export function holdPush(u, item = "bibliothek.marks", at = live?.at) {
+// probe only（二、1）：推近停在 u（0＝站、1＝停下那一格）那一格，回傳 { how, pose, plan, keys（用到的關鍵格；空的＝只有站圖）, w（這一格各張的權重）}
+export async function holdPush(u, item = "bibliothek.marks", at = live?.at) {
   const it = (P.ST[at]?.items || []).find((a) => a.id === item);
-  if (!mounted() || !it) return Promise.resolve({ how: "none" });
-  const plan = pushPlan(at, it), pose = segPose({ kind: "push", P0: plan.P0, P1: plan.P1 }, u);
-  return hold("push", at, at, pose).then((how) => ({ how, pose, plan }));
+  if (!mounted() || !it) return { how: "none" };
+  const mix = live.mix || nowMix(), r = pushLine(await glRig("pushk", at, at, mix), item) || (await glRig("push", at, at, mix));
+  const plan = pushPlan(at, it), pose = segPose({ kind: "push", P0: plan.P0, P1: r?.P1 || plan.P1 }, u);
+  const how = await hold("push", at, at, pose, item);
+  return { how, pose, plan, keys: r?.lam ? r.path.map((x) => x.id) : [], w: r ? weightsAt(r, pose).map((x) => [x.id, +x.w.toFixed(3)]) : [] };
 }
 export function holdTurn(u, A = "bibliothek.axis", S = "bibliothek.shelf", m0 = 0, out = false) {
   const pose = segPose({ kind: "turn", A, S, m0, out, ms: TURN_MS }, u);
