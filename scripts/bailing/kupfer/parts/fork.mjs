@@ -9,7 +9,7 @@
 //     "w":2.4（鋼條半寬，在兩齒排開的那個面上）, "d":1.7（半厚）, "p":5（截面方度，2＝圓）, "tipK":0.8（齒尖收到幾倍）,
 //     "stemW":[w, d]（柄的半寬半厚，沒寫＝跟叉身一樣）, "knob":{ "r":5, "len":10 }（柄尾小圓頭，沒寫＝不畫）,
 //     "fill":"fork", "alpha":"forkA", "kind":"fork", "wet":0.95, "layer":"body", "after"／"before"（預設 after body）, "name":"fork",
-//     "dots":99（點刻點距；99＝不點刻，拋光金屬）, "onlyIn", "shadow", "silhouette", "zones"（照核心） }
+//     "dots":99（點刻點距；99＝不點刻，拋光金屬）, "only":"knob"（只畫柄尾小圓頭，stimmgabel3 尾羽柄尾用）, "onlyIn", "shadow", "silhouette", "zones"（照核心） }
 // - 柄、叉身、小圓頭是三根管，畫的次序：柄 → 叉身 → 小圓頭（同一個 after 底下照陣列次序）。
 // - 線法 kind "fork"：環向細排線＋沿長細線，像拋光鋼條（照 kuckuck_bell 的金屬線法調細），描金、熔金開（wet 高才有）。
 export default function fork(ctx, spec) {
@@ -49,7 +49,7 @@ export default function fork(ctx, spec) {
   // 柄：從柄尾（往裡多 2，免得端面浮著）到叉頸底再往上 1.5（藏進彎裡）
   const st = new Tube({ name: name + 'Stem', pts: [add(base, mul(ax, -2)), add(base, mul(ax, stem * 0.5)), add(yoke, mul(ax, 1.5))],
     prof: [[0, sw, sd], [1, sw, sd]], frame: 'z', step: 0.6, sq, roll, cap: true });
-  units.push({ ...pass, ...fill, name: name + 'Stem', t: st });
+  if (spec.only !== 'knob') units.push({ ...pass, ...fill, name: name + 'Stem', t: st });
   // 叉身：A 齒尖 → 往下 → 繞叉頸半圈 → B 齒尖
   const pts = [];
   const tipA = add(C, add(mul(fc, -g), mul(ax, tine))), tipB = add(C, add(mul(fc, g), mul(ax, tine)));
@@ -59,7 +59,7 @@ export default function fork(ctx, spec) {
   const total = 2 * tine + PI * g, e = tine / total; // 齒的長度佔整根的比例（兩端收一點）
   const body = new Tube({ name, pts, prof: [[0, w * tipK, d * tipK], [e * 0.5, w, d], [1 - e * 0.5, w, d], [1, w * tipK, d * tipK]],
     frame: spec.frame || null, step: 0.6, sq, roll, cap: true });
-  units.push({ ...pass, ...fill, name, t: body });
+  if (spec.only !== 'knob') units.push({ ...pass, ...fill, name, t: body });
   // 小圓頭：柄尾一顆扁圓球，順著柄的方向
   if (spec.knob) {
     const r = spec.knob.r ?? 5, kl = spec.knob.len ?? r * 2;
