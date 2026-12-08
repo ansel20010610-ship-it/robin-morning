@@ -3,7 +3,7 @@
 """二、2 音樂廳：用 room_run.py 的伺服器與 harness 規矩（harness.lock、電源、螢幕、別的 harness、Blender）跑 mz_sub_enter.js 一次
 （照 sub_enter_run.py 改：那支寫死書房）。
 
-  python3 mz_sub_enter_run.py --tree <工作樹> [--slots noon,night] [--n 2] [--out <夾>] [--tag <名>] [--shots] [--records0] [--txt]
+  python3 mz_sub_enter_run.py --tree <工作樹> [--slots noon,night] [--n 2] [--out <夾>] [--tag <名>] [--shots] [--records0] [--unveil] [--txt]
 
 --shots：停格輪（推近停在 0／20／50／80／100%）截圖放 <out>/截圖/<tag>_<時段>/，跑完算每張平均亮度。--n 0 只停格。
 原始輸出 <out>/<tag>_<時段>.out；--txt 寫 .txt（給 verify_room 第 8 項掃，只給量格數的那幾次用）。
@@ -27,6 +27,7 @@ ap.add_argument('--n', type=int, default=2)
 ap.add_argument('--out', default=str(RR.R / '房間' / '03_musikzimmer' / '量測' / '二2_進出'))
 ap.add_argument('--tag', default='')
 ap.add_argument('--records0', action='store_true')
+ap.add_argument('--unveil', action='store_true', help='白布滑落那一次（從門檻轉進唱片角）')
 ap.add_argument('--pu', default='')
 ap.add_argument('--vt0', action='store_true')
 ap.add_argument('--shots', action='store_true')
@@ -58,6 +59,8 @@ for slot in a.slots.split(','):
         params['vt'] = 0
     if a.records0:
         params['records'] = 0
+    if a.unveil:
+        params['unveil'] = 1
     if a.pu:
         params['pu'] = a.pu
     h = '/records'

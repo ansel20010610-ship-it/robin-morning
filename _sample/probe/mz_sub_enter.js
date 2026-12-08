@@ -76,6 +76,37 @@
     return r;
   };
 
+  // ——— unveil=1：白布滑落那一次（有唱片、上次看到是空的）：從門檻轉進唱片角。先停在轉身 50%（holdTurn）截圖、看兩塊有沒有
+  // 跟著圖走（各自帶 data-d），再真的轉進去：到站時兩塊在 .pl-st 底下、白布有動畫，約 3 秒後兩塊都拿掉、unveiled＝1 ———
+  if (q.get("unveil") === "1") {
+    const K1 = "rm.palace.musikzimmer.sawEmpty", K2 = "rm.palace.musikzimmer.unveiled";
+    const pieces = (sel) => [...document.querySelectorAll(`${sel} .pl-musikzimmer-sheet, ${sel} .pl-musikzimmer-bare`)];
+    await sleep(1500);
+    location.hash = "#/saved/musikzimmer";
+    if (!(await until(() => still("musikzimmer.axis"), 30000))) { post(`END mz_sub_enter unveil：沒走到門檻（${scene()}）`); return; }
+    localStorage.setItem(K1, "1"); localStorage.removeItem(K2);
+    await sleep(2000);
+    for (const u of [0.3, 0.5, 0.8]) {
+      const r = await ef.holdTurn(u, "musikzimmer.axis", CRATE); await sleep(400);
+      const ps = pieces(".pl-walk");
+      if (dir) await grab(`${dir}/${slotLabel}_unveil_turn_u${String(Math.round(u * 100)).padStart(3, "0")}.png`);
+      ok(r.how === "gl" && ps.length === 2, `轉身 ${u}：how ${r.how}、帶著的白布塊 ${ps.length}（要 2）、data-d ${ps.map((e) => e.dataset.d).join("／")}`);
+      log(`unveil holdTurn ${u} ${r.how} pieces ${ps.map((e) => `${e.className}@${e.dataset.d}`).join(",")} wrappers ${ps.map((e) => e.closest(".pl-ovd") ? "pl-ovd" : "無").join(",")}`);
+    }
+    ef.holdEnd(); await sleep(400);
+    localStorage.setItem(K1, "1"); localStorage.removeItem(K2);
+    const t0 = performance.now(); location.hash = HOME;
+    const arrived = await until(() => at() === CRATE && pieces(".pl-st").length === 2, 8000);
+    const anim = arrived && document.getAnimations().some((a) => /pl-musikzimmer-sheet/.test(String(a.effect?.target?.className || "")));
+    ok(arrived && anim, `轉到唱片角：.pl-st 底下兩塊都在 ${pieces(".pl-st").length}、白布在動 ${anim}（${(performance.now() - t0).toFixed(0)} ms）`);
+    if (dir && arrived) { await sleep(900); await grab(`${dir}/${slotLabel}_unveil_slide_mid.png`); }
+    await sleep(3200);
+    ok(pieces(".pl-st").length === 0 && pieces("").length === 0 && localStorage.getItem(K2) != null, `滑完：兩塊都拿掉（剩 ${pieces("").length}）、unveiled＝${localStorage.getItem(K2)}`);
+    if (dir) await grab(`${dir}/${slotLabel}_unveil_after.png`);
+    post(`END ${out.join("\n")}\n斷言紅 ${fails} 條`);
+    return;
+  }
+
   // ——— 先到唱片角 ———
   await sleep(1500);
   if (!(await toCorner())) { post(`END mz_sub_enter：沒走到 ${CRATE}（${scene()}）`); return; }
