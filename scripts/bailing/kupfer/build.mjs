@@ -17,6 +17,7 @@
 //   三、7 共用部位（都是有寫才開）：eye.far（'hide'／'clip' 遠側眼）、eye.glow（燈眼）、zones[].tone（分區改排線深淺）、stipple（點刻多寡，見 stipOf）、
 //   單元 inner:true（身體裡面的東西）、kind hammer:false（外物不錘金箔）、ctx.kind(…, {shared:true})、單元可放 eyes／lids 層。
 //   沒有 stripes、調色盤也沒有 stripe 鍵＝不出赤紋那一層。給畫師的總表：parts/README.md「參數表」。
+//   三、8 核心（都是有寫才開）：caps（直立管端面，見 capPath）、扁片 marks／dots（見 flatMarks）、limbs[].before／after（腿的次序）、調色盤 inkLine（刻線墨色）。
 //
 // 部位掛鉤（給之後每條進化線的畫師：只寫自己的原稿和 parts/<名>.mjs，不改這支檔）：
 //   原稿 "parts":[{"use":"<名>", …參數}] → 產生器載入 parts/<名>.mjs，呼叫預設匯出的函式 (ctx, 參數)。
