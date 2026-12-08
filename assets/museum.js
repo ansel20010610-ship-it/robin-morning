@@ -360,11 +360,14 @@ export function museumWorkView(main, { list, date, site = "" }) {
     if (!art) return;
     const done = () => { if (art.isConnected) { art.style.transform = ""; } fades.forEach((e) => e.classList.remove(`${GV}-in-wait`)); };
     if (calm()) { done(); return; }
-    let a = null;
-    try { a = art.animate([{ transform: art.style.transform }, { transform: "translate(0px,0px) scale(1)" }], { duration: GV_EASE, easing: "cubic-bezier(.3,.6,.2,1)", fill: "forwards" }); } catch { /* none */ }
+    const an = [];
+    try { an.push(art.animate([{ transform: art.style.transform }, { transform: "translate(0px,0px) scale(1)" }], { duration: GV_EASE, easing: "cubic-bezier(.3,.6,.2,1)", fill: "forwards" })); } catch { /* none */ }
     art.style.transform = "";
-    fades.forEach((e) => { e.classList.remove(`${GV}-in-wait`); try { e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 160, easing: "ease-out", fill: "backwards" }); } catch { /* none */ } });
-    if (a) a.finished.then(() => a.cancel(), () => {}); else done();
+    fades.forEach((e) => { e.classList.remove(`${GV}-in-wait`); try { an.push(e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 160, easing: "ease-out", fill: "backwards" })); } catch { /* none */ } });
+    const end = () => an.forEach((x) => x.cancel()); // 動畫沒報完（面板藏著、時鐘停了）也由計時器收尾：直接是到了的樣子
+    Promise.all(an.map((x) => x.finished)).then(end, () => {});
+    setTimeout(end, GV_EASE + 400);
+    if (!an.length) done();
   };
 
   // ——— 左右滑：整面牆跟著手指 ———
@@ -397,7 +400,8 @@ export function museumWorkView(main, { list, date, site = "" }) {
         let an = null;
         try { an = track.animate([{ transform: `translate3d(${gvN(from)}px,0,0)` }, { transform: `translate3d(${gvN(to)}px,0,0)` }], { duration: ms, easing: "cubic-bezier(.25,.6,.3,1)", fill: "forwards" }); } catch { /* none */ }
         if (!an) { done(); return Promise.resolve(); }
-        return an.finished.then(() => { track.style.transform = `translate3d(${gvN(to)}px,0,0)`; an.cancel(); done(); }, () => {});
+        const nap = new Promise((r) => setTimeout(r, ms + 300)); // 動畫沒報完也收尾（同 enfilade.js play）
+        return Promise.race([an.finished.catch(() => {}), nap]).then(() => { track.style.transform = `translate3d(${gvN(to)}px,0,0)`; an.cancel(); done(); });
       },
       prep(i) { const el = make(i); if (el) showImg(el, false); },
     },
