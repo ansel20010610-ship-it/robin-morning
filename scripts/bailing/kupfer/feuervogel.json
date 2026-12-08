@@ -1,0 +1,677 @@
+{
+ "id": "feuervogel",
+ "note": "火鳥（樂禽傳說，三、7 feuervogel 線）。從 nacht2 起手的獨立原稿（不 extends）。往左飛、近側翅張開高舉，孔雀般的長尾往右下扇開（尾羽橘紅、尖端一段金黃、近尖端眼斑），頭上三根細長冠羽；翅與尾上覆羽的羽緣用 emberGlow 漸層當「沒熄的炭」。身後一串火星是道具（parts/feuervogel_sparks.mjs，自成 sparks 層，在最底下）。look 沒寫枝：不畫棲枝；飛著，腿收起不畫（limbs 空）。遠側翅不畫：spread 的 far 跟近側翅同角度、整片被擋住，卻要多 640 KB。z 照 nacht2 同一深度平面算。一般畫風本體：流金（regal）另做開關，這裡不加金。",
+ "outputs": [
+  "layers",
+  "pages"
+ ],
+ "view": {
+  "elev": 16,
+  "light": [
+   -0.55,
+   -0.35,
+   0.75
+  ],
+  "fit": [
+   130,
+   80,
+   1070,
+   820
+  ]
+ },
+ "spine": [
+  [
+   250.0,
+   330.0,
+   1023.1
+  ],
+  [
+   278.8,
+   320.4,
+   1033.1
+  ],
+  [
+   314.8,
+   325.2,
+   1028.1
+  ],
+  [
+   350.8,
+   339.6,
+   1013.1
+  ],
+  [
+   386.8,
+   360.0,
+   991.9
+  ],
+  [
+   430.0,
+   382.8,
+   968.2
+  ],
+  [
+   484.0,
+   405.6,
+   944.4
+  ],
+  [
+   544.0,
+   426.0,
+   923.2
+  ],
+  [
+   607.6,
+   442.8,
+   905.7
+  ],
+  [
+   667.6,
+   456.0,
+   892.0
+  ],
+  [
+   718.0,
+   465.6,
+   882.0
+  ]
+ ],
+ "radius": [
+  [
+   0,
+   0.0,
+   0.0
+  ],
+  [
+   0.004,
+   28.8,
+   31.2
+  ],
+  [
+   0.015,
+   43.2,
+   48.0
+  ],
+  [
+   0.05,
+   54.0,
+   60.0
+  ],
+  [
+   0.11,
+   60.0,
+   67.2
+  ],
+  [
+   0.2,
+   55.2,
+   62.4
+  ],
+  [
+   0.27,
+   57.6,
+   69.6
+  ],
+  [
+   0.36,
+   74.4,
+   96.0
+  ],
+  [
+   0.47,
+   81.6,
+   108.0
+  ],
+  [
+   0.58,
+   79.2,
+   105.6
+  ],
+  [
+   0.7,
+   67.2,
+   88.8
+  ],
+  [
+   0.8,
+   54.0,
+   67.2
+  ],
+  [
+   0.9,
+   38.4,
+   43.2
+  ],
+  [
+   0.96,
+   24.0,
+   26.4
+  ],
+  [
+   1,
+   0.0,
+   0.0
+  ]
+ ],
+ "belly": 1.0,
+ "seams": {
+  "neck": 0.27,
+  "tail": 0.88,
+  "under": 30,
+  "over": 16
+ },
+ "limbs": [],
+ "eye": {
+  "s": 0.11,
+  "theta": 1.36,
+  "r": 16.8,
+  "protrude": 0.3,
+  "up": 0.08,
+  "dome": 1.14,
+  "pupil": "round",
+  "ring": {
+   "w": 3.6,
+   "fill": "eyeRing"
+  },
+  "far": "hide"
+ },
+ "wet": 0,
+ "zones": [
+  {
+   "fill": "belly",
+   "alpha": "bellyA",
+   "th": [
+    1.55,
+    3.1416
+   ],
+   "soft": 14,
+   "tone": 1.15
+  },
+  {
+   "fill": "flank",
+   "alpha": "flankA",
+   "th": [
+    1.2,
+    1.7
+   ],
+   "s": [
+    0.3,
+    0.88
+   ],
+   "soft": 14
+  },
+  {
+   "fill": "hood",
+   "alpha": "hoodA",
+   "th": [
+    0,
+    3.1416
+   ],
+   "s": [
+    0,
+    0.3
+   ],
+   "soft": 16
+  },
+  {
+   "fill": "throat",
+   "alpha": "bellyA",
+   "th": [
+    1.4,
+    3.1416
+   ],
+   "s": [
+    0.04,
+    0.33
+   ],
+   "soft": 8,
+   "tone": 1.15
+  },
+  {
+   "fill": "rump",
+   "alpha": "rumpA",
+   "th": [
+    0,
+    1.3
+   ],
+   "s": [
+    0.78,
+    1
+   ],
+   "soft": 12
+  }
+ ],
+ "layers": [
+  "sparks",
+  "tail",
+  "body",
+  "wing",
+  "head",
+  "eyes",
+  "lids"
+ ],
+ "tone": {
+  "skin": 0.8,
+  "stripe": 0.9,
+  "amb": 0.4,
+  "spec": 16,
+  "hl0": 0.38,
+  "hl1": 0.72
+ },
+ "parts": [
+  {
+   "use": "feuervogel_sparks",
+   "path": [
+    [
+     630,
+     392,
+     0
+    ],
+    [
+     750,
+     372,
+     0
+    ],
+    [
+     870,
+     352,
+     0
+    ],
+    [
+     985,
+     338,
+     0
+    ],
+    [
+     1100,
+     330,
+     0
+    ]
+   ],
+   "n": 26,
+   "r": [
+    2.5,
+    7.5
+   ],
+   "drift": 40,
+   "seed": 5,
+   "halo": 2.6,
+   "core": "sparkCore"
+  },
+  {
+   "use": "beak",
+   "at": 0.05,
+   "len": 72,
+   "width": 16,
+   "depth": 18,
+   "gape": 2,
+   "pitch": -2,
+   "drop": 0.3,
+   "shape": "cone",
+   "hook": 0.12,
+   "pale": "beakPale"
+  },
+  {
+   "use": "feather",
+   "what": "tail",
+   "at": 0.92,
+   "up": 0.2,
+   "n": 11,
+   "len": 520,
+   "w": 12,
+   "droop": 10,
+   "spread": 44,
+   "roll": 55,
+   "round": -0.15,
+   "bend": 0.1,
+   "fill": "tailF",
+   "alpha": "tailFA",
+   "barbs": {
+    "step": 3.4
+   },
+   "tips": {
+    "fill": "tailTip",
+    "len": 0.34
+   },
+   "spots": {
+    "at": 0.86,
+    "r": 22,
+    "fill": "eyeSpot",
+    "core": {
+     "r": 10,
+     "fill": "ember"
+    }
+   },
+   "coverts": {
+    "n": 4,
+    "len": 130,
+    "w": 20,
+    "fill": "rump",
+    "alpha": "rumpA",
+    "fringe": {
+     "w": 2.6,
+     "fill": "glowF"
+    }
+   },
+   "under": {
+    "n": 3,
+    "len": 60,
+    "w": 18,
+    "fill": "belly",
+    "alpha": "bellyA",
+    "shape": "lens"
+   }
+  },
+  {
+   "use": "wing",
+   "pose": "spread",
+   "at": 0.32,
+   "th": -0.74,
+   "len": 540,
+   "raise": 24,
+   "hand": 38,
+   "tilt": 12,
+   "primaries": {
+    "fill": "flight",
+    "barbs": {
+     "step": 3.6
+    },
+    "fringe": {
+     "w": 2.2,
+     "fill": "glowF"
+    }
+   },
+   "secondaries": {
+    "fill": "flight2",
+    "barbs": {
+     "step": 3.6
+    },
+    "fringe": {
+     "w": 2.2,
+     "fill": "glowF"
+    }
+   },
+   "greater": {
+    "barbs": {
+     "step": 3.4
+    },
+    "fringe": {
+     "w": 2.0,
+     "fill": "glowF"
+    }
+   },
+   "median": {
+    "barbs": {
+     "step": 3.4
+    }
+   },
+   "lesser": {
+    "barbs": {
+     "step": 3.4
+    }
+   }
+  },
+  {
+   "use": "feather",
+   "what": "crest",
+   "pose": "plumes",
+   "n": 3,
+   "len": 156,
+   "w": 10.8,
+   "lean": 40,
+   "spread": 20,
+   "fill": "crest",
+   "alpha": "crestA",
+   "tips": {
+    "fill": "crestTip",
+    "len": 0.3
+   }
+  }
+ ],
+ "palette": {
+  "body": "#c8571f",
+  "bodyA": 0.84,
+  "shade": "#3a1a0c",
+  "edge": "#2a160c",
+  "sky": "#e9c99a",
+  "sheen": "#fff4dc",
+  "eyeball": "#140c08",
+  "iris": [
+   "#e0a030",
+   "#a8561a",
+   "#2a1006"
+  ],
+  "belly": "#efc35a",
+  "bellyA": 0.72,
+  "flank": "#e0892e",
+  "flankA": 0.75,
+  "throat": "#f6d777",
+  "hood": "#e3a232",
+  "hoodA": 0.84,
+  "rump": "#b8401a",
+  "rumpA": 0.84,
+  "eyeRing": "#f8e6b0",
+  "flight": "#d2862a",
+  "flight2": "#c4621f",
+  "flightFar": "#8e3816",
+  "covert": "#c24a1c",
+  "fringe": "#f3c64e",
+  "fringeA": 0.85,
+  "glowF": "url(#emberGlow)",
+  "beak": "#8a5a22",
+  "beakA": 0.86,
+  "beakPale": "#e8c27a",
+  "tailF": "#b8401a",
+  "tailFA": 0.84,
+  "tailTip": "#e9b33a",
+  "eyeSpot": "#f2cd5a",
+  "ember": "#8e2410",
+  "crest": "#d98c2a",
+  "crestA": 0.86,
+  "crestTip": "#f2cd5a",
+  "spark": "#e8762a",
+  "sparkA": 0.9,
+  "sparkCore": "#f8dc7a",
+  "sparkGlow": "#f0b048",
+  "sparkGlowA": 0.28,
+  "vaneA": 0.84
+ },
+ "emberGlow": [
+  [
+   "0.0",
+   "#f4c24a"
+  ],
+  [
+   "0.125",
+   "#ffe9a0"
+  ],
+  [
+   "0.25",
+   "#f4a838"
+  ],
+  [
+   "0.375",
+   "#ffe08a"
+  ],
+  [
+   "0.5",
+   "#f4c24a"
+  ],
+  [
+   "0.625",
+   "#ffefb0"
+  ],
+  [
+   "0.75",
+   "#f2a435"
+  ],
+  [
+   "0.875",
+   "#ffe08a"
+  ],
+  [
+   "1.0",
+   "#f4c24a"
+  ]
+ ],
+ "shinies": {
+  "moon": {
+   "body": "#d3dbe6",
+   "bodyA": 0.7,
+   "shade": "#6c7f99",
+   "edge": "#7c8ba2",
+   "sky": "#f1f6fb",
+   "sheen": "#ffffff",
+   "eyeball": "#2c3038",
+   "iris": [
+    "#8a94a8",
+    "#4a5468",
+    "#14171e"
+   ],
+   "belly": "#f4f7fa",
+   "flank": "#dfe6ee",
+   "throat": "#ffffff",
+   "hood": "#e8e0c0",
+   "rump": "#b9c4d4",
+   "eyeRing": "#ffffff",
+   "flight": "#e6dcb4",
+   "flight2": "#c7d0dc",
+   "flightFar": "#9aa8bc",
+   "covert": "#b4c0d0",
+   "fringe": "#f2f5f9",
+   "glowF": "#f3ead0",
+   "beak": "#8f9bb0",
+   "beakPale": "#d9dfe8",
+   "tailF": "#aab6c8",
+   "tailTip": "#e6dcb4",
+   "eyeSpot": "#f6f0d8",
+   "ember": "#6c7f99",
+   "crest": "#d9cfa8",
+   "crestTip": "#f6f0d8",
+   "spark": "#a8b8d0",
+   "sparkCore": "#ffffff",
+   "sparkGlow": "#dfe8f4"
+  },
+  "gold": {
+   "body": "url(#goldBody)",
+   "bodyA": 1,
+   "shade": "#5a2a06",
+   "edge": "#4a2205",
+   "sky": "#fff0b8",
+   "sheen": "#fffbea",
+   "eyeball": "#1c1206",
+   "iris": [
+    "#3a250a",
+    "#1f1405",
+    "#0c0803"
+   ],
+   "belly": "url(#goldBody)",
+   "flank": "url(#goldBody)",
+   "throat": "#f8e8b0",
+   "hood": "url(#goldBody)",
+   "rump": "#b8701a",
+   "eyeRing": "#fff0b8",
+   "flight": "url(#goldBody)",
+   "flight2": "#b07a12",
+   "flightFar": "#8a5a14",
+   "covert": "#9a6a1c",
+   "fringe": "#f6d878",
+   "glowF": "#fff0b8",
+   "beak": "#5a3a0c",
+   "beakPale": "#c99a3a",
+   "tailF": "#b06a16",
+   "tailTip": "url(#goldBody)",
+   "eyeSpot": "#fff0b0",
+   "ember": "#8a2312",
+   "crest": "url(#goldBody)",
+   "crestTip": "#f7d45e",
+   "spark": "#e0a92a",
+   "sparkCore": "#fff0b0",
+   "sparkGlow": "#f7d45e",
+   "leaf": true,
+   "hammer": true,
+   "glazeA": [
+    0.26,
+    0.3,
+    0.34
+   ],
+   "bellyA": 0.78,
+   "flankA": 0.85
+  },
+  "blue": {
+   "body": "#f2f6f8",
+   "bodyA": 0.55,
+   "shade": "#86a0c6",
+   "edge": "#7690b6",
+   "sky": "#ffffff",
+   "sheen": "#ffffff",
+   "eyeball": "#14203a",
+   "iris": [
+    "#2b4a8a",
+    "#16306a",
+    "#0a1838"
+   ],
+   "belly": "#fbfcfd",
+   "flank": "#e8eef5",
+   "throat": "#ffffff",
+   "hood": "#dfe8f5",
+   "rump": "#4a72b8",
+   "eyeRing": "#ffffff",
+   "flight": "#2a58a8",
+   "flight2": "#4a72b8",
+   "flightFar": "#1d4a9b",
+   "covert": "#6f92c8",
+   "fringe": "#f4f7fb",
+   "glowF": "#dfe8f5",
+   "beak": "#2a3f6a",
+   "beakPale": "#c9d6e6",
+   "tailF": "#1d4a9b",
+   "tailTip": "#6f92c8",
+   "eyeSpot": "#f4f7fb",
+   "ember": "#1d4a9b",
+   "crest": "#2a58a8",
+   "crestTip": "#6f92c8",
+   "spark": "#2a5aae",
+   "sparkCore": "#dfe8f5",
+   "sparkGlow": "#9fb8e0"
+  }
+ },
+ "goldBody": [
+  [
+   "0",
+   "#7a4a06"
+  ],
+  [
+   ".12",
+   "#b07a12"
+  ],
+  [
+   ".28",
+   "#e0a92a"
+  ],
+  [
+   ".42",
+   "#f7d45e"
+  ],
+  [
+   ".5",
+   "#fff0b0"
+  ],
+  [
+   ".58",
+   "#f0c040"
+  ],
+  [
+   ".72",
+   "#b8800e"
+  ],
+  [
+   ".86",
+   "#e2ae2e"
+  ],
+  [
+   "1",
+   "#8a560a"
+  ]
+ ]
+}
