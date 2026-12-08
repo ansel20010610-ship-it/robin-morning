@@ -77,10 +77,8 @@ const spineRect = (q, i) => [rowX(q, i * ROW.pitch), q[0][1], rowX(q, i * ROW.pi
 // (the books, their shadow in the velvet, the ribbon; the grain left out, thin slivers dropped), grown and feathered over the
 // velvet (編輯部自訂): at rest the same picture as before. Made once from noon (the books stand where they stand at every
 // hour) when the room is first drawn; until it is ready, the strip as before.
-// 算的時候一格只算一段（12-08 二、1：整段一口氣約 94 ms，冷開書頁再返回書牆時正好落在 leave 層淡掉的那幾格，停一下）；算出來的一樣。
 let MASK = null, MASKING = false;
-const nextFrame = () => new Promise((r) => { let d = false; const go = () => { if (!d) { d = true; r(); } }; requestAnimationFrame(() => setTimeout(go, 0)); setTimeout(go, 100); }); // (分頁藏著時 rAF 停：計時墊底)
-async function filt(a, w, h, r, op) { // over rows, then columns: the mean, min or max of 2r + 1 (edges held); a frame between
+function filt(a, w, h, r, op) { // over rows, then columns: the mean, min or max of 2r + 1 (edges held)
   const f2 = op === "min" ? Math.min : Math.max, t = new Float32Array(a.length), o = new Float32Array(a.length);
   const pass = (src, dst, n, m, at) => {
     for (let l = 0; l < n; l++) for (let k = 0; k < m; k++) {
@@ -89,10 +87,8 @@ async function filt(a, w, h, r, op) { // over rows, then columns: the mean, min 
       dst[at(l, k)] = op === "mean" ? s / (2 * r + 1) : s;
     }
   };
-  let tq = performance.now(); pass(a, t, h, w, (l, k) => l * w + k); globalThis.__efT?.push([performance.now(), `pass${op}${r}:${(performance.now() - tq).toFixed(0)}`]);
-  await nextFrame();
+  pass(a, t, h, w, (l, k) => l * w + k);
   pass(t, o, w, h, (l, k) => k * w + l);
-  await nextFrame();
   return o;
 }
 function mask() {
@@ -100,29 +96,24 @@ function mask() {
   if (MASK || MASKING || typeof document === "undefined" || !S?.slots?.noon || !ROW.slots.noon) return MASK;
   MASKING = true;
   const load = (src) => { const i = new Image(); i.src = src; return (i.decode ? i.decode() : new Promise((r, j) => { i.onload = r; i.onerror = j; })).then(() => i); };
-  Promise.all([load(DIR + ROW.slots.noon), load(DIR + S.slots.noon)]).then(async ([sa, sb]) => {
-    await nextFrame(); const tm0 = performance.now();
+  Promise.all([load(DIR + ROW.slots.noon), load(DIR + S.slots.noon)]).then(([sa, sb]) => {
     const [x0, y0, x1, y1] = ROW.box, w = x1 - x0, h = y1 - y0, c = document.createElement("canvas"); c.width = w; c.height = h;
     const x = c.getContext("2d");
     const px = (...a) => { x.clearRect(0, 0, w, h); x.drawImage(...a); return x.getImageData(0, 0, w, h).data; };
     const pa = px(sa, 0, 0, w, h), pb = px(sb, x0, y0, w, h, 0, 0, w, h);
-    globalThis.__efT?.push([performance.now(), `maskRead:${(performance.now() - tm0).toFixed(0)}`]);
     let m = new Float32Array(w * h);
     for (let i = 0; i < m.length; i++) m[i] = Math.max(Math.abs(pa[4 * i] - pb[4 * i]), Math.abs(pa[4 * i + 1] - pb[4 * i + 1]), Math.abs(pa[4 * i + 2] - pb[4 * i + 2]));
-    await nextFrame();
-    m = await filt(m, w, h, 1, "mean");
+    m = filt(m, w, h, 1, "mean");
     // only round his shelf and below the book facing out (its ribbon): not what stands before the wall at the strip's foot
     const rq = item(S, "bibliothek.row"), fq = item(S, "bibliothek.face"), R = rq ? bb(rq.quad) : [x0, y0, x1, y1], Q = fq ? bb(fq.quad) : R;
     const keep = (X, Y) => (X >= Math.min(R[0], Q[0]) - 14 && X <= Math.max(R[2], Q[2]) + 14 && Y <= Math.max(R[3], Q[3]) + 14) || (X >= Q[0] - 6 && X <= Q[2] + 6);
     for (let i = 0; i < m.length; i++) m[i] = m[i] > 12 && keep(x0 + (i % w), y0 + Math.floor(i / w)) ? 1 : 0;
-    await nextFrame();
-    m = await filt(await filt(m, w, h, 2, "min"), w, h, 6, "max");
-    m = await filt(await filt(m, w, h, 3, "mean"), w, h, 3, "mean");
+    m = filt(filt(m, w, h, 2, "min"), w, h, 6, "max");
+    m = filt(filt(m, w, h, 3, "mean"), w, h, 3, "mean");
     const d = x.createImageData(w, h);
     for (let i = 0; i < m.length; i++) d.data[4 * i + 3] = Math.round(m[i] * 255);
     x.putImageData(d, 0, 0);
     c.toBlob((bl) => { if (bl) MASK = URL.createObjectURL(bl); else MASKING = false; });
-    globalThis.__efT?.push([performance.now(), `maskAll:${(performance.now() - tm0).toFixed(0)}`]);
   }).catch(() => { MASKING = false; });
   return null;
 }

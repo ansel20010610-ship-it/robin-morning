@@ -2501,7 +2501,6 @@ const savedRows = () => saved().map((k) => {
 }).filter(Boolean);
 // sample 丙 (宮殿穿堂): 收藏 and 我的書架 are two stations of one enfilade; drawn here, walked between by route().
 function drawEnfilade(at) {
-  const tmA = performance.now(); globalThis.__efT?.push([tmA, "draw>"]);
   const read = readSet(), sv = savedRows().length;
   const stl = stampsEarned(), mu = museum(), rcl = records(), pml = poems(), prl0 = prints(), books = shelf(), reading = readingBook(), wd = worldState(publishedIssues(), read).read;
   const n = allMarks().length, st = stl.length, w = wd.length, bk = books.length + (reading ? 1 : 0), rc = rcl.length, mdl = medals().length, prl = prl0.length, pol = pml.length, mul = mu.length;
@@ -2510,9 +2509,7 @@ function drawEnfilade(at) {
     ["records", "唱片櫃", rc, rc ? "張" : "還沒有唱片"], ["shelf", "我的書架", bk, bk ? "冊" : "書架空著"], ["list", "收進來的", sv, sv ? "篇" : "還沒有收藏的文章"]];
   const d = { drawers: DRAWERS, medals: { earned: medals(), first: publishedIssues().map((i) => i.date).sort()[0] || twNow().date }, books, reading, records: rcl, museum: mu, fresh: { museum: freshIn("museum", mu) }, seen: { museum: saw("museum", mu) }, bird: sonder(), at, enter: at === "vorzimmer.axis" && !efStation(cameFrom) };
   d.stamps = { list: stl, html: (i) => stampHtml({ ...i, articles: sortArticles(i.articles || [], i.date) }, { earned: true, bird: birdsFound().has(i.date) }) }; // 郵票冊 in the coin room (一、7 粗版): the stamps earned, newest first, drawn as the album page draws them (muenzkabinett.js does not import stamps.js)
-  globalThis.__efT?.push([performance.now(), `data:${(performance.now() - tmA).toFixed(0)}`]);
   main.innerHTML = `<div class="sammlung"><h1 class="sc-sr">收藏</h1>${enfiladeHtml(d)}</div>`;
-  globalThis.__efT?.push([performance.now(), `html:${(performance.now() - tmA).toFixed(0)}`]);
   wireBack();
   wireEnfilade(main.querySelector(".pl"), d);
 }

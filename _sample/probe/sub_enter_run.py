@@ -34,8 +34,6 @@ ap.add_argument('--cold', default='')
 ap.add_argument('--calm', action='store_true')
 ap.add_argument('--vt0', action='store_true')
 ap.add_argument('--shots', action='store_true')
-ap.add_argument('--warm', default='')  # TEMP
-ap.add_argument('--tm', action='store_true', help='找停頓用：事件行多記引擎的分段時間（window.__efT）與這一段抓的檔（resource timing）')
 ap.add_argument('--txt', action='store_true', help='輸出寫成 .txt（給 verify_room 第 8 項掃；量測那位用）')
 ap.add_argument('--to', type=int, default=600)
 a = ap.parse_args()
@@ -64,10 +62,6 @@ for slot in a.slots.split(','):
         params['vt'] = 0
     if a.calm:
         params['calm'] = 1
-    if a.tm:
-        params['tm'] = 1
-    if a.warm:
-        params['warm'] = a.warm
     h = '/shelf/' + a.cold if a.cold else '/saved'
     params['h'] = h.lstrip('/')
     pre = env_now()
