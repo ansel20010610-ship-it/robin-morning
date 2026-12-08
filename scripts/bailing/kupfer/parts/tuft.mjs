@@ -5,16 +5,17 @@
 // 原稿：{ "use":"tuft",
 //   "s":[0.08,0.5], "th":[-0.7,0.7],   長在主幹的哪一塊（s 沿中軸、th 截面角，0＝背中線，負＝近側）
 //   "roots"?:[[X,Y,z]…]                不長在主幹：直接給點（跟 spine 同寫法：畫面 X、Y＋離地 z；例：帽緣、枝上）；"up"?:[x,y,z] 那些點的「外」方向（世界，預設朝上）
-//   "sweep":[1,0.15,0.35],             倒向：[沿中軸往後, 往近側, 往上]（主幹框）；roots 時是世界方向 [x,y,z]
+//   "sweep":[1,0.15,0.35],             倒向：[沿中軸往後, 往 th 正那側, 往 th 0]（主幹框；頭朝左時 th 正＝遠側、直立往後仰時＝畫面右，見 README「th 與 sweep 的方向」）；roots 時是世界方向 [x,y,z]
 //   "n":20, "per":3,                   簇數、每簇幾根
 //   "len":50, "r":1.8,                 毛長、根部半徑（世界單位）
 //   "curl":0.5, "droop":0.14,          彎（0 直～1 很彎，梢往倒向的側邊彎）、梢下垂（0 不垂）
 //   "spread":0.7,                      一簇裡散開多寬
 //   "fills":["mossDeep","moss","mossLit"]  由暗到亮三色（照朝光挑；alpha 鍵＝色鍵＋A）
-//   "body":"flat"（預設：正對看的人的細長扁片，每根約 2.2 KB）| "tube"（真的管，有管的明暗，每根約 6.5 KB；粗的鬃、刺才值得）, "res":9, "rachis":0
+//   "body":"flat"（預設：正對看的人的細長扁片）| "tube"（真的管，有管的明暗；粗的鬃、刺才值得）, "res":9, "rachis":0
 //   "leafP":0（苔才給 0.3～0.4：簇根一片小葉扁片的機率）, "lines"?:false（true＝細管上刻一兩道長線，粗的鬃才要）,
 //   "layer":"body", "after":"body"|"before", "seed":7 }
-// 大小（實測 12-08，彩稿＋銅版＋速寫＋剪影都算）：flat 每根約 2.2 KB、tube 約 6.5 KB；n×per＝根數。苔一撮 120 根約 280 KB（實測）；獅鬃 150 根約 330 KB（推算，照每根 2.2 KB）。
+// 大小（彩稿＋銅版＋速寫＋剪影都算；n×per＝根數）：一根跟長度走。補件 12-08 實測（moos1 含三套異色）：flat len 50 約 2.2 KB、len 60 約 3.2 KB、len 100 約 4.2 KB；
+//   tube len 60 約 12.8 KB、len 100 約 18 KB（原寫 6.5 KB 偏低）。苔一撮 120 根 flat 約 280 KB（實測）；獅鬃 150 根 flat 約 500～600 KB（推算）。
 export default function tuft(ctx, sp) {
   if (sp.mode && sp.mode !== 'strand') throw new Error(`tuft 只有細管簇（mode 不用寫；社長 12-08 挑丙）。現在寫的是 ${sp.mode}`);
   const { Tube, add, mul, norm, sub, dot, cross, hash, V, flat, swell, LGT } = ctx;
