@@ -218,14 +218,14 @@ html:has(.${B}-sv), html:has(.${B}-sv) body, html:has(.${B}-nb), html:has(.${B}-
 .${B}-glow { opacity: var(--sv-warm, 0); background: radial-gradient(62% 42% at 46% 40%, rgba(255, 176, 86, .2), rgba(255, 150, 60, .07) 55%, rgba(255, 150, 60, 0) 78%); }
 .${B}-warm { position: absolute; inset: 0; pointer-events: none; opacity: var(--sv-warm, 0); background: radial-gradient(120% 90% at 40% 30%, rgba(255, 196, 112, .2), rgba(255, 170, 80, .13)); }
 .${B}-back { z-index: 6; }
-.${B}-plate { position: absolute; left: 50%; bottom: calc(var(--sv-safe-b, 0px) + 12px); z-index: 5; display: flex; align-items: center; height: 26px; padding: 0 20px; transform: translateX(-50%); border-radius: 2px; white-space: nowrap; background: var(--sc-brass-bg);
+.${B}-brass { position: absolute; left: 50%; bottom: calc(var(--sv-safe-b, 0px) + 12px); z-index: 5; display: flex; align-items: center; height: 26px; padding: 0 20px; transform: translateX(-50%); border-radius: 2px; white-space: nowrap; background: var(--sc-brass-bg);
   box-shadow: inset 0 1px 1px rgba(255, 235, 190, .45), inset 0 -1px 1px rgba(60, 35, 5, .5), 0 2px 5px rgba(0, 0, 0, .55); }
-.${B}-plate::before, .${B}-plate::after { content: ""; position: absolute; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fbe7a6, #8a6220 70%); box-shadow: 0 0 0 .5px rgba(60, 35, 5, .6); }
-.${B}-plate::before { left: 7px; }
-.${B}-plate::after { right: 7px; }
-.${B}-plate b { font: 600 13px/1 var(--sc-caps); letter-spacing: .16em; color: #4b3410; text-shadow: 0 1px 0 rgba(255, 240, 200, .45); }
-.${B}-plate b i { font-style: normal; }
-.${B}-plate .${B}-zh { font: 600 12px/1 var(--serif); letter-spacing: .18em; }
+.${B}-brass::before, .${B}-brass::after { content: ""; position: absolute; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fbe7a6, #8a6220 70%); box-shadow: 0 0 0 .5px rgba(60, 35, 5, .6); }
+.${B}-brass::before { left: 7px; }
+.${B}-brass::after { right: 7px; }
+.${B}-brass b { font: 600 13px/1 var(--sc-caps); letter-spacing: .16em; color: #4b3410; text-shadow: 0 1px 0 rgba(255, 240, 200, .45); }
+.${B}-brass b i { font-style: normal; }
+.${B}-brass .${B}-zh { font: 600 12px/1 var(--serif); letter-spacing: .18em; }
 .${B}-stage { position: absolute; left: 0; top: 0; z-index: 2; width: calc(var(--u) * 386); height: calc(var(--u) * 640); }
 .${B}-slot { position: absolute; inset: 0; will-change: transform; }
 
@@ -238,7 +238,7 @@ html:has(.${B}-sv), html:has(.${B}-sv) body, html:has(.${B}-nb), html:has(.${B}-
 .${B}-bk-stack { position: absolute; left: calc(var(--u) * 4); top: calc(var(--u) * 6); width: calc(var(--u) * 330); height: calc(var(--u) * 490); border-radius: 1px calc(var(--u) * 3) calc(var(--u) * 3) 1px;
   background: repeating-linear-gradient(135deg, #efe4cc 0 1px, #d6c4a0 1px 2px), #e9dcc0; box-shadow: 0 1px 2px rgba(40, 10, 0, .5); }
 .${B}-ep { position: absolute; left: calc(var(--u) * 2); top: calc(var(--u) * 4); width: calc(var(--u) * 328); height: calc(var(--u) * 488); overflow: hidden; border-radius: 1px; background: #1b2742; box-shadow: 0 1px 1px rgba(30, 10, 0, .55); }
-.${B}-ep > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.${B}-marble { position: absolute; inset: 0; width: 100%; height: 100%; }
 .${B}-ep-in { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, .18) 4%, rgba(0, 0, 0, 0) 9%), radial-gradient(120% 90% at 55% 45%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, .35)); }
 .${B}-pl { position: absolute; left: calc(var(--u) * 49); top: calc(var(--u) * 26); width: calc(var(--u) * 230); height: calc(var(--u) * 338); transform: rotate(-1.2deg); text-align: center; color: #2b1d12;
   background: repeating-linear-gradient(0deg, rgba(120, 90, 40, .07) 0 1px, rgba(0, 0, 0, 0) 1px calc(var(--u) * 3)), repeating-linear-gradient(90deg, rgba(120, 90, 40, .08) 0 1px, rgba(0, 0, 0, 0) 1px calc(var(--u) * 34)), linear-gradient(160deg, #f6efdc, #ebdfc2);
@@ -249,11 +249,11 @@ html:has(.${B}-sv), html:has(.${B}-sv) body, html:has(.${B}-nb), html:has(.${B}-
 .${B}-pl-ex { top: 10.4%; font: italic 500 calc(var(--u) * 29)/1.1 var(--latin); letter-spacing: .04em; color: #a8802f;
   background: linear-gradient(115deg, #7a5418, #c99a3c 24%, #e9c66c 40%, #9a7128 58%, #d9b45c 78%, #7a5418); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .${B}-pl-who { top: 20.4%; font: 600 max(12px, calc(var(--u) * 12))/1 var(--serif); letter-spacing: .42em; padding-left: .42em; color: #4a3a22; }
-.${B}-pl-low { top: 65.6%; display: flex !important; flex-direction: column; align-items: center; gap: calc(var(--u) * 4); padding: 0 calc(var(--u) * 20); }
+.${B}-pl-low { top: 65.6%; display: flex !important; flex-direction: column; align-items: center; gap: calc(var(--u) * 4); padding: 0 calc(var(--u) * 10); }
 .${B}-pl-title { font: 700 var(--fs, 18px)/1.2 var(--serif); letter-spacing: .12em; color: #2b1d12; }
 .${B}-pl-orig { font: italic 500 max(12px, calc(var(--u) * 13))/1.1 var(--latin); letter-spacing: .03em; color: #6e5a3a; }
 .${B}-pl-rule { width: calc(var(--u) * 72); height: calc(var(--u) * 5); margin: calc(var(--u) * 1) 0; border-top: 1px solid #b08a3e; border-bottom: 1px solid rgba(176, 138, 62, .5); }
-.${B}-pl-read { font: 400 max(12px, calc(var(--u) * 12))/1.6 var(--serif); letter-spacing: .1em; color: #4a3a22; }
+.${B}-pl-read { font: 400 max(12px, calc(var(--u) * 12))/1.6 var(--serif); letter-spacing: .03em; white-space: nowrap; color: #4a3a22; }
 .${B}-seal, .${B}-seal-sh { position: absolute; right: calc(var(--u) * 24); bottom: calc(var(--u) * 26); width: calc(var(--u) * 94); height: calc(var(--u) * 94); }
 .${B}-seal { transform: rotate(14deg); }
 .${B}-seal-sh { transform: translate(calc(var(--u) * 4), calc(var(--u) * 7)) scale(1.04); border-radius: 50%; background: radial-gradient(closest-side, rgba(20, 0, 4, .55), rgba(20, 0, 4, .3) 70%, rgba(20, 0, 4, 0)); }
@@ -292,11 +292,11 @@ html:has(.${B}-sv), html:has(.${B}-sv) body, html:has(.${B}-nb), html:has(.${B}-
   font: 400 max(12px, calc(var(--u) * 12.5))/1.72 var(--serif); text-align: justify; }
 .${B}-rd-flow p { margin: 0; text-indent: 2em; }
 .${B}-rd-ch { display: block; margin: 0 0 calc(var(--u) * 10); text-align: center; text-indent: 0; }
-.${B}-rd-ch span { display: block; font: 600 max(12px, calc(var(--u) * 12))/1.4 var(--serif); letter-spacing: .3em; padding-left: .3em; color: #8a6c33; }
+.${B}-rd-ch span { display: block; font: 600 max(12px, calc(var(--u) * 12))/1.4 var(--serif); letter-spacing: .2em; padding-left: .2em; white-space: nowrap; color: #8a6c33; }
 .${B}-rd-ch b { display: block; margin-top: calc(var(--u) * 3); font: 700 max(13px, calc(var(--u) * 15))/1.35 var(--serif); letter-spacing: .08em; color: #2b2218; }
 .${B}-rd-gut { position: absolute; left: calc(var(--u) * 178); top: calc(var(--u) * 6); width: calc(var(--u) * 30); height: calc(var(--u) * 334); pointer-events: none;
   background: linear-gradient(90deg, rgba(90, 64, 30, 0), rgba(90, 64, 30, .28) 45%, rgba(40, 24, 8, .5) 50%, rgba(90, 64, 30, .28) 55%, rgba(90, 64, 30, 0)); }
-.${B}-rd-rib { position: absolute; left: calc(var(--u) * 214); top: calc(var(--u) * -4); width: calc(var(--u) * 10); height: calc(var(--u) * 380); pointer-events: none; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 96%, 0 100%);
+.${B}-rd-rib { position: absolute; left: calc(var(--u) * 188); top: calc(var(--u) * -4); width: calc(var(--u) * 10); height: calc(var(--u) * 380); pointer-events: none; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 96%, 0 100%);
   background: linear-gradient(90deg, #4a0f1c, #8e2a40 45%, #6e1f30 70%, #4a0f1c); }
 .${B}-fan { position: absolute; left: 0; top: 0; width: calc(var(--u) * 386); height: calc(var(--u) * 262); pointer-events: none; }
 .${B}-mk { position: absolute; bottom: 0; width: calc(var(--u) * 40); transform-origin: 50% 100%; }
@@ -306,7 +306,8 @@ html:has(.${B}-sv), html:has(.${B}-sv) body, html:has(.${B}-nb), html:has(.${B}-
 .${B}-mk-edge { position: absolute; left: calc(var(--u) * 4); right: calc(var(--u) * 4); top: calc(var(--u) * 16); bottom: calc(var(--u) * 6); border-left: 1px solid rgba(233, 198, 108, .55); border-right: 1px solid rgba(233, 198, 108, .55); }
 .${B}-mk-txt { position: absolute; left: 0; right: 0; top: calc(var(--u) * 26); bottom: calc(var(--u) * 22); display: flex; justify-content: center; overflow: hidden; }
 .${B}-mk-txt span { writing-mode: vertical-rl; text-orientation: upright; font: 700 max(13px, calc(var(--u) * 13))/1 var(--serif); letter-spacing: .2em; color: #ecd08a; text-shadow: 0 1px 0 rgba(0, 0, 0, .45); white-space: nowrap; }
-.${B}-mk-txt small { display: block; margin-top: calc(var(--u) * 8); padding-top: calc(var(--u) * 8); border-top: 1px solid rgba(233, 198, 108, .55); font: 500 max(12px, calc(var(--u) * 12))/1 var(--serif); letter-spacing: .12em; color: #e2c47c; }
+.${B}-mk-txt small { font: 500 max(12px, calc(var(--u) * 12))/1 var(--serif); letter-spacing: .12em; color: #e2c47c; }
+.${B}-mk-txt i { font: 400 max(12px, calc(var(--u) * 7))/1 var(--serif); font-style: normal; letter-spacing: 0; margin: calc(var(--u) * 6) 0; color: rgba(233, 198, 108, .7); }
 .${B}-mk-txt small b { text-combine-upright: all; -webkit-text-combine: horizontal; font: inherit; }
 .${B}-on { position: absolute; left: 50%; top: calc(var(--u) * 602); z-index: 1; display: flex; align-items: baseline; gap: calc(var(--u) * 10); height: calc(var(--u) * 36); padding: 0 calc(var(--u) * 20); transform: translateX(-50%); border-radius: 2px; white-space: nowrap; text-decoration: none; -webkit-tap-highlight-color: transparent;
   align-items: center; box-shadow: inset 0 0 0 1px rgba(222, 186, 104, .6), 0 calc(var(--u) * 3) calc(var(--u) * 6) rgba(0, 0, 0, .5); }
@@ -390,9 +391,9 @@ const n1 = (v) => (Math.round(v * 10) / 10).toString();
 function marbleArt(slug) {
   const R = rng(hashOf(slug)), W = 328, H = 488;
   const cols = ["#1b2742", "#23395b", "#1b2742", "#6e2536", "#c9a75a", "#1b2742", "#2c3a5c", "#efe3c8", "#23395b", "#4a1420", "#1b2742", "#d29f2e", "#8e2a2e", "#2c3a5c"];
-  const ph = [R() * 6.3, R() * 6.3, R() * 6.3], l1 = 150 + R() * 60, l2 = 48 + R() * 14, l3 = 17 + R() * 5;
-  const D = (x, y) => 20 * Math.sin((x / l1) * 6.283 + ph[0] + y / 36) + 8 * Math.sin((x / l2) * 6.283 + ph[1] - y / 23) + 3 * Math.sin((x / l3) * 6.283 + ph[2] + y / 11);
-  const edge = (y0) => { let d = ""; for (let x = -12; x <= W + 12; x += 7) d += `${d ? "L" : "M"}${n1(x)} ${n1(y0 + D(x, y0))}`; return d; };
+  const ph = [R() * 6.3, R() * 6.3], l1 = 120 + R() * 50, l2 = 52 + R() * 16;
+  const D = (x, y) => 15 * Math.sin((x / l1) * 6.283 + ph[0] + y / 95) + 5.5 * Math.sin((x / l2) * 6.283 + ph[1] + y / 70);
+  const edge = (y0) => { let d = `M-12 ${n1(y0 + D(-12, y0))}`; for (let x = -12; x < W + 12; x += 8) { const xm = x + 4, x1 = x + 8; d += `Q${n1(xm)} ${n1(y0 + D(xm, y0))} ${n1(x1)} ${n1(y0 + D(x1, y0))}`; } return d; };
   let bands = "", veins = "", i = 0;
   for (let y = -40; y < H + 30; i++) {
     const thin = i % 5 === 4, h = thin ? 1.4 + R() * 1.2 : 4 + R() * 12, c = thin ? (R() < .5 ? "#efe3c8" : "#d29f2e") : cols[Math.floor(R() * cols.length)];
@@ -406,7 +407,7 @@ function marbleArt(slug) {
     const x = R() * W, y = R() * H, r = 1.2 + R() * 3.4, dx = D(x, y) * .25;
     drops += `<ellipse cx="${n1(x + dx)}" cy="${n1(y)}" rx="${n1(r * 1.5)}" ry="${n1(r)}" fill="${R() < .5 ? "#efe3c8" : "#c9a75a"}" stroke="#1b2742" stroke-width=".5" opacity=".85"/>`;
   }
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${bands}${veins}${drops}</svg>`;
+  return `<svg class="${B}-marble" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${bands}${veins}${drops}</svg>`;
 }
 
 // The cover (the one on the shelf: wine leather, the tooled frame, the robin in its rayed medallion, title, author, years),
@@ -456,7 +457,7 @@ function bookSlot(e, no, k) {
     <div class="${B}-bk${cls}"><i class="${B}-bk-sh" aria-hidden="true"></i><i class="${B}-bk-board ${B}-leather" aria-hidden="true"></i><i class="${B}-bk-stack" aria-hidden="true"></i>
       <div class="${B}-ep" aria-hidden="true">${marbleArt(e.slug)}<i class="${B}-warm"></i><i class="${B}-ep-in"></i>
         <div class="${B}-pl"><i class="${B}-warm"></i>${plateArt()}
-          <span class="${B}-pl-no">N<sup>o</sup> ${String(no).padStart(3, "0")}</span><span class="${B}-pl-ex">Ex Libris</span><span class="${B}-pl-who">知更鳥晨間記事</span>
+          <span class="${B}-pl-no">Nº ${String(no).padStart(3, "0")}</span><span class="${B}-pl-ex">Ex Libris</span><span class="${B}-pl-who">知更鳥晨間記事</span>
           <div class="${B}-pl-low"><span class="${B}-pl-title" style="--fs:max(13px, calc(var(--u) * ${fs}))">${esc(e.title)}</span>${e.original ? `<span class="${B}-pl-orig">${esc(e.original)}</span>` : ""}<i class="${B}-pl-rule"></i>
             <span class="${B}-pl-read">讀畢於${esc(dateZh(e.done))}${tally ? `<br>${esc(tally)}` : ""}</span></div></div>
         <i class="${B}-seal-sh"></i>${sealArt(e.slug)}</div>
@@ -471,7 +472,7 @@ function readingSlot(r, k) {
     const [c0, c1] = MARK_COLOURS[m.i % MARK_COLOURS.length], off = j - (n - 1) / 2, sp = Math.min(54, 300 / Math.max(1, n));
     const x = 193 + off * sp - 20, len = 222 - Math.abs(off) * 14, rot = off * 4.5;
     return `<div class="${B}-mk" style="left:calc(var(--u) * ${n1(x)});height:calc(var(--u) * ${n1(len)});transform:rotate(${n1(rot)}deg);--c0:${c0};--c1:${c1}" role="img" aria-label="${esc(m.part)}，${esc(m.date)} 讀完">
-      <i class="${B}-mk-sh"></i><i class="${B}-mk-silk"></i><span class="${B}-mk-edge"></span><span class="${B}-mk-txt"><span>${esc(m.part)}<small>${mkDate(m.date)}</small></span></span></div>`;
+      <i class="${B}-mk-sh"></i><i class="${B}-mk-silk"></i><span class="${B}-mk-edge"></span><span class="${B}-mk-txt"><span>${esc(m.part)}<i>◆</i><small>${mkDate(m.date)}</small></span></span></div>`;
   };
   return `<div class="${B}-slot" data-k="${k}" role="group" aria-roledescription="書" aria-label="《${esc(r.title)}》，正在讀，讀到第 ${r.n} 回，共 ${r.of} 回，${n} 條書籤">
     <div class="${B}-fan">${marks.map(one).join("")}</div>
@@ -479,7 +480,7 @@ function readingSlot(r, k) {
       <div class="${B}-rd-pg l"><i class="${B}-warm"></i><span class="${B}-rd-head">《${esc(r.title)}》</span><span class="${B}-rd-fo">${r.n * 2}</span></div>
       <div class="${B}-rd-pg r"><i class="${B}-warm"></i><span class="${B}-rd-head">第 ${r.n} 回</span><span class="${B}-rd-fo">${r.n * 2 + 1}</span></div>
       <i class="${B}-rd-gut" aria-hidden="true"></i>
-      <div class="${B}-rd-flow"><p class="${B}-rd-ch"><span>第 ${esc(zh(r.n || 1))} 回</span></p></div>
+      <div class="${B}-rd-flow"><p class="${B}-rd-ch"><span>第${esc(zh(r.n || 1))}回</span></p></div>
       <i class="${B}-rd-rib" aria-hidden="true"></i></div>
     <a class="${B}-on ${B}-leather" href="#/serial"><b>接著讀</b><i>Weiterlesen</i></a></div>`;
 }
@@ -488,7 +489,7 @@ function fillReading(slot, t) {
   if (!flow || !t || flow.dataset.in) return;
   flow.dataset.in = "1";
   const title = String(t.title || "").replace(/^第 \d+ 回・/, "");
-  flow.innerHTML = `<p class="${B}-rd-ch"><span>第 ${esc(zh(t.n || 1))} 回</span>${title ? `<b>${esc(title)}</b>` : ""}</p>${(t.paras || []).slice(0, 14).map((p) => `<p>${esc(p)}</p>`).join("")}`;
+  flow.innerHTML = `<p class="${B}-rd-ch"><span>第${esc(zh(t.n || 1))}回</span>${title ? `<b>${esc(title)}</b>` : ""}</p>${(t.paras || []).slice(0, 14).map((p) => `<p>${esc(p)}</p>`).join("")}`;
 }
 
 // ——— #/shelf/<slug>: the books on his shelf, one at a time on the desk ———
@@ -503,11 +504,11 @@ export function shelfBookView(main, { row, slug, text }) {
   } else {
     main.innerHTML = `<div class="${B}-sv" tabindex="-1" aria-label="我的書架，左右滑換一本"><h1 class="${B}-sr">我的書架</h1><p class="${B}-sr" aria-live="polite" data-live></p>${SV_DEFS}
       <i class="${B}-glow" aria-hidden="true"></i><i class="${B}-dim" aria-hidden="true"></i><div class="${B}-stage"></div>
-      <a class="sc-back ${B}-back" data-sv-back href="#/shelf" aria-label="返回">${BACK_ICON}</a><span class="${B}-plate" aria-hidden="true"><b></b></span>
+      <a class="sc-back ${B}-back" data-sv-back href="#/shelf" aria-label="返回">${BACK_ICON}</a><span class="${B}-brass" aria-hidden="true"><b></b></span>
       <button class="${B}-sr" type="button" data-sv-turn="-1">上一本</button><button class="${B}-sr" type="button" data-sv-turn="1">下一本</button></div>`;
     L = shelfLive = { root: main.querySelector(`.${B}-sv`), row, text, at, slots: new Map(), swap: null, efPrev: undefined, cer: 0, timers: [], fresh: true };
   }
-  const root = L.root, stage = root.querySelector(`.${B}-stage`), plate = root.querySelector(`.${B}-plate b`), live = root.querySelector("[data-live]");
+  const root = L.root, stage = root.querySelector(`.${B}-stage`), plate = root.querySelector(`.${B}-brass b`), live = root.querySelector("[data-live]");
   let W = root.clientWidth || 402;
   const lay = () => {
     const w = root.clientWidth || 402, h = root.clientHeight || 702;
@@ -625,11 +626,11 @@ export function shelfNotebook(main, { marks, meta, land }) {
   main.innerHTML = `<div class="${B}-nb" tabindex="-1" aria-label="劃線本，左右滑翻頁"><h1 class="${B}-sr">劃線本</h1><p class="${B}-sr" aria-live="polite" data-live></p>
     <i class="${B}-glow" aria-hidden="true"></i><i class="${B}-dim" aria-hidden="true"></i>
     <div class="${B}-nb-book"><i class="${B}-nb-rib" aria-hidden="true"></i><i class="${B}-nb-cover" aria-hidden="true"></i><i class="${B}-nb-block" aria-hidden="true"></i><div class="${B}-nb-leaves"></div><div class="${B}-nb-meas" aria-hidden="true"></div></div>${PENCIL_SVG}
-    <a class="sc-back ${B}-back" data-sv-back href="#/shelf" aria-label="返回">${BACK_ICON}</a><span class="${B}-plate" aria-hidden="true"><b></b></span>
+    <a class="sc-back ${B}-back" data-sv-back href="#/shelf" aria-label="返回">${BACK_ICON}</a><span class="${B}-brass" aria-hidden="true"><b></b></span>
     <button class="${B}-nb-toc" type="button">目錄</button>
     <button class="${B}-sr" type="button" data-sv-turn="-1">上一頁</button><button class="${B}-sr" type="button" data-sv-turn="1">下一頁</button></div>`;
   const root = main.querySelector(`.${B}-nb`), book = root.querySelector(`.${B}-nb-book`), box = root.querySelector(`.${B}-nb-leaves`), block = root.querySelector(`.${B}-nb-block`);
-  const meas = root.querySelector(`.${B}-nb-meas`), pen = root.querySelector(`.${B}-pencil`), plate = root.querySelector(`.${B}-plate b`), live = root.querySelector("[data-live]"), tocBtn = root.querySelector(`.${B}-nb-toc`);
+  const meas = root.querySelector(`.${B}-nb-meas`), pen = root.querySelector(`.${B}-pencil`), plate = root.querySelector(`.${B}-brass b`), live = root.querySelector("[data-live]"), tocBtn = root.querySelector(`.${B}-nb-toc`);
   const probe = document.createElement("i"); probe.style.cssText = "position:absolute;top:0;height:env(safe-area-inset-top);visibility:hidden";
   root.append(probe); const TOP = Math.max(64, probe.offsetHeight + 6); probe.remove();
   const BAR = 56;
@@ -648,7 +649,7 @@ export function shelfNotebook(main, { marks, meta, land }) {
 
   // ——— the leaves, by measuring ———
   const headHtml = (g, more) => `<div class="${B}-nb-h"><span class="${B}-nb-k">${esc(g.m.col)}${g.m.date ? `<i>${esc(g.m.date)}</i>` : ""}${more ? "<i>（續）</i>" : ""}</span><a class="${B}-nb-t" href="#/a/${esc(g.key)}">${esc(g.m.title)}</a></div>`;
-  const lineHtml = (g, m, long) => `<div class="${B}-nb-q" style="--pencil:${pencilLine(g.c)}">${tick(g.c)}<a class="${B}-nb-s${long ? ` ${B}-long` : ""}" href="#/a/${esc(g.key)}" data-mark="${esc(m.id)}"><span>${esc(m.text)}</span></a><button class="${B}-nb-x" type="button" data-del="${esc(m.id)}" aria-label="移除劃線">✕</button></div>`;
+  const lineHtml = (g, m, long) => `<div class="${B}-nb-q" style="--pencil:${esc(pencilLine(g.c))}">${tick(g.c)}<a class="${B}-nb-s${long ? ` ${B}-long` : ""}" href="#/a/${esc(g.key)}" data-mark="${esc(m.id)}"><span>${esc(m.text)}</span></a><button class="${B}-nb-x" type="button" data-del="${esc(m.id)}" aria-label="移除劃線">✕</button></div>`;
   const tocTop = (n) => `<h2 class="${B}-nb-ttl">劃線本</h2><i class="${B}-nb-de">Anstreichungen</i>`
     + (n ? `<p class="${B}-nb-tally">讀文章時劃下的句子，<b>${n}</b> 處</p><p class="${B}-nb-note">只存在這支手機；點一句就回到它在文章裡的位置。</p><p class="${B}-nb-sec"><span>目錄</span><i>Inhalt</i></p>`
       : `<p class="${B}-nb-empty">還沒有劃線。讀文章時選一段字，按「劃線」，就會收在這裡。</p>`);
