@@ -122,16 +122,16 @@
     await sleep(1500);
     return r;
   };
-  const closeOpen = () => { const z = document.querySelector(".pl-bibliothek-zoom"); return Boolean(z) && getComputedStyle(z).opacity === "1" && !z.style.transform && Boolean(document.querySelector(".pl-bibliothek-tap.close:not([hidden])")); };
+  const closeOpen = () => { const z = document.querySelector(".pl-bibliothek-zoom"); return Boolean(z) && getComputedStyle(z).opacity === "1" && !z.style.transform && Boolean(document.querySelector(".pl-bibliothek-tap.pl-bibliothek-close:not([hidden])")); };
   const near = async () => {
     const c = document.querySelector('.pl-bibliothek-tap a[data-do="close"]'); if (!c) return false;
     await tap(c); const r = await until(() => !moving() && closeOpen(), 5000); await sleep(1200);
-    const f = [...document.querySelectorAll(".pl-bibliothek-tap.close a[href]")].find((a) => /正在讀/.test(a.getAttribute("aria-label") || ""));
+    const f = [...document.querySelectorAll(".pl-bibliothek-tap.pl-bibliothek-close a[href]")].find((a) => /正在讀/.test(a.getAttribute("aria-label") || ""));
     if (f) { readingSlug = f.getAttribute("href").slice(8); readingTitle = (f.getAttribute("aria-label") || "").match(/《(.+?)》/)?.[1] || ""; }
     return r;
   };
-  const far = async () => { document.querySelector(".pl-bibliothek-away")?.click(); await until(() => !moving() && !document.querySelector(".pl-bibliothek-tap.close:not([hidden])"), 4000); await sleep(1000); };
-  const spine = (slug) => document.querySelector(`.pl-bibliothek-tap.close a[href="#/shelf/${slug}"]`);
+  const far = async () => { document.querySelector(".pl-bibliothek-away")?.click(); await until(() => !moving() && !document.querySelector(".pl-bibliothek-tap.pl-bibliothek-close:not([hidden])"), 4000); await sleep(1000); };
+  const spine = (slug) => document.querySelector(`.pl-bibliothek-tap.pl-bibliothek-close a[href="#/shelf/${slug}"]`);
   // 書頁：現在畫面上那一本（沒 inert 的 slot）的書名，對照網址
   const shownBook = () => { const s = [...(svRoot()?.querySelectorAll(".pl-bibliothek-slot") || [])].find((x) => !x.inert); return s?.getAttribute("aria-label")?.match(/《(.+?)》/)?.[1] || ""; };
   let readingTitle = "", readingSlug = "";
@@ -144,7 +144,7 @@
     const m = String(pullFirst || "").match(/translate\(([-\d.]+)px, ([-\d.]+)px\) scale\(([\d.]+)\)/);
     const root = pl(); if (!m || !root) return "";
     const k = root.clientWidth / 804, hv = root.clientHeight / k, cx = (402 - Number(m[1])) / Number(m[3]), cy = (hv * 0.45 - Number(m[2])) / Number(m[3]);
-    for (const a of document.querySelectorAll(".pl-bibliothek-tap.close a[href]")) {
+    for (const a of document.querySelectorAll(".pl-bibliothek-tap.pl-bibliothek-close a[href]")) {
       const s = a.style, x = (parseFloat(s.left) / 100) * 804, y = (parseFloat(s.top) / 100) * 1748, w = (parseFloat(s.width) / 100) * 804, h = (parseFloat(s.height) / 100) * 1748;
       if (cx >= x && cx <= x + w && cy >= y && cy <= y + h) return a.getAttribute("href").slice(8);
     }
@@ -253,7 +253,7 @@
     // ═══ b：讀中那本（卷末書籤）═══
     if (sec === "b") {
       ok("b", await near(), "近看打開");
-      const face = [...document.querySelectorAll(".pl-bibliothek-tap.close a[href]")].find((a) => /正在讀/.test(a.getAttribute("aria-label") || ""));
+      const face = [...document.querySelectorAll(".pl-bibliothek-tap.pl-bibliothek-close a[href]")].find((a) => /正在讀/.test(a.getAttribute("aria-label") || ""));
       if (!ok("b", Boolean(face), "近看裡有讀中那本（封面朝外、aria 寫正在讀）")) { await far(); continue; }
       const slug = face.getAttribute("href").slice(8);
       await run("enter reading", () => tap(face), `#/shelf→#/shelf/${slug}`, inDone(`#/shelf/${slug}`));

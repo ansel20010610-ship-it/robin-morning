@@ -48,8 +48,8 @@
 
   const tap = async (el) => { const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: x, clientY: y, detail: 1 })); };
   const closeA = () => document.querySelector('.pl-bibliothek-tap a[data-do="close"]');
-  const nearOpen = () => { const z = document.querySelector(".pl-bibliothek-zoom"); return Boolean(z) && getComputedStyle(z).opacity === "1" && !z.style.transform && Boolean(document.querySelector(".pl-bibliothek-tap.close:not([hidden])")); };
-  const far = async () => { document.querySelector(".pl-bibliothek-away")?.click(); await until(() => !moving() && !document.querySelector(".pl-bibliothek-tap.close:not([hidden])"), 4000); await sleep(800); };
+  const nearOpen = () => { const z = document.querySelector(".pl-bibliothek-zoom"); return Boolean(z) && getComputedStyle(z).opacity === "1" && !z.style.transform && Boolean(document.querySelector(".pl-bibliothek-tap.pl-bibliothek-close:not([hidden])")); };
+  const far = async () => { document.querySelector(".pl-bibliothek-away")?.click(); await until(() => !moving() && !document.querySelector(".pl-bibliothek-tap.pl-bibliothek-close:not([hidden])"), 4000); await sleep(800); };
   const toShelfWait = async (hash) => { location.hash = hash; return until(() => still(hash === "#/shelf" ? "bibliothek.shelf" : "bibliothek.axis") && (hash !== "#/shelf" || closeA()), 15000); };
 
   // 一輪：點下去，錄 1100 ms 的每個 rAF
@@ -94,7 +94,7 @@
     // 回到「站定、ready() 備完」的書牆
     async wall() { if (at() !== "bibliothek.shelf" || moving()) await toShelfWait("#/shelf"); if (zoomedNow()) await far(); await sleep(6000); },
   };
-  const zoomedNow = () => Boolean(document.querySelector(".pl-bibliothek-tap.close:not([hidden])"));
+  const zoomedNow = () => Boolean(document.querySelector(".pl-bibliothek-tap.pl-bibliothek-close:not([hidden])"));
   // 轉身一輪（從門檻）：回到門檻、等 6 秒備完，再轉到書牆；回傳「轉完」那一刻
   const turnRound = async (extra) => {
     if (zoomedNow()) { await far(); }

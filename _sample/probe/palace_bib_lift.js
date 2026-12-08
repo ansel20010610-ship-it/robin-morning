@@ -13,7 +13,7 @@
   location.hash = "#/shelf"; await sleep(3400);
   for (let r = 1; r <= 3; r++) {
     click(document.querySelector('.pl-bibliothek-tap a[data-do="close"]')); await sleep(1300);
-    let t0 = performance.now(); click(document.querySelector('.pl-bibliothek-tap.close a[href="#/shelf/test-war-and-peace"]')); await sleep(2000);
+    let t0 = performance.now(); click(document.querySelector('.pl-bibliothek-tap.pl-bibliothek-close a[href="#/shelf/test-war-and-peace"]')); await sleep(2000);
     seg(`#${r} 書背：抽書 0–520 ms`, t0, 0, 520); seg(`#${r} 書背：書頁 520–1900 ms`, t0, 520, 1900);
     history.back(); await sleep(1800);
     click(document.querySelector(".pl-back")); await sleep(1200); // 退回書牆
