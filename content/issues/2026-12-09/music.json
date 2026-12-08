@@ -1,0 +1,351 @@
+{
+  "column": "music",
+  "date": "2026-12-09",
+  "title": "李斯特《愛之夢》第三首：旋律的前身是一首歌",
+  "dek": "這條旋律原本是一首歌，歌詞講的是你站在墓前哭。倒著往回走，走到的是一首詩，和一則真假難辨的寫詩傳聞。",
+  "brief": "李斯特《愛之夢》第三首是鋼琴曲，但它原本是一首歌，歌詞勸人趁還愛得了就去愛，因為有一天你會站在墓前哭。這篇從 1850 年的鋼琴版倒著走回 1843 年的歌、再回到詩。最後附一個容易找到的錄音，波列 1982 年的版本。",
+  "topic_key": "music:liszt-s541",
+  "updated_at": "2026-12-09T00:58:19+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "form": "reverse",
+  "voice": "listener",
+  "hero": {
+    "type": "figure",
+    "id": "hero",
+    "kind": "artwork",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Josef_Danhauser_Liszt_am_Fl%C3%BCgel_1840_01.jpg/1280px-Josef_Danhauser_Liszt_am_Fl%C3%BCgel_1840_01.jpg",
+    "width": 1280,
+    "height": 958,
+    "alt": "一幅偏暗的油畫，畫的是一間掛著厚窗簾的沙龍。畫面中央偏右，一個長頭髮的男人坐在木紋鋼琴前，臉往上仰；右上角窗邊的鋼琴上方立著一座白色大理石半身像，窗外是帶雲的天空。左邊的沙發與扶手椅上坐著、靠著幾個人，其中一位身上披著紅色斗篷；後方站著三位男士；右下角一位穿深紅絲絨長裙的女子背對畫面，坐在鋼琴腳邊，頭靠著琴身。",
+    "caption": "約瑟夫・丹豪瑟（Josef Danhauser）的油畫《李斯特在鋼琴前》，1840 年，柏林舊國家美術館（Alte Nationalgalerie）藏，由鋼琴製造商康拉德・格拉夫（Conrad Graf）委託。畫的是想像出來的沙龍聚會，鋼琴上擺著貝多芬的半身像，不是真有其事的一個晚上；李斯特當時二十八、九歲，離他為這首詩譜曲還有三年。",
+    "credit": "Josef Danhauser，1840；Commons 檔案頁（Public domain），收藏處 Alte Nationalgalerie, Berlin",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Josef_Danhauser_Liszt_am_Fl%C3%BCgel_1840_01.jpg",
+    "made": "1840"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "今天這首曲子，我想從它的前身講起：它最早不是鋼琴曲，是一首歌。歌詞開頭在說：**趁你還愛得了，快去愛，因為有一天你會站在墓前哭**。"
+    },
+    {
+      "type": "p",
+      "text": "先交代人。李斯特（Franz Liszt，1811–1886）是匈牙利出生的鋼琴家兼作曲家，1840 年代是歐洲最紅的鋼琴演奏家，粉絲狂熱到詩人海涅替這種現象造了個詞，叫「李斯特狂熱」。今天要聽的是他的**《愛之夢》第三首**。《愛之夢》（Liebesträume，德文，意思是「愛的夢」）是三首鋼琴小品，1850 年在萊比錫出版，三首都是先有人聲歌曲、後改成鋼琴獨奏。第三首是三首裡最常被聽到的一首，長度大約四分半到五分鐘。"
+    },
+    {
+      "type": "p",
+      "text": "這首最好玩的地方，是可以倒著剝，一層一層往回走。我們從鋼琴曲開始。"
+    },
+    {
+      "type": "timeline",
+      "title": "一條旋律，倒著數回去",
+      "caption": "1847 年有兩件事：李斯特的歌出版，後來當上李斯特助手的作曲家拉夫也出了一份鋼琴改編。兩件事有沒有關係，資料沒說。",
+      "items": [
+        {
+          "when": "1982.9",
+          "label": "波列在倫敦錄下這一版",
+          "note": "Decca，Kingsway Hall"
+        },
+        {
+          "when": "1963.7.11",
+          "label": "貓王錄下改自這首的〈Today, Tomorrow and Forever〉",
+          "note": "次年用在電影《Viva Las Vegas》"
+        },
+        {
+          "when": "1850 年",
+          "label": "鋼琴版《愛之夢》三首出版",
+          "note": "萊比錫，Kistner；第三首就是今天這首"
+        },
+        {
+          "when": "1847 年",
+          "label": "歌曲版出版",
+          "note": "同年拉夫也出版了一份很忠實的鋼琴改編"
+        },
+        {
+          "when": "1843 年",
+          "label": "李斯特為弗萊利格拉特的詩譜成歌",
+          "note": "只用了詩的前四節"
+        },
+        {
+          "when": "1840 年",
+          "label": "李斯特改編孟德爾頌的〈歌的翅膀〉",
+          "note": "有人認為對這首的寫法有影響，沒有定論"
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "第一層：1850 年的鋼琴曲"
+    },
+    {
+      "type": "p",
+      "text": "鋼琴版 1850 年由 Kistner 出版社在萊比錫出版。李斯特管這三首叫夜曲，就是帶著夜晚氣氛的抒情小曲。同一年，三首《愛之夢》同時有「獨唱加鋼琴」和「鋼琴獨奏」兩種版本。"
+    },
+    {
+      "type": "p",
+      "text": "鋼琴版比歌曲長得多，聲音也豐富很多。李斯特把旋律移低，分給兩隻手彈，所以聽起來像有**三隻手**在彈。曲子裡還有幾段快速的炫技，叫華彩，就是慢慢唱的旋律中，演奏者突然衝出去、一個人秀一下的那種。"
+    },
+    {
+      "type": "h",
+      "text": "第二層：1843 年的歌"
+    },
+    {
+      "type": "p",
+      "text": "這首歌叫〈O lieb, so lang du lieben kannst〉，意思是「愛吧，趁你還愛得了」，編號 S.298。李斯特 **1843 年**譜成，1847 年由 Kistner 出版，給男高音或女高音唱，伴奏是鋼琴。"
+    },
+    {
+      "type": "p",
+      "text": "歌和鋼琴曲有一處差別很明顯。歌裡，旋律回來之前有一段像說話的樂段，人聲和鋼琴輪流；那一段的歌詞是「管好你的舌頭」。鋼琴版把這段拿掉，換成另一條裝飾很多的旋律，一路推向高潮。"
+    },
+    {
+      "type": "p",
+      "text": "1847 年，同一首歌還有另一份鋼琴改編，作者是拉夫（Joachim Raff，瑞士作曲家，1850 到 1853 年在威瑪當李斯特的助手）。他很忠實地把歌照抄成鋼琴譜，只改了開頭樂句的幾個音。兩件事有沒有關係，資料沒說。"
+    },
+    {
+      "type": "p",
+      "text": "李斯特手寫的三首歌封面頁（法國國家圖書館收藏），最底下有幾行小字附註，另外提到了拉夫。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "document",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/%22O_Lieb%22_-_Lied_-_von_-_F._Freiligrath_-_in_Musik_gesetzt_-_f%C3%BCr_eine_Singstimme_-_mit_Begleitung_des_Pianoforte_-_von_Franz_Liszt_%28manuscrit_autographe%29_-_btv1b10868737h_%2802_of_10%29.jpg/1280px-thumbnail.jpg",
+      "width": 1280,
+      "height": 1628,
+      "alt": "一張黑白翻拍的手寫封面頁，紙面中間偏上用墨水寫著「3 Lieder」和「Franz Liszt」，下面列了三行編號的歌名，最下方是幾行斜斜的小字附註；紙張左下角有鉛筆寫的「Ms. 168 bis」，右側蓋著兩枚圓形館藏印。",
+      "caption": "李斯特親筆的三首歌封面頁，法國國家圖書館（BnF）藏，標示年代 1843 至 1850 之間。封面上列了三首歌，第三首就是 O Lieb（詞：弗萊利格拉特）；最底下的附註說第三首已經印出來了，是經拉夫居中安排出版。",
+      "credit": "Franz Liszt 親筆稿；法國國家圖書館（Bibliothèque nationale de France），經 Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%22O_Lieb%22_-_Lied_-_von_-_F._Freiligrath_-_in_Musik_gesetzt_-_f%C3%BCr_eine_Singstimme_-_mit_Begleitung_des_Pianoforte_-_von_Franz_Liszt_(manuscrit_autographe)_-_btv1b10868737h_(02_of_10).jpg",
+      "made": "1843–1850"
+    },
+    {
+      "type": "quote",
+      "text": "第二首我已經寄給你了；第三首我本來想把伴奏改得容易些，但它已經印出來了，是經拉夫先生居中安排出版的。",
+      "cite": "李斯特在三首歌親筆稿封面頁上的附註，法國國家圖書館；本文自譯",
+      "original": "NB das n°2 habe ich Ihnen schon zugesandt _ [das] n°3 welches ich gerne im accompagnement erleichtern möchte ist schon im Druck, durch Vermittlung des Herrn Raff erschienen"
+    },
+    {
+      "type": "p",
+      "text": "另外有位寫鋼琴文章的作者 Ken Johansen，覺得這首跟李斯特 1840 年改編的孟德爾頌歌曲〈歌的翅膀〉很像：兩首都是 A♭ 大調，旋律開頭都往上跳一大步。他自己也說，可能是有意，也可能是無意，沒有定論。"
+    },
+    {
+      "type": "h",
+      "text": "第三層：弗萊利格拉特的詩"
+    },
+    {
+      "type": "p",
+      "text": "歌詞是弗萊利格拉特（Ferdinand Freiligrath，1810–1876）寫的。他是德國詩人，也是自由派社運人士，1848 年革命時是民主派領袖之一，後來流亡倫敦。這首詩有的版本題為〈Der Liebe Dauer〉，意思是「愛的持續」。李斯特只用了前四節。開頭四行是這樣："
+    },
+    {
+      "type": "quote",
+      "text": "愛吧，趁你還愛得了！愛吧，趁你還愛得動！那個時刻會來，那個時刻會來，你會站在墓前哭。",
+      "cite": "弗萊利格拉特（Ferdinand Freiligrath）的詩〈O lieb, so lang du lieben kannst〉開頭四行；本文自譯",
+      "original": "O lieb, so lang du lieben kannst!\nO lieb, so lang du lieben magst!\nDie Stunde kommt, die Stunde kommt,\nWo du an Gräbern stehst und klagst!"
+    },
+    {
+      "type": "p",
+      "text": "後面幾行是勸人：對向你敞開心的人，盡你所能對他好，讓他每個鐘頭都開心。李斯特用的最後一節（第四節）寫得很生活：管好你的舌頭，一句壞話很快就說出口；「天啊，我不是故意的」，可是對方已經走了，在哭。"
+    },
+    {
+      "type": "p",
+      "text": "這首詩怎麼來的，有一則傳聞。1894 年德國的家庭雜誌《Die Gartenlaube》登了一則軼聞，轉述別人的口述：詩人和朋友 Ludwig Elbers 等人在 Limburg an der Lenne 的一家旅店喝潘趣酒，詩人玩笑開得太過，嘲笑 Elbers 急著回 Barmen 是死板，Elbers 氣得走了。隔天詩人去 Barmen 找他，對方還是冷冷的。詩人道別時，留下一張寫了詩的紙；Elbers 讀了前幾節就追出去，兩人擁抱和好。說這個故事的人自己也不確定年份，所以聽聽就好，不要當定論。"
+    },
+    {
+      "type": "h",
+      "text": "往後：這條旋律又去了哪"
+    },
+    {
+      "type": "p",
+      "text": "**貓王**（Elvis Presley）有一首〈Today, Tomorrow and Forever〉，英文維基百科說它改自李斯特的《愛之夢》。1963 年 7 月 11 日在好萊塢錄音，用在 1964 年的電影《Viva Las Vegas》裡。電影只用了貓王的獨唱版，他和女主角 Ann-Margret 的對唱版，2002 年才在合輯發行。"
+    },
+    {
+      "type": "p",
+      "text": "另一個場面是 Marlene Dietrich（瑪琳・黛德麗）。照德文維基百科的說法，1984 年的紀錄片《Marlene》裡，她和導演馬克西米連・謝爾一起朗誦了這首詩，她最後被那些話感動到流淚。這裡被念出來的是詩，不是李斯特的曲子。"
+    },
+    {
+      "type": "facts",
+      "title": "這首曲子",
+      "items": [
+        [
+          "作品",
+          "李斯特《愛之夢》三首夜曲的第三首，A♭ 大調，S.541 第 3 號，鋼琴獨奏"
+        ],
+        [
+          "原型",
+          "李斯特的獨唱歌曲〈O lieb, so lang du lieben kannst〉（S.298），詩人弗萊利格拉特，1843 年譜成、1847 年出版"
+        ],
+        [
+          "鋼琴版",
+          "1850 年出版，萊比錫 Kistner；同年還有三首歌曲版"
+        ],
+        [
+          "速度標記",
+          "Poco allegro, con affetto（稍快，帶著深情）"
+        ],
+        [
+          "長度",
+          "約 4 分半到 5 分鐘"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "按下播放之前"
+    },
+    {
+      "type": "p",
+      "text": "我挑的是喬治・波列（Jorge Bolet，古巴出生的美國鋼琴家，以彈李斯特聞名）的 Decca 錄音，1982 年 9 月錄於倫敦的 Kingsway Hall，收在 1995 年發行的精選專輯《Liszt: Favourite Piano Works》。下面附了 Spotify 的檢索詞，不一定每個平台都有。"
+    },
+    {
+      "type": "p",
+      "text": "曲子本身，我只提兩件事。一是旋律從頭到尾是同一條，一直換裝：開頭在慢慢的伴奏裡浮出來，中段變得更厚、更響，兩隻手一起推向高潮。二是高潮前後各有一段快速衝出去的華彩。聽的時候，知道這條旋律原本在唱「管好你的舌頭」和「趁你還愛得了」，就夠了。"
+    },
+    {
+      "type": "music",
+      "composer": "李斯特（Franz Liszt）",
+      "work": "《愛之夢》第三首，A♭ 大調，S.541 第 3 號",
+      "work_original": "Liebesträume, S.541: No. 3 in A-flat major, \"O lieb, so lang du lieben kannst\"",
+      "composed": "1850 年出版；原型為 1843 年譜成的歌曲 S.298",
+      "performers": "喬治・波列（Jorge Bolet）鋼琴",
+      "recording": "Decca，1982 年 9 月錄音於倫敦 Kingsway Hall；收在專輯《Liszt: Favourite Piano Works》",
+      "duration": "約 4–5 分鐘",
+      "movements": [
+        "單一樂章，不分段"
+      ],
+      "spotify": {
+        "album": "",
+        "tracks": [],
+        "query": "Liszt Liebestraum No. 3 Jorge Bolet",
+        "artist_hint": "Bolet",
+        "track_filter": [
+          "Liebestraum"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Liebesträume",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Liebesträume",
+      "note": "三首夜曲 1850 年出版、先有歌曲後有鋼琴、詩人（烏蘭德、弗萊利格拉特）、第三首最常聽、三段由快速華彩分隔；2026-12-09 查閱"
+    },
+    {
+      "title": "Liebesträume, S.541",
+      "publisher": "IMSLP",
+      "date": "未註明",
+      "url": "https://imslp.org/wiki/Liebesträume,_S.541_(Liszt,_Franz)",
+      "note": "1850 年作、Leipzig: Fr. Kistner 初版（Plate 1751）、三首題名、夜曲 Notturnos；2026-12-09 查閱"
+    },
+    {
+      "title": "O lieb so lang du lieben kannst, S.298",
+      "publisher": "IMSLP",
+      "date": "未註明",
+      "url": "https://imslp.org/wiki/O_lieb_so_lang_du_lieben_kannst,_S.298_(Liszt,_Franz)",
+      "note": "第一版 1843 年作、1847 年 Kistner 出版；第二版 1847–50 作、1850 年出版；詩人 1810–1876；2026-12-09 查閱"
+    },
+    {
+      "title": "O lieb, so lang du lieben kannst",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/O_lieb,_so_lang_du_lieben_kannst",
+      "note": "李斯特 1843 年為詩的前四節譜成獨唱歌曲 S.298；詩的年代各來源不一，本文不寫；2026-12-09 查閱"
+    },
+    {
+      "title": "The Hidden Origins of Liszt's Liebestraum",
+      "publisher": "Practising the Piano（Ken Johansen）",
+      "date": "2026-03-19",
+      "url": "https://practisingthepiano.com/the-hidden-origins-of-liszts-liebestraum/",
+      "note": "1840 年改編〈歌的翅膀〉、1843 年譜曲、1847 年出版與拉夫的忠實改編、1850 年鋼琴版、旋律移低八度分給兩手；對孟德爾頌的相似只說「可能有意或無意」；2026-12-09 查閱"
+    },
+    {
+      "title": "Liebestraume - 3 notturnos No.3 S.541/3 R.211",
+      "publisher": "PTNA 鋼琴曲百科",
+      "date": "未註明",
+      "url": "https://enc.piano.or.jp/en/musics/23749",
+      "note": "約 4 分 30 秒；歌曲版與鋼琴版的差別（旋律回來前的樂段：歌曲是人聲與鋼琴輪流、鋼琴版換成另一條旋律）；2026-12-09 查閱"
+    },
+    {
+      "title": "\"O Lieb\" - Lied - von F. Freiligrath … von Franz Liszt（manuscrit autographe）btv1b10868737h，第 2 頁",
+      "publisher": "法國國家圖書館（BnF），經 Wikimedia Commons",
+      "date": "1843–1850",
+      "url": "https://commons.wikimedia.org/wiki/File:%22O_Lieb%22_-_Lied_-_von_-_F._Freiligrath_-_in_Musik_gesetzt_-_f%C3%BCr_eine_Singstimme_-_mit_Begleitung_des_Pianoforte_-_von_Franz_Liszt_(manuscrit_autographe)_-_btv1b10868737h_(02_of_10).jpg",
+      "note": "封面頁手寫三首歌名、「Tenor oder Sopran Stimme」、第 3 首「已經印出、經拉夫居中安排」的附註；BnF 描述抄錄於 Commons 檔案頁；2026-12-09 查閱"
+    },
+    {
+      "title": "„O lieb, so lang Du lieben kannst!“",
+      "publisher": "Die Gartenlaube 1894，第 2 期第 36 頁（Friedrich Fischbach，德文維基文庫）",
+      "date": "1894",
+      "url": "https://de.wikisource.org/wiki/O_lieb,_so_lang_du_lieben_kannst",
+      "note": "Aufermann 口述的軼聞（「es mag 1841 gewesen sein」）、詩中兩節；僅為傳聞；2026-12-09 查閱"
+    },
+    {
+      "title": "Der Liebe Dauer（O lieb, so lang du lieben kannst）",
+      "publisher": "aphorismen.de",
+      "date": "未註明",
+      "url": "https://www.aphorismen.de/gedicht/80400",
+      "note": "詩的開頭四行與別題〈Der Liebe Dauer〉；2026-12-09 查閱"
+    },
+    {
+      "title": "Marlene (1984)",
+      "publisher": "德文維基百科",
+      "date": "未註明",
+      "url": "https://de.wikipedia.org/wiki/Marlene_(1984)",
+      "note": "黛德麗與謝爾一起朗誦這首詩、最後她被話語感動到流淚；單一出處（該條只附一支影片），僅作「德文維基百科的說法」；2026-12-09 查閱"
+    },
+    {
+      "title": "Today, Tomorrow and Forever (Elvis Presley song)",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Today,_Tomorrow_and_Forever_(Elvis_Presley_song)",
+      "note": "改自李斯特《愛之夢》、1963 年 7 月 11 日錄音、1964 年《Viva Las Vegas》；2026-12-09 查閱"
+    },
+    {
+      "title": "Franz Liszt",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Franz_Liszt",
+      "note": "1811–1886；1844 年「李斯特狂熱」一詞；1847 年 9 月最後一場收費音樂會；1848 年 7 月定居威瑪；2026-12-09 查閱"
+    },
+    {
+      "title": "Joachim Raff",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Joachim_Raff",
+      "note": "拉夫 1822–1882、瑞士出身；1850–1853 年在威瑪擔任李斯特助手；2026-12-09 查閱"
+    },
+    {
+      "title": "Jorge Bolet - Liebestraume No. 3 in A-Flat Major, S. 541 - Discography",
+      "publisher": "pianistdiscography.com",
+      "date": "未註明",
+      "url": "https://pianistdiscography.com/discography/pianistPieceDetail.php?workSENT=546&PIANIST=10",
+      "note": "波列 1982 年 9 月 14–17、21–22 日倫敦 Kingsway Hall 錄音，Decca SXDL 7596（LP）、410 115-2（CD）；2026-12-09 查閱"
+    },
+    {
+      "title": "Liszt: Favourite Piano Works - Jorge Bolet",
+      "publisher": "Decca（Deutsche Grammophon 目錄頁）",
+      "date": "1995-08-07",
+      "url": "https://www.deutschegrammophon.com/en/catalogue/products/liszt-favourite-piano-works-jorge-bolet-6086",
+      "note": "專輯名稱與發行日；頁面未列錄音日期；2026-12-09 查閱"
+    },
+    {
+      "title": "Liszt at the Piano",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Liszt_at_the_Piano",
+      "note": "丹豪瑟 1840 年、柏林舊國家美術館、康拉德・格拉夫委託、油彩木板；2026-12-09 查閱"
+    },
+    {
+      "title": "Liebesträume",
+      "publisher": "德文維基百科",
+      "date": "未註明",
+      "url": "https://de.wikipedia.org/wiki/Liebesträume",
+      "note": "速度標記 poco allegro, con affetto、演奏時間約 4:50、三首的詩人；2026-12-09 查閱"
+    }
+  ]
+}
