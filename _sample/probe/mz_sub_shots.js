@@ -26,6 +26,12 @@
     location.hash = "#/archive"; await sleep(400);
     location.hash = hash; await sleep(900);
     await until(imgsOk, 8000); await document.fonts.ready; await sleep(Number(q.get("settle") || 1600));
+    if (q.get("geo") === "1") { // 可點的東西與重要的字：下緣要在那條線（innerHeight − 分頁列 − 播放列）以上，左緣避開返回鍵 x 4～48
+      const cs = getComputedStyle(document.documentElement), line = innerHeight - (parseFloat(cs.getPropertyValue("--nav-h")) || 0) - (h || 0);
+      const sel = "[data-records-all],[data-records-rand],.pl-musikzimmer-flip,.pl-musikzimmer-cr-plate,.pl-musikzimmer-slot:not([aria-hidden=true]) .pl-musikzimmer-slv-by,.pl-musikzimmer-dk-plate,.pl-musikzimmer-dk-miss,.pl-musikzimmer-dk-read,[data-records-disc],.pl-musikzimmer-al-head,.pl-musikzimmer-empty-card p,[data-sv-back]";
+      const rows = [...document.querySelectorAll(sel)].map((el) => { const r = el.getBoundingClientRect(), nm = (el.className.baseVal ?? el.className).toString().replace(/pl-musikzimmer-/g, "").split(" ")[0] || el.getAttribute("data-sv-back") !== null && "back"; const bad = !el.matches("[data-sv-back]") && (r.bottom > line + .5 || r.left < 48 && r.top + r.height > innerHeight - 140); return `${bad ? "紅" : "對"} ${nm || el.tagName} y${r.top.toFixed(0)}–${r.bottom.toFixed(0)} x${r.left.toFixed(0)}–${r.right.toFixed(0)}`; });
+      post(`LOG geo ${tag}${p} 視窗 ${innerWidth}×${innerHeight} 線 ${line.toFixed(0)}｜${rows.join("｜")}`);
+    }
     await shot(`${dir}/${tag}${p}.png`);
     post(`LOG shot ${tag}${p} ${location.hash}`);
   }
