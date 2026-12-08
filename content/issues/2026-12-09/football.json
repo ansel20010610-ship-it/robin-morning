@@ -1,0 +1,627 @@
+{
+  "column": "football",
+  "date": "2026-12-09",
+  "title": "巴薩對曼城賽前：Rodri 碰老東家，Pedri 缺陣",
+  "dek": "巴薩歐冠第 6 輪主場對曼城，這篇寫在開球之前：Bernal 回來了，Pedri 缺陣，Rodri 碰上老東家，Haaland 再進一球就破紀錄。",
+  "brief": "巴薩今天凌晨 4 點在諾坎普對曼城，這篇寫在開球前，沒有結果。Bernal 回到 23 人名單，Pedri、Yamal、De Jong 都不在。Rodri 第一次以巴薩球員的身分面對老東家，Haaland 再進 1 球就是第一位在歐冠正賽進 40 球的曼城球員。",
+  "topic_key": "football:2026-12-09",
+  "updated_at": "2026-12-09T02:51:55+08:00",
+  "form": "scene",
+  "voice": "fan",
+  "spoiler": null,
+  "disclaimer": null,
+  "next": {
+    "opponent": "馬拉加",
+    "competition": "西甲",
+    "kickoff": "2026-12-13T01:30+08:00",
+    "venue": "La Rosaleda",
+    "home": false
+  },
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Erling_Haaland_2023.jpg/1280px-Erling_Haaland_2023.jpg",
+    "width": 1280,
+    "height": 1600,
+    "alt": "身穿黑底紅直條紋 9 號曼城球衣的金髮球員在草地上轉身奔跑，背景是看台上的觀眾與場邊廣告板。",
+    "caption": "哈蘭德（Erling Haaland），Jacek Stanislawek 攝於 2023 年 2 月 22 日歐冠十六強首回合曼城客場對 RB Leipzig。資料照片，非當日比賽畫面。",
+    "credit": "Jacek Stanislawek／Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Erling_Haaland_2023.jpg",
+    "made": "2023"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "今天凌晨 4 點，巴薩在諾坎普對曼城，歐冠聯賽階段第 6 輪。你拿起手機的時候，這場球已經踢完了。我寫這篇是凌晨 2 點 40 分，球還沒開，所以結果我一個字都不寫，比分你自己去看。"
+    },
+    {
+      "type": "h",
+      "text": "名單：Bernal 回來，Pedri 不在"
+    },
+    {
+      "type": "p",
+      "text": "先講一份名單。巴薩官網在昨天晚上 7 點半前後貼出對曼城的 23 人名單，裡面有個人回來了：**Bernal**，拉瑪西亞出身的中場。他前面三場沒上，對手是 Deportivo、馬競和 Celta。官網說他已經確定可以出賽，Flick 手上多了一個人。"
+    },
+    {
+      "type": "p",
+      "text": "名單裡沒有的名字比較多。**Pedri** 右側內收肌輕傷，官網名單那篇直接寫他不能上。12 月 6 日官網的醫療報告寫的是「輕微右側腹股溝傷」，原文講的是 12 月 19 日對 Real Sociedad 那場，說還沒排除，要看恢復得怎麼樣。到了城戰，他已經在缺陣名單上。"
+    },
+    {
+      "type": "p",
+      "text": "Yamal 大腿後側傷，ESPN 寫他缺到 1 月。De Jong 是小腿傷。ESPN 另外列了 Xavi Espart 腳踝傷、Roony Bardghji 十字韌帶傷，兩人也不在。Christensen 比較複雜：官網把他列缺陣，ESPN 只寫存疑，Goal 說他還在隊外練，不太可能出賽。還有 Hamza Abdelkarim，ESPN 寫大腿傷。三邊各說各的，我不硬合併，表格裡照原樣放。"
+    },
+    {
+      "type": "p",
+      "text": "好消息是 Cancelo。官網賽前預覽說他有疑慮，今天他在名單裡，Goal 說他賽後的不適已經消失，回到全隊訓練。"
+    },
+    {
+      "type": "p",
+      "text": "名單不等於先發。先發十一人要開球前一小時才公布，我寫稿時還沒有。ESPN 猜中場會是 Gavi、Rodri、Fermín López，那只是猜的，實際誰先發，賽後報導看得到。"
+    },
+    {
+      "type": "table",
+      "title": "巴薩官網公布的 23 人名單與缺陣",
+      "head": [
+        "位置",
+        "名單（官網 23 人）",
+        "缺陣"
+      ],
+      "rows": [
+        [
+          "門將",
+          "Joan García、Szczęsny、Livaković",
+          "—"
+        ],
+        [
+          "後衛",
+          "Cancelo、Balde、Cubarsí、Koundé、Eric García、Gerard Martín、Guillem Víctor",
+          "Christensen（官網列缺陣，ESPN 列存疑）、Xavi Espart"
+        ],
+        [
+          "中場",
+          "Rodri、Gavi、Fermín López、Olmo、Bernal、Brian Fariñas",
+          "Pedri、De Jong"
+        ],
+        [
+          "前鋒",
+          "Raphinha、Gabriel Jesus、Adeyemi、Gordon、Bisiwu",
+          "Yamal、Roony Bardghji、Hamza Abdelkarim"
+        ],
+        [
+          "官網名單未標位置",
+          "Orien、Campos",
+          "—"
+        ]
+      ],
+      "caption": "名單：巴薩官網「Squad to face Manchester City」（12 月 8 日），官網陣容頁分位置；Orien、Campos 不在陣容頁，位置不明。缺陣：官網賽前預覽、ESPN 賽前指南、Goal 三處說法合併，Bernal 已確認可出賽；Pedri 缺陣見官網名單文字。名單不等於先發，先發十一人開球前約一小時才公布。"
+    },
+    {
+      "type": "h",
+      "text": "Rodri 回老家"
+    },
+    {
+      "type": "p",
+      "text": "**Rodri** 是西班牙中場，金球獎得主，2019 年夏天去曼城，今年夏天轉來巴薩。他在曼城踢了 298 場、28 球、30 助攻，在 Guardiola 手下拿 4 次英超、1 次歐冠。今天是他以巴薩球員的身分，第一次面對曼城。"
+    },
+    {
+      "type": "p",
+      "text": "官網 12 月 7 日的報導收了他賽前說的話。他說：「這場對我很特別。我在那裡有很多朋友和快樂的回憶，那是我愛的俱樂部。我預期會是一場很激烈的比賽。」又說：「開球之前我會先好好跟他們打招呼，比賽中我們不是朋友，賽後再握手。」"
+    },
+    {
+      "type": "p",
+      "text": "他對巴薩的紀錄不太好看：在 Villarreal 對巴薩 4 場，在馬競對 2 場，2 和 4 敗。"
+    },
+    {
+      "type": "p",
+      "text": "巴薩這邊的前曼城球員不只他。Gabriel Jesus 在曼城 6 個賽季，236 場 95 球，拿了 11 座冠軍，其中 4 次英超。Cancelo 2019 年夏天簽六年約，待了約三年半，154 場 9 球 21 助攻。Eric García 2017 年加入曼城，Guardiola 給了他職業首秀，踢 35 場，2021 年夏天回巴薩。以上是 Goal 轉述《Mundo Deportivo》。官網預覽說 Cancelo、Eric García、Gabriel Jesus 都可能對老東家出賽。"
+    },
+    {
+      "type": "p",
+      "text": "曼城教練 Enzo Maresca 今年夏天接手，Guardiola 離開。他 12 月 7 日的記者會，官網轉述了幾句。他說巴薩的基本哲學和控制比賽的方式沒什麼變：「他們想控球，跟我們一樣，會是一場很棒的比賽。」談到 Yamal 和 Pedri 缺陣，他說這是兩位很棒的球員，他很想跟他們對踢，「但他們在西甲和歐冠都已經證明，不管誰上場，都是一支很棒的球隊」。問到 Rodri，他只說：「他拿過金球獎，這就說明了一切。」他還說巴薩「絕對是熱門之一」。"
+    },
+    {
+      "type": "h",
+      "text": "曼城這陣子不太順"
+    },
+    {
+      "type": "p",
+      "text": "曼城是英超球隊，2023 年第一次拿歐冠冠軍。球場外，他們今年被英超獨立委員會判決有罪，上訴還在進行。"
+    },
+    {
+      "type": "p",
+      "text": "球場上，**最近六場所有賽事只贏一場**，上一場是 12 月 5 日 1 比 1 Brentford。ESPN 算過，他們最近 13 場只有 1 場零失球，是對 Leeds。歐冠比較有意思：曼城掉的分全在主場，兩場客場，Porto 和 RB Leipzig，都贏了。"
+    },
+    {
+      "type": "p",
+      "text": "傷兵不多。官網說 Kovačić 和 Nunes 對 Brentford 時挨了撞，Semenyo 剛從膝傷復出；ESPN 和 Goal 的賽前指南都寫曼城沒有確定缺陣的人。"
+    },
+    {
+      "type": "p",
+      "text": "然後是 Haaland，曼城的挪威前鋒，本季 19 場 17 球。ESPN 算過，他只要再進 1 球，就是第一位在歐冠正賽進到 40 球的曼城球員。官網把這場寫成「Raphinha 對 Haaland」，因為 Raphinha 12 月 5 日對 Celta 進兩球，累積在巴薩的第 100 球，196 場。"
+    },
+    {
+      "type": "h",
+      "text": "巴薩：八連勝，西甲領先 8 分"
+    },
+    {
+      "type": "p",
+      "text": "巴薩所有賽事八連勝，今天求第九場。西甲 16 場 15 勝 1 敗，進 62 失 18，45 分，領先第二名皇馬 8 分。Goal 算最近五場進 18 失 6。"
+    },
+    {
+      "type": "p",
+      "text": "歐冠 5 場 4 勝 1 敗，贏的是 Feyenoord、Galatasaray、Aston Villa、Sabah，官網說四場都是三球以上的差距，唯一的敗仗是對巴黎聖日耳曼。"
+    },
+    {
+      "type": "p",
+      "text": "歐冠現在不分小組：36 隊各踢 8 場，**前 8 名直接進十六強**，第 9 到 24 名 2 月要多打一輪附加賽。巴薩 12 分排第 4，曼城 10 分排第 8。ESPN 說贏球，會朝確認前八邁一大步。第 8 的曼城和第 9 的 Sporting 同樣 10 分，只差進球差，今天凌晨也同時開踢。"
+    },
+    {
+      "type": "table",
+      "title": "歐冠聯賽階段前十（第 6 輪之前）",
+      "head": [
+        "名次",
+        "球隊",
+        "勝-和-敗",
+        "進／失",
+        "積分",
+        "第 6 輪（台灣時間）"
+      ],
+      "rows": [
+        [
+          "1",
+          "皇馬",
+          "5-0-0",
+          "18／8",
+          "15",
+          "12 月 10 日 04:00 作客 Arsenal"
+        ],
+        [
+          "2",
+          "巴黎聖日耳曼",
+          "4-1-0",
+          "22／7",
+          "13",
+          "12 月 9 日 04:00 作客 Aston Villa"
+        ],
+        [
+          "3",
+          "Como",
+          "4-0-1",
+          "20／6",
+          "12",
+          "12 月 10 日 01:45 作客貝蒂斯"
+        ],
+        [
+          "4",
+          "巴薩",
+          "4-0-1",
+          "18／7",
+          "12",
+          "12 月 9 日 04:00 主場對曼城"
+        ],
+        [
+          "5",
+          "Liverpool",
+          "4-0-1",
+          "17／10",
+          "12",
+          "12 月 10 日 04:00 主場對 Porto"
+        ],
+        [
+          "6",
+          "貝蒂斯",
+          "4-0-1",
+          "10／6",
+          "12",
+          "12 月 10 日 01:45 主場對 Como"
+        ],
+        [
+          "7",
+          "Arsenal",
+          "3-2-0",
+          "9／4",
+          "11",
+          "12 月 10 日 04:00 主場對皇馬"
+        ],
+        [
+          "8",
+          "曼城",
+          "3-1-1",
+          "14／9",
+          "10",
+          "12 月 9 日 04:00 作客巴薩"
+        ],
+        [
+          "9",
+          "Sporting CP",
+          "3-1-1",
+          "10／6",
+          "10",
+          "12 月 9 日 04:00 作客 Roma"
+        ],
+        [
+          "10",
+          "Dortmund",
+          "3-1-1",
+          "8／6",
+          "10",
+          "12 月 10 日 04:00 主場對 Inter"
+        ]
+      ],
+      "caption": "ESPN 歐冠積分榜 API，12 月 9 日台灣時間 02:40 左右查閱，每隊 5 場；第 6 輪開球時間依 ESPN scoreboard（UTC）換算台灣時間，與 UEFA 比賽頁一致處已核對（巴薩對曼城）。前 8 名直接進十六強。"
+    },
+    {
+      "type": "p",
+      "text": "兩邊的交手史，官網的預覽整理得很清楚。上一次正式比賽是 2016 年 11 月，曼城在 Etihad 3 比 1 贏。再往前巴薩五次交手全勝，包括諾坎普三場，進 7 球失 1 球。英格蘭球隊在諾坎普的歐冠贏球，最近一次是 2007 年 2 月的 Liverpool，之後巴薩這類比賽 15 場不敗，11 勝 4 和。ESPN 補了一個數字：巴薩歐冠主場對英格蘭球隊 27 場只輸 1 場。兩隊上一次碰面是 2024 年 7 月 31 日的季前友誼賽，2 比 2。"
+    },
+    {
+      "type": "p",
+      "text": "主審是法國人 Clément Turpin，44 歲。Goal 查 Transfermarkt，他執法過巴薩 6 場，3 勝 1 和 2 敗。兩場敗仗球迷大概都記得：2018 年 4 月歐冠八強次回合 0 比 3 輸羅馬，首回合 4 比 1 贏，總比分出局；2023 年 2 月歐霸附加賽次回合 1 比 2 輸曼聯。2025 年 4 月 30 日歐冠四強首回合，巴薩 3 比 3 國際米蘭，也是他吹的。他也執法過曼城 8 場。"
+    },
+    {
+      "type": "h",
+      "text": "同一時間，別的球場"
+    },
+    {
+      "type": "p",
+      "text": "今天凌晨 1 點 45 分，歐冠已經先開了兩場：Viking 對 Feyenoord、Villarreal 對 Sabah。我寫稿時兩場都在半場，Viking 2 比 1 領先，Villarreal 也是 2 比 1 領先，終場比分我沒有，你看賽後版。Feyenoord 和 Sabah 都是巴薩這季的對手，前者在諾坎普輸了，後者在客場被巴薩 4 比 1 贏走。"
+    },
+    {
+      "type": "p",
+      "text": "4 點開球的不只巴薩。Aston Villa 對巴黎聖日耳曼、Roma 對 Sporting、Bayern 對 Slavia Prague、Napoli 對 Club Brugge、AEK Athens 對 Galatasaray，還有 Man United 對 RB Leipzig，教練 Pochettino 在等他帶曼聯的第一場歐冠勝利。"
+    },
+    {
+      "type": "p",
+      "text": "巴薩女足今天凌晨 1 點開球，Liga F 第 13 輪對 Espanyol。我寫稿時比賽進行中，下半場，巴薩 2 比 0 領先，Clàudia Pina 第 9 分鐘、Renee Van Asten 第 31 分鐘進球。終場比分要看賽後版。"
+    },
+    {
+      "type": "h",
+      "text": "歐洲足壇"
+    },
+    {
+      "type": "news",
+      "title": "歐洲足壇速覽",
+      "items": [
+        {
+          "headline": "皇馬主席 Florentino Pérez 阿基里斯腱斷裂，上週六已開刀",
+          "summary": "皇馬官網發聲明：主席右腿阿基里斯腱斷裂，手術上週六順利完成，人已出院，在家休養兩到三週。ESPN 補了背景：他 79 歲，今年 6 月以 65% 比 35% 擊敗 Enrique Riquelme 連任，再當四年主席。",
+          "source": "皇馬官網、ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50721192/real-madrid-florentino-perez-achilles",
+          "when": "12 月 9 日 02:30",
+          "place": "ES"
+        },
+        {
+          "headline": "Sevilla 6 比 1 灌 Málaga，巴薩下一場的對手墊底",
+          "summary": "台灣週二凌晨的西甲，Sevilla 6 比 1 贏 Málaga，Rubén Vargas 進兩球，Kike Salas 在第 13 分鐘還烏龍讓比分一度 1 比 1。Málaga 15 場 0 勝 5 和 10 敗，5 分，排第 20 名。",
+          "source": "ESPN、LaLiga",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401882778",
+          "when": "12 月 8 日 04:00 開球",
+          "place": "ES"
+        },
+        {
+          "headline": "Declan Rice 和 Arsenal 簽下長約",
+          "summary": "Arsenal 週二確認 Rice 續約。ESPN 的消息來源說合約到 2031 年 7 月，可以再延一年，原本的約是 2028 年到期。Rice 27 歲，2023 年 7 月加盟，踢了 175 場；Arsenal 週三晚上對皇馬，台灣是週四凌晨 4 點。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50130964/declan-rice-arsenal-contract-premier-league",
+          "when": "12 月 8 日 22:40",
+          "place": "GB"
+        },
+        {
+          "headline": "傳聞：皇馬若收到 1.3 億歐元，願意在 1 月放走 Vinícius",
+          "summary": "這是傳聞，出處是西班牙的 Cadena COPE，ESPN 的轉會專欄轉述：皇馬收到 1.3 億歐元的報價就願意放人，沙烏地球隊也在關注。Vinícius 26 歲，今年 8 月才續約到 2032 年，這季 17 場 3 球。Arsenal 教練 Arteta 被問到，只說：「我不能個別談皇馬的球員。」",
+          "source": "ESPN（轉述 Cadena COPE）",
+          "url": "https://www.espn.com/soccer/story/_/id/50720518/transfer-rumors-news-vinicius-junior-real-madrid-arsenal",
+          "when": "12 月 8 日 20:03",
+          "place": [
+            "ES",
+            "GB"
+          ],
+          "tag": "傳聞"
+        },
+        {
+          "headline": "皇馬公布作客 Arsenal 的名單，Mbappé 在內",
+          "summary": "皇馬官網公布名單，前鋒有 Vini Jr.、Endrick、Mbappé。Mbappé 12 月 6 日因為肌肉問題只替補上場約 20 分鐘，教練 Mourinho 當時說「不能給任何保證」。名單不等於先發。",
+          "source": "皇馬官網",
+          "url": "https://www.realmadrid.com/en-US/news/football/first-team/squad-call/convocatoria-del-real-madrid-frente-al-arsenal-08-12-2026",
+          "when": "12 月 8 日",
+          "place": [
+            "ES",
+            "GB"
+          ]
+        },
+        {
+          "headline": "曼聯球迷團體說對 Leipzig 那天不再抗議",
+          "summary": "Retro Reds 1878 說，球隊訓練基地 Carrington 今天沒有抗議計畫。12 月 6 日的抗議害曼聯對 Coventry 的英超延後 95 分鐘開球；UEFA 規定球隊要在開球前 75 分鐘抵達球場。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50721399/man-united-fan-group-protest-leipzig",
+          "when": "12 月 8 日 20:43",
+          "place": [
+            "GB",
+            "DE"
+          ]
+        },
+        {
+          "headline": "FA Cup 第三輪抽籤：曼聯對 Chelsea，衛冕的曼城去踢 Exeter",
+          "summary": "曼聯教練 Pochettino 要回老東家 Chelsea 做客。Liverpool 客場 Nottingham Forest，衛冕冠軍曼城客場 League Two 的 Exeter，Arsenal 客場 Bradford，Tottenham 客場 Mansfield。比賽在 2027 年 1 月第二個週末。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50715521/fa-cup-draw-liverpool-man-united-chelsea",
+          "when": "12 月 8 日 06:02",
+          "place": "GB"
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "下一場：週日凌晨去 Málaga"
+    },
+    {
+      "type": "p",
+      "text": "城戰之後，巴薩下一場是 12 月 13 日（日）凌晨 1 點 30 分，西甲第 16 輪客場 Málaga，La Rosaleda。Málaga 就是上面那個被 Sevilla 灌 6 球的墊底隊，15 場 0 勝 5 和 10 敗。再下一場是 12 月 16 日（三）凌晨 4 點，國王盃第 32 強客場 Real Zaragoza。"
+    },
+    {
+      "type": "table",
+      "title": "巴薩接下來的賽程（台灣時間）",
+      "head": [
+        "台灣時間",
+        "賽事",
+        "對手",
+        "場地"
+      ],
+      "rows": [
+        [
+          "12 月 13 日（日）01:30",
+          "西甲第 16 輪",
+          "Málaga",
+          "客場，La Rosaleda"
+        ],
+        [
+          "12 月 16 日（三）04:00",
+          "國王盃第 32 強",
+          "Real Zaragoza",
+          "客場，Ibercaja Estadio"
+        ],
+        [
+          "12 月 20 日（日）04:00",
+          "西甲第 17 輪",
+          "Real Sociedad",
+          "主場，Spotify Camp Nou"
+        ],
+        [
+          "2027 年 1 月 3 日（日）04:00",
+          "西甲第 18 輪",
+          "Espanyol",
+          "客場，Stage Front Stadium"
+        ]
+      ],
+      "caption": "巴薩官網賽程頁（西班牙時間，12 月 12 日 18:30、12 月 15 日 21:00、12 月 19 日 21:00、1 月 2 日 21:00）換算為台灣時間。1 月 10 日起的西甲時間尚未公布。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FC Barcelona 賽程",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-09",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/schedule",
+      "note": "頁面註明 all times in peninsular Spain time：12-08 21:00 歐冠對曼城（Spotify Camp Nou）、12-12 18:30 Málaga、12-15 21:00 Zaragoza、12-19 21:00 Real Sociedad、2027-01-02 21:00 Espanyol；台灣時間為換算；12-09 02:35 左右讀取；S1"
+    },
+    {
+      "title": "FC Barcelona - Manchester City（比賽頁）",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-09",
+      "url": "https://www.fcbarcelona.com/en/matches/141538/fc-barcelona-manchester-city-uefa-champions-league-2026-2027",
+      "note": "頁面 startDate 為 Tue 8 Dec 2026, 20:00 GMT，確認開球時間；S2"
+    },
+    {
+      "title": "Barcelona vs Man City | UEFA Champions League 2026/27",
+      "publisher": "UEFA",
+      "date": "2026-12-09",
+      "url": "https://www.uefa.com/uefachampionsleague/match/2049644--barcelona-vs-man-city/",
+      "note": "頁面 startDate 2026-12-08T20:00:00+00:00，確認開球時間（只讀到頁面結構資料）；S3"
+    },
+    {
+      "title": "ESPN 歐冠比賽紀錄（Barcelona vs Man City, event 401915285）",
+      "publisher": "ESPN",
+      "date": "2026-12-09",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915285",
+      "note": "狀態 Scheduled、20:00Z、Spotify Camp Nou、尚無先發名單；12-09 02:40 左右讀取；S4"
+    },
+    {
+      "title": "Champions League live updates: Barcelona host Manchester City in huge clash",
+      "publisher": "ESPN",
+      "date": "2026-12-08",
+      "url": "https://www.espn.com/soccer/story/_/id/50714829/champions-league-live-updates-barcelona-manchester-city",
+      "note": "第 6 輪賽事總覽：Rodri 第一次面對老東家、PSG 客場 Aston Villa、Pochettino 求歐冠首勝；ESPN 新聞 API 發稿 12-08T18:05Z；S4a"
+    },
+    {
+      "title": "Squad to face Manchester City",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-08",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4620134/squad-to-face-manchester-city",
+      "note": "官方 23 人名單、Bernal 可出賽、Pedri 右側內收肌輕傷缺陣；頁面標相對時間（7 hrs ago）；S5"
+    },
+    {
+      "title": "PREVIEW | FC Barcelona v Manchester City",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-08",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4620062/preview-fc-barcelona-v-manchester-city",
+      "note": "官網賽前預覽：八連勝、交手紀錄、缺陣名單、曼城 Kovačić 與 Nunes 受撞擊；頁面標相對時間（9 hrs ago）；寫在名單公布之前，Bernal 以名單那篇為準；S6"
+    },
+    {
+      "title": "Pedri medical update",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-06",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4619700/pedri-medical-update",
+      "note": "官方醫療報告：右側輕微腹股溝傷，原文只提 Real Sociedad 那場；S7"
+    },
+    {
+      "title": "Seven confirmed absentees: Flick welcomes back Barcelona duo before Manchester City clash",
+      "publisher": "Goal",
+      "date": "2026-12-07",
+      "url": "https://www.goal.com/en-za/news/seven-confirmed-absentees-flick-welcomes-back-barcelona-duo-before-manchester-city-clash/blt05482fc72cc17dd5",
+      "note": "缺陣七人、Cancelo 回隊訓練、Christensen 仍在隊外；前一期已讀，只讀到摘要；S8"
+    },
+    {
+      "title": "Painful Catalan memories: UEFA name referee for Barcelona vs Manchester City",
+      "publisher": "Goal",
+      "date": "2026-12-06",
+      "url": "https://www.goal.com/en/news/painful-catalan-memories-uefa-name-referee-for-barcelona-vs-manchester-city/blt173f864ec107b774",
+      "note": "主審 Turpin 與他執法巴薩的紀錄（引 Transfermarkt）；全文讀到 2025 年 4 月那場；助理與 VAR 名單來自搜尋摘要；S9"
+    },
+    {
+      "title": "ESPN 歐冠聯賽階段積分榜（API）",
+      "publisher": "ESPN",
+      "date": "2026-12-09",
+      "url": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+      "note": "第 6 輪之前：皇馬 15、PSG 13、Como／巴薩／Liverpool／貝蒂斯 12、Arsenal 11、曼城／Sporting／Dortmund 10；12-09 02:40 左右讀取；S10"
+    },
+    {
+      "title": "Barcelona vs. Man City: TV channel, kick-off time (Tue Dec 8)",
+      "publisher": "ESPN",
+      "date": "2026-12-08",
+      "url": "https://www.espn.com/soccer/story/_/id/50700195/barcelona-vs-manchester-city-channel-how-watch-uk-kickoff-live-stream-team-news-referee-predicted-lineups",
+      "note": "開球 8 p.m. GMT、缺陣名單、預測先發、主審 Turpin、統計（Haaland 差 1 球破 40、巴薩對英格蘭球隊 27 場主場 1 敗）；ESPN 新聞 API 發稿 12-08T09:27Z；S11"
+    },
+    {
+      "title": "Barcelona vs Manchester City Champions League game preview: Team news and injury latest",
+      "publisher": "Goal",
+      "date": "2026-12-07",
+      "url": "https://www.goal.com/en-gb/news/barcelona-v-manchester-city-preview-team-news-injury-latest/blta9ed0be009eaba91",
+      "note": "預測先發（與官網說法不一致處不採用）、兩隊近五場、2024 年 7 月 31 日季前賽 2 比 2；Goal 頁面標 07 Dec 2026；S12"
+    },
+    {
+      "title": "Reunion for Rodri",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-07",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4620063/rodri-faces-former-club-manchester-city",
+      "note": "Rodri 在曼城 298 場 28 球 30 助攻、對巴薩舊紀錄、賽前說法原文；全文讀過；S13"
+    },
+    {
+      "title": "An unusual occasion: Barcelona quartet face 'an unforgettable past' in Manchester City showdown",
+      "publisher": "Goal",
+      "date": "2026-12-07",
+      "url": "https://www.goal.com/en-za/news/an-unusual-occasion-barcelona-quartet-face-an-unforgettable-past-in-manchester-city-showdown/blt187c5a5b327f7c24",
+      "note": "Rodri、Gabriel Jesus、Cancelo、Eric García 的曼城經歷（Goal 轉述 Mundo Deportivo）；S14"
+    },
+    {
+      "title": "Enzo Maresca: 'It will be a nice game'",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-07",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4620188/enzo-maresca-it-will-be-a-nice-game",
+      "note": "Maresca 賽前記者會原話（官網轉述）；S15"
+    },
+    {
+      "title": "FC Barcelona 女足賽程",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-09",
+      "url": "https://www.fcbarcelona.com/en/football/womens-football/schedule",
+      "note": "Liga F 對 Espanyol：12-08 18:00（西班牙時間）；S16"
+    },
+    {
+      "title": "Barcelona vs Espanyol（ESPN 女甲比賽紀錄, event 401882440）",
+      "publisher": "ESPN",
+      "date": "2026-12-09",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.w.1/summary?event=401882440",
+      "note": "寫稿時第二個半場進行中 2 比 0（Pina 9'、Van Asten 31'），尚未終場；S17"
+    },
+    {
+      "title": "ESPN 歐冠 scoreboard（API）",
+      "publisher": "ESPN",
+      "date": "2026-12-09",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20261208",
+      "note": "12-08 UTC 的九場：Viking 與 Villarreal 兩場上半場結束（2-1、2-1），其餘 20:00Z 開球；12-09 02:40 左右讀取；S18"
+    },
+    {
+      "title": "Man United fan group: No protest before Leipzig game",
+      "publisher": "ESPN",
+      "date": "2026-12-08",
+      "url": "https://www.espn.com/soccer/story/_/id/50721399/man-united-fan-group-protest-leipzig",
+      "note": "Retro Reds 1878 聲明不再抗議、UEFA 75 分鐘到場規定；ESPN 新聞 API 發稿 12-08T12:43Z；S19"
+    },
+    {
+      "title": "LaLiga EA SPORTS 第 15 輪賽果",
+      "publisher": "LaLiga",
+      "date": "2026-12-09",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-15",
+      "note": "Sevilla 6-1 Málaga（MON 07.12.2026 20:00，頁面時區為英國時間）；12-09 02:40 左右讀取；S20"
+    },
+    {
+      "title": "Sevilla vs Málaga（ESPN summary API, event 401882778）",
+      "publisher": "ESPN",
+      "date": "2026-12-07",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882778",
+      "note": "keyEvents：七個進球（含 Kike Salas 烏龍）與分鐘、助攻；S21"
+    },
+    {
+      "title": "ESPN 西甲積分榜（API）",
+      "publisher": "ESPN",
+      "date": "2026-12-09",
+      "url": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
+      "note": "巴薩 45、皇馬 37、馬競 34、貝蒂斯 30、Sevilla 25（15 場）、Málaga 5 分墊底；12-09 02:40 左右讀取；S22"
+    },
+    {
+      "title": "FC Barcelona 一線隊新聞列表",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-09",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news",
+      "note": "核對 12-07 至 12-08 官網只有賽前報導、名單與傷情，沒有轉會、合約或財務公告；12-09 02:35 左右讀取；S23"
+    },
+    {
+      "title": "OFFICIAL ANNOUNCEMENT 08/12/2026",
+      "publisher": "Real Madrid",
+      "date": "2026-12-08",
+      "url": "https://www.realmadrid.com/en-US/news/club/announcements/comunicado-oficial-08-12-2026",
+      "note": "Florentino Pérez 阿基里斯腱手術聲明原文（英文為機器翻譯）；S24"
+    },
+    {
+      "title": "Real Madrid president Florentino Pérez ruptures Achilles, undergoes surgery",
+      "publisher": "ESPN",
+      "date": "2026-12-08",
+      "url": "https://www.espn.com/soccer/story/_/id/50721192/real-madrid-florentino-perez-achilles",
+      "note": "Pérez 79 歲、6 月連任 65% 對 35%、任內七座歐冠七次西甲；ESPN 新聞 API 發稿 12-08T18:30Z；S25"
+    },
+    {
+      "title": "Declan Rice signs long-term Arsenal contract",
+      "publisher": "ESPN",
+      "date": "2026-12-08",
+      "url": "https://www.espn.com/soccer/story/_/id/50130964/declan-rice-arsenal-contract-premier-league",
+      "note": "合約到 2031 年 7 月（消息來源）、Arsenal 聲明原文；ESPN 新聞 API 發稿 12-08T14:40Z；S26"
+    },
+    {
+      "title": "Transfer rumors, news: Vinícius Júnior to leave Real Madrid for Arsenal?",
+      "publisher": "ESPN",
+      "date": "2026-12-08",
+      "url": "https://www.espn.com/soccer/story/_/id/50720518/transfer-rumors-news-vinicius-junior-real-madrid-arsenal",
+      "note": "Cadena COPE 報導 1.3 億歐元可放走，ESPN 轉會專欄轉述（傳聞）；ESPN 新聞 API 發稿 12-08T12:03Z；S27"
+    },
+    {
+      "title": "Arsenal's Arteta sidesteps questions about Vinícius Júnior ahead of Real Madrid clash",
+      "publisher": "ESPN",
+      "date": "2026-12-08",
+      "url": "https://www.espn.com/soccer/story/_/id/50722349/arsenal-vinicius-junior-real-madrid-transfer-rumours",
+      "note": "Arteta 記者會原話；ESPN 消息來源說 Arsenal 去年夏天原要讓 Vinícius 成隊史最高薪；ESPN 新聞 API 發稿 12-08T15:42Z；S28"
+    },
+    {
+      "title": "皇馬對 Arsenal 名單",
+      "publisher": "Real Madrid",
+      "date": "2026-12-08",
+      "url": "https://www.realmadrid.com/en-US/news/football/first-team/squad-call/convocatoria-del-real-madrid-frente-al-arsenal-08-12-2026",
+      "note": "官方名單含 Mbappé、Endrick（英文為機器翻譯）；S29"
+    },
+    {
+      "title": "FA Cup draw: Man United to face Chelsea, Liverpool travel to Nottingham Forest",
+      "publisher": "ESPN",
+      "date": "2026-12-07",
+      "url": "https://www.espn.com/soccer/story/_/id/50715521/fa-cup-draw-liverpool-man-united-chelsea",
+      "note": "第三輪抽籤；ESPN 新聞 API 發稿 12-07T22:02Z；S30"
+    },
+    {
+      "title": "Alisson confirms Liverpool contract talks, says club want him to stay",
+      "publisher": "ESPN",
+      "date": "2026-12-08",
+      "url": "https://www.espn.com/soccer/story/_/id/50722249/alisson-liverpool-premier-league",
+      "note": "Alisson 合約談判與 Jota 賽前致敬安排；ESPN 新聞 API 發稿 12-08T14:59Z；S31"
+    }
+  ]
+}
