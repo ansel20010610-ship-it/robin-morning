@@ -1,13 +1,15 @@
-// 地圖室 Kartenzimmer (宮殿穿堂, 派工 08; 接力單 三、1, 2026-12-08). The owner, 12-08 20:4x: 「地圖室我想要的是牆上有掛地圖地毯
-// 地球儀可保留」; 20:5x 「地球儀正面保留即可」; 21:0x 「我是說面對房間看得到地球儀 轉身可不必」. So the room is its threshold
-// only (kartenzimmer.axis): on the end wall two woven map tapestries either side of the far door (the two hemispheres;
-// ASIA ORIENTALIS), the floor globe at the left facing the threshold, a brass telescope at the right window. The rest of
-// the arrangement is the 三、1 window's own (編輯部自訂). All of it is rendered (共同底子/blender rooms/kartenzimmer.py);
+// 地圖室 Kartenzimmer (宮殿穿堂, 派工 08; 接力單 三、1, 2026-12-08). The owner, 12-08 20:2x: 「地圖室我想要的是牆上有掛地圖地毯
+// 地球儀可保留」; 20:3x 「地球儀正面保留即可」「我是說面對房間看得到地球儀 轉身可不必」 (the globe: seen from the front at the
+// threshold); 21:3x 「我是要轉身過去看到地圖掛毯 可以連到世界真有這個地方的搜集」; 21:5x picked 甲 (the end wall only the door).
+// So: at the threshold (kartenzimmer.axis, #/world) the floor globe at the left facing you, a brass telescope at the right window;
+// a swipe turns left to the north wall (kartenzimmer.maps, #/world/maps): two woven map tapestries (the two hemispheres;
+// ASIA ORIENTALIS). The rest is the 三、1 window's own (編輯部自訂). All of it is rendered (共同底子/blender rooms/kartenzimmer.py);
 // this module adds the tap on the globe.
 //
-// 粗版 (三、1 [社長:粗]): position and composition only. Still to come: the places read as gold points on the globe
-// (子畫面規格 4), the new column 「地球上真有這種地方」 (派工 08), the dust sheet of the empty room, the common way in
-// (subview.js). Until then the tap opens the page as it was, #/world/map (#/world itself is now this room).
+// 粗版: position and composition only. Still to come: a tap on a tapestry opens the collection of 「地球上真有這種地方」 (the
+// geography column; the integration line has no such column yet, so no page — its look goes to the owner as samples first);
+// the places read as gold points on the globe (子畫面規格 4); the dust sheet of the empty room; the common way in (subview.js).
+// Until then the globe opens the page as it was, #/world/map (#/world itself is now this room).
 import { esc } from "../util.js";
 import { calm } from "../motion.js";
 

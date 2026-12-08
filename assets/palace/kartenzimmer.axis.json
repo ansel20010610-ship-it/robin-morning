@@ -25,16 +25,16 @@
  },
  "alpha": true,
  "slots": {
-  "noon": "kartenzimmer.axis/noon.6d75f793.webp",
-  "night": "kartenzimmer.axis/night.ae80d2d3.webp"
+  "noon": "kartenzimmer.axis/noon.35f630a1.webp",
+  "night": "kartenzimmer.axis/night.b7fb2998.webp"
  },
  "bytes": {
   "noon": {
-   "bytes": 195606,
+   "bytes": 175768,
    "quality": 86
   },
   "night": {
-   "bytes": 172544,
+   "bytes": 162330,
    "quality": 86
   }
  },
@@ -345,8 +345,8 @@
      28
     ],
     "night": [
-     234,
-     186,
+     233,
+     185,
      144
     ]
    }
@@ -994,7 +994,7 @@
      150
     ],
     "night": [
-     105,
+     106,
      62,
      33
     ]
@@ -1066,13 +1066,13 @@
    "face_lon": 121.0,
    "light": {
     "noon": [
-     149,
-     113,
+     148,
+     112,
      71
     ],
     "night": [
-     121,
-     81,
+     119,
+     80,
      54
     ]
    }
