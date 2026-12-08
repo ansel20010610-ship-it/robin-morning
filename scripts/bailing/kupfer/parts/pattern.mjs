@@ -119,6 +119,18 @@ function extra(ctx, spec, zones) {
     const [s0, s1] = GR.s || [0.05, 0.95], F = GR.fills || [], n = F.length;
     F.forEach((f, i) => zones.push(zoneOf({ ...GR, fill: f, soft: GR.soft ?? 14 }, { th: GR.th || [0.6, 1.5], s: [mix(s0, s1, i / n) - (i ? 0.01 : 0), mix(s0, s1, (i + 1) / n) + 0.01], ...(GR.signed ? { signed: true } : {}) })));
   }
+  // ---- 三、8 共用部位（12-08）再加兩樣（沒寫逐位不變）----
+  // 9. eyes   幾個同心圈眼紋（rings 的多個版＋亮點）：[{ "at":[s,th], "r":[16,11,6], "fills":["e1","e2","e3"], "dark":0.5, "lw":1.2, "glint"?:{ "fill":"glint", "r":2.5, "at"?:[ds,dth] } }]
+  for (const E of spec.eyes || []) {
+    const [sc, tc] = E.at, uc = sc * L, radii = E.r || [16, 11, 6], fills = E.fills || [], rho = max(1, t.rho(uc));
+    radii.forEach((rr, i) => { if (fills.length) zones.push(zoneOf({ ...E, fill: fills[i % fills.length] }, { round: true, signed: true, th: [tc - rr / rho, tc + rr / rho], s: [(uc - rr) / L, (uc + rr) / L] })); });
+    if (E.glint) { const g = E.glint, gr = g.r ?? radii[radii.length - 1] * 0.4, [ds, dt] = g.at || [-radii[0] * 0.25 / L, -radii[0] * 0.25 / rho], gu = uc + ds * L, gt = tc + dt;
+      zones.push(zoneOf({ ...g, soft: g.soft ?? 1 }, { round: true, signed: true, th: [gt - gr / rho, gt + gr / rho], s: [(gu - gr) / L, (gu + gr) / L] })); }
+    if (E.dark) { const lw = E.lw ?? 1.2; inks.push((u, th) => { const d = hypot(u - uc, (th - tc) * t.rho(u)); let w = 0; for (const rr of radii) w = max(w, exp(-(((d - rr) / lw) ** 2))); return E.dark * w; }); }
+  }
+  // 10. grains 顆粒（砂糖、粗皮、背上銀點）：{ "n":300, "s":[0.1,0.9], "th":[-2.6,2.6]（帶號）, "r":[0.8,1.6], "seed":1, "light"?:false }
+  //            墨點（彩稿、銅版都有）；light:true＝提白點（照濕亮色，原稿 wet 要大於 0）。一點約 30 bytes。可寫陣列放好幾群。
+  if (spec.grains) ctx.R.grains = (ctx.R.grains || []).concat(spec.grains);
   if (inks.length) { // 刻線：把這幾樣當成主幹的花紋（核心 stripe 明暗 0～1），先存舊的、再呼叫舊的
     const st0 = m.main.stripe;
     m.main.stripe = (u, th) => { let v = st0 ? st0(u, th) : 0; for (const f of inks) v = max(v, f(u, th)); return v; };

@@ -948,6 +948,15 @@ function mainDetails(u0, u1) {
       dots.push({ p: P2(t.S(u, th)), r: 1.0 + 0.4 * pr() });
     }
   }
+  // 顆粒（三、8：pattern 的 grains 加進 R.grains；沒寫＝不畫）：墨點（砂糖、粗皮）或提白點（light：銀點，要 wet 才看得到）
+  for (const G of R.grains || []) {
+    const gr = rng(G.seed ?? 1), [sa, sb] = G.s || [0.1, 0.9], [ta, tb] = G.th || [-2.6, 2.6], [r0, r1] = G.r || [0.8, 1.6];
+    for (let i = 0; i < (G.n ?? 200); i++) {
+      const u = mix(sa, sb, gr()) * L, th = mix(ta, tb, gr()), rr = mix(r0, r1, gr());
+      if (!inR(u) || !t.inArc(th, t.arcAt(u), 0.05)) continue;
+      (G.light ? liftDots : dots).push({ p: P2(t.S(u, th)), r: rr });
+    }
+  }
   // 尾環
   const TR = R.tailRings;
   if (TR) for (let u = TR.s0 * L; u < L - 25; u += TR.step) {
