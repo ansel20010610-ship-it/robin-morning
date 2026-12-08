@@ -13,11 +13,15 @@
 //   根元素同時掛 bl-try，吃 try.css 的樣式（鏡框、鏡片、雷達、托盤、鈴、銀環、花蜜、金線、金星、蠟印、圖鑑紙）；meet.css 只補這頁多的。
 // 生靈的骨架照 art.js 的 layers()（manifest.order／pivots／follow），層名不寫死：名字裡有 head／tail／wing／body／lid／eye／shadow 的
 //   才給對應的動作（回頭、甩尾、振翅、呼吸、眨眼），其他照疊、跟著整隻動。分層沒有異色（舊格式）時，異色那隻改用整張典藏異色（整隻動）。
-// 場景照這一處的棲地：art/kupfer/scene/manifest.json 的 habitats[棲地]（沒有就用窗簷 bg.svg 與舊的 stage／moss）、tints[時辰]、
-//   下雨疊 rain（drip 只在窗簷，或 habitats 有寫）、霧疊 fog（manifest 有才疊）。
+// 場景照這一處的棲地（跟觀測鏡 scope.js 同一套讀法，場景員 12-08 的鍵）：art/kupfer/scene/manifest.json 的
+//   habitats[棲地] = { bg, stage, moss?, drip? }（沒有 habitats＝三處都用 bg.svg，苔與簷滴只在窗簷；傳說沒有棲地：夜在露台、其餘在窗簷）、
+//   tints[時辰] = { color, opacity, blend }、fog = { file, x,y,w,h, opacity, blend }（霧天才疊；沒有圖就兩團柔霧）、
+//   skyNight = { file, x,y,w,h, habitats, moon:{cx,cy,r} }（夜裡、列到的棲地；月相照 look() 的 wx.moonAge）。
+//   由下往上照 manifest.order（場景員 12-08）：bg、生靈（stage）與窗簷的苔、色調、夜空、霧、雨、簷滴（夜空在色調之上）。
 // 花蜜：world.js 的花蜜在 meet() 那一刻就定了（startEncounter）。所以一打開先 G.meet(uid,{nectar:0})（記「遇見」、拿預設道具）；
-//   第一次拋之前撒的，拋的那一刻 G.leave 再 G.meet(uid,{nectar:撒了幾口}) 一次算進去；拋過以後花蜜瓶倒不出來
-//   （拋後也要能撒，得 game.js 多一個 feed；寫在紀錄請主線定）。
+//   撒的口數在「算帳」那一刻 G.leave 再 G.meet(uid,{nectar:撒了幾口}) 一次扣掉、算進這次遭遇（commitNectar）：
+//   第一次拋、走開、或 app 被收到背景（visibilitychange hidden／pagehide；關 app 中途花蜜照扣、不另擋）。
+//   算過帳、或拋過以後花蜜瓶倒不出來（拋後也要能撒，得 game.js 多一個 feed；寫在紀錄請主線定）。
 // 結果：收到＝搖三下、叮、蠟印、鈴收進雷達裡這一種的那一格；第一次收到這一種＝那一格褪墨翻成銅版（收進圖鑑那一下）；
 //   重複＝一滴靈露落進這條線（雷達兩格之間的水滴，n 滴亮、還差的只有空框，不寫數字）；附帶的花蜜、碎片飛進托盤，碎片湊滿在托上
 //   長出一個銀環；第一次異色得金笛，金笛落在托盤上；然後這一隻的個體卡（郵戳：日期、時刻、台中天氣；身長與巨型／掌心；脾氣；
@@ -134,29 +138,52 @@ function postmark(date, hm, wx, first) {
 </g></svg>`;
 }
 
-// 這一處的場景：habitats[棲地]（字串＝底圖檔名；物件可有 bg（字串或依時辰）、viewBox、stage、moss、rain、drip、fog、tints）
+// 這一處的場景（讀法同 scope.js；見檔頭）
+const HABS = ["eaves", "edge", "terrace"];
+const fileOf = (v) => (typeof v === "string" ? v : v && typeof v === "object" ? v.file || v.src || v.svg || v.url || null : null);
+const sceneUrl = (v) => { const f = fileOf(v); if (!f) return null; return /^(https?:|data:|blob:|\/)/.test(f) ? f : new URL(f.replace(/^(\.\/)?scene\//, ""), SCENE).href; };
+const rectOf = (r) => (r && [r.x, r.y, r.w, r.h].every(Number.isFinite) ? r : null);
+const inHab = (v, h) => !v || !Array.isArray(v.habitats) || v.habitats.includes(h);
 function sceneOf(sm, habitat, slot, cat) {
   sm = sm || {};
-  const H0 = sm.habitats && habitat ? sm.habitats[habitat] : null;
-  const h = typeof H0 === "string" ? { bg: H0 } : H0 && typeof H0 === "object" ? H0 : {};
-  const file = (v) => (typeof v === "string" ? v : v && typeof v === "object" ? [v[slot], v.file, v.src, v.bg].find((x) => typeof x === "string") || null : null);
-  const url = (f) => (f ? new URL(String(f).replace(/^(\.\/)?scene\//, ""), SCENE).href : null);
+  const H = sm.habitats && typeof sm.habitats === "object" ? sm.habitats : null;
+  const hb = HABS.includes(habitat) ? habitat : slot === "night" ? "terrace" : "eaves";
+  const h0 = H ? H[hb] : null, hm = typeof h0 === "string" ? { bg: h0 } : h0 && typeof h0 === "object" ? h0 : {};
+  const old = !H && hb === "eaves"; // 還沒有 habitats：窗簷照舊（苔、簷滴）
   const rainy = cat === "rain" || cat === "storm";
-  const mo = h.moss && typeof h.moss === "object" ? h.moss : null;
-  const tint = (h.tints && h.tints[slot]) ?? (sm.tints && sm.tints[slot]) ?? null;
-  const fog = cat === "fog" ? h.fog ?? sm.fog ?? null : null;
-  const drip = h.drip !== undefined ? h.drip !== false : habitat === "eaves" || !habitat;
+  const sky = slot === "night" && fileOf(sm.skyNight) && inHab(sm.skyNight, hb) ? sm.skyNight : null;
+  const fog = cat === "fog" ? hm.fog ?? sm.fog ?? null : null;
   return {
-    viewBox: pick(h.viewBox, 2) || pick(sm.viewBox, 2) || [1200, 1200],
-    stage: h.stage || sm.stage || null, stand: sm.stand,
-    bg: url(file(h.bg) || file(h.file) || "bg.svg"),
-    moss: h.moss === false ? null : url((mo && file(mo)) || (typeof h.moss === "string" ? h.moss : null) || "moss.svg"),
-    mossGeo: mo && (mo.bbox || mo.pivot) ? mo : sm.moss, mossBase: sm.mossBase,
-    rain: rainy ? url(file(h.rain) || (sm.rain && file(sm.rain)) || "rain.svg") : null,
-    drip: rainy && drip ? url(file(h.drip) || "drip.svg") : null,
-    fog: fog ? url(file(fog)) : null, fogOpacity: fog && typeof fog === "object" && Number.isFinite(fog.opacity) ? fog.opacity : null,
-    tint,
+    hab: hb,
+    viewBox: pick(hm.viewBox, 2) || pick(sm.viewBox, 2) || [1200, 1200],
+    stage: hm.stage || sm.stage || null, stand: sm.stand,
+    bg: sceneUrl(hm.bg) || sceneUrl("bg.svg"),
+    moss: hm.moss || old ? sceneUrl(typeof hm.moss === "string" || fileOf(hm.moss) ? hm.moss : "moss.svg") : null,
+    mossGeo: sm.moss, mossBase: sm.mossBase,
+    rain: rainy ? sceneUrl(fileOf(hm.rain) || fileOf(sm.rain) || "rain.svg") : null,
+    drip: rainy && (hm.drip || old) ? sceneUrl(typeof hm.drip === "string" || fileOf(hm.drip) ? hm.drip : "drip.svg") : null,
+    fog: fog ? { url: sceneUrl(fog), rect: rectOf(fog), opacity: Number.isFinite(fog.opacity) ? fog.opacity : 1, blend: typeof fog.blend === "string" ? fog.blend : null } : null,
+    fogSoft: cat === "fog" && !(fog && sceneUrl(fog)),
+    sky: sky ? { url: sceneUrl(sky), rect: rectOf(sky), moon: sky.moon && [sky.moon.cx, sky.moon.cy, sky.moon.r].every(Number.isFinite) ? sky.moon : null } : null,
+    tint: (hm.tints && hm.tints[slot]) ?? (sm.tints && sm.tints[slot]) ?? null,
   };
+}
+
+// 月（夜空 manifest 給位置；月相照 wx.moonAge，北半球上弦亮右邊）：跟觀測鏡同一個畫法，id 改 bl-mt-
+function moonSvg(age) {
+  const A = Number.isFinite(age) ? age : 14.8, ph = ((((A % 29.53) + 29.53) % 29.53) / 29.53);
+  const c = Math.cos(ph * Math.PI * 2), waxing = ph < 0.5, rx = f1(Math.abs(c) * 50), ill = (1 - c) / 2;
+  const lit = waxing ? `M50 0A50 50 0 0 1 50 100A${rx} 50 0 0 ${c > 0 ? 0 : 1} 50 0Z` : `M50 0A50 50 0 0 0 50 100A${rx} 50 0 0 ${c > 0 ? 1 : 0} 50 0Z`;
+  let hatch = ""; for (let y = 6; y < 96; y += 4.2) hatch += `M0 ${f1(y)}H100`;
+  return `<svg viewBox="-60 -60 220 220" aria-hidden="true" focusable="false"><defs><clipPath id="bl-mt-moonC"><circle cx="50" cy="50" r="50"/></clipPath>
+<radialGradient id="bl-mt-moonGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6dc" stop-opacity=".55"/><stop offset=".5" stop-color="#f3e2b0" stop-opacity=".18"/><stop offset="1" stop-color="#f3e2b0" stop-opacity="0"/></radialGradient></defs>
+<circle cx="50" cy="50" r="110" fill="url(#bl-mt-moonGlow)" opacity="${f1(0.15 + 0.85 * ill)}"/>
+<circle cx="50" cy="50" r="50" fill="#141a2c" opacity=".55"/>
+<path d="${hatch}" stroke="#8d99c0" stroke-opacity=".25" stroke-width="1.1" clip-path="url(#bl-mt-moonC)"/>
+${ph > 0.015 && ph < 0.985 ? `<path d="${lit}" fill="#f4ead0"/><path d="${lit}" fill="none" stroke="#c9ad6c" stroke-width="1.4"/>` : ""}
+<g clip-path="url(#bl-mt-moonC)" fill="#d8c79a" opacity=".55"><circle cx="38" cy="36" r="7"/><circle cx="62" cy="58" r="9"/><circle cx="44" cy="70" r="5"/></g>
+<circle cx="50" cy="50" r="50" fill="none" stroke="#c9ad6c" stroke-opacity=".6" stroke-width="1.2"/>
+</svg>`;
 }
 
 // ——— 頁面 ———
@@ -175,10 +202,12 @@ export function openMeet(uid, { onClose } = {}) {
     <div class="bl-lens" style="left:${LENS.x - SCOPE.x}px;top:${LENS.y - SCOPE.y}px;width:${SCOPE.lens}px;height:${SCOPE.lens}px">
       <div class="bl-scene">
         <img class="bl-s-bg bl-mt-bg" alt="">
-        <div class="bl-mt-wet"></div>
         <div class="bl-cr" aria-hidden="true"><div class="bl-cr-move"><div class="bl-cr-gait"></div></div></div>
         <div class="bl-mossw"><div class="bl-moss-a"><div class="bl-moss-b"><img class="bl-mt-moss" alt=""></div></div></div>
         <div class="bl-mt-air"></div>
+        <div class="bl-mt-sky"></div>
+        <div class="bl-mt-fogl"></div>
+        <div class="bl-mt-wet"></div>
         <div class="bl-ring" aria-hidden="true"><div class="bl-ring-pulse"><div class="bl-ring-glow">${ringGlowSvg}</div><div class="bl-ring-wob">${ringSvg()}</div></div></div>
         <i class="bl-ripple" aria-hidden="true"></i><i class="bl-ripple" aria-hidden="true"></i>
       </div>
@@ -223,7 +252,7 @@ export function openMeet(uid, { onClose } = {}) {
 <i class="bl-probe" aria-hidden="true"></i>`);
 
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
-  const stage = $(".bl-stage"), world = $(".bl-world"), scene = $(".bl-scene"), bg = $(".bl-mt-bg"), wet = $(".bl-mt-wet"), air = $(".bl-mt-air");
+  const stage = $(".bl-stage"), world = $(".bl-world"), scene = $(".bl-scene"), bg = $(".bl-mt-bg"), wet = $(".bl-mt-wet"), air = $(".bl-mt-air"), skyEl = $(".bl-mt-sky"), fogL = $(".bl-mt-fogl");
   const cr = $(".bl-cr"), move = $(".bl-cr-move"), gait = $(".bl-cr-gait");
   const ring = $(".bl-ring"), pulse = $(".bl-ring-pulse"), glow = $(".bl-ring-glow");
   const mossw = $(".bl-mossw"), mossImg = $(".bl-mt-moss");
@@ -265,7 +294,7 @@ export function openMeet(uid, { onClose } = {}) {
   let phase = "load";
   const setPhase = (p) => { phase = p; root.dataset.phase = p; };
   let stir = null, m = null, sp = null, info = null, R = null, hab = null, pman = null, wx = null;
-  let fed = 0, thrown = 0, breaks = 0, active = "bronze", outcome = null, finished = false, lastR = null;
+  let fed = 0, fedIn = false, thrown = 0, breaks = 0, active = "bronze", outcome = null, finished = false, lastR = null;
   let meetFx = [], fxAll = []; // fxAll＝給 onClose 的（見檔頭）
   let parts = {}, headPart = null, lidsPart = null, a = 1, geo = null;
   let lineIds = [null, null, null], ci = 1, cellInfo = [null, null, null];
@@ -275,7 +304,7 @@ export function openMeet(uid, { onClose } = {}) {
   const ringState = (st) => { ring.classList.remove("is-wild", "is-tight", "is-calm"); if (st) ring.classList.add(`is-${st}`); };
   const nectarMax = () => Math.min(R?.catch?.nectarMax ?? 2, have.nectar);
   // 收服機率（world.js 的純函式）：只拿來決定環的亮度
-  const chance = (timed) => { try { return catchProbability(G.world(), { tier: stir.tier, item: active, nectar: Math.min(fed, nectarMax()), timing: !!timed, meetIdx: m ? m.meetIdx : null }); } catch { return 0.4; } };
+  const chance = (timed) => { try { return catchProbability(G.world(), { tier: stir.tier, item: active, nectar: fedIn ? m?.nectar ?? fed : Math.min(fed, nectarMax()), timing: !!timed, meetIdx: m ? m.meetIdx : null }); } catch { return 0.4; } };
   const glowLevel = () => 0.3 + 0.6 * chance(false);
 
   // ——— 版面：舞台縮放（照試玩頁）———
@@ -490,10 +519,20 @@ export function openMeet(uid, { onClose } = {}) {
     }
   }
   function liqLevel() {
-    const rem = thrown > 0 ? have.nectar : have.nectar - fed;
+    const rem = thrown > 0 || fedIn ? have.nectar : have.nectar - fed;
     return rem >= 2 ? 1 : rem === 1 ? 0.62 : rem > 0 ? 0.62 : 0.18;
   }
-  function vialState() { vial.classList.toggle("is-empty", have.nectar - fed <= 0 || fed >= nectarMax() || thrown > 0); }
+  function vialState() { vial.classList.toggle("is-empty", have.nectar - fed <= 0 || fed >= nectarMax() || thrown > 0 || fedIn); }
+  // 撒了的花蜜算帳（見檔頭）：重開一次遭遇，world.js 在 meet 那一刻扣掉、算進收服率；只做一次
+  function commitNectar() {
+    if (fedIn || thrown > 0 || fed <= 0 || outcome || !m) return;
+    fedIn = true;
+    try {
+      G.leave(uid);
+      const m2 = G.meet(uid, { nectar: fed });
+      if (m2) { m = m2; meetFx = [...(m2.fx || [])]; fxAll = [...meetFx]; have = { ...have, ...G.items() }; }
+    } catch { /* 存檔層出錯就照原本那次遭遇 */ }
+  }
 
   // ——— 活著：眨眼、草叢亂晃 ———
   function blinkLoop() {
@@ -621,12 +660,7 @@ export function openMeet(uid, { onClose } = {}) {
   // ——— 三、拋出、搖、掙脫或收服 ———
   async function throwIt(slot, timed) {
     setPhase("busy");
-    // 第一次拋之前撒的花蜜：重開一次遭遇把它算進去（world.js 的花蜜在 meet 那一刻定）
-    if (thrown === 0 && fed > 0) {
-      G.leave(uid);
-      const m2 = G.meet(uid, { nectar: fed });
-      if (m2) { m = m2; meetFx = [...(m2.fx || [])]; fxAll = [...meetFx]; }
-    }
+    commitNectar(); // 第一次拋之前撒的花蜜算進去
     const r = G.throwBell(uid, { item: slot.dataset.item, timing: timed });
     if (!r) { finish("left", true); return; }
     thrown++; lastR = r;
@@ -966,7 +1000,7 @@ export function openMeet(uid, { onClose } = {}) {
   // ——— 安撫：撒花蜜（第一次拋之前；一次遭遇最多照 rules.catch.nectarMax、手上有的） ———
   async function feed() {
     if (phase !== "ready") return;
-    if (thrown > 0 || fed >= nectarMax()) { // 倒不出來：瓶子輕輕晃一下
+    if (thrown > 0 || fedIn || fed >= nectarMax()) { // 倒不出來：瓶子輕輕晃一下
       audio.play("tink");
       play(vial.querySelector(".bl-vial-in"), [{ transform: "rotate(0deg)" }, { transform: "rotate(-7deg)" }, { transform: "rotate(5deg)" }, { transform: "rotate(0deg)" }], { duration: 360, easing: "ease-out" });
       return;
@@ -1003,7 +1037,7 @@ export function openMeet(uid, { onClose } = {}) {
     if (finished) return;
     finished = true;
     hold = null;
-    if (result === "left" && m && !outcome) { try { G.leave(uid); } catch { /* ignore */ } }
+    if (result === "left" && m && !outcome) { commitNectar(); try { G.leave(uid); } catch { /* ignore */ } }
     const out = { uid, result, fx: fxAll };
     const done = () => { teardown(); if (typeof onClose === "function") onClose(out); };
     if (instant || RM) { done(); return; }
@@ -1051,6 +1085,8 @@ export function openMeet(uid, { onClose } = {}) {
   on(root, "touchmove", stop, { passive: true });
   on(root, "contextmenu", (e) => e.preventDefault());
   on(window, "resize", () => { fit(); });
+  on(document, "visibilitychange", () => { if (document.visibilityState === "hidden") commitNectar(); });
+  on(window, "pagehide", () => commitNectar());
 
   function teardown() {
     dead = true;
@@ -1076,13 +1112,14 @@ export function openMeet(uid, { onClose } = {}) {
   const links = [css(new URL("./try.css", import.meta.url).href, "bl-try"), css(new URL("./meet.css", import.meta.url).href, "bl-meet")];
   const cssReady = () => Promise.all(links.map((l) => new Promise((res) => { if (l.sheet) res(); else { l.addEventListener("load", res, { once: true }); l.addEventListener("error", res, { once: true }); later(res, 2500); } })));
   set(tray, "translateY(30px)", 0); set(radar, null, 0);
+  [skyEl, air, fogL, wet].forEach((el) => set(el, null, 0)); // 跟底圖一起淡入（鏡片大小，不是整頁）
   (async () => {
     await cssReady();
-    if (dead) return;
+    if (dead || finished) return;
     fit();
     let sc;
     try { await G.ready(); sc = await G.look(); } catch { sc = null; }
-    if (dead) return;
+    if (dead || finished) return;
     stir = sc && sc.stirs.find((x) => x.uid === uid);
     if (!stir || stir.status !== "wait") { finish("left", true); return; }
     m = G.meet(uid, { nectar: 0 }); // 記「遇見」、拿預設道具；花蜜在第一次拋的時候才算（見檔頭）
@@ -1094,45 +1131,55 @@ export function openMeet(uid, { onClose } = {}) {
     have = { nectar: 0, silver: 0, gold: 0, ...(m.items || G.items()) };
     active = owns(m.item) ? m.item : "bronze";
     const [inf, sm, pm] = await Promise.all([artInfo(stir.id), getJSON(new URL("scene/manifest.json", ART).href), getJSON(new URL("page/manifest.json", ART).href)]);
-    if (dead) return;
+    if (dead || finished) return;
     info = inf; pman = pm || {};
     hab = sceneOf(sm, stir.habitat, sc.slot, wx?.cat);
-    // 鏡片裡的景：底圖、雨、霧、時辰色調
-    if (hab.rain) wet.insertAdjacentHTML("beforeend", `<div class="bl-rainw bl-rain-a"><div class="bl-rain"><img alt="" src="${hab.rain}"><img alt="" src="${hab.rain}"></div></div><div class="bl-rainw bl-rain-b"><div class="bl-rain"><img alt="" src="${hab.rain}"><img alt="" src="${hab.rain}"></div></div>`);
-    if (hab.drip) wet.insertAdjacentHTML("beforeend", `<div class="bl-dripw"><img class="bl-drip-hang" alt="" src="${hab.drip}"><img class="bl-drip-fall" alt="" src="${hab.drip}"></div>`);
-    if (hab.fog) { const f = mk("img", "bl-mt-fog"); f.alt = ""; f.src = hab.fog; if (hab.fogOpacity != null) f.style.opacity = String(hab.fogOpacity); air.append(f); }
+    // 鏡片裡的景：夜空與月、時辰色調、霧、雨、簷滴（座標是場景 viewBox，乘 sc 換成鏡片 px）
+    const vb0 = hab.viewBox, sc0 = SCOPE.lens / Math.max(vb0[0], vb0[1]);
+    const boxCss = (r) => `left:${f1(r.x * sc0)}px;top:${f1(r.y * sc0)}px;width:${f1(r.w * sc0)}px;height:${f1(r.h * sc0)}px`;
+    if (hab.sky) {
+      const r = hab.sky.rect || { x: 0, y: 0, w: vb0[0], h: vb0[1] };
+      skyEl.innerHTML = `<img alt="" src="${hab.sky.url}" style="position:absolute;${boxCss(r)}">`;
+      const mo = hab.sky.moon;
+      if (mo) { const i = mk("i", "bl-mt-moon"); i.style.cssText = boxCss({ x: mo.cx - mo.r * 2.2, y: mo.cy - mo.r * 2.2, w: mo.r * 4.4, h: mo.r * 4.4 }); i.innerHTML = moonSvg(wx?.moonAge); skyEl.append(i); }
+      skyEl.dataset.wx = wx?.cat || "";
+    }
     const tint = hab.tint;
     if (tint) {
-      if (typeof tint === "string" && /\.(svg|png|webp)$/i.test(tint)) { const t = mk("img", "bl-mt-tint"); t.alt = ""; t.src = new URL(tint.replace(/^(\.\/)?scene\//, ""), SCENE).href; air.append(t); }
-      else {
-        const t = mk("div", "bl-mt-tint"), o = typeof tint === "object" ? tint : { color: tint };
-        t.style.background = o.color || o.fill || "transparent";
-        t.style.opacity = String(Number.isFinite(o.opacity) ? o.opacity : Number.isFinite(o.alpha) ? o.alpha : 0.22);
-        t.style.mixBlendMode = o.blend || o.mode || "multiply";
-        air.append(t);
-      }
+      const t = mk("div", "bl-mt-tint"), o = typeof tint === "object" ? tint : { color: tint }, f = typeof tint === "object" ? fileOf(tint) : /\.(svg|png|webp)$/i.test(tint) ? tint : null;
+      t.style.background = f ? `url('${sceneUrl(f)}') 0 0/100% 100%` : o.color || o.fill || "transparent";
+      t.style.opacity = String(Number.isFinite(o.opacity) ? o.opacity : Number.isFinite(o.alpha) ? o.alpha : 0.3);
+      if (o.blend || o.mode || !f) t.style.mixBlendMode = o.blend || o.mode || "multiply";
+      air.append(t);
     }
+    if (hab.fog && hab.fog.url) {
+      const r = hab.fog.rect || { x: 0, y: 0, w: vb0[0], h: vb0[1] }, w = mk("div", "bl-mt-fogw"), f = mk("img");
+      f.alt = ""; f.src = hab.fog.url; f.style.cssText = `position:absolute;${boxCss(r)};opacity:${hab.fog.opacity}${hab.fog.blend ? `;mix-blend-mode:${hab.fog.blend}` : ""}`;
+      w.append(f); fogL.append(w);
+    } else if (hab.fogSoft) fogL.insertAdjacentHTML("beforeend", `<div class="bl-mt-fogw"><i class="bl-mt-foga"></i><i class="bl-mt-fogb"></i></div>`);
+    if (hab.rain) wet.insertAdjacentHTML("beforeend", `<div class="bl-rainw bl-rain-a"><div class="bl-rain"><img alt="" src="${hab.rain}"><img alt="" src="${hab.rain}"></div></div><div class="bl-rainw bl-rain-b"><div class="bl-rain"><img alt="" src="${hab.rain}"><img alt="" src="${hab.rain}"></div></div>`);
+    if (hab.drip) wet.insertAdjacentHTML("beforeend", `<div class="bl-dripw"><img class="bl-drip-hang" alt="" src="${hab.drip}"><img class="bl-drip-fall" alt="" src="${hab.drip}"></div>`);
     if (hab.moss) mossImg.src = hab.moss; else mossw.hidden = true;
     root.querySelectorAll(".bl-paper, .bl-cell-paper").forEach((img) => { img.src = new URL("page/paper.svg", ART).href; });
     const crImgs = buildCreature();
     const cellEls = await buildRadar();
-    if (dead) return;
+    if (dead || finished) return;
     for (let g = 0; g < 2; g++) drawGauge(g, gaugeFor(g));
     root.querySelector(".bl-seal .bl-mt-sealin").innerHTML = rid(waxSeal(sp.family));
     placeItems();
     set(liq, `scaleY(${liqLevel()})`, null); vialState();
     layout();
     // 先解碼再上畫面（art.js 的隊一次最多 4 張）
-    const urls = [hab.bg, hab.moss, hab.rain, hab.drip, hab.fog].filter(Boolean);
+    const urls = [hab.bg, hab.moss, hab.rain, hab.drip, hab.fog?.url, hab.sky?.url].filter(Boolean);
     await Promise.race([Promise.all([decodeUrls(urls), ...crImgs.map((e) => decodeEl(e)), ...cellEls.map((e) => decodeEl(e))]), wait(4000)]);
-    if (dead) return;
+    if (dead || finished) return;
     bg.src = hab.bg;
-    play(bg, [{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "ease-out" });
+    [bg, skyEl, air, fogL, wet].forEach((el) => play(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "ease-out" }));
     play(radar, [{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: "ease-out" });
     play(tray, [{ transform: "translateY(30px)", opacity: 0 }, { transform: "translateY(0px)", opacity: 1 }], { duration: 420, easing: "cubic-bezier(.2,.8,.3,1)" });
     blinkLoop(); mossLoop();
     await wait(420);
-    if (dead) return;
+    if (dead || finished) return;
     setPhase("idle");
     emerge();
   })();

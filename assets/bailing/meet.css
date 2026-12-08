@@ -4,12 +4,20 @@
 .bl-meet { z-index: 31; } /* 跟試玩頁同一層；後掛上 body，蓋在觀測鏡上面；播放列（z 32）照舊浮在最上 */
 .bl-meet[data-phase="load"] .bl-x { pointer-events: auto; }
 
-/* 鏡片裡的景：底圖解碼完才淡入；雨、霧、時辰色調各一層 */
+/* 鏡片裡的景：底圖解碼完才淡入；夜空與月、時辰色調、霧、雨與簷滴各一層（讀法與觀測鏡相同） */
 .bl-meet .bl-mt-bg { opacity: 0; }
-.bl-mt-wet, .bl-mt-air { position: absolute; inset: 0; pointer-events: none; }
+.bl-mt-sky, .bl-mt-wet, .bl-mt-air, .bl-mt-fogl { position: absolute; inset: 0; pointer-events: none; }
+.bl-mt-sky[data-wx="cloudy"] > *, .bl-mt-sky[data-wx="fog"] > * { opacity: .32; }
+.bl-mt-sky[data-wx="rain"] > *, .bl-mt-sky[data-wx="storm"] > * { opacity: .1; }
+.bl-mt-moon { position: absolute; }
+.bl-mt-moon svg { width: 100%; height: 100%; display: block; }
 .bl-mt-tint { position: absolute; inset: 0; pointer-events: none; }
-.bl-meet .bl-mt-fog { opacity: .85; animation: bl-mt-fog 16s ease-in-out infinite alternate; }
-@keyframes bl-mt-fog { from { transform: translateX(-2.5%); } to { transform: translateX(2.5%); } }
+.bl-mt-fogw { position: absolute; inset: 0; overflow: hidden; overflow: clip; animation: bl-mt-drift 26s ease-in-out infinite alternate; }
+.bl-mt-foga, .bl-mt-fogb { position: absolute; top: 18%; width: 170%; height: 82%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(238, 232, 218, .8), rgba(232, 226, 210, .45) 55%, rgba(232, 226, 210, 0)); }
+.bl-mt-foga { left: -55%; }
+.bl-mt-fogb { left: -15%; top: 40%; opacity: .75; }
+@keyframes bl-mt-drift { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
 
 /* 生靈：art.js layers() 一層一個框（外框給回頭、內框給呼吸甩尾振翅）；轉軸由 meet.js 照 pivots 設 */
 .bl-mt-ly, .bl-mt-in { position: absolute; inset: 0; }
