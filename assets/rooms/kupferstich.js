@@ -47,7 +47,7 @@ function plateHtml(st, d, c) {
   const n = count(d), l = f(c.lit(an, c.mix));
   const fit = (s, em, max) => Math.min(max, INNER / Math.max(1, [...s].length * em)); // em: a letter's advance, spacing included
   let body;
-  if (!n) { const t = "還沒有版畫"; body = `<b class="zh" style="font-size:${f(fit(t, 1.14, 46))}px">${t}</b>`; }
+  if (!n) { const t = "還沒有版畫"; body = `<b class="pl-kupferstich-zh" style="font-size:${f(fit(t, 1.14, 46))}px">${t}</b>`; }
   else {
     const r = ROMAN(n);
     body = `<b style="font-size:${f(fit("Radierungen", 0.70, 40))}px">Radierungen</b><i style="font-size:${f(fit(r, 0.80, 44))}px">${esc(r)}</i>`;
