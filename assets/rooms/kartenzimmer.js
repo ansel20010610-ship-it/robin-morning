@@ -1,7 +1,7 @@
 // 地圖室 Kartenzimmer (宮殿穿堂, 派工 08; 接力單 三、1, 2026-12-08). The owner, 12-08 20:28: 「地圖室我想要的是牆上有掛地圖地毯
 // 地球儀可保留」; 20:3x 「地球儀正面保留即可」「我是說面對房間看得到地球儀 轉身可不必」 (the globe: seen from the front at the
 // threshold); 21:33 「我是要轉身過去看到地圖掛毯 可以連到世界真有這個地方的搜集」; 21:40 picked 甲 (the end wall only the door);
-// 21:48 the side words → 「地圖掛毯」; 22:0x the tapestry close look 甲 (gold knots woven where each 「地球上真有這種地方」 read is; the
+// 21:48 the side words → 「地圖掛毯」; 21:57 the tapestry close look 甲 (gold knots woven where each 「地球上真有這種地方」 read is; the
 // globe does not turn).
 // So: at the threshold (kartenzimmer.axis, #/world) the floor globe at the left facing you, a brass telescope at the right window;
 // a swipe turns left to the north wall (kartenzimmer.maps, #/world/maps): two woven map tapestries (the two hemispheres; ASIA
