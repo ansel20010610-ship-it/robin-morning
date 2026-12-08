@@ -1,0 +1,526 @@
+{
+ "id": "kuckuck2",
+ "extends": "nacht2",
+ "note": "鐘聲杜鵑（甲，三、7 禽二 kuckuck 線）。從 nacht2 起手：側立細枝、頭朝左；灰藍背、白底細橫紋的胸、長尾末端白點、翅略垂；喉下一枚小銅鈴（parts/kuckuck_bell.mjs，自成 bell 層，pivots.bell＝繩頂）。",
+ "layers": [
+  "branch",
+  "tail",
+  "body",
+  "wing",
+  "head",
+  "bell",
+  "eyes",
+  "lids"
+ ],
+ "follow": {
+  "eyes": "head",
+  "lids": "head",
+  "bell": "head"
+ },
+ "radius": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0.004,
+   24,
+   26
+  ],
+  [
+   0.015,
+   36,
+   40
+  ],
+  [
+   0.05,
+   44,
+   49
+  ],
+  [
+   0.11,
+   48,
+   54
+  ],
+  [
+   0.2,
+   44,
+   50
+  ],
+  [
+   0.27,
+   44,
+   54
+  ],
+  [
+   0.36,
+   54,
+   74
+  ],
+  [
+   0.47,
+   60,
+   86
+  ],
+  [
+   0.58,
+   62,
+   88
+  ],
+  [
+   0.7,
+   56,
+   78
+  ],
+  [
+   0.8,
+   46,
+   60
+  ],
+  [
+   0.9,
+   34,
+   40
+  ],
+  [
+   0.96,
+   22,
+   24
+  ],
+  [
+   1,
+   0,
+   0
+  ]
+ ],
+ "eye": {
+  "s": 0.11,
+  "theta": 1.36,
+  "r": 13,
+  "protrude": 0.3,
+  "up": 0.08,
+  "dome": 1.14,
+  "pupil": "round",
+  "far": "hide",
+  "ring": {
+   "w": 3.0,
+   "fill": "eyeRing"
+  }
+ },
+ "zones": [
+  {
+   "fill": "belly",
+   "alpha": "bellyA",
+   "th": [
+    1.55,
+    3.1416
+   ],
+   "s": [
+    0.3,
+    1
+   ],
+   "soft": 12,
+   "tone": 1.1
+  },
+  {
+   "fill": "throat",
+   "alpha": "throatA",
+   "th": [
+    1.5,
+    3.1416
+   ],
+   "s": [
+    0.04,
+    0.33
+   ],
+   "soft": 9
+  },
+  {
+   "fill": "toe",
+   "th": [
+    0,
+    3.1416
+   ],
+   "units": [
+    "legNear",
+    "legFar"
+   ],
+   "soft": 2
+  }
+ ],
+ "parts": [
+  {
+   "use": "perch",
+   "pts": [
+    [
+     230,
+     676,
+     0
+    ],
+    [
+     400,
+     662,
+     -6
+    ],
+    [
+     600,
+     648,
+     0
+    ],
+    [
+     780,
+     641,
+     8
+    ],
+    [
+     900,
+     628,
+     4
+    ],
+    [
+     985,
+     606,
+     0
+    ]
+   ],
+   "r": [
+    [
+     0,
+     11
+    ],
+    [
+     0.45,
+     9.5
+    ],
+    [
+     0.85,
+     6.5
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "cut": true,
+   "stub": {
+    "at": 0.72,
+    "dir": [
+     46,
+     -48,
+     10
+    ],
+    "r": 4.5
+   },
+   "toes": {
+    "front": [
+     26,
+     32,
+     24
+    ],
+    "hind": 24,
+    "r": 3.4,
+    "wrap": 105,
+    "claw": "claw"
+   }
+  },
+  {
+   "use": "beak",
+   "at": 0.05,
+   "len": 56,
+   "width": 12,
+   "depth": 13,
+   "gape": 7,
+   "pitch": -4,
+   "drop": 0.4,
+   "hook": 0.12,
+   "pale": "beakPale",
+   "mouth": "gape"
+  },
+  {
+   "use": "feather",
+   "what": "tail",
+   "at": 0.92,
+   "up": 0.2,
+   "n": 6,
+   "len": 380,
+   "w": 20,
+   "droop": 8,
+   "spread": 15,
+   "roll": 28,
+   "round": 0.3,
+   "fill": "tailF",
+   "alpha": "tailFA",
+   "spots": {
+    "at": 0.9,
+    "r": 6.5,
+    "fill": "tailTip"
+   },
+   "coverts": {
+    "n": 4,
+    "len": 130,
+    "w": 20,
+    "fill": "covert"
+   },
+   "under": {
+    "n": 3,
+    "len": 60,
+    "w": 18,
+    "fill": "belly",
+    "alpha": "bellyA",
+    "shape": "lens"
+   }
+  },
+  {
+   "use": "wing",
+   "at": 0.32,
+   "th": -0.74,
+   "len": 400,
+   "depth": 118,
+   "droop": -4,
+   "tilt": 20,
+   "wrap": 0.5,
+   "primaries": {
+    "reach": 1.25,
+    "fringe": {
+     "w": 1.4,
+     "fill": "fringe",
+     "side": "left"
+    }
+   },
+   "tertials": {
+    "fringe": {
+     "w": 3.0,
+     "fill": "fringeG"
+    }
+   },
+   "greater": {
+    "fringe": {
+     "w": 2.2,
+     "fill": "fringe"
+    }
+   },
+   "lesser": {
+    "n": 4
+   }
+  },
+  {
+   "use": "pattern",
+   "bands": {
+    "at": {
+     "from": 0.28,
+     "to": 0.8,
+     "n": 17,
+     "width": 0.0065
+    },
+    "th": [
+     1.4,
+     3.1416
+    ],
+    "fill": "bar",
+    "alpha": "barA",
+    "dark": 1.0,
+    "soft": 0.6
+   }
+  },
+  {
+   "use": "kuckuck_bell",
+   "top": [
+    352,
+    422
+   ],
+   "cord": 16,
+   "h": 46,
+   "r": 21,
+   "tilt": 6
+  }
+ ],
+ "palette": {
+  "body": "#6b7987",
+  "bodyA": 0.82,
+  "shade": "#1e242c",
+  "edge": "#1f242b",
+  "sky": "#b4c2d0",
+  "eyeball": "#140f0c",
+  "iris": [
+   "#f0c43a",
+   "#d29a16",
+   "#0b0705"
+  ],
+  "toe": "#d9b043",
+  "belly": "#f4f1e6",
+  "bellyA": 0.66,
+  "throat": "#c3cbd3",
+  "throatA": 0.75,
+  "bar": "#2c3038",
+  "barA": 0.85,
+  "eyeRing": "#e2bb3c",
+  "vane": "#5b6673",
+  "flight": "#454e5a",
+  "tertial": "#56606c",
+  "covert": "#68747f",
+  "fringe": "#b8c2cb",
+  "beak": "#33302c",
+  "beakPale": "#d4ae4c",
+  "gape": "#e2913c",
+  "tailF": "#3d4651",
+  "tailFA": 0.86,
+  "tailTip": "#f6f3ea",
+  "brass": "url(#brassGilt)",
+  "brassA": 0.95,
+  "cord": "#7a2a1e",
+  "cordA": 0.9
+ },
+ "brassGilt": [
+  [
+   "0",
+   "#6e4a12"
+  ],
+  [
+   ".2",
+   "#a8761e"
+  ],
+  [
+   ".42",
+   "#e0b44a"
+  ],
+  [
+   ".5",
+   "#f6dc8c"
+  ],
+  [
+   ".6",
+   "#d7a53a"
+  ],
+  [
+   ".8",
+   "#9a6a18"
+  ],
+  [
+   "1",
+   "#c49433"
+  ]
+ ],
+ "shinies": {
+  "moon": {
+   "body": "#d6dde6",
+   "shade": "#6c7f99",
+   "belly": "#f6f8fa",
+   "throat": "#e9eef4",
+   "bar": "#8796ac",
+   "eyeRing": "#ffffff",
+   "iris": [
+    "#9aa6b8",
+    "#5a6478",
+    "#14171e"
+   ],
+   "vane": "#b4c0d0",
+   "flight": "#9aa8bc",
+   "tertial": "#a6b3c5",
+   "covert": "#c3cddb",
+   "fringe": "#f2f5f9",
+   "beak": "#8f9bb0",
+   "beakPale": "#d9dfe8",
+   "gape": "#e8d9a8",
+   "tailF": "#9aa8bc",
+   "tailTip": "#ffffff",
+   "toe": "#d9cfa8",
+   "brass": "#e8e2c8",
+   "cord": "#8a94a8"
+  },
+  "gold": {
+   "belly": "url(#goldBody)",
+   "throat": "#f8e8b0",
+   "bar": "#6a3a0a",
+   "eyeRing": "url(#ringGilt)",
+   "iris": [
+    "#f0c43a",
+    "#b07a12",
+    "#0c0803"
+   ],
+   "tailF": "#8a5a14",
+   "tailTip": "#fff0b8",
+   "toe": "url(#goldBody)",
+   "brass": "url(#brassGilt)",
+   "cord": "#7a2a1e",
+   "throatA": 0.85,
+   "barA": 0.8
+  },
+  "blue": {
+   "body": "#f2f6f8",
+   "belly": "#fbfcfd",
+   "throat": "#e8eef5",
+   "bar": "#1d4a9b",
+   "eyeRing": "#ffffff",
+   "iris": [
+    "#5a7ac0",
+    "#16306a",
+    "#0a1838"
+   ],
+   "tailF": "#1d4a9b",
+   "tailTip": "#ffffff",
+   "toe": "#c9d6e6",
+   "brass": "#2a5aae",
+   "cord": "#1d4a9b",
+   "beakPale": "#c9d6e6",
+   "gape": "#7f9fd0"
+  }
+ },
+ "spine": [
+  [
+   292,
+   350,
+   1002.2
+  ],
+  [
+   316,
+   342,
+   1010.5
+  ],
+  [
+   344,
+   346,
+   1006.3
+  ],
+  [
+   372,
+   362,
+   989.7
+  ],
+  [
+   400,
+   384,
+   966.8
+  ],
+  [
+   436,
+   410,
+   939.8
+  ],
+  [
+   480,
+   436,
+   912.7
+  ],
+  [
+   530,
+   460,
+   887.8
+  ],
+  [
+   584,
+   482,
+   864.9
+  ],
+  [
+   634,
+   500,
+   846.1
+  ],
+  [
+   676,
+   514,
+   831.6
+  ]
+ ]
+}

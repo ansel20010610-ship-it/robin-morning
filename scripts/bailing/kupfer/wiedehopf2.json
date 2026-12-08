@@ -1,0 +1,448 @@
+{
+ "id": "wiedehopf2",
+ "extends": "nacht2",
+ "note": "王冠戴勝（甲 銅版線刻淡彩，三、7 禽一）。從 nacht2 起手：側立細枝、頭抬起受驚的樣子，冠羽整片張成半圓扇、每根羽尖一點黑（feather crest fan＋tips），細長下彎的喙比一階更長；翅與尾黑白寬橫紋同 wiedehopf1，頭頸橘褐較濃。收合態（貼回後腦）species.json 沒有 forms，這裡只畫張冠。",
+ "spine": [
+  [
+   288,
+   262,
+   1093.8
+  ],
+  [
+   312,
+   256,
+   1100.1
+  ],
+  [
+   342,
+   262,
+   1093.8
+  ],
+  [
+   372,
+   281,
+   1074.1
+  ],
+  [
+   398,
+   309,
+   1044.9
+  ],
+  [
+   428,
+   346,
+   1006.4
+  ],
+  [
+   470,
+   392,
+   958.6
+  ],
+  [
+   520,
+   438,
+   910.7
+  ],
+  [
+   575,
+   481,
+   866.0
+  ],
+  [
+   628,
+   514,
+   831.7
+  ],
+  [
+   672,
+   538,
+   806.7
+  ]
+ ],
+ "radius": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0.004,
+   24,
+   26
+  ],
+  [
+   0.015,
+   36,
+   40
+  ],
+  [
+   0.05,
+   44,
+   49
+  ],
+  [
+   0.11,
+   48,
+   54
+  ],
+  [
+   0.2,
+   42,
+   47
+  ],
+  [
+   0.27,
+   42,
+   50
+  ],
+  [
+   0.36,
+   56,
+   76
+  ],
+  [
+   0.47,
+   62,
+   88
+  ],
+  [
+   0.58,
+   64,
+   90
+  ],
+  [
+   0.7,
+   58,
+   80
+  ],
+  [
+   0.8,
+   48,
+   60
+  ],
+  [
+   0.9,
+   34,
+   40
+  ],
+  [
+   0.96,
+   21,
+   23
+  ],
+  [
+   1,
+   0,
+   0
+  ]
+ ],
+ "belly": 1.05,
+ "seams": {
+  "neck": 0.27,
+  "tail": 0.88,
+  "under": 30,
+  "over": 16
+ },
+ "eye": {
+  "s": 0.11,
+  "theta": 1.3,
+  "r": 12,
+  "protrude": 0.3,
+  "up": 0.08,
+  "dome": 1.12,
+  "pupil": "round",
+  "ring": null,
+  "far": "hide"
+ },
+ "zones": [
+  {
+   "fill": "belly",
+   "alpha": "bellyA",
+   "th": [
+    1.6,
+    3.1416
+   ],
+   "soft": 12,
+   "tone": 1.15
+  },
+  {
+   "fill": "flank",
+   "alpha": "flankA",
+   "th": [
+    1.25,
+    1.75
+   ],
+   "s": [
+    0.33,
+    0.86
+   ],
+   "soft": 12
+  },
+  {
+   "fill": "throat",
+   "alpha": "bellyA",
+   "th": [
+    1.45,
+    3.1416
+   ],
+   "s": [
+    0.04,
+    0.33
+   ],
+   "soft": 7,
+   "tone": 1.15
+  },
+  {
+   "fill": "mantle",
+   "alpha": "bodyA",
+   "th": [
+    0,
+    0.9
+   ],
+   "s": [
+    0.34,
+    0.8
+   ],
+   "soft": 12
+  },
+  {
+   "fill": "toe",
+   "th": [
+    0,
+    3.1416
+   ],
+   "units": [
+    "legNear",
+    "legFar"
+   ],
+   "soft": 2
+  }
+ ],
+ "parts": [
+  {
+   "use": "perch",
+   "pts": [
+    [
+     230,
+     676,
+     0
+    ],
+    [
+     400,
+     662,
+     -6
+    ],
+    [
+     600,
+     648,
+     0
+    ],
+    [
+     780,
+     641,
+     8
+    ],
+    [
+     900,
+     628,
+     4
+    ],
+    [
+     985,
+     606,
+     0
+    ]
+   ],
+   "r": [
+    [
+     0,
+     11
+    ],
+    [
+     0.45,
+     9.5
+    ],
+    [
+     0.85,
+     6.5
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "cut": true,
+   "toes": {
+    "front": [
+     26,
+     32,
+     24
+    ],
+    "hind": 24,
+    "r": 3.4,
+    "wrap": 105,
+    "claw": "claw"
+   }
+  },
+  {
+   "use": "beak",
+   "at": 0.05,
+   "shape": "slender",
+   "len": 190,
+   "width": 11,
+   "depth": 14,
+   "gape": -1.5,
+   "lower": 0.03,
+   "pitch": 2,
+   "drop": 0.38,
+   "pale": "beakPale",
+   "curve": 20
+  },
+  {
+   "use": "feather",
+   "what": "tail",
+   "at": 0.92,
+   "up": 0.2,
+   "n": 6,
+   "len": 330,
+   "w": 20,
+   "droop": 6,
+   "spread": 10,
+   "roll": 26,
+   "round": 0.2,
+   "fill": "tailF",
+   "alpha": "tailFA",
+   "tips": {
+    "fill": "tailTip",
+    "len": 0.42
+   },
+   "coverts": {
+    "n": 4,
+    "len": 120,
+    "w": 20,
+    "fill": "ink"
+   },
+   "under": {
+    "n": 3,
+    "len": 54,
+    "w": 18,
+    "fill": "belly",
+    "alpha": "bellyA",
+    "shape": "lens"
+   }
+  },
+  {
+   "use": "wing",
+   "at": 0.33,
+   "th": -0.74,
+   "len": 390,
+   "depth": 118,
+   "droop": -12,
+   "tilt": 16,
+   "wrap": 0.5,
+   "primaries": {
+    "fill": "ink",
+    "fringe": {
+     "w": 1.4,
+     "fill": "barW",
+     "side": "left"
+    }
+   },
+   "secondaries": {
+    "fill": "barW"
+   },
+   "tertials": {
+    "fill": "barW",
+    "fringe": {
+     "w": 3.0,
+     "fill": "fringeG"
+    }
+   },
+   "greater": {
+    "fill": "ink"
+   },
+   "median": {
+    "fill": "barW"
+   },
+   "lesser": {
+    "n": 4,
+    "fill": "ink"
+   },
+   "alula": {
+    "fill": "ink"
+   },
+   "scapulars": {
+    "fill": "mantle",
+    "alpha": "bodyA"
+   }
+  },
+  {
+   "use": "feather",
+   "what": "crest",
+   "pose": "fan",
+   "n": 11,
+   "len": 80,
+   "w": 11,
+   "spread": 160,
+   "at": 0.075,
+   "span": 0.1,
+   "tips": {
+    "fill": "crestTip",
+    "len": 0.22
+   }
+  }
+ ],
+ "palette": {
+  "body": "#c27f4a",
+  "bodyA": 0.82,
+  "belly": "#edd0ac",
+  "bellyA": 0.6,
+  "flank": "#d9a878",
+  "flankA": 0.7,
+  "throat": "#efd4b0",
+  "mantle": "#a97c56",
+  "ink": "#211a16",
+  "barW": "#f2ebdd",
+  "tailF": "#f2ebdd",
+  "tailFA": 0.86,
+  "tailTip": "#211a16",
+  "crest": "#cf7a3a",
+  "crestA": 0.88,
+  "crestTip": "#211a16",
+  "beak": "#3a2c26",
+  "beakPale": "#a07868",
+  "fringe": "#f2ebdd"
+ },
+ "shinies": {
+  "moon": {
+   "ink": "#5f6f88",
+   "barW": "#ffffff",
+   "crest": "#e6d6a2",
+   "crestTip": "#5f6f88",
+   "tailF": "#f4f7fa",
+   "tailTip": "#5f6f88",
+   "inkWing": "#5f6f88",
+   "mantle": "#c9d2de"
+  },
+  "gold": {
+   "ink": "#4a2a08",
+   "barW": "#f8e8b0",
+   "crest": "url(#goldBody)",
+   "crestTip": "#4a2a08",
+   "tailF": "#f8e8b0",
+   "tailTip": "#4a2a08",
+   "inkWing": "#4a2a08",
+   "mantle": "url(#goldBody)"
+  },
+  "blue": {
+   "ink": "#16306a",
+   "barW": "#ffffff",
+   "crest": "#4a72b8",
+   "crestTip": "#16306a",
+   "tailF": "#ffffff",
+   "tailTip": "#16306a",
+   "inkWing": "#16306a",
+   "mantle": "#c9d6e6"
+  }
+ }
+}

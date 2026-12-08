@@ -59,6 +59,10 @@
  },
  "rules": {
   "_note": "數字照《百靈誌_系統設計_v0》第 3、5–9 節（社長 12-05 定）；帶 \"editorial\" 的是編輯部自訂，三、5 的平衡模擬可以調，調了寫回這裡。",
+  "art": {
+   "maxKBPerSpecies": 1600,
+   "editorial": "三、7 試畫三隻量完定（12-08）：molch2 1,346 KB、nacht2 1,487 KB、frosch2 1,382 KB，整個資料夾原始位元組，KB＝1000 位元組；verify_bailing.py 第 9 項照這個查。"
+  },
   "slots": {
    "dawn": "日出前 30 分到 10:00",
    "day": "10:00 到日落前 45 分",
