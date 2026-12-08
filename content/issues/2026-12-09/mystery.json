@@ -1,0 +1,386 @@
+{
+  "column": "mystery",
+  "date": "2026-12-09",
+  "title": "417 個符號，沒有一個唸得準",
+  "dek": "一套文字有幾個符號，大致看得出它是哪一種文字。印度河印章上數出 417 個，兩派人拿同一個數字，得出相反的結論。",
+  "brief": "1977 年，印度學者 Mahadevan 把印度河文明的銘文編成總表，數出 417 個不同的符號。支持它是文字的人說，這個數字正好落在「一部分代表詞、一部分代表音節」的文字區間；反對的人指出，其中 27% 只出現過一次。11 月有人宣稱用 AI 讀出 150 個符號，但還沒經過同行審查，這案子還沒結。",
+  "topic_key": "mystery:archaeology-indus-script",
+  "form": "number",
+  "voice": "detective",
+  "updated_at": "2026-12-09T01:55:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "f0",
+    "kind": "artwork",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Stamp_seal_and_modern_impression-_unicorn_and_incense_burner_%28%3F%29_MET_DP23101.jpg/1280px-Stamp_seal_and_modern_impression-_unicorn_and_incense_burner_%28%3F%29_MET_DP23101.jpg",
+    "src_large": "https://upload.wikimedia.org/wikipedia/commons/2/22/Stamp_seal_and_modern_impression-_unicorn_and_incense_burner_%28%3F%29_MET_DP23101.jpg",
+    "width": 1280,
+    "height": 1279,
+    "alt": "灰色背景前並排兩塊淺色方形小物。左邊是一枚邊角缺損的白色石印章，右邊是稍大的米色壓印。兩塊上方都有一行幾個符號：一道直線、一個裡面畫著樹枝形的三角形、一個菱形等。符號下方是一頭朝右的長角動物，頭前有一個分層的柱狀物。左邊印章上的圖案方向和右邊壓印相反。",
+    "caption": "印度河文明的方形石印章（左）和它的現代壓印（右），約西元前 2600–前 1900 年，燒過的滑石，3.8 × 3.8 × 1 公分。上方那一行就是印度河符號；印章上是反刻的，壓出來才是正的。下面那頭動物是這類印章最常見的「獨角獸」，前面的東西館方暫稱香爐，加了問號。大都會藝術博物館藏，1949 年購入。",
+    "credit": "The Metropolitan Museum of Art, New York（Dodge Fund, 1949；館藏號 49.40.1）",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://www.metmuseum.org/art/collection/search/324062",
+    "made": "約西元前 2600–前 1900 年"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，這份案卷的證物只有一個數字：**417**。"
+    },
+    {
+      "type": "p",
+      "text": "它是 1977 年印度碑銘學者 **Iravatham Mahadevan** 數出來的。碑銘學者專門研究刻在器物上的字。他把當時找得到的印度河銘文編進一份總表，一共 2,906 段，數出 417 個不同的符號。到今天，這些符號沒有一種讀法被大家公認。"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.48,
+        0.41,
+        0.29,
+        0.11
+      ],
+      "position": "右邊壓印的上緣，動物頭頂上方那一行",
+      "caption": "壓印上方的那一行符號。印度河銘文多半就這麼長：平均五個左右。"
+    },
+    {
+      "type": "p",
+      "text": "印度河文明又叫哈拉帕文明，是青銅時代的城市文明，在今天的巴基斯坦和印度西北部，最興盛是西元前 2600 到前 1900 年左右，和美索不達米亞同一個時代。它的範圍大約一百萬平方公里，被稱為古代世界面積最大的城市文明。"
+    },
+    {
+      "type": "p",
+      "text": "所謂印度河文字，是刻在印章、陶器、銅板這類小東西上的一串串符號，大多很短。最常見的是方形石印章：上面一行符號，中間一隻動物，常常是一頭「獨角獸」。頭圖那枚在紐約的大都會博物館，邊長才 3.8 公分。"
+    },
+    {
+      "type": "p",
+      "text": "為什麼今天講？11 月 24 日，獨立資料科學家 Siva Raj 在 X 上宣布，他用 AI 助理 Claude 解讀了印度河文字，國家地理雜誌 12 月 4 日報導了這場爭論。「解讀」的意思是，知道每個符號代表什麼音或什麼詞，能把一段讀成某種語言，而且別人能照著驗證。要判斷這種宣稱，得先知道 417 是怎麼來的。"
+    },
+    {
+      "type": "h",
+      "text": "417 是怎麼數出來的"
+    },
+    {
+      "type": "p",
+      "text": "Mahadevan 的總表其實是一份索引：每個符號給一個編號，列出它出現在哪幾段銘文、前後接什麼。後來做統計的人多半拿它當標準，簡稱 M77。"
+    },
+    {
+      "type": "p",
+      "text": "這 417 個符號一共出現 13,372 次。最常用的 4 個就佔了 21%，20 個佔一半以上。另一頭是長尾：**27%** 的符號在整份總表裡只出現一次。"
+    },
+    {
+      "type": "h",
+      "text": "為什麼是 417，不是別的數"
+    },
+    {
+      "type": "p",
+      "text": "數符號沒有標準答案。卡在一件事：兩個長得很像的符號，是同一個字的兩種寫法，還是兩個字？同一個人換了件外套，你得先決定他還算不算同一個人。"
+    },
+    {
+      "type": "p",
+      "text": "考古學家 Bryan Wells 2015 年的算法是 694 個，其中 222 個只出現一次。研究者 Daggumati 和 Revesz 2021 年寫，正確的數字可能落在 417 到 694 之間任何一處：可能 Mahadevan 太急著合併，也可能 Wells 太謹慎。麻煩在於，Mahadevan 沒有寫下他合併的理由。"
+    },
+    {
+      "type": "p",
+      "text": "另一個極端是 1982 年的 S. R. Rao。他主張成熟期的銘文只有不超過 20 個符號，想證明第一套字母是在印度河發明的。2004 年有學者評他：今天已經沒有認真的支持者。"
+    },
+    {
+      "type": "h",
+      "text": "417 落在哪裡"
+    },
+    {
+      "type": "p",
+      "text": "一套文字有幾個符號，大致看得出它是哪一種。英文是字母，一個符號代表一個音，26 個就夠。音節文字一個符號代表一個音節，像 ka、ta，古希臘的線形文字 B 約 87 個。中文以詞符為主，一個符號代表一個詞，實際常用約 5,000 字。"
+    },
+    {
+      "type": "p",
+      "text": "417 卡在中間：當一個符號一個詞，太少；當字母或音節文字，太多。所以一般認為它是**詞符音節混合**的文字，一部分符號代表詞，一部分代表音節，蘇美的楔形文字就是這一型。芬蘭的印度學家 Asko Parpola 站在這邊，他押的語言是早期達羅毗荼語，今天泰米爾語那一家語言的祖先。"
+    },
+    {
+      "type": "svg",
+      "title": "417 落在哪裡",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 330\" role=\"img\" aria-label=\"一條對數刻度的數線，從 10 到 10,000 個符號。數線上方是已解讀的文字：英文字母 26 個，線形文字 B 約 87 個音節符號，中文實際常用約 5,000 字。數線下方是印度河符號的幾種算法：S. R. Rao 1982 年的 20 個，Mahadevan 1977 年的 417 個，Wells 2015 年的 694 個；417 到 694 之間塗成淺色帶，落在音節文字和中文之間。\"><text class=\"ink\" x=\"16\" y=\"24\" font-size=\"14\" font-weight=\"bold\">一套文字有幾個符號，大致看得出它是哪一種文字</text><text class=\"muted\" x=\"16\" y=\"44\" font-size=\"11\">對數刻度：每往右一大格，符號數多十倍</text><rect class=\"soft\" x=\"342.4\" y=\"150\" width=\"41.3\" height=\"60\"/><line class=\"ink\" x1=\"40\" y1=\"180\" x2=\"600\" y2=\"180\" stroke-width=\"1.5\"/><line class=\"muted\" x1=\"40.0\" y1=\"176\" x2=\"40.0\" y2=\"184\" stroke-width=\"1\"/><text class=\"muted\" x=\"40.0\" y=\"198\" font-size=\"10\" text-anchor=\"middle\">10</text><line class=\"muted\" x1=\"226.7\" y1=\"176\" x2=\"226.7\" y2=\"184\" stroke-width=\"1\"/><text class=\"muted\" x=\"226.7\" y=\"198\" font-size=\"10\" text-anchor=\"middle\">100</text><line class=\"muted\" x1=\"413.3\" y1=\"176\" x2=\"413.3\" y2=\"184\" stroke-width=\"1\"/><text class=\"muted\" x=\"413.3\" y=\"198\" font-size=\"10\" text-anchor=\"middle\">1,000</text><line class=\"muted\" x1=\"600.0\" y1=\"176\" x2=\"600.0\" y2=\"184\" stroke-width=\"1\"/><text class=\"muted\" x=\"600.0\" y=\"198\" font-size=\"10\" text-anchor=\"middle\">10,000</text><line class=\"ink\" x1=\"117.5\" y1=\"148\" x2=\"117.5\" y2=\"180\" stroke-width=\"1\"/><circle class=\"ink\" cx=\"117.5\" cy=\"180\" r=\"4\"/><text class=\"ink\" x=\"117.5\" y=\"126\" font-size=\"12\" text-anchor=\"middle\">字母</text><text class=\"muted\" x=\"117.5\" y=\"141\" font-size=\"11\" text-anchor=\"middle\">英文 26 個</text><line class=\"ink\" x1=\"215.4\" y1=\"108\" x2=\"215.4\" y2=\"180\" stroke-width=\"1\"/><circle class=\"ink\" cx=\"215.4\" cy=\"180\" r=\"4\"/><text class=\"ink\" x=\"215.4\" y=\"86\" font-size=\"12\" text-anchor=\"middle\">音節文字</text><text class=\"muted\" x=\"215.4\" y=\"101\" font-size=\"11\" text-anchor=\"middle\">線形文字 B 約 87 個</text><line class=\"ink\" x1=\"543.8\" y1=\"148\" x2=\"543.8\" y2=\"180\" stroke-width=\"1\"/><circle class=\"ink\" cx=\"543.8\" cy=\"180\" r=\"4\"/><text class=\"ink\" x=\"543.8\" y=\"126\" font-size=\"12\" text-anchor=\"middle\">以詞符為主</text><text class=\"muted\" x=\"543.8\" y=\"141\" font-size=\"11\" text-anchor=\"middle\">中文常用約 5,000 字</text><line class=\"gold\" x1=\"96.2\" y1=\"180\" x2=\"96.2\" y2=\"226\" stroke-width=\"1.5\"/><circle class=\"gold\" cx=\"96.2\" cy=\"180\" r=\"5\"/><text class=\"gold\" x=\"96.2\" y=\"240\" font-size=\"12\" text-anchor=\"middle\">S. R. Rao 1982：20 個</text><line class=\"accent\" x1=\"383.7\" y1=\"180\" x2=\"383.7\" y2=\"226\" stroke-width=\"1.5\"/><circle class=\"accent\" cx=\"383.7\" cy=\"180\" r=\"5\"/><text class=\"accent\" x=\"377.7\" y=\"240\" font-size=\"12\" text-anchor=\"start\">Wells 2015：694 個</text><line class=\"accent\" x1=\"342.4\" y1=\"180\" x2=\"342.4\" y2=\"270\" stroke-width=\"1.5\"/><circle class=\"accent\" cx=\"342.4\" cy=\"180\" r=\"5\"/><text class=\"accent\" x=\"342.4\" y=\"284\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">Mahadevan 1977：417 個</text><text class=\"muted\" x=\"16\" y=\"318\" font-size=\"11\">淺色帶：印度河符號兩種主要算法之間（417～694）</text></svg>",
+      "caption": "原創示意，對數刻度。上方是已經讀得懂的文字做對照：英文字母 26 個；線形文字 B 約 87 個音節符號（另有 100 多個表意符號，未畫）；中文理論上近 5 萬字，實際常用約 5,000 字。下方是印度河符號的幾種算法：Mahadevan 1977 年的 417 個（出版前在附錄又補了 2 個，所以也有人寫 419）、Wells 2015 年的 694 個、S. R. Rao 1982 年主張的 20 個（Farmer 等 2004 年說這個算法已沒有認真的支持者）。Parpola 的算法約 400 個，和 417 太近，未另畫。",
+      "credit": "原創示意圖；數據來源 Yadav 等 2010、Daggumati 與 Revesz 2021、Farmer、Sproat 與 Witzel 2004、Parpola 2008、維基百科 Linear B 與 Indus script 條目"
+    },
+    {
+      "type": "p",
+      "text": "可是同一個數字，反方也拿去用。支持的人看總數落在哪個區間，反對的人看其中四分之一只出現一次。",
+      "tag": "推論"
+    },
+    {
+      "type": "p",
+      "text": "2004 年，Steve Farmer、Richard Sproat、Michael Witzel 合寫論文，主張這些符號根本不是文字。Sproat 是計算語言學者，Witzel 在哈佛大學梵文與印度研究系。他們說，每挖出一批，就冒出一批新的罕見符號；真是文字的話，罕見符號的比例應該往下掉。Parpola 回答：再挖下去，很多只出現一次的會出現第二次，所有這一型的文字都有罕用字，中文也是。"
+    },
+    {
+      "type": "p",
+      "text": "兩邊倒是在一件事上點過頭。2005 年 4 月，Parpola 和 Sproat 透過另一位學者用電郵確認：單看符號出現的頻率和重複，既不能證明它是文字，也不能證明它不是。417 本身，定不了案。"
+    },
+    {
+      "type": "h",
+      "text": "三種說法"
+    },
+    {
+      "type": "p",
+      "text": "第一種，它是記錄語言的文字。最有力的是結構：82 個開頭符號就佔了開頭用法的八成，結尾只要 23 個就到同樣比例，研究者認為這表示有語法。美國華盛頓大學的電腦科學家 Rajesh Rao 等人 2009 年在《Science》說，這些銘文的規律比較接近自然語言。卡住的是，一百多年來沒有一種讀法被公認。"
+    },
+    {
+      "type": "p",
+      "text": "第二種，它不是文字，是不記錄語音的符號系統。最有力的是短：平均每件 4.6 個符號，最長 17 個，有 10 個以上的不到百分之一。這一派最難解釋的是多拉維拉告示牌：十個各約 37 公分高的符號，嵌在約 3 公尺長的木板上，出土在城堡北門旁。這麼大、又擺在公開的地方，主張識字的人常拿它當證據。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "illustration",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/e/eb/The_%27Ten_Indus_Scripts%27_discovered_near_the_northern_gateway_of_the_Dholavira_citadel.jpg",
+      "width": 549,
+      "height": 173,
+      "alt": "白底上用鉛筆描出的一排十個符號，由左到右：圈裡有輻條的輪形、像 T 的長方框、交叉的菱形、又一個輪形、一個尖橢圓、一個 X 形、一道直線、兩個輪形，最後是一個像橫放 8 字的符號。四個輪形長得一樣。",
+      "caption": "多拉維拉告示牌的十個符號（鉛筆摹本，不是原件照片）。原件在印度古吉拉特邦多拉維拉城堡北門旁的側室出土：哈拉帕人用石膏片排出十個大符號，嵌在一塊約 3 公尺長的木板上，每個符號約 37 公分高；木板倒下、木頭爛掉，符號的排列留了下來。輪形符號出現四次。",
+      "credit": "Commons 使用者 Siyajkak 鉛筆摹繪，2007",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_%27Ten_Indus_Scripts%27_discovered_near_the_northern_gateway_of_the_Dholavira_citadel.jpg",
+      "made": "2007 年（摹本）",
+      "depicts": "印度河文明時期"
+    },
+    {
+      "type": "p",
+      "text": "第三種是 Bahata Ansumali Mukhopadhyay 2019 和 2023 年的說法：它記的是詞或意思，不拼人名、地名，用在稅收、貿易許可、出入管制。證據是出土位置：印章集中在城門、作坊、公共建築；相同的銘文還出現在相距很遠的聚落。卡住的是，作者自己也用「可能」描述陶板的用途。"
+    },
+    {
+      "type": "table",
+      "title": "同一批印章，三種讀法",
+      "head": [
+        "解釋",
+        "最有力的證據",
+        "解釋不了的事"
+      ],
+      "rows": [
+        [
+          "記錄語言的文字，一部分符號代表詞、一部分代表音節（Parpola、Mahadevan；Parpola 押早期達羅毗荼語）",
+          "約 400 個符號，對純詞符文字太少、對字母或音節文字太多；銘文有固定的開頭符號和結尾符號，像有語法；Rao 等 2009 年說它的條件熵比較接近自然語言",
+          "銘文平均五個符號左右、沒有雙語對照、不知道是什麼語言；一百多年來沒有一個讀法被公認；Sproat 指出 Rao 的「非語言」對照組是電腦產生的資料"
+        ],
+        [
+          "不記錄語言的符號系統（Farmer、Sproat、Witzel 2004）",
+          "Mahadevan 總表平均每件 4.6 個符號，單一面最長 17 個，不到百分之一有 10 個以上；417 個符號裡 27% 只出現一次，而且新出土的批次還一直冒出新的罕見符號",
+          "多拉維拉城門旁那塊約 3 公尺長、十個大符號的告示牌，被主張識字的學者當作反證；Parpola 逐條反駁：平均五個符號已足夠寫短的名詞片語，同時代美索不達米亞印章也只寫人名、身分"
+        ],
+        [
+          "只記事、不拼音的行政標記：稅收、貿易許可、出入管制（Mukhopadhyay 2019、2023）",
+          "印章集中出土在城門、作坊、公共建築，常和標準砝碼一起；相同銘文出現在相距遙遠的聚落；符號組合裡看不出人名、地名",
+          "作者自己用「可能」描述陶板是許可證、背面記規費；講的是用途，個別符號仍沒有讀出意思"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "多數押哪邊？傳統上一般認為是第一種。Sproat 自己寫，他們的論點沒有被普遍承認，但被許多考古學家和語言學家接受。第三種是比較新的單一作者論文。"
+    },
+    {
+      "type": "h",
+      "text": "為什麼到今天還讀不出來"
+    },
+    {
+      "type": "p",
+      "text": "障礙有三個：長的銘文太少；沒有雙語對照，就是像羅塞塔石碑那樣，同一段話用已知和未知的文字並排寫；也不知道底下是什麼語言。Sproat 2010 年寫：要肯定地說它是文字，只有一條路，做出一個能驗證的解讀。"
+    },
+    {
+      "type": "p",
+      "text": "宣稱解讀的人倒是不少。從 1877 年起，刊出來的解讀超過一百個。Rajesh Rao 說他每週都收到電郵，對方說已經解開，「case is closed」。結案通知每週都來，案子還開著。"
+    },
+    {
+      "type": "timeline",
+      "title": "一百五十年，數了又數",
+      "items": [
+        {
+          "when": "1872–73",
+          "label": "第一枚印章",
+          "note": "在哈拉帕出土"
+        },
+        {
+          "when": "1875 年",
+          "label": "第一次刊出",
+          "note": "Alexander Cunningham 發表印章繪圖"
+        },
+        {
+          "when": "1877 年",
+          "label": "第一個「解讀」",
+          "note": "之後刊出的宣稱解讀超過一百個"
+        },
+        {
+          "when": "1977 年",
+          "label": "Mahadevan 總表",
+          "note": "2,906 段銘文，417 個符號"
+        },
+        {
+          "when": "1982 年",
+          "label": "S. R. Rao：20 個",
+          "note": "主張是字母，今已少人支持"
+        },
+        {
+          "when": "2004 年",
+          "label": "「不是文字」",
+          "note": "Farmer、Sproat、Witzel 發表"
+        },
+        {
+          "when": "2009 年",
+          "label": "《Science》反擊",
+          "note": "Rao 等：條件熵接近語言；隔年 Sproat 反駁"
+        },
+        {
+          "when": "2015 年",
+          "label": "Wells：694 個",
+          "note": "其中 222 個只出現一次"
+        },
+        {
+          "when": "2021.2",
+          "label": "合併符號",
+          "note": "Daggumati、Revesz 把 50 對認定為同一符號"
+        },
+        {
+          "when": "2023.12",
+          "label": "行政標記說",
+          "note": "Mukhopadhyay：稅收、貿易許可、出入管制"
+        },
+        {
+          "when": "2025.1.5",
+          "label": "百萬美元懸賞",
+          "note": "泰米爾納德邦首席部長 Stalin 宣布"
+        },
+        {
+          "when": "2026.11.24",
+          "label": "AI 預印本",
+          "note": "Siva Raj 稱讀出 150 個符號；未經同行審查"
+        }
+      ],
+      "caption": "資料：Sproat 2010、Farmer 等 2004、維基百科 Indus script 條目、Yadav 等 2010、Daggumati 與 Revesz 2021、Mukhopadhyay 2023、The Hindu 2025、National Geographic 2026"
+    },
+    {
+      "type": "h",
+      "text": "11 月那份預印本"
+    },
+    {
+      "type": "p",
+      "text": "Siva Raj 的論文是預印本，還沒經過同行審查。他說讀出了 150 個符號，佔可讀符號的 86%，能讀將近三分之二的銘文，最吻合的是泰米爾語，梵語和蒙達語都對不上。"
+    },
+    {
+      "type": "p",
+      "text": "資訊架構師 Harsha Garlapati 把日語丟進同一套程式，同一枚印章也能「讀」成日語。他的結論：「the Indus script has not been cracked.」Rajesh Rao 說他沒被說服，「The method suffers from being too flexible」。據國家地理轉述，Rao 認為，誰能讀出多拉維拉那種十個符號的例子，可信度才會提高；真要驗證，得等考古挖到更長的銘文，或一件雙語銘文。"
+    },
+    {
+      "type": "p",
+      "text": "在那之前，桌上還擺著 M77 的第 **342** 號符號。它是整個資料庫裡最常見的一個，在研究者過濾過的版本裡單獨佔了 10%。沒有人知道它唸什麼。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Statistical Analysis of the Indus Script Using n-Grams（Yadav, Joglekar, Rao, Vahia, Adhikari, Mahadevan）",
+      "publisher": "PLoS ONE 5(3): e9506；DOI 10.1371/journal.pone.0009506",
+      "date": "2010-03-19",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2841631/",
+      "note": "全文讀過（Europe PMC 全文）：M77 = Mahadevan 1977 電子版，417 unique signs in 3573 lines of 2906 texts；約 400 個符號、Wells up to 676；約 3000 段；單行不超過 14 個；平均約五個；三個障礙；開頭／結尾符號與 syntax；69 個符號佔 EBUDS 約 80%、342 號佔 10%；EBUDS 1,548 段、377 個符號、33 個只在 M77 出現一次；從右往左；前 2600–前 1900、約一百萬平方公里"
+    },
+    {
+      "title": "The Collapse of the Indus-Script Thesis: The Myth of a Literate Harappan Civilization（Steve Farmer, Richard Sproat, Michael Witzel）",
+      "publisher": "Electronic Journal of Vedic Studies 11(2): 19–57",
+      "date": "2004",
+      "url": "https://www.safarmer.com/fsw2.pdf",
+      "note": "讀過 pp. 19–30 與單現符號一節：1872–3 首枚印章；1877 起百多個解讀；4–5,000 件、十幾種材質；最長 17、不到 1/100 有 10 個；2,905 件平均 4.6；線形埃蘭 21–22 件；各家 300–400、Wells 1999 逾 600、S. R. Rao 20；417 個符號 13,372 次；27% 只出現一次、52% 五次以下；多拉維拉 3 公尺告示牌、太陽符號四次"
+    },
+    {
+      "title": "Is the Indus script indeed not a writing system?（Asko Parpola）",
+      "publisher": "Airāvati: Felicitation volume in honour of Iravatham Mahadevan, Varalaaru.com, Chennai, pp. 111–131",
+      "date": "2008-08",
+      "url": "https://list.indology.info/pipermail/indology/attachments/20250310/1ccd1bc3/attachment.pdf",
+      "note": "讀過 pp. 111–114（INDOLOGY 郵件論壇附件掃描本）：logo-syllabic of the Sumerian type；中文近 5 萬、實際約 5000 vs 約 400；Koskenniemi 與 Sproat 的共識句；平均五個符號足以寫名詞片語；美索不達米亞印章例；M-355 有 14 個；約 25% 只出現一次；薩爾貢與水牛"
+    },
+    {
+      "title": "A method of identifying allographs in undeciphered scripts and its application to the Indus Valley Script（Shruti Daggumati, Peter Z. Revesz）",
+      "publisher": "Humanities and Social Sciences Communications 8: 50；DOI 10.1057/s41599-021-00713-0",
+      "date": "2021-02-17",
+      "url": "https://www.nature.com/articles/s41599-021-00713-0",
+      "note": "讀過摘要與引言：417（Mahadevan 1977）到 694（Wells 2015）；Wells 222 個單現；Mahadevan 沒寫合併理由；書寫方式與材質清單；50 對（23 鏡像、27 非鏡像）可合併"
+    },
+    {
+      "title": "Semantic scope of Indus inscriptions comprising taxation, trade and craft licensing, commodity control and access control（Bahata Ansumali Mukhopadhyay）",
+      "publisher": "Humanities and Social Sciences Communications；DOI 10.1057/s41599-023-02320-7",
+      "date": "2023-12-19",
+      "url": "https://www.nature.com/articles/s41599-023-02320-7",
+      "note": "讀過摘要與引言：logographic/semasiographic；不含人名地名；出土脈絡（城門、作坊、公共建築、砝碼、洛塔爾封泥）；相同銘文跨遠距聚落；平均約五個、不到 50 行有十個以上；使用至少 600–700 年；障礙清單"
+    },
+    {
+      "title": "Interrogating Indus inscriptions to unravel their mechanisms of meaning conveyance（Bahata Ansumali Mukhopadhyay）",
+      "publisher": "Humanities and Social Sciences Communications 5: 73；DOI 10.1057/s41599-019-0274-1",
+      "date": "2019-07-09",
+      "url": "https://www.nature.com/articles/s41599-019-0274-1",
+      "note": "只讀引言：以 Kober、Ventris 解讀線形文字 B 的結構分析為範例；2023 年論文的前一篇"
+    },
+    {
+      "title": "Entropic evidence for linguistic structure in the Indus script（Rao, Yadav, Vahia, Joglekar, Adhikari, Mahadevan）",
+      "publisher": "Science 324(5931): 1165；DOI 10.1126/science.1170391",
+      "date": "2009-04-23",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19389998/",
+      "note": "只讀摘要（Europe PMC）：條件熵比較接近自然語言；日期為線上首刊"
+    },
+    {
+      "title": "Last Words: Ancient Symbols, Computational Linguistics, and the Reviewing Practices of the General Science Journals（Richard Sproat）",
+      "publisher": "Computational Linguistics 36(3): 585–594；DOI 10.1162/coli_a_00011",
+      "date": "2010-09",
+      "url": "https://aclanthology.org/J10-3012/",
+      "note": "讀過第 1–3 節（PDF）：1872–1873 哈拉帕首枚印章；Parpola 只解釋一小組符號，不算解讀；FSW 被許多考古與語言學者接受但非普遍；Rao 等的 Type 1/2 為人工資料；kudurru 神祇符號測試"
+    },
+    {
+      "title": "Stamp seal and modern impression: unicorn and incense burner (?)（49.40.1）",
+      "publisher": "The Metropolitan Museum of Art",
+      "date": "",
+      "url": "https://www.metmuseum.org/art/collection/search/324062",
+      "note": "館方開放資料 API：Indus, Mature Harappan, ca. 2600–1900 BCE, burnt steatite, 3.8 × 3.8 × 1 cm, Dodge Fund 1949, public domain；頭圖"
+    },
+    {
+      "title": "Indus script",
+      "publisher": "Wikipedia（英文）",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Indus_script",
+      "note": "2026-12-09 查閱：1875 年 Cunningham 首次刊出；Mahadevan 417 加附錄 2 個 = 419；Wells 2015 約 694；約 400 個符號被認為是 logo-syllabic（引 Possehl 2002、Robinson 2015）；只作背景與交叉核對"
+    },
+    {
+      "title": "Linear B",
+      "publisher": "Wikipedia（英文）",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Linear_B",
+      "note": "2026-12-09 查閱：約 87 個音節符號、100 多個表意符號；1952 年 Ventris 以 Kober 的研究為基礎解讀"
+    },
+    {
+      "title": "Dholavira（Sign board 一節）",
+      "publisher": "Wikipedia（英文）",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Dholavira",
+      "note": "2026-12-09 查閱：北門側室、石膏片排成十個符號嵌在木板上、每個約 37 公分、木板約 3 公尺（引 Kenoyer 1998、Possehl 2004 p.70）；被主張識字者引為證據"
+    },
+    {
+      "title": "A million-dollar challenge to crack the script of early Indians（Soutik Biswas）",
+      "publisher": "BBC News",
+      "date": "2025-01-16",
+      "url": "https://www.bbc.com/news/articles/c70q44zn18wo",
+      "note": "新聞，只用於：Rao 每週收到解讀宣稱的電郵與引語、約 4,000 件、平均約五個符號、方形印章與獨角獸、Rajan 與 Sivananthan 的陶片研究"
+    },
+    {
+      "title": "Tamil Nadu CM Stalin announces $1 million prize for deciphering Indus Valley script",
+      "publisher": "The Hindu",
+      "date": "2025-01-05",
+      "url": "https://www.thehindu.com/news/national/tamil-nadu/tamil-nadu-cm-stalin-announces-1-million-prize-for-deciphering-indus-valley-script/article69064187.ece",
+      "note": "新聞，只用於懸賞的日期、場合（Marshall 發現印度河文明百週年，清奈）與 Stalin 的引語"
+    },
+    {
+      "title": "Can AI Crack the Code to the Indus Script? A New Study Ignites Debate（Candida Moss）",
+      "publisher": "National Geographic",
+      "date": "2026-12-04",
+      "url": "https://www.nationalgeographic.com/history/article/indus-script-ai-debate",
+      "note": "新聞，只用於：Siva Raj 2026-11-24 的宣稱（預印本、150 個符號佔 86%、約三分之二銘文）、Garlapati 的日語測試與引語、Rao 的引語與轉述（多拉維拉 10 符號、需要更長或雙語銘文）"
+    }
+  ]
+}
