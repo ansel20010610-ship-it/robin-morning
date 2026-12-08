@@ -1,0 +1,1417 @@
+{
+ "id": "steinschildkroete",
+ "note": "苔蘚石龜（甲 銅版線刻淡彩，三、8 花二，common）。龜殼＝dome hemi 圓灰石（殼面地衣斑＝spots），殼頂苔＝tuft flat（roots），兩株小蕨＝plant pinnate；頭頸、四隻灰綠短腳＝核心主幹＋limbs（短爪 toes）。原稿由 接力單_附件/三8_1208/畫師/steinschildkroete/_試稿/gen.py 產生。",
+ "outputs": [
+  "layers",
+  "pages"
+ ],
+ "view": {
+  "elev": 17.0,
+  "light": [
+   -0.5,
+   -0.3,
+   0.8
+  ],
+  "fit": [
+   70,
+   60,
+   1130,
+   840
+  ]
+ },
+ "caps": true,
+ "spine": [
+  [
+   334,
+   626.8,
+   90
+  ],
+  [
+   344,
+   620.6,
+   95
+  ],
+  [
+   360,
+   616.0,
+   97
+  ],
+  [
+   380,
+   615.4,
+   94
+  ],
+  [
+   402,
+   617.4,
+   87
+  ],
+  [
+   422,
+   619.4,
+   80
+  ],
+  [
+   440,
+   619.7,
+   76
+  ],
+  [
+   460,
+   618.7,
+   74
+  ],
+  [
+   500,
+   616.7,
+   74
+  ],
+  [
+   560,
+   613.6,
+   76
+  ],
+  [
+   640,
+   613.6,
+   76
+  ],
+  [
+   720,
+   615.5,
+   74
+  ],
+  [
+   790,
+   621.2,
+   68
+  ],
+  [
+   828,
+   632.1,
+   56
+  ],
+  [
+   850,
+   640.8,
+   46
+  ],
+  [
+   866,
+   646.0,
+   40
+  ]
+ ],
+ "radius": [
+  [
+   0.0,
+   0,
+   0
+  ],
+  [
+   0.0065,
+   15,
+   13
+  ],
+  [
+   0.0216,
+   26,
+   22
+  ],
+  [
+   0.0461,
+   34,
+   28
+  ],
+  [
+   0.0751,
+   36,
+   30
+  ],
+  [
+   0.1094,
+   30,
+   27
+  ],
+  [
+   0.1502,
+   22,
+   22
+  ],
+  [
+   0.214,
+   28,
+   26
+  ],
+  [
+   0.271,
+   40,
+   32
+  ],
+  [
+   0.3427,
+   80,
+   42
+  ],
+  [
+   0.4491,
+   110,
+   50
+  ],
+  [
+   0.5904,
+   118,
+   52
+  ],
+  [
+   0.7319,
+   110,
+   50
+  ],
+  [
+   0.856,
+   80,
+   42
+  ],
+  [
+   0.9266,
+   40,
+   30
+  ],
+  [
+   0.9696,
+   13,
+   11
+  ],
+  [
+   1.0,
+   0,
+   0
+  ]
+ ],
+ "belly": 0.8,
+ "layers": [
+  "shadow",
+  "body",
+  "eyes",
+  "lids"
+ ],
+ "follow": {
+  "eyes": "body",
+  "lids": "body"
+ },
+ "limbs": [
+  {
+   "name": "frontFar",
+   "side": "far",
+   "at": 0.2889,
+   "root": [
+    0.55,
+    -0.35
+   ],
+   "joints": [
+    [
+     10,
+     40,
+     -8
+    ],
+    [
+     8,
+     10,
+     -30
+    ],
+    [
+     3,
+     2,
+     -8,
+     4
+    ]
+   ],
+   "prof": [
+    [
+     0,
+     30,
+     30
+    ],
+    [
+     0.35,
+     27,
+     27
+    ],
+    [
+     0.7,
+     24,
+     23
+    ],
+    [
+     0.88,
+     24,
+     20
+    ],
+    [
+     0.96,
+     21,
+     13
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "toes": {
+    "beta": [
+     -34,
+     -4,
+     26
+    ],
+    "r": 3.4,
+    "len": [
+     8,
+     9,
+     8
+    ]
+   }
+  },
+  {
+   "name": "hindFar",
+   "side": "far",
+   "at": 0.856,
+   "root": [
+    0.55,
+    -0.35
+   ],
+   "joints": [
+    [
+     -8,
+     38,
+     -8
+    ],
+    [
+     -6,
+     10,
+     -28
+    ],
+    [
+     -2,
+     2,
+     -8,
+     4
+    ]
+   ],
+   "prof": [
+    [
+     0,
+     34,
+     34
+    ],
+    [
+     0.35,
+     30,
+     30
+    ],
+    [
+     0.7,
+     26,
+     25
+    ],
+    [
+     0.88,
+     25,
+     21
+    ],
+    [
+     0.96,
+     22,
+     14
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "toes": {
+    "beta": [
+     -34,
+     -4,
+     26
+    ],
+    "r": 3.4,
+    "len": [
+     8,
+     9,
+     8
+    ]
+   }
+  },
+  {
+   "name": "frontNear",
+   "side": "near",
+   "at": 0.2889,
+   "root": [
+    0.55,
+    -0.35
+   ],
+   "joints": [
+    [
+     12,
+     44,
+     -8
+    ],
+    [
+     8,
+     12,
+     -30
+    ],
+    [
+     3,
+     2,
+     -8,
+     4
+    ]
+   ],
+   "prof": [
+    [
+     0,
+     30,
+     30
+    ],
+    [
+     0.35,
+     27,
+     27
+    ],
+    [
+     0.7,
+     24,
+     23
+    ],
+    [
+     0.88,
+     24,
+     20
+    ],
+    [
+     0.96,
+     21,
+     13
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "toes": {
+    "beta": [
+     -34,
+     -4,
+     26
+    ],
+    "r": 3.4,
+    "len": [
+     8,
+     9,
+     8
+    ]
+   }
+  },
+  {
+   "name": "hindNear",
+   "side": "near",
+   "at": 0.856,
+   "root": [
+    0.55,
+    -0.35
+   ],
+   "joints": [
+    [
+     -10,
+     42,
+     -8
+    ],
+    [
+     -6,
+     12,
+     -28
+    ],
+    [
+     -2,
+     2,
+     -8,
+     4
+    ]
+   ],
+   "prof": [
+    [
+     0,
+     34,
+     34
+    ],
+    [
+     0.35,
+     30,
+     30
+    ],
+    [
+     0.7,
+     26,
+     25
+    ],
+    [
+     0.88,
+     25,
+     21
+    ],
+    [
+     0.96,
+     22,
+     14
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "toes": {
+    "beta": [
+     -34,
+     -4,
+     26
+    ],
+    "r": 3.4,
+    "len": [
+     8,
+     9,
+     8
+    ]
+   }
+  }
+ ],
+ "eye": {
+  "s": 0.0626,
+  "theta": -1.5,
+  "r": 6.0,
+  "protrude": 0.12,
+  "up": 0.0,
+  "dome": 0.8,
+  "pupil": "round",
+  "far": "hide"
+ },
+ "wet": {
+  "*": 0.15,
+  "eye": 1
+ },
+ "stipple": 0.6,
+ "hatch": {
+  "dome": {
+   "ring": {
+    "d": [
+     0.12,
+     0.95
+    ],
+    "W": 1.7
+   },
+   "long": {
+    "d": [
+     0.45,
+     0.96
+    ]
+   }
+  }
+ },
+ "tone": {
+  "skin": 0.86,
+  "stripe": 0.6,
+  "amb": 0.45,
+  "spec": 14,
+  "hl0": 0.42,
+  "hl1": 0.78
+ },
+ "zones": [
+  {
+   "fill": "belly",
+   "alpha": "bellyA",
+   "th": [
+    1.7,
+    3.1416
+   ],
+   "soft": 10,
+   "tone": 1.1
+  },
+  {
+   "fill": "beak",
+   "alpha": "beakA",
+   "th": [
+    1.2,
+    3.1416
+   ],
+   "s": [
+    0,
+    0.0173
+   ],
+   "soft": 3
+  },
+  {
+   "fill": "beak",
+   "alpha": "beakA",
+   "th": [
+    1.95,
+    2.12
+   ],
+   "s": [
+    0,
+    0.0834
+   ],
+   "soft": 1.2
+  }
+ ],
+ "parts": [
+  {
+   "use": "steinschildkroete_stone",
+   "layer": "body",
+   "name": "shell",
+   "at": [
+    640.0,
+    506.1,
+    186.0
+   ],
+   "h": 160.0,
+   "rx": 205.0,
+   "ry": 180.0,
+   "lean": 6.0,
+   "prof": [
+    [
+     0,
+     0
+    ],
+    [
+     0.05,
+     0.4
+    ],
+    [
+     0.18,
+     0.7
+    ],
+    [
+     0.4,
+     0.9
+    ],
+    [
+     0.65,
+     0.99
+    ],
+    [
+     0.85,
+     1
+    ],
+    [
+     1,
+     0.95
+    ]
+   ],
+   "lumps": {
+    "n": 12,
+    "r": [
+     40,
+     80
+    ],
+    "amp": [
+     -16,
+     20
+    ],
+    "seed": 4
+   },
+   "cushions": {
+    "n": 90,
+    "s": [
+     0,
+     0.5
+    ],
+    "r": [
+     9,
+     16
+    ],
+    "amp": [
+     3,
+     6
+    ],
+    "seed": 7
+   },
+   "fill": "mossBed",
+   "alpha": "mossBedA",
+   "zones": [
+    {
+     "fill": "stone",
+     "alpha": "stoneA",
+     "th": [
+      0,
+      3.1416
+     ],
+     "s": [
+      0.27,
+      1.0
+     ],
+     "soft": 18
+    },
+    {
+     "s": [
+      0.13,
+      0.27
+     ],
+     "th": [
+      -1.28,
+      -0.32
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.2,
+      0.34
+     ],
+     "th": [
+      -1.064,
+      -0.23
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.27,
+      0.41
+     ],
+     "th": [
+      -0.84,
+      -0.132
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.34,
+      0.48
+     ],
+     "th": [
+      -0.635,
+      -0.053
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.41,
+      0.55
+     ],
+     "th": [
+      -0.722,
+      -0.266
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.48,
+      0.62
+     ],
+     "th": [
+      -0.626,
+      -0.296
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.13,
+      0.27
+     ],
+     "th": [
+      -2.48,
+      -1.52
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.2,
+      0.34
+     ],
+     "th": [
+      -2.39,
+      -1.588
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.27,
+      0.41
+     ],
+     "th": [
+      -2.445,
+      -1.8
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.34,
+      0.48
+     ],
+     "th": [
+      -2.477,
+      -1.989
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.41,
+      0.55
+     ],
+     "th": [
+      -2.418,
+      -2.088
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.13,
+      0.27
+     ],
+     "th": [
+      0.02,
+      0.98
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.2,
+      0.34
+     ],
+     "th": [
+      0.094,
+      0.874
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.27,
+      0.41
+     ],
+     "th": [
+      0.013,
+      0.613
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.34,
+      0.48
+     ],
+     "th": [
+      -0.046,
+      0.374
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.13,
+      0.27
+     ],
+     "th": [
+      1.12,
+      2.08
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.2,
+      0.34
+     ],
+     "th": [
+      1.164,
+      1.98
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.27,
+      0.41
+     ],
+     "th": [
+      1.24,
+      1.912
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.34,
+      0.48
+     ],
+     "th": [
+      1.397,
+      1.925
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.41,
+      0.55
+     ],
+     "th": [
+      1.418,
+      1.802
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.13,
+      0.27
+     ],
+     "th": [
+      2.22,
+      3.18
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.2,
+      0.34
+     ],
+     "th": [
+      2.423,
+      3.181
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.27,
+      0.41
+     ],
+     "th": [
+      2.556,
+      3.112
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.34,
+      0.48
+     ],
+     "th": [
+      2.713,
+      3.068
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.13,
+      0.27
+     ],
+     "th": [
+      -0.68,
+      0.28
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.2,
+      0.34
+     ],
+     "th": [
+      -0.396,
+      0.335
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.27,
+      0.41
+     ],
+     "th": [
+      -0.331,
+      0.171
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    },
+    {
+     "s": [
+      0.34,
+      0.48
+     ],
+     "th": [
+      -0.123,
+      0.15
+     ],
+     "signed": true,
+     "round": true,
+     "fill": "mossBed",
+     "alpha": "mossBedA",
+     "soft": 16,
+     "tone": 0.85
+    }
+   ]
+  },
+  {
+   "use": "plant",
+   "layer": "body",
+   "after": "shell",
+   "silhouette": true,
+   "leaves": [
+    {
+     "type": "pinnate",
+     "name": "fernA1",
+     "pts": [
+      [
+       637.9,
+       507.0,
+       181.8
+      ],
+      [
+       613.6,
+       435.0,
+       260.6
+      ],
+      [
+       583.0,
+       419.2,
+       281.6
+      ],
+      [
+       557.1,
+       457.9,
+       244.8
+      ]
+     ],
+     "w": 2.3,
+     "n": 16,
+     "step": 5,
+     "normal": [
+      0,
+      -1,
+      0.35
+     ],
+     "lw": 34.2,
+     "fill": "fern",
+     "alpha": "fernA"
+    },
+    {
+     "type": "pinnate",
+     "name": "fernA2",
+     "pts": [
+      [
+       637.9,
+       507.0,
+       181.8
+      ],
+      [
+       643.0,
+       426.2,
+       271.8
+      ],
+      [
+       649.4,
+       409.8,
+       295.8
+      ],
+      [
+       654.9,
+       455.5,
+       253.8
+      ]
+     ],
+     "w": 2.3,
+     "n": 16,
+     "step": 5,
+     "normal": [
+      0,
+      -1,
+      0.35
+     ],
+     "lw": 30.6,
+     "fill": "fern",
+     "alpha": "fernA"
+    },
+    {
+     "type": "pinnate",
+     "name": "fernB1",
+     "pts": [
+      [
+       718.0,
+       508.8,
+       173.7
+      ],
+      [
+       738.4,
+       450.3,
+       237.4
+      ],
+      [
+       764.3,
+       437.2,
+       254.4
+      ],
+      [
+       786.0,
+       468.2,
+       224.7
+      ]
+     ],
+     "w": 2.3,
+     "n": 16,
+     "step": 5,
+     "normal": [
+      0,
+      -1,
+      0.35
+     ],
+     "lw": 28.8,
+     "fill": "fern",
+     "alpha": "fernA"
+    }
+   ]
+  }
+ ],
+ "palette": {
+  "body": "#7d826a",
+  "bodyA": 0.82,
+  "shade": "#262a1e",
+  "edge": "#1d2016",
+  "sky": "#cfd6c8",
+  "sheen": "#f8f4e6",
+  "belly": "#b9b08a",
+  "bellyA": 0.8,
+  "beak": "#4a4a3a",
+  "beakA": 0.85,
+  "toe": "#3a3628",
+  "toeA": 0.85,
+  "eyeball": "#0d0c08",
+  "iris": [
+   "#4a3a1c",
+   "#1e160a",
+   "#060403"
+  ],
+  "stone": "#8e8b80",
+  "stoneA": 0.85,
+  "lichen": "#a9a77e",
+  "lichenA": 0.7,
+  "mossBed": "#4f7a2c",
+  "mossBedA": 0.85,
+  "moss": "#5f9a34",
+  "mossA": 0.88,
+  "mossDeep": "#2e5e22",
+  "mossDeepA": 0.9,
+  "mossLit": "#a9d45e",
+  "mossLitA": 0.88,
+  "fern": "#4f8a2e",
+  "fernA": 0.9,
+  "gild": true,
+  "glow": false
+ },
+ "gilt": [
+  [
+   "0",
+   "#6b400e"
+  ],
+  [
+   ".22",
+   "#a8741f"
+  ],
+  [
+   ".42",
+   "#d9ab45"
+  ],
+  [
+   ".58",
+   "#f3d98c"
+  ],
+  [
+   ".7",
+   "#fff4cf"
+  ],
+  [
+   ".82",
+   "#e2b752"
+  ],
+  [
+   "1",
+   "#8c5a15"
+  ]
+ ],
+ "goldBody": [
+  [
+   "0",
+   "#7a4a06"
+  ],
+  [
+   ".12",
+   "#b07a12"
+  ],
+  [
+   ".28",
+   "#e0a92a"
+  ],
+  [
+   ".42",
+   "#f7d45e"
+  ],
+  [
+   ".5",
+   "#fff0b0"
+  ],
+  [
+   ".58",
+   "#f0c040"
+  ],
+  [
+   ".72",
+   "#b8800e"
+  ],
+  [
+   ".86",
+   "#e2ae2e"
+  ],
+  [
+   "1",
+   "#8a560a"
+  ]
+ ],
+ "shinies": {
+  "moon": {
+   "body": "#d4d9df",
+   "bodyA": 0.72,
+   "shade": "#5e6a7a",
+   "edge": "#525d6c",
+   "sky": "#f1f6fb",
+   "sheen": "#ffffff",
+   "belly": "#eef1f4",
+   "beak": "#8a94a2",
+   "toe": "#6a7482",
+   "iris": [
+    "#4a5262",
+    "#262b36",
+    "#101318"
+   ],
+   "eyeball": "#1e222a",
+   "stone": "#e4e7ea",
+   "lichen": "#f6f7f8",
+   "mossBed": "#c6ccd0",
+   "moss": "#c2cbc8",
+   "mossDeep": "#8e9a9c",
+   "mossLit": "#eef2f0",
+   "fern": "#b4bfc0"
+  },
+  "gold": {
+   "body": "url(#goldBody)",
+   "bodyA": 1,
+   "shade": "#5a2a06",
+   "edge": "#4a2205",
+   "sky": "#fff0b8",
+   "sheen": "#fffbea",
+   "belly": "#f0d080",
+   "beak": "#6b400e",
+   "toe": "#6b400e",
+   "eyeball": "#1c1206",
+   "iris": [
+    "#3a250a",
+    "#1f1405",
+    "#0c0803"
+   ],
+   "stone": "url(#goldBody)",
+   "stoneA": 1,
+   "lichen": "#fff0b0",
+   "mossBed": "#c8962e",
+   "moss": "#b8862a",
+   "mossDeep": "#6e4a0e",
+   "mossLit": "#f3d27a",
+   "fern": "#a07420",
+   "leaf": true,
+   "hammer": true
+  },
+  "blue": {
+   "body": "#f3f6f9",
+   "bodyA": 0.7,
+   "shade": "#2a3a6a",
+   "edge": "#0f2f78",
+   "sky": "#ffffff",
+   "sheen": "#ffffff",
+   "belly": "#fbfcfd",
+   "beak": "#0f2f78",
+   "toe": "#0f2f78",
+   "eyeball": "#14203a",
+   "iris": [
+    "#2b4a8a",
+    "#16306a",
+    "#0a1838"
+   ],
+   "stone": "#f6f8fb",
+   "stoneA": 0.85,
+   "lichen": "#1f4fa6",
+   "lichenA": 0.85,
+   "mossBed": "#1f4fa6",
+   "mossBedA": 0.9,
+   "moss": "#1f4fa6",
+   "mossA": 0.95,
+   "mossDeep": "#163f8f",
+   "mossDeepA": 0.95,
+   "mossLit": "#4a72b8",
+   "mossLitA": 0.95,
+   "fern": "#163f8f",
+   "fernA": 0.95
+  }
+ }
+}
