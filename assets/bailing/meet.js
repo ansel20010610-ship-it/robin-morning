@@ -29,6 +29,18 @@
 // 不放提示小字、計數、百分比（v0 第 12 節）。動畫只動 transform 與 opacity；收尾自己寫最後一格（不用 commitStyles）；
 //   不淡整頁大的疊層：開是直接蓋上（鏡片裡的景解碼完才淡入，340 px）、關是托盤雷達小塊先退再拆。
 // SVG id 一律改成 bl-mt-*（rid）：觀測鏡頁可能也有同一組 id，藏起來（display:none）的那份會讓這頁的漸層畫不出來。
+//
+// 三、11（天象員，2026-12-08，編輯部自訂）：
+//   今日曲目招來的那一隻（stir.music && !stir.fork）：牠一邊走出來，一條描金的五線譜從鏡框外飄進來、收到牠身上，化成一圈五線譜繞牠轉一圈
+//     （後半圈在牠身後、前半圈在牠身前），幾個音符往上飄走；一段八音盒。個體卡上多蓋一枚「曲目牌」（五道波浪線＋招來牠的曲名 tune.title，
+//     曲名取冒號前那一段：報紙的標題後半是文章的話）。音叉一線回應（stir.fork）：樸素的銀色音叉在牠頭上方輕敲一下、三圈聲波散開、一聲 A 音；
+//     個體卡蓋素色的戳（直線、音叉，沒有描金）。都不進報紙文章。
+//   傳說現身（stir.legend）：鏡片暗下來、一道光柱落下、身後一圈描金光芒慢慢轉、普默林大鐘般的低鐘聲與合唱，牠走得比較慢，到了金粉散開。
+//     第三次而且手上有金笛（legend_meet.last && gold）：托盤上的金笛整圈發亮、一串上行的金色和弦；拋出金笛那一下再響一次。
+//     逃走時（fx 有 trace）：牠站過的地方落下一根金羽（或一片金鱗，照種類表 trace.kind），飄到地上、亮一下，收進雷達那一格（圖鑑）。
+//   學會（society.js，學會員寫；這裡只呼叫）：遭遇結束、播完收到／逃走以後，照 fx 的順序 amber_found → playAmberFound、letter_done → playLetterDone；
+//     信的金笛由學會那段送（spoils 不再另外落一枚；society.js 載不到時照舊落）。
+//   prime()：觀測鏡在點下去那一下（使用者手勢）先叫，聲音先醒著，openMeet 接手用（iPhone 不在手勢裡就叫不醒 AudioContext，現身那幾聲原本聽不到）。
 import * as G from "./game.js";
 import { catchProbability } from "./world.js";
 import { artInfo, artEl, layers as artLayers, decodeUrls, decodeEl, SHINY as SHINY_COLOR } from "./art.js";
@@ -199,6 +211,116 @@ ${ph > 0.015 && ph < 0.985 ? `<path d="${lit}" fill="#f4ead0"/><path d="${lit}" 
 </svg>`;
 }
 
+// ——— 三、11：這頁多的聲音（照 try.js makeAudio 的做法：Web Audio 合成，不載音檔）———
+function makeVoice() {
+  let ctx = null, out = null;
+  const AC = typeof window !== "undefined" && (window.AudioContext || window.webkitAudioContext);
+  const unlock = () => {
+    if (!AC) return;
+    if (!ctx) {
+      try { ctx = new AC(); } catch { return; }
+      const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4;
+      out = ctx.createGain(); out.gain.value = 0.75; out.connect(comp); comp.connect(ctx.destination);
+    }
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+  };
+  const tone = (f, t, a, peak, dec, type = "sine", det = 0) => {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = f; o.detune.value = det;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t + a + dec + 0.05);
+  };
+  const S = {
+    musicbox() { // 八音盒：G 大調分解和弦往上、再落回來
+      const t = ctx.currentTime + 0.02;
+      [784, 988, 1175, 1568, 1480, 1175, 988, 1175, 1319, 1568].forEach((f, i) => { const tt = t + i * 0.17 + (i > 7 ? 0.08 : 0); tone(f, tt, 0.003, 0.15, 1.3); tone(f * 2, tt, 0.002, 0.035, 0.45); tone(f * 3.01, tt, 0.002, 0.016, 0.25); });
+    },
+    fork() { // 音叉：輕敲一下，A 音（440）帶一點拍頻，長長地響
+      const t = ctx.currentTime + 0.02;
+      tone(2600, t, 0.001, 0.05, 0.05, "triangle"); tone(440, t, 0.004, 0.22, 3.2); tone(441.4, t, 0.004, 0.11, 3); tone(880, t, 0.004, 0.025, 1.2);
+    },
+    pummerin() { // 低沉的大鐘（不和諧泛音：hum、prime、tierce、quint、nominal…）
+      const t = ctx.currentTime + 0.02, f = 98;
+      [[0.5, 0.32, 7], [1, 0.4, 5.5], [1.19, 0.2, 4], [1.5, 0.16, 3.5], [2, 0.18, 3], [2.51, 0.08, 2.4], [3.01, 0.06, 2], [4.1, 0.03, 1.4]].forEach(([r, g, d], i) => tone(f * r, t, 0.006, g, d, "sine", i % 2 ? 3 : -3));
+    },
+    choir() { // 遠遠的合唱（A 大調，慢起慢收）
+      const t = ctx.currentTime + 0.02;
+      [220, 277.2, 329.6, 440, 554.4].forEach((f, i) => [-6, 5].forEach((det) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine"; o.frequency.value = f; o.detune.value = det;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05 - i * 0.006, t + 1.1); g.gain.exponentialRampToValueAtTime(0.0001, t + 3.6);
+        o.connect(g); g.connect(out); o.start(t); o.stop(t + 3.7);
+      }));
+    },
+    vow() { // 金笛必收：一串上行的金色和弦（D 大調）
+      const t = ctx.currentTime + 0.02;
+      [587.3, 740, 880, 1174.7, 1480, 1760].forEach((f, i) => { tone(f, t + i * 0.09, 0.004, 0.13, 1.8); tone(f * 2.01, t + i * 0.09, 0.003, 0.03, 0.6); });
+    },
+    plume() { // 金羽飄落：四聲往下的細鈴
+      const t = ctx.currentTime + 0.02;
+      [2093, 1760, 1568, 1319].forEach((f, i) => tone(f, t + i * 0.22, 0.004, 0.07, 0.9));
+    },
+  };
+  return {
+    unlock,
+    play(name) { if (!ctx || ctx.state !== "running") return; try { S[name](); } catch { /* 瀏覽器拒絕某個節點：安靜 */ } },
+    close() { if (ctx && ctx.state !== "closed") ctx.close().catch(() => {}); ctx = null; },
+  };
+}
+// 觀測鏡點下去那一下（手勢裡）先叫：聲音先醒著，下一次 openMeet 接手（10 秒內）
+let primed = null;
+export function prime() {
+  if (primed) { try { primed.audio.close(); primed.voice.close(); } catch { /* ignore */ } }
+  const a = makeAudio(), v = makeVoice();
+  try { a.unlock(); v.unlock(); } catch { /* 沒有 Web Audio：安靜 */ }
+  primed = { audio: a, voice: v, at: Date.now() };
+}
+
+// ——— 三、11：今日曲目、音叉、傳說、金羽的器物（行內 SVG；描金用 try.js 的 bl-gilt*，經 rid 換成 bl-mt-*）———
+// 一段描金五線譜（260×44，台上放大成 340×58）：兩頭淡出、上面幾個音符
+const staffSvg = (() => {
+  let lines = "", notes = "";
+  for (let i = 0; i < 5; i++) lines += `<path d="M4 ${10 + i * 6}H256" stroke="url(#bl-mt-staffG)" stroke-width="${i === 2 ? 1.6 : 1.3}"/>`;
+  [[48, 28, 1], [78, 22, 1], [104, 25, 0], [136, 16, 1], [166, 19, 1], [196, 13, 0], [224, 22, 1]].forEach(([x, y, up]) => {
+    notes += `<ellipse cx="${x}" cy="${y}" rx="4" ry="2.9" transform="rotate(-22 ${x} ${y})" fill="#f6dc98"/>`;
+    notes += up ? `<path d="M${x + 3.3} ${y - 0.6}V${y - 17}" stroke="#f6dc98" stroke-width="1.2"/>` : `<path d="M${x - 3.3} ${y + 0.6}V${y + 16}" stroke="#f6dc98" stroke-width="1.2"/>`;
+  });
+  return `<svg viewBox="0 0 260 44" aria-hidden="true" focusable="false"><defs><linearGradient id="bl-mt-staffG" gradientUnits="userSpaceOnUse" x1="4" y1="0" x2="256" y2="0"><stop offset="0" stop-color="#f6dc98" stop-opacity="0"/><stop offset=".16" stop-color="#f6dc98"/><stop offset=".5" stop-color="#fff3cf"/><stop offset=".84" stop-color="#e9c46e"/><stop offset="1" stop-color="#e9c46e" stop-opacity="0"/></linearGradient></defs>
+<g fill="none">${lines}</g>${notes}<path d="M14 40C8 30 10 6 18 4C24 3 24 12 18 16C12 20 8 28 14 33C19 37 26 32 22 26C19 22 13 25 15 29" fill="none" stroke="#fff3cf" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+})();
+// 繞牠一圈的五線譜（200×200，五道同心圓＋一圈音符；外面壓扁成橢圓、裡面轉）
+const orbitSvg = (() => {
+  let c = "", n = "";
+  for (let i = 0; i < 5; i++) c += `<circle cx="100" cy="100" r="${80 + i * 3.6}" stroke="#f3d690" stroke-opacity="${i === 2 ? 0.95 : 0.75}" stroke-width=".8"/>`;
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 9) * Math.PI * 2, r = 80 + ((i * 5) % 5) * 3.6, x = f1(100 + r * Math.cos(a)), y = f1(100 + r * Math.sin(a));
+    n += `<g transform="rotate(${f1((a * 180) / Math.PI + 90)} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="3.4" ry="2.4" transform="rotate(-20 ${x} ${y})" fill="#fbe7b0"/><path d="M${f1(+x + 3.1)} ${y}V${f1(+y - 14)}" stroke="#fbe7b0" stroke-width=".9"/></g>`;
+  }
+  return `<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g fill="none">${c}</g>${n}</svg>`;
+})();
+const noteSvg = `<svg viewBox="0 0 16 22" aria-hidden="true" focusable="false"><ellipse cx="5.6" cy="17.4" rx="4.4" ry="3.2" transform="rotate(-22 5.6 17.4)" fill="#f6dc98"/><path d="M9.6 16.6V2.4C11.6 4.6 14.6 5.6 14.4 9.6" fill="none" stroke="#f6dc98" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+// 音叉（銀、線刻，不描金）
+const forkSvg = `<svg viewBox="0 0 24 64" aria-hidden="true" focusable="false"><path d="M7 2V30C7 36 9.6 39 12 39C14.4 39 17 36 17 30V2" fill="none" stroke="#2a2a30" stroke-opacity=".55" stroke-width="4.6" stroke-linecap="round"/><path d="M7 2V30C7 36 9.6 39 12 39C14.4 39 17 36 17 30V2" fill="none" stroke="#e4e7ee" stroke-width="3" stroke-linecap="round"/><path d="M6.4 3V29" stroke="#fff" stroke-opacity=".8" stroke-width=".7"/><path d="M12 39V58" stroke="#2a2a30" stroke-opacity=".55" stroke-width="4.4" stroke-linecap="round"/><path d="M12 39V58" stroke="#d3d7e0" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="12" cy="59.6" rx="3.4" ry="2.2" fill="#c9cdd6" stroke="#2a2a30" stroke-opacity=".5" stroke-width=".6"/></svg>`;
+// 傳說身後的光芒（200×200，細長的描金光芒，長短相間）
+const raysSvg = (() => {
+  let d = "", e = "";
+  for (let i = 0; i < 40; i++) {
+    const a = (i / 40) * Math.PI * 2, long = i % 2 === 0, r0 = 26, r1 = long ? 98 : 72, w = long ? 0.035 : 0.022;
+    const p = (r, aa) => `${f1(100 + r * Math.cos(aa))} ${f1(100 + r * Math.sin(aa))}`;
+    (long ? (d += `M${p(r0, a - w)}L${p(r1, a)}L${p(r0, a + w)}Z`) : (e += `M${p(r0, a - w)}L${p(r1, a)}L${p(r0, a + w)}Z`));
+  }
+  return `<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs><radialGradient id="bl-mt-rayG" cx=".5" cy=".5" r=".5"><stop offset=".2" stop-color="#fff6dc" stop-opacity=".95"/><stop offset=".6" stop-color="#f3d690" stop-opacity=".55"/><stop offset="1" stop-color="#e9c46e" stop-opacity="0"/></radialGradient></defs><path d="${d}" fill="url(#bl-mt-rayG)"/><path d="${e}" fill="url(#bl-mt-rayG)" opacity=".7"/></svg>`;
+})();
+// 傳說逃走時留下的：一根金羽（26×52）、一片金鱗（36×40）
+const featherRelic = `<svg viewBox="0 0 26 52" aria-hidden="true" focusable="false"><path d="M13 1.5C20.6 9 22.4 22 16.4 38L13.6 49L11.6 38C5 23 5.6 9 13 1.5Z" fill="url(#bl-giltA)" stroke="#5a3a0c" stroke-width=".7"/>
+<path d="M13.2 2.5C13.8 18 13.8 34 13 50.5" fill="none" stroke="#fff6dc" stroke-width="1"/><path d="M13.4 8L18 5.4M13.5 12.6L19.4 9.6M13.6 17.2L20.2 14.4M13.6 21.8L20.2 19.4M13.6 26.4L19.6 24.4M13.5 31L18.4 29.6M13.4 35.6L16.6 35M13.2 9L8.4 6.6M13.2 13.6L7 11M13.2 18.2L6.2 16.2M13.2 22.8L6 21.4M13.2 27.4L6.6 26.6M13.1 32L8 31.8" stroke="#6f420c" stroke-opacity=".55" stroke-width=".5"/></svg>`;
+const scaleRelic = `<svg viewBox="0 0 36 40" aria-hidden="true" focusable="false"><path d="M18 2C28 4.6 34 12 33 22C32 31 25 37 18 38.6C11 37 4 31 3 22C2 12 8 4.6 18 2Z" fill="url(#bl-giltA)" stroke="#5a3a0c" stroke-width=".7"/>
+<path d="M18 7C25 9 29 14 28.6 21M18 12C22.6 13.4 25 17 24.6 21.6M18 7C11 9 7 14 7.4 21M18 12C13.4 13.4 11 17 11.4 21.6" fill="none" stroke="#6f420c" stroke-opacity=".5" stroke-width=".6"/><path d="M9 6.6C12 4.4 15 3.6 18 3.4" fill="none" stroke="#fff6dc" stroke-opacity=".85" stroke-width="1.1" stroke-linecap="round"/><circle cx="18" cy="27" r="2.2" fill="#fff6dc" opacity=".7"/></svg>`;
+// 曲目牌（個體卡上方、跟異色與形態的小金牌同一排）：今日曲目招來的＝描金牌＋一個音符；音叉一線＝素色紙牌＋一支音叉
+const noteGlyph = `<svg class="bl-mt-tg" viewBox="0 0 10 14" aria-hidden="true"><ellipse cx="3.6" cy="11" rx="2.8" ry="2" transform="rotate(-22 3.6 11)" fill="currentColor"/><path d="M6.1 10.4V1.4C7.4 2.8 9.2 3.4 9 6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>`;
+const forkGlyph = `<svg class="bl-mt-tg" viewBox="0 0 10 14" aria-hidden="true"><path d="M3 1V7C3 8.6 4 9.4 5 9.4C6 9.4 7 8.6 7 7V1M5 9.4V13" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>`;
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+// 曲名：報紙古典欄的標題「作曲家《曲》：文章的話」取冒號前那一段（太長就截）
+const tuneTitle = (t) => { const s = String(t || "").split(/[：:]/)[0].trim(); return s.length > 15 ? `${s.slice(0, 14)}…` : s; };
+
 // ——— 頁面 ———
 export function openMeet(uid, { onClose } = {}) {
   const root = document.createElement("section");
@@ -274,7 +396,14 @@ export function openMeet(uid, { onClose } = {}) {
   const slots = { bronze: $(".bl-slot-bell"), silver: $(".bl-slot-silver"), gold: $(".bl-slot-gold") };
   const fxl = $(".bl-fx"), seal = $(".bl-seal"), page = $(".bl-page"), sheet = $(".bl-sheet"), veil = $(".bl-veil"), keepBtn = $(".bl-again");
   const ripples = $$(".bl-ripple");
-  const audio = makeAudio(), buzz = makeHaptic($(".bl-hap"));
+  // 聲音：觀測鏡點下去那一下 prime() 叫醒的那一組（10 秒內）就接手用，不然自己開一組（第一次碰畫面才醒）
+  const pr = primed && Date.now() - primed.at < 10000 ? primed : null;
+  if (primed && !pr) { try { primed.audio.close(); primed.voice.close(); } catch { /* ignore */ } }
+  primed = null;
+  const audio = pr ? pr.audio : makeAudio(), voice = pr ? pr.voice : makeVoice(), buzz = makeHaptic($(".bl-hap"));
+  // 學會（society.js）：先開始載，遭遇結束時要用；載不到就跳過
+  let soMod = null;
+  const soP = import("./society.js").then((mod) => { soMod = mod; return mod; }).catch(() => null);
   const buzzLater = () => { try { if (typeof navigator.vibrate === "function") { if (canVibrate()) navigator.vibrate(10); } else buzz(); } catch { /* ignore */ } };
 
   // 計時器、畫格、動畫都登記起來，關掉時一次拆光
@@ -502,6 +631,7 @@ export function openMeet(uid, { onClose } = {}) {
     const hx = left + ph[0] * a;
     geo = {
       body: { x: sceneX + bcx, y: sceneY + bcy, w: (bb[2] - bb[0]) * a, h: (bb[3] - bb[1]) * a },
+      sb: { x: bcx, y: bcy, w: (bb[2] - bb[0]) * a, h: (bb[3] - bb[1]) * a, top, foot: by }, // 同一個身體，鏡片裡場景的座標（三、11 的光柱、五線譜圈用）
       head: { x: sceneX + hx - (bb[2] - bb[0]) * a * 0.12, y: sceneY + top + ph[1] * a },
       from: hab.moss ? { x: (mx0 + mx1) / 2 - hx, y: 0 } : { x: 46, y: 6 }, // 從草叢後面出來（沒有草叢就從旁邊走進來）
       hover: { x: HOVER.x - (sceneX + bcx), y: HOVER.y - (sceneY + bcy) },
@@ -602,23 +732,123 @@ export function openMeet(uid, { onClose } = {}) {
     return play(el, [{ transform: tf(from.x, from.y, 0.4), opacity: 0 }, { transform: tf(mx, my, 1, 90), opacity: 1, offset: 0.45 }, { transform: tf(to.x, to.y, 0.7, 180), opacity: 1, offset: 0.92 }, { transform: tf(to.x, to.y, 0.5, 200), opacity: 0 }], { duration: dur, delay, easing: "cubic-bezier(.35,.3,.55,1)" }).then(() => el.remove());
   }
 
+  // ——— 三、11：今日曲目招來的（五線譜飄進來、繞牠一圈）、音叉一線（樸素的一聲）、傳說（光柱、光芒、鐘聲）———
+  const isMusic = () => !!(stir && stir.music && !stir.fork);
+  const isFork = () => !!(stir && stir.fork);
+  const destined = () => !!(stir && stir.legend && meetFx.some((e) => e && e.t === "legend_meet" && e.last && e.gold));
+  // 五線譜：從鏡框左外飄進來、收到牠身上（舞台座標，蓋在鏡框上：像從畫外進來）
+  async function staffIn() {
+    const b = geo.body, W = 340, H = 58, el = mk("i", "bl-mt-staff"); el.innerHTML = rid(staffSvg); fxl.append(el);
+    const tf = (x, y, r, s) => `translate(${f1(x)}px, ${f1(y)}px) rotate(${r}deg) scale(${s})`;
+    set(el, tf(-W - 10, b.y - 110, -9, 1), 0);
+    voice.play("musicbox");
+    await play(el, [{ transform: tf(-W - 10, b.y - 110, -9, 1), opacity: 0 }, { transform: tf(-W * 0.45, b.y - 96, -5, 1), opacity: 1, offset: 0.25 },
+      { transform: tf(b.x - W * 0.78, b.y - 64, 2, 0.95), opacity: 1, offset: 0.65 }, { transform: tf(b.x - W / 2, b.y - H / 2, 8, 0.36), opacity: 0 }], { duration: 1800, easing: "cubic-bezier(.35,.45,.45,1)" });
+    el.remove();
+  }
+  // 五線譜一圈：後半圈在牠身後、前半圈在牠身前（同一圈轉，外面壓扁成橢圓；只動 transform／opacity）
+  async function orbitIn() {
+    const s0 = geo.sb, R = Math.max(58, Math.min(150, Math.max(s0.w, s0.h) * 0.62)), D = R * 2, k = 0.34, half = R * k;
+    const mkHalf = (back) => {
+      const w = mk("div", `bl-mt-orb ${back ? "is-back" : "is-front"}`);
+      w.style.cssText = `left:${f1(s0.x - R)}px;top:${f1(back ? s0.y - half - 6 : s0.y)}px;width:${f1(D)}px;height:${f1(half + 6)}px`;
+      const fl = mk("div", "bl-mt-orb-flat"); fl.style.cssText = `width:${f1(D)}px;height:${f1(D)}px;top:${f1(back ? -(R - half - 6) : -R)}px;transform:scaleY(${k})`;
+      const sp = mk("div", "bl-mt-orb-spin"); sp.innerHTML = rid(orbitSvg);
+      fl.append(sp); w.append(fl);
+      return { w, sp };
+    };
+    const back = mkHalf(true), front = mkHalf(false);
+    scene.insertBefore(back.w, cr); cr.after(front.w);
+    [back, front].forEach(({ w, sp }) => {
+      set(w, "scale(1.25)", 0);
+      play(w, [{ transform: "scale(1.25)", opacity: 0 }, { transform: "scale(1)", opacity: 1, offset: 0.2 }, { transform: "scale(1)", opacity: 1, offset: 0.78 }, { transform: "scale(.92)", opacity: 0 }], { duration: 2900, easing: "ease-out" });
+      play(sp, [{ transform: "rotate(0deg)" }, { transform: "rotate(360deg)" }], { duration: 2900, easing: "cubic-bezier(.4,.1,.5,.9)" });
+    });
+    later(() => notesUp(), 1700);
+    await wait(2950);
+    back.w.remove(); front.w.remove();
+  }
+  function notesUp() {
+    const b = geo.body;
+    [[-34, 0.9], [8, 1.1], [40, 0.8], [-6, 0.7]].forEach(([dx, s], i) => {
+      const el = mk("i", "bl-mt-note"); el.innerHTML = rid(noteSvg); fxl.append(el);
+      const tf = (x, y, r, sc) => `translate(${f1(x - 8)}px, ${f1(y - 11)}px) rotate(${r}deg) scale(${sc})`;
+      const x0 = b.x + dx, y0 = b.y - b.h * 0.3;
+      set(el, tf(x0, y0, 0, 0.5 * s), 0);
+      play(el, [{ transform: tf(x0, y0, -10, 0.5 * s), opacity: 0 }, { transform: tf(x0 + 6, y0 - 34, 8, s), opacity: 1, offset: 0.35 }, { transform: tf(x0 - 4, y0 - 92, -6, 0.8 * s), opacity: 0 }], { duration: 1500, delay: i * 180, easing: "ease-out" }).then(() => el.remove());
+    });
+  }
+  // 音叉一線：一支銀音叉在牠頭上方輕敲一下，三圈聲波散開，一聲 A
+  async function forkIn() {
+    const b = geo.body, x = b.x + Math.min(70, b.w * 0.42), y = b.y - Math.max(40, b.h * 0.55) - 30;
+    const el = mk("i", "bl-mt-fork"), inn = mk("i", "bl-mt-fork-in"); inn.innerHTML = forkSvg; el.append(inn); fxl.append(el);
+    el.style.left = `${f1(x - 12)}px`; el.style.top = `${f1(y - 32)}px`;
+    set(el, "translateY(-10px)", 0);
+    await play(el, [{ transform: "translateY(-10px)", opacity: 0 }, { transform: "translateY(0px)", opacity: 1 }], { duration: 380, easing: "ease-out" });
+    if (dead) return;
+    voice.play("fork"); buzzLater();
+    play(inn, [{ transform: "rotate(0deg)" }, { transform: "rotate(-3deg)" }, { transform: "rotate(2.4deg)" }, { transform: "rotate(-1.6deg)" }, { transform: "rotate(1deg)" }, { transform: "rotate(-.5deg)" }, { transform: "rotate(0deg)" }], { duration: 760, easing: "linear" });
+    for (let i = 0; i < 3; i++) {
+      const w = mk("i", "bl-mt-wave"); w.style.left = `${f1(x - 30)}px`; w.style.top = `${f1(y - 40)}px`; fxl.append(w);
+      set(w, "scale(.2)", 0);
+      play(w, [{ transform: "scale(.2)", opacity: 0.85 }, { transform: "scale(2.3)", opacity: 0 }], { duration: 1200, delay: i * 280, easing: "cubic-bezier(.2,.6,.4,1)" }).then(() => w.remove());
+    }
+    await wait(1500);
+    await play(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 520, easing: "ease-in" });
+    el.remove();
+  }
+  // 傳說：鏡片暗下來（牠的位置留亮）、一道光柱落下、身後一圈描金光芒；低鐘聲與合唱
+  let lg = null;
+  async function legendIn() {
+    root.classList.add("is-legend");
+    const s0 = geo.sb, L = SCOPE.lens;
+    const hush = mk("i", "bl-mt-hush");
+    hush.style.background = `radial-gradient(circle at ${f1(s0.x)}px ${f1(s0.y)}px, rgba(6,8,22,0) ${f1(Math.max(s0.w, s0.h) * 0.45)}px, rgba(6,8,22,.5) ${f1(Math.max(s0.w, s0.h) * 0.9)}px, rgba(6,8,22,.72) ${f1(L)}px)`;
+    const bw = Math.max(60, s0.w * 0.95), beam = mk("i", "bl-mt-beam");
+    beam.style.cssText = `left:${f1(s0.x - bw / 2)}px;top:${f1(-20)}px;width:${f1(bw)}px;height:${f1(s0.foot + 20)}px`;
+    const rd = Math.max(s0.w, s0.h) * 2.2, rays = mk("div", "bl-mt-rays"); rays.innerHTML = rid(raysSvg);
+    rays.style.cssText = `left:${f1(s0.x - rd / 2)}px;top:${f1(s0.y - rd / 2)}px;width:${f1(rd)}px;height:${f1(rd)}px`;
+    scene.insertBefore(hush, root.querySelector(".bl-ring"));
+    scene.insertBefore(rays, cr); scene.insertBefore(beam, cr);
+    lg = { hush, beam, rays };
+    set(hush, null, 0); set(beam, "scaleX(.06)", 0); set(rays, "rotate(-14deg) scale(.7)", 0);
+    voice.play("pummerin"); later(() => voice.play("choir"), 520);
+    play(hush, [{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: "ease-out" });
+    play(beam, [{ transform: "scaleX(.06)", opacity: 0 }, { transform: "scaleX(1)", opacity: 0.95, offset: 0.55 }, { transform: "scaleX(.86)", opacity: 0.7 }], { duration: 1500, easing: "cubic-bezier(.3,.6,.3,1)" });
+    play(rays, [{ transform: "rotate(-14deg) scale(.7)", opacity: 0 }, { transform: "rotate(4deg) scale(1)", opacity: 0.85 }], { duration: 2600, delay: 400, easing: "cubic-bezier(.25,.6,.3,1)" });
+    await wait(850);
+  }
+  function legendOut() {
+    if (!lg) return;
+    const { hush, beam, rays } = lg; lg = null;
+    play(beam, [{ opacity: 0.7, transform: "scaleX(.86)" }, { opacity: 0, transform: "scaleX(.5)" }], { duration: 1600, easing: "ease-in" }).then(() => beam.remove());
+    play(rays, [{ opacity: 0.85, transform: "rotate(4deg) scale(1)" }, { opacity: 0, transform: "rotate(16deg) scale(1.08)" }], { duration: 2400, easing: "ease-in-out" }).then(() => rays.remove());
+    play(hush, [{ opacity: 1 }, { opacity: 0 }], { duration: 1800, easing: "ease-in-out" }).then(() => hush.remove());
+  }
+
   // ——— 一、現身 ———
   async function emerge() {
     setPhase("busy");
+    if (stir.legend) { await legendIn(); if (dead) return; }
     audio.play("rustle"); later(() => audio.play("shaa"), 90); buzzLater();
     if (hab.moss) play(mossw, [{ transform: "rotate(0deg)" }, { transform: "rotate(-6deg) skewX(4deg)" }, { transform: "rotate(4deg)" }, { transform: "rotate(-1.5deg)" }, { transform: "rotate(0deg)" }], { duration: 640, easing: "ease-out" });
     root.classList.add("is-met", "is-up");
     const g = geo.from;
     set(move, `translate(${f1(g.x)}px, ${f1(g.y)}px) scale(.84)`, 0);
     gait.classList.add("is-walking");
-    await play(move, [{ transform: `translate(${f1(g.x)}px, ${f1(g.y)}px) scale(.84)`, opacity: 0 }, { transform: `translate(${f1(g.x * 0.8)}px, ${f1(g.y * 0.7)}px) scale(.88)`, opacity: 1, offset: 0.18 }, { transform: "translate(0px, 0px) scale(1)", opacity: 1 }], { duration: 1350, easing: "cubic-bezier(.32,.6,.32,1)" });
+    if (isMusic()) { staffIn(); later(() => { if (!dead) orbitIn(); }, 1150); } // 曲子招來的：五線譜跟著牠一起進來，還沒收完就接上那一圈
+    await play(move, [{ transform: `translate(${f1(g.x)}px, ${f1(g.y)}px) scale(.84)`, opacity: 0 }, { transform: `translate(${f1(g.x * 0.8)}px, ${f1(g.y * 0.7)}px) scale(.88)`, opacity: 1, offset: 0.18 }, { transform: "translate(0px, 0px) scale(1)", opacity: 1 }], { duration: stir.legend ? 2100 : 1350, easing: "cubic-bezier(.32,.6,.32,1)" });
     gait.classList.remove("is-walking");
     if (dead) return;
     // 異色：現身那刻金粉散開
     if (stir.shiny) { audio.play("shimmer"); goldDust(geo.body); later(() => stars(geo.body, [[-34, -22, 0.8], [36, -10, 0.7]]), 160); }
+    // 傳說：到了，金粉大大地散開
+    if (stir.legend) { audio.play("shimmer"); goldDust(geo.body, 46); later(() => stars(geo.body, [[-54, -34, 1.1], [52, -20, 1], [0, 54, 0.85], [-34, 30, 0.7], [38, 38, 0.7]]), 120); }
+    const fk = isFork() ? forkIn() : null; // 音叉一線：牠到了、輕敲一下
     // 回頭看你
     await lookBack(8);
     if (dead) return;
+    if (fk) { await Promise.race([fk, wait(900)]); if (dead) return; }
     audio.play("call", tension() >= 2); buzzLater();
     ripples.forEach((r, i) => play(r, [{ transform: "translate(-50%,-50%) scale(.3)", opacity: 0.95 }, { transform: "translate(-50%,-50%) scale(1.8)", opacity: 0 }], { duration: 900, delay: i * 220, easing: "ease-out" }));
     if (lidsPart) { set(lidsPart.outer, null, 1); later(() => set(lidsPart.outer, null, 0), 140); }
@@ -627,6 +857,12 @@ export function openMeet(uid, { onClose } = {}) {
     play(ring, [{ transform: "scale(1.35)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], { duration: 640, easing: "cubic-bezier(.2,.8,.2,1)" });
     set(glow, null, glowLevel());
     tray.classList.add("is-on");
+    legendOut();
+    // 傳說第三次、手上有金笛：這一次帶金笛一定收得到——金笛整圈發亮、一串上行的金色和弦（不寫字）
+    if (destined() && owns("gold")) {
+      root.classList.add("is-destined"); ring.classList.add("is-sure");
+      later(() => { const at = active === "gold" ? SLOT_C : GOLD_AT; voice.play("vow"); goldDust({ x: at.x, y: at.y - 4 }, 30); stars({ x: at.x, y: at.y - 6 }, [[-30, -24, 0.7], [32, -14, 0.6], [2, 28, 0.5], [-40, 16, 0.45]]); }, 260);
+    }
     await play(tray, [{ transform: "translateY(0px)" }, { transform: "translateY(-5px)", offset: 0.4 }, { transform: "translateY(0px)" }], { duration: 520, delay: 200, easing: "ease-out" });
     if (dead) return;
     setPhase("ready");
@@ -687,6 +923,7 @@ export function openMeet(uid, { onClose } = {}) {
     const dx = (HOVER.x - SLOT_C.x) / sc, dy = (HOVER.y - SLOT_C.y) / sc; // 放大過的格子，位移除回來
     buzz();
     audio.play(timed ? "ping" : "whoosh", true); if (timed) audio.play("whoosh");
+    if (item === "gold" && root.classList.contains("is-destined")) { voice.play("vow"); goldDust({ x: SLOT_C.x, y: SLOT_C.y - 10 }, 24); } // 三、11：帶金笛必收的那一拋
     if (timed) play(glow, [{ opacity: 1 }, { opacity: 0.4 }], { duration: 420 });
     pulse.style.transform = "";
     await play(fly, [{ transform: "translate(0px,0px) rotate(0deg)" }, { transform: `translate(${f1(dx * 0.45)}px, ${f1(dy * 0.55 - 40 / sc)}px) rotate(-16deg)`, offset: 0.55 }, { transform: `translate(${f1(dx)}px, ${f1(dy)}px) rotate(0deg) scale(${0.8 / sc})` }], { duration: 480, easing: "cubic-bezier(.25,.6,.3,1)" });
@@ -786,9 +1023,36 @@ export function openMeet(uid, { onClose } = {}) {
     // 雷達那一格的金光退掉（剪影留著）
     const gl = cells[ci]?.querySelector(".bl-cell-glow");
     if (gl) play(gl, [{ opacity: 0.6 }, { opacity: 0 }], { duration: 500 });
-    await wait(1300);
+    // 三、11：傳說逃走留下蹤跡——一根金羽（或一片金鱗）飄落，收進圖鑑那一格
+    const tr = stir.legend ? (lastR?.fx || []).find((e) => e && e.t === "trace") : null;
+    if (tr) { await relicFall(); if (dead) return; await wait(700); }
+    else await wait(1300);
     if (dead) return;
     finish("fled");
+  }
+  async function relicFall() {
+    const kind = (sp && sp.trace && sp.trace.kind) || "", feather = /羽|毛|鬃|鬚|根/.test(kind);
+    const el = mk("i", `bl-mt-relic${feather ? " is-feather" : ""}`); el.innerHTML = rid(feather ? featherRelic : scaleRelic); fxl.append(el);
+    const W2 = feather ? 20 : 28, H2 = feather ? 40 : 31;
+    const b = geo.body, x0 = b.x + 6, y0 = b.y - b.h * 0.42, y1 = b.y + b.h * 0.36;
+    const tf = (x, y, s, r) => `translate(${f1(x - W2)}px, ${f1(y - H2)}px) rotate(${r}deg) scale(${s})`;
+    voice.play("plume");
+    set(el, tf(x0, y0, 0.5, -30), 0);
+    await play(el, [{ transform: tf(x0, y0, 0.5, -30), opacity: 0 }, { transform: tf(x0 + 18, y0 + (y1 - y0) * 0.22, 1, 16), opacity: 1, offset: 0.16 },
+      { transform: tf(x0 - 16, y0 + (y1 - y0) * 0.5, 1, -20), opacity: 1, offset: 0.42 }, { transform: tf(x0 + 12, y0 + (y1 - y0) * 0.78, 1, 14), opacity: 1, offset: 0.7 },
+      { transform: tf(x0, y1, 1, feather ? -64 : -8), opacity: 1 }], { duration: 2700, easing: "ease-in-out" });
+    if (dead) return;
+    audio.play("tink"); stars({ x: x0, y: y1 }, [[-20, -14, 0.5], [22, -6, 0.42]]);
+    await wait(650);
+    if (dead) return;
+    const c = cellAt(ci);
+    await play(el, [{ transform: tf(x0, y1, 1, feather ? -64 : -8), opacity: 1 }, { transform: tf(c.x, c.y, 0.5, 0), opacity: 1, offset: 0.85 }, { transform: tf(c.x, c.y, 0.36, 0), opacity: 0 }], { duration: 900, easing: "cubic-bezier(.5,0,.4,1)" });
+    el.remove();
+    if (dead) return;
+    audio.play("ping", true); buzzLater();
+    stars(c, [[-22, -18, 0.5], [24, 12, 0.42]]);
+    const cg = cells[ci]?.querySelector(".bl-mt-cellglow");
+    if (cg) play(cg, [{ opacity: 0 }, { opacity: 1, offset: 0.3 }, { opacity: 0 }], { duration: 1100, easing: "ease-out" });
   }
 
   // ——— 四、收到：叮、蠟印、收進雷達那一格；新種翻開、重複落一滴靈露；附帶的東西飛進托盤；個體卡 ———
@@ -873,7 +1137,9 @@ export function openMeet(uid, { onClose } = {}) {
   async function spoils(fx) {
     const from = cellAt(ci);
     const nec = fx.find((e) => e.t === "nectar_got"), sh = fx.find((e) => e.t === "shard_got");
-    const made = fx.filter((e) => e.t === "silver_made").length, gold = fx.some((e) => e.t === "gold_got");
+    const made = fx.filter((e) => e.t === "silver_made").length;
+    // 委託信的金笛由學會那段（society.js playLetterDone）送；載不到學會才在這裡落
+    const gold = fx.some((e) => e.t === "gold_got" && !(e.src === "letter" && soMod && typeof soMod.playLetterDone === "function"));
     const before = { ...have };
     have = { ...have, ...G.items() };
     if (nec) {
@@ -937,6 +1203,9 @@ export function openMeet(uid, { onClose } = {}) {
     const fz = formK && Array.isArray(sp.forms) ? (sp.forms.find((x) => x.key === formK) || {}).zh : null;
     let formTag = null;
     if (fz) { formTag = mk("span", "bl-mt-tag"); formTag.textContent = fz; tags.append(formTag); }
+    // 三、11：招來牠的曲名（今日曲目＝描金牌；音叉一線回應＝素色牌）。曲名是內容，不是說明
+    const tt = stir.music && stir.tune ? tuneTitle(stir.tune.title) : "";
+    if (tt) { const t = mk("span", `bl-mt-tag bl-mt-tag-tune${stir.fork ? " is-fork" : ""}`); t.innerHTML = `${stir.fork ? forkGlyph : noteGlyph}<span>${esc(tt)}</span>`; tags.append(t); }
     $(".bl-mt-len").textContent = `${Number.isFinite(sp.length_cm) ? `${sp.length_cm} cm` : ""}${ind.size && SIZE_ZH[ind.size] ? `${Number.isFinite(sp.length_cm) ? "・" : ""}${SIZE_ZH[ind.size]}` : ""}`;
     $(".bl-mt-lenp").hidden = !$(".bl-mt-len").textContent;
     root.querySelector(".bl-temper").textContent = ind.temper || stir.temper || "";
@@ -1046,20 +1315,35 @@ export function openMeet(uid, { onClose } = {}) {
   }
 
   // ——— 關：托盤、雷達先退（小塊），再整頁拆掉；底下就是觀測鏡 ———
+  let closing = null; // { out, sent }：結束那一次的結果（學會那段在演時被拆頁，也照實報一次）
   function finish(result, instant) {
-    if (finished) return;
+    if (finished) { if (instant && closing && !closing.sent) closing.done(); return; }
     finished = true;
     hold = null;
     if (result === "left" && m && !outcome) { commitNectar(); try { G.leave(uid); } catch { /* ignore */ } }
     const out = { uid, result, fx: fxAll };
-    const done = () => { teardown(); if (typeof onClose === "function") onClose(out); };
-    if (instant || RM) { done(); return; }
+    const c = (closing = { out, sent: false, done: () => { if (c.sent) return; c.sent = true; if (!dead) teardown(); if (typeof onClose === "function") onClose(out); } });
+    if (instant) { c.done(); return; }
     setPhase("closing");
-    Promise.all([
+    const fade = RM ? Promise.resolve() : Promise.all([
       play(tray, [{ transform: "translateY(0px)", opacity: 1 }, { transform: "translateY(26px)", opacity: 0 }], { duration: 240, easing: "ease-in" }),
       play(radar, [{ opacity: 1 }, { opacity: 0 }], { duration: 220 }),
       play(ring, [{ opacity: Number(ring.style.opacity || 0) }, { opacity: 0 }], { duration: 200 }),
-    ]).then(done, done);
+    ]);
+    fade.then(() => society(result)).then(c.done, c.done);
+  }
+  // 三、11：遭遇結束、收到／逃走播完以後，照 fx 的順序叫學會：撿到琥珀、委託信完成（society.js；載不到就跳過）
+  async function society(result) {
+    if (result !== "caught" && result !== "fled") return;
+    const evs = fxAll.filter((e) => e && (e.t === "amber_found" || e.t === "letter_done"));
+    if (!evs.length) return;
+    const so = soMod || (await Promise.race([soP, new Promise((r) => setTimeout(() => r(null), 3000))]));
+    for (const e of evs) {
+      if (!so || dead || (closing && closing.sent)) return;
+      const fn = e.t === "amber_found" ? so.playAmberFound : so.playLetterDone;
+      if (typeof fn !== "function") continue;
+      try { await Promise.race([Promise.resolve(fn(e)), new Promise((r) => setTimeout(r, 120000))]); } catch { /* 學會那段出錯：照常回觀測鏡 */ }
+    }
   }
   function closeX() {
     if (phase === "page") { closeCard(); return; }
@@ -1070,7 +1354,7 @@ export function openMeet(uid, { onClose } = {}) {
   // ——— 監聽：全綁在這頁自己的元素上 ———
   const offs = [];
   const on = (el, ev, fn, opt) => { el.addEventListener(ev, fn, opt); offs.push(() => el.removeEventListener(ev, fn, opt)); };
-  const first = () => audio.unlock();
+  const first = () => { audio.unlock(); voice.unlock(); };
   on(root, "pointerdown", first, { passive: true });
   on(root, "pointerup", first, { passive: true });
   on(root, "click", (e) => {
@@ -1108,7 +1392,7 @@ export function openMeet(uid, { onClose } = {}) {
     frames.forEach(cancelAnimationFrame); frames.clear();
     anims.forEach((x) => { try { x.cancel(); } catch { /* ignore */ } }); anims.clear();
     offs.forEach((off) => off()); offs.length = 0;
-    audio.close();
+    audio.close(); voice.close();
     root.remove();
     if (addedOn) document.documentElement.classList.remove("bl-on");
   }
