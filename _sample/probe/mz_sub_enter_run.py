@@ -33,6 +33,11 @@ ap.add_argument('--vt0', action='store_true')
 ap.add_argument('--shots', action='store_true')
 ap.add_argument('--txt', action='store_true', help='輸出寫成 .txt（給 verify_room 第 8 項掃；量測那位用）')
 ap.add_argument('--to', type=int, default=600)
+ap.add_argument('--path', default='', help='二、2 整合：a,b,c,d（新三頁接上以後的整條路，探針檔頭）')
+ap.add_argument('--front', action='store_true', help='二、2 整合：新到那一次房間與唱片箱頁是不是同一張')
+ap.add_argument('--calm', action='store_true', help='減少動態（pl_probe.js calm=1：只改 matchMedia）')
+ap.add_argument('--go', default='mz_sub_enter', help='別支探針（例 mz_sub_cold：冷開，要配 --h）')
+ap.add_argument('--h', default='/records', help='開哪個網址（冷開用；預設 /records）')
 a = ap.parse_args()
 tree, out = Path(a.tree).resolve(), Path(a.out)
 out.mkdir(parents=True, exist_ok=True)
@@ -50,7 +55,13 @@ def env_now():
 
 for slot in a.slots.split(','):
     t = RR.WK_T[slot]
-    params = dict(go='mz_sub_enter', room='musikzimmer', slot=slot, t=t, n=a.n)
+    params = dict(go=a.go, room='musikzimmer', slot=slot, t=t, n=a.n)
+    if a.path:
+        params['path'] = a.path
+    if a.front:
+        params['front'] = 1
+    if a.calm:
+        params['calm'] = 1
     shots = out / '截圖' / ('%s_%s' % (tag, slot))
     if a.shots:
         shots.mkdir(parents=True, exist_ok=True)
@@ -63,7 +74,7 @@ for slot in a.slots.split(','):
         params['unveil'] = 1
     if a.pu:
         params['pu'] = a.pu
-    h = '/records'
+    h = '/' + a.h.lstrip('#/')
     params['h'] = h.lstrip('/')
     pre = env_now()
     with RR.Server(tree) as srv:
@@ -82,7 +93,7 @@ for slot in a.slots.split(','):
             except Exception as e:  # noqa: BLE001
                 rows.append('%s ?（%s）' % (p.name, e))
         lum = '# 截圖平均亮度（上方 402×700 CSS px，0～255）：\n' + '\n'.join('#   ' + r for r in rows) + '\n'
-    head = '# mz_sub_enter（二、2 音樂廳進出）｜slot %s t=%s｜tree %s %s｜%s\n# %s\n# 量之前：%s\n' % (
+    head = '# ' + a.go + '（二、2 音樂廳進出）｜slot %s t=%s｜tree %s %s｜%s\n# %s\n# 量之前：%s\n' % (
         slot, t, tree.name, rev, datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), url, pre)
     dest.write_text(head + txt.rstrip('\n') + '\n' + env_line + '\n# 量之後：' + post + '\n' + lum, encoding='utf-8')
     print('%s：%s' % (slot, dest))
