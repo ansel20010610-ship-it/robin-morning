@@ -1,0 +1,74 @@
+{
+ "viewBox": [
+  1200,
+  900
+ ],
+ "pivots": {},
+ "eye": [
+  286.7,
+  605.1
+ ],
+ "eyes": [
+  {
+   "c": [
+    286.7,
+    605.1
+   ],
+   "r": 14.7
+  }
+ ],
+ "bbox": [
+  200,
+  246,
+  1000,
+  714
+ ],
+ "follow": {
+  "eyes": "body",
+  "lids": "body",
+  "leaf": "body"
+ },
+ "order": [
+  "shadow",
+  "body",
+  "leaf",
+  "eyes",
+  "lids"
+ ],
+ "stack": [
+  "shadow",
+  "body",
+  "leaf",
+  "eyes"
+ ],
+ "shiny": {
+  "moon": "#moon",
+  "gold": "#gold",
+  "blue": "#blue"
+ },
+ "forms": {
+  "autumn": "#form-autumn",
+  "winter": "#form-winter"
+ },
+ "paper": "#efe2c4",
+ "ink": "#291f17",
+ "derived": {
+  "silhouette": "同一原稿",
+  "sketch": "同一原稿",
+  "engraving": "同一原稿",
+  "plate": "不另出檔：stack 那幾層（shadow＋body＋leaf＋eyes）照順序疊起來",
+  "shiny": "不另出檔：同一組分層，網址後面帶 #moon／#gold／#blue（見 shiny）",
+  "form": "不另出檔：同一組分層，網址後面帶 #form-autumn／#form-winter（見 forms）；異色與形態同時出現只帶異色的 #（編輯部自訂）",
+  "layers": "同一原稿；每層自帶6套顏色（不帶 #＝原色，帶 #moon／#gold／#blue＝異色，帶 #form-autumn／#form-winter＝形態）"
+ },
+ "bytes": {
+  "shadow.svg": 41317,
+  "body.svg": 697984,
+  "leaf.svg": 7295,
+  "eyes.svg": 12641,
+  "lids.svg": 4978,
+  "silhouette.svg": 27356,
+  "sketch.svg": 144492,
+  "engraving.svg": 368628
+ }
+}
