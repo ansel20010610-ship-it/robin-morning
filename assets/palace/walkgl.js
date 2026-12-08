@@ -389,6 +389,8 @@ export function glKeep(keys) {
   return n;
 }
 export const glStats = () => (G && !G.dead ? { views: G.views.size, keys: [...G.views.keys()], targets: Boolean(G.fbo), epoch: EPOCH, lost: !usable(G) } : { views: 0, dead: Boolean(G?.dead), epoch: EPOCH });
+// 只把畫布從舊的 DOM 拿出來，GPU 上的圖與畫的目標留著（enfilade.js parkGL：站上點進去的子畫面裡，拉回要用的那幾張留著）
+export function glPark() { if (G && !G.dead) G.canvas.remove(); }
 // everything on the GPU let go (leaving 收藏): the pictures, and the views' targets and their depth buffer (never loseContext: the
 // context stays, so coming back needs no new one); made again at the next walk (glReady, glView)
 export function glFree() {

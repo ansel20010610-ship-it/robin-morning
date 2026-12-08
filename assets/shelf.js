@@ -496,6 +496,7 @@ function fillReading(slot, t) {
 // row (app.js): the shelf in its order, oldest first, the one being read last: [{ kind: "book", e, no } | { kind: "reading", e }]
 let shelfLive = null; // the page on screen: its root, row, where it is, and the slug a swipe has just put in the address
 export function shelfBookView(main, { row, slug, text }) {
+  const tmA = performance.now(); globalThis.__efT?.push([tmA, "book>"]);
   const at = Math.max(0, row.findIndex((x) => x.e.slug === slug));
   let L = shelfLive;
   if (L && L.swap === slug && L.root.isConnected && main.contains(L.root)) { // a swipe put this book in the address: the page stays as it is
@@ -571,7 +572,9 @@ export function shelfBookView(main, { row, slug, text }) {
     bk.classList.remove(`${B}-open`, `${B}-set`, `${B}-first`, `${B}-go`); bk.classList.add(`${B}-fresh`);
   };
   let off = false;
-  for (const k of [L.at - 1, L.at, L.at + 1]) make(k);
+  // 掛上時只做桌上這一本：左右兩本（畫面外）等「到了」以後 mountSub 的 prep 再做，手指先拖的話 drag 當場做（12-08 二、1：三本一起在幕下第一次畫，
+  // 第一次推近書頁停 80～100 ms）
+  make(L.at);
   rest();
   if (L.fresh) { L.fresh = false; const x = L.row[L.at], bk = L.slots.get(L.at)?.querySelector(`.${B}-bk`); if (x?.kind === "book" && x.e.shown && bk && !calm()) bk.classList.remove(`${B}-open`, `${B}-set`); } // from the room: the cover still shut, it swings open once the page has arrived
   let drag = null; // the book being drawn in by the finger
@@ -608,6 +611,9 @@ export function shelfBookView(main, { row, slug, text }) {
     onArrive: open,
     onLeave() { off = true; clearCer(); ro?.disconnect(); if (!L.swap) reset(L.at); },
   });
+  globalThis.__efT?.push([performance.now(), `book:${(performance.now() - tmA).toFixed(0)}`]);
+  requestAnimationFrame(() => { const b = performance.now(); globalThis.__efT?.push([b, "bookraf1"]); requestAnimationFrame(() => globalThis.__efT?.push([performance.now(), "bookraf2"])); });
+  document.fonts?.addEventListener?.("loadingdone", (e) => globalThis.__efT?.push([performance.now(), `fonts ${e.fontfaces?.length}`]), { once: true });
   return stop;
 }
 

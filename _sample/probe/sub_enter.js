@@ -53,6 +53,7 @@
   const ok = (sec, cond, what) => { const l = `斷言 ${cond ? "OK" : "紅"} ${sec} ${what}${cond ? "" : `｜${scene()}`}`; if (!cond) fails++; out.push(l); log(l); return cond; };
 
   // ——— 事件（停頓定位與儀式時序）———
+  window.__efT = q.get("tm") === "1" ? [] : null; window.__resT = q.get("tm") === "1"; try { performance.setResourceTimingBufferSize(5000); } catch { /* none */ }
   const FR = []; { const tk = (t) => { FR.push(t); requestAnimationFrame(tk); }; requestAnimationFrame(tk); }
   const EV = [], ev = (n) => EV.push([performance.now(), n]);
   addEventListener("hashchange", () => ev(`hash ${location.hash.slice(0, 28)}`), true);
@@ -71,7 +72,8 @@
   let veilGoneT = 0;
   new MutationObserver((ms) => { for (const m of ms) for (const n of m.removedNodes) if (n.classList?.contains("pl-sv-veil")) veilGoneT = performance.now(); }).observe(document.body, { childList: true });
   const gaps = (t0, t1, info) => {
-    const xs = [...EV.filter(([t]) => t >= t0 - 5 && t <= t1)];
+    const xs = [...EV.filter(([t]) => t >= t0 - 5 && t <= t1), ...(window.__efT || []).filter(([t]) => t >= t0 - 5 && t <= t1)];
+    if (window.__resT) for (const r of performance.getEntriesByType("resource")) { if (r.startTime >= t0 - 5 && r.startTime <= t1) { const n = r.name.replace(/^https?:\/\/[^/]+\//, "").slice(-38); xs.push([r.startTime, `res>${n}`]); xs.push([r.responseEnd, `res<${n}`]); } }
     if (info?.t0) xs.push([info.t0, "first"]); if (info?.t1) xs.push([info.t1, "landed"]);
     xs.sort((a, b) => a[0] - b[0]);
     const fs = FR.filter((t) => t >= t0 && t <= t1), g = [];
@@ -341,6 +343,9 @@
 
     // ═══ m：量測（給量測那位）═══
     if (sec === "m") {
+      if (q.get("warm") === "img") { await Promise.all(["assets/shelf/leather.jpg", "assets/shelf/gen_grain.png", "assets/shelf/gen_wood.png"].map((u) => { const i = new Image(); i.src = u; return i.decode().catch(() => {}); })); log("warm img"); } // TEMP
+      if (q.get("warm") === "font") { log(`fonts ${document.fonts.status} ${document.fonts.size}`); const t = BOOKS.map((b) => b.title + b.author).join("") + "第回讀畢於年月日早晨知更鳥晨間記事藏書接著讀"; await Promise.all(['700 20px "Noto Serif TC"', '400 20px "Noto Serif TC"', '600 20px "Noto Serif TC"', '500 20px "Cormorant Garamond"', 'italic 500 20px "Cormorant Garamond"'].map((f) => document.fonts.load(f, t + "Ex Libris MMXXV").catch(() => {}))); log(`warm font ${document.fonts.status}`); }
+      if (q.get("warm") === "dom") { const sh = await import("../../assets/shelf.js"); const box = document.createElement("div"); box.style.cssText = "position:fixed;left:0;top:0;width:402px;height:702px;z-index:-1"; document.body.append(box); const row = sh.shelf().map((e, k) => ({ kind: "book", e, no: k + 1 })); const stop = sh.shelfBookView(box, { row, slug: BOOKS[2].slug, text: null }); for (let k = 0; k < 4; k++) await new Promise((r) => requestAnimationFrame(r)); stop(); box.remove(); log("warm dom"); }
       for (let i = 1; i <= N; i++) {
         seedShelf();
         const mk = document.querySelector('.pl-bibliothek-tap a[data-do="marks"]');

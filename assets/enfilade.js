@@ -16,7 +16,7 @@ import { advent } from "./feasts.js";
 import { calm } from "./motion.js";
 import * as P from "./palace/suite.js";
 import { ROOMS } from "./palace/rooms.js"; // each room's own DOM on its pictures (assets/rooms/<key>.js), listed by the integration
-import { glReady, glView, glHas, glKeep, glStats, glDraw, glWarm, glAlive, glFree, glEpoch, glStale, glWatch, depthOf, depthKeep, qAt } from "./palace/walkgl.js"; // moves by depth (WebGL2): the camera itself walks and turns
+import { glReady, glView, glHas, glKeep, glStats, glDraw, glWarm, glAlive, glFree, glPark, glEpoch, glStale, glWatch, depthOf, depthKeep, qAt } from "./palace/walkgl.js"; // moves by depth (WebGL2): the camera itself walks and turns
 
 const W = P.RES[0], H = P.RES[1], DIR = "assets/palace/";
 const f = (n) => (Math.round(n * 100) / 100).toString();
@@ -194,6 +194,7 @@ function nameAt(at) { // arrived (or no walk: 減少動態): the name as it shou
 }
 
 let live = null; // { root, box, at, data, mix, moving, rigs }
+const TM = (n, t0) => { const w = globalThis.__efT; if (w) w.push([performance.now(), t0 != null ? `${n}:${(performance.now() - t0).toFixed(0)}` : n]); }; // TEMP
 export const mounted = () => Boolean(live?.root?.isConnected);
 
 // ——— pictures, decoded before they are wanted ———
@@ -487,7 +488,7 @@ async function glViewOf(s, mix) {
   if (glHas(key)) return glView(key, {});
   const [imgs, q] = await Promise.all([Promise.all([image(DIR + s.slots[pick(s.slots, mix.a)]), image(DIR + s.slots[pick(s.slots, mix.b)])]), depthOf(DIR + s.depth.file)]);
   // (not once 收藏 is left: what was queued then would stay on the GPU after it was let go)
-  const up = UPQ.then(() => new Promise((r) => requestAnimationFrame(() => r()))).then(() => (mounted() ? glView(key, { pic: canvasOf(imgs, mix), q, dw: s.depth.w, dh: s.depth.h, step: s.depth.step, k: s.k, pose: s.pose, opaque: s.opaque }) : null));
+  const up = UPQ.then(() => new Promise((r) => requestAnimationFrame(() => r()))).then(() => { if (!mounted()) return null; const a = performance.now(); const pic = canvasOf(imgs, mix); TM(`cv ${s.key}`, a); const b = performance.now(); const v = glView(key, { pic, q, dw: s.depth.w, dh: s.depth.h, step: s.depth.step, k: s.k, pose: s.pose, opaque: s.opaque }); TM(`up ${s.key}`, b); return v; });
   UPQ = up.catch(() => {});
   return up;
 }
@@ -521,8 +522,9 @@ function glRig(kind, A, B, mix) {
     for (const k of [...GLR.keys()]) if (k.startsWith(base)) { GLR.delete(k); RIGS.delete(k); stale = true; }
     PENDING++;
     let failed = false; // (a picture or a depth that would not load: not kept as "cannot", made again the next time it is wanted)
+    const g0 = performance.now(); TM(`rig> ${kind}`);
     p = (kind === "step" ? stepRig(A, B, mix) : kind === "wall" ? wallRig(A, B, mix) : kind === "push" ? pushRig(A, mix) : kind === "pushk" ? pushKeysRig(A, mix) : turnRig(A, B, mix)).catch((e) => { console.warn("move by depth off:", e?.message); failed = true; return null; }).then((r) => {
-      PENDING--; MAKING.delete(p);
+      PENDING--; MAKING.delete(p); TM(`rig< ${kind} ${A === B ? A : A + ">" + B}`, g0);
       if (r) r.ep = ep;
       if (r && GLR.get(key) === p) RIGS.set(key, r);
       if (!r && failed && GLR.get(key) === p) GLR.delete(key);
@@ -612,9 +614,9 @@ function pushLine(r, item) {
 }
 // 點下去／拉回時：那一樣東西有路上的關鍵格、PUSHK_WAIT 內備得好就用那一條；不然只有站圖那副（等 wait）；GPU 不能用就 null
 async function pushRigFor(at, item, mix, wait) {
-  if (glStale() || !glNow()) return null;
-  if (hasPushKeys(at)) { const l = pushLine(await Promise.race([glRig("pushk", at, at, mix), nap(PUSHK_WAIT)]), item); if (l) return l; }
-  return Promise.race([glRig("push", at, at, mix), nap(wait)]);
+  const a0 = performance.now(); TM("prf>"); if (glStale() || !glNow()) return null; TM("glNow", a0);
+  if (hasPushKeys(at)) { const l = pushLine(await Promise.race([glRig("pushk", at, at, mix), nap(PUSHK_WAIT)]), item); TM(l ? "pushk hit" : "pushk miss"); if (l) return l; }
+  const r = await Promise.race([glRig("push", at, at, mix), nap(wait)]); TM(r ? "push hit" : "push miss"); return r;
 }
 // how much each picture is believed at a pose: the two on either side of it along the move (each wholly itself at its own
 // pose), and on a step the next threshold's wide look a little, to fill what neither sees (walkgl.js: a picture only counts
@@ -1557,12 +1559,12 @@ function subArrive(root) {
     const g = r && r.ep === glEpoch() ? glNow() : null;
     if (g && glAlive(g)) { // 照深度倒著走
       const tone = toneNow();
-      if (warm(r, "push")) { await raf(); if (!here()) return; }
-      const L = layerOf(at, mix), q = S.depth ? await depthOf(DIR + S.depth.file).catch(() => null) : null;
-      await Promise.all([...L.o.querySelectorAll("img")].map((i) => (i.decode ? i.decode().catch(() => {}) : 0)));
+      let a1 = performance.now(); if (warm(r, "push")) { TM("warm", a1); await raf(); if (!here()) return; }
+      a1 = performance.now(); const L = layerOf(at, mix), q = S.depth ? await depthOf(DIR + S.depth.file).catch(() => null) : null; TM("layer", a1);
+      a1 = performance.now(); await Promise.all([...L.o.querySelectorAll("img")].map((i) => (i.decode ? i.decode().catch(() => {}) : 0))); TM("dec", a1);
       if (!here()) return;
-      wrap = document.createElement("div"); wrap.className = "pl-walk pl-glw pl-push";
-      wrap.append(g.canvas, L.o); live.box.append(wrap); fasten(L, q);
+      a1 = performance.now(); wrap = document.createElement("div"); wrap.className = "pl-walk pl-glw pl-push";
+      wrap.append(g.canvas, L.o); live.box.append(wrap); fasten(L, q); TM("fasten", a1);
       const seg = { kind: "push", P0: r.P1 || plan.P1, P1: plan.P0 };
       const draw = (u) => { const pose = segPose(seg, u); if (!glDraw(g, pose, weightsAt(r, pose), { F: F_PX, c: VP, dbg: PROBE.dbg, tone })) return false; carryLayer(L, pose, true); live.pose = pose; return true; };
       if (draw(0)) {
@@ -1634,16 +1636,38 @@ function bye(L) {
   L.off?.(); L.carry = null;
   if (HOLD?.wrap && !HOLD.wrap.isConnected) HOLD = null;
 }
-const freeGL = () => { glFree(); GLR.clear(); RIGS.clear(); };
+const freeGL = () => { glFree(); GLR.clear(); RIGS.clear(); PARKED = false; };
+// 站上點進去的子畫面（劃線本）裡（二、1）：宮殿不在了，GPU 上只留拉回要用的——那一站推近的兩副（站圖、路上的關鍵格）與畫的目標——其他放掉。
+// 拉回時就不必在 leave 層上來那一刻重新上傳六張圖（12-08 量到一次 818 ms 的停頓都在這一段）。離開這個子畫面去別處（點一句進文章、換分頁）
+// 才全部放掉；回到宮殿由 ready() 照舊收。正在做的那兩副還沒好就照舊全放（下次重做）。手機上多佔的是那六張圖與三個畫的目標，只在子畫面裡。
+let PARKED = false;
+function inSub(h = location.hash) { // 現在的網址是不是最後一次 enterSub（站上點的）進去的那一頁，或同一層的另一頁
+  const s = SUB;
+  if (!s || s.kind !== "item") return false;
+  const x = bare(h), hh = bare(s.href), up = hh.slice(0, hh.lastIndexOf("/"));
+  return x === hh || (up.length > 2 && x.startsWith(`${up}/`) && !x.slice(up.length + 1).includes("/"));
+}
+function parkGL() {
+  const at = SUB?.at, mine = (k) => k.startsWith(`push:${at}>`) || k.startsWith(`pushk:${at}>`);
+  if (!at || [...GLR].some(([k, p]) => mine(k) && MAKING.has(p)) || ![...GLR.keys()].some(mine)) { freeGL(); return; }
+  for (const k of [...GLR.keys()]) if (!mine(k)) { GLR.delete(k); RIGS.delete(k); }
+  glKeep(viewKeys()); glPark(); PARKED = true;
+}
 // 收藏 left: the GPU let go, and the palace itself (live: its tree, the 2D moves' canvases in live.rigs, not kept while away). These two
 // are made here, not in wireEnfilade: a function made there keeps that palace's whole scope (root…), and these stay for good — the
 // first palace drawn was kept so, as long as the page lived (12-01: Chromium heap snapshot)
-const leftPalace = () => setTimeout(() => { if (!mounted() && live && !live.gone) { bye(live); freeGL(); live = null; } }, 900);
+const leftPalace = () => setTimeout(() => {
+  if (!mounted() && !live && PARKED && !inSub()) { freeGL(); return; } // 從子畫面去了別處：留著的也放掉
+  if (!mounted() && live && !live.gone && inSub()) { bye(live); parkGL(); live = null; return; }
+  if (!mounted() && live && !live.gone) { const a = performance.now(); bye(live); freeGL(); live = null; TM("leftPalace", a); } }, 900);
 const glBack = () => { if (mounted() && !document.hidden && glStale()) ready(live.at); }; // the browser handing a lost context back: the moves from here made anew
 export function wireEnfilade(root, d) {
   if (!root) return;
-  if (live && live.root !== root) { bye(live); freeGL(); } // the palace drawn before this one (left, or drawn again)
+  const w0 = performance.now(); TM("wire>");
+  if (live && live.root !== root) { bye(live); if (SUB?.at === d.at && inSub(LASTHASH.from)) parkGL(); else freeGL(); TM("wireFree"); } // the palace drawn before this one (left, or drawn again)
   const box = root.querySelector(".pl-box");
+  if (PARKED && !(SUB?.at === d.at && inSub(LASTHASH.from))) freeGL(); // 留著的拉回用不到（回到別的站）
+  PARKED = false;
   live = { root, box, at: d.at, data: d, mix: null, moving: null, rigs: new Map(), unwire: null };
   EMPTY = emptyRooms(d);
   const fit = () => root.style.setProperty("--k", (root.clientWidth / W).toFixed(5));
@@ -1677,8 +1701,8 @@ export function wireEnfilade(root, d) {
   root.addEventListener("touchstart", (e) => { if (e.touches.length > 1) { y0 = null; return; } gStart(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
   root.addEventListener("touchcancel", () => { y0 = null; }, { passive: true });
   root.addEventListener("touchend", (e) => gEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY), { passive: true });
-  settle();
-  subArrive(root); // 子畫面退回這一站（二、1）：從 enterSub 進去的拉回；不是的，有 leave 層就快淡掉
+  let w1 = performance.now(); settle(); TM("settle", w1); w1 = performance.now();
+  subArrive(root); TM("subArrive", w1); TM("wire", w0); // 子畫面退回這一站（二、1）：從 enterSub 進去的拉回；不是的，有 leave 層就快淡掉
   if (d.enter && !calm() && !swiped()) { // arriving from another tab: the camera settles a step forward as the light comes up (not after the browser's own swipe back: it slid the page in already)
     const st = box.querySelector(".pl-st"), vp = P.ST[d.at].vp;
     st.style.transformOrigin = `${vp[0]}px ${vp[1]}px`;
