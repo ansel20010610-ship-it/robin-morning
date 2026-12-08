@@ -1,0 +1,137 @@
+// 二、2 音樂廳：引擎共同鏡頭（enterSub）點唱片箱、點留聲機的推近與拉回（底稿：sub21eng 的 sub_enter.js，sim=0 那條：舊頁原樣，
+// 沒有 .pl-sv-root，幕由引擎逾時拿掉；施工 B 的新三頁到了以後主線整合時再量一次）。用真的 PointerEvent＋click 點。
+// ?go=mz_sub_enter&slot=<標籤>&t=<台北分鐘>[&n=2][&dir=<截圖夾>][&pu=0,0.2,0.5,0.8,1][&records=0][&vt=0]
+// dir：先跑停格輪（不記格數：截圖會停 rAF）——站圖、唱片箱與留聲機各自推近停在 pu 那幾格（holdPush），斷言 how＝gl、人在唱片角。
+// n：量幾輪（0＝只停格）。每輪：點唱片箱→#/records/crate（等幕拿掉）→瀏覽器返回→唱片角（引擎拉回）；點留聲機→#/records/<那張>→返回。
+// records=0：把讀過的古典音樂拿掉（空的唱片角：白布、只有唱片箱可點）。
+// 每段一行（verify_room.py 第 8 項的格式）：
+//   HH:MM:SS–HH:MM:SS <標籤>  [標記] start +Nms move nX fpsY maxGapZ slowW | all …  #/a→#/b  （沒做到：…）  到達 N ms
+// 斷言一行「斷言 OK｜紅 …」。停頓（>40 ms）與前面的事件另一行（LOG）。
+(async () => {
+  const { post, sleep, grab } = window.__probe, q = new URLSearchParams(location.search);
+  const slotLabel = q.get("slot") || "?", N = Math.max(0, Number(q.get("n") ?? 2)), dir = q.get("dir") || "";
+  if (q.get("vt") === "0") document.startViewTransition = undefined;
+  const want0 = q.get("records") === "0";
+  { const read = JSON.parse(localStorage.getItem("rm.read") || "[]"), hasMusic = read.some((k) => k.endsWith("/music"));
+    if (want0 && hasMusic) { localStorage.setItem("rm.read", JSON.stringify(read.filter((k) => !k.endsWith("/music")))); location.reload(); return; } }
+  const ef = await import("../../assets/enfilade.js"), SUITE = await import("../../assets/palace/suite.js");
+  const CRATE = "musikzimmer.crate", HOME = "#/records";
+  const pl = () => document.querySelector(".pl"), at = () => pl()?.dataset.at;
+  const clock = () => new Date(Date.now() + 288e5).toISOString().slice(11, 19);
+  const out = [], log = (s) => post("LOG " + s);
+  const until = async (f, max = 15000) => { const t = performance.now(); while (performance.now() - t < max) { if (f()) return true; await sleep(16); } return false; };
+  const veil = () => document.querySelector("body > .pl-sv-veil"), leave = () => document.querySelector("body > .pl-sv-leave");
+  const moving = () => Boolean(document.querySelector(".pl.moving"));
+  const still = (id) => at() === id && !moving() && !veil() && !leave();
+  const scene = () => `at ${at()} 網址 ${location.hash} .pl「${pl()?.className || "無"}」幕 ${veil() ? "有" : "無"} leave ${leave() ? "有" : "無"}`;
+  let fails = 0;
+  const ok = (cond, what) => { const l = `斷言 ${cond ? "OK" : "紅"} ${what}${cond ? "" : `｜${scene()}`}`; if (!cond) fails++; out.push(l); log(l); return cond; };
+
+  // ——— 每格時間與事件（停頓定位）———
+  const FR = []; { const tk = (t) => { FR.push(t); requestAnimationFrame(tk); }; requestAnimationFrame(tk); }
+  const EV = [], ev = (n) => EV.push([performance.now(), n]);
+  addEventListener("hashchange", () => ev(`hash ${location.hash.slice(0, 28)}`), true);
+  new MutationObserver((ms) => { for (const m of ms) { for (const n of m.addedNodes) if (n.classList) ev(`+${n.className.split(" ")[0]}`); for (const n of m.removedNodes) if (n.classList) ev(`-${n.className.split(" ")[0]}`); } }).observe(document.body, { childList: true });
+  new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) if (n.classList) ev(`main:${n.className.split(" ")[0] || n.tagName}`); }).observe(document.getElementById("main"), { childList: true });
+  if (document.startViewTransition) { const vt0 = document.startViewTransition.bind(document); document.startViewTransition = (f) => { ev("VT"); return vt0(f); }; }
+  const gaps = (t0, t1, info) => {
+    const xs = [...EV.filter(([t]) => t >= t0 - 5 && t <= t1)];
+    if (info?.t0) xs.push([info.t0, "first"]); if (info?.t1) xs.push([info.t1, "landed"]);
+    xs.sort((a, b) => a[0] - b[0]);
+    const fs = FR.filter((t) => t >= t0 && t <= t1), g = [];
+    for (let k = 1; k < fs.length; k++) if (fs[k] - fs[k - 1] > 40) { const before = xs.filter(([t]) => t <= fs[k]).slice(-3).map(([t, n]) => `${n}@${(t - t0).toFixed(0)}`).join(","); g.push(`${(fs[k - 1] - t0).toFixed(0)}→${(fs[k] - t0).toFixed(0)}(${(fs[k] - fs[k - 1]).toFixed(0)}) 前：${before}`); }
+    return `停頓 ${g.join("｜") || "無"}｜事件 ${xs.map(([t, n]) => `${n}@${(t - t0).toFixed(0)}`).join(" ")}`;
+  };
+
+  // ——— 手指 ———
+  const pe = (el, type, x, y) => el.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, composed: true, clientX: x, clientY: y, pointerId: 7, isPrimary: true, button: 0, buttons: type === "pointerup" ? 0 : 1, pointerType: "touch" }));
+  const tap = async (el) => {
+    const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    pe(el, "pointerdown", x, y); await sleep(70); pe(el, "pointerup", x, y);
+    el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: x, clientY: y, detail: 1 }));
+  };
+
+  // ——— 量一段 ———
+  const run = async (label, fn, pair, done, { tail = 900, max = 9000, dirn = "in" } = {}) => {
+    const c0 = clock(), t0 = performance.now(), info0 = ef.subInfo()[dirn];
+    await fn();
+    const okd = await until(done, max);
+    const t1 = performance.now();
+    await sleep(tail);
+    const t2 = performance.now();
+    await sleep(250);
+    const inf = ef.subInfo()[dirn], fresh = inf && inf !== info0, how = fresh ? inf.how : "none", st = fresh && inf.t0 ? `+${(inf.t0 - t0).toFixed(0)}ms` : "+0ms";
+    out.push(`${c0}–${clock()} ${label.padEnd(26)} [${how}] start ${st} move ${window.__stat(t0, t1)} | all ${window.__stat(t0, t2 + 200)}  ${pair}  （舊頁）${okd ? "" : `  （沒做到：${scene()}）`}  到達 ${(t1 - t0).toFixed(0)} ms`);
+    log(`${label} ${gaps(t0, t2 + 200, inf)}${fresh && inf.keys != null ? `｜路上的關鍵格 ${inf.keys} 張` : ""}`);
+    await sleep(400);
+    return okd;
+  };
+  const taps = () => [...document.querySelectorAll(".pl-musikzimmer-tap a")];
+  const crateA = () => document.querySelector('.pl-musikzimmer-tap a[href="#/records/crate"]');
+  const phonoA = () => document.querySelector('.pl-musikzimmer-tap a[href^="#/records/2"]');
+  const toCorner = async () => {
+    if (location.hash !== HOME) location.hash = HOME;
+    const r = await until(() => still(CRATE) && crateA(), 30000);
+    await sleep(1500);
+    return r;
+  };
+
+  // ——— 先到唱片角 ———
+  await sleep(1500);
+  if (!(await toCorner())) { post(`END mz_sub_enter：沒走到 ${CRATE}（${scene()}）`); return; }
+  await sleep(1500);
+  const label = document.querySelector(".pl-st .pl-musikzimmer-label");
+  log(`mz_sub_enter slot ${slotLabel} t ${q.get("t")} n ${N} records ${want0 ? 0 : "all"} vt ${Boolean(document.startViewTransition)}｜gl ${JSON.stringify(ef.glInfo().gpu)}｜taps ${taps().map((a) => `${a.getAttribute("href")}「${a.getAttribute("aria-label")}」`).join("、")}｜標籤 ${label ? label.textContent.replace(/\s+/g, " ").trim() : "無"}｜站圖 ${(document.querySelector(".pl-st .pl-im")?.src || "").split("/").slice(-2).join("/")}`);
+  ok(Boolean(crateA()), "唱片角有唱片箱的熱區");
+  if (!want0) {
+    ok(Boolean(phonoA()), "有唱片：留聲機有熱區");
+    ok(Boolean(label), "有唱片：唱盤上有金字標籤");
+    const name = phonoA()?.getAttribute("aria-label")?.match(/《(.+)》/)?.[1] || "", gilt = label?.querySelector(".pl-musikzimmer-w")?.textContent || "";
+    ok(Boolean(gilt) && name.includes(gilt), `留聲機要放的《${name}》含標籤上的曲名「${gilt}」`);
+  } else ok(!phonoA() && !label, "沒有唱片：留聲機沒有熱區、沒有標籤");
+  const items = (SUITE.ST[CRATE].items || []).filter((x) => x.id === "musikzimmer.crate" || (!want0 && x.id === "musikzimmer.phono"));
+
+  // ——— 停格輪：推近停在 pu 那幾格 ———
+  if (dir) {
+    await grab(`${dir}/${slotLabel}_station.png`);
+    const PU = (q.get("pu") || "0,0.2,0.5,0.8,1").split(",").map(Number).filter((x) => x >= 0 && x <= 1);
+    for (const it of items) {
+      const nm = it.id.split(".")[1];
+      for (const u of PU) {
+        const r = await ef.holdPush(u, it.id, CRATE); await sleep(400);
+        await grab(`${dir}/${slotLabel}_${nm}_push_u${String(Math.round(u * 100)).padStart(3, "0")}.png`);
+        ok(r.how === "gl" && at() === CRATE, `停格 ${nm} ${u}：how ${r.how}（要 gl）、在 ${at()}`);
+        log(`holdPush ${nm} ${u} ${r.how} quad ${JSON.stringify(it.quad)} d ${it.d} pose ${r.pose?.map((v) => v.toFixed(3)).join(",")} plan s ${r.plan?.s.toFixed(2)} to ${r.plan?.to.map((v) => v.toFixed(0)).join(",")} keys ${(r.keys || []).length} ${JSON.stringify(r.keys || [])} w ${JSON.stringify(r.w || [])}`);
+      }
+      ef.holdEnd(); await sleep(600);
+    }
+    location.hash = "#/saved"; await until(() => still("vorzimmer.axis"), 20000); await sleep(1200);
+    if (!(await toCorner())) { post(`END ${out.join("\n")}\nmz_sub_enter：停格以後沒走回唱片角（${scene()}）`); return; }
+  }
+
+  // ——— 量 ———
+  const outDone = () => location.hash === HOME && still(CRATE) && Boolean(crateA());
+  for (let i = 1; i <= N; i++) {
+    const tg = N === 1 ? "" : ` ${i}`;
+    if (!(await until(() => still(CRATE) && crateA(), 15000))) { ok(false, `第 ${i} 輪開頭不在唱片角`); break; }
+    await sleep(1500);
+    // ① 唱片箱
+    await run(`enter crate${tg}`, () => tap(crateA()), `${HOME}→#/records/crate`, () => location.hash === "#/records/crate" && !veil());
+    if (i === 1) ok(Boolean(document.querySelector("#main .crate, #main .crate-scene, #main .cr-room")), `唱片箱頁畫出來了（${location.hash}）`);
+    const front = (document.querySelector("#main a.cr-top")?.getAttribute("href") || document.querySelector('#main .cr-top[href]')?.getAttribute("href") || "");
+    await sleep(900);
+    await run(`back crate${tg}`, () => history.back(), `#/records/crate→${HOME}`, outDone, { dirn: "out" });
+    if (i === 1 && !want0 && front) ok(phonoA()?.getAttribute("href") === front, `留聲機的網址（${phonoA()?.getAttribute("href")}）＝唱片箱頁最前面那張（${front}）`);
+    await sleep(1200);
+    // ② 留聲機
+    if (want0) continue;
+    const ph = phonoA(); if (!ph) { ok(false, "留聲機沒有熱區"); break; }
+    const h = ph.getAttribute("href");
+    await run(`enter phono${tg}`, () => tap(ph), `${HOME}→${h}`, () => location.hash === h && !veil());
+    if (i === 1) ok(Boolean(document.querySelector("#main .deck-scene, #main .deck")), `唱盤頁畫出來了（${location.hash}）`);
+    await sleep(900);
+    await run(`back phono${tg}`, () => history.back(), `${h}→${HOME}`, outDone, { dirn: "out" });
+    await sleep(1200);
+  }
+  post(`END ${out.join("\n")}\n斷言紅 ${fails} 條`);
+})();
