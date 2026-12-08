@@ -1,0 +1,94 @@
+{
+ "viewBox": [
+  1200,
+  900
+ ],
+ "pivots": {
+  "head": [
+   600,
+   343.1
+  ],
+  "tail": [
+   841.5,
+   372.7
+  ],
+  "saucer": [
+   600,
+   617.2
+  ]
+ },
+ "eye": [
+  530.7,
+  309.2
+ ],
+ "eyes": [
+  {
+   "c": [
+    530.7,
+    309.2
+   ],
+   "r": 15.5
+  },
+  {
+   "c": [
+    669.3,
+    309.2
+   ],
+   "r": 15.5
+  }
+ ],
+ "bbox": [
+  260,
+  231,
+  940,
+  699
+ ],
+ "follow": {
+  "eyes": "head",
+  "lids": "head"
+ },
+ "order": [
+  "shadow",
+  "saucer",
+  "tail",
+  "body",
+  "head",
+  "eyes",
+  "lids"
+ ],
+ "stack": [
+  "shadow",
+  "saucer",
+  "tail",
+  "body",
+  "head",
+  "eyes"
+ ],
+ "shiny": {
+  "moon": "#moon",
+  "gold": "#gold",
+  "blue": "#blue"
+ },
+ "paper": "#efe2c4",
+ "ink": "#291f17",
+ "derived": {
+  "silhouette": "同一原稿",
+  "sketch": "同一原稿",
+  "engraving": "同一原稿",
+  "plate": "不另出檔：stack 那幾層（shadow＋saucer＋tail＋body＋head＋eyes）照順序疊起來",
+  "shiny": "不另出檔：同一組分層，網址後面帶 #moon／#gold／#blue（見 shiny）",
+  "layers": "同一原稿；每層自帶4套顏色（不帶 #＝原色，帶 #moon／#gold／#blue＝異色）"
+ },
+ "bytes": {
+  "shadow.svg": 5853,
+  "saucer.svg": 17172,
+  "tail.svg": 33293,
+  "body.svg": 91002,
+  "head.svg": 41084,
+  "eyes.svg": 23105,
+  "lids.svg": 8171,
+  "silhouette.svg": 5709,
+  "sketch.svg": 37576,
+  "engraving.svg": 92961
+ }
+}
