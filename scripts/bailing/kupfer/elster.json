@@ -1,0 +1,374 @@
+{
+ "id": "elster",
+ "extends": "nacht2",
+ "note": "銀匙喜鵲（甲 銅版線刻淡彩，三、7 禽二）。從 nacht2 起手：側立細枝、頭朝左，黑白分明（黑頭胸背、白腹脅、白肩羽），翅與長尾泛藍綠金屬光；喙裡叼一根小銀匙（parts/elster_spoon.mjs，自成 spoon 層、跟 head 走）。",
+ "eye": {
+  "s": 0.11,
+  "theta": 1.32,
+  "r": 13,
+  "protrude": 0.3,
+  "up": 0.08,
+  "dome": 1.12,
+  "pupil": "round",
+  "ring": null,
+  "far": "hide"
+ },
+ "wet": {
+  "*": 0.45,
+  "head": 0.2,
+  "beak": 0.4
+ },
+ "zones": [
+  {
+   "fill": "belly",
+   "alpha": "bellyA",
+   "th": [
+    1.25,
+    3.1416
+   ],
+   "s": [
+    0.36,
+    0.8
+   ],
+   "soft": 6,
+   "tone": 1.15
+  },
+  {
+   "fill": "gloss",
+   "alpha": "glossA",
+   "th": [
+    0,
+    0.9
+   ],
+   "s": [
+    0.3,
+    0.86
+   ],
+   "soft": 14
+  },
+  {
+   "fill": "toe",
+   "th": [
+    0,
+    3.1416
+   ],
+   "units": [
+    "legNear",
+    "legFar"
+   ],
+   "soft": 2
+  }
+ ],
+ "layers": [
+  "branch",
+  "tail",
+  "body",
+  "wing",
+  "spoon",
+  "head",
+  "eyes",
+  "lids"
+ ],
+ "follow": {
+  "eyes": "head",
+  "lids": "head",
+  "spoon": "head"
+ },
+ "parts": [
+  {
+   "use": "perch",
+   "pts": [
+    [
+     230,
+     676,
+     0
+    ],
+    [
+     400,
+     662,
+     -6
+    ],
+    [
+     600,
+     648,
+     0
+    ],
+    [
+     780,
+     641,
+     8
+    ],
+    [
+     900,
+     628,
+     4
+    ],
+    [
+     985,
+     606,
+     0
+    ]
+   ],
+   "r": [
+    [
+     0,
+     11
+    ],
+    [
+     0.45,
+     9.5
+    ],
+    [
+     0.85,
+     6.5
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "cut": true,
+   "toes": {
+    "front": [
+     26,
+     32,
+     24
+    ],
+    "hind": 24,
+    "r": 3.4,
+    "wrap": 105,
+    "claw": "claw"
+   }
+  },
+  {
+   "use": "beak",
+   "at": 0.05,
+   "len": 92,
+   "width": 15,
+   "depth": 21,
+   "gape": 4,
+   "pitch": -2,
+   "drop": 0.34,
+   "hook": 0.08,
+   "curve": 4,
+   "mouth": "gape"
+  },
+  {
+   "use": "feather",
+   "what": "tail",
+   "at": 0.92,
+   "up": 0.2,
+   "n": 6,
+   "len": 440,
+   "w": 20,
+   "droop": 4,
+   "spread": 7,
+   "roll": 26,
+   "round": 0.32,
+   "fill": "tailF",
+   "alpha": "tailFA",
+   "tips": {
+    "fill": "tailTip",
+    "len": 0.35
+   },
+   "coverts": {
+    "n": 4,
+    "len": 120,
+    "w": 20,
+    "fill": "ink"
+   },
+   "under": {
+    "n": 3,
+    "len": 54,
+    "w": 18,
+    "fill": "ink",
+    "shape": "lens"
+   }
+  },
+  {
+   "use": "wing",
+   "at": 0.32,
+   "th": -0.74,
+   "len": 380,
+   "depth": 118,
+   "droop": -14,
+   "tilt": 16,
+   "wrap": 0.5,
+   "primaries": {
+    "fill": "flight",
+    "fringe": {
+     "w": 3.2,
+     "fill": "barW",
+     "side": "left"
+    }
+   },
+   "secondaries": {
+    "fill": "gloss2"
+   },
+   "tertials": {
+    "fill": "gloss2",
+    "fringe": {
+     "w": 1.6,
+     "fill": "fringeG"
+    }
+   },
+   "greater": {
+    "fill": "gloss"
+   },
+   "median": {
+    "fill": "ink"
+   },
+   "lesser": {
+    "n": 4,
+    "fill": "ink"
+   },
+   "alula": {
+    "fill": "ink"
+   },
+   "scapulars": {
+    "n": 5,
+    "len": 0.27,
+    "w": 22,
+    "fill": "barW",
+    "alpha": "barWA"
+   }
+  },
+  {
+   "use": "elster_spoon",
+   "pts": [
+    [
+     268,
+     268,
+     -6
+    ],
+    [
+     238,
+     294,
+     -9
+    ],
+    [
+     206,
+     334,
+     -10
+    ]
+   ],
+   "w": [
+    10,
+    6.6,
+    3.4
+   ],
+   "t": 2,
+   "bowl": {
+    "len": 72,
+    "w": 24,
+    "d": 8
+   }
+  }
+ ],
+ "palette": {
+  "body": "#16171c",
+  "bodyA": 0.9,
+  "shade": "#07080b",
+  "edge": "#0b0c10",
+  "sky": "#8fa6b4",
+  "sheen": "#f4f6f2",
+  "eyeball": "#100c0a",
+  "iris": [
+   "#2e221a",
+   "#160f0a",
+   "#070504"
+  ],
+  "toe": "#2c2a2c",
+  "claw": "#151416",
+  "belly": "#f6f2e8",
+  "bellyA": 0.7,
+  "gloss": "#24485a",
+  "glossA": 0.8,
+  "gloss2": "#2b5466",
+  "ink": "#121318",
+  "barW": "#f6f2e8",
+  "barWA": 0.86,
+  "flight": "#15171d",
+  "tertial": "#2b5466",
+  "covert": "#24485a",
+  "fringe": "#f6f2e8",
+  "fringeA": 0.8,
+  "beak": "#1a1a1e",
+  "beakA": 0.9,
+  "gape": "#7a4a3c",
+  "tailF": "#264c40",
+  "tailFA": 0.86,
+  "tailTip": "#363158",
+  "silver": "#d3dbe3",
+  "silverA": 1,
+  "gleamA": 1,
+  "gleam": "#ffffff"
+ },
+ "shinies": {
+  "moon": {
+   "body": "#b3bfce",
+   "bodyA": 0.7,
+   "shade": "#6c7f99",
+   "edge": "#7c8ba2",
+   "toe": "#b9c2ce",
+   "claw": "#6c7686",
+   "belly": "#ffffff",
+   "gloss": "#b6c4d8",
+   "gloss2": "#a6b6cc",
+   "ink": "#8592a8",
+   "barW": "#ffffff",
+   "flight": "#8592a8",
+   "tertial": "#a6b6cc",
+   "covert": "#b6c4d8",
+   "fringe": "#f2f5f9",
+   "fringeG": "#efe3b4",
+   "beak": "#8f9bb0",
+   "gape": "#e8d9a8",
+   "tailF": "#c6d0de",
+   "tailTip": "#dcc77e",
+   "silver": "#e6ebf0"
+  },
+  "gold": {
+   "body": "url(#goldBody)",
+   "bodyA": 1,
+   "belly": "#f8e8b0",
+   "gloss": "#8a5a14",
+   "gloss2": "#9a6a1c",
+   "ink": "#5a3a0c",
+   "barW": "#fff0b8",
+   "flight": "#6a440e",
+   "tertial": "#9a6a1c",
+   "covert": "url(#goldBody)",
+   "fringe": "#f6d878",
+   "beak": "#5a3a0c",
+   "gape": "#e0a142",
+   "tailF": "#b06a16",
+   "tailTip": "#7a3a10",
+   "toe": "url(#goldBody)",
+   "silver": "#d3dbe3"
+  },
+  "blue": {
+   "body": "#2a58a8",
+   "bodyA": 0.8,
+   "shade": "#0f2e6a",
+   "edge": "#0f2e6a",
+   "belly": "#fbfcfd",
+   "gloss": "#1d4a9b",
+   "gloss2": "#2a58a8",
+   "ink": "#16306a",
+   "barW": "#fbfcfd",
+   "flight": "#1d4a9b",
+   "tertial": "#2a58a8",
+   "covert": "#4a72b8",
+   "fringe": "#f4f7fb",
+   "fringeG": "#dfe8f5",
+   "beak": "#16243e",
+   "gape": "#7f9fd0",
+   "tailF": "#1d4a9b",
+   "tailTip": "#4a72b8",
+   "toe": "#16243e",
+   "claw": "#16243e",
+   "silver": "#e3e9f2"
+  }
+ }
+}
