@@ -347,7 +347,7 @@ export function printsFolioView(main, { list, fresh = "", seen = () => {}, back 
   };
   const travel = () => (G.w || 402) / G.s;
   const poseOf = (c) => {
-    if (c < 0) { const e = Math.min(1, -c); return { x: SX + c * travel(), y: SY - 18 * e, r: -.6 - 6 * e, k: 1 + .015 * e, sh: 0, o: 1, z: 40 }; }
+    if (c < 0) { const e = Math.min(1, -c); return { x: SX + c * travel() - 70 * e, y: SY - 18 * e, r: -.6 - 6 * e, k: 1 + .015 * e, sh: 0, o: c <= -1 ? 0 : 1, z: 40 }; } // 拿開到底就整張在畫面外（轉了角，下緣會往右多出約 56 px，所以再多推 70）
     const a = Math.min(c, 1), b = Math.max(0, c - 1);
     return { x: SX + 5 * a + 3 * b, y: SY + 6 * a + 3 * b, r: -.6 + 1.8 * a + .5 * b, k: 1, sh: .2 * a + .1 * b, o: c > 2 ? clamp(3 - c, 0, 1) : 1, z: 30 - Math.round(c * 4) };
   };
