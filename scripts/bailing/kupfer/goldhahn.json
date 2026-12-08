@@ -1,0 +1,580 @@
+{
+ "id": "goldhahn",
+ "note": "金雞（三、9 畫師波，傳說）。側立在細長金桿頂端的金球上、頭朝左；羽毛全由 parts/goldhahn.mjs 鋪成一片片打薄的金片（社長挑 R8 丙 薄箔透光）。原色＝赤金薄片（平色、不開箔縫錘紋），#gold＝淡檸檬錘箔（自己的 goldBody），#moon＝銀箔，#blue＝白瓷片＋鈷藍翅尾冠。",
+ "outputs": [
+  "layers",
+  "pages"
+ ],
+ "caps": true,
+ "view": {
+  "elev": 16,
+  "light": [
+   -0.5,
+   -0.35,
+   0.8
+  ],
+  "fit": [
+   70,
+   22,
+   1130,
+   706
+  ]
+ },
+ "spine": [
+  [
+   290,
+   150,
+   369.3
+  ],
+  [
+   306,
+   140,
+   379.7
+  ],
+  [
+   326,
+   140,
+   379.7
+  ],
+  [
+   342,
+   152,
+   367.2
+  ],
+  [
+   352,
+   180,
+   338.1
+  ],
+  [
+   356,
+   220,
+   296.5
+  ],
+  [
+   362,
+   258,
+   257.0
+  ],
+  [
+   376,
+   292,
+   221.6
+  ],
+  [
+   410,
+   320,
+   192.5
+  ],
+  [
+   462,
+   338,
+   173.7
+  ],
+  [
+   525,
+   338,
+   173.7
+  ],
+  [
+   585,
+   320,
+   192.5
+  ],
+  [
+   634,
+   292,
+   221.6
+  ],
+  [
+   670,
+   260,
+   254.9
+  ],
+  [
+   690,
+   238,
+   277.8
+  ]
+ ],
+ "radius": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0.012,
+   15,
+   17
+  ],
+  [
+   0.04,
+   22,
+   24
+  ],
+  [
+   0.075,
+   23,
+   25
+  ],
+  [
+   0.11,
+   19,
+   21
+  ],
+  [
+   0.16,
+   18,
+   21
+  ],
+  [
+   0.22,
+   22,
+   26
+  ],
+  [
+   0.3,
+   34,
+   40
+  ],
+  [
+   0.38,
+   50,
+   58
+  ],
+  [
+   0.5,
+   60,
+   68
+  ],
+  [
+   0.62,
+   58,
+   62
+  ],
+  [
+   0.74,
+   48,
+   48
+  ],
+  [
+   0.86,
+   32,
+   30
+  ],
+  [
+   0.95,
+   16,
+   14
+  ],
+  [
+   1,
+   0,
+   0
+  ]
+ ],
+ "belly": 1.05,
+ "seams": {
+  "neck": 0.13,
+  "tail": 0.9,
+  "under": 24,
+  "over": 14
+ },
+ "limbs": [
+  {
+   "name": "legFar",
+   "side": "far",
+   "at": 0.58,
+   "root": [
+    0.3,
+    -0.5
+   ],
+   "joints": [
+    [
+     -4,
+     3,
+     -30
+    ],
+    [
+     8,
+     2,
+     -58
+    ],
+    [
+     3,
+     0,
+     -8,
+     4
+    ]
+   ],
+   "prof": [
+    [
+     0,
+     13,
+     13
+    ],
+    [
+     0.3,
+     8,
+     8
+    ],
+    [
+     0.55,
+     5,
+     5
+    ],
+    [
+     0.92,
+     4.4,
+     4.4
+    ],
+    [
+     1,
+     3.6,
+     3.6
+    ]
+   ],
+   "toes": {
+    "beta": [
+     -38,
+     -6,
+     24,
+     175
+    ],
+    "len": [
+     26,
+     32,
+     26,
+     13
+    ],
+    "r": 2.8
+   }
+  },
+  {
+   "name": "legNear",
+   "side": "near",
+   "at": 0.6,
+   "root": [
+    0.3,
+    -0.5
+   ],
+   "joints": [
+    [
+     -4,
+     3,
+     -30
+    ],
+    [
+     12,
+     2,
+     -58
+    ],
+    [
+     3,
+     0,
+     -8,
+     4
+    ]
+   ],
+   "prof": [
+    [
+     0,
+     13,
+     13
+    ],
+    [
+     0.3,
+     8,
+     8
+    ],
+    [
+     0.55,
+     5,
+     5
+    ],
+    [
+     0.92,
+     4.4,
+     4.4
+    ],
+    [
+     1,
+     3.6,
+     3.6
+    ]
+   ],
+   "toes": {
+    "beta": [
+     -38,
+     -6,
+     24,
+     175
+    ],
+    "len": [
+     26,
+     32,
+     26,
+     13
+    ],
+    "r": 2.8
+   }
+  }
+ ],
+ "eye": {
+  "s": 0.055,
+  "theta": 1.2,
+  "r": 6.4,
+  "protrude": 0.25,
+  "up": 0.06,
+  "dome": 1.1,
+  "pupil": "round",
+  "far": "hide",
+  "ring": {
+   "w": 1.6,
+   "fill": "eyeRing"
+  }
+ },
+ "wet": {
+  "*": 0.45,
+  "toe": 0.6,
+  "legNear": 0.6,
+  "legFar": 0.6
+ },
+ "stipple": {
+  "*": 0.35
+ },
+ "zones": [
+  {
+   "fill": "leg",
+   "th": [
+    0,
+    3.1416
+   ],
+   "units": [
+    "legNear",
+    "legFar"
+   ],
+   "soft": 2
+  }
+ ],
+ "layers": [
+  "branch",
+  "tail",
+  "body",
+  "wing",
+  "head",
+  "eyes",
+  "lids"
+ ],
+ "tone": {
+  "skin": 0.95,
+  "stripe": 0.9,
+  "amb": 0.5,
+  "spec": 18,
+  "hl0": 0.4,
+  "hl1": 0.76
+ },
+ "parts": [
+  {
+   "use": "goldhahn",
+   "style": "丙",
+   "crownH": 34,
+   "crownW": 7.5,
+   "crownSil": true
+  },
+  {
+   "use": "beak",
+   "at": 0.01,
+   "len": 34,
+   "width": 9,
+   "depth": 11,
+   "gape": 0,
+   "pitch": 10,
+   "drop": 0.1,
+   "hook": 0.12,
+   "lower": 0.12,
+   "pale": "beakPale"
+  }
+ ],
+ "palette": {
+  "body": "#dcaa52",
+  "bodyA": 0.9,
+  "shade": "#4a2608",
+  "edge": "#3a1d06",
+  "sky": "#f2dc9c",
+  "sheen": "#fff6d8",
+  "glazeA": [
+   0.18,
+   0.22,
+   0.26
+  ],
+  "eyeball": "#1a0e05",
+  "iris": [
+   "#d0661c",
+   "#8a3a0c",
+   "#2a1004"
+  ],
+  "eyeRing": "#e8c060",
+  "leg": "#c48a30",
+  "toe": "#c48a30",
+  "claw": "#4a2a0c",
+  "plate": "#e2ae4e",
+  "plateA": 0.92,
+  "plateW": "#c2802e",
+  "plateT": "#cc8a34",
+  "plateH": "#eabb58",
+  "plateDeep": "#7a3f0c",
+  "plateHi": "#fff1c2",
+  "plateHiA": 0.72,
+  "deepA": 0.5,
+  "thinA": 0.56,
+  "spark": "#fffbe8",
+  "crown": "#ecc458",
+  "crownA": 0.95,
+  "pole": "#c08a32",
+  "poleA": 0.92,
+  "orb": "#d9a640",
+  "beak": "#b07a2a",
+  "beakA": 0.9,
+  "beakPale": "#d8a850"
+ },
+ "regal": "丙",
+ "goldBody": [
+  [
+   "0",
+   "#9a840e"
+  ],
+  [
+   ".12",
+   "#c8b030"
+  ],
+  [
+   ".28",
+   "#e8d860"
+  ],
+  [
+   ".42",
+   "#f8ee9a"
+  ],
+  [
+   ".5",
+   "#fffbd8"
+  ],
+  [
+   ".58",
+   "#f4e47a"
+  ],
+  [
+   ".72",
+   "#c4ae22"
+  ],
+  [
+   ".86",
+   "#ecd858"
+  ],
+  [
+   "1",
+   "#a08a14"
+  ]
+ ],
+ "shinies": {
+  "moon": {
+   "body": "#d3dbe6",
+   "bodyA": 0.7,
+   "shade": "#6c7f99",
+   "edge": "#56657c",
+   "sky": "#f1f6fb",
+   "sheen": "#ffffff",
+   "eyeball": "#2c3038",
+   "iris": [
+    "#8a94a8",
+    "#4a5468",
+    "#14171e"
+   ],
+   "eyeRing": "#ffffff",
+   "leg": "#b9c2ce",
+   "toe": "#b9c2ce",
+   "claw": "#6c7686",
+   "plate": "#e4e9f0",
+   "plateW": "#b4c0d0",
+   "plateT": "#c7d0dc",
+   "plateH": "#eef1f6",
+   "plateDeep": "#6c7890",
+   "plateHi": "#ffffff",
+   "spark": "#ffffff",
+   "crown": "#eef1f6",
+   "pole": "#b9c2ce",
+   "orb": "#dfe4ec",
+   "beak": "#8f9bb0",
+   "beakPale": "#d9dfe8"
+  },
+  "gold": {
+   "body": "url(#goldBody)",
+   "bodyA": 1,
+   "shade": "#5a4a06",
+   "edge": "#4a3c05",
+   "sky": "#fff6c0",
+   "sheen": "#fffdf0",
+   "eyeball": "#1c1606",
+   "iris": [
+    "#3a300a",
+    "#1f1a05",
+    "#0c0a03"
+   ],
+   "eyeRing": "#fff6c0",
+   "leg": "url(#goldBody)",
+   "toe": "url(#goldBody)",
+   "claw": "#3a3006",
+   "plate": "#f2e27c",
+   "plateW": "#e2cc52",
+   "plateT": "#e8d462",
+   "plateH": "#f8ee9e",
+   "plateDeep": "#8a7410",
+   "plateHi": "#fffbe0",
+   "spark": "#ffffff",
+   "crown": "url(#goldBody)",
+   "pole": "#e0c850",
+   "orb": "url(#goldBody)",
+   "beak": "#8a7410",
+   "beakPale": "#e8d462",
+   "leaf": true,
+   "hammer": true,
+   "glazeA": [
+    0.26,
+    0.3,
+    0.34
+   ]
+  },
+  "blue": {
+   "body": "#f2f6f8",
+   "bodyA": 0.6,
+   "shade": "#86a0c6",
+   "edge": "#5f7aa6",
+   "sky": "#ffffff",
+   "sheen": "#ffffff",
+   "eyeball": "#14203a",
+   "iris": [
+    "#2b4a8a",
+    "#16306a",
+    "#0a1838"
+   ],
+   "eyeRing": "#ffffff",
+   "leg": "#c9d6e6",
+   "toe": "#c9d6e6",
+   "claw": "#3a5288",
+   "plate": "#f6f8fa",
+   "plateW": "#2a5aae",
+   "plateT": "#1d4a9b",
+   "plateH": "#4a72b8",
+   "plateDeep": "#0f2e6a",
+   "plateHi": "#ffffff",
+   "spark": "#ffffff",
+   "crown": "#1d4a9b",
+   "pole": "#c9d6e6",
+   "orb": "#f2f6f8",
+   "beak": "#4a72b8",
+   "beakPale": "#dfe8f4"
+  }
+ }
+}
