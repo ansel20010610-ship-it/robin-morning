@@ -361,15 +361,15 @@ export default function (ctx, spec) {           // spec＝原稿 parts 裡那一
 | `square` | `{ "p":12, "roll":32 }`（roll 是度） | 主幹方截面：p＝超橢圓指數（2＝橢圓、7～12＝圓角方塊）；roll＝截面繞中軸轉（30 上下＝看得到正面＋一個側面＋頂）。模組的管寫 `new ctx.Tube({…, sq:p, roll:弧度})`。直立方塊照 C 寫 `caps:true`。梯形＝radius 表上下不等寬（主幹）或 box 的 `w`／`d` 寫 [底, 頂] |
 | `grainBlot` | 數字，沒寫＝1 | 紙紋大斑的濃淡倍數。白、淺色身體（方糖、獨角獸、霜狼、羽毛筆、雪梟）上大斑像髒，寫 0.25；0＝不要 |
 | 單元 `grain:false` | 單元或 kind 寫 | 那個單元不上紙紋（鏡面、金屬件、玻璃）。照畫的次序：後畫、有紙紋的單元照樣有。R8 鏡丙原本靠另放一層＋`clear:0.001` 繞，之後可以直接寫在鏡的單元上（未在鏡上試） |
-| `view.light` | `[x, y, z]`；預設 `[-0.5, 0.45, 0.75]` | **卡上原本缺**：x 正＝畫面右，**y 正＝遠側**（離看的人遠），z 正＝上。預設光從遠側來（給俯角 48 看背的蠑螈）；**側面看的四足獸寫 `[-0.55, -0.4, 0.73]`**（R4 實測：預設光下黑貓整面背光成剪影） |
+| `view.light` | `[x, y, z]`；預設 `[-0.5, 0.45, 0.75]` | **卡上原本缺**（對過 build.mjs：看的方向 `V=[0,−cos 俯角, sin 俯角]` 朝看的人）：x 正＝畫面右，**y 正＝遠側**（離看的人遠），z 正＝上。預設光從遠側來（給俯角 48 看背的蠑螈）；**側面看的四足獸寫 `[-0.55, -0.4, 0.73]`**（R4 實測：預設光下黑貓整面背光成剪影） |
 
 **模組**
 
 | 模組 | 做什麼 | 主要參數 | 大小 |
 |---|---|---|---|
 | `ear` | 四足獸的耳（扁錐管，前後寬、左右薄；R4 katze_ear 搬來） | `side:"near"\|"far", at, th, h, w, t, lean:[前, 外], sink:6～10, tip:0.16（尖）～0.45（圓）, behind, zones, bead{ r, fill, drop }` | 一隻約 12～18 KB（推算） |
-| `star` | 主幹表面的星點三段大小、星屑、星座連線、亮星（十字芒＋可選暈光） | `field{ n, s, th, r, mix }`、`dust{ n, r }`、`lines{ pts:[[[s,th]…]…], gap:3, r:0.7, ends }`、`bright{ pts:[[s,th,r]…], spark, halo }`；四樣都可寫 `ring{ fill:"edge", op:0.5, w:0.6 }` 墨圈墊底 | 一群約 0.1 KB＋每點 30 B；定點的每顆（亮星、連線每點）約 0.15 KB；十字芒每顆約 2 KB；暈光 2～6 KB |
-| `box` | 硬面方塊／梯形（另造一塊，或 `main:true` 只給方截面主幹撒晶面） | `at\|on{ s, th, sink:0～2 }, axis, h, w, d（[底, 頂]＝梯形）, p, roll, round, kind:"box", hammer, facets{ n, top, size, tilt, seed, outw }` | 一塊方管 15～40 KB；晶面每片約 2.2 KB |
+| `star` | 主幹表面的星點三段大小、星屑、星座連線、亮星（十字芒＋可選暈光） | `field{ n, s, th, r, mix }`、`dust{ n, r }`、`lines{ pts:[[[s,th]…]…], gap:3, r:0.7, ends }`、`bright{ pts:[[s,th,r]…], spark, halo }`；四樣都可寫 `ring{ fill:"edge", op:0.5, w:0.6 }` 墨圈墊底 | 推算：一群約 0.1 KB＋每點 30 B；定點的每顆（亮星、連線每點）約 0.15 KB；十字芒每顆約 2 KB；暈光 2～6 KB。實測：fuchs1 尾尖換成 star（field 80＋bright 2＋ring）約 +10 KB |
+| `box` | 硬面方塊／梯形（另造一塊，或 `main:true` 只給方截面主幹撒晶面） | `at\|on{ s, th, sink:0～2 }, axis, h, w, d（[底, 頂]＝梯形）, p, roll, round, kind:"box", hammer, facets{ n, top, size, tilt, seed, outw }` | 晶面每片約 1.3 KB（實測：R3 丙 440 片 +557 KB；片多了 402 寬也看不出，只是變胖）；另造一塊方管沒單獨量 |
 
 - star 借核心 grains：**點只畫在主幹上**（耳、tuft、模組的管上沒有）；th 帶號（見「th 與 sweep 的方向」）；淺色底上的星要寫 `ring`，不然讀不出來（fuchs1 尾尖實測）。halo 要原稿 layers 有 `halo`、`bloom`，follow 也寫。
 - box 的線法 kind 是 `box`，排線要三面三種就寫原稿 `"hatch":{ "box":{…} }`（主幹方塊寫 `main`），R3 丙的值在 box 檔頭。on 掛在主幹上是整塊畫在主幹之後，埋進去的那截看得到，所以 sink 0～2。

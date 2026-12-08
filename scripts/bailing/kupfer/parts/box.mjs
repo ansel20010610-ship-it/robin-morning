@@ -15,8 +15,8 @@
 // - facets（晶面，R3 丙）：在看得到的側面與頂面撒小菱形扁片，每片法向對表面亂斜 tilt 度、自己一個明暗＝一顆顆白閃晶片：
 //   { "n":110（側面片數）, "top":40（頂面）, "size":[4,8], "tilt":38, "seed":3, "fill":"facet", "alpha":"facetA", "outw":[0.3,0.6] }
 //   調色盤要有 facet、facetA（R3 丙：#ffffff、1）。R3 丙 zucker1＝n 320、top 120、size [3.5,8]、tilt 50、outw [0.4,0.7]（主幹方塊這樣寫，跟樣張逐位相同）。
-//   每片約 2.2 KB（R3 丙 440 片約 +950 KB 中的大半）：**402 寬只看得到暗面的白點**，亮面上的晶片放大才讀得到，片數別多過 200。
-// - 大小：一塊方管約 15～40 KB（看高與排線）。
+//   每片約 1.3 KB（實測：R3 丙同一隻去掉 440 片 649,833 → 1,207,032 B，+557 KB）。**402 寬只看得到暗面的白點**，亮面上的晶片放大才讀得到：片多了只是變胖，看不出差別。
+// - 大小：另造的一塊方管沒單獨量過（加一塊會改適配比例，相減不準）。
 export default function box(ctx, spec) {
   const { m, Tube, add, mul, norm, cross, dot, rng, flat, V, fromScreen, HATCH, R } = ctx;
   const PI = Math.PI, units = [];
