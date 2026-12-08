@@ -32,6 +32,7 @@ import { salonHtml, roomHtml, wireRoom, wallSilk } from "./museum.js";
 import { gamesHtml, wireGames, deskHtml } from "./games.js";
 import { salonRoom, wireSalon, redrawBird, roomMove, arrive } from "./salon.js";
 import { enfiladeHtml, wireEnfilade, walk as efWalk, station as efStation, mounted as efMounted, rushHome as efRushHome, homeFrom as efHomeFrom } from "./enfilade.js"; // sample 丙 (宮殿穿堂)
+import { recordsCrateView, recordsSpreadView, recordsDeckView } from "./records.js"; // 宮殿穿堂 二、2：音樂廳三個子畫面（records.js 檔尾）
 
 const S = { cfg: null, index: null, articles: new Map() };
 const main = $("#main");
@@ -552,57 +553,20 @@ const freshIn = (k, list) => { const got = new Set(seenIn()[k]); return list.fin
 const saw = (k, list) => () => { const s = seenIn(); s[k] = list.map((x) => x.date); store.set("salon.seen", s); };
 // #/records/all: every record spread out on the desk (records.js spreadHtml); a tap brings one to the front of the crate.
 function viewRecordsAll() {
-  const list = records();
-  main.innerHTML = scenePage("Schallplatten", "全部唱片", "#/records", `<div class="sc-scene sc-desk ov-scene"><i class="sc-lamp"></i>${list.length ? spreadHtml(list) : '<p class="sc-empty">讀完一篇古典音樂，就會收進一張唱片。</p>'}</div>`);
-  wireBack();
-  wireSpread(main.querySelector(".ov-scene"), () => routed);
-  document.title = `全部唱片｜${S.cfg.title}`;
+  cleanup = recordsSpreadView(main, { list: records(), routed: () => routed, site: S.cfg.title }); // 宮殿穿堂 二、2: every record spread on the desk (records.js recordsSpreadView); a tap brings one to the front of the crate
 }
 function viewRecords() {
   if (efStation(location.hash)) { drawEnfilade(efStation(location.hash)); document.title = `唱片櫃｜${S.cfg.title}`; return; } // 宮殿穿堂: #/records is the music room's record corner (musikzimmer.crate) once it is built; the page as it was is #/records/crate
   const list = records(), fresh = freshIn("records", list);
   if (fresh) toFront(fresh);
-  main.innerHTML = scenePage("Schallplatten", "唱片櫃", "#/saved", `<div class="sc-scene sc-wall crate-scene"><i class="sc-lamp"></i>${list.length ? "" : '<p class="sc-empty">讀完一篇古典音樂，就會收進一張唱片。</p>'}${crateHtml(list)}</div>`);
-  wireBack();
-  wireCrate(main.querySelector(".crate-scene"), list);
-  if (fresh) arrive(main.querySelector(".cr-top"), { seen: saw("records", list) }); // lowered into the crate, in front
-  document.title = `唱片櫃｜${S.cfg.title}`;
+  cleanup = recordsCrateView(main, { list, fresh, seen: saw("records", list), back: efStation("#/records") ? "#/records" : "#/saved", site: S.cfg.title }); // 宮殿穿堂 二、2: the crate seen close (records.js recordsCrateView); the one come in is lowered into it, in front, once the page has arrived
 }
 // The record plays through Spotify (the owner, 2026-11-19: 唱片就是連動spotify): the article's own recording (its music
 // block's spotify, spotify.js resolve), whole tracks where the account can stream, else the preview dock — the same
 // player as the article's 「在 App 內收聽」. Not linked, or no recording found: the melody as a music box, or the disc
 // just turns.
 async function viewRecord(date, my) {
-  const r = records().find((x) => x.date === date);
-  const top = `<div class="topbar"><div class="in"><a class="icon-btn" data-back href="#/records" aria-label="返回">${ICON.back}</a><div class="title">唱片櫃</div></div></div>`;
-  if (!r) { main.innerHTML = `${top}<div class="wrap"><p class="empty">這一張還沒收進來：讀完那一篇古典音樂，它就會在唱片櫃裡。<a href="#/records">回唱片櫃</a></p></div>`; wireBack(); return; }
-  const linked = isLoggedIn();
-  main.innerHTML = scenePage("Schallplatten", "唱片櫃", "#/records", deckHtml(r));
-  wireBack();
-  const scene = main.querySelector(".deck-scene");
-  let block = null, found = null, looking = linked;
-  if (linked && canStream()) preloadPlayer().catch(() => {});
-  // The article is read for the plate (the composer's own name, the original title) and, linked, for its recording.
-  article(date, "music").then((a) => {
-    block = (a.body || []).find((x) => x?.type === "music") || null;
-    fillPlate(scene, block);
-    return linked && block?.spotify ? spResolve(block.spotify, { count: (block.movements || []).length }) : null;
-  }).then((s) => { found = s?.tracks?.length ? s : null; }).catch(() => {}).finally(() => { looking = false; });
-  const spin = (ms) => { scene.classList.add("playing"); if (ms) setTimeout(() => scene.classList.remove("playing"), ms); };
-  scene.querySelector(".rec")?.addEventListener("click", () => {
-    if (found) { // still inside the tap, so the phone lets the player start
-      const name = `${block.composer?.split("（")[0] || ""}・${block.work}`;
-      spPlay(found.tracks[0], name, found.tracks);
-      spin(0);
-      return;
-    }
-    if (looking) { toast("唱片還在找錄音，請再點一次"); return; } // the answer is not in yet: not the music box in its place
-    if (boxBusy()) return; // the music box still sounding: the disc keeps turning as long as it does
-    if (linked) toast(r.a.motif ? "Spotify 上找不到這一篇的錄音，先放旋律" : "Spotify 上找不到這一篇的錄音");
-    if (r.a.motif && playRecord(scene, r.a.motif)) return;
-    spin(4000);
-  });
-  document.title = `${workName(r.a).work}｜${S.cfg.title}`;
+  cleanup = recordsDeckView(main, { r: records().find((x) => x.date === date) || null, date, linked: isLoggedIn(), article, resolve: spResolve, play: spPlay, canStream, preloadPlayer, site: S.cfg.title }); // 宮殿穿堂 二、2: the gramophone seen close (records.js recordsDeckView); its tap plays as before, spPlay still inside the tap
 }
 // 我的書架 (#/shelf, one of 收藏's corners; the owner, 2026-11-18): the finished books, the newest facing out.
 async function viewShelf(my) {
@@ -3225,6 +3189,7 @@ async function route(ev) {
   if (rm && !rm.keep) morph = null;
   if (efStation(h) && (efMounted() || efStation(h) === "vorzimmer.axis")) morph = null; // 宮殿穿堂: the palace moves its own camera
   if (document.querySelector("body > .pl-sv-veil, body > .pl-sv-leave") || (/^#\/shelf\/[^/]+$/.test(h) && /^#\/shelf\/[^/]+$/.test(cameFrom))) morph = null; // 宮殿穿堂 二、1 書房 (#/shelf, #/marks): into a page the engine pushed in on (its veil on top) or back out (subview.js's leave layer), the engine's camera is the move; a book swapped on the desk (#/shelf/<slug> to the next) is the page's own slide. A cross-fade there only cost a frame, and its draw, run later, came in over a page tapped meanwhile (收藏 as the veil went up: #/saved with the book on screen)
+  if (/^#\/records\/./.test(h) && /^#\/records\/./.test(cameFrom)) morph = null; // 宮殿穿堂 二、2: between the records pages (crate, desk, turntable) the page makes its own move (records.js)
   lastTapped = null;
   plateLater = Boolean(art && morph?.to);
   const draw = async () => {
