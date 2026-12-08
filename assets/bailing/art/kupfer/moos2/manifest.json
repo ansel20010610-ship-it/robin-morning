@@ -1,0 +1,77 @@
+{
+ "viewBox": [
+  1200,
+  900
+ ],
+ "pivots": {},
+ "eye": [
+  545.7,
+  163.8
+ ],
+ "eyes": [
+  {
+   "c": [
+    545.7,
+    163.8
+   ],
+   "r": 7.5
+  },
+  {
+   "c": [
+    598.7,
+    159.8
+   ],
+   "r": 7.5
+  }
+ ],
+ "bbox": [
+  432,
+  60,
+  768,
+  840
+ ],
+ "follow": {
+  "eyes": "body",
+  "lids": "body"
+ },
+ "order": [
+  "shadow",
+  "body",
+  "eyes",
+  "lids"
+ ],
+ "stack": [
+  "shadow",
+  "body",
+  "eyes"
+ ],
+ "shiny": {
+  "moon": "#moon",
+  "gold": "#gold",
+  "blue": "#blue"
+ },
+ "forms": {
+  "bloom": "#form-bloom",
+  "berry": "#form-berry"
+ },
+ "paper": "#efe2c4",
+ "ink": "#291f17",
+ "derived": {
+  "silhouette": "同一原稿",
+  "sketch": "同一原稿",
+  "engraving": "同一原稿",
+  "plate": "不另出檔：stack 那幾層（shadow＋body＋eyes）照順序疊起來",
+  "shiny": "不另出檔：同一組分層，網址後面帶 #moon／#gold／#blue（見 shiny）",
+  "form": "不另出檔：同一組分層，網址後面帶 #form-bloom／#form-berry（見 forms）；異色與形態同時出現只帶異色的 #（編輯部自訂）",
+  "layers": "同一原稿；每層自帶6套顏色（不帶 #＝原色，帶 #moon／#gold／#blue＝異色，帶 #form-bloom／#form-berry＝形態）"
+ },
+ "bytes": {
+  "shadow.svg": 41954,
+  "body.svg": 552340,
+  "eyes.svg": 19427,
+  "lids.svg": 6987,
+  "silhouette.svg": 44198,
+  "sketch.svg": 316989,
+  "engraving.svg": 421256
+ }
+}
