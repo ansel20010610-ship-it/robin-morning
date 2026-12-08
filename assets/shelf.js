@@ -615,6 +615,10 @@ export function shelfBookView(main, { row, slug, text }) {
 // marks() (marks.js allMarks), meta(key) → { col, date, title } (app.js: the article's column, day and title), land(id) (app.js
 // landMark: the article opened from a line lands on it). The leaves are made by measuring: as many lines as a leaf holds.
 const PENCIL_C = ["#a8342c", "#344e8c"]; // the room's notebook: red and blue pencil
+// 點一句進文章、再退回劃線本：回到點下去的那一葉（舊的劃線本頁退回時捲動位置也留著；二、1 整合）。只在文章之間走時留著，去別處就清掉——
+// 從書牆推近進來照舊攤在目錄那一葉
+let nbKeep = null;
+if (typeof addEventListener === "function") addEventListener("hashchange", () => { if (nbKeep != null && !/^#\/(a\/|marks\/?$)/.test(location.hash)) nbKeep = null; });
 const pencilLine = (c) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='40' height='4' viewBox='0 0 40 4'><path d='M0 2.3C4 1.6 7 2.9 11 2.2S17 1.4 21 2.5 28 2.9 32 1.9 37 2 40 2.4' fill='none' stroke='${c}' stroke-width='1.2' stroke-linecap='round' opacity='.85'/></svg>`)}")`;
 const tick = (c) => `<svg class="${B}-nb-tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6.8 C3 8 3.8 9.2 4.6 10.4 C6.4 6.6 8.4 3.6 10.8 1.4" fill="none" stroke="${c}" stroke-width="1.3" stroke-linecap="round"/></svg>`;
 const PENCIL_SVG = `<svg class="${B}-pencil" viewBox="0 0 176 12" aria-hidden="true"><defs><linearGradient id="bibliothek-sv-lac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6b52"/><stop offset=".45" stop-color="#1d3a2a"/><stop offset="1" stop-color="#0f2218"/></linearGradient></defs>
@@ -733,7 +737,8 @@ export function shelfNotebook(main, { marks, meta, land }) {
   };
 
   layout(); paginate();
-  for (const k of [-1, 0, 1]) ensure(k);
+  if (nbKeep != null) { S.at = Math.max(0, Math.min(nbKeep, D.pages.length - 1)); nbKeep = null; } // back from an article opened from a line: the leaf it was on
+  for (const k of [S.at - 1, S.at, S.at + 1]) ensure(k);
   rest();
 
   // ——— turning (the album's way: a leaf turns on its spine, the one under it lit as it is uncovered) ———
@@ -751,7 +756,7 @@ export function shelfNotebook(main, { marks, meta, land }) {
   const stop = mountSub(root, {
     back: "#/shelf",
     pages: {
-      get n() { return D.pages.length; }, at: 0,
+      get n() { return D.pages.length; }, at: S.at,
       drag(p, to) {
         S.last = to;
         if (to > S.at) { const el = S.leaves.get(S.at), a = -p * 90; setAngle(el, a); setDim(ensure(to), 1 - a / 90); }
@@ -770,7 +775,7 @@ export function shelfNotebook(main, { marks, meta, land }) {
       },
       prep(i) { ensure(i); },
     },
-    onLeave() { S.off = true; ro?.disconnect(); },
+    onLeave() { S.off = true; ro?.disconnect(); nbKeep = /^#\/a\//.test(location.hash) ? S.at : null; },
   });
   const ro = typeof ResizeObserver === "function" ? new ResizeObserver(() => { if (!S.off && layout()) redraw(); }) : null;
   ro?.observe(root);
