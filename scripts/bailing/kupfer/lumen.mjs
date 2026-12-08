@@ -77,7 +77,7 @@ export default function lumen(C) {
         // 受光那側外框本來就細，光一疊就看不出：跟 bloom 同一層動的單元，外框在光上面再描一道（至少 outlineMin px）
         const fl = (R.follow || {}).bloom, own = hit.filter((U) => U.layer === fl), om = list.reduce((a, x) => max(a, (x.bloom && x.bloom.outlineMin) ?? 0.9), 0);
         const d2 = own.map((U) => strokesQ(U.out, 2.6)).join('');
-        if (d2 && om > 0) s += QG(`<path d="${d2}"${C.inkA ? C.inkA('fill') : ' fill="#291f17"'}${C.inkA ? C.inkA('stroke') : ' stroke="#291f17"'} stroke-width="${fmt(om * 4)}" stroke-linejoin="round" fill-opacity=".9" stroke-opacity=".8"/>`);
+        if (d2 && om > 0) s += QG(`<path d="${d2}"${C.inkAs ? C.inkAs('fill', 'stroke') : C.inkA ? C.inkA('fill') + C.inkA('stroke') : ' fill="#291f17" stroke="#291f17"'} stroke-width="${fmt(om * 4)}" stroke-linejoin="round" fill-opacity=".9" stroke-opacity=".8"/>`);
       }
       // 光點（星塵、火花）：向量小圓，核心色＋外圈淡
       for (const S of srcs) {
