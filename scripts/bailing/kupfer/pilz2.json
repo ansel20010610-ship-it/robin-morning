@@ -1,0 +1,566 @@
+{
+ "id": "pilz2",
+ "note": "菌帽地精（三、8 花一 pilz 線二階）：矮壯的白菌柄當身子（主幹一個單元、直立往後仰、caps），腰間菌環＝主幹 radius 外翻一圈＋分區；紅底白點大菌帽＝dome cap（帽簷寬過肩）；腳底一把細根＝appendage feeler。原稿由 接力單_附件/三8_1208/畫師/pilz/_試稿/src/gen2.py 產生。",
+ "outputs": [
+  "layers",
+  "pages"
+ ],
+ "view": {
+  "elev": 20,
+  "light": [
+   -0.5,
+   -0.3,
+   0.8
+  ],
+  "fit": [
+   250,
+   50,
+   950,
+   840
+  ]
+ },
+ "caps": true,
+ "grainBlot": 0.3,
+ "spine": [
+  [
+   600.0,
+   517.2,
+   250.0
+  ],
+  [
+   600.0,
+   544.9,
+   222.7
+  ],
+  [
+   600.0,
+   572.5,
+   195.3
+  ],
+  [
+   600.0,
+   600.2,
+   168.0
+  ],
+  [
+   600.0,
+   627.9,
+   140.7
+  ],
+  [
+   600.0,
+   655.6,
+   113.3
+  ],
+  [
+   600.0,
+   683.2,
+   86.0
+  ],
+  [
+   600.0,
+   710.9,
+   58.7
+  ],
+  [
+   600.0,
+   738.6,
+   31.3
+  ],
+  [
+   600.0,
+   766.2,
+   4.0
+  ]
+ ],
+ "radius": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0.02,
+   40,
+   39
+  ],
+  [
+   0.06,
+   56,
+   54
+  ],
+  [
+   0.14,
+   62,
+   60
+  ],
+  [
+   0.3,
+   63,
+   61
+  ],
+  [
+   0.37,
+   64,
+   62
+  ],
+  [
+   0.41,
+   69,
+   67
+  ],
+  [
+   0.46,
+   78,
+   76
+  ],
+  [
+   0.51,
+   88,
+   86
+  ],
+  [
+   0.525,
+   80,
+   78
+  ],
+  [
+   0.54,
+   66,
+   64
+  ],
+  [
+   0.7,
+   72,
+   70
+  ],
+  [
+   0.84,
+   82,
+   80
+  ],
+  [
+   0.92,
+   80,
+   78
+  ],
+  [
+   0.97,
+   62,
+   60
+  ],
+  [
+   0.99,
+   40,
+   39
+  ],
+  [
+   1,
+   0,
+   0
+  ]
+ ],
+ "belly": 1.0,
+ "layers": [
+  "shadow",
+  "body",
+  "eyes",
+  "lids"
+ ],
+ "follow": {
+  "eyes": "body",
+  "lids": "body"
+ },
+ "wet": {
+  "*": 0.1
+ },
+ "stipple": 0.8,
+ "eye": {
+  "s": 0.25,
+  "theta": 0.34,
+  "r": 8.5,
+  "protrude": 0.1,
+  "up": 0.05,
+  "dome": 0.85,
+  "pupil": "round"
+ },
+ "zones": [
+  {
+   "fill": "ring",
+   "alpha": "ringA",
+   "th": [
+    0,
+    3.1416
+   ],
+   "s": [
+    0.39,
+    0.535
+   ],
+   "soft": 3,
+   "tone": 1.15
+  },
+  {
+   "fill": "foot",
+   "alpha": "footA",
+   "th": [
+    0,
+    3.1416
+   ],
+   "s": [
+    0.86,
+    1
+   ],
+   "soft": 12,
+   "tone": 0.95
+  }
+ ],
+ "tone": {
+  "skin": 0.9,
+  "stripe": 0.55,
+  "amb": 0.45,
+  "spec": 14,
+  "hl0": 0.42,
+  "hl1": 0.8
+ },
+ "palette": {
+  "body": "#f3ecdb",
+  "bodyA": 0.8,
+  "shade": "#5c5244",
+  "edge": "#3a3128",
+  "sky": "#dfe3e6",
+  "sheen": "#fffdf6",
+  "ring": "#fbf6ea",
+  "ringA": 0.85,
+  "foot": "#c8b48e",
+  "footA": 0.7,
+  "eyeball": "#1a120c",
+  "iris": [
+   "#6a4a2a",
+   "#3a2614",
+   "#120c06"
+  ],
+  "cap": "#b23a28",
+  "capA": 0.88,
+  "capRim": "#8e2a1c",
+  "spot": "#f7f1e2",
+  "spotA": 0.95,
+  "root": "#efe8d6",
+  "rootA": 0.9,
+  "rootDeep": "#c9bea6",
+  "rootDeepA": 0.85,
+  "rootLit": "#fffdf5",
+  "rootLitA": 0.9,
+  "gild": true,
+  "glow": false
+ },
+ "gilt": [
+  [
+   "0",
+   "#6b400e"
+  ],
+  [
+   ".22",
+   "#a8741f"
+  ],
+  [
+   ".42",
+   "#d9ab45"
+  ],
+  [
+   ".58",
+   "#f3d98c"
+  ],
+  [
+   ".7",
+   "#fff4cf"
+  ],
+  [
+   ".82",
+   "#e2b752"
+  ],
+  [
+   "1",
+   "#8c5a15"
+  ]
+ ],
+ "goldBody": [
+  [
+   "0",
+   "#7a4a06"
+  ],
+  [
+   ".12",
+   "#b07a12"
+  ],
+  [
+   ".28",
+   "#e0a92a"
+  ],
+  [
+   ".42",
+   "#f7d45e"
+  ],
+  [
+   ".5",
+   "#fff0b0"
+  ],
+  [
+   ".58",
+   "#f0c040"
+  ],
+  [
+   ".72",
+   "#b8800e"
+  ],
+  [
+   ".86",
+   "#e2ae2e"
+  ],
+  [
+   "1",
+   "#8a560a"
+  ]
+ ],
+ "parts": [
+  {
+   "use": "dome",
+   "layer": "body",
+   "after": "body",
+   "wet": 0.0,
+   "items": [
+    {
+     "name": "hut",
+     "at": [
+      600.0,
+      441.3,
+      325.0
+     ],
+     "shape": "cap",
+     "h": 92,
+     "r": 158,
+     "lean": 12,
+     "spots": {
+      "n": 17,
+      "r": 0.065,
+      "seed": 4,
+      "s": [
+       0.08,
+       0.88
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "use": "pattern",
+   "streaks": {
+    "n": 40,
+    "seed": 2,
+    "s": [
+     0.4,
+     0.53
+    ],
+    "th": [
+     0,
+     2.8
+    ],
+    "len": [
+     0.06,
+     0.12
+    ],
+    "w": 1.4,
+    "dark": 0.7
+   }
+  },
+  {
+   "use": "pattern",
+   "grains": {
+    "n": 700,
+    "s": [
+     0.05,
+     0.98
+    ],
+    "th": [
+     -3.1,
+     3.1
+    ],
+    "r": [
+     0.7,
+     1.5
+    ],
+    "seed": 5,
+    "fill": "sheen",
+    "op": 0.7
+   }
+  },
+  {
+   "use": "tuft",
+   "body": "flat",
+   "fills": [
+    "rootDeep",
+    "root",
+    "rootLit"
+   ],
+   "s": [
+    0.93,
+    0.99
+   ],
+   "th": [
+    1.2,
+    2.3
+   ],
+   "sweep": [
+    0.9,
+    0.8,
+    0
+   ],
+   "len": 58,
+   "n": 5,
+   "per": 3,
+   "r": 0.9,
+   "curl": 0.6,
+   "droop": 0.7,
+   "spread": 0.9,
+   "leafP": 0,
+   "seed": 1
+  },
+  {
+   "use": "tuft",
+   "body": "flat",
+   "fills": [
+    "rootDeep",
+    "root",
+    "rootLit"
+   ],
+   "s": [
+    0.93,
+    0.99
+   ],
+   "th": [
+    -2.3,
+    -1.2
+   ],
+   "sweep": [
+    0.9,
+    -0.8,
+    0
+   ],
+   "len": 58,
+   "n": 5,
+   "per": 3,
+   "r": 0.9,
+   "curl": 0.6,
+   "droop": 0.7,
+   "spread": 0.9,
+   "leafP": 0,
+   "seed": 2
+  },
+  {
+   "use": "tuft",
+   "body": "flat",
+   "fills": [
+    "rootDeep",
+    "root",
+    "rootLit"
+   ],
+   "s": [
+    0.93,
+    0.99
+   ],
+   "th": [
+    -1.0,
+    1.0
+   ],
+   "sweep": [
+    0.9,
+    0.15,
+    0.3
+   ],
+   "len": 58,
+   "n": 4,
+   "per": 3,
+   "r": 0.9,
+   "curl": 0.6,
+   "droop": 0.7,
+   "spread": 0.9,
+   "leafP": 0,
+   "seed": 3
+  }
+ ],
+ "shinies": {
+  "moon": {
+   "body": "#e3e8ee",
+   "shade": "#5e6c7e",
+   "edge": "#56637a",
+   "sky": "#f1f6fb",
+   "sheen": "#ffffff",
+   "ring": "#f4f7fa",
+   "foot": "#aab4c2",
+   "eyeball": "#22262e",
+   "iris": [
+    "#4a5262",
+    "#262b36",
+    "#101318"
+   ],
+   "cap": "#c6ced9",
+   "capRim": "#a3aebd",
+   "spot": "#ffffff",
+   "root": "#e3e8ee",
+   "rootDeep": "#a9b4c3",
+   "rootLit": "#ffffff"
+  },
+  "gold": {
+   "body": "url(#goldBody)",
+   "bodyA": 1,
+   "shade": "#5a2a06",
+   "edge": "#4a2205",
+   "sky": "#fff0b8",
+   "sheen": "#fffbea",
+   "ring": "#f3d27a",
+   "foot": "#b8862a",
+   "eyeball": "#1c1206",
+   "iris": [
+    "#3a250a",
+    "#1f1405",
+    "#0c0803"
+   ],
+   "cap": "url(#goldBody)",
+   "capA": 1,
+   "capRim": "#b8800e",
+   "spot": "#fff4cf",
+   "root": "#e8c46a",
+   "rootDeep": "#9a6a18",
+   "rootLit": "#f8e29a",
+   "leaf": true,
+   "hammer": true,
+   "glazeA": [
+    0.26,
+    0.3,
+    0.34
+   ]
+  },
+  "blue": {
+   "body": "#f4f7fa",
+   "bodyA": 0.66,
+   "shade": "#86a0c6",
+   "edge": "#7690b6",
+   "sky": "#ffffff",
+   "sheen": "#ffffff",
+   "ring": "#fbfcfd",
+   "foot": "#c8d6ee",
+   "eyeball": "#14203a",
+   "iris": [
+    "#2b4a8a",
+    "#16306a",
+    "#0a1838"
+   ],
+   "cap": "#1f4fa6",
+   "capA": 0.92,
+   "capRim": "#163f8f",
+   "spot": "#fbfcfd",
+   "root": "#2a5cb0",
+   "rootDeep": "#163f8f",
+   "rootLit": "#7c9ad0"
+  }
+ }
+}
