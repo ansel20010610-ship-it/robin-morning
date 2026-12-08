@@ -26,7 +26,7 @@ import { codaHtml, codaVoices, playCoda } from "./jupiter.js";
 import { shelf, shelved, shelve, markShown, shelfHtml, bookHtml, openBook, marksHtml, shelfBookView, shelfNotebook } from "./shelf.js";
 import { crateHtml, wireCrate, deckHtml, fillPlate, playRecord, boxBusy, workName, spreadHtml, wireSpread, toFront, frontRecord } from "./records.js";
 import { medalMonths, medalsHtml, wireMedals } from "./medals.js";
-import { printsHtml, wirePrints, resetPrints, toTop as printOnTop } from "./prints.js";
+import { printsFolioView, resetPrints, toTop as printOnTop } from "./prints.js"; // 宮殿穿堂 二、5：版畫冊子畫面（prints.js 檔尾 printsFolioView）
 import { poemsHtml, wirePoems, toTop as letterOnTop } from "./poems.js";
 import { salonHtml, roomHtml, wireRoom, wallSilk } from "./museum.js";
 import { gamesHtml, wireGames, deskHtml } from "./games.js";
@@ -507,12 +507,7 @@ function viewPrints() {
   if (efStation(cameFrom)) resetPrints(); // from the palace (the easel's portfolio tapped) the portfolio opens on every print laid out, as from 收藏 (viewSaved)
   const list = prints(), fresh = freshIn("prints", list);
   if (fresh) printOnTop(fresh);
-  main.innerHTML = scenePage("Radierungen", "版畫冊", "#/saved", `<div class="sc-scene sc-desk prints-scene"><i class="sc-lamp"></i>${list.length ? printsHtml(list) : '<p class="sc-empty">讀完一篇建築，就會收進一張版畫。</p>'}</div>`);
-  wireBack();
-  wirePrints(main.querySelector(".prints-scene"), list);
-  const sc = main.querySelector(".prints-scene"); // laid on the desk among the others, or on top in the portfolio
-  if (fresh) arrive(sc && (sc.classList.contains("spread") ? sc.querySelector(`.pr-mini[data-pick="${list.findIndex((p) => p.date === fresh)}"]`) : sc.querySelector(".pr-top")), { seen: saw("prints", list) });
-  document.title = `版畫冊｜${S.cfg.title}`;
+  cleanup = printsFolioView(main, { list, fresh, seen: saw("prints", list), back: efStation("#/prints") ? "#/prints" : "#/saved", site: S.cfg.title }); // 宮殿穿堂 二、5: the portfolio seen close (prints.js printsFolioView): every print laid out, one in the leather folio; the one come in is laid down once the page has arrived
 }
 // 紀念章 (#/medals, one of 收藏's corners; the owner, 2026-11-19): a month with every issue read through (medals.js).
 const medals = () => medalMonths(publishedIssues(), digestDone(), twNow().date);
