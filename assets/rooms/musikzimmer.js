@@ -61,13 +61,15 @@ function labelHtml(st, d, c) {
 }
 // the dust sheets, for the one turn after the corner was last seen empty: carried with the picture into the station, slid off on
 // arrival. Two pieces of the sheeted picture at this hour (musikzimmer.unveil.js): the cloth, which slides down as it fades, and
-// the bits of wall where the record, the sleeves and the horn were put away, which only fade (so nothing pokes out of the cloth)
+// the bits of wall where the record, the sleeves and the horn were put away, which only fade (so nothing pokes out of the cloth).
+// Each piece is a thing of its own on the picture with its depth (data-d, metres: musikzimmer.unveil.js d), so the engine's turn
+// carries it at the cloth's depth and the wall's, not as one flat sheet (走路規格 第三節第 3 點)
 const unveil = (d) => !empty(d) && store.get(K_EMPTY, 0) && !store.get(K_UNVEILED, 0);
 const pieceHtml = (L, cls, mix) => { const [x0, y0, x1, y1] = L.box;
-  return `<div class="pl-musikzimmer-${cls}" style="left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px"><img src="${DIR + L.slots[mix.a]}" alt=""><img src="${DIR + L.slots[mix.b]}" style="opacity:${f(mix.t)}" alt=""></div>`; };
+  return `<div class="pl-musikzimmer-${cls}"${L.d ? ` data-d="${L.d}"` : ""} style="left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px"><img src="${DIR + L.slots[mix.a]}" alt=""><img src="${DIR + L.slots[mix.b]}" style="opacity:${f(mix.t)}" alt=""></div>`; };
 function sheetsHtml(st, c) {
   if (!(st.variants || []).some((x) => x.when === "empty") || !SHEET.slots[c.mix.a] || !SHEET.slots[c.mix.b]) return "";
-  return `<div class="pl-musikzimmer-drape">${pieceHtml(BARE, "bare", c.mix)}${pieceHtml(SHEET, "sheet", c.mix)}</div>`;
+  return pieceHtml(BARE, "bare", c.mix) + pieceHtml(SHEET, "sheet", c.mix);
 }
 
 export function overlay(id, d, c) {
@@ -95,16 +97,17 @@ export function wire(root, id, d, c) {
   const undo = () => { if (off) return; off = true; gone.forEach((g) => g()); };
   last = keep(undo);
   // the sheets carried in with the picture slide off, once: the cloth down and away, the wall where things were put away fading
-  const sh = root.querySelector(".pl-st .pl-musikzimmer-drape");
-  if (sh) {
+  const sheet = root.querySelector(".pl-st .pl-musikzimmer-sheet"), wall = root.querySelector(".pl-st .pl-musikzimmer-bare");
+  if (sheet || wall) {
     store.set(K_UNVEILED, 1);
-    if (calm()) sh.remove();
+    const drop = () => { sheet?.remove(); wall?.remove(); };
+    if (calm()) drop();
     else {
       const o = { duration: 2600, easing: "cubic-bezier(.45,0,.4,1)", fill: "forwards" };
       Promise.all([
-        sh.querySelector(".pl-musikzimmer-sheet")?.animate([{ transform: "translateY(0)", opacity: 1 }, { transform: "translateY(0)", opacity: 1, offset: 0.25 }, { transform: "translateY(26px)", opacity: 0 }], o).finished,
-        sh.querySelector(".pl-musikzimmer-bare")?.animate([{ opacity: 1 }, { opacity: 1, offset: 0.25 }, { opacity: 0 }], o).finished,
-      ]).catch(() => {}).then(() => sh.remove());
+        sheet?.animate([{ transform: "translateY(0)", opacity: 1 }, { transform: "translateY(0)", opacity: 1, offset: 0.25 }, { transform: "translateY(26px)", opacity: 0 }], o).finished,
+        wall?.animate([{ opacity: 1 }, { opacity: 1, offset: 0.25 }, { opacity: 0 }], o).finished,
+      ]).catch(() => {}).then(drop);
     }
   }
   const cr = item(st, "musikzimmer.crate"), ph = item(st, "musikzimmer.phono"), r = front(d);

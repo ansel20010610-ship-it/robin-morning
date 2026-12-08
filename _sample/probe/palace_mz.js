@@ -56,9 +56,9 @@
       const sheetAnim = () => document.getAnimations().find((a) => /pl-musikzimmer-sheet/.test(String(a.effect?.target?.className || "")));
       let a0 = null; for (let n = 0; n < 400 && !a0; n++) { await sleep(20); a0 = sheetAnim(); }
       const t1 = performance.now(); out.push(`${"walk in (sheets carried in)".padEnd(34)} ${window.__stat(t0, t1 - 20)}`);
-      post(`LOG sheets anim=${Boolean(a0)} after ${Math.round(t1 - t0)} ms pieces=${[...document.querySelectorAll(".pl-musikzimmer-drape > *")].map((e) => e.className).join(",")} imgs=${[...document.querySelectorAll(".pl-musikzimmer-drape img")].map((i) => i.src.split("/").slice(-2).join("/")).join(",")}`);
+      post(`LOG sheets anim=${Boolean(a0)} after ${Math.round(t1 - t0)} ms pieces=${[...document.querySelectorAll(".pl-musikzimmer-sheet, .pl-musikzimmer-bare")].map((e) => e.className).join(",")} imgs=${[...document.querySelectorAll(".pl-musikzimmer-sheet img, .pl-musikzimmer-bare img")].map((i) => i.src.split("/").slice(-2).join("/")).join(",")}`);
       await sleep(2900); out.push(`${"sheets slide off (2.6 s)".padEnd(34)} ${window.__stat(t1, t1 + 2600)}`); }
-    post(`LOG unveiled=${localStorage.getItem("rm.palace.musikzimmer.unveiled")} sheets_left=${document.querySelectorAll(".pl-musikzimmer-drape").length}`);
+    post(`LOG unveiled=${localStorage.getItem("rm.palace.musikzimmer.unveiled")} sheets_left=${document.querySelectorAll(".pl-musikzimmer-sheet, .pl-musikzimmer-bare").length}`);
   }
   // 11-30 第二輪: a tap, then the tab bar's 今日 at once — the page must stay 今日 (not be pulled to the crate page)
   if (at() === "musikzimmer.crate") {
