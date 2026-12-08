@@ -92,7 +92,7 @@
     const inf = ef.subInfo()[dirn], fresh = inf && inf !== info0, how = fresh ? inf.how : "none", st = fresh && inf.t0 ? `+${(inf.t0 - t0).toFixed(0)}ms` : "+0ms";
     const line = `${c0}–${clock()} ${label.padEnd(26)} [${how}] start ${st} move ${window.__stat(t0, t1)} | all ${window.__stat(t0, t2 + 200)}  ${pair} ${SIM ? " （模擬子畫面）" : ""}${ok ? "" : `  （沒做到：${scene()}）`}  到達 ${(t1 - t0).toFixed(0)} ms`;
     if (rec) out.push(line); else log(`截圖輪 ${line}`);
-    log(`${label} ${gaps(t0, t2 + 200, inf)}`);
+    log(`${label} ${gaps(t0, t2 + 200, inf)}${fresh && inf.keys != null ? `｜路上的關鍵格 ${inf.keys} 張` : ""}`);
     await sleep(400);
     return ok;
   };

@@ -1336,6 +1336,7 @@ export function alongReady(A, near) {
 // GPU 拉回時最多等 700 ms；停在七成寬（近看：七成寬或可見高度的 55%，取小的，最多 3 倍）、離它至少 0.35 m；在眼睛下方（上方）超過 10° 的東西，
 // 停下時角度壓到一半、不小於 10°（書房的劃線本在立桌上：停下時在畫面 y 約 1257／1748，不跑到分頁列後面）。
 const SUBV = { fill: 0.7, ms: 700, zoomMs: 600, pullMs: 650, fade: 200, quick: 160, cap: 2500, wait: 700, zmax: 3, fillH: 0.55, near: 0.35, tilt: 10 };
+let KEYS_IN = 0; // 量測用：最近一次照深度推近用了幾張路上的關鍵格（subInfo 的 keys）
 let SUB = null; // 最後一次 enterSub：{ at, href, kind: "item" | "zoom", item }
 const SUBNOW = { in: null, out: null }; // 量測用（subInfo）：最近一次推近／拉回 { how, t0 第一格, t1 到了 }
 export const subInfo = () => SUBNOW;
@@ -1431,13 +1432,14 @@ export function enterSub(spec = {}) {
     if (!here()) return null;
     if (live.queued || location.hash !== h0) { undo(); free(); queued(); return null; }
     SUB = { at, href, kind: it ? "item" : "zoom", item: it?.id || null };
-    SUBNOW.in = { how, t0: T0, t1: performance.now() };
+    SUBNOW.in = { how, t0: T0, t1: performance.now(), keys: KEYS_IN };
     veilUp();
     location.hash = href;
     return how;
   };
   return (async () => {
     const mix = live.mix || nowMix(), hv = hvOf(root);
+    KEYS_IN = 0;
     if (zl) { el = zl; T0 = performance.now(); await play(el, zoomFrames(fit2d(spec.rect, hv), hv, true), SUBV.zoomMs); return land("zoom"); }
     const plan = pushPlan(at, it);
     const r = await pushRigFor(at, it.id, mix, GL_WAIT); // 有路上的關鍵格（劃線本）就用那一條
@@ -1452,6 +1454,7 @@ export function enterSub(spec = {}) {
       wrap = document.createElement("div"); wrap.className = "pl-walk pl-glw pl-push";
       wrap.append(g.canvas, L.o); live.box.append(wrap); fasten(L, q);
       const seg = { kind: "push", P0: plan.P0, P1: r.P1 || plan.P1 }; // (有終點那張關鍵格：停在它的位置)
+      KEYS_IN = r.lam ? r.path.length - 1 : 0;
       const draw = (u) => { const pose = segPose(seg, u); if (!glDraw(g, pose, weightsAt(r, pose), { F: F_PX, c: VP, dbg: PROBE.dbg, tone })) return false; carryLayer(L, pose, true); live.pose = pose; return true; };
       if (draw(0)) {
         T0 = performance.now();
@@ -1563,7 +1566,7 @@ function subArrive(root) {
       const seg = { kind: "push", P0: r.P1 || plan.P1, P1: plan.P0 };
       const draw = (u) => { const pose = segPose(seg, u); if (!glDraw(g, pose, weightsAt(r, pose), { F: F_PX, c: VP, dbg: PROBE.dbg, tone })) return false; carryLayer(L, pose, true); live.pose = pose; return true; };
       if (draw(0)) {
-        SUBNOW.out = { how: "gl", t0: performance.now(), t1: 0 };
+        SUBNOW.out = { how: "gl", t0: performance.now(), t1: 0, keys: r.lam ? r.path.length - 1 : 0 };
         st = live.box.querySelector(".pl-st"); if (st) st.style.visibility = "hidden";
         await fadeLeave(ls, SUBV.fade);
         if (!here()) return;
