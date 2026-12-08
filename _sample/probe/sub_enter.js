@@ -20,7 +20,20 @@
     { slug: "test-war-and-peace", title: "戰爭與和平", author: "托爾斯泰", original: "", year: 1869, of: 361, start: "2024-01-02", done: "2024-12-27", shown: true },
     { slug: "test-moby-dick", title: "白鯨記", author: "梅爾維爾", original: "", year: 1851, of: 135, start: "2025-01-03", done: "2025-05-20", shown: true },
     { slug: "test-middlemarch", title: "米德鎮的春天", author: "喬治・艾略特", original: "", year: 1872, of: 86, start: "2025-06-01", done: "2025-10-30", shown: true }];
-  const want = JSON.stringify(books);
+  const want = JSON.stringify(books), ONLY = q.get("only") || "";
+  // 停頓在哪：每格時間（自己記，不靠 __stat）＋事件（換網址、幕／leave 層上下、.pl-sv-root 掛上、subInfo 的第一格與到了）
+  const FR = []; { const tk = (t) => { FR.push(t); requestAnimationFrame(tk); }; requestAnimationFrame(tk); }
+  const EV = [], ev = (n) => EV.push([performance.now(), n]);
+  addEventListener("hashchange", () => ev(`hash ${location.hash.slice(0, 28)}`), true);
+  new MutationObserver((ms) => { for (const m of ms) { for (const n of m.addedNodes) if (n.classList) ev(`+${n.className.split(" ")[0]}`); for (const n of m.removedNodes) if (n.classList) ev(`-${n.className.split(" ")[0]}`); } }).observe(document.body, { childList: true });
+  const gaps = (t0, t1, info) => {
+    const xs = [...EV.filter(([t]) => t >= t0 - 5 && t <= t1)];
+    if (info?.t0) xs.push([info.t0, "first"]); if (info?.t1) xs.push([info.t1, "landed"]);
+    xs.sort((a, b) => a[0] - b[0]);
+    const fs = FR.filter((t) => t >= t0 && t <= t1), g = [];
+    for (let k = 1; k < fs.length; k++) if (fs[k] - fs[k - 1] > 40) { const before = xs.filter(([t]) => t <= fs[k]).slice(-2).map(([t, n]) => `${n}@${(t - t0).toFixed(0)}`).join(","); g.push(`${(fs[k - 1] - t0).toFixed(0)}→${(fs[k] - t0).toFixed(0)}(${(fs[k] - fs[k - 1]).toFixed(0)}) 前：${before}`); }
+    return `停頓 ${g.join("｜") || "無"}｜事件 ${xs.map(([t, n]) => `${n}@${(t - t0).toFixed(0)}`).join(" ")}`;
+  };
   if (localStorage.getItem("rm.serial.shelf") !== want) { localStorage.setItem("rm.serial.shelf", want); location.reload(); return; }
   const ef = await import("../../assets/enfilade.js"), sv = await import("../../assets/palace/subview.js"), SUITE = await import("../../assets/palace/suite.js");
   const pl = () => document.querySelector(".pl"), at = () => pl()?.dataset.at;
@@ -79,6 +92,7 @@
     const inf = ef.subInfo()[dirn], fresh = inf && inf !== info0, how = fresh ? inf.how : "none", st = fresh && inf.t0 ? `+${(inf.t0 - t0).toFixed(0)}ms` : "+0ms";
     const line = `${c0}–${clock()} ${label.padEnd(26)} [${how}] start ${st} move ${window.__stat(t0, t1)} | all ${window.__stat(t0, t2 + 200)}  ${pair} ${SIM ? " （模擬子畫面）" : ""}${ok ? "" : `  （沒做到：${scene()}）`}  到達 ${(t1 - t0).toFixed(0)} ms`;
     if (rec) out.push(line); else log(`截圖輪 ${line}`);
+    log(`${label} ${gaps(t0, t2 + 200, inf)}`);
     await sleep(400);
     return ok;
   };
@@ -106,7 +120,14 @@
     // ① 站上點：劃線本
     const mk = document.querySelector('.pl-bibliothek-tap a[data-do="marks"]');
     if (!mk) { out.push("紅 書牆站上找不到劃線本的熱區"); break; }
+    // ② 返回：在子畫面往上滑（subview.js goBack：站內走過 → history.back()）
+    const back = async (label, from) => run(label, async () => {
+      if (SIM && svRoot()) { const r = svRoot().getBoundingClientRect(); await drag(r.left + r.width / 2, r.top + r.height * 0.62, r.left + r.width / 2 + 4, r.top + r.height * 0.62 - 200); }
+      else history.back();
+      if (shots) { await sleep(SIM ? 380 : 300); await grab(`${dir}/${slotLabel}_${label.replace(/\s+(shots|\d+)$/, "").replace(/\s/g, "_")}_mid.png`); }
+    }, `${from}→#/shelf`, outDone, { tail: 900, dirn: "out", rec });
     let grabbed = false;
+    if (ONLY !== "book") {
     await run(`enter marks${tg}`, async () => {
       if (shots) holdMount = true;
       await tap(mk);
@@ -117,14 +138,9 @@
       }
     }, "#/shelf→#/marks", inDone("#/marks"), { tail: 900, rec });
     await sleep(900);
-    // ② 返回：在子畫面往上滑（subview.js goBack：站內走過 → history.back()）
-    const back = async (label, from) => run(label, async () => {
-      if (SIM && svRoot()) { const r = svRoot().getBoundingClientRect(); await drag(r.left + r.width / 2, r.top + r.height * 0.62, r.left + r.width / 2 + 4, r.top + r.height * 0.62 - 200); }
-      else history.back();
-      if (shots) { await sleep(SIM ? 380 : 300); await grab(`${dir}/${slotLabel}_${label.replace(/\s+(shots|\d+)$/, "").replace(/\s/g, "_")}_mid.png`); }
-    }, `${from}→#/shelf`, outDone, { tail: 900, dirn: "out", rec });
     await back(`back marks${tg}`, "#/marks");
     await sleep(1200);
+    }
     // ③ 近看（房間自己的放大），再點一本書（近看裡點）
     const close = document.querySelector('.pl-bibliothek-tap a[data-do="close"]');
     if (!close) { out.push("紅 書牆站上找不到書架的熱區"); break; }
@@ -159,7 +175,7 @@
   }
 
   // ⑥b 推近中按收藏（排隊的出口）：點劃線本 200 ms 後點分頁列的收藏 → 不進子畫面、快走回前廳
-  {
+  if (!ONLY) {
     await until(() => still("bibliothek.shelf"), 8000);
     await sleep(1500);
     const mk = document.querySelector('.pl-bibliothek-tap a[data-do="marks"]'), nav = document.querySelector('#nav a[href="#/saved"]');
@@ -175,7 +191,8 @@
   }
 
   // ⑦ 在劃線本按下方的「收藏」：快走回前廳，起點是書牆（stationAt 由錨點的 route 反查）
-  {
+  // （宮殿先畫在書牆站、go() 同一個 task 裡就把 data-at 改成前廳：看 data-at 的 oldValue 才看得到起點）
+  if (!ONLY) {
     await until(() => still("bibliothek.shelf"), 8000);
     await sleep(1200);
     const mk = document.querySelector('.pl-bibliothek-tap a[data-do="marks"]');
@@ -183,8 +200,8 @@
     await until(inDone("#/marks"), 6000);
     await sleep(1200);
     const firstAt = [];
-    const mo = new MutationObserver(() => { const a = at(); if (a && firstAt[firstAt.length - 1] !== a) firstAt.push(a); });
-    mo.observe(document.getElementById("main"), { subtree: true, childList: true, attributes: true, attributeFilter: ["data-at"] });
+    const mo = new MutationObserver((ms) => { for (const m of ms) if (m.type === "attributes" && m.target.classList?.contains("pl")) { if (m.oldValue && firstAt.at(-1) !== m.oldValue) firstAt.push(m.oldValue); const a = m.target.dataset.at; if (a && firstAt.at(-1) !== a) firstAt.push(a); } });
+    mo.observe(document.getElementById("main"), { subtree: true, attributes: true, attributeFilter: ["data-at"], attributeOldValue: true });
     const nav = document.querySelector('#nav a[href="#/saved"]');
     const c0 = clock(), t0 = performance.now();
     nav?.click(); // app.js 的 #nav 聽 click（efRushHome），<a> 自己換網址
