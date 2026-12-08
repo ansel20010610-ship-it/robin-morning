@@ -1,0 +1,740 @@
+{
+ "id": "koenigin_nacht",
+ "note": "夜之后曇花（三、8 花二）：攀緣仙人掌的細長莖（主幹直立往後仰，兩根細莖螺旋纏上去）＋細刺（scale spine，不用 tuft）＋氣根（branch 往下垂）；頭頂一朵碗大的白花（bloom 兩層瓣、雄蕊、白色星狀柱頭），外圈細長金褐萼片往後翻像一圈光；花下兩點眼。",
+ "outputs": [
+  "layers",
+  "pages"
+ ],
+ "view": {
+  "elev": 20.0,
+  "light": [
+   -0.25,
+   -0.2,
+   1.0
+  ],
+  "fit": [
+   340,
+   30,
+   860,
+   870
+  ]
+ },
+ "caps": true,
+ "spine": [
+  [
+   578.6,
+   396.5,
+   440.0
+  ],
+  [
+   578.6,
+   430.5,
+   406.5
+  ],
+  [
+   578.6,
+   464.5,
+   372.9
+  ],
+  [
+   578.6,
+   498.4,
+   339.4
+  ],
+  [
+   580.6,
+   532.4,
+   305.8
+  ],
+  [
+   588.1,
+   566.3,
+   272.3
+  ],
+  [
+   596.5,
+   600.3,
+   238.8
+  ],
+  [
+   604.5,
+   634.2,
+   205.2
+  ],
+  [
+   611.0,
+   668.2,
+   171.7
+  ],
+  [
+   615.0,
+   702.1,
+   138.2
+  ],
+  [
+   615.9,
+   736.1,
+   104.6
+  ],
+  [
+   613.7,
+   770.0,
+   71.1
+  ],
+  [
+   608.7,
+   804.0,
+   37.5
+  ],
+  [
+   601.5,
+   838.0,
+   4.0
+  ]
+ ],
+ "radius": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0.012,
+   17,
+   17
+  ],
+  [
+   0.04,
+   25,
+   24
+  ],
+  [
+   0.09,
+   27.5,
+   26.5
+  ],
+  [
+   0.15,
+   26,
+   25
+  ],
+  [
+   0.22,
+   21,
+   20.5
+  ],
+  [
+   0.4,
+   19,
+   18.5
+  ],
+  [
+   0.6,
+   19.5,
+   19
+  ],
+  [
+   0.8,
+   21,
+   20.5
+  ],
+  [
+   0.93,
+   23.5,
+   23
+  ],
+  [
+   0.985,
+   19,
+   19
+  ],
+  [
+   1,
+   0,
+   0
+  ]
+ ],
+ "belly": 1.0,
+ "layers": [
+  "shadow",
+  "body",
+  "eyes",
+  "lids"
+ ],
+ "follow": {
+  "eyes": "body",
+  "lids": "body"
+ },
+ "wet": {
+  "*": 0.12,
+  "petal": 0.15
+ },
+ "stipple": {
+  "*": 0.6,
+  "petal": 0.15
+ },
+ "eye": {
+  "s": 0.22,
+  "theta": 0.4,
+  "r": 6.0,
+  "protrude": 0.2,
+  "up": 0.1,
+  "dome": 0.85,
+  "pupil": "round"
+ },
+ "zones": [
+  {
+   "fill": "rib",
+   "alpha": "ribA",
+   "th": [
+    0.78,
+    0.98
+   ],
+   "soft": 2,
+   "hatch": {
+    "main": {
+     "ring": {
+      "h": 7.5,
+      "W": 0.6
+     },
+     "long": {
+      "h": 4.2,
+      "W": 1.35
+     }
+    }
+   },
+   "tone": 0.85
+  },
+  {
+   "fill": "rib",
+   "alpha": "ribA",
+   "th": [
+    1.98,
+    2.2
+   ],
+   "soft": 2,
+   "hatch": {
+    "main": {
+     "ring": {
+      "h": 7.5,
+      "W": 0.6
+     },
+     "long": {
+      "h": 4.2,
+      "W": 1.35
+     }
+    }
+   },
+   "tone": 0.85
+  },
+  {
+   "fill": "crown",
+   "alpha": "crownA",
+   "th": [
+    0,
+    3.1416
+   ],
+   "s": [
+    0,
+    0.07
+   ],
+   "soft": 10
+  }
+ ],
+ "hatch": {
+  "main": {
+   "ring": {
+    "h": 7.5,
+    "W": 0.6
+   },
+   "long": {
+    "h": 4.2,
+    "W": 1.35
+   }
+  }
+ },
+ "tone": {
+  "skin": 0.8,
+  "stripe": 0.55,
+  "amb": 0.36,
+  "spec": 14,
+  "hl0": 0.42,
+  "hl1": 0.8
+ },
+ "palette": {
+  "body": "#5f7a4c",
+  "bodyA": 0.82,
+  "shade": "#1c2414",
+  "edge": "#161c10",
+  "sky": "#cdd6c4",
+  "sheen": "#f8f4e2",
+  "belly": "#7c9460",
+  "bellyA": 0.8,
+  "rib": "#2c3e22",
+  "ribA": 0.85,
+  "ribLit": "#9cb57c",
+  "ribLitA": 0.8,
+  "crown": "#8a6a3c",
+  "crownA": 0.8,
+  "vine": "#6b8452",
+  "vineA": 0.85,
+  "petal": "#fffef9",
+  "petalA": 0.97,
+  "sepalGold": "#b8863a",
+  "sepalGoldA": 0.9,
+  "stamen": "#f1e6b8",
+  "stamenA": 0.92,
+  "anther": "#d9a83a",
+  "stig": "#fffef8",
+  "stigA": 0.95,
+  "bark": "#a08a6a",
+  "barkA": 0.85,
+  "spineC": "#c9b58a",
+  "spineCA": 0.9,
+  "eyeball": "#0e0b09",
+  "iris": [
+   "#4a3214",
+   "#22170a",
+   "#080503"
+  ],
+  "gild": true,
+  "glow": false
+ },
+ "gilt": [
+  [
+   "0",
+   "#6b400e"
+  ],
+  [
+   ".22",
+   "#a8741f"
+  ],
+  [
+   ".42",
+   "#d9ab45"
+  ],
+  [
+   ".58",
+   "#f3d98c"
+  ],
+  [
+   ".7",
+   "#fff4cf"
+  ],
+  [
+   ".82",
+   "#e2b752"
+  ],
+  [
+   "1",
+   "#8c5a15"
+  ]
+ ],
+ "goldBody": [
+  [
+   "0",
+   "#7a4a06"
+  ],
+  [
+   ".12",
+   "#b07a12"
+  ],
+  [
+   ".28",
+   "#e0a92a"
+  ],
+  [
+   ".42",
+   "#f7d45e"
+  ],
+  [
+   ".5",
+   "#fff0b0"
+  ],
+  [
+   ".58",
+   "#f0c040"
+  ],
+  [
+   ".72",
+   "#b8800e"
+  ],
+  [
+   ".86",
+   "#e2ae2e"
+  ],
+  [
+   "1",
+   "#8a560a"
+  ]
+ ],
+ "shinies": {
+  "moon": {
+   "body": "#d3d9df",
+   "bodyA": 0.75,
+   "shade": "#5f6b7a",
+   "edge": "#56606e",
+   "sky": "#f1f6fb",
+   "sheen": "#ffffff",
+   "belly": "#e6ebf0",
+   "bellyA": 0.75,
+   "rib": "#8794a4",
+   "ribLit": "#f4f7fa",
+   "crown": "#b4bcc6",
+   "vine": "#c3ccd5",
+   "petal": "#ffffff",
+   "sepalGold": "#b7c1cc",
+   "stamen": "#eef2f6",
+   "anther": "#c2cad6",
+   "stig": "#ffffff",
+   "bark": "#a7b0ba",
+   "spineC": "#e4e8ec",
+   "eyeball": "#22262e",
+   "iris": [
+    "#4a5262",
+    "#262b36",
+    "#101318"
+   ]
+  },
+  "gold": {
+   "body": "url(#goldBody)",
+   "bodyA": 1,
+   "shade": "#5a2a06",
+   "edge": "#4a2205",
+   "sky": "#fff0b8",
+   "sheen": "#fffbea",
+   "belly": "url(#goldBody)",
+   "bellyA": 0.85,
+   "rib": "#8a560a",
+   "ribLit": "#fff0b0",
+   "crown": "#b07a12",
+   "vine": "url(#goldBody)",
+   "petal": "#fbefc8",
+   "sepalGold": "#c98e1c",
+   "stamen": "#f6dc8a",
+   "anther": "#b8800e",
+   "stig": "#fff8e2",
+   "bark": "#a8741f",
+   "spineC": "#f3d98c",
+   "eyeball": "#1c1206",
+   "iris": [
+    "#3a250a",
+    "#1f1405",
+    "#0c0803"
+   ],
+   "leaf": true,
+   "hammer": true,
+   "glazeA": [
+    0.26,
+    0.3,
+    0.34
+   ]
+  },
+  "blue": {
+   "body": "#eef3f7",
+   "bodyA": 0.66,
+   "shade": "#7f99c0",
+   "edge": "#6c86b0",
+   "sky": "#ffffff",
+   "sheen": "#ffffff",
+   "belly": "#f6f9fb",
+   "bellyA": 0.7,
+   "rib": "#1f4fa6",
+   "ribA": 0.95,
+   "ribLit": "#ffffff",
+   "crown": "#2b5bb0",
+   "vine": "#2856a8",
+   "vineA": 0.92,
+   "petal": "#ffffff",
+   "sepalGold": "#1c4aa0",
+   "sepalGoldA": 0.95,
+   "stamen": "#dfe8f6",
+   "anther": "#1f4fa6",
+   "stig": "#ffffff",
+   "bark": "#3a64b0",
+   "spineC": "#1f4fa6",
+   "eyeball": "#14203a",
+   "iris": [
+    "#2b4a8a",
+    "#16306a",
+    "#0a1838"
+   ]
+  }
+ },
+ "parts": [
+  {
+   "use": "koenigin_vine",
+   "name": "vineA",
+   "from": 0.3,
+   "to": 0.99,
+   "turns": 1.35,
+   "phase": 1.1,
+   "r": [
+    4.5,
+    8
+   ],
+   "lift": 0.5
+  },
+  {
+   "use": "koenigin_vine",
+   "name": "vineB",
+   "from": 0.42,
+   "to": 0.99,
+   "turns": -1.1,
+   "phase": 2.6,
+   "r": [
+    3.5,
+    6.5
+   ],
+   "lift": 0.5
+  },
+  {
+   "use": "branch",
+   "name": "rootA",
+   "on": {
+    "s": 0.36,
+    "th": -1.7
+   },
+   "dir": [
+    -0.55,
+    -0.1,
+    -1
+   ],
+   "len": 62,
+   "r": 2.2,
+   "depth": 2,
+   "fork": 2,
+   "angle": 30,
+   "droop": 0.3,
+   "bend": 0.45,
+   "seed": 3,
+   "fill": "bark",
+   "alpha": "barkA"
+  },
+  {
+   "use": "branch",
+   "name": "rootB",
+   "on": {
+    "s": 0.58,
+    "th": 1.6
+   },
+   "dir": [
+    0.6,
+    -0.1,
+    -1
+   ],
+   "len": 70,
+   "r": 2.4,
+   "depth": 2,
+   "fork": 2,
+   "angle": 28,
+   "droop": 0.3,
+   "bend": 0.45,
+   "seed": 8,
+   "fill": "bark",
+   "alpha": "barkA"
+  },
+  {
+   "use": "branch",
+   "name": "rootC",
+   "on": {
+    "s": 0.8,
+    "th": -1.5
+   },
+   "dir": [
+    -0.7,
+    -0.2,
+    -0.6
+   ],
+   "len": 50,
+   "r": 2.0,
+   "depth": 2,
+   "fork": 2,
+   "angle": 34,
+   "droop": 0.3,
+   "bend": 0.45,
+   "seed": 11,
+   "fill": "bark",
+   "alpha": "barkA"
+  },
+  {
+   "use": "branch",
+   "name": "footA",
+   "root": [
+    589.8,
+    831.6,
+    10
+   ],
+   "dir": [
+    -1,
+    0.2,
+    -0.15
+   ],
+   "len": 46,
+   "r": 3.0,
+   "depth": 2,
+   "fork": 2,
+   "angle": 40,
+   "droop": 0.15,
+   "bend": 0.4,
+   "seed": 21,
+   "fill": "bark",
+   "alpha": "barkA"
+  },
+  {
+   "use": "branch",
+   "name": "footB",
+   "root": [
+    617.8,
+    833.0,
+    10
+   ],
+   "dir": [
+    1,
+    -0.3,
+    -0.15
+   ],
+   "len": 40,
+   "r": 2.8,
+   "depth": 2,
+   "fork": 2,
+   "angle": 40,
+   "droop": 0.15,
+   "bend": 0.4,
+   "seed": 23,
+   "fill": "bark",
+   "alpha": "barkA"
+  },
+  {
+   "use": "scale",
+   "name": "spines",
+   "shape": "spine",
+   "s": [
+    0.2,
+    0.97
+   ],
+   "th": [
+    -2.4,
+    2.4
+   ],
+   "rows": 13,
+   "per": 6,
+   "len": 9,
+   "w": 0.7,
+   "lift": 0.75,
+   "jitter": 0.3,
+   "fill": "spineC",
+   "alpha": "spineCA",
+   "seed": 4
+  },
+  {
+   "use": "bloom",
+   "items": [
+    {
+     "name": "kn",
+     "at": [
+      578.6,
+      382.0,
+      454.0
+     ],
+     "face": [
+      0.12,
+      -0.75,
+      1.0
+     ],
+     "spin": 8,
+     "sepals": {
+      "n": 22,
+      "len": 150,
+      "w": 4.2,
+      "back": 0.32,
+      "fill": "sepalGold",
+      "alpha": "sepalGoldA"
+     },
+     "petals": {
+      "n": 14,
+      "len": 104,
+      "w": 19,
+      "cup": 0.45,
+      "rings": 2,
+      "fill": "petal",
+      "alpha": "petalA",
+      "step": 6,
+      "res": 16,
+      "shape": [
+       [
+        0,
+        0.18
+       ],
+       [
+        0.15,
+        0.45
+       ],
+       [
+        0.3,
+        0.7
+       ],
+       [
+        0.45,
+        0.88
+       ],
+       [
+        0.6,
+        0.98
+       ],
+       [
+        0.72,
+        0.97
+       ],
+       [
+        0.82,
+        0.86
+       ],
+       [
+        0.9,
+        0.64
+       ],
+       [
+        0.96,
+        0.34
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     },
+     "stamens": {
+      "n": 24,
+      "len": 54,
+      "r": 0.7,
+      "anther": 2.6,
+      "spread": 0.35
+     }
+    },
+    {
+     "name": "st",
+     "at": [
+      582.2,
+      361.5,
+      484.0
+     ],
+     "face": [
+      0.12,
+      -0.75,
+      1.0
+     ],
+     "petals": {
+      "n": 9,
+      "len": 13,
+      "w": 2.6,
+      "cup": 0.15,
+      "fill": "stig",
+      "alpha": "stigA",
+      "step": 6
+     }
+    }
+   ]
+  }
+ ]
+}
