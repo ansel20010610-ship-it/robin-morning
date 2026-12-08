@@ -97,10 +97,13 @@
     localStorage.setItem(K1, "1"); localStorage.removeItem(K2);
     const t0 = performance.now(); location.hash = HOME;
     const arrived = await until(() => at() === CRATE && pieces(".pl-st").length === 2, 8000);
-    const anim = arrived && document.getAnimations().some((a) => /pl-musikzimmer-sheet/.test(String(a.effect?.target?.className || "")));
+    const anim = arrived && (await until(() => pieces(".pl-st").some((e) => e.className.includes("sheet") && e.getAnimations().length), 2000)); // (房間的 wire 在到站 settle 時才接手)
     ok(arrived && anim, `轉到唱片角：.pl-st 底下兩塊都在 ${pieces(".pl-st").length}、白布在動 ${anim}（${(performance.now() - t0).toFixed(0)} ms）`);
-    if (dir && arrived) { await sleep(900); await grab(`${dir}/${slotLabel}_unveil_slide_mid.png`); }
+    const where = () => pieces("").map((e) => `${e.className.replace("pl-musikzimmer-", "")}∈${[...new Set([e.closest(".pl-st") ? "pl-st" : "", e.closest(".pl-walk") ? "pl-walk" : "", e.closest(".pl-sv-veil") ? "veil" : ""])].filter(Boolean).join("/") || e.parentElement?.className}${e.getAnimations().length ? "（在動）" : ""}`).join(", ");
+    for (let k = 0; k < 6; k++) { log(`unveil 到站後 ${k * 150} ms：.pl-st ${document.querySelectorAll(".pl-st").length} 個、.pl-walk ${document.querySelectorAll(".pl-walk").length} 個｜${where()}｜unveiled ${localStorage.getItem(K2)}｜moving ${moving()}`); await sleep(150); }
+    if (dir && arrived) { await sleep(100); await grab(`${dir}/${slotLabel}_unveil_slide_mid.png`); }
     await sleep(3200);
+    log(`unveil 滑完：${where()}`);
     ok(pieces(".pl-st").length === 0 && pieces("").length === 0 && localStorage.getItem(K2) != null, `滑完：兩塊都拿掉（剩 ${pieces("").length}）、unveiled＝${localStorage.getItem(K2)}`);
     if (dir) await grab(`${dir}/${slotLabel}_unveil_after.png`);
     post(`END ${out.join("\n")}\n斷言紅 ${fails} 條`);
