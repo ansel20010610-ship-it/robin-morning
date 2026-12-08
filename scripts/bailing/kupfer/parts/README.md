@@ -1,5 +1,9 @@
 # 部位模組（parts/）給畫師看
 
+> **凍結（12-08）**：三、7 共用部位做完。build.mjs、beak、feather、wing、pattern、fin、appendage、glass、frog 只給參數，不改程式。要改先在接力單提。
+> 參數全表在本檔最後「參數表」。40 種各從哪組參數起手，見 `接力單_附件/三7_1208/共用部位/參數表.md`。
+> 看圖用 `look.mjs`，見「一鍵看圖」。
+
 一條進化線的畫師只動兩樣東西：自己的原稿 `scripts/bailing/kupfer/<id>.json`，需要新部位時再加 `parts/<名>.mjs`。`build.mjs` 不用改。
 
 **掛法**：在原稿加 `"parts": [{ "use": "<名>", …參數 }]`，同一個模組可以掛好幾次。進化階用 `extends` 時陣列整個換掉，`parts` 要整串重寫。
@@ -128,3 +132,132 @@ export default function (ctx, spec) {           // spec＝原稿 parts 裡那一
     - 再來是遮擋用的外形（銅版、速寫各一份）。
     - 小片可以把 `barbs.step` 放大。
   - 對照：molch2 一隻 1.35 MB。
+
+## 一鍵看圖 `look.mjs`
+
+```
+~/.bun/bin/bun scripts/bailing/kupfer/look.mjs <id 或 原稿.json> --out <暫存夾> [--frag moon|gold|blue|form-<鍵>] [--page engraving|sketch|silhouette|lids] [--no-build] [--name 檔名開頭]
+```
+
+- 會產生一次，再用 Chrome headless 截三張原尺寸 PNG（不拼成一張），約 6 秒：
+  - `<名>_整隻.png`：1200×900，典藏的疊層。
+  - `<名>_頭部2x.png`：以近側眼為中心放大 2 倍。
+  - `<名>_402寬.png`：402×874，iPhone 的實際寬。
+- 一律 `--out` 到暫存夾，不寫進工作樹。
+- `--no-build` 只重截。
+- `--page lids` 看閉眼。
+- 不是 WebKit：手機上的樣子還是要等 WebKit 那一關。
+
+## 參數表
+
+模組的細節以各檔檔頭為準。這裡給畫師查參數名、預設值與寫法，不必讀 build.mjs。
+沒寫的參數一律等於「以前的樣子」：nacht2、frosch2、molch2、molch3 重產逐位不變。
+
+### A. 原稿（build.mjs）欄位速查
+
+| 欄位 | 寫法／預設 | 說明 |
+|---|---|---|
+| `id` | 字串 | 沒寫就用檔名 |
+| `extends` | `"nacht2"` | 物件逐鍵合併；**陣列（limbs、radius、parts、zones…）整串換掉**，要整串重寫 |
+| `spine` | `[[X, Y, z]…]` | 中軸。畫面座標（1200×900，適配畫框前）＋離地高 z |
+| `radius` | `[[s, 半寬, 半高]…]` | 沿中軸 s（0 吻端～1 尾尖）的截面；兩端寫 0 收尖 |
+| `belly` | 1 | 腹側半高倍數（>1 腹鼓） |
+| `view` | `{ elev, light:[x,y,z], fit:[x0,y0,x1,y1] }` | 俯角（度）、光向、適配畫框 |
+| `tone` | `{ skin, stripe, amb, spec, hl0, hl1 }` | 明度；**stripe 比 skin 小＝花紋刻深**（pattern 的 dark 也照它） |
+| `palette` | `{ 鍵: 色 }` | 色與不透明度（`xxxA`）。模組用到的鍵都要有 |
+| `seams` | `{ neck, tail, under, over }` | 切成 head／body／tail 三個單元；沒寫＝一個 body |
+| `layers`／`stack`／`follow`／`pivots` | 預設 shadow／tail／body／head／eyes／lids | 鳥要 `wing`、`branch` 層就自己寫全 |
+| `limbs` | `[{ name, side, at, root, joints, prof, toes? }]` | 核心四肢（管）。蛙類用 frog 模組 |
+| `eye` | `{ s, theta, r, protrude, up, dome, pupil?, ring? }` | 沒寫＝無眼 |
+| `eye.far` | 不寫／`"hide"`／`"clip"` | **新**。hide＝不畫遠側眼（鳥、魚、蛇）；clip＝照畫、被頭的外形遮掉（蛙蟾，閉眼也跟著閉） |
+| `eye.glow` | `{ fill:"eyeGlow", r:2.4, alpha:0.7 }` | **新**。燈一樣的眼（柔光暈），調色盤要有 eyeGlow |
+| `eye.ring` | `{ w, fill:"eyeRing", alpha? }` | 眼圈 |
+| `wet` | 1；數字或 `{ "*":…, 單元名／kind:… }` | 濕亮（0 啞光） |
+| `stipple` | 1；數字或 `{ "*":…, "main":…, 單元名:… }` | **新**。點刻多寡（只調皮膚，花紋裡的不動）；光滑皮膚 0.3～0.5 |
+| `zones` | `[{ fill, alpha?, th, s?, soft:5, round?, signed?, units?, onlyIn?, tone? }]` | 底色分區。**新** `tone`：1.15＝淺一點（排線疏、點刻少），0.85＝深 |
+| `stripes` | 蠑螈的赤紋 | 沒寫、調色盤也沒有 stripe 鍵＝不出赤紋層（**新**：不用再寫空的 stripe 鍵） |
+| `mouth`、`gular`、`nostril`、`parotoid`、`costal`、`warts`、`pores`、`tailRings`、`crown` | 照 molch2／molch3 | 兩棲專用的細節，有寫才畫 |
+| `gilt`、`shinies`、`forms` | 照 nacht2 | 描金漸層、異色（#moon／#gold／#blue）、形態（#form-鍵） |
+| `parts` | `[{ use, …, onlyIn?, wet?, shadow?, silhouette?, stipple?, inner? }]` | 掛模組；這幾個共用開關寫在那一項＝整個模組都照它 |
+
+單元（模組回的）可以多寫的新欄位：
+- `inner:true`：身體裡的東西。不墊紙底、不擋身體排線、預設不投影不進剪影。
+- `layer:"eyes"`／`"lids"`：畫在眼睛上面。lids 層的不進銅版、速寫、剪影、投影。
+- `stipple`：數字。
+- 模組登記線法：`ctx.kind(名, 設定, { shared:true })` 可以多個模組共用同一個名字。
+- 外物的線法寫 `hammer:false`，#gold 時不被錘成金屬。
+
+### B. 模組
+
+**beak**（喙）`{ "use":"beak", at:0.02, len:80, width:12, depth:14, gape:7, pitch:-4, drop, hook:0.05, lower, fill:"beak", alpha:"beakA", pale?, mouth?, layer:"head", after:"head" }`
+- `shape`：`cone`（預設）／`needle`／`wide`／`hook`（hook 預設 0.3）／`slender`（curve 預設 16）。
+- `curve`：度。
+- `flange`：`{ fill, w, alpha? }`，嘴角嫩黃。
+- `tip`：`{ fill, s:0.7, soft? }`，喙尖換色。
+- `oneEye` 只留給 nacht2；新原稿用 `eye.far:"hide"`。
+- 圖：`beak_變體.png`。
+
+**feather**（羽）
+- `what:"tail"`：`at:0.93, up:0.25, n:6, len:300, w:16, droop:0, spread:16, roll:40, round:0.1, bend:0.012, fill:"tailF", alpha:"tailFA", fringe?, barbs?, rachis:1.5, coverts?, under?`
+  - **新** `fork`：0～2，叉尾。
+  - **新** `tips`：`{ fill, len:0.18 }`，尾端換色。
+  - **新** `spots`：`{ at:0.85, r:7, fill, core?:{ r, fill } }`，圓點與眼斑。
+- `what:"tract"`：體羽覆瓦，`s, th, rows, cols, len, w, lift, fill, alpha, barbs, rachis, layer, after`。
+- **新** `what:"crest"`：`at:0.06, th:0, n:7, len:60, w:7, pose:"up"|"back"|"fan"|"plumes", spread, lean, span:0.06, fill:"crest", alpha:"crestA", tips?:{ fill, len:0.2 }, layer:"head", after:"head"`。
+- **新** `what:"fluff"`：`s:[0.02,0.9], n:40, len:14, w:6, back:35, edges:"both"|"top"|"bottom", fill:"body", alpha:"bodyA"`，絨毛輪廓。
+- 圖：`feather_變體.png`。
+
+**wing**（翅）
+- 收攏（預設）：`at:0.34, th:-0.62, len:300, depth:130, droop, tilt:16, wrap:0.4, out:4, before:"head", layer:"wing"`。
+  - 各排 `primaries／secondaries／tertials／greater／median／lesser／alula／scapulars`：`{ n, len, w, fill, alpha?, fringe? }`，寫 false 不畫。
+  - **新** `primaries.reach`：1，尖長翅寫 1.4～1.5。
+  - **新** `primaries.fan`：度，翅尖散開。
+  - **新** `primaries.shape`。
+- **新** `pose:"spread"`：`len:400, raise:25`（照天算，0 直舉、90 平伸）`, hand:30, arm:0.4, tilt:10, primLen:0.5, secLen:0.3`。
+  - `base`：翅膜，預設畫，可寫 false 或 `{ fill, alpha }`。
+  - `far`：`{ scale:0.85, fill?, alpha?, layer:"body", before:"body" }`，遠側翅畫在身體後。
+  - 各排寫 n、w、fill（預設片數、寬比收攏翅多）。
+- **新** `pose:"blur"`：`raise:10, sweep:34, copies:4, alpha:"blurA"`，調色盤 blurA 0.2～0.35。
+- 圖：`wing_變體.png`。張開的翅片數多，注意 1600 KB。
+
+**pattern**（花紋）
+- `line`、`patches`：照舊，見檔頭。
+- **新** `bands`：`{ at:[[s0,s1]…] 或 {from,to,n,width}, th:[0,π], fill?, dark?, soft:3 }`。
+- **新** `spots`：`{ pts:[[s,th,r]…] 或 row:{from,to,n,r}, fill?, dark? }`。
+- **新** `streaks`：`{ n:30, seed, s, th, len:[0.03,0.08], w:2, dark:0.8 }`，只刻線。
+- **新** `rings`：`{ at:[s,th], r:[…大到小], fills:[…], dark, lw:1.4 }`。
+- **新** `gradient`：`{ s, th, fills:[…], soft:14, signed }`。
+- **新** `scales`：`{ s, th, size:18, depth:2 }`，size 不要小於 15。
+- `fill`＝上色，每塊約 5 KB；`dark`＝只刻線，不加大小。dark 的方向照 tone.stripe。
+- 圖：`pattern_變體.png`。
+
+**fin**（鰭，**新**）共用：`fill:"fin", alpha:"finA", rays:{ step:4, W:0.8, angle? }, wet:0.6, layer／after／before, name`。
+- `type:"crest"`：`from:0.6, to:0.95, th:0, height:40`（或 `[[q,高]…]`）`, lean:60, edge:"smooth"|"scallop"|"spiky", teeth:6, depth:0.35, toothLean, curl, seg`。
+- `type:"paired"`：`at:0.3, th:2.0, side:"both", len:46, w:20, back:40, down:30`。
+- `type:"caudal"`：`len:70, w:46, fork:0, spread:28`。
+- 圖：`fin_變體.png`。
+
+**appendage**（附肢，**新**）
+- `type:"feeler"`：`at:0.05, th:0.8`（或 `root:[X,Y,z]`）`, side:"both", joints:[[往前,往外,往上]…], r:2.4, tip:0.35, wave:0, waves:2, knob?:{ r, fill:"eyeDot" }, fill:"feeler", wet:0.5`。
+- `type:"gill"`：`at, th, n:3, len:42, w:7, spread:60, lift:25, back:35, bend:0.12, step:2.2, rachis:1.6, fill:"gill", wet:0.3`。
+- 圖：`appendage_變體.png`。
+
+**glass**（透明身體裡的東西，**新**，全部是 inner 單元）
+- `gut`：`{ at:0.45, th:-2.2, k:0.45, turns:2.5, r:22, w:3.2, fill:"gut" }`。
+- `bubbles`：`{ n:9, seed:3, s:[0.25,0.8], th:[-1.2,1.2], k, r:[2,6], fill:"bubble" }`。
+- `bits`：`{ n:2, seed:5, len:[18,30], w:1.2, fill:"straw" }`。
+- 身體本身的透明用原稿調：bodyA 0.4～0.55、`stipple` 低、`wet` 高。
+- 圖：`glass_變體.png`。
+
+**frog**（蛙）`limbs`、`digits`、`farEye`、`ao`、`sac` 照舊，見檔頭。
+- **新** `segs[].bulge`：`[位置, 鼓多少, 寬:0.25]`，可多個。
+- **新** `segs[].prof`：`[[位置, 倍數]…]`。
+- **新** `sac.outw`：預設 `[0.6, 2.8]`。
+- **新** `sac.ink`：預設 1。
+- **新** `sac.gleam`：0～1，另可給 gleamA。
+- 圖：`frog_變體.png`。
+
+**perch**（棲枝）照舊，見檔頭。
+
+變體圖都在 `接力單_附件/三7_1208/共用部位/`，試稿原稿在同夾 `_試稿/<模組>/`，可以 extends 拿去改。
+
