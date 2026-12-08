@@ -578,8 +578,12 @@ async function wallRig(A, B, mix) {
 // 停下那一格是它原樣。
 const PUSHK_WAIT = 200; // 編輯部自訂：點下去最多等關鍵格那一副多久（ready() 備好了就是 0）
 const pushLam = (P0, P1) => { const d = [0, 1, 3].map((i) => P1[i] - P0[i]), n = d.reduce((s, v) => s + v * v, 0) || 1; return (p) => [0, 1, 3].reduce((s, i, k) => s + (p[i] - P0[i]) * d[k], 0) / n; };
-const pushIds = (it) => (it?.quad ? Object.keys(P.ST).filter((id) => P.ST[id].kind === "walk" && id.startsWith(`push.${it.id}.`)) : []);
-const hasPushKeys = (A) => srcOf(A)?.key === A && (P.ST[A]?.items || []).some((it) => pushIds(it).length);
+// 二、5：門檻站也推近（前廳門檻點信插）。門檻站的 items 也有別間望得到的東西（劃線本、唱片箱…），它們的關鍵格是那一間內頁站的（yaw 不同）：
+// 只算朝向跟這一站一樣的。站顯示變體（前廳 12-24～01-06 的聖誕樹 ~weihnacht）時，每一張關鍵格也要顯示同一個變體（有自己的深度）才用；
+// 白布（~drape）沒有對應的關鍵格，照舊不用。
+const shows = (id) => { const s = srcOf(id); return s ? s.key.slice(id.length) : null; }; // ""＝本來的圖、"~weihnacht"…；null＝不能照深度
+const pushIds = (it, A) => (it?.quad ? Object.keys(P.ST).filter((id) => P.ST[id].kind === "walk" && id.startsWith(`push.${it.id}.`) && (!A || Math.abs((P.ST[id].yaw || 0) - (P.ST[A].yaw || 0)) < 0.01)) : []);
+const hasPushKeys = (A) => { const v = shows(A); return v != null && (P.ST[A]?.items || []).some((it) => pushIds(it, A).some((id) => shows(id) === v)); };
 async function pushRig(A, mix) {
   if (!glReady(W, H)) return null;
   const all = await viewsOf([{ id: A, src: srcOf(A), lam: 0 }], mix);
@@ -589,13 +593,13 @@ async function pushKeysRig(A, mix) {
   if (!glReady(W, H) || !hasPushKeys(A)) return null;
   const all = await viewsOf([{ id: A, src: srcOf(A), lam: 0 }], mix);
   if (!all) return null;
-  const r = { kind: "push", A, path: all, lines: {} };
+  const r = { kind: "push", A, path: all, lines: {} }, v = shows(A);
   for (const it of P.ST[A].items || []) {
-    const ids = pushIds(it);
+    const ids = pushIds(it, A);
     if (!ids.length) continue;
     const { P0, P1 } = pushPlan(A, it), lam = pushLam(P0, P1), off = (p) => { const k = lam(p); return Math.hypot(...[0, 1, 3].map((i) => p[i] - (P0[i] + (P1[i] - P0[i]) * k))); };
     const keys = ids.map((id) => ({ id, src: srcOf(id), lam: lam(poseOf(P.ST[id])) })).sort((a, b) => a.lam - b.lam);
-    if (ids.some((id) => Math.abs((P.ST[id].yaw || 0) - P0[2]) > 0.01 || off(poseOf(P.ST[id])) > 0.01) || keys.some((k) => !k.src || k.lam <= 0.01 || k.lam > 1.01)) continue;
+    if (ids.some((id) => Math.abs((P.ST[id].yaw || 0) - P0[2]) > 0.01 || off(poseOf(P.ST[id])) > 0.01) || keys.some((k) => !k.src || shows(k.id) !== v || k.lam <= 0.01 || k.lam > 1.01)) continue;
     const vs = await viewsOf([all[0], ...keys], mix).catch(() => null);
     if (!vs) continue;
     const last = keys[keys.length - 1];
@@ -1119,6 +1123,9 @@ function ready(at) {
   if (i >= 0 && i + 1 < P.ORDER.length) jobs.push(["step", ax, P.ORDER[i + 1]]);
   if (i > 0) jobs.push(["step", P.ORDER[i - 1], ax]);
   for (const a of [P.ORDER[i], P.ORDER[i - 1], P.ORDER[i + 1]].filter(Boolean)) for (const [id, e] of Object.entries(P.ST)) if (e.kind === "page" && e.axis === a) jobs.push(["turn", a, id]);
+  // 門檻站上點了推近的（二、5：前廳門檻的信插）：門檻的 items 路由都算 openRoutes，上面那條認不出來——房間模組 export routes 宣告了這一站上的
+  // 錨點才備。排在走路、轉身之後（門檻上最常做的是往前走）
+  if (P.ST[at]?.kind === "axis" && (P.ST[at].items || []).some((a) => ROOMS[P.ST[at].room]?.routes?.[a.id])) { jobs.push(["push", at, at]); if (hasPushKeys(at)) jobs.push(["pushk", at, at]); }
   (async () => {
     for (const [k, A, B] of jobs) {
       if (!mounted() || live.at !== at) return;
@@ -1505,7 +1512,8 @@ function subBack(at) {
   const s = SUB;
   if (!s || s.at !== at || station(location.hash) !== at || bare(LASTHASH.to) !== bare(location.hash)) return null;
   const from = bare(LASTHASH.from), h = bare(s.href), up = h.slice(0, h.lastIndexOf("/"));
-  return from === h || (up.length > 2 && from.startsWith(`${up}/`) && !from.slice(up.length + 1).includes("/")) ? s : null;
+  // （同一層的另一頁不算宮殿的站：信插 #/saved/list 的上一層是 #/saved，#/saved/plan、#/saved/<房間> 是站，從那裡回來不是從信插回來；二、5）
+  return from === h || (up.length > 2 && from.startsWith(`${up}/`) && !from.slice(up.length + 1).includes("/") && !station(from)) ? s : null;
 }
 const takeLeave = () => { const ls = [...document.querySelectorAll("body > .pl-sv-leave")]; ls.forEach((l) => l.setAttribute("data-sv", "taken")); return ls; };
 function fadeLeave(ls, ms) { // 淡掉、拿掉（叫它的 __svRelease：subview.js 放圖）
@@ -1682,8 +1690,9 @@ export function wireEnfilade(root, d) {
   root.addEventListener("touchcancel", () => { y0 = null; }, { passive: true });
   root.addEventListener("touchend", (e) => gEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY), { passive: true });
   settle();
+  const pulled = subBack(d.at); // （二、5：從信插 #/saved/list 退回前廳，app.js 的 d.enter 也是 true——要拉回就不播進場那一步，兩個動畫不疊在同一張站圖上）
   subArrive(root); // 子畫面退回這一站（二、1）：從 enterSub 進去的拉回；不是的，有 leave 層就快淡掉
-  if (d.enter && !calm() && !swiped()) { // arriving from another tab: the camera settles a step forward as the light comes up (not after the browser's own swipe back: it slid the page in already)
+  if (d.enter && !pulled && !calm() && !swiped()) { // arriving from another tab: the camera settles a step forward as the light comes up (not after the browser's own swipe back: it slid the page in already)
     const st = box.querySelector(".pl-st"), vp = P.ST[d.at].vp;
     st.style.transformOrigin = `${vp[0]}px ${vp[1]}px`;
     st.animate([{ transform: "scale(.965)", opacity: 0.2 }, { transform: "scale(1)", opacity: 1 }], { duration: 900, easing: "cubic-bezier(.2,.7,.2,1)" });
