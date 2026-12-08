@@ -28,7 +28,7 @@ import { crateHtml, wireCrate, deckHtml, fillPlate, playRecord, boxBusy, workNam
 import { medalMonths, medalsHtml, wireMedals } from "./medals.js";
 import { printsHtml, wirePrints, resetPrints, toTop as printOnTop } from "./prints.js";
 import { poemsHtml, wirePoems, toTop as letterOnTop } from "./poems.js";
-import { salonHtml, roomHtml, wireRoom, wallSilk, artistOf as museumArtist, workTitle as museumTitle } from "./museum.js";
+import { salonHtml, roomHtml, wireRoom, wallSilk, artistOf as museumArtist, workTitle as museumTitle, museumWorkView } from "./museum.js";
 import { gamesHtml, wireGames, deskHtml } from "./games.js";
 import { salonRoom, wireSalon, redrawBird, roomMove, arrive } from "./salon.js";
 import { enfiladeHtml, wireEnfilade, walk as efWalk, station as efStation, mounted as efMounted, rushHome as efRushHome, homeFrom as efHomeFrom } from "./enfilade.js"; // sample 丙 (宮殿穿堂)
@@ -484,6 +484,7 @@ function viewMuseum() {
 function viewMuseumWork(date) {
   const list = museum(), i = list.findIndex((w) => w.date === date);
   if (i < 0) { location.replace("#/museum"); return; }
+  if (efStation("#/museum")) { cleanup = museumWorkView(main, { list, date, site: S.cfg.title }); return; } // 宮殿穿堂 二、4: the work alone before the gallery wall (museum.js museumWorkView); the old room below stays for a palace without the gallery
   main.innerHTML = scenePage("Museum", "美術館", "#/museum", `<div class="sc-scene mu-wall museum-scene one">${wallSilk}<i class="sc-lamp"></i>${roomHtml(list, i)}<i class="mu-rail" aria-hidden="true"></i></div>`);
   wireBack();
   wireRoom(main.querySelector(".museum-scene"), list, i);
