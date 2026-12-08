@@ -16,18 +16,22 @@
 //     wx: { cat: clear|cloudy|fog|rain|storm, temp, code, rise, set, moonAge, source: live|cache|stale|offline,
 //           offline: bool（一筆天氣都沒有，用保守天氣：陰、20°C）, filled: 補了幾個整點 },
 //     stirs: [Stir…] 這個時辰的每一處（含已收到、逃走的；畫面照 status 畫）, waiting: 還沒處理的處數,
-//     items: { nectar, silver, shards, gold }, fx: [那天第一次開才有：egg、new(via amber)…（三、11／12 的事，照存即可）] }
+//     items: { nectar, silver, shards, gold }, fx: [那天第一次開才有：egg、new(via amber)…；__blAmber={revive:true} 那一次也有 new(via amber)],
+//     music: 同 G.music()（今日曲目，三、11）, mig: 今天是不是遷徙日（含 __blMig） }
 //   Stir＝{ uid: "日期|key"（meet 用它）, key, kind: base|weather|legend, status: wait|caught|fled,
 //           id, tier: common|uncommon|rare|legendary, legend: bool, shiny: null|"moon"|"gold"|"blue"（art.js 的異色鍵）,
 //           size: null|"giant"|"palm", form: 形態 key|null, habitat: eaves|edge|terrace|null, temper: 一句脾氣,
-//           music, fork: 曲子招來／音叉一線, forced: 被 __blForce 改過, isNew: 還沒收過這一種, seen: 遇過或收過這一種,
+//           music, fork, tune（三、11）：music=true 且 fork=false＝今日曲目招來的樂靈；fork=true＝報紙到了但沒有樂靈對得上、
+//             由音叉一線回應（這時 music 也是 true）；兩個都 false＝一般動靜。tune＝招牠的那一首 { key: topic_key, title: 曲名|null,
+//             comp: 作曲家鍵|null }（只有 music=true 才有，其他 null）,
+//           forced: 被 __blForce 改過, isNew: 還沒收過這一種, seen: 遇過或收過這一種,
 //           trace: { kind, text, known }（蹤跡先行，規則見下）}
 // G.clock()                    此刻 { cal, date, t, slot, until }（不抓網路；天氣沒載過就用天文算的日出日落）。
 //
 // ── 遭遇（一處動靜從開始到結束）──
 // const m = G.meet(uid, { nectar: 0..2 })   開始遭遇、撒幾口花蜜（封頂 rules.catch.nectarMax 與手上的）。
-//   回 { uid, id, tier, legend, isNew, shiny, size, form, nectar: 真的撒了幾口, meetIdx, last, item: 預設拿哪一樣,
-//        items, fx: [legend_meet…] } 或 null（這處已經收到／逃走／不存在）。存檔（花蜜用掉、遇見記上）。
+//   回 { uid, id, tier, legend, isNew, shiny, size, form, music, fork, tune（同 Stir）, nectar: 真的撒了幾口, meetIdx, last, item: 預設拿哪一樣,
+//        items, fx: [legend_meet…] } 或 null（這處已經收到／逃走／不存在）。存檔（花蜜用掉、遇見記上；傳說另記「遇過幾次」）。
 // const r = G.throwBell(uid, { item?: bronze|silver|gold, timing: bool })   拋一次。timing＝畫面判的「最亮那一刻放手」。
 //   item 不給就用 pickItem 的預設；手上沒有那一樣自動換銅鈴。
 //   回 { result: caught|fled|stay, caught, fled, shakes, item: 真的用了哪一樣, p, throws, done, next, fx, made, indiv }
@@ -42,7 +46,10 @@
 //   world.js：caught{id,tier,isNew,shiny,size,indiv}、new{id,via,rarity,skill}、form{id,key}、gold_got{src}、silver_made、
 //     silver_used／gold_used{id}、legend_meet{id,idx,last,isNew,gold}、trace{id,n}（傳說留蹤跡）、letter_done{id}、
 //     amber_found{due}、egg、hatch{id}。三、10 畫 caught、new、evolve、form、gold_got、silver_made 與異色；
-//     legend_meet、trace、amber_found、letter_done、egg、hatch 是三、11／12 的畫面，這裡照存（存檔不丟），畫面現在可以不理。
+//     legend_meet、trace、amber_found、letter_done 是三、11 的畫面；egg、hatch 是三、12。
+//     三、11 在 world.js 的事件上補欄位（不是新事件）：letter_done 加 week（第幾週）、text（信文，species.json letters[].text）、
+//     reward（"gold"）；緊接著的 gold_got{src:"letter"}＝那枚金笛。amber_found 加 date（"YYYY-MM-DD"，學會說哪一天復原）。
+//     legend_meet 的 idx＝這次是第幾格（0 初遇 5%、1、2＝最後一格）、last＝這次帶金笛必收、gold＝手上有沒有金笛。
 //   這裡補：drop{line,id,n,need,ready}（重複收到變一滴靈露；n＝現在幾滴，need＝下一次進化要幾滴，ready＝可以進化成的 id）、
 //     nectar_got{n}、shard_got{n}（碎片；湊滿換銀環時另有 silver_made）。
 //
@@ -64,6 +71,43 @@
 // G.species(id) / G.speciesData() / G.world()   種類表那一筆／整份 species.json／prepare 好的 W（給 world.js 純函式用，例如 catchProbability(G.world(), …)）。
 // G.status()                   { ready, device, saved: 最後一次寫得進去, blocked: 存檔壞了不寫回, wx: 天氣來源, engine, game }。
 // G.reload()                   丟掉記憶體裡的存檔與天氣，下一次 ready() 從 localStorage 重讀（測試、別的分頁改過時用）。
+//
+// ── 三、11：世界連動與特別日子（都同步、不抓網路；「此刻」＝clock() 那一刻，覆寫點照用；ready() 之後才能叫）──
+// G.music()                    今日曲目 { date: 遊戲日期, key: topic_key|null, title: 曲名|null（music.json 的 title；覆寫且不是同一首時 null）,
+//                                comp: 作曲家鍵|null, state: match（有樂靈對得上）|fork（報紙到了、沒對上→音叉一線）|wait（還沒抓到）,
+//                                source: paper|override|null, pending: 正在抓 }。規則見下「今日曲目」。
+// G.sky()                      天象 { date, t, slot, night: 是不是夜,
+//                                moon: { age: 月齡天數, phase: new|waxingCrescent|firstQuarter|waxingGibbous|full|waningGibbous|lastQuarter|waningCrescent,
+//                                        name: 新月／眉月／上弦月／盈凸月／滿月／虧凸月／下弦月／殘月, lit: 亮的比例 0–1, waxing: 漸盈（亮右邊）,
+//                                        new／full／crescent: 照 rules.moon 的判法（world.js 用的同一套） },
+//                                minAlt: rules.star.altitude, stars: [{ key: Lyr…, zh, alt: 此刻在台中的高度°, up: 高度夠（≥ minAlt） }], up: [頭頂的星座 key],
+//                                astra: [{ id, zh, rarity, star, starZh, up: 牠的星座在頭頂, now: 此刻出得來（再加時辰、季節、天氣、生態鏈）, got }]（帶 star 的種）,
+//                                moonKin: [{ id, zh, rarity, moon: new|full|crescent, ok: 月相對, now, form: 此刻的形態|null, got }]（帶 moon 的非傳說種：
+//                                  滿月大梟、新月黑貓、弦月梟） }。
+//                                ※「滿月變大」world.js 沒有這條規則（沒有「滿月時某種變大」的欄位），所以不給；滿月相關只有滿月大梟與滿月鵝（傳說，看 legends()）。
+// G.migration()                遷徙日 { date: 遊戲日期, today: 是不是（含 __blMig）, forced: 是 __blMig 造的, next: 下一個遷徙日, days: ["03-20",…] }。
+// G.letter()                   這一週的學會委託信 { week, key: "YYYY-週", id: l01…l52, season, text: 信文（照 species.json，不另加字）, goal,
+//                                need: 要收幾隻, prog: 收了幾隻, done: 完成了沒, reward: "gold", society: { zh, de, secretaries } }。
+//                                prog／need 只給畫面判斷，不印成「2／3」（v0 第 12 節）。完成那一刻＝throwBell 的 fx 裡 letter_done＋gold_got{src:"letter"}。
+// G.amber()                    琥珀 { pending: [{ found: 撿到那天, due: 復原那天, days: 還有幾天 }]（送在學會的；world.js 撿到就自動送，沒有「拿在手上」）,
+//                                reviveDays, revived: [復原來的個體（圖鑑留著的，舊→新）], today: [今天復原的],
+//                                kinds: [{ id, zh, got, count, first: 第一次復原的日期 }]（rarity amber 的每一種） }。
+//                                復原成哪一種在復原那天才抽（world.js beginDay：沒收過的優先），之前不知道。
+// G.legends()                  傳說與追蹤 [{ id, zh, family, window, windowZh: 窗口說法（windows[].zh）, kind: date|moon|weather, months,
+//                                got, count, meets: 遇過幾次（三、11 起算；同一處走開再回來不重算）, traces: 留過幾次蹤跡（畫成一根根羽毛／鱗片）,
+//                                nextIdx: 下次見面是第幾格, nextP: 那一格不帶金笛的收服機會（rules.legendary.meetingCatch）,
+//                                sure: 下次帶金笛必收（第三次起）, gold: 手上有金笛,
+//                                open: [今天窗口開的時辰], openNow: 此刻這個時辰窗口開而且此刻天氣也對, spent: 這一片已經現身過（oncePerRun，這一片不再抽）,
+//                                next: { date, slots }|null＝今天以後第一個窗口開的日子（日期與月相的窗口才算得出；看天氣的寒流、雷雨、豪雨、梅雨＝null） }]
+//
+// ── 覆寫點（驗收台用；三、10 的 __blNow／__blWx／__blMoon／__blForce 照舊；設了以後發 bl:clock）──
+//   window.__blMusic = "music:xxx"     當今天（遊戲日期）的 topic_key，不抓報紙；只影響之後新抽的動靜（已存的不換）。對不上的鍵＝看音叉一線。
+//   window.__blMig = true              今天當遷徙日：還沒打開過的時辰照遷徙日抽（2–4 處、候鳥加權）；已經打開過的時辰不重抽。
+//                                      要看「整天都是遷徙日」：__blNow 跳到下一個遷徙日（G.migration().next）也可以。
+//   window.__blLetter = { done: true } 下一次收到（任何一隻）就算這週的信達成：letter_done＋金笛照 world.js 給。同一個物件只用一次；
+//                                      這週已完成就沒有作用。社長在 iPhone 走一遍：G.letter() 看信 → 設它 → 收一隻 → 完成、拿到金笛。
+//   window.__blAmber = { find: true }  下一次遭遇結束（收到或逃走）一定撿到琥珀（送學會、reviveDays 天後復原）。同一個物件只用一次。
+//   window.__blAmber = { revive: true } 下一次 look()：學會裡的琥珀現在就復原（look().fx 有 new{via:"amber"}）；學會裡沒有就不用掉、留到有。
 //
 // ── 一次打開到收服（呼叫範例）──
 //   await G.ready();
@@ -106,17 +150,29 @@
 //   夜的 until 會 >1440，例如 1798＝隔天 05:58；首頁要比，日曆日期＝date 就用此刻分鐘，＝date 隔天就用分鐘＋1440）。
 //   rise／set＝date 那一天台中日出日落（午夜後分鐘，同 riseSet）：首頁小鏡 lens.js 紀錄過期時拿它算時辰（主線 12-08）。
 //   這個時辰還沒打開過（沒抽）就不寫，舊的那份過了 until 自然作廢。
-// 今日曲目：musicKey 一律 null（三、11 才接）。world.js 對 null 的處理是夜裡第一處由音叉一線回應，接上之前會變成「每晚第一處都是音叉」，
-//   所以三、10 先在 beginDay 後把 today.music 標成用過（夜裡不出曲子招來的那一處；樂靈本來就是「其中一處是牠、不多加」，總數不變）。
-//   三、11 接今日曲目時拿掉 MUSIC_HOLD（編輯部自訂 12-08，窗 3）。
+// 今日曲目（三、11 接上，拿掉三、10 的 MUSIC_HOLD；編輯部自訂 12-08，窗 4）：
+//   哪一天：遊戲日期（rules.slots.nightDate＝夜算傍晚那一天）的報紙古典欄 content/issues/<遊戲日期>/music.json 的 topic_key，
+//   world.js musicKeyOf 換成作曲家鍵當 ctx.musicKey。game.js 自己抓（不 import app.js），ready() 與每次 look() 都先踢一下、不等它
+//   （不擋畫面第一格；look() 本來就在等天氣，等完時曲子到了就用，沒到就照下面 a）。
+//   抓到就存 rm.bailing.music = { "YYYY-MM-DD": { key: topic_key|null, title: 曲名|null, at } }（留最近 3 天；同一天抓到一次就記住，離線重開也用）。
+//   抓不到（離線、404、還沒出刊、逾時）不記，5 分鐘內不再試（MUSIC_RETRY_MIN）。那一天 07:30 以前不抓（還沒出刊；晨用不到曲子），
+//   免得 404 留在 console。
+//   兩種要分清楚：
+//   a. 還沒抓到（state "wait"）：夜的時辰「曲子那一處」先保留、不消耗——openAt 前把 today.music 暫時標成用過、openAt 後還原，
+//      所以這一處照一般抽、音叉一線也不頂上去；同一晚之後曲子到了、又有新的動靜（天氣一變多的那一處）才由曲子招來。
+//   b. 抓到了但沒有種類對得上（musicKeyOf 回 null，或 music.json 沒有 topic_key；state "fork"）：照 world.js 由音叉一線回應（設計，不是錯）。
+//   已經存下的動靜不會因為曲子晚到而換隻（動靜照三、10 的規矩：第一次打開就存、之後只讀存檔）。
+//   window.__blMusic = "music:xxx"：驗收台的覆寫，設了就當今天（遊戲日期）的 topic_key（不抓網路；曲名有那天快取且同一首才給），
+//   照三、10 發 bl:clock 重畫；只影響之後新抽的那一處（已存的不換）。
 
 import * as E from "./world.js";
-const MUSIC_HOLD = true; // 見檔頭「今日曲目」
 import * as A from "./astro.js";
 
-export const GAME = "game.js 2026-12-08 v1";
+export const GAME = "game.js 2026-12-08 v2";
 export const SAVE_V = 1;
-export const KEYS = { save: "rm.bailing.save", bad: "rm.bailing.save.bad.", device: "rm.bailing.device", wx: "rm.bailing.wx", glance: "rm.bailing.glance" };
+export const KEYS = { save: "rm.bailing.save", bad: "rm.bailing.save.bad.", device: "rm.bailing.device", wx: "rm.bailing.wx", glance: "rm.bailing.glance", music: "rm.bailing.music" };
+export const MUSIC_RETRY_MIN = 5;
+const PAPER_MIN = 450; // 07:30 出刊
 export const WX_URL = "https://api.open-meteo.com/v1/forecast?latitude=24.1477&longitude=120.6736&hourly=weather_code,temperature_2m,precipitation,precipitation_probability,visibility,cape&daily=sunrise,sunset,weather_code,precipitation_sum&timezone=Asia%2FTaipei&past_days=2&forecast_days=3";
 export const WX_MAX_AGE_MIN = 60;
 export const NAME_MAX = 12;
@@ -126,8 +182,11 @@ const CATS = ["clear", "cloudy", "fog", "rain", "storm"];
 const FORCE_TIERS = ["common", "uncommon", "rare", "legendary"];
 const SHINY_ART = { moonwhite: "moon", goldleaf: "gold", blueware: "blue" }; // species.json rules.shiny.kinds → art.js 的異色鍵
 const OFF_HOUR = { code: 3, temp: 20, precip: 0, precipProb: 0, visibility: 20000, cape: 0 }; // 保守天氣：陰、20°C（不會觸發寒流、雷雨、霧）
-const MUSIC_KEY = null; // 今日曲目：三、11 才接
 const SPECIES_URL = new URL("./species.json", import.meta.url).href;
+const ISSUES_URL = new URL("../../content/issues/", import.meta.url).href; // 報紙：<遊戲日期>/music.json
+const MUSIC_KEEP_DAYS = 3;
+const PHASES = [["new", "新月"], ["waxingCrescent", "眉月"], ["firstQuarter", "上弦月"], ["waxingGibbous", "盈凸月"],
+  ["full", "滿月"], ["waningGibbous", "虧凸月"], ["lastQuarter", "下弦月"], ["waningCrescent", "殘月"]];
 
 // ───────────── 模組狀態 ─────────────
 let D = null, W = null, SPD = null, BRINGS = null; // 種類表、prepare 好的、id → 那一筆、生態鏈反查
@@ -135,8 +194,9 @@ let loadP = null; // species.json 抓取中（只抓一次）
 let dev = null, S = null; // 裝置 id、存檔
 let blocked = false, saved = true;
 let wxMem = null, wxP = null, wxSrc = "offline", wxFailAt = -Infinity;
+let muMem = null; const muP = new Map(), muFail = new Map(); // 今日曲目：快取（記憶體）、抓取中（日期 → promise）、上次抓不到的時刻
 const live = new Map(); // 進行中的遭遇：uid → { enc, rng, stir, throws }
-const forceUsed = new WeakSet();
+const onceUsed = new WeakSet(); // __blForce／__blLetter／__blAmber：同一個物件只用一次
 
 // ───────────── 小工具 ─────────────
 const pad = (n) => String(n).padStart(2, "0");
@@ -184,6 +244,7 @@ function loadSpecies() {
 export async function ready() {
   await loadSpecies();
   if (!S) { dev = deviceId(); S = loadSave(); }
+  try { kickMusic(gameClock().date); } catch { /* 曲子抓不到不影響開頁 */ }
   return true;
 }
 
@@ -191,6 +252,7 @@ export async function ready() {
 export function reload() {
   S = null; dev = null; blocked = false; saved = true;
   wxMem = null; wxP = null; wxSrc = "offline"; wxFailAt = -Infinity;
+  muMem = null; muP.clear(); muFail.clear();
   live.clear();
 }
 
@@ -206,7 +268,7 @@ function deviceId() {
 
 function freshSave() {
   const gc = gameClock();
-  return { v: SAVE_V, game: GAME, created: gc.cal.date, state: E.newState(dayN(gc.date)), slots: {}, dex: {}, seq: 0 };
+  return { v: SAVE_V, game: GAME, created: gc.cal.date, state: E.newState(dayN(gc.date)), slots: {}, dex: {}, seq: 0, lg: {} };
 }
 
 function stampTw() {
@@ -242,6 +304,7 @@ function loadSave() {
   if (!o.slots || typeof o.slots !== "object") o.slots = {};
   if (!o.dex || typeof o.dex !== "object") o.dex = {};
   o.seq = numOr(o.seq, 0);
+  if (!o.lg || typeof o.lg !== "object" || Array.isArray(o.lg)) o.lg = {};
   return o;
 }
 
@@ -346,6 +409,61 @@ async function ensureWx(gd) {
   return wxSrc;
 }
 
+// ───────────── 今日曲目 ─────────────
+function readMuCache() {
+  try {
+    const o = JSON.parse(lsGet(KEYS.music) || "null");
+    return o && typeof o === "object" && !Array.isArray(o) ? o : {};
+  } catch { return {}; }
+}
+function muGet(gd) {
+  if (!muMem) muMem = readMuCache();
+  const e = muMem[gd];
+  return e && typeof e === "object" ? e : null;
+}
+function muOverride() {
+  const v = ov("__blMusic");
+  return typeof v === "string" && v.trim() ? v.trim() : null;
+}
+
+/** 踢一下：遊戲日期 gd 的報紙古典欄還沒抓到、也沒在抓、5 分鐘內沒失敗過，就背景去抓（不等）。回抓取中的 promise 或 null。 */
+function kickMusic(gd) {
+  if (muOverride() != null || muGet(gd)) return null;
+  if (muP.has(gd)) return muP.get(gd);
+  const cal = calNow();
+  if (cal.date <= gd && cal.minutes < PAPER_MIN) return null; // 報紙 07:30 才出刊：那天的晨（用不到曲子）不去抓，免得 404
+  if (typeof fetch !== "function" || Date.now() - (muFail.get(gd) ?? -Infinity) < MUSIC_RETRY_MIN * 60e3) return null;
+  const p = (async () => {
+    const ac = typeof AbortController === "function" ? new AbortController() : null;
+    const tm = ac ? setTimeout(() => ac.abort(), WX_TIMEOUT_MS) : null;
+    try {
+      const r = await fetch(`${ISSUES_URL}${gd}/music.json`, ac ? { signal: ac.signal } : undefined);
+      if (!r.ok) throw new Error("music.json HTTP " + r.status);
+      const j = await r.json();
+      if (!j || typeof j !== "object" || Array.isArray(j) || (typeof j.date === "string" && j.date !== gd)) throw new Error("music.json 不是那一天的");
+      const key = typeof j.topic_key === "string" && j.topic_key.trim() ? j.topic_key.trim() : null;
+      const title = typeof j.title === "string" && j.title.trim() ? j.title.trim() : null;
+      const all = { ...readMuCache(), ...(muMem || {}), [gd]: { key, title, at: Date.now() } };
+      muMem = Object.fromEntries(Object.keys(all).sort().slice(-MUSIC_KEEP_DAYS).map((k) => [k, all[k]]));
+      lsSet(KEYS.music, JSON.stringify(muMem));
+      muFail.delete(gd);
+    } finally { if (tm) clearTimeout(tm); }
+  })().catch(() => { muFail.set(gd, Date.now()); }).finally(() => { muP.delete(gd); });
+  muP.set(gd, p);
+  return p;
+}
+
+/** 遊戲日期 gd 的今日曲目（同步、不抓網路）。state：match＝有樂靈對得上、fork＝抓到了但沒對上（音叉一線回應）、wait＝還沒抓到。 */
+function musicOf(gd) {
+  const o = muOverride();
+  const e = muGet(gd);
+  const key = o != null ? o : e ? e.key : null;
+  const title = e && e.key === key ? e.title || null : null;
+  const comp = key ? E.musicKeyOf(W, key) : null;
+  const got = o != null || !!e;
+  return { date: gd, key, title, comp, state: !got ? "wait" : comp ? "match" : "fork", source: o != null ? "override" : e ? "paper" : null, pending: muP.has(gd) };
+}
+
 /** 遊戲日期 gd 的 dayInput（world.js 檔頭的形狀）＋補了幾個整點。 */
 function dayInputOf(gd) {
   const data = wxMem && wxMem.data;
@@ -384,6 +502,7 @@ function moonOv() {
 function buildDay(gd) {
   const { inp, filled } = dayInputOf(gd);
   const day = E.dayWorld(W, inp);
+  if (ov("__blMig") === true) day.mig = true; // 驗收台：今天當遷徙日（只影響還沒打開過的時辰）
   const mo = moonOv();
   if (mo != null) {
     for (const o of W.legends) {
@@ -395,12 +514,12 @@ function buildDay(gd) {
   return { day, filled };
 }
 
-/** 此刻的 ctx：__blWx 蓋掉這個整點的類別、__blMoon 蓋掉月齡。 */
-function ctxAt(day, t) {
+/** 此刻的 ctx：__blWx 蓋掉這個整點的類別、__blMoon 蓋掉月齡；musicKey＝今日曲目的作曲家鍵（look() 才給）。 */
+function ctxAt(day, t, musicKey = null) {
   const g = 24 + Math.floor(t / 60);
   const wo = ov("__blWx");
   if (CATS.includes(wo) && g >= 0 && g < day.cat.length) day.cat[g] = wo;
-  const ctx = E.makeCtx(W, day, t, { musicKey: MUSIC_KEY });
+  const ctx = E.makeCtx(W, day, t, { musicKey });
   const mo = moonOv();
   if (mo != null) ctx.moonAge = mo;
   return ctx;
@@ -418,10 +537,11 @@ function slotRec(date, slot, t) {
   return (S.slots[k] ||= { date, slot, at: t, wc: 0, stirs: [] });
 }
 
-function takeForce() {
-  const f = ov("__blForce");
-  if (!f || typeof f !== "object" || forceUsed.has(f)) return null;
-  forceUsed.add(f);
+/** 驗收台的一次性覆寫（__blForce／__blLetter／__blAmber）：同一個物件只用一次；pred 不合就不拿（留給別處）。 */
+function takeOnce(name, pred) {
+  const f = ov(name);
+  if (!f || typeof f !== "object" || onceUsed.has(f) || (pred && !pred(f))) return null;
+  onceUsed.add(f);
   return f;
 }
 
@@ -444,8 +564,8 @@ function forced(f, r, ctx, rng) {
   return { id: o.id, tier: o.rarity, legend: o.rarity === "legendary", music: false, fork: false, shiny, size, habitat, forced: true };
 }
 
-/** 抽到的結果補上異色種類、脾氣、形態、那一刻的 ctx，成為存檔裡的一處。 */
-function stirRecord(date, key, i, kind, r, ctx) {
+/** 抽到的結果補上異色種類、脾氣、形態、那一刻的 ctx（曲子招來的再記是哪一首），成為存檔裡的一處。 */
+function stirRecord(date, key, i, kind, r, ctx, mu = null) {
   const o = W.byId[r.id];
   const xr = E.makeRng(E.slotSeed(dev, date, key + ":look"));
   const kinds = Object.keys(W.R.shiny.kinds || {});
@@ -458,17 +578,18 @@ function stirRecord(date, key, i, kind, r, ctx) {
     shiny: r.shiny ? SHINY_ART[kinds[ki]] || kinds[ki] || "moon" : null,
     size: r.size || null, form: o.forms.length ? E.formOf(W, o, ctx) : null, habitat: r.habitat || null,
     temper: tempers.length ? tempers[ti] : null, music: !!r.music, fork: !!r.fork, forced: !!r.forced,
+    tune: r.music && mu ? { key: mu.key, title: mu.title, comp: mu.comp } : null,
     ctx: copy(ctx), tries: 0,
   };
 }
 
-function drawOne(day, ctx, s, kind) {
+function drawOne(day, ctx, s, kind, mu) {
   const rng = E.makeRng(E.slotSeed(dev, day.date, s.key));
   let r = E.drawStir(W, S.state, ctx, rng, s);
-  const f = takeForce();
+  const f = takeOnce("__blForce");
   if (f) r = forced(f, r, ctx, rng);
   if (!r) return { key: s.key, i: s.i, kind, status: "none", date: day.date };
-  return stirRecord(day.date, s.key, s.i, kind, r, ctx);
+  return stirRecord(day.date, s.key, s.i, kind, r, ctx, mu);
 }
 
 function drawLegend(day, ctx, slot, id) {
@@ -486,7 +607,7 @@ function stirView(x) {
   return {
     uid: `${x.date}|${x.key}`, key: x.key, kind: x.kind, status: x.status,
     id: x.id, tier: x.tier, legend: x.legend, shiny: x.shiny, size: x.size, form: x.form, habitat: x.habitat, temper: x.temper,
-    music: x.music, fork: x.fork, forced: x.forced,
+    music: x.music, fork: x.fork, forced: x.forced, tune: x.tune ? copy(x.tune) : null,
     isNew: S.state.got[x.id] === undefined, seen: S.state.seen[x.id] !== undefined || S.state.got[x.id] !== undefined, trace: traceOf(x.id),
   };
 }
@@ -502,19 +623,29 @@ function prune(gd) {
 export async function look() {
   await ready();
   const cal = calNow();
-  await ensureWx(gameClock(cal).date);
+  const gd0 = gameClock(cal).date;
+  kickMusic(gd0); // 不等：天氣等完時到了就用
+  await ensureWx(gd0);
   const gc = gameClock(cal); // 天氣到了以後日出可能改成 daily 的，重算一次
+  if (gc.date !== gd0) kickMusic(gc.date);
   const { day, filled } = buildDay(gc.date);
-  const ctx = ctxAt(day, gc.t);
+  const mu = musicOf(day.date);
+  const ctx = ctxAt(day, gc.t, mu.comp);
   const st = S.state;
   const fx = [];
   const before = snap();
+  let gotMore = false;
   if (!st.today || st.today.date !== day.date) {
     E.beginDay(W, st, day, ctx, E.makeRng(E.slotSeed(dev, day.date, "begin")), fx);
-    if (MUSIC_HOLD && st.today) st.today.music = true;
-    collect(before, fx, null, ctx, gc);
+    gotMore = true;
   }
+  if (st.amber.length && takeOnce("__blAmber", (f) => f.revive === true)) { reviveAmberNow(day, ctx, fx); gotMore = true; }
+  if (gotMore) collect(before, fx, null, ctx, gc);
+  // 曲子還沒抓到：這一晚「曲子那一處」先保留（openAt 不標、也不讓音叉一線頂上去），之後抓到了、有新的動靜才用
+  const hold = mu.state === "wait" && !st.today.music;
+  if (hold) st.today.music = true;
   const o = E.openAt(W, st, day, ctx, dev);
+  if (hold) st.today.music = false;
   const rec = slotRec(day.date, o.slot, gc.t);
   o.stirs.forEach((s, j) => {
     if (rec.stirs.some((x) => x.key === s.key)) return; // 時間倒回去（驗收台）時 openAt 會再給同一個 key：已存的不重抽
@@ -523,7 +654,7 @@ export async function look() {
       if (W.wcMax != null && rec.wc >= W.wcMax) { rec.stirs.push({ key: s.key, i: s.i, kind: "weather", status: "skip", date: day.date }); return; }
       rec.wc++;
     }
-    rec.stirs.push(drawOne(day, ctx, s, isBase ? "base" : "weather"));
+    rec.stirs.push(drawOne(day, ctx, s, isBase ? "base" : "weather", mu));
   });
   for (const id of o.legends) {
     const key = `${o.slot}:legend:${id}`;
@@ -540,7 +671,19 @@ export async function look() {
     wx: { cat: ctx.cat, temp: ctx.temp, code: day.hours[g] ? day.hours[g].code : null, rise: day.rise, set: day.set, moonAge: ctx.moonAge,
       source: wxSrc, offline: filled >= 72, filled },
     stirs, waiting: stirs.filter((x) => x.status === "wait").length, items: items(), fx,
+    music: musicOf(day.date), mig: !!day.mig,
   };
+}
+
+/** 驗收台「琥珀馬上復原」：送在學會的每一塊現在就復原。挑法照 world.js beginDay 的琥珀那一段（沒收過的優先、obtain via amber）。 */
+function reviveAmberNow(day, ctx, fx) {
+  const st = S.state;
+  const rng = E.makeRng(E.slotSeed(dev, day.date, `amber-now:${S.seq || 0}`));
+  const n = st.amber.splice(0).length;
+  for (let k = 0; k < n; k++) {
+    const left = W.ambers.filter((o) => st.got[o.id] === undefined);
+    E.obtain(W, st, rng.choice(left.length ? left : W.ambers), "amber", ctx, rng, fx, day.n);
+  }
 }
 
 function writeGlance() {
@@ -677,6 +820,7 @@ export function meet(uid, { nectar = 0 } = {}) {
   const stir = findStir(uid);
   if (!stir || stir.status !== "wait") return null;
   stir.tries = (stir.tries || 0) + 1;
+  if (stir.legend && stir.tries === 1) S.lg[stir.id] = (S.lg[stir.id] || 0) + 1; // 傳說遇過幾次（同一處走開再回來不重算）
   const fx = [];
   const enc = E.startEncounter(W, S.state, { id: stir.id, shiny: !!stir.shiny, size: stir.size }, stir.ctx, { nectar: Math.max(0, Math.floor(+nectar) || 0) }, fx);
   const rng = E.makeRng(E.slotSeed(dev, stir.date, `${stir.key}:enc:${stir.tries}`));
@@ -684,6 +828,7 @@ export function meet(uid, { nectar = 0 } = {}) {
   save();
   return {
     uid, id: stir.id, tier: stir.tier, legend: stir.legend, isNew: enc.isNew, shiny: stir.shiny, size: stir.size, form: stir.form,
+    music: !!stir.music, fork: !!stir.fork, tune: stir.tune ? copy(stir.tune) : null,
     nectar: enc.nectar, meetIdx: enc.meetIdx, last: enc.last, item: E.pickItem(W, S.state, enc), items: items(), fx,
   };
 }
@@ -727,7 +872,18 @@ export function throwBell(uid, { item, timing = false } = {}) {
     return out;
   }
   const gc = gameClock();
-  E.finishEncounter(W, st, enc, res === "caught", stir.ctx, rng, fx, dayN(stir.date));
+  // 驗收台：__blLetter={done:true}＝這一隻收到就算這週的信達成（換成沒有條件的同一封，world.js letterCheck 照常給獎）；
+  // __blAmber={find:true}＝這次遭遇結束一定撿到琥珀（rules.amber.perEncounter 暫時當 1，world.js afterEncounter 照常排復原日）。
+  const lf = res === "caught" ? takeOnce("__blLetter", (f) => f.done === true) : null;
+  const af = takeOnce("__blAmber", (f) => f.find === true);
+  const wk = lf ? E.letterWeek(st.today ? st.today.date : stir.date) - 1 : -1;
+  const keepL = wk >= 0 ? W.LETTERS[wk] : null, keepP = W.R.amber.perEncounter;
+  if (keepL) W.LETTERS[wk] = { ...keepL, goal: {} };
+  if (af) W.R.amber.perEncounter = 1;
+  try { E.finishEncounter(W, st, enc, res === "caught", stir.ctx, rng, fx, dayN(stir.date)); }
+  finally { if (keepL) W.LETTERS[wk] = keepL; W.R.amber.perEncounter = keepP; }
+  for (const e of fx) if (e.t === "letter_done") letterFx(e);
+  for (const e of fx) if (e.t === "amber_found") e.date = dateOfN(e.due);
   stir.status = res === "caught" ? "caught" : "fled";
   stir.end = { date: gc.cal.date, minutes: gc.cal.minutes };
   out.made = collect(before, fx, stir, stir.ctx, gc).map(copy);
@@ -739,6 +895,15 @@ export function throwBell(uid, { item, timing = false } = {}) {
   save();
   return out;
 }
+
+/** letter_done 補上畫面要的：第幾週、信文、獎勵、寄信的學會。 */
+function letterFx(e) {
+  const l = W.LETTERS.find((x) => x.id === e.id);
+  if (!l) return;
+  e.week = W.LETTERS.indexOf(l) + 1; e.text = l.text; e.reward = W.R.letters.reward;
+}
+
+const dateOfN = (n) => new Date(n * 864e5).toISOString().slice(0, 10);
 
 // ───────────── 圖鑑 ─────────────
 /** 一種的圖鑑資料（見檔頭）。 */
@@ -846,6 +1011,128 @@ export function items() {
   need();
   const it = S.state.items;
   return { nectar: it.nectar || 0, silver: it.silver || 0, shards: it.shards || 0, gold: it.gold || 0 };
+}
+
+// ───────────── 三、11：給畫面用的狀態（都同步、不抓網路；此刻＝clock() 的那一刻，覆寫點照用） ─────────────
+/** 今日曲目（見檔頭「今日曲目」）。 */
+export function music() {
+  need();
+  return musicOf(gameClock().date);
+}
+
+/** 生靈此刻出不出得來（時辰、季節、天氣、生態鏈、星座高度、月相…；不看級別抽籤）。 */
+function canNow(o, ctx) {
+  return o.slot.has(ctx.slot) && o.season.has(ctx.season) && E.wxOk(W, ctx.cat, o.weather) && E.dynOk(W, S.state, o, ctx);
+}
+
+/** 天象：月齡與月相、此刻台中頭頂的星座、星夜獸與看月相的生靈出不出得來。 */
+export function sky() {
+  need();
+  const { gc, ctx } = nowMoment();
+  const M = W.moon, syn = M.synodicDays, age = ctx.moonAge;
+  const is = (k) => A.moonIs(k, age, M);
+  let pi = Math.floor((age / syn) * 8 + 0.5) % 8;
+  if (is("new")) pi = 0; else if (is("full")) pi = 4;
+  else if (pi === 0) pi = age < syn / 2 ? 1 : 7; // 引擎說不是新月／滿月，就不叫它新月／滿月
+  else if (pi === 4) pi = age < syn / 2 ? 3 : 5;
+  const min = W.R.star.altitude;
+  const stars = Object.entries(W.STARS).map(([key, st]) => {
+    const alt = A.starAltitude(st.ra_h, st.dec, ctx.jd, W.lat, W.lon);
+    return { key, zh: st.zh, alt: Math.round(alt * 10) / 10, up: alt >= min };
+  });
+  const zhOf = (id) => (SPD[id] && SPD[id].zh) || id;
+  return {
+    date: gc.date, t: gc.t, slot: ctx.slot, night: ctx.slot === "night",
+    moon: { age: Math.round(age * 100) / 100, phase: PHASES[pi][0], name: PHASES[pi][1], lit: Math.round(((1 - Math.cos((2 * Math.PI * age) / syn)) / 2) * 100) / 100,
+      waxing: age < syn / 2, new: is("new"), full: is("full"), crescent: is("crescent") },
+    minAlt: min, stars, up: stars.filter((x) => x.up).map((x) => x.key),
+    astra: W.sp.filter((o) => o.star).map((o) => {
+      const st = stars.find((x) => x.key === o.star);
+      return { id: o.id, zh: zhOf(o.id), rarity: o.rarity, star: o.star, starZh: st ? st.zh : o.star, up: !!(st && st.up), now: canNow(o, ctx), got: S.state.got[o.id] !== undefined };
+    }),
+    moonKin: W.sp.filter((o) => o.moon && o.rarity !== "legendary").map((o) => ({
+      id: o.id, zh: zhOf(o.id), rarity: o.rarity, moon: o.moon, ok: A.moonIs(o.moon, age, M), now: canNow(o, ctx),
+      form: o.forms.length ? E.formOf(W, o, ctx) : null, got: S.state.got[o.id] !== undefined,
+    })),
+  };
+}
+
+/** 遷徙日：今天（遊戲日期）是不是、下一個是哪天。window.__blMig = true：今天當遷徙日（還沒打開過的時辰照遷徙日抽 2–4 處、候鳥加權）。 */
+export function migration() {
+  need();
+  const gd = gameClock().date;
+  const real = E.isMigrationDay(W, gd), forced = ov("__blMig") === true;
+  let next = null;
+  for (let k = 1; k <= 366 && !next; k++) { const d = A.addDays(gd, k); if (E.isMigrationDay(W, d)) next = d; }
+  return { date: gd, today: real || forced, forced: forced && !real, next, days: [...W.R.migration.days] };
+}
+
+/** 這一週的學會委託信（照遊戲日期的週次，rules.letters）。prog／need 給畫面判斷，不印成數字（v0 第 12 節）。 */
+export function letter() {
+  need();
+  const gd = gameClock().date;
+  const wk = E.letterWeek(gd), key = `${gd.slice(0, 4)}-${wk}`;
+  const l = W.LETTERS[wk - 1], L = S.state.letter, cur = L.key === key;
+  return { week: wk, key, id: l.id, season: l.season, text: l.text, goal: copy(l.goal), need: l.goal.count || 1,
+    prog: cur ? L.prog || 0 : 0, done: !!(cur && L.done), reward: W.R.letters.reward, society: copy(D.society || null) };
+}
+
+/** 琥珀：world.js 撿到就送去學會（afterEncounter 直接排復原日），沒有「拿在手上」那一段。
+ *  pending＝送在學會、還沒復原的每一塊；kinds＝rarity amber 的每一種；revived＝復原來的個體（圖鑑留著的那幾隻，新的在後）。 */
+export function amber() {
+  need();
+  const st = S.state, gd = gameClock().date, n0 = dayN(gd), rd = W.R.amber.reviveDays;
+  const pending = [...st.amber].sort((a, b) => a - b).map((n) => ({ found: dateOfN(n - rd), due: dateOfN(n), days: n - n0 }));
+  const revived = [];
+  for (const o of W.ambers) {
+    const e = S.dex[o.id];
+    if (e) for (const ind of [...e.keep, ...e.shiny]) if (ind.via === "amber") revived.push(copy(ind));
+  }
+  revived.sort((a, b) => +a.uid.slice(1) - +b.uid.slice(1));
+  return {
+    pending, reviveDays: rd, revived, today: revived.filter((x) => x.gd === gd),
+    kinds: W.ambers.map((o) => ({ id: o.id, zh: (SPD[o.id] && SPD[o.id].zh) || o.id, got: st.got[o.id] !== undefined, count: st.count[o.id] || 0,
+      first: st.got[o.id] ? dateOfN(st.got[o.id].n) : null })),
+  };
+}
+
+const nextCache = new Map();
+/** 日期或月相決定的窗口：from 之後第一個開的日子（world.js legendSlotsOfDay 一天一天看，最多一年多）；看天氣的窗口回 null（預報以外說不準）。 */
+function nextWindow(o, from) {
+  const w = W.WIN[o.window];
+  if (!w || !(w.moon || w.dates || w.slotsByDate || w.easterOffsetDays != null)) return null;
+  const ck = `${o.id}|${from}`;
+  if (nextCache.has(ck)) return nextCache.get(ck);
+  let hit = null;
+  for (let k = 1; k <= 400 && !hit; k++) {
+    const date = A.addDays(from, k);
+    const d = { date, month: +date.slice(5, 7), mmdd: date.slice(5), year: +date.slice(0, 4), jd0: A.jdLocalMidnight(date) };
+    const sl = E.legendSlotsOfDay(W, o, d);
+    if (sl.length) hit = { date, slots: sl };
+  }
+  if (nextCache.size > 200) nextCache.clear();
+  nextCache.set(ck, hit);
+  return hit && copy(hit);
+}
+
+/** 傳說與追蹤：每一隻遇過幾次、留過幾次蹤跡、下次的收服機會、第三次帶金笛必收、窗口今天開不開、下一次（日期與月相的窗口才有）。 */
+export function legends() {
+  need();
+  const { gc, day, ctx } = nowMoment();
+  const st = S.state, last = W.meet.length - 1;
+  return W.legends.map((o) => {
+    const w = W.WIN[o.window] || {};
+    const traces = st.traces[o.id] || 0, idx = Math.min(traces, last);
+    const open = [...(day.legendSlots[o.id] || [])];
+    const kind = w.moon ? "moon" : w.dates || w.slotsByDate || w.easterOffsetDays != null ? "date" : "weather";
+    return {
+      id: o.id, zh: (SPD[o.id] && SPD[o.id].zh) || o.id, family: o.family, window: o.window, windowZh: w.zh || null, kind, months: w.months ? [...w.months] : null,
+      got: st.got[o.id] !== undefined, count: st.count[o.id] || 0, meets: S.lg[o.id] || 0, traces,
+      nextIdx: idx, nextP: W.meet[idx], sure: idx >= last && W.thirdWithGold >= 1, gold: (st.items.gold || 0) > 0,
+      open, openNow: open.includes(ctx.slot) && E.legendMomentOk(W, o, ctx), spent: !!(W.oncePerRun && st.legend.hit[o.id]),
+      next: nextWindow(o, gc.date),
+    };
+  });
 }
 
 export function species(id) { need(); return SPD[id] || null; }

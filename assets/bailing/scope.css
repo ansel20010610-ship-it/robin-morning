@@ -152,14 +152,74 @@ html.bl-sc-zoom .dock { z-index: 32; }
 .bl-sc-x { position: absolute; right: 10px; top: 0; width: 42px; height: 42px; pointer-events: auto; }
 .bl-sc-x svg { position: absolute; left: 4px; top: 4px; width: 34px; height: 34px; }
 
+/* ——— 三、11 天象員：月色、星圖、星夜獸的星光、遷徙日、學會的信（不寫字；會動的只有 transform 與 opacity） ——— */
+/* 月色：新月再暗一層、滿月一層偏銀的月光（中心對著月亮）；只在夜裡 */
+.bl-sc-lunar { position: absolute; inset: 0; pointer-events: none; }
+.bl-sc-lunar > i { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease-in-out; }
+.bl-sc-lunar-new { background: radial-gradient(120% 70% at 50% 0%, rgba(2, 4, 14, .5), rgba(2, 4, 14, .3) 60%, rgba(2, 4, 14, .38)); }
+.bl-sc-lunar-full { background: radial-gradient(90% 75% at var(--bl-sc-mx, 22%) var(--bl-sc-my, 4%), rgba(232, 236, 250, .34), rgba(206, 214, 238, .16) 42%, rgba(196, 204, 230, .07) 80%); }
+.bl-sc[data-slot="night"][data-lunar="new"] .bl-sc-lunar-new { opacity: 1; }
+.bl-sc[data-slot="night"][data-lunar="full"] .bl-sc-lunar-full { opacity: 1; }
+.bl-sc[data-slot="night"][data-lunar="full"][data-wx="cloudy"] .bl-sc-lunar-full, .bl-sc[data-slot="night"][data-lunar="full"][data-wx="fog"] .bl-sc-lunar-full { opacity: .45; }
+.bl-sc[data-slot="night"][data-lunar="full"]:is([data-wx="rain"], [data-wx="storm"]) .bl-sc-lunar-full { opacity: .15; }
+/* 星圖（露台夜空那一層裡、月亮底下）：新月最亮、滿月被月光沖淡 */
+.bl-sc-stars { position: absolute; pointer-events: none; opacity: .85; transition: opacity 1.4s ease-in-out; }
+.bl-sc[data-lunar="new"] .bl-sc-stars { opacity: 1; }
+.bl-sc[data-lunar="full"] .bl-sc-stars { opacity: .5; }
+.bl-sc-starsvg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bl-sc-twk { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; opacity: .3; animation: bl-sc-twk 3.6s ease-in-out infinite; will-change: transform, opacity; }
+.bl-sc-twk.is-kin { width: 16px; height: 16px; margin: -8px 0 0 -8px; animation-duration: 2.4s; }
+.bl-sc-twk svg, .bl-sc-mote svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+@keyframes bl-sc-twk { 0%, 100% { opacity: .25; transform: scale(.6) rotate(0deg); } 50% { opacity: 1; transform: scale(1.05) rotate(22deg); } }
+/* 星夜獸的星座在頭頂：那座星後面一團慢慢呼吸的金光 */
+.bl-sc-kin { position: absolute; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; opacity: .3; animation: bl-sc-kin 4.2s ease-in-out infinite; will-change: opacity;
+  background: radial-gradient(closest-side, rgba(255, 238, 190, .42), rgba(240, 205, 120, .16) 55%, rgba(240, 205, 120, 0)); }
+@keyframes bl-sc-kin { 0%, 100% { opacity: .3; } 50% { opacity: .95; } }
+/* 星夜獸那一處：多幾顆閃的金星；在露台的話一縷星光垂到牠的記號（夜裡才有） */
+.bl-sc-astra { display: none; position: absolute; inset: 0; pointer-events: none; }
+.bl-sc[data-slot="night"] .bl-sc-astra { display: block; }
+.bl-sc[data-slot="night"]:is([data-wx="rain"], [data-wx="storm"]) .bl-sc-astra { opacity: .35; }
+.bl-sc-mote { position: absolute; opacity: 0; animation: bl-sc-twk 3s ease-in-out infinite; will-change: transform, opacity; }
+.bl-sc-thread { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .6; animation: bl-sc-thread 4.2s ease-in-out infinite; will-change: opacity; }
+@keyframes bl-sc-thread { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+
+/* 遷徙日：天邊一列列遠遠飛過的鳥影（白天墨色、夜裡銀白）、一根羽毛飄過鏡前 */
+.bl-sc { --bl-sc-bird: #2e2318; }
+.bl-sc[data-slot="night"] { --bl-sc-bird: #e7dfc6; }
+.bl-sc[data-slot="dusk"] { --bl-sc-bird: #22160c; }
+.bl-sc-mig { display: none; position: absolute; inset: 0; pointer-events: none; overflow: hidden; overflow: clip; }
+.bl-sc.is-mig .bl-sc-mig { display: block; }
+.bl-sc-flock { position: absolute; left: 0; height: auto; opacity: .82; animation: bl-sc-flock 24s linear infinite; will-change: transform; }
+.bl-sc-flock.is-rev { animation-name: bl-sc-flock-r; }
+.bl-sc-flock-in { animation: bl-sc-bob 2.8s ease-in-out infinite alternate; }
+.bl-sc-flock svg { display: block; width: 100%; height: auto; }
+@keyframes bl-sc-flock { from { transform: translateX(-90px); } to { transform: translateX(380px); } }
+@keyframes bl-sc-flock-r { from { transform: translateX(380px) scaleX(-1); } to { transform: translateX(-90px) scaleX(-1); } }
+@keyframes bl-sc-bob { from { transform: translateY(-3px); } to { transform: translateY(4px); } }
+.bl-sc-plume { position: absolute; top: 0; width: 13px; height: 22px; opacity: 0; animation: bl-sc-plume 17s ease-in-out -5s infinite; will-change: transform, opacity; }
+.bl-sc-plume svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+@keyframes bl-sc-plume { 0% { opacity: 0; transform: translate(40px, -30px) rotate(40deg); } 8% { opacity: .95; }
+  25% { transform: translate(-6px, 70px) rotate(-18deg); } 45% { transform: translate(34px, 150px) rotate(26deg); } 65% { opacity: .9; transform: translate(-14px, 230px) rotate(-14deg); }
+  78%, 100% { opacity: 0; transform: translate(10px, 300px) rotate(10deg); } }
+
+/* 學會的信：書桌左下（方位盤左邊）；元素是 society.js letterSeal() 給的，這裡只擺位置 */
+.bl-sc .bl-sc-letter { position: absolute; z-index: 2; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .6s ease-out; }
+.bl-sc .bl-sc-letter[hidden] { display: none; }
+.bl-sc .bl-sc-letter.is-on { opacity: 1; }
+.bl-sc-letter > * { max-width: 100%; max-height: 100%; flex: none; }
+
 /* 遭遇開著：後面這頁的動畫先停。只點名有 CSS 動畫的那幾個（不用 *：那會連鏡框 SVG 幾百個節點一起重算樣式、
    連帶重畫錘紋濾鏡，WebKit 量過進遭遇那一格多 40～60 ms） */
 .bl-sc.is-away :is(.bl-sc-flow, .bl-sc-moss, .bl-sc-rainw, .bl-sc-dripw, .bl-sc-fogw, .bl-sc-fog-drift, .bl-sc-fog-a, .bl-sc-fog-b,
-  .bl-sc-rain, .bl-sc-drip-hang, .bl-sc-drip-fall, .bl-sc-mark-glow, .bl-sc-spark) { animation-play-state: paused !important; }
+  .bl-sc-rain, .bl-sc-drip-hang, .bl-sc-drip-fall, .bl-sc-mark-glow, .bl-sc-spark,
+  .bl-sc-twk, .bl-sc-kin, .bl-sc-mote, .bl-sc-thread, .bl-sc-flock, .bl-sc-flock-in, .bl-sc-plume) { animation-play-state: paused !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .bl-sc *, .bl-sc *::before, .bl-sc *::after { animation: none !important; transition: none !important; }
   .bl-sc-mark-glow { opacity: .7; }
   .bl-sc-hab.has-stir .bl-sc-spark { opacity: 1; }
   .bl-sc.is-rain .bl-sc-rainw, .bl-sc.is-rain .bl-sc-dripw, .bl-sc.is-fog .bl-sc-fogw { opacity: 1; }
+  .bl-sc-twk, .bl-sc-mote, .bl-sc-kin, .bl-sc-thread { opacity: .8; }
+  .bl-sc-flock { transform: translateX(120px); }
+  .bl-sc-letter { opacity: 1; }
 }

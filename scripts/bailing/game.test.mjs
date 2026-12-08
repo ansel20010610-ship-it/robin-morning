@@ -1,6 +1,8 @@
 // 百靈誌接線層 game.js 的單元測（三、10，2026-12-08，編輯部自訂）。跑法：bun scripts/bailing/game.test.mjs（全過 exit 0）
 // 用一個假的 localStorage、假的 fetch（species.json 從磁碟讀、天氣用固定檔 fixtures/wx_2026-12-08.json，可以切成沒網路）、
 // 假的 window（只放 __blNow／__blWx／__blForce 覆寫點）。時間一律用 __blNow 定住，結果每次一樣。
+// 三、11 加：報紙古典欄 content/issues/<日期>/music.json 的假回應（paper(date) 決定：物件＝200、null＝404；paperGate 可以讓它晚到），
+// 覆寫點 __blMusic／__blMig／__blLetter／__blAmber，與 14～19 段。
 import { readFileSync } from "node:fs";
 
 const here = decodeURIComponent(new URL(".", import.meta.url).pathname);
@@ -16,12 +18,22 @@ class FakeLS {
   removeItem(k) { this.m.delete(k); }
 }
 
-let net = true, wxCalls = 0, spCalls = 0;
+let net = true, wxCalls = 0, spCalls = 0, muCalls = 0;
+let paper = () => null;      // 日期 → music.json 內容（null＝404）
+let paperGate = null;        // 有給（promise）就等它才回：曲子晚到
 globalThis.window = {};
 globalThis.localStorage = new FakeLS();
 globalThis.fetch = async (url) => {
   const u = String(url);
   if (u.endsWith("/species.json")) { spCalls++; return { ok: true, status: 200, json: async () => JSON.parse(SPECIES) }; }
+  const pm = /\/content\/issues\/(\d{4}-\d{2}-\d{2})\/music\.json$/.exec(u);
+  if (pm) {
+    muCalls++;
+    if (paperGate) await paperGate;
+    if (!net) throw new TypeError("Load failed");
+    const j = paper(pm[1]);
+    return j ? { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(j)) } : { ok: false, status: 404, json: async () => ({}) };
+  }
   if (u.startsWith("https://api.open-meteo.com/")) {
     wxCalls++;
     if (!net) throw new TypeError("Load failed");
@@ -37,7 +49,7 @@ let fail = 0, pass = 0;
 function ok(cond, msg) { if (cond) { pass++; console.log("  ✓ " + msg); } else { fail++; console.log("  ✗ " + msg); } }
 const LS = () => globalThis.localStorage;
 const at = (date, minutes) => { window.__blNow = { date, minutes }; };
-const clearOv = () => { delete window.__blNow; delete window.__blWx; delete window.__blForce; delete window.__blMoon; };
+const clearOv = () => { for (const k of ["__blNow", "__blWx", "__blForce", "__blMoon", "__blMusic", "__blMig", "__blLetter", "__blAmber"]) delete window[k]; };
 const raw = () => JSON.parse(LS().getItem(K.save));
 const addDays = (d, n) => new Date(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10) + n)).toISOString().slice(0, 10);
 const sig = (s) => JSON.stringify(s.map((x) => [x.key, x.id, x.tier, x.shiny, x.size, x.form, x.habitat, x.temper, x.legend]));
@@ -381,6 +393,260 @@ console.log("13 私密模式（寫不進去）照玩");
     r = playOut(s.uid, "bronze").r;
   } catch (e) { err = e; }
   ok(!err && r && r.done && G.status().saved === false && LS().m.size === 0, `照玩（${r && r.result}），只是不記（saved=${G.status().saved}，localStorage 空的）`);
+}
+
+// ───────────── 三、11 ─────────────
+const settle = async () => { for (let i = 0; i < 5; i++) await new Promise((r) => setTimeout(r, 0)); };
+const BEET = "music:beethoven-op67";
+const PAPER = (key, title = "測試曲名") => (d) => ({ column: "music", date: d, title, topic_key: key });
+
+/** 從 from 起一天一天在 20:00（夜）打開，直到那一晚有原本就有的動靜；回 { sc, date }。 */
+async function nightWithStirs(from, limit = 60) {
+  for (let k = 0; k < limit; k++) {
+    const date = addDays(from, k);
+    at(date, 1200);
+    const sc = await G.look();
+    if (sc.stirs.some((x) => x.kind === "base")) return { sc, date };
+  }
+  throw new Error("找不到有動靜的夜");
+}
+
+console.log("14 今日曲目：報紙還沒到先保留、到了才招、對不上由音叉一線回應、晚到不換已存的");
+{
+  // a. 報紙 404：這一晚沒有曲子招來的、也沒有音叉頂上去；「曲子那一處」沒用掉
+  await fresh("test-dev-0014");
+  paper = () => null;
+  const calls0 = muCalls;
+  const a = await nightWithStirs("2026-12-01");
+  await settle();
+  ok(a.sc.music.state === "wait" && a.sc.stirs.every((x) => !x.music && !x.fork && x.tune === null) && raw().state.today.music === false && muCalls > calls0,
+    `${a.date} 夜：報紙 404（state ${a.sc.music.state}），${a.sc.stirs.length} 處都不是曲子／音叉，today.music 仍是 false（保留）`);
+  const n404 = muCalls;
+  at(a.date, 1205); await G.look(); await settle();
+  ok(muCalls === n404, "抓不到以後 5 分鐘內不再試");
+  const before = sig(a.sc.stirs);
+  // b. 同一晚報紙到了：已存的不換；之後新多出來的那一處由曲子招來
+  paper = PAPER(BEET, "貝多芬《第五號交響曲》");
+  await reopen(); // 重開 app（記憶體裡「剛失敗」的紀錄清掉）
+  at(a.date, 1210);
+  const b1 = await G.look();
+  await settle();
+  const b2 = await G.look();
+  ok(sig(b2.stirs) === before && b2.music.state === "match" && b2.music.comp === "beethoven" && b2.music.title === "貝多芬《第五號交響曲》" && raw().state.today.music === false,
+    `報紙後來抓到了（${b1.music.state}→${b2.music.state}／${b2.music.comp}）：已存的 ${b2.stirs.length} 處一處都沒換，曲子那一處還留著`);
+  ok(JSON.parse(LS().getItem(K.music))[a.date].key === BEET, `快取 rm.bailing.music[${a.date}] 記下 topic_key 與曲名`);
+  // 同一晚再有新的動靜（測試裡把夜標成還沒抽過，openAt 會照下一個編號再給幾處）
+  const s = raw(); s.state.today.done.night = false; LS().setItem(K.save, JSON.stringify(s));
+  await reopen();
+  at(a.date, 1220);
+  const b3 = await G.look();
+  const neu = b3.stirs.filter((x) => !a.sc.stirs.some((y) => y.uid === x.uid));
+  const f = neu[0];
+  const Wd = G.world();
+  ok(sig(b3.stirs.slice(0, a.sc.stirs.length)) === before && raw().state.today.music === true && f
+    && (f.music ? !f.fork && f.tune && f.tune.key === BEET && f.tune.comp === "beethoven" && Wd.byId[f.id].music.includes("beethoven")
+      : f.tier === "rare" && !Wd.sp.some((o) => o.rarity === "rare" && o.music.includes("beethoven"))),
+    `新多出的第一處 ${f && f.id}（${f && f.tier}）：${f && f.music ? "曲子招來（tune " + f.tune.key + "）" : "那一級沒有貝多芬的樂靈，照常抽"}；曲子那一處用掉了`);
+  ok(neu.slice(1).every((x) => !x.music), "同一晚只有一處是曲子招來的");
+  // c. 離線重開：用快取，不再抓
+  net = false;
+  const c0 = muCalls;
+  await reopen();
+  at(a.date, 1230);
+  const c1 = await G.look();
+  ok(c1.music.state === "match" && c1.music.source === "paper" && G.music().key === BEET && muCalls === c0, `沒網路重開：曲子照快取（${c1.music.comp}），沒有再抓`);
+  net = true;
+}
+
+console.log("14b 對不上的曲子由音叉一線回應；抓取中先保留；__blMusic 覆寫");
+{
+  await fresh("test-dev-0015");
+  paper = PAPER("music:nobody-op1");
+  // 先在白天開一次，讓報紙抓進來（07:30 以後）
+  at("2026-12-01", 600); await G.look(); await settle();
+  let fork = null;
+  for (let k = 0; k < 30 && !fork; k++) {
+    const date = addDays("2026-12-01", k);
+    at(date, 600); await G.look(); await settle(); // 那一天白天先開
+    at(date, 1200);
+    const sc = await G.look();
+    if (sc.stirs.some((x) => x.kind === "base")) fork = { sc, date };
+  }
+  const fb = G.world().R.music.fallback;
+  const f0 = fork.sc.stirs.find((x) => x.kind === "base");
+  ok(fork.sc.music.state === "fork" && f0.music && f0.fork && fb.includes(f0.id) && f0.tune && f0.tune.key === "music:nobody-op1" && f0.tune.comp === null,
+    `${fork.date} 夜：報紙到了但沒有作曲家對得上（state fork）→ 第一處由音叉一線回應：${f0.id}（music ${f0.music}、fork ${f0.fork}）`);
+  ok(fork.sc.stirs.filter((x) => x.music).length === 1, "音叉只回應一處");
+  const m = G.meet(f0.uid);
+  ok(m && m.music && m.fork && m.tune.key === "music:nobody-op1", "meet() 也帶 music／fork／tune（畫面分得出曲子招來與音叉）");
+  G.leave(f0.uid);
+  // 抓取中（報紙晚到）：開的那一刻還沒到 → 保留；到了不換已存的
+  await fresh("test-dev-0016");
+  paper = PAPER(BEET);
+  let release; paperGate = new Promise((r) => { release = r; });
+  const g = await nightWithStirs("2026-12-01");
+  const gs = sig(g.sc.stirs);
+  ok(g.sc.music.state === "wait" && g.sc.music.pending === true && g.sc.stirs.every((x) => !x.music) && raw().state.today.music === false,
+    `${g.date} 夜：報紙還在抓（pending）→ ${g.sc.stirs.length} 處照一般抽，曲子那一處保留`);
+  release(); paperGate = null; await settle();
+  at(g.date, 1215);
+  const g2 = await G.look();
+  ok(g2.music.state === "match" && sig(g2.stirs) === gs, "抓到以後重看：曲子到了（match），已存的一處都沒換");
+  // __blMusic：覆寫今天的 topic_key（不抓網路）
+  await fresh("test-dev-0017");
+  paper = () => { throw new Error("不該抓"); };
+  window.__blMusic = "music:nobody-op9";
+  const c0 = muCalls;
+  const o = await nightWithStirs("2026-12-01");
+  const o0 = o.sc.stirs.find((x) => x.kind === "base");
+  ok(muCalls === c0 && o.sc.music.source === "override" && o.sc.music.state === "fork" && o0.fork && o0.tune.key === "music:nobody-op9",
+    `__blMusic="music:nobody-op9"：沒有抓報紙，當今天的曲子（${o.sc.music.state}），${o0.id} 由音叉回應`);
+  window.__blMusic = BEET;
+  ok(G.music().state === "match" && G.music().comp === "beethoven" && G.music().source === "override", "__blMusic 換成貝多芬：music() 立刻照新的（之後新抽的才用）");
+  ok(sig((await G.look()).stirs) === sig(o.sc.stirs), "覆寫換了，已存的不換");
+}
+
+console.log("14c 報紙 07:30 才出刊：那天的晨不去抓");
+{
+  paper = PAPER(BEET);
+  await fresh("test-dev-0023");
+  await settle();
+  const c0 = muCalls;
+  at("2026-12-15", 420); await G.look(); await settle();
+  ok(muCalls === c0 && G.music().date === "2026-12-15" && G.music().state === "wait", "12-15 07:00（晨，遊戲日期 12-15）：沒去抓報紙");
+  at("2026-12-15", 455); await G.look(); await settle();
+  ok(muCalls === c0 + 1 && G.music().state === "match", "07:35：抓了一次，今日曲目到了");
+  at("2026-12-16", 120); await G.look(); await settle();
+  ok(muCalls === c0 + 1 && G.music().date === "2026-12-15" && G.music().state === "match", "12-16 02:00（屬於 12-15 的夜）：用 12-15 的報紙（快取，不再抓）");
+}
+
+console.log("15 遷徙日");
+{
+  await fresh("test-dev-0018");
+  at("2026-12-08", 720);
+  const m1 = G.migration();
+  ok(m1.today === false && m1.next === "2026-12-22" && m1.days.length === 4, `12-08 不是遷徙日，下一個 ${m1.next}`);
+  at("2026-12-22", 720);
+  ok(G.migration().today && !G.migration().forced && G.migration().next === "2027-03-20", "12-22 是（真的），下一個 2027-03-20");
+  at("2026-12-08", 720);
+  window.__blMig = true;
+  const sc = await G.look();
+  const base = raw().slots[`${sc.date}|${sc.slot}`].stirs.filter((x) => x.kind === "base").length;
+  ok(G.migration().today && G.migration().forced && sc.mig === true && base >= 2, `__blMig=true：今天當遷徙日（forced），這個時辰抽到 ${base} 處（遷徙日 2–4 處）`);
+  delete window.__blMig;
+  ok(G.migration().today === false, "拿掉 __blMig 回到真的");
+}
+
+console.log("16 學會委託信");
+{
+  await fresh("test-dev-0019");
+  cursor = 0;
+  await grant({ gold: 40 });
+  at("2026-12-08", 720);
+  const L = G.letter();
+  const data = JSON.parse(SPECIES);
+  ok(L.week === 49 && L.id === "l49" && L.text === data.letters[48].text && L.done === false && L.reward === "gold" && L.society && L.society.zh,
+    `12-08 第 ${L.week} 週：${L.id}，信文照 species.json，寄信的是 ${L.society.zh}，還沒完成`);
+  window.__blLetter = { done: true };
+  const r = await catchOne("fuenfton1");
+  const ld = r.fx.find((e) => e.t === "letter_done");
+  const gg = r.fx.find((e) => e.t === "gold_got" && e.src === "letter");
+  ok(ld && ld.id === "l49" && ld.week === 49 && ld.text === L.text && ld.reward === "gold" && gg, `__blLetter={done:true}：收到就達成，fx letter_done（第 ${ld && ld.week} 週、信文、reward gold）＋gold_got(letter)`);
+  await reopen();
+  const L2 = G.letter();
+  ok(L2.done === true && L2.id === ld.id, `重開還記得：${L2.id} 已完成`);
+  const r2 = await catchOne("fuenfton1");
+  ok(!r2.fx.some((e) => e.t === "letter_done"), "同一個 __blLetter 物件不再用第二次、已完成的信不再給");
+}
+
+console.log("17 琥珀：撿到就送學會、到期復原");
+{
+  await fresh("test-dev-0020");
+  cursor = 0;
+  window.__blAmber = { revive: true }; // 沒有在學會的琥珀：不用掉
+  const { s, date } = await nextWaiting();
+  ok(G.amber().pending.length === 0 && G.amber().revived.length === 0, "一開始：學會裡沒有琥珀");
+  window.__blAmber = { find: true };
+  const { r } = playOut(s.uid, "bronze");
+  const af = r.fx.find((e) => e.t === "amber_found");
+  const A1 = G.amber();
+  ok(af && A1.pending.length === 1 && A1.pending[0].due === af.date && A1.pending[0].days === 3 && A1.reviveDays === 3,
+    `__blAmber={find:true}：這次遭遇撿到琥珀（${r.result}），送去學會，${af && af.date} 復原（還有 ${A1.pending[0] && A1.pending[0].days} 天）`);
+  await reopen();
+  ok(G.amber().pending.length === 1, "重開還在學會");
+  window.__blAmber = { revive: true };
+  at(date, 1439);
+  const sc = await G.look();
+  const nw = sc.fx.find((e) => e.t === "new" && e.via === "amber");
+  const A2 = G.amber();
+  ok(nw && A2.pending.length === 0 && A2.revived.length === 1 && A2.revived[0].id === nw.id && A2.today.length === 1 && A2.kinds.find((k) => k.id === nw.id).got,
+    `__blAmber={revive:true}：下一次 look() 馬上復原成 ${nw && nw.id}（look().fx 有 new via amber；amber().revived／today 有牠）`);
+  // 真的到期：放一塊三天後到期的，跳到那天第一次打開
+  const sv = raw(); const n0 = sv.state.today.n; sv.state.amber = [n0 + 3]; LS().setItem(K.save, JSON.stringify(sv));
+  await reopen();
+  ok(G.amber().pending[0].due === addDays(sv.state.today.date, 3), `學會說 ${G.amber().pending[0].due} 復原`);
+  at(addDays(sv.state.today.date, 3), 720);
+  const sc3 = await G.look();
+  const nw3 = sc3.fx.find((e) => e.t === "new" && e.via === "amber");
+  ok(nw3 && nw3.id !== nw.id && G.amber().pending.length === 0 && G.amber().revived.length === 2, `到那天第一次打開就復原成 ${nw3 && nw3.id}（照 world.js beginDay，沒收過的優先）`);
+}
+
+console.log("18 傳說與追蹤");
+{
+  await fresh("test-dev-0021");
+  cursor = 0;
+  at("2026-12-08", 1200);
+  await G.look();
+  const Ls = G.legends();
+  const by = Object.fromEntries(Ls.map((x) => [x.id, x]));
+  ok(Ls.length === 12 && Ls.every((x) => x.meets === 0 && x.traces === 0 && x.nextIdx === 0 && x.nextP === 0.05 && !x.sure), "12 隻，都還沒遇過：下次 5%");
+  ok(by.einhorn.kind === "date" && by.einhorn.next.date === "2026-12-24" && by.einhorn.open.length === 0, `平安夜獨角獸：今天不開，下一次 ${by.einhorn.next.date}（${by.einhorn.next.slots}）`);
+  ok(by.sternschnuppe.next.date === "2026-12-13" && by.alraune.next.date === "2026-12-21" && by.pummerin.next.date === "2026-12-31" && by.goldhahn.next.date === "2027-03-28",
+    `流星螢 ${by.sternschnuppe.next.date}、曼德拉草王 ${by.alraune.next.date}、普默林 ${by.pummerin.next.date}、金雞（復活節）${by.goldhahn.next.date}`);
+  ok(by.schwan.kind === "moon" && by.schwan.next && by.sternfalter.next && by.frostwolf.kind === "weather" && by.frostwolf.next === null && by.leviathan.next === null,
+    `滿月鵝下一次 ${by.schwan.next.date}、新月星蛾 ${by.sternfalter.next.date}（月相算得出）；看天氣的（寒流、豪雨）不給下一次`);
+  window.__blMoon = 14.8;
+  ok(G.legends().find((x) => x.id === "schwan").open.includes("night"), "__blMoon=14.8（滿月）：滿月鵝的窗口今天開（夜）");
+  delete window.__blMoon;
+  let fled = 0;
+  for (let k = 0; k < 20 && fled < 2; k++) {
+    window.__blForce = { id: "frostwolf" };
+    const { s } = await nextWaiting();
+    const { r } = playOut(s.uid, "bronze");
+    if (r.fled) fled++;
+    else if (r.caught) break;
+  }
+  const fw = G.legends().find((x) => x.id === "frostwolf");
+  ok(fw.meets >= fled && fw.meets >= 1 && fw.traces === fled && fw.nextIdx === Math.min(fled, 2) && fw.nextP === [0.05, 0.15, 0.35][Math.min(fled, 2)] && fw.sure === (fled >= 2),
+    `北風霜狼：遇過 ${fw.meets} 次、蹤跡 ${fw.traces}、下次第 ${fw.nextIdx} 格 ${fw.nextP}、帶金笛必收 ${fw.sure}`);
+  await reopen();
+  ok(G.legends().find((x) => x.id === "frostwolf").meets === fw.meets, "遇過幾次存在存檔裡（重開還在）");
+}
+
+console.log("19 天象：月相、頭頂的星座、星夜獸");
+{
+  await fresh("test-dev-0022");
+  at("2026-12-09", 30); // 12-08 的夜，00:30
+  const k1 = G.sky();
+  const ori = k1.stars.find((x) => x.key === "Ori");
+  ok(k1.stars.length === 7 && k1.night && ori.up && ori.alt >= k1.minAlt && k1.up.includes("Ori"), `12-09 00:30：獵戶座 ${ori.alt}° 在頭頂；頭頂的：${k1.up.join("、")}`);
+  const hund = k1.astra.find((x) => x.id === "hund3");
+  ok(hund && hund.star === "Ori" && hund.up === true && hund.starZh === "獵戶座", `獵戶星犬：星座在頭頂（此刻出得來 ${hund.now}，還看季節天氣）`);
+  at("2026-12-08", 720);
+  const k2 = G.sky();
+  ok(!k2.stars.find((x) => x.key === "Ori").up && !k2.astra.find((x) => x.id === "hund3").now, `12-08 中午：獵戶座 ${k2.stars.find((x) => x.key === "Ori").alt}°，獵戶星犬出不來`);
+  ok(typeof k2.moon.age === "number" && k2.moon.name && k2.moon.lit >= 0 && k2.moon.lit <= 1, `12-08 月齡 ${k2.moon.age} 天：${k2.moon.name}（亮 ${k2.moon.lit}）`);
+  window.__blMoon = 14.8;
+  const k3 = G.sky();
+  ok(k3.moon.full && k3.moon.phase === "full" && k3.moon.name === "滿月" && k3.moonKin.find((x) => x.id === "eule3").ok && !k3.moonKin.find((x) => x.id === "schwarze_katze").ok,
+    "__blMoon=14.8：滿月；滿月大梟的月相對了、新月黑貓不對");
+  window.__blMoon = 0.5;
+  const k4 = G.sky();
+  ok(k4.moon.new && k4.moon.name === "新月" && k4.moonKin.find((x) => x.id === "schwarze_katze").ok, "__blMoon=0.5：新月；新月黑貓的月相對了");
+  window.__blMoon = 4;
+  const k5 = G.sky();
+  ok(k5.moon.name === "眉月" && k5.moonKin.find((x) => x.id === "eule2").ok && k5.moonKin.find((x) => x.id === "eule2").form === "waxing", "__blMoon=4：眉月；弦月梟出得來的月相、形態上弦");
+  delete window.__blMoon;
 }
 
 console.log(`\n${pass} 過、${fail} 沒過`);

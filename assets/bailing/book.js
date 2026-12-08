@@ -11,9 +11,12 @@
 // 異色會閃：異色那頁傾斜手機，光從牠身上滑過（照 motion.js tiltGrant 的做法；iPhone 在一次點擊裡問；沒有感測器就不閃）。
 // 翻頁：左右滑或兩邊銅鈕換一種（目錄＝第 0 頁，之後照 species.json 的順序）；左上銅鈕回目錄；目錄六族各一張紙，點小格跳過去。
 // 頁只畫此刻這一頁與左右各一頁（120 種不一次畫完），遠的從畫面拿下、記幾頁在手邊。
+// 三、11（學會員）：目錄之後兩頁——「傳說」（#/bailing/book/legends：一隻傳說一張紙，金框橢圓裡是牠（沒遇過＝空框、名字？？？），
+//   底下一句出現的時候，再底下牠留下的蹤跡一根一根擺著，不寫數字）與「古生靈」（#/bailing/book/amber：學會寄回來復原的那幾種，
+//   一個玻璃面的標本木盒，一種一格；沒復原的格子空著、標籤空白）。遇過的傳說、復原過的古生靈點了翻到牠那一頁。資料照 G.legends()／G.amber()／G.dex()。
 // 不放計數、百分比、提示小字（v0 第 12 節）。只有這個檔、book.css 屬於這頁；class 前綴 bl-bk-。動畫只動 transform 與 opacity；
 // prefers-reduced-motion 時直接切換、不閃。離開這頁（app.js 的 cleanup）時拆掉所有監聽、計時器、動畫與 blob 網址。
-import { defsSvg, sealSvg, laurelSvg, postmarkSvg, closeSvg, WOOD, VIEWS, UNDER } from "./try.js";
+import { defsSvg, sealSvg, laurelSvg, postmarkSvg, closeSvg, plaqueSvg, WOOD, VIEWS, UNDER } from "./try.js";
 import { artInfo, artEl, artSrcs, decodeUrls, decodeEl, SHINY } from "./art.js";
 import * as G from "./game.js";
 
@@ -30,6 +33,78 @@ const CATS = ["clear", "cloudy", "fog", "rain", "storm"];
 const SIZE = { giant: "巨型", palm: "掌心" };
 const SHINY_KEYS = ["moon", "gold", "blue"]; // 異色籤點一次換一色的順序（art.js 的順序）
 const PM_INK = { moon: "#66708a", gold: "#94661a", blue: "#2F5597" }; // 異色那隻的郵戳墨色
+
+// 傳說出現的時候：給社長看的一句（編輯部自訂；規則的寫法在 species.json windows[].zh，這裡沒有的就用那一句去掉括號）
+const WIN_LINE = {
+  fullMoon: "月亮最圓的那幾夜", newMoon: "看不見月亮的那幾夜", summerStorm: "盛夏，雷雨的黃昏與夜裡",
+  coldWave: "寒流南下、冷到十度以下的夜與清晨", downpour: "颱風或豪雨，雨下了一整夜", plumRain: "梅雨季，一連三天都是雨的夜",
+  meteor: "流星雨最盛的那一夜：一月初、八月中、十二月中", equinox: "春分前後的清晨與黃昏", solstice: "冬至，一年最長的那一夜",
+  christmasEve: "平安夜的黃昏，到聖誕節的清晨", easterDawn: "復活節的清晨", newYear: "除夕的黃昏，到元旦的清晨",
+};
+const winLine = (lg) => WIN_LINE[lg.window] || String(lg.windowZh || "").replace(/（[^）]*）/g, "").trim();
+// 蹤跡：照 species.json trace.kind 畫（24×60，描金）；不在表上的畫成羽毛
+const TRACE_SHAPE = { 月羽: "feather", 火羽: "feather", 金羽: "feather", 星鱗: "scale", 鱗片: "scale", 落鞘: "sheath", 鬚: "whisker", 鹿角: "antler", 根鬚: "root", 鬃毛: "mane", 霜毛: "mane", 鐘銅: "shard" };
+const TR_ROT = [-14, 9, -5, 15, -10, 4, -16, 11, -3, 13, -8, 6];
+function traceGlyph(kind) {
+  const sh = TRACE_SHAPE[kind] || "feather", ink = "#6f420c", hi = "#fff6dc";
+  const line = (d, w) => `<path d="${d}" fill="none" stroke="#3b2306" stroke-opacity=".55" stroke-width="${w + 0.9}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="url(#bl-giltLine)" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  let g = "";
+  if (sh === "feather") {
+    let barbs = ""; for (let i = 0; i < 10; i++) { const y = 11 + i * 4; barbs += `M12 ${y}L${f1(17.6 - i * 0.12)} ${y - 3.4}M12 ${y}L${f1(6.4 + i * 0.12)} ${y - 3.4}`; }
+    g = `<path d="M12 5C17.6 11 19.6 23 18.6 35C17.8 43 15 48.6 12 51C9 48.6 6.2 43 5.4 35C4.4 23 6.4 11 12 5Z" fill="url(#bl-giltA)" stroke="${ink}" stroke-width=".55"/>`
+      + `<path d="${barbs}" stroke="${ink}" stroke-width=".38" opacity=".75"/><path d="M5.6 31L9.4 32.6M18.2 24L14.8 25.8" stroke="#f3e6c6" stroke-width=".9"/>`
+      + `<path d="M12.9 8.4C15.6 14 16.7 24 16 34" fill="none" stroke="${hi}" stroke-width=".55" opacity=".75"/>${line("M12 6V58", 0.9)}`;
+  } else if (sh === "scale") {
+    g = `<path d="M12 12C18.6 12 21.6 19 21.2 27C20.8 36 16.6 43.4 12 47C7.4 43.4 3.2 36 2.8 27C2.4 19 5.4 12 12 12Z" fill="url(#bl-giltA)" stroke="${ink}" stroke-width=".6"/>`
+      + `<path d="M5 22C9 19.6 15 19.6 19 22M5.6 29C9.6 26.6 14.4 26.6 18.4 29M7.2 36C10 34 14 34 16.8 36M12 14V45" fill="none" stroke="${ink}" stroke-width=".45" opacity=".7"/>`
+      + `<path d="M6.6 17.6C8.6 14.8 11.6 14 14.4 14.4" fill="none" stroke="${hi}" stroke-width=".7" stroke-linecap="round" opacity=".8"/>`;
+  } else if (sh === "sheath") {
+    let dots = ""; for (let r = 0; r < 7; r++) for (let c = 0; c < 2; c++) dots += `<circle cx="${f1(12.4 + c * 2.8 - r * 0.1)}" cy="${16 + r * 5}" r=".55"/>`;
+    g = `<path d="M10 8C16.8 8 19.4 18 18.8 32C18.2 44 14.6 52 11 54C8.6 50 7 40 7.2 28C7.4 16 8 9 10 8Z" fill="url(#bl-giltA)" stroke="${ink}" stroke-width=".6"/>`
+      + `<g fill="${ink}" opacity=".6">${dots}</g><path d="M10.4 9C9 24 9.6 42 11 53" fill="none" stroke="${ink}" stroke-width=".6"/><path d="M15.6 12C17.4 18 17.8 26 17.4 32" fill="none" stroke="${hi}" stroke-width=".6" opacity=".7"/>`;
+  } else if (sh === "whisker") {
+    g = `<path d="M6 56C9 46 16 40 15 28C14 18 8 14 11 4L12.6 4.4C10.2 14 16.4 18 17.2 28C18.2 40 11.2 47 7.6 56.4Z" fill="url(#bl-giltA)" stroke="${ink}" stroke-width=".5"/><path d="M11.8 6C10.8 14 15.4 18 16 27" fill="none" stroke="${hi}" stroke-width=".45" opacity=".75"/>`;
+  } else if (sh === "antler") {
+    g = line("M8 57C9.4 45 11.4 33 9.4 19C8.6 13 7 8.6 5 4.6M10.4 41C14 37 17 34.4 19 28.6M9.8 28.6C13.2 24.6 15.2 20.4 15.6 14.2M8.6 15.6C10.4 12 12 9.6 12.6 6", 1.9)
+      + `<path d="M7.6 56C8.6 52 9.4 49 9.6 46" fill="none" stroke="${ink}" stroke-width=".5" stroke-dasharray="1 1.2" opacity=".7"/>`;
+  } else if (sh === "root") {
+    g = line("M12 4C12 18 11 26 9 34C7.6 41 5 48 4 56M11 22C14 28 17 32 19 40M9.4 32C11 38 12 46 13 55M10 40C7.4 44 6.2 48 6.4 52M17 35C19 37 20.4 37.4 21.6 37", 1.15)
+      + `<ellipse cx="12" cy="5" rx="2.6" ry="1.8" fill="url(#bl-giltA)" stroke="${ink}" stroke-width=".5"/>`;
+  } else if (sh === "mane") {
+    g = line("M12 54C10 42 5.6 28 7.8 6M12 54C12.2 40 11 24 13 4.6M12 54C14.2 42 18.4 28 16.2 7.6M12 54C11 45 8.8 35 10 19M12 54C13 45 15.2 36 14.2 22", 1.05)
+      + `<rect x="9.4" y="50" width="5.2" height="6.4" rx="1.2" fill="url(#bl-giltA)" stroke="${ink}" stroke-width=".5"/><path d="M9.6 52.4H14.4" stroke="${ink}" stroke-width=".4"/>`;
+  } else {
+    g = `<path d="M5 14L17 8.4L21 22L18.4 40L8 46.4L3 30Z" fill="url(#bl-brassV)" stroke="${ink}" stroke-width=".6" stroke-linejoin="round"/>`
+      + `<path d="M4.4 24C9 22 15 20.4 20.2 20.4M3.8 32C9 31 14 30 19.4 29.2" fill="none" stroke="#3b2306" stroke-width=".7" opacity=".7"/><path d="M4.6 24.8C9 23 15 21.4 20 21.4" fill="none" stroke="${hi}" stroke-width=".4" opacity=".6"/>`
+      + `<path d="M6.4 15.6L16.4 10.8" stroke="${hi}" stroke-width=".7" stroke-linecap="round" opacity=".7"/>`;
+  }
+  return `<svg viewBox="0 0 24 60" aria-hidden="true">${g}</svg>`;
+}
+// 傳說的金框（160×188）：兩圈描金、一圈珠、頂上一顆星、底下兩枝月桂
+let medalC = "";
+const medalSvg = () => medalC || (medalC = (() => {
+  let beads = ""; for (let i = 0; i < 56; i++) { const a = (i / 56) * Math.PI * 2; beads += `<circle cx="${f1(80 + 70.4 * Math.cos(a))}" cy="${f1(92 + 83.4 * Math.sin(a))}" r=".9"/>`; }
+  let leaves = "";
+  for (const side of [-1, 1]) for (let i = 0; i < 6; i++) {
+    const a = Math.PI / 2 + side * (0.16 + i * 0.13), x = 80 + 78 * Math.cos(a), y = 92 + 92 * Math.sin(a), r = (a * 180) / Math.PI + (side > 0 ? 90 : -90);
+    for (const k of [-1, 1]) leaves += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="6" ry="2.1" transform="rotate(${f1(r + k * 38)} ${f1(x)} ${f1(y)}) translate(${f1(k * 4.4)} 0)"/>`;
+  }
+  return `<svg class="bl-bk-medal" viewBox="0 0 160 188" aria-hidden="true">
+<ellipse cx="81.6" cy="95" rx="77" ry="90" fill="#2a1805" opacity=".3"/>
+<ellipse cx="80" cy="92" rx="76" ry="89" fill="url(#bl-bk-night)"/>
+<ellipse cx="80" cy="92" rx="66" ry="79" fill="url(#bl-bk-parch)"/>
+<ellipse cx="80" cy="92" rx="76" ry="89" fill="none" stroke="url(#bl-giltA)" stroke-width="5.6"/>
+<ellipse cx="80" cy="92" rx="72.4" ry="85.4" fill="none" stroke="#6f420c" stroke-width=".6"/>
+<g fill="url(#bl-giltA)">${beads}</g>
+<ellipse cx="80" cy="92" rx="66" ry="79" fill="none" stroke="url(#bl-giltLine)" stroke-width="1.3"/>
+<ellipse cx="80" cy="92" rx="63.4" ry="76.4" fill="none" stroke="#a8741f" stroke-width=".4" opacity=".7"/>
+<g fill="url(#bl-giltA)" stroke="#6f420c" stroke-width=".3">${leaves}</g>
+<path d="M80 -6.4L83 2.2L92 2.4L84.8 7.8L87.4 16.4L80 11.2L72.6 16.4L75.2 7.8L68 2.4L77 2.2Z" fill="url(#bl-giltA)" stroke="#6f420c" stroke-width=".5"/>
+<circle cx="80" cy="5.6" r="1.6" fill="#fff6dc" opacity=".8"/>
+</svg>`;
+})());
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+const labelDate = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d || "")); return m ? `Taichung, ${+m[3]}. ${ROMAN[+m[2] - 1]}. ${m[1]}` : ""; };
 
 const W0 = 402; // 社長的 iPhone 寬
 const SW = 372; // 紙寬（跟試玩頁的圖鑑頁一樣）
@@ -151,7 +226,7 @@ export function mountBook(startId) {
   root.className = "bl-book";
   root.setAttribute("aria-label", "百靈誌圖鑑");
   root.style.opacity = "0";
-  root.innerHTML = `${defsSvg()}<svg class="bl-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="bl-bk-dew" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#e4f0fb"/><stop offset=".45" stop-color="#8fb3d8"/><stop offset="1" stop-color="#3f6894"/></linearGradient></defs></svg>
+  root.innerHTML = `${defsSvg()}<svg class="bl-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="bl-bk-night" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#2c4478"/><stop offset=".5" stop-color="#18284e"/><stop offset="1" stop-color="#0c1430"/></linearGradient><radialGradient id="bl-bk-parch" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#fbf3df"/><stop offset=".7" stop-color="#efe0bd"/><stop offset="1" stop-color="#dcc595"/></radialGradient><linearGradient id="bl-bk-dew" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#e4f0fb"/><stop offset=".45" stop-color="#8fb3d8"/><stop offset="1" stop-color="#3f6894"/></linearGradient></defs></svg>
 <div class="bl-bk-desk" style="background-image:url('${WOOD}')"></div><div class="bl-bk-lamp"></div>
 <div class="bl-bk-view"><div class="bl-bk-track"></div></div>
 <button type="button" class="bl-bk-arrow bl-bk-prev" aria-label="上一頁">${arrowSvg(-1)}</button>
@@ -309,6 +384,50 @@ export function mountBook(startId) {
     }).join("");
   }
 
+  // 傳說：一隻一張紙（G.legends() 的順序）
+  function legendsHtml() {
+    const b = bodyBox();
+    return G.legends().map((lg, j) => {
+      const d = DX[lg.id] || {}, k = known(d), sp = SPD[lg.id] || {}, tk = sp.trace?.kind || "";
+      let tr = ""; for (let t = 0; t < Math.min(lg.traces, 12); t++) tr += `<span class="bl-bk-tr" style="transform:rotate(${TR_ROT[t]}deg)">${traceGlyph(tk)}</span>`;
+      const med = k
+        ? `<button type="button" class="bl-bk-lgmed bl-bk-golink" data-go="${esc(lg.id)}" aria-label="${esc(d.zh)}">${medalSvg()}<span class="bl-bk-lgart" data-art="${esc(lg.id)}"></span></button>`
+        : `<div class="bl-bk-lgmed" aria-hidden="true">${medalSvg()}</div>`;
+      return leaf(j, "plain", `<div class="bl-bk-lg" style="${box(b)}"><div class="bl-bk-tochead"><h3>傳說</h3><p>Legenden</p></div>${med}
+<h2 class="bl-bk-lgzh${k ? "" : " is-unknown"}">${k ? esc(d.zh) : "？？？"}</h2>${k && sp.de ? `<p class="bl-bk-lgde">${esc(sp.de)}</p>` : ""}
+<p class="bl-bk-lgwin">${esc(winLine(lg))}</p>
+<div class="bl-bk-lgtr"${tr ? ` role="img" aria-label="牠留下的${esc(tk)}"` : ' aria-hidden="true"'}>${tr}</div></div>`, " bl-bk-lgleaf");
+    }).join("");
+  }
+  // 古生靈：學會寄回來復原的那幾種，一個玻璃面的標本木盒（沒有紙）
+  function amberHtml() {
+    const kinds = G.amber().kinds;
+    const cells = kinds.map((a) => {
+      const d = DX[a.id] || {}, sp = SPD[a.id] || {};
+      const pin = '<i class="bl-bk-ampin" aria-hidden="true"></i>';
+      if (!a.got) return `<div class="bl-bk-amcell" aria-hidden="true"><span class="bl-bk-ambed"></span><span class="bl-bk-amfig"></span><span class="bl-bk-amlab is-blank">${pin}</span></div>`;
+      return `<button type="button" class="bl-bk-amcell bl-bk-golink is-got" data-go="${esc(a.id)}" aria-label="${esc(d.zh || sp.zh)}"><span class="bl-bk-ambed"></span><span class="bl-bk-amfig" data-art="${esc(a.id)}"></span>`
+        + `<span class="bl-bk-amlab">${pin}<b>${esc(sp.zh)}</b><i>${esc(sp.latin)}</i><em>${esc(labelDate(a.first))}</em></span></button>`;
+    }).join("");
+    return `<div class="bl-bk-leaf bl-bk-amleaf" style="${leafStyle(0)}"><div class="bl-bk-sheet bl-bk-ambox" style="${sheetStyle()}">
+<div class="bl-bk-aminner"><div class="bl-bk-amplate">${plaqueSvg("古生靈", 156, 40)}</div><div class="bl-bk-amgrid${kinds.length > 3 ? " is-two" : ""}">${cells}</div></div>
+<div class="bl-bk-amglass" aria-hidden="true"></div></div></div>`;
+  }
+  async function loadArts(p) {
+    const els = [...p.el.querySelectorAll("[data-art]")].filter((x) => x.dataset.art && !x.dataset.on);
+    await Promise.all(els.map(async (box2) => {
+      box2.dataset.on = "";
+      const id = box2.dataset.art, d = DX[id], A = await info(id);
+      if (!A || !d || dead || p.gone) return;
+      const el = artEl(A, { view: d.view === "silhouette" ? "sketch" : d.view, alt: "" }); // 遇過才有 data-art：速寫／銅版／典藏
+      await decodeEl(el, { timeout: 4000 });
+      if (dead || p.gone) return;
+      el.style.opacity = "0";
+      box2.replaceChildren(el);
+      play(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 260 });
+    }));
+  }
+
   function build(i) {
     const s = slots[i], p = { i, kind: s.kind, id: s.id || null, sp: s.sp || null, front: "a", seq: 0, shinyAt: 0, W };
     const el = document.createElement("div");
@@ -316,6 +435,8 @@ export function mountBook(startId) {
     el.style.left = `${i * W}px`; el.style.width = `${W}px`;
     p.el = el;
     if (s.kind === "toc") { el.setAttribute("aria-label", "目錄"); el.innerHTML = tocHtml() + tailHtml(); }
+    else if (s.kind === "legends") { el.setAttribute("aria-label", "傳說"); el.innerHTML = legendsHtml() + tailHtml(); }
+    else if (s.kind === "amber") { el.setAttribute("aria-label", "古生靈"); el.innerHTML = amberHtml() + tailHtml(); }
     else {
       const d = p.d = DX[s.id];
       p.stage = d.got ? "got" : d.seen ? "sketch" : "blank";
@@ -360,6 +481,7 @@ export function mountBook(startId) {
   async function hydrate(p) {
     try {
       if (p.kind === "toc") { wireToc(p); await capped(loadCells(p.el.querySelector(".bl-bk-tocleaf"), p), 3000); }
+      else if (p.kind === "legends" || p.kind === "amber") await capped(loadArts(p), 3000);
       else if (p.stage === "got") {
         p.info = await info(p.id);
         if (dead || p.gone || !p.info) return;
@@ -741,6 +863,8 @@ export function mountBook(startId) {
     if (!p || moving) return;
     const cell = t.closest(".bl-bk-cell");
     if (cell) { const j = idxOf(cell.dataset.go); if (j > 0) jump(j); return; }
+    const gl = t.closest(".bl-bk-golink"); // 傳說、古生靈：翻到牠那一頁
+    if (gl) { const j = idxOf(gl.dataset.go); if (j > 0) jump(j); return; }
     const tab = t.closest(".bl-bk-tab");
     if (tab) {
       if (tab.dataset.view === "shiny") { if (p.view === "shiny") p.shinyAt++; tiltGrant().then(sense); } // 點擊裡才問得到 iPhone 的動作感應
@@ -790,7 +914,7 @@ export function mountBook(startId) {
       const blob = (o) => { if (!paperText) return papers.front; const u = URL.createObjectURL(new Blob([stripPaper(paperText, PM, o)], { type: "image/svg+xml" })); blobs.push(u); return u; };
       papers.noOval = blob({ oval: true, rules: false });
       papers.plain = blob({ oval: true, rules: true });
-      slots = [{ kind: "toc" }, ...D.species.map((sp) => ({ kind: "sp", id: sp.id, sp }))];
+      slots = [{ kind: "toc" }, { kind: "legends", id: "legends" }, { kind: "amber", id: "amber" }, ...D.species.map((sp) => ({ kind: "sp", id: sp.id, sp }))];
       cur = Math.max(0, startId ? idxOf(startId) : 0);
       await Promise.all([capped(decodeUrls(Object.values(papers)), 4000), capped(fonts(), 2500)]);
       if (dead) return;

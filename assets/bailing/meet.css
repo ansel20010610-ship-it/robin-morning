@@ -82,6 +82,40 @@
 .bl-meet .bl-next.is-ready::after { animation: bl-halo 2.2s ease-in-out infinite; }
 .bl-meet .bl-cap p[hidden] { display: none; }
 
+/* ——— 三、11 天象員：今日曲目（五線譜）、音叉、傳說（光柱、光芒、暗下來）、金羽金鱗、曲目戳。濾鏡不加，只動 transform 與 opacity ——— */
+.bl-mt-staff { position: absolute; left: 0; top: 0; width: 340px; height: 58px; opacity: 0; will-change: transform, opacity; transform-origin: 50% 50%; }
+.bl-mt-staff svg, .bl-mt-note svg, .bl-mt-orb-spin svg, .bl-mt-rays svg, .bl-mt-relic svg { display: block; width: 100%; height: 100%; }
+.bl-mt-note { position: absolute; left: 0; top: 0; width: 16px; height: 22px; opacity: 0; will-change: transform, opacity; }
+.bl-mt-orb { position: absolute; overflow: hidden; overflow: clip; pointer-events: none; opacity: 0; will-change: transform, opacity; transform-origin: 50% 0; }
+.bl-mt-orb.is-back { transform-origin: 50% 100%; }
+.bl-mt-orb-flat { position: absolute; left: 0; }
+.bl-mt-orb-spin { position: absolute; inset: 0; will-change: transform; }
+.bl-mt-fork { position: absolute; width: 24px; height: 64px; opacity: 0; will-change: transform, opacity; }
+.bl-mt-fork-in { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.bl-mt-fork-in svg { display: block; width: 100%; height: 100%; }
+.bl-mt-wave { position: absolute; left: 0; top: 0; width: 60px; height: 60px; border-radius: 50%; opacity: 0; pointer-events: none; will-change: transform, opacity;
+  box-shadow: inset 0 0 0 1px rgba(226, 231, 240, .9), 0 0 0 .5px rgba(40, 40, 52, .35); }
+.bl-mt-hush { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+.bl-mt-beam { position: absolute; pointer-events: none; opacity: 0; transform-origin: 50% 0; will-change: transform, opacity;
+  background: linear-gradient(90deg, rgba(255, 240, 200, 0), rgba(255, 240, 200, .5) 30%, rgba(255, 250, 230, .8) 50%, rgba(255, 240, 200, .5) 70%, rgba(255, 240, 200, 0));
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0), #000 22%, #000 78%, rgba(0, 0, 0, .25)); mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0), #000 22%, #000 78%, rgba(0, 0, 0, .25)); }
+.bl-mt-rays { position: absolute; pointer-events: none; opacity: 0; will-change: transform, opacity; }
+.bl-mt-relic { position: absolute; left: 0; top: 0; width: 56px; height: 62px; opacity: 0; will-change: transform, opacity; }
+.bl-mt-relic.is-feather { width: 40px; height: 80px; }
+/* 傳說第三次、帶金笛：托盤上的金笛整圈發亮 */
+.bl-meet.is-destined .bl-slot-gold .bl-halo { width: 132px; height: 132px; margin: -66px 0 0 -66px; animation: bl-mt-destined 1.5s ease-in-out infinite !important;
+  background: radial-gradient(closest-side, rgba(255, 236, 178, .85), rgba(240, 200, 110, .35) 50%, rgba(233, 189, 102, 0)); }
+.bl-meet .bl-ring.is-sure .bl-ring-glow { animation: bl-mt-sure 1.5s ease-in-out infinite; }
+@keyframes bl-mt-sure { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes bl-mt-destined { 0%, 100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.28); } }
+/* 曲目牌：跟異色、形態的小金牌同一排（三樣都有時排第二行）；音叉一線是素色紙牌、墨色字 */
+.bl-meet .bl-mt-tags { flex-wrap: wrap; row-gap: 5px; }
+.bl-mt-tag-tune { max-width: 100%; letter-spacing: .1em; padding: 0 9px 0 8px; gap: 5px; color: #5a1a10; }
+.bl-mt-tag-tune > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bl-mt-tg { flex: none; width: 9px; height: 13px; display: block; }
+.bl-mt-tag-tune.is-fork { color: #2b2440; background: linear-gradient(180deg, #faf5e8, #e9dfc8); box-shadow: inset 0 0 0 .6px rgba(43, 36, 64, .55), 0 1px 1.5px rgba(40, 24, 6, .3); text-shadow: none; }
+.bl-mt-tag-tune.is-fork::after { border-color: rgba(43, 36, 64, .3); }
+
 @media (prefers-reduced-motion: reduce) {
   .bl-meet *, .bl-meet *::before, .bl-meet *::after { animation: none !important; transition: none !important; }
 }
