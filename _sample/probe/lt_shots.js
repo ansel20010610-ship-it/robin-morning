@@ -41,7 +41,9 @@
         const hit = pts.some(([x, y]) => { const e = document.elementFromPoint(x, y); return e && (e === el || el.contains(e)); });
         const lowest = (() => { for (let y = Math.min(r.bottom - 1, innerHeight - 1); y > r.top; y -= 2) { const e = document.elementFromPoint(r.left + r.width / 2, y); if (e && (e === el || el.contains(e))) return y; } return null; })();
         const back = el.matches("[data-sv-back], [data-back]");
-        const bad = !back && hit && lowest != null && (lowest > line + .5 || (r.left < 48 && lowest > innerHeight - 140));
+        const bb = document.querySelector("[data-sv-back], [data-back]")?.getBoundingClientRect(); // 返回鍵的實際方框：點得到的那段跟它相交才算擋到
+        const onBack = bb && lowest != null && r.left < bb.right && r.right > bb.left && lowest > bb.top && r.top < bb.bottom;
+        const bad = !back && hit && lowest != null && (lowest > line + .5 || onBack);
         return `${back ? "返回" : bad ? "紅" : hit ? "對" : "蓋住"} ${(el.getAttribute("href") || el.tagName).slice(0, 24)} y${r.top.toFixed(0)}–${r.bottom.toFixed(0)} 點得到到 y${lowest ?? "-"} x${r.left.toFixed(0)}–${r.right.toFixed(0)}`;
       });
       post(`LOG geo ${tag}n${n}_${where} 視窗 ${innerWidth}×${innerHeight} 線 ${line.toFixed(0)} scrollTop ${el ? el.scrollTop.toFixed(0) + "/" + (el.scrollHeight - el.clientHeight) : scrollY}｜${rows.join("｜")}`);

@@ -170,14 +170,17 @@ export function vorzimmerLetters(main, { rows = [], site = "" } = {}) {
     im.dataset.lt = "1";
     const on = () => { if (im.isConnected && im.getAttribute("src")) im.classList.add(`${L}-in`); };
     const go = () => (im.decode ? im.decode() : Promise.resolve()).then(on, () => { if (im.complete && im.naturalWidth) on(); });
-    if (im.complete && im.naturalWidth) go(); else im.addEventListener("load", go, { once: true });
+    if (im.complete && im.naturalWidth) on(); // 已經在了（從文章退回：換頁的淡入要拍得到它，同 records.js watchImgs）
+    else im.addEventListener("load", go, { once: true });
   };
   const fill = (im) => { if (!im.getAttribute("src") && im.dataset.src) { im.src = im.dataset.src; im.removeAttribute("data-src"); } show(im); };
+  // 從文章退回：這一屏的圖剛看過、在快取裡，不等淡入（換頁時文章的圖要縮回這一張，拍到的不能是透明的）
+  const now = (im) => { fill(im); im.classList.add(`${L}-in`); };
   imgs.filter((im) => im.getAttribute("src")).forEach(show);
   // 這一屏（含上下各 NEAR）裡的：馬上補（退回來停在中間時，那幾張要在換頁的淡入拍到以前就有）
   const fillNear = () => {
     const v = sc.getBoundingClientRect(), top = v.top - NEAR, bot = v.bottom + NEAR;
-    for (const im of imgs) { if (im.getAttribute("src")) continue; const r = im.getBoundingClientRect(); if (r.top < bot && r.bottom > top) fill(im); }
+    for (const im of imgs) { const r = im.getBoundingClientRect(); if (r.top < bot && r.bottom > top) now(im); }
   };
   let io = null;
   const watch = () => {
