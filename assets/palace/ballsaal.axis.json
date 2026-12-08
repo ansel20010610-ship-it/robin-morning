@@ -25,16 +25,41 @@
  },
  "alpha": true,
  "slots": {
-  "noon": "ballsaal.axis/noon.c8a0077b.webp",
-  "night": "ballsaal.axis/night.e3f45d89.webp"
+  "sunrise": "ballsaal.axis/sunrise.f2170ab0.webp",
+  "morning": "ballsaal.axis/morning.697ddbca.webp",
+  "noon": "ballsaal.axis/noon.423ea9bf.webp",
+  "afternoon": "ballsaal.axis/afternoon.743d6792.webp",
+  "golden": "ballsaal.axis/golden.3fc85547.webp",
+  "dusk": "ballsaal.axis/dusk.c21ad07c.webp",
+  "night": "ballsaal.axis/night.64c3dad2.webp"
  },
  "bytes": {
+  "sunrise": {
+   "bytes": 201676,
+   "quality": 86
+  },
+  "morning": {
+   "bytes": 194736,
+   "quality": 86
+  },
   "noon": {
-   "bytes": 179140,
+   "bytes": 184316,
+   "quality": 86
+  },
+  "afternoon": {
+   "bytes": 196282,
+   "quality": 86
+  },
+  "golden": {
+   "bytes": 204496,
+   "quality": 86
+  },
+  "dusk": {
+   "bytes": 132852,
    "quality": 86
   },
   "night": {
-   "bytes": 63358,
+   "bytes": 68848,
    "quality": 86
   }
  },
@@ -339,14 +364,39 @@
     0.16
    ],
    "light": {
+    "sunrise": [
+     132,
+     103,
+     50
+    ],
+    "morning": [
+     189,
+     166,
+     116
+    ],
     "noon": [
-     188,
-     167,
-     117
+     187,
+     165,
+     115
+    ],
+    "afternoon": [
+     184,
+     161,
+     109
+    ],
+    "golden": [
+     175,
+     141,
+     76
+    ],
+    "dusk": [
+     85,
+     59,
+     38
     ],
     "night": [
-     77,
-     43,
+     78,
+     44,
      26
     ]
    }
@@ -378,10 +428,35 @@
    "route": "#/wish",
    "label": "許願池",
    "light": {
+    "sunrise": [
+     157,
+     132,
+     102
+    ],
+    "morning": [
+     190,
+     184,
+     166
+    ],
     "noon": [
-     183,
-     179,
-     162
+     181,
+     177,
+     160
+    ],
+    "afternoon": [
+     170,
+     166,
+     148
+    ],
+    "golden": [
+     152,
+     139,
+     113
+    ],
+    "dusk": [
+     76,
+     66,
+     61
     ],
     "night": [
      60,
@@ -444,10 +519,35 @@
    ],
    "slot": "desk",
    "light": {
+    "sunrise": [
+     136,
+     112,
+     85
+    ],
+    "morning": [
+     153,
+     152,
+     138
+    ],
     "noon": [
-     164,
+     165,
      163,
      148
+    ],
+    "afternoon": [
+     159,
+     154,
+     136
+    ],
+    "golden": [
+     131,
+     117,
+     91
+    ],
+    "dusk": [
+     64,
+     60,
+     60
     ],
     "night": [
      44,
@@ -511,10 +611,35 @@
    "slot": "perch",
    "perch": "leaf",
    "light": {
+    "sunrise": [
+     118,
+     83,
+     38
+    ],
+    "morning": [
+     90,
+     101,
+     70
+    ],
     "noon": [
      131,
      143,
-     97
+     98
+    ],
+    "afternoon": [
+     95,
+     103,
+     70
+    ],
+    "golden": [
+     80,
+     80,
+     48
+    ],
+    "dusk": [
+     43,
+     39,
+     33
     ],
     "night": [
      42,
@@ -578,13 +703,38 @@
    "slot": "perch",
    "perch": "leaf",
    "light": {
+    "sunrise": [
+     122,
+     113,
+     94
+    ],
+    "morning": [
+     163,
+     162,
+     147
+    ],
     "noon": [
      178,
      176,
-     160
+     159
+    ],
+    "afternoon": [
+     159,
+     158,
+     142
+    ],
+    "golden": [
+     140,
+     133,
+     110
+    ],
+    "dusk": [
+     74,
+     69,
+     64
     ],
     "night": [
-     43,
+     44,
      35,
      27
     ]
@@ -645,10 +795,35 @@
    "slot": "perch",
    "perch": "leaf",
    "light": {
+    "sunrise": [
+     93,
+     88,
+     55
+    ],
+    "morning": [
+     135,
+     140,
+     100
+    ],
     "noon": [
-     147,
-     152,
-     109
+     149,
+     153,
+     111
+    ],
+    "afternoon": [
+     132,
+     138,
+     94
+    ],
+    "golden": [
+     105,
+     102,
+     60
+    ],
+    "dusk": [
+     58,
+     56,
+     45
     ],
     "night": [
      47,
@@ -712,10 +887,35 @@
    "slot": "perch",
    "perch": "rim_s",
    "light": {
+    "sunrise": [
+     150,
+     128,
+     103
+    ],
+    "morning": [
+     178,
+     172,
+     156
+    ],
     "noon": [
-     189,
-     183,
+     188,
+     182,
      167
+    ],
+    "afternoon": [
+     171,
+     164,
+     147
+    ],
+    "golden": [
+     154,
+     138,
+     111
+    ],
+    "dusk": [
+     86,
+     77,
+     75
     ],
     "night": [
      50,
@@ -779,15 +979,40 @@
    "slot": "perch",
    "perch": "stand",
    "light": {
+    "sunrise": [
+     170,
+     147,
+     121
+    ],
+    "morning": [
+     182,
+     178,
+     163
+    ],
     "noon": [
      205,
      201,
      186
     ],
+    "afternoon": [
+     179,
+     175,
+     157
+    ],
+    "golden": [
+     162,
+     148,
+     122
+    ],
+    "dusk": [
+     91,
+     85,
+     85
+    ],
     "night": [
      52,
      37,
-     29
+     28
     ]
    }
   },
@@ -846,10 +1071,35 @@
    "slot": "perch",
    "perch": "stand",
    "light": {
+    "sunrise": [
+     147,
+     126,
+     100
+    ],
+    "morning": [
+     179,
+     168,
+     144
+    ],
     "noon": [
      188,
-     177,
-     154
+     176,
+     153
+    ],
+    "afternoon": [
+     190,
+     175,
+     152
+    ],
+    "golden": [
+     172,
+     147,
+     114
+    ],
+    "dusk": [
+     96,
+     90,
+     85
     ],
     "night": [
      46,
@@ -913,13 +1163,38 @@
    "slot": "perch",
    "perch": "stand",
    "light": {
+    "sunrise": [
+     150,
+     124,
+     100
+    ],
+    "morning": [
+     179,
+     165,
+     145
+    ],
     "noon": [
-     189,
+     190,
      175,
      155
     ],
+    "afternoon": [
+     176,
+     160,
+     139
+    ],
+    "golden": [
+     159,
+     133,
+     104
+    ],
+    "dusk": [
+     92,
+     81,
+     80
+    ],
     "night": [
-     49,
+     50,
      35,
      27
     ]
@@ -980,10 +1255,35 @@
    "slot": "perch",
    "perch": "ledge",
    "light": {
-    "noon": [
+    "sunrise": [
+     181,
+     177,
+     153
+    ],
+    "morning": [
+     201,
      206,
+     184
+    ],
+    "noon": [
+     207,
      210,
      190
+    ],
+    "afternoon": [
+     216,
+     214,
+     194
+    ],
+    "golden": [
+     204,
+     196,
+     165
+    ],
+    "dusk": [
+     140,
+     143,
+     139
     ],
     "night": [
      50,
@@ -1047,13 +1347,38 @@
    "slot": "perch",
    "perch": "ledge",
    "light": {
+    "sunrise": [
+     197,
+     183,
+     166
+    ],
+    "morning": [
+     216,
+     210,
+     198
+    ],
     "noon": [
      221,
+     216,
+     204
+    ],
+    "afternoon": [
+     225,
      215,
      203
     ],
+    "golden": [
+     218,
+     200,
+     177
+    ],
+    "dusk": [
+     154,
+     150,
+     151
+    ],
     "night": [
-     46,
+     47,
      36,
      28
     ]
@@ -1107,5 +1432,13 @@
    "route": "#/wish",
    "label": "許願池"
   }
- ]
+ ],
+ "depth": {
+  "file": "ballsaal.axis/depth.3ad81096.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 2.400390625
+ }
 }

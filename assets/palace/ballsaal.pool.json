@@ -25,16 +25,41 @@
  },
  "alpha": true,
  "slots": {
-  "noon": "ballsaal.pool/noon.263d5aa3.webp",
-  "night": "ballsaal.pool/night.775bc1e5.webp"
+  "sunrise": "ballsaal.pool/sunrise.0b963ac6.webp",
+  "morning": "ballsaal.pool/morning.d3986508.webp",
+  "noon": "ballsaal.pool/noon.cc97a17d.webp",
+  "afternoon": "ballsaal.pool/afternoon.96d25809.webp",
+  "golden": "ballsaal.pool/golden.bdb105b1.webp",
+  "dusk": "ballsaal.pool/dusk.17a7007c.webp",
+  "night": "ballsaal.pool/night.e19c5f7f.webp"
  },
  "bytes": {
+  "sunrise": {
+   "bytes": 101202,
+   "quality": 86
+  },
+  "morning": {
+   "bytes": 87890,
+   "quality": 86
+  },
   "noon": {
-   "bytes": 76594,
+   "bytes": 77356,
+   "quality": 86
+  },
+  "afternoon": {
+   "bytes": 93990,
+   "quality": 86
+  },
+  "golden": {
+   "bytes": 95426,
+   "quality": 86
+  },
+  "dusk": {
+   "bytes": 78498,
    "quality": 86
   },
   "night": {
-   "bytes": 37612,
+   "bytes": 38534,
    "quality": 86
   }
  },
@@ -94,10 +119,35 @@
    ],
    "slot": "desk",
    "light": {
+    "sunrise": [
+     123,
+     97,
+     76
+    ],
+    "morning": [
+     141,
+     134,
+     122
+    ],
     "noon": [
-     154,
+     155,
      147,
      134
+    ],
+    "afternoon": [
+     135,
+     127,
+     113
+    ],
+    "golden": [
+     114,
+     99,
+     81
+    ],
+    "dusk": [
+     60,
+     55,
+     56
     ],
     "night": [
      46,
@@ -161,10 +211,35 @@
    "slot": "perch",
    "perch": "rim_n",
    "light": {
+    "sunrise": [
+     130,
+     121,
+     103
+    ],
+    "morning": [
+     163,
+     166,
+     150
+    ],
     "noon": [
      168,
      171,
      155
+    ],
+    "afternoon": [
+     152,
+     153,
+     138
+    ],
+    "golden": [
+     138,
+     131,
+     110
+    ],
+    "dusk": [
+     84,
+     78,
+     79
     ],
     "night": [
      51,
@@ -228,10 +303,35 @@
    "slot": "perch",
    "perch": "rim_s",
    "light": {
+    "sunrise": [
+     165,
+     149,
+     131
+    ],
+    "morning": [
+     188,
+     187,
+     176
+    ],
     "noon": [
      197,
      196,
      185
+    ],
+    "afternoon": [
+     186,
+     184,
+     171
+    ],
+    "golden": [
+     171,
+     161,
+     140
+    ],
+    "dusk": [
+     105,
+     99,
+     103
     ],
     "night": [
      57,
@@ -242,5 +342,13 @@
   }
  ],
  "hotspots": [],
- "label": "水池"
+ "label": "水池",
+ "depth": {
+  "file": "ballsaal.pool/depth.c4fafc31.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 2.400390625
+ }
 }
