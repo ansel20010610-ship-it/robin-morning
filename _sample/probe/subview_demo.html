@@ -50,7 +50,7 @@ try {
     const t0 = performance.now();
     const stop = mountSub(root, { back: "#/shelf", onArrive: () => { arrived++; tArr = performance.now() - t0; } });
     log(v.getAttribute("data-sv") === "taken", "幕：掛上就標 data-sv=taken");
-    log(root.classList.contains("pl-sv") && getComputedStyle(root).touchAction === "none", "root 加 .pl-sv、touch-action none");
+    log(root.classList.contains("pl-sv-root") && getComputedStyle(root).touchAction === "none", "root 加 .pl-sv-root、touch-action none");
     log(root.style.getPropertyValue("--sv-dark") === "0.000" && root.style.getPropertyValue("--sv-warm") === "0.000", "明暗：正午 --sv-dark/--sv-warm = 0", `${root.style.getPropertyValue("--sv-dark")}/${root.style.getPropertyValue("--sv-warm")}`);
     await sleep(1200);
     log(!v.isConnected, "幕：淡掉、拿走");
@@ -71,11 +71,20 @@ try {
     probe.remove();
     html.classList.remove("dock-on"); html.style.setProperty("--dock-h", "0px"); await sleep(30);
     log(root.style.getPropertyValue("--sv-safe-b") === "0px", "播放列關回去：0px");
+    let docTouch = 0;
+    const onDocTouch = () => docTouch++;
+    document.addEventListener("touchstart", onDocTouch, { passive: true });
+    const touch = (el) => el.dispatchEvent(typeof TouchEvent === "function" ? new TouchEvent("touchstart", { bubbles: true, cancelable: true }) : new Event("touchstart", { bubbles: true, cancelable: true }));
+    touch(root.querySelector(".btn"));
+    log(docTouch === 0, "往下滑：root 裡的 touchstart 到不了 document（下拉更新收不到）", `document 收到 ${docTouch}`);
     const len = history.length, hc = hashChanged();
     await drag(root, 200, 500, 200, 380, 200, 8);
     await hc; await sleep(30);
     log(location.hash === "#/shelf" && history.length === len, "往上滑：上一筆是 back → history.back()", `${location.hash}，歷史 ${len}→${history.length}`);
     stop(); // 網址是 #/shelf：回房間
+    touch(root.querySelector(".btn"));
+    log(docTouch === 1, "cleanup 後 touchstart 照常冒到 document", `document 收到 ${docTouch}`);
+    document.removeEventListener("touchstart", onDocTouch);
     const layer = document.querySelector("body > .pl-sv-leave");
     if (CALM) {
       log(!layer && root.parentNode === main && !freed(root), "減少動態：不放 leave 層，root 還在 main 時不放圖");
@@ -239,6 +248,19 @@ try {
     const stopC = mountSub(c, { back: "#/shelf" }); // 沒先 cleanup b
     log(bLeft === 1, "沒 cleanup 就掛新的：替前一個 cleanup");
     stopC(); stopB(); main.innerHTML = "";
+  }
+
+  // ——— 8. 同一個 root 再掛一次：前一個 cleanup 後等它離開畫面，過了 10 秒還在畫面上（還在用）就不放圖 ———
+  await hashTo("#/sub8");
+  {
+    const root = page();
+    mountSub(root, { back: "#/shelf" });
+    await sleep(100);
+    const stop2 = mountSub(root, { back: "#/shelf" }); // 頁面想重設：同一個 root 再掛
+    await sleep(10400);
+    log(root.isConnected && !freed(root), "同一個 root 再掛：過了 10 秒上限、圖還在");
+    stop2(); main.innerHTML = ""; await sleep(250);
+    log(freed(root), "之後真的離開畫面：放圖");
   }
 } catch (e) {
   log(false, "例外", String(e && e.stack || e));

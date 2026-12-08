@@ -63,7 +63,7 @@
 //   （它把層拿掉、放圖；叫幾次都沒事，引擎自己先拿掉層也要叫它）。
 //   沒人接：1500 ms 後層還在、沒被標 taken，就自己淡掉（220 ms）、拿掉、放圖；被標 taken 的再等 1500 ms，還沒叫就直接拿掉、放圖。
 //   減少動態時不放這一層（引擎直接換），照下一條。新的子畫面掛上時，還站著的 leave 層一律當場放掉。
-// - 不是回房間（例：點一句劃線進文章）：等 root 離開畫面（下一頁畫進 main 取代它）才放圖，最多等 10 秒。不在 cleanup 當場放：app.js
+// - 不是回房間（例：點一句劃線進文章）：等 root 離開畫面（下一頁畫進 main 取代它）才放圖；看 10 秒還在畫面上就不看了、也不放（那就是還在用）。不在 cleanup 當場放：app.js
 //   的 route() 先叫 cleanup 才畫下一頁，換頁的淡入（startViewTransition）在那之後才拍舊畫面，還沒載入的文章要等 fetch 回來才畫，
 //   當場放的話舊頁會空著圖站在畫面上。
 // 放圖＝root 裡 <img> 的 src／srcset 拿掉、<source> 的 srcset 拿掉、<canvas> 寬高設 0。背景圖（CSS url）放不掉，大圖不要用背景。
@@ -71,7 +71,7 @@
 // transform（量位置用的是畫出來的框）。
 //
 // ——— 約定 ———
-// - class 一律 pl-sv-；mountSub 在 root 加上 .pl-sv（touch-action: none、不能選字、不跳長按選單：少了它 iPhone 拖幾 px 就 pointercancel）。
+// - class 一律 pl-sv-；mountSub 在 root 加上 .pl-sv-root（touch-action: none、不能選字、不跳長按選單：少了它 iPhone 拖幾 px 就 pointercancel）。
 //   頁面裡有自己捲動的區塊，在那塊另設 touch-action（那裡上下滑歸捲動，返回鍵照樣能用）。
 // - 只動 transform 與 opacity；不用 filter、blend mode、keydown。樣式由這支注入一次（<style data-pl-sv>），沒有另外的 css 檔。
 // - 監聽只綁 root：pointerdown／move／up／cancel、click（捕獲）、touchstart（passive）；ResizeObserver 看 root。例外，寫清楚誰拿掉：
@@ -81,7 +81,8 @@
 // - 正式站：這支用 ../ 載 util、motion、wetter、enfilade。scripts/version_shell.py 現在只替 assets/ 第一層的 "./x.js" 加版本，
 //   ../enfilade.js 會跟 app.js 的 ./enfilade.js?v=… 載成兩份（enfilade 模組頂層只有一條不怕重複的 hashchange，slotMix 是純函式，
 //   所以只是多抓一次）；sw.js 的 SHELL 也要加這支。兩件都歸四、1，修好以前不能發佈。
-// - 時間數字（600、220、1500、80、0.12、1/3、0.35、9、60）與 LIGHT 表都是編輯部自訂；1/3、0.35、9、60、150～420 照前例。
+// - 時間數字（600、220、1500、80、0.12、1/3、0.35、9、60）與 LIGHT 表都是編輯部自訂；0.35、9、60、150～420 照前例。翻過去的門檻是派工
+//   定的 root 寬三分之一（402 寬約 134 px）；前例是 0.8 頁寬的 0.32（約 95 px），手指要多走約四成，手感要社長看。
 import { twNow } from "../util.js";
 import { calm } from "../motion.js";
 import { sunTimes } from "../wetter.js";
@@ -92,7 +93,7 @@ const LIGHT = { night: [1, 1], sunrise: [0.5, 0.55], morning: [0.1, 0.12], noon:
 const VEIL_WAIT = 600, FADE = 220, LEAVE_WAIT = 1500, PREP_AFTER = 80, SETTLE_CAP = 2000, GONE_CAP = 10000, TICK = 1000;
 const SLOP = 9, UP = 60, PAST = 1 / 3, FLING = 0.35, EDGE = 0.12;
 
-const STYLE = `.pl-sv { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+const STYLE = `.pl-sv-root { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .pl-sv-leave { position: fixed; z-index: 28; overflow: hidden; pointer-events: none; }`;
 if (typeof document !== "undefined" && !document.querySelector("style[data-pl-sv]")) {
   const s = document.createElement("style"); s.setAttribute("data-pl-sv", ""); s.textContent = STYLE; document.head.append(s);
@@ -120,10 +121,10 @@ function free(el) {
   for (const im of el.querySelectorAll("img")) { im.removeAttribute("srcset"); im.removeAttribute("src"); }
   for (const c of el.querySelectorAll("canvas")) { c.width = 0; c.height = 0; }
 }
-// 等 el 離開畫面才放圖（最多 GONE_CAP）
+// 等 el 離開畫面才放圖；GONE_CAP 後還在畫面上就不看了、不放（同一個 root 再掛一次 mountSub，或文章 fetch 很久：還在用）
 function freeWhenGone(el) {
   const t0 = performance.now();
-  const check = () => { if (!el.isConnected || performance.now() - t0 > GONE_CAP) free(el); else setTimeout(check, 100); };
+  const check = () => { if (!el.isConnected) free(el); else if (performance.now() - t0 < GONE_CAP) setTimeout(check, 100); };
   check();
 }
 // 回房間：root 搬進 body 底下固定的一層，等引擎淡掉它（見檔頭「離開」）
@@ -153,7 +154,7 @@ export function mountSub(root, opts = {}) {
   live?.();
   if (!root) return () => {};
   for (const l of document.querySelectorAll("body > .pl-sv-leave")) l.__svRelease?.(); // 這一頁在上面了：還站著的 leave 層放掉
-  root.classList.add("pl-sv");
+  root.classList.add("pl-sv-root");
   const backRaw = opts.back || "", back = norm(backRaw), pages = opts.pages || null;
   const n = () => Math.max(0, Number(pages?.n) || 0), inRange = (k) => k >= 0 && k < n();
   const S = { off: false, at: Math.max(0, Math.min(n() - 1, Number(pages?.at) || 0)), moving: false, arrived: false, leaving: false,
