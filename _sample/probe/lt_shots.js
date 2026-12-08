@@ -1,5 +1,5 @@
 // 二、5 前廳信插 #/saved/list 截圖（舊頁、新頁都能用；施工 C）。
-// go=lt_shots&dir=<存圖的資料夾>&tag=<檔名前綴>&t=<台北分鐘>&ns=0,1,30,100&scroll=top,end&dock=<0|80>&geo=1
+// go=lt_shots&dir=<存圖的資料夾>&tag=<檔名前綴>&t=<台北分鐘>&ns=0,1,30,100&scroll=top,end,corr&dock=<0|80>&geo=1
 // 收進來的篇數：rm.saved 換成 index 裡最新的 n 篇（不同就改了重載；pl_probe 把 11-29 以前的都標讀過，之後的是沒讀過）。
 // 每個 n 走一次：#/archive → #/saved/list，等圖、字型，捲到頂／底各截一張（新頁捲內捲區塊，舊頁捲 window）。
 // geo=1：記可點的東西（剪報、返回鍵、隨手翻）在不在那條線（innerHeight − 分頁列 − 播放列）以上、左緣避開返回鍵。
@@ -29,7 +29,8 @@
   await until(imgsOk, 8000); await document.fonts.ready; await sleep(Number(q.get("settle") || 1200));
   for (const where of (q.get("scroll") || "top").split(",")) {
     const el = sc();
-    if (where === "end") { if (el) el.scrollTop = el.scrollHeight; else scrollTo(0, document.documentElement.scrollHeight); }
+    if (where === "corr" && el) { const c = document.querySelector(".pl-vorzimmer-lt-corr"); if (c) el.scrollTop += c.getBoundingClientRect().top - 300; } // 捲到第一張有「更正」的剪報
+    else if (where === "end") { if (el) el.scrollTop = el.scrollHeight; else scrollTo(0, document.documentElement.scrollHeight); }
     else if (el) el.scrollTop = 0; else scrollTo(0, 0);
     await sleep(700); await until(imgsOk, 5000); await sleep(400);
     if (q.get("geo") === "1") {
