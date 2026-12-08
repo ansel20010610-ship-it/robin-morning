@@ -111,7 +111,7 @@ const GV_STYLE = `
 @supports (height: 100svh) { .${GV} { height: calc(100svh - var(--nav-h) - var(--dock-h) - env(safe-area-inset-bottom)); } }
 html:has(.${GV}), html:has(.${GV}) body { background: #2a0a10; }
 #main > .${GV}.${GV}-hand { animation: none; } /* 從牆上推近進來、或左右換過來：頁面自己接著上一格，不要 app 換頁的淡入（也不能有 4 px 位移）*/
-.${GV} img, .${GV} .${GV}-pic img { filter: none; } /* style.css 暗色主題的全域 img filter：這裡關掉（子畫面不用 filter）*/
+.${GV} img, .${GV} .${GV}-sight .${GV}-pic img { filter: none; } /* style.css 暗色主題的全域 img filter：這裡關掉（子畫面不用 filter）*/
 .${GV}-sr { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .${GV}-defs { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: hidden; }
 /* 跟手的那一整面：花緞（左右各多一頁）與開間 */
@@ -119,7 +119,7 @@ html:has(.${GV}), html:has(.${GV}) body { background: #2a0a10; }
 .${GV}-silk { position: absolute; left: calc(-100% - 36px); top: 0; width: calc(300% + 72px); height: 100%; display: block; pointer-events: none; } /* 左右各多一頁＋一個花紋週期（歸位的位移 0..−36）*/
 .${GV}-bay { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 /* 四周暗下來（畫燈照著的那一圈不暗）、畫燈的光 */
-.${GV}-dim, .${GV}-glow { position: absolute; left: -2px; top: 0; width: calc(100% + 4px); height: 100%; pointer-events: none; }
+.${GV}-dim, .${GV}-glow { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 .${GV}-dim { opacity: var(--sv-dark, 0); }
 .${GV}-glow { opacity: calc(.38 + var(--sv-warm, 0) * .62); }
 /* 框＋畫＋畫燈那一組（接手那一格只動它的 transform）*/
@@ -345,6 +345,7 @@ export function museumWorkView(main, { list, date, site = "" }) {
     const tx = hand.left - R.left - P.fx - s * (P.x - P.fx), ty = hand.top - R.top - P.fy - s * (P.y - P.fy);
     handT = `translate(${gvN(tx)}px,${gvN(ty)}px) scale(${s.toFixed(4)})`;
     cur.querySelector(`.${GV}-art`).style.transform = handT;
+    root.__galerieHand = { date, t: handT }; // 回牆時用（onLeave）：引擎拉回的那一格，畫心也在這裡
     cur.querySelectorAll(`.${GV}-fade`).forEach((e) => e.classList.add(`${GV}-in-wait`));
   }
   const ro = typeof ResizeObserver === "function" ? new ResizeObserver(relayout) : null;
@@ -401,7 +402,18 @@ export function museumWorkView(main, { list, date, site = "" }) {
       prep(i) { const el = make(i); if (el) showImg(el, false); },
     },
     onArrive: settleIn,
-    onLeave() { off = true; ro?.disconnect(); mo?.disconnect(); if (handT) { const art = bays.get(at)?.querySelector(`.${GV}-art`); if (art) art.style.transform = ""; root.querySelectorAll(`.${GV}-in-wait`).forEach((e) => e.classList.remove(`${GV}-in-wait`)); } },
+    onLeave({ toRoom } = {}) {
+      off = true; ro?.disconnect(); mo?.disconnect();
+      const el = bays.get(at), art = el?.querySelector(`.${GV}-art`), back = root.__galerieHand;
+      if (handT) { if (art) art.style.transform = ""; root.querySelectorAll(`.${GV}-in-wait`).forEach((e) => e.classList.remove(`${GV}-in-wait`)); }
+      // 回牆（從牆上推近進來的同一件）：引擎把牆放大到推近停下那一格、再把這一頁淡掉；框＋畫在淡的當中緩回那一格的畫心，燈、銅牌、標籤先淡掉
+      if (toRoom && art && back && back.date === list[at].date && !calm()) {
+        try {
+          art.animate([{ transform: "translate(0px,0px) scale(1)" }, { transform: back.t }], { duration: 240, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+          el.querySelectorAll(`.${GV}-fade`).forEach((e) => e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: "ease-out", fill: "forwards" }));
+        } catch { /* none */ }
+      }
+    },
   });
   return stop;
 }
