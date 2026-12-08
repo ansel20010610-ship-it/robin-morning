@@ -23,7 +23,7 @@ import { yuelingHtml } from "./yueling.js";
 import { worldState, drawGlobe } from "./world.js";
 import { renderNest, renderNestSettings, renderNestAlbum, feedNest, syncNest, nestUnseen, nestSeen, liveBird, scrollFlyer, nest, setLookup, nestState, feedNotice } from "./nest.js";
 import { codaHtml, codaVoices, playCoda } from "./jupiter.js";
-import { shelf, shelved, shelve, markShown, shelfHtml, bookHtml, openBook, marksHtml } from "./shelf.js";
+import { shelf, shelved, shelve, markShown, shelfHtml, bookHtml, openBook, marksHtml, shelfBookView, shelfNotebook } from "./shelf.js";
 import { crateHtml, wireCrate, deckHtml, fillPlate, playRecord, boxBusy, workName, spreadHtml, wireSpread, toFront } from "./records.js";
 import { medalMonths, medalsHtml, wireMedals } from "./medals.js";
 import { printsHtml, wirePrints, resetPrints, toTop as printOnTop } from "./prints.js";
@@ -617,26 +617,12 @@ async function viewShelfBook(slug, my) {
   if (S.book?.slug === slug) shelveIfRead();
   const list = shelf(), i = list.findIndex((e) => e.slug === slug), e = list[i];
   const top = `<div class="topbar"><div class="in"><a class="icon-btn" data-back href="#/shelf" aria-label="返回">${ICON.back}</a><div class="title">我的書架</div></div></div>`;
-  const reading = !e && S.book?.slug === slug ? readingBook() : null;
-  if (reading) { // the book still being read: open at the latest installment read, its bookmarks beside it
-    main.innerHTML = scenePage("Lesezeichen", "書籤", "#/shelf", `<div class="sc-scene sc-desk marks-scene"><i class="sc-lamp"></i>${marksHtml(reading, reading.marks)}</div>`);
-    wireBack();
-    const read = readSet(), last = bookParts(slug).filter((p) => read.has(`${p.date}/${p.a.column}`)).at(-1);
-    if (last) article(last.date, last.a.column).then((a) => {
-      const t = (a.body || []).filter((x) => x?.type === "p").map((x) => String(x.text || "").replace(/\*\*/g, "")).join(""), pg = main.querySelectorAll(".mk-text"), fo = main.querySelectorAll(".mk-folio");
-      if (!pg.length) return;
-      pg[0].textContent = t.slice(0, 430); pg[1].textContent = t.slice(430, 860);
-      const n = (Number(last.a.serial?.n) || 1) * 2; fo[0].textContent = String(n); fo[1].textContent = String(n + 1);
-    }).catch(() => {});
-    document.title = `《${reading.title}》｜${S.cfg.title}`;
-    return;
-  }
-  if (!e) { main.innerHTML = `${top}<div class="wrap"><p class="empty">這本書還沒讀完，讀完最後一回，它就會收上書架。<a href="#/serial">回到連載</a></p></div>`; wireBack(); return; }
-  main.innerHTML = scenePage("Bibliothek", "我的書架", "#/shelf", `<div class="sc-scene sc-desk book-scene"><i class="sc-lamp"></i>${bookHtml(e, i + 1)}</div>`);
-  wireBack();
-  openBook(main.querySelector(".opened"), !e.shown);
-  if (!e.shown) setTimeout(() => { if (!main.querySelector(".opened")) return; markShown(slug); toast(`《${e.title}》收上書架了`); }, 3000); // left before the seal came down: the ceremony waits for next time
-  document.title = `《${e.title}》｜${S.cfg.title}`;
+  const shelfReading = readingBook(), shelfRow = [...list.map((x, k) => ({ kind: "book", e: x, no: k + 1 })), ...(shelfReading ? [{ kind: "reading", e: shelfReading }] : [])]; // 宮殿穿堂 二、1: the shelf's order, oldest first, the book being read last
+  const shelfHere = shelfRow.find((x) => x.e.slug === slug);
+  if (!shelfHere) { main.innerHTML = `${top}<div class="wrap"><p class="empty">這本書還沒讀完，讀完最後一回，它就會收上書架。<a href="#/serial">回到連載</a></p></div>`; wireBack(); return; } // (shelf) not on it
+  const shelfText = () => { const read = readSet(), last = bookParts(S.book?.slug).filter((p) => read.has(`${p.date}/${p.a.column}`)).at(-1); return last ? article(last.date, last.a.column).then((a) => ({ n: Number(last.a.serial?.n) || 1, title: String(last.a.title || ""), paras: (a.body || []).filter((x) => x?.type === "p").map((x) => String(x.text || "").replace(/\*\*/g, "")) })) : null; }; // shelf.js: the two pages the book being read lies open at
+  cleanup = shelfBookView(main, { row: shelfRow, slug, text: shelfText }); // shelf.js: the book on the desk, the ceremony, left and right to the next on the shelf, back to the wall
+  document.title = `《${shelfHere.e.title}》｜${S.cfg.title}`; // (shelf)
 }
 
 function itemCard(date, a, read) {
@@ -2585,28 +2571,9 @@ function viewSavedList() {
 
 // ——— 劃線本 (Anstreichungen): every pencil line this phone holds, by article, the one marked most recently first ———
 // Each line is a link into its article, landing on that mark (landMark); ✕ takes a line away and redraws.
+const shelfMarkMeta = (key) => { const [date, c] = String(key).split("/"), a = issueBy(date)?.articles.find((x) => x.column === c); return { col: col(c, date).name, date: /^\d{4}-\d{2}-\d{2}$/.test(date) ? fmtDate(date, "short") : "", title: a?.title || key }; }; // shelf.js 劃線本: a line's article, as its head
 function viewMarks() {
-  const all = allMarks(), groups = new Map();
-  for (const m of all) groups.set(m.key, [...(groups.get(m.key) || []), m]);
-  const last = (ms) => ms[ms.length - 1].at || "";
-  const rows = [...groups].sort(([, a], [, b]) => last(b).localeCompare(last(a))).map(([key, ms], i) => {
-    const [date, c] = key.split("/");
-    const a = issueBy(date)?.articles.find((x) => x.column === c);
-    return `<a class="mk-head" href="#/a/${esc(key)}" style="--i:${i}"><span class="no" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><span class="t"><span class="m"><span class="k">${esc(col(c, date).name)}</span>${/^\d{4}-\d{2}-\d{2}$/.test(date) ? `<span class="d">${esc(fmtDate(date, "short"))}</span>` : ""}</span><b>${esc(a?.title || key)}</b></span></a>
-      ${ms.map((m) => `<div class="mk"><a class="q" href="#/a/${esc(key)}" data-mark="${esc(m.id)}"><mark class="pencil">${esc(m.text)}</mark></a><button class="icon-btn x" type="button" data-del="${esc(m.id)}" aria-label="移除劃線">✕</button></div>`).join("")}`;
-  }).join("");
-  main.innerHTML = `<div class="wrap marks"><header class="page-title"><h1>劃線本</h1><span class="de">Anstreichungen</span></header>
-    ${rows ? `<p class="col-note">讀文章時劃下的句子，${all.length} 處。只存在這支手機；點一句就回到它在文章裡的位置。</p>${rows}`
-      : `<p class="empty">${emptyArt("marks")}還沒有劃線。讀文章時選一段字，按「劃線」，就會收在這裡。</p>`}</div>`;
-  main.querySelector(".marks").addEventListener("click", (e) => {
-    const del = e.target.closest("[data-del]");
-    // Two presses, as in the article (移除劃線 after a tap on the line): the ✕ sits beside the link that opens the
-    // line, and one stray tap took a sentence kept on this phone alone, for good (audit 2026-11-11).
-    if (del && !del.dataset.sure) { del.dataset.sure = "1"; del.textContent = "移除？"; del.classList.add("sure"); setTimeout(() => { if (del.isConnected) { delete del.dataset.sure; del.textContent = "✕"; del.classList.remove("sure"); } }, 3000); return; }
-    if (del) { removeMark(del.dataset.del); viewMarks(); return; }
-    const q = e.target.closest("[data-mark]");
-    if (q) landMark = q.dataset.mark;
-  });
+  cleanup = shelfNotebook(main, { marks: allMarks, meta: shelfMarkMeta, land: (id) => { landMark = id; } }); // 宮殿穿堂 二、1: the notebook on the 書房's standing desk, close (shelf.js)
   document.title = `劃線本｜${S.cfg.title}`;
 }
 
