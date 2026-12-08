@@ -423,7 +423,7 @@ export function printsFolioView(main, { list, fresh = "", seen = () => {}, back 
   // ——— 全部攤開：建一次（第一次要看時），之後只藏起來 ———
   function buildAll() {
     if (sc || N < 2) return;
-    const rows = Math.ceil(N / 2), H2 = MY + rows * ROWH + 40;
+    const rows = Math.ceil(N / 2), H2 = MY + rows * ROWH + 160; // 底下多留 160：捲到底時最後一排（連名字）在 y 702 以上，播放列打開也蓋不到
     allL.innerHTML = `<div class="${KS}-scroll"><div class="${KS}-size"><div class="${KS}-stage" style="height:${H2}px">
       <button type="button" class="${KS}-brass" data-ks-all aria-label="收回畫夾" style="left:107px;top:26px;width:176px;height:42px"><span class="${KS}-cut">Alle</span><b>${RN}</b></button>
       <button type="button" class="${KS}-die" data-ks-die aria-label="隨機抽一張" style="left:300px;top:31px"><i></i><i></i><i></i></button>

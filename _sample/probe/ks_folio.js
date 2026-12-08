@@ -33,12 +33,15 @@
     return true;
   };
   const fps = (t0) => window.__stat(t0, performance.now());
-  // 可點的東西與重要的字：下緣在那條線（innerHeight − 分頁列）以上；左下返回鍵 x 4～48 不放可點的東西（攤開的小張是捲動的內容、會捲過返回鍵底下，不算）；名字有沒有被截（scrollWidth > clientWidth）
+  // 可點的東西與重要的字：下緣在 y 702 以上；左下返回鍵 x 4～48 不放可點的東西、返回鍵正中點下去是它自己（攤開的小張是捲動的內容、捲動中會經過線下與返回鍵底下，不算；捲到底時最後一排要在線以上）；名字有沒有被截（scrollWidth > clientWidth）
+  const sc0 = (r) => { const s = r.querySelector(`.${KS}-scroll`); return !!s && s.scrollTop + s.clientHeight >= s.scrollHeight - 2; }; // 攤開捲到底了
   const geo = (name) => {
-    const cs = getComputedStyle(document.documentElement), line = innerHeight - (parseFloat(cs.getPropertyValue("--nav-h")) || 0) - 0;
+    const line = 702; // 子畫面規格：可點的東西與重要的字在 CSS y 702 以上（402×874）
     const r = root(); if (!r) return;
     const hit = [...r.querySelectorAll(`button, a.${KS}-sh, .${KS}-brass`)].filter((e) => getComputedStyle(e).visibility !== "hidden" && !e.closest(`.${KS}-off`) && !e.closest("[inert]"));
-    const rows = hit.map((e) => { const b = e.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight) return null; const nm = (e.className.baseVal ?? e.className).toString().replace(/pl-kupferstich-/g, "").split(" ")[0]; const vis = e.matches(`.${KS}-mi`) ? b.top < line - 20 : true; const bad = vis && !e.matches(`.${KS}-mi`) && (Math.min(b.bottom, innerHeight) > line + .5 || (b.left < 48 && b.bottom > innerHeight - 140)); return `${bad ? "紅" : "對"} ${nm} y${b.top.toFixed(0)}–${b.bottom.toFixed(0)} x${b.left.toFixed(0)}–${b.right.toFixed(0)}`; }).filter(Boolean);
+    const rows = hit.map((e) => { const b = e.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight) return null; const nm = (e.className.baseVal ?? e.className).toString().replace(/pl-kupferstich-/g, "").split(" ")[0]; const vis = e.matches(`.${KS}-mi`) ? b.top < line - 20 : true; const end = e.matches(`.${KS}-mi`) && Number(e.dataset.k) >= r.querySelectorAll(`.${KS}-mi`).length - 2 && sc0(r); const bad = vis && (!e.matches(`.${KS}-mi`) || end) && (Math.min(b.bottom, innerHeight) > line + .5 || (b.left < 48 && b.bottom > innerHeight - 140)); return `${bad ? "紅" : "對"} ${nm} y${b.top.toFixed(0)}–${b.bottom.toFixed(0)} x${b.left.toFixed(0)}–${b.right.toFixed(0)}`; }).filter(Boolean);
+    const bk = document.querySelector("[data-sv-back]"), bb = bk?.getBoundingClientRect(), top0 = bb && document.elementFromPoint(bb.left + bb.width / 2, bb.top + bb.height / 2);
+    if (bb && !(top0 && bk.contains(top0))) rows.push(`紅 返回鍵被蓋住（最上面是 ${top0?.className || top0?.tagName}）`);
     const cut = [...r.querySelectorAll(`.${KS}-zh, .${KS}-en, .${KS}-brass b, .${KS}-pn .c`)].filter((e) => !e.closest(`.${KS}-off`) && e.offsetParent && e.scrollWidth > e.clientWidth + 1).map((e) => `「${e.textContent}」${e.scrollWidth}>${e.clientWidth}`);
     ok(`geo ${name}`, !rows.some((x) => x.startsWith("紅")), `線 ${line.toFixed(0)}｜${rows.slice(0, 14).join("｜")}${cut.length ? `｜被截的字 ${cut.join("、")}` : "｜沒有被截的字"}`);
   };
