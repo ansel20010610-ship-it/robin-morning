@@ -116,7 +116,7 @@ html:has(.${GV}), html:has(.${GV}) body { background: #2a0a10; }
 .${GV}-defs { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: hidden; }
 /* 跟手的那一整面：花緞（左右各多一頁）與開間 */
 .${GV}-track { position: absolute; left: 0; top: 0; width: 100%; height: 100%; will-change: transform; }
-.${GV}-tint { fill: rgb(97, 9, 23); fill-opacity: var(--gv-tint, 0); } /* 花緞壓色：壓到房間牆的顏色（社長 12-08 23:3x 挑） */
+.${GV}-tint { fill: rgb(97, 9, 23); fill-opacity: .6; } /* 花緞壓色：壓到房間牆的顏色（社長 12-08 23:3x 挑甲；色樣 接力單_附件/二4_1208/色樣_花緞_正午.png） */
 .${GV}-silk { position: absolute; left: calc(-100% - 36px); top: 0; width: calc(300% + 72px); height: 100%; display: block; pointer-events: none; } /* 左右各多一頁＋一個花紋週期（歸位的位移 0..−36）*/
 .${GV}-bay { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 /* 四周暗下來（畫燈照著的那一圈不暗）、畫燈的光 */
