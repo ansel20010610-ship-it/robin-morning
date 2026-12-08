@@ -435,6 +435,14 @@
     "drop": 12,
     "k": 0.55,
     "wrinkles": 8
+   },
+   "farEye": {
+    "lift": 0.0,
+    "r": 13.5,
+    "cap": 0.5,
+    "capAt": 0.72,
+    "capUp": 1.4,
+    "capFlat": 0.45
    }
   },
   {

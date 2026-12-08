@@ -6,6 +6,7 @@
 //                 "segs": [{ "joints": [[往前, 往外, 往上, 地面高?]…], "r": [起點半徑, 各關節半徑…], "flat": 0.92 }…],
 //                 "digits": { "beta": [度…], "len": […], "r": 3.6, "disc": 1.75, "off": 4 } }…],
 //     "sac": { "at": 0.13, "r": 24, "h": 40, "long": 1.2, "drop": 10, "k": 0.5, "wrinkles": 7 },
+//     "farEye": { "lift": 0.1, "cap": 0.45 },
 //     "ao": 0.2, "aoR": 30 }]
 // - limbs：每一肢一個起點（主幹 at 的位置、截面角度 root[0]（正數，遠近側自動加號）、徑向比例 root[1]），
 //   segs 一段一根管，下一段從上一段的末端接；joints 跟核心 limbs 一樣是相對身體的 [往前, 往外, 往上, 地面高(可省)]。
@@ -111,6 +112,28 @@ export default function frog(ctx, spec) {
     const order = LM.order || segUnits.map((_, k) => k);
     const seq = [...digUnits, ...order.map((k) => segUnits[k])];
     for (const U of seq) units.push({ ...U, ...place });
+  }
+
+  // 遠側眼：核心的眼睛那層蓋在一切之上、不被頭擋，蛙眼大又突，遠側眼會整顆擱在頭頂上（像卡通）。
+  // farEye:{…}＝拿掉核心的遠側眼（同 nacht2 的 oneEye），改在原處放一顆眼丘，畫在身體底下（under 層、身體之前），
+  // 被頭的輪廓切掉下半，只露出頭頂輪廓上一小截隆起；眼丘上半一小片眼球色（cap）。
+  //   farEye: { lift: 眼丘中心沿表面法向往外幾倍半徑（預設 0.1）, r: 半徑（預設＝原稿 eye.r×eye.dome）, cap: 眼球那片佔半徑多少（0＝不畫）, capAt／capUp: 那片放在眼丘的哪裡（沿法向偏上，預設 0.62／0.6）, capFlat: 扁度, capFill: 調色盤鍵（預設 iris1 金褐）, layer: 預設 under }
+  const FE = spec.farEye;
+  if (FE && R.eye) {
+    for (let i = m.eyes.length - 1; i >= 0; i--) if (m.eyes[i].sd > 0) m.eyes.splice(i, 1);
+    const uE = R.eye.s * L, thE = R.eye.theta, rr = FE.r ?? R.eye.r * (R.eye.dome ?? 1.1);
+    const N = m.main.Ng(uE, thE), C = add(m.main.S(uE, thE), mul(N, rr * (FE.lift ?? 0.1)));
+    const sph = (c, r, name, fill, k) => {
+      const X = [r, 0, 0];
+      const prof = [0, 0.12, 0.3, 0.5, 0.7, 0.88, 1].map((q) => { const y = Math.sqrt(max(0, 1 - (2 * q - 1) ** 2)) * r; return [q, y, y * (k ?? 1)]; });
+      const t = new Tube({ name, pts: [sub(c, X), c, add(c, X)], prof, frame: 'pt', step: 0.4 });
+      return { name, layer: FE.layer || 'under', kind: 'knob', t, before: 'body', fill, rampIn: 2, rampOut: 2, shadow: false };
+    };
+    units.push(sph(C, rr, 'farEyeMound', 'body'));
+    if (FE.cap) { // 眼丘頂上一小片眼球（偏外上方、扁），只在頭頂輪廓上露出一點金褐
+      const up = norm(add(N, [0, 0, FE.capUp ?? 0.6]));
+      units.push(sph(add(C, mul(up, rr * (FE.capAt ?? 0.62))), rr * FE.cap, 'farEyeCap', FE.capFill || 'iris1', FE.capFlat ?? 0.55));
+    }
   }
 
   // 主幹靠近肢根的地方暗一點（接觸陰影）

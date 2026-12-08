@@ -5,34 +5,27 @@
  ],
  "pivots": {
   "sac": [
-   333.7,
-   303.3
+   335.9,
+   307.1
   ]
  },
  "eye": [
-  310.6,
-  288.4
+  312.9,
+  292.3
  ],
  "eyes": [
   {
    "c": [
-    310.6,
-    288.4
+    312.9,
+    292.3
    ],
-   "r": 33.6
-  },
-  {
-   "c": [
-    310.7,
-    192.4
-   ],
-   "r": 33.6
+   "r": 33.3
   }
  ],
  "bbox": [
-  236,
+  239,
   170,
-  963,
+  960,
   770
  ],
  "follow": {
@@ -75,14 +68,14 @@
   "layers": "同一原稿；每層自帶6套顏色（不帶 #＝原色，帶 #moon／#gold／#blue＝異色，帶 #form-green／#form-grey＝形態）"
  },
  "bytes": {
-  "shadow.svg": 32686,
-  "under.svg": 227201,
-  "sac.svg": 19494,
-  "body.svg": 535731,
-  "eyes.svg": 34800,
-  "lids.svg": 10969,
-  "silhouette.svg": 23762,
-  "sketch.svg": 97329,
-  "engraving.svg": 398971
+  "shadow.svg": 32424,
+  "under.svg": 236899,
+  "sac.svg": 19333,
+  "body.svg": 529907,
+  "eyes.svg": 19064,
+  "lids.svg": 6385,
+  "silhouette.svg": 23836,
+  "sketch.svg": 97132,
+  "engraving.svg": 391143
  }
 }
