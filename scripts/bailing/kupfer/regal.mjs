@@ -21,7 +21,7 @@ const STOPS = {
   base: [[0, '#2f1c04'], [0.3, '#644209'], [0.55, '#9a6e16'], [0.72, '#c99a2e'], [0.84, '#e8c25a'], [1, '#7a5212']],
   gold: [[0, '#2a1503'], [0.3, '#4a2a06'], [0.55, '#653a0a'], [0.72, '#86531a'], [0.84, '#a06a24'], [1, '#5a3208']],
 };
-const SKIP = new Set(['eyes', 'lids']);
+const SKIP = new Set(['eyes', 'lids', 'shadow']); // 影子是投在地上的，不走金（12-08 15:5x）
 
 export default async function regal({ R, OUT, manifest, written, write }) {
   const cfg = typeof R.regal === 'string' ? { style: R.regal } : { ...R.regal };
