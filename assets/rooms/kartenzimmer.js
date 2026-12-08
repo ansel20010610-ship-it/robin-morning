@@ -1,6 +1,6 @@
 // 地圖室 Kartenzimmer (宮殿穿堂, 派工 08; 接力單 三、1, 2026-12-08). The owner, 12-08 20:2x: 「地圖室我想要的是牆上有掛地圖地毯
 // 地球儀可保留」; 20:3x 「地球儀正面保留即可」「我是說面對房間看得到地球儀 轉身可不必」 (the globe: seen from the front at the
-// threshold); 21:3x 「我是要轉身過去看到地圖掛毯 可以連到世界真有這個地方的搜集」; 21:5x picked 甲 (the end wall only the door).
+// threshold); 21:3x 「我是要轉身過去看到地圖掛毯 可以連到世界真有這個地方的搜集」; 21:40 picked 甲 (the end wall only the door); 21:48 the side words → 「地圖掛毯」.
 // So: at the threshold (kartenzimmer.axis, #/world) the floor globe at the left facing you, a brass telescope at the right window;
 // a swipe turns left to the north wall (kartenzimmer.maps, #/world/maps): two woven map tapestries (the two hemispheres;
 // ASIA ORIENTALIS). The rest is the 三、1 window's own (編輯部自訂). All of it is rendered (共同底子/blender rooms/kartenzimmer.py);
