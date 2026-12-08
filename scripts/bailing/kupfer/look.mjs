@@ -52,7 +52,8 @@ const html = {
   頭部2x: { w: 1200, h: 900, body: `<div style="position:absolute;left:${600 - 2 * eye[0]}px;top:${450 - 2 * eye[1]}px;width:1200px;height:900px;transform:scale(2);transform-origin:0 0">${imgs(1200)}</div>` },
   '402寬': { w: 402, h: 874, body: `<div style="position:absolute;left:21px;top:250px;width:360px;height:270px">${imgs(360)}</div>` },
 };
-const prof = path.join(os.tmpdir(), 'kupfer-look-chrome');
+const prof = path.join(os.tmpdir(), `kupfer-look-chrome-${process.pid}`); // 每次一個設定夾：幾位畫師同時跑不撞鎖
+process.on('exit', () => { try { fs.rmSync(prof, { recursive: true, force: true }); } catch {} });
 for (const [k, o] of Object.entries(html)) {
   const hf = path.join(OUT, `_look_${k}.html`), png = path.join(OUT, `${base}_${k}.png`);
   fs.writeFileSync(hf, `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:${paper};overflow:hidden}</style><body>${o.body}</body>`);
