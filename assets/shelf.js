@@ -620,7 +620,7 @@ const tick = (c) => `<svg class="${B}-nb-tick" viewBox="0 0 12 12" aria-hidden="
 const PENCIL_SVG = `<svg class="${B}-pencil" viewBox="0 0 176 12" aria-hidden="true"><defs><linearGradient id="bibliothek-sv-lac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6b52"/><stop offset=".45" stop-color="#1d3a2a"/><stop offset="1" stop-color="#0f2218"/></linearGradient></defs>
   <path d="M8 9.5 L170 9.5 L172 12 L10 12Z" fill="rgba(0,0,0,.4)"/><path d="M0 5 L22 1 L22 9Z" fill="#d6b48a"/><path d="M0 5 L7 3.7 L7 6.3Z" fill="#2a2a2e"/>
   <rect x="22" y="1" width="140" height="8" fill="url(#bibliothek-sv-lac)"/><rect x="22" y="3.4" width="140" height=".8" fill="rgba(255,255,255,.18)"/><rect x="162" y="1" width="12" height="8" fill="#b8954c"/><rect x="165" y="1" width="1" height="8" fill="#7a5a24"/><rect x="169" y="1" width="1" height="8" fill="#7a5a24"/>
-  <text x="60" y="7.4" font-family="Cormorant Garamond,Georgia,serif" font-size="5.5" letter-spacing=".6" fill="#c9a75a">ROTKEHLCHEN · HB</text></svg>`;
+  <path d="M60 5.4h44" stroke="#c9a75a" stroke-width=".9" stroke-dasharray="6 2 1.5 2" opacity=".85"/></svg>`;
 
 export function shelfNotebook(main, { marks, meta, land }) {
   main.innerHTML = `<div class="${B}-nb" tabindex="-1" aria-label="劃線本，左右滑翻頁"><h1 class="${B}-sr">劃線本</h1><p class="${B}-sr" aria-live="polite" data-live></p>
