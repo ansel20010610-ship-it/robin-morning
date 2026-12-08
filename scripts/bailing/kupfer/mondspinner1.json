@@ -1,0 +1,948 @@
+{
+ "id": "mondspinner1",
+ "note": "星塵幼蠶（三、8 試金石，畫師 mondspinner）。淡灰肉肉的幼蟲，一節一節、背上撒銀白細點、尾端一根小肉角。",
+ "outputs": [
+  "layers",
+  "pages"
+ ],
+ "view": {
+  "elev": 42,
+  "light": [
+   -0.5,
+   0.2,
+   0.8
+  ],
+  "fit": [
+   90,
+   150,
+   1110,
+   770
+  ]
+ },
+ "spine": [
+  [
+   320,
+   610,
+   44
+  ],
+  [
+   390,
+   545,
+   70
+  ],
+  [
+   470,
+   500,
+   74
+  ],
+  [
+   600,
+   468,
+   60
+  ],
+  [
+   750,
+   472,
+   58
+  ],
+  [
+   870,
+   488,
+   64
+  ],
+  [
+   965,
+   498,
+   78
+  ]
+ ],
+ "radius": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0.01,
+   14,
+   14
+  ],
+  [
+   0.03,
+   23,
+   24
+  ],
+  [
+   0.055,
+   27,
+   28
+  ],
+  [
+   0.08,
+   26,
+   27
+  ],
+  [
+   0.092,
+   25,
+   26
+  ],
+  [
+   0.1,
+   27.7,
+   28.8
+  ],
+  [
+   0.136,
+   40,
+   42.0
+  ],
+  [
+   0.1721,
+   33.6,
+   34.9
+  ],
+  [
+   0.2081,
+   52,
+   54.6
+  ],
+  [
+   0.2442,
+   43.7,
+   45.4
+  ],
+  [
+   0.2802,
+   56,
+   58.8
+  ],
+  [
+   0.3163,
+   46.4,
+   48.3
+  ],
+  [
+   0.3523,
+   54,
+   56.7
+  ],
+  [
+   0.3883,
+   45.4,
+   47.2
+  ],
+  [
+   0.4244,
+   53,
+   55.7
+  ],
+  [
+   0.4604,
+   44.5,
+   46.3
+  ],
+  [
+   0.4965,
+   53,
+   55.7
+  ],
+  [
+   0.5325,
+   44.5,
+   46.3
+  ],
+  [
+   0.5685,
+   52,
+   54.6
+  ],
+  [
+   0.6046,
+   43.7,
+   45.4
+  ],
+  [
+   0.6406,
+   51,
+   53.6
+  ],
+  [
+   0.6767,
+   42.1,
+   43.8
+  ],
+  [
+   0.7127,
+   49,
+   51.5
+  ],
+  [
+   0.7487,
+   39.6,
+   41.1
+  ],
+  [
+   0.7848,
+   46,
+   48.3
+  ],
+  [
+   0.8208,
+   36.1,
+   37.6
+  ],
+  [
+   0.8569,
+   42,
+   44.1
+  ],
+  [
+   0.8929,
+   31.0,
+   32.2
+  ],
+  [
+   0.929,
+   36,
+   37.8
+  ],
+  [
+   0.975,
+   24,
+   25
+  ],
+  [
+   0.993,
+   12,
+   12
+  ],
+  [
+   1,
+   0,
+   0
+  ]
+ ],
+ "belly": 0.92,
+ "layers": [
+  "shadow",
+  "halo",
+  "body",
+  "eyes",
+  "bloom",
+  "lids"
+ ],
+ "follow": {
+  "eyes": "body",
+  "lids": "body",
+  "halo": "body",
+  "bloom": "body"
+ },
+ "wet": {
+  "*": 0.95,
+  "proleg": 0.3,
+  "horn": 0.4
+ },
+ "stipple": 0.7,
+ "eye": {
+  "s": 0.045,
+  "theta": 1.05,
+  "r": 4.2,
+  "protrude": 0.06,
+  "up": 0.05,
+  "dome": 0.7,
+  "pupil": "round",
+  "far": "hide"
+ },
+ "zones": [
+  {
+   "fill": "belly",
+   "alpha": "bellyA",
+   "th": [
+    1.7,
+    3.1416
+   ],
+   "soft": 10,
+   "tone": 1.1
+  },
+  {
+   "fill": "dorsal",
+   "alpha": "dorsalA",
+   "th": [
+    0,
+    0.16
+   ],
+   "s": [
+    0.11,
+    0.9
+   ],
+   "soft": 4,
+   "tone": 0.95
+  },
+  {
+   "fill": "cobalt",
+   "alpha": "cobaltA",
+   "round": true,
+   "th": [
+    0,
+    0.95
+   ],
+   "s": [
+    0.1159,
+    0.1562
+   ],
+   "soft": 3,
+   "onlyIn": [
+    "blue"
+   ]
+  },
+  {
+   "fill": "cobalt",
+   "alpha": "cobaltA",
+   "round": true,
+   "th": [
+    0,
+    0.95
+   ],
+   "s": [
+    0.1879,
+    0.2283
+   ],
+   "soft": 3,
+   "onlyIn": [
+    "blue"
+   ]
+  },
+  {
+   "fill": "cobalt",
+   "alpha": "cobaltA",
+   "round": true,
+   "th": [
+    0,
+    0.95
+   ],
+   "s": [
+    0.26,
+    0.3004
+   ],
+   "soft": 3,
+   "onlyIn": [
+    "blue"
+   ]
+  },
+  {
+   "fill": "cobalt",
+   "alpha": "cobaltA",
+   "round": true,
+   "th": [
+    0,
+    0.95
+   ],
+   "s": [
+    0.3321,
+    0.3725
+   ],
+   "soft": 3,
+   "onlyIn": [
+    "blue"
+   ]
+  },
+  {
+   "fill": "cobalt",
+   "alpha": "cobaltA",
+   "round": true,
+   "th": [
+    0,
+    0.95
+   ],
+   "s": [
+    0.4042,
+    0.4446
+   ],
+   "soft": 3,
+   "onlyIn": [
+    "blue"
+   ]
+  },
+  {
+   "fill": "cobalt",
+   "alpha": "cobaltA",
+   "round": true,
+   "th": [
+    0,
+    0.95
+   ],
+   "s": [
+    0.4763,
+    0.5166
+   ],
+   "soft": 3,
+   "onlyIn": [
+    "blue"
+   ]
+  },
+  {
+   "fill": "cobalt",
+   "alpha": "cobaltA",
+   "round": true,
+   "th": [
+    0,
+    0.95
+   ],
+   "s": [
+    0.5484,
+    0.5887
+   ],
+   "soft": 3,
+   "onlyIn": [
+    "blue"
+   ]
+  },
+  {
+   "fill": "cobalt",
+   "alpha": "cobaltA",
+   "round": true,
+   "th": [
+    0,
+    0.95
+   ],
+   "s": [
+    0.6204,
+    0.6608
+   ],
+   "soft": 3,
+   "onlyIn": [
+    "blue"
+   ]
+  },
+  {
+   "fill": "cobalt",
+   "alpha": "cobaltA",
+   "round": true,
+   "th": [
+    0,
+    0.95
+   ],
+   "s": [
+    0.6925,
+    0.7329
+   ],
+   "soft": 3,
+   "onlyIn": [
+    "blue"
+   ]
+  },
+  {
+   "fill": "cobalt",
+   "alpha": "cobaltA",
+   "round": true,
+   "th": [
+    0,
+    0.95
+   ],
+   "s": [
+    0.7646,
+    0.805
+   ],
+   "soft": 3,
+   "onlyIn": [
+    "blue"
+   ]
+  },
+  {
+   "fill": "cobalt",
+   "alpha": "cobaltA",
+   "round": true,
+   "th": [
+    0,
+    0.95
+   ],
+   "s": [
+    0.8367,
+    0.8771
+   ],
+   "soft": 3,
+   "onlyIn": [
+    "blue"
+   ]
+  },
+  {
+   "fill": "cobalt",
+   "alpha": "cobaltA",
+   "round": true,
+   "th": [
+    0,
+    0.95
+   ],
+   "s": [
+    0.9088,
+    0.9491
+   ],
+   "soft": 3,
+   "onlyIn": [
+    "blue"
+   ]
+  }
+ ],
+ "tone": {
+  "skin": 0.8,
+  "stripe": 0.55,
+  "amb": 0.38,
+  "spec": 12,
+  "hl0": 0.55,
+  "hl1": 0.92
+ },
+ "palette": {
+  "body": "#979ca5",
+  "bodyA": 0.86,
+  "shade": "#3a3a40",
+  "edge": "#24242a",
+  "sky": "#b9c1cd",
+  "sheen": "#ffffff",
+  "belly": "#c3c6cb",
+  "bellyA": 0.8,
+  "dorsal": "#80858e",
+  "dorsalA": 0.8,
+  "cobalt": "#1d4a9b",
+  "cobaltA": 0.85,
+  "lumen": "#dfe8f6",
+  "lumenCore": "#ffffff",
+  "headCap": "#7a6e66",
+  "proleg": "#aaa49a",
+  "prolegA": 0.9,
+  "horn": "#b9a69a",
+  "eyeball": "#141216",
+  "iris": [
+   "#2a2628",
+   "#141214",
+   "#050405"
+  ],
+  "gild": false
+ },
+ "parts": [
+  {
+   "use": "larva",
+   "segs": {
+    "n": 12,
+    "s": [
+     0.1,
+     0.965
+    ],
+    "dark": 0.75,
+    "w": 0.007
+   },
+   "head": {
+    "s": 0.095,
+    "fill": "headCap",
+    "soft": 3
+   },
+   "prolegs": {
+    "s": [
+     0.136,
+     0.2081,
+     0.2802,
+     0.4965,
+     0.5685,
+     0.6406,
+     0.7127,
+     0.955
+    ],
+    "len": 10,
+    "r": 6.5
+   },
+   "horn": {
+    "s": 0.9,
+    "len": 44,
+    "r": 6,
+    "up": 0.7
+   }
+  },
+  {
+   "use": "pattern",
+   "grains": [
+    {
+     "n": 1300,
+     "s": [
+      0.1,
+      0.96
+     ],
+     "th": [
+      -1.9,
+      1.5
+     ],
+     "r": [
+      1.0,
+      1.4
+     ],
+     "light": true,
+     "seed": 7
+    },
+    {
+     "n": 90,
+     "s": [
+      0.12,
+      0.94
+     ],
+     "th": [
+      -1.4,
+      1.1
+     ],
+     "r": [
+      1.3,
+      1.6
+     ],
+     "light": true,
+     "seed": 11
+    }
+   ]
+  },
+  {
+   "use": "glow",
+   "type": "dust",
+   "name": "star0",
+   "on": {
+    "s": 0.196,
+    "th": 0.06
+   },
+   "r": 13,
+   "n": 3,
+   "spread": 1.0,
+   "dotR": [
+    1.5,
+    2.8
+   ],
+   "seed": 20,
+   "halo": false,
+   "bloom": false
+  },
+  {
+   "use": "glow",
+   "type": "dust",
+   "name": "star1",
+   "on": {
+    "s": 0.276,
+    "th": -0.27
+   },
+   "r": 13,
+   "n": 3,
+   "spread": 1.0,
+   "dotR": [
+    1.5,
+    2.8
+   ],
+   "seed": 21,
+   "halo": false,
+   "bloom": false
+  },
+  {
+   "use": "glow",
+   "type": "dust",
+   "name": "star2",
+   "on": {
+    "s": 0.36,
+    "th": -0.12
+   },
+   "r": 13,
+   "n": 3,
+   "spread": 1.0,
+   "dotR": [
+    1.5,
+    2.8
+   ],
+   "seed": 22,
+   "halo": false,
+   "bloom": false
+  },
+  {
+   "use": "glow",
+   "type": "dust",
+   "name": "star3",
+   "on": {
+    "s": 0.42,
+    "th": -0.12
+   },
+   "r": 13,
+   "n": 3,
+   "spread": 1.0,
+   "dotR": [
+    1.5,
+    2.8
+   ],
+   "seed": 23,
+   "halo": false,
+   "bloom": false
+  },
+  {
+   "use": "glow",
+   "type": "dust",
+   "name": "star4",
+   "on": {
+    "s": 0.501,
+    "th": -0.5
+   },
+   "r": 13,
+   "n": 3,
+   "spread": 1.0,
+   "dotR": [
+    1.5,
+    2.8
+   ],
+   "seed": 24,
+   "halo": false,
+   "bloom": false
+  },
+  {
+   "use": "glow",
+   "type": "dust",
+   "name": "star5",
+   "on": {
+    "s": 0.58,
+    "th": -0.53
+   },
+   "r": 13,
+   "n": 3,
+   "spread": 1.0,
+   "dotR": [
+    1.5,
+    2.8
+   ],
+   "seed": 25,
+   "halo": false,
+   "bloom": false
+  },
+  {
+   "use": "glow",
+   "type": "dust",
+   "name": "star6",
+   "on": {
+    "s": 0.647,
+    "th": 0.21
+   },
+   "r": 13,
+   "n": 3,
+   "spread": 1.0,
+   "dotR": [
+    1.5,
+    2.8
+   ],
+   "seed": 26,
+   "halo": false,
+   "bloom": false
+  },
+  {
+   "use": "glow",
+   "type": "dust",
+   "name": "star7",
+   "on": {
+    "s": 0.701,
+    "th": 0.16
+   },
+   "r": 13,
+   "n": 3,
+   "spread": 1.0,
+   "dotR": [
+    1.5,
+    2.8
+   ],
+   "seed": 27,
+   "halo": false,
+   "bloom": false
+  },
+  {
+   "use": "glow",
+   "type": "dust",
+   "name": "star8",
+   "on": {
+    "s": 0.782,
+    "th": -0.03
+   },
+   "r": 13,
+   "n": 3,
+   "spread": 1.0,
+   "dotR": [
+    1.5,
+    2.8
+   ],
+   "seed": 28,
+   "halo": false,
+   "bloom": false
+  },
+  {
+   "use": "glow",
+   "type": "dust",
+   "name": "star9",
+   "on": {
+    "s": 0.845,
+    "th": -0.51
+   },
+   "r": 13,
+   "n": 3,
+   "spread": 1.0,
+   "dotR": [
+    1.5,
+    2.8
+   ],
+   "seed": 29,
+   "halo": false,
+   "bloom": false
+  },
+  {
+   "use": "glow",
+   "type": "dust",
+   "name": "star10",
+   "on": {
+    "s": 0.921,
+    "th": 0.31
+   },
+   "r": 13,
+   "n": 3,
+   "spread": 1.0,
+   "dotR": [
+    1.5,
+    2.8
+   ],
+   "seed": 30,
+   "halo": false,
+   "bloom": false
+  }
+ ],
+ "gilt": [
+  [
+   "0",
+   "#6b400e"
+  ],
+  [
+   ".22",
+   "#a8741f"
+  ],
+  [
+   ".42",
+   "#d9ab45"
+  ],
+  [
+   ".58",
+   "#f3d98c"
+  ],
+  [
+   ".7",
+   "#fff4cf"
+  ],
+  [
+   ".82",
+   "#e2b752"
+  ],
+  [
+   "1",
+   "#8c5a15"
+  ]
+ ],
+ "goldBody": [
+  [
+   "0",
+   "#7a4a06"
+  ],
+  [
+   ".12",
+   "#b07a12"
+  ],
+  [
+   ".28",
+   "#e0a92a"
+  ],
+  [
+   ".42",
+   "#f7d45e"
+  ],
+  [
+   ".5",
+   "#fff0b0"
+  ],
+  [
+   ".58",
+   "#f0c040"
+  ],
+  [
+   ".72",
+   "#b8800e"
+  ],
+  [
+   ".86",
+   "#e2ae2e"
+  ],
+  [
+   "1",
+   "#8a560a"
+  ]
+ ],
+ "shinies": {
+  "moon": {
+   "body": "#e4e8ef",
+   "bodyA": 0.7,
+   "shade": "#6c7f99",
+   "edge": "#7c8ba2",
+   "sky": "#f4f7fb",
+   "sheen": "#ffffff",
+   "belly": "#f2f4f7",
+   "dorsal": "#c9d2df",
+   "headCap": "#b9c2d0",
+   "proleg": "#cfd6e0",
+   "horn": "#d8c79a",
+   "eyeball": "#3c4048",
+   "iris": [
+    "#f5ebc6",
+    "#d8c792",
+    "#988a5c"
+   ],
+   "ground": "#f6f8fa",
+   "glow": false
+  },
+  "gold": {
+   "body": "url(#goldBody)",
+   "bodyA": 1,
+   "shade": "#5a2a06",
+   "edge": "#4a2205",
+   "sky": "#fff0b8",
+   "sheen": "#fffbea",
+   "belly": "url(#goldBody)",
+   "dorsal": "#b8800e",
+   "headCap": "#8a560a",
+   "proleg": "url(#goldBody)",
+   "horn": "#b06a16",
+   "eyeball": "#1c1206",
+   "iris": [
+    "#3a250a",
+    "#1f1405",
+    "#0c0803"
+   ],
+   "leaf": true,
+   "hammer": true,
+   "glazeA": [
+    0.26,
+    0.3,
+    0.34
+   ]
+  },
+  "blue": {
+   "body": "#f2f6f8",
+   "bodyA": 0.55,
+   "shade": "#86a0c6",
+   "edge": "#2a4a86",
+   "sky": "#ffffff",
+   "sheen": "#ffffff",
+   "belly": "#fbfbf7",
+   "dorsal": "#1d4a9b",
+   "dorsalA": 0.9,
+   "headCap": "#1d4a9b",
+   "proleg": "#3f66b0",
+   "horn": "#1d4a9b",
+   "eyeball": "#26324a",
+   "iris": [
+    "#1d2a44",
+    "#121a2c",
+    "#060a12"
+   ],
+   "ground": "#fbfbf7",
+   "glow": false
+  }
+ }
+}
