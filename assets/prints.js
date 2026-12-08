@@ -310,14 +310,18 @@ export function printsFolioView(main, { list, fresh = "", seen = () => {}, back 
     im.alt = ""; im.hidden = true; im.decoding = "async"; im.crossOrigin = "anonymous"; im.referrerPolicy = "no-referrer";
     etch.append(im); im.src = src; // 放在 root 裡：還沒畫好就離開，mountSub 會放掉它；幕也會等它解好
     try { await im.decode(); } catch { if (!im.complete || !im.naturalWidth) { im.remove(); etch.dataset.st = "bad"; return; } }
+    // 算蝕刻要幾十 ms：手指拖著、翻著、攤開↔夾裡飛著的時候先不算，停下來再算（最多等 1.5 秒）
+    for (let w = 0; w < 30 && !off && (busy || p !== 0 || lift || anims.size); w++) await new Promise((r) => setTimeout(r, 50));
     if (off || !etch.isConnected) return;
     const mini = Boolean(etch.closest(`.${KS}-mi`)), s = mini ? G2?.s || 1 : G.s, dpr = Math.min(devicePixelRatio || 1, mini ? 2 : 3) * s;
     const cv = document.createElement("canvas");
     cv.width = Math.round(etch.offsetWidth * dpr) || 240; cv.height = Math.round(etch.offsetHeight * dpr) || 300;
     try {
       etchOnto(cv, im, dpr);
-      etch.prepend(cv); im.removeAttribute("src"); im.remove();
+      const lo = etch.querySelector("canvas.lo");
+      etch.append(cv); im.removeAttribute("src"); im.remove();
       requestAnimationFrame(() => cv.classList.add(`${KS}-in`));
+      if (lo) setTimeout(() => { lo.width = 0; lo.height = 0; lo.remove(); }, 500); // 小張借來的那張淡完再拿掉
       etch.dataset.st = "etch";
     } catch { // 讀不到像素：原圖加半透明紙色
       cv.width = 0; cv.height = 0;
@@ -342,6 +346,8 @@ export function printsFolioView(main, { list, fresh = "", seen = () => {}, back 
     const t = document.createElement("div"); t.innerHTML = sheetHtml(k);
     el = t.firstElementChild; el.inert = true; el.setAttribute("aria-hidden", "true");
     stack.append(el); sheets.set(k, el);
+    const mc = minis[k]?.querySelector(`canvas.${KS}-in`); // 攤開裡那張已經刻好了：先借它的（放大、略糊），清楚的算好再蓋上去
+    if (mc && mc.width) { const c = document.createElement("canvas"); c.width = mc.width; c.height = mc.height; c.getContext("2d").drawImage(mc, 0, 0); c.className = `lo ${KS}-in`; el.querySelector(`.${KS}-etch`).append(c); }
     want(el.querySelector(`.${KS}-etch`), pic(list[k].a), k === at);
     return el;
   };

@@ -5,7 +5,9 @@
 // 資料：real＝app 自己的 prints()（pl_probe 種的 rm.read，真的 8 篇以內）；many＝真的那幾篇輪著配 36 個假日期（直接叫 printsFolioView，
 // 只看樣子與翻頁，不寫 localStorage）；n0＝空的；n1＝一張；fresh＝8 張、新到第 0 張、身上蓋一層假幕（.pl-sv-veil），看「到了」在幕拿掉之後。
 (async () => {
-  const { post, sleep, shot } = window.__probe, q = new URLSearchParams(location.search), dir = q.get("dir"), tag = q.get("tag") || "";
+  const { post, sleep } = window.__probe, q = new URLSearchParams(location.search), dir = q.get("dir"), tag = q.get("tag") || "";
+  // ext=1：沒有 harness 時（headless Chromium 等外面的驅動）：要截圖就把路徑放在 window.__wantShot，等外面截好叫 window.__shot()
+  const shot = q.get("ext") === "1" ? (path) => new Promise((r) => { window.__shot = () => { window.__wantShot = ""; r(); }; window.__wantShot = path; }) : window.__probe.shot;
   const only = (q.get("only") || "real,many,n0,n1,fresh").split(","), doShots = q.get("shots") !== "0";
   const KS = "pl-kupferstich";
   const P = await import("../../assets/prints.js");
@@ -177,11 +179,11 @@
     const veil = document.createElement("div"); veil.className = "pl-sv-veil"; veil.style.cssText = "position:fixed;inset:0;z-index:40;background:#1a2436;opacity:1"; document.body.append(veil);
     let veilGone = 0, seenAt = 0; const mo = new MutationObserver(() => { if (!veil.isConnected && !veilGone) veilGone = performance.now(); }); mo.observe(document.body, { childList: true });
     P.resetPrints(); P.toTop(list8[0].date);
-    const t0 = performance.now(); mount(list8, { fresh: list8[0].date, seen: () => { seenAt = performance.now(); } });
+    const t0 = performance.now(); let veilAtSeen = null; mount(list8, { fresh: list8[0].date, seen: () => { seenAt = performance.now(); veilAtSeen = veil.isConnected; } });
     await sleep(120); if (doShots && dir) await shot(`${dir}/${tag}fresh_veil.png`);
     await until(() => seenAt > 0, 3000); await sleep(200); await snap("fresh_drop"); await sleep(900);
     mo.disconnect();
-    ok("fresh 幕先拿掉，到了才記看過、才落下", veilGone > 0 && seenAt >= veilGone, `幕拿掉 +${(veilGone - t0).toFixed(0)} ms，記看過 +${(seenAt - t0).toFixed(0)} ms｜${fps(t0)}`);
+    ok("fresh 幕先拿掉，到了才記看過、才落下", seenAt > 0 && veilAtSeen === false, `幕拿掉 +${(veilGone - t0).toFixed(0)} ms，記看過 +${(seenAt - t0).toFixed(0)} ms（記的那一刻幕還在：${veilAtSeen}）｜${fps(t0)}`);
     await snap("fresh_after");
     location.hash = "#/archive"; await sleep(600);
   }
