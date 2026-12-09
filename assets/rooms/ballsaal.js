@@ -91,8 +91,11 @@ function creatureHtml(st, s, r, mix, lit) {
 }
 
 // ═══════════ 蛋、燈、銅章、族印（粗版的位置；圖是這裡畫的向量，不是種類表的圖） ═══════════
-const EGG = `<svg viewBox="0 0 40 52" aria-hidden="true"><defs><radialGradient id="pl-ballsaal-eg" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#fbf4e2"/><stop offset=".6" stop-color="#e7d6b2"/><stop offset="1" stop-color="#b59a6c"/></radialGradient></defs>`
-  + `<path d="M20 2C9 2 3 20 3 32c0 11 8 18 17 18s17-7 17-18C37 20 31 2 20 2z" fill="url(#pl-ballsaal-eg)" stroke="#5b4527" stroke-width="1.1"/>`
+const eggCls = (crack) => (crack ? `${K}-egg ${K}-crack` : `${K}-egg`);
+const slotCls = (on) => (on ? `${K}-slot ${K}-filled` : `${K}-slot`);
+const lampCls = (done, night) => (done ? (night ? `${K}-lamp ${K}-on ${K}-glow` : `${K}-lamp ${K}-on`) : `${K}-lamp`);
+const EGG = `<svg viewBox="0 0 40 52" aria-hidden="true"><defs><radialGradient id="ballsaal-eg" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#fbf4e2"/><stop offset=".6" stop-color="#e7d6b2"/><stop offset="1" stop-color="#b59a6c"/></radialGradient></defs>`
+  + `<path d="M20 2C9 2 3 20 3 32c0 11 8 18 17 18s17-7 17-18C37 20 31 2 20 2z" fill="url(#ballsaal-eg)" stroke="#5b4527" stroke-width="1.1"/>`
   + `<g fill="#7a5a33" opacity=".75"><circle cx="14" cy="18" r="1.4"/><circle cx="24" cy="13" r="1"/><circle cx="27" cy="26" r="1.6"/><circle cx="12" cy="31" r="1.1"/><circle cx="21" cy="38" r="1.3"/><circle cx="30" cy="36" r=".9"/></g>`
   + `<g stroke="#5b4527" stroke-width=".5" opacity=".45" fill="none"><path d="M30 14c3 5 4 11 4 17"/><path d="M32 22c1 4 1.6 8 1.4 12"/><path d="M27 40c2-2 4-5 5-8"/></g></svg>`;
 function eggsHtml(st, eggs) {
@@ -102,7 +105,7 @@ function eggsHtml(st, eggs) {
   let s = "";
   eggs.slice(0, 3).forEach((g, i) => {
     const cx = x0 + w * (0.22 + i * 0.13), crack = g.n >= g.need - 1; // 下一次遭遇就孵：殼上一道裂
-    s += `<i class="${K}-egg${crack ? ` ${K}-crack` : ""} ${K}-it" data-d="${desk.d || ""}" style="left:${f(cx - e / 2)}px;top:${f(y0 - e * 1.24)}px;width:${f(e)}px;height:${f(e * 1.3)}px">${EGG}</i>`;
+    s += `<i class="${eggCls(crack)} ${K}-it" data-d="${desk.d || ""}" style="left:${f(cx - e / 2)}px;top:${f(y0 - e * 1.24)}px;width:${f(e)}px;height:${f(e * 1.3)}px">${EGG}</i>`;
   });
   return `<i class="${K}-nest ${K}-it" data-d="${desk.d || ""}" style="left:${f(x0 + w * 0.12)}px;top:${f(y0 - e * 0.32)}px;width:${f(w * 0.44)}px;height:${f(e * 0.5)}px"></i>` + s;
 }
@@ -114,7 +117,7 @@ function lampsHtml(sets, mix) {
   let s = "";
   sets.forEach((x, i) => {
     const cx = LAMPS.x0 + ((LAMPS.x1 - LAMPS.x0) * i) / Math.max(1, n - 1);
-    s += `<i class="${K}-lamp${x.done ? ` ${K}-on` : ""}${x.done && night ? ` ${K}-glow` : ""} ${K}-it" data-d="${LAMPS.d}" data-set="${esc(x.id)}" style="left:${f(cx - 7)}px;top:${f(LAMPS.y)}px"><i></i></i>`;
+    s += `<i class="${lampCls(x.done,night)} ${K}-it" data-d="${LAMPS.d}" data-set="${esc(x.id)}" style="left:${f(cx - 7)}px;top:${f(LAMPS.y)}px"><i></i></i>`;
   });
   return s;
 }
@@ -152,7 +155,7 @@ function houseHtml(id, st, mix, lit) {
   s += eggsHtml(st, h.eggs);
   if (id === AXIS) s += lampsHtml(h.sets, mix) + medalsHtml(st, h.sets);
   if (id === POOL) s += sealsHtml(h.seals);
-  return s.replace(/class="([^"]*\bpl-ballsaal-it)"/g, `class="$1" data-snap="${esc(SNAP.key)}"`);
+  return s.replace(/\bpl-ballsaal-it"/g, `pl-ballsaal-it" data-snap="${esc(SNAP.key)}"`);
 }
 export function overlay(id, d, c) {
   if (id !== AXIS && id !== POOL) return "";
@@ -189,7 +192,7 @@ async function paintHouse(root, id, c) {
 const SKILL_LINE = (r) => (r.skillZh ? `${r.skillZh}：${r.skillText || ""}` : "");
 function cardHtml(r, party, max) {
   const on = party.includes(r.id), full = !on && party.length >= max;
-  const dots = Array.from({ length: max }, (_, i) => `<i class="${K}-slot${i < party.length ? ` ${K}-filled` : ""}"></i>`).join("");
+  const dots = Array.from({ length: max }, (_, i) => `<i class="${slotCls(i<party.length)}"></i>`).join("");
   const state = r.hidden ? "下雨了，牠躲在葉子底下。" : r.awake ? "" : "這個時辰牠在睡。";
   return `<div class="${K}-card" role="dialog" aria-label="${esc(r.zh)}">
     <div class="${K}-pic" data-id="${esc(r.id)}"></div>

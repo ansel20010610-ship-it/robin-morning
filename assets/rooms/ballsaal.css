@@ -10,7 +10,7 @@
 .pl-ballsaal-dk { display: block; background: #0d1416; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 .pl-ballsaal-sleep { transform: translateY(2%) scaleY(.94); transform-origin: 50% 100%; } /* 睡著：縮一點、眼皮闔上 */
 .pl-ballsaal-hide { -webkit-clip-path: inset(0 0 55% 0); clip-path: inset(0 0 55% 0); transform: translateY(38%); } /* 躲雨：鑽到葉下，只露上半 */
-.pl-ballsaal-stray.pl-ballsaal-home { transition: transform .65s cubic-bezier(.5, 0, .8, .4), opacity .65s ease; transform: translateY(-14%) scale(.6); opacity: 0; }
+.pl-ballsaal-stray.pl-ballsaal-home { transition: transform .65s ease-in, opacity .65s ease; transform: translateY(-14%) scale(.6); opacity: 0; }
 
 /* ——— 博物桌上的蛋與苔巢 ——— */
 .pl-ballsaal-egg, .pl-ballsaal-nest { position: absolute; display: block; pointer-events: none; }
