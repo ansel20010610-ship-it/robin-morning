@@ -1,0 +1,292 @@
+{
+  "column": "geography",
+  "date": "reserve",
+  "reserve_written": "2026-12-09",
+  "title": "一年最乾的那幾個月，它的水最多",
+  "dek": "非洲南部有一片沼澤，下雨的時候水最少，幾乎不下雨的時候反而淹得最大。水是從哪裡來的？最後又跑去哪裡？",
+  "brief": "奧卡萬戈三角洲在非洲南部波札那的喀拉哈里沙漠裡，是一條從安哥拉流下來的河散開形成的濕地。怪的是，它在當地幾乎不下雨的 7 到 9 月淹得最大，因為雨下在幾百公里外的安哥拉高地，河水要慢慢走好幾個月才到。這些水最後不入海，九成五以上在沙漠裡蒸發掉。",
+  "topic_key": "geography:nature-africa-okavango-delta",
+  "form": "compare",
+  "voice": "cartographer",
+  "spot": {
+    "name": "奧卡萬戈三角洲",
+    "lat": -19.154,
+    "lon": 22.98,
+    "country": "BW"
+  },
+  "updated_at": "2026-12-09T19:53:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Okavango_Swamp%2C_Botswana.JPG/1280px-Okavango_Swamp%2C_Botswana.JPG",
+    "width": 1280,
+    "height": 850,
+    "alt": "從太空往下看的一大片土黃色乾地。一條深色的河從左邊細細地流進來，到畫面中間散開成許多深藍、深綠的細枝，像一把往右攤開的扇子或一棵橫倒的樹；扇子右緣被一條幾乎筆直的界線切齊，界線外又是乾地，右邊有一條細線往下延伸，右下角有一小塊深藍色的水。左邊的乾地上有許多斜斜的平行條紋。",
+    "caption": "2011 年 6 月 2 日，太空人從國際太空站拍下整個奧卡萬戈三角洲。畫面不是北朝上：河從左邊（西北）流進來，在裂谷盆地裡散開；右緣切得很直，那裡有兩條斷層；從右緣流出去的細線是博泰蒂河，右下的深色小湖是恩加米湖。",
+    "credit": "國際太空站第 28 次長期任務太空人／NASA Earth Observatory（照片 ISS028-E-6830），Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Okavango_Swamp,_Botswana.JPG",
+    "made": "2011"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "你先看最上面那張從太空站拍的照片。一大片土黃色的沙漠，一條細細的河從左邊流進來，到中間忽然散開，變成一把深綠色的扇子。扇子的右邊切得很直，像有人拿尺畫過。這把扇子叫**奧卡萬戈三角洲**。它最怪的地方不是形狀，是時間：**一年裡它淹得最大的時候，剛好是當地幾乎不下雨的乾季**。"
+    },
+    {
+      "type": "p",
+      "text": "它在非洲南部的波札那西北部。拿你認得的城市來找：從南非的約翰尼斯堡往西北偏北，直線大約 940 公里，就是三角洲的中心。四周是喀拉哈里沙漠，這片沙漠蓋住波札那大半個國家，還一路延伸到納米比亞、安哥拉、尚比亞和南非。"
+    },
+    {
+      "type": "p",
+      "text": "三角洲是河流在出口把泥沙堆成的一片扇形地。一般的三角洲堆在河流進海的地方，例如尼羅河。這一塊卻堆在沙漠正中間：奧卡萬戈河從北邊的安哥拉流下來，穿過納米比亞，一進波札那就散開，最後消失在沙漠裡。國際自然保護聯盟說，它是非洲範圍最大、沒有出海口的內陸三角洲。2014 年 6 月 22 日，它成了世界遺產名錄上的第 1,000 個遺產。它的水每年漲退一次，衛星從 1972 年起就一直在記。"
+    },
+    {
+      "type": "facts",
+      "title": "奧卡萬戈三角洲",
+      "items": [
+        [
+          "所在",
+          "波札那（Botswana）西北部，喀拉哈里沙漠裡"
+        ],
+        [
+          "河水從哪裡來",
+          "奧卡萬戈河，源頭在安哥拉高地，穿過納米比亞再進波札那"
+        ],
+        [
+          "類型",
+          "內陸三角洲：河水散在沙漠裡，不流進海"
+        ],
+        [
+          "淹水面積",
+          "1972–2000 年衛星量到約 2,450～11,400 平方公里（最大約三分之一個台灣）"
+        ],
+        [
+          "坡度",
+          "約 1:3,550，每走 3.55 公里才降 1 公尺"
+        ],
+        [
+          "本地年雨量",
+          "約 450 毫米（台灣 2013–2022 年平均約 2,458 毫米）"
+        ],
+        [
+          "水最多的月份",
+          "7–9 月，正是當地乾季"
+        ],
+        [
+          "關鍵年份",
+          "1996 年列入拉姆薩國際重要濕地；2014 年成為第 1,000 個世界遺產"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "雨季：天上有雨，沼澤卻最小"
+    },
+    {
+      "type": "p",
+      "text": "波札那的雨季是 10 月到 3 月。三角洲下游盡頭的城鎮馬翁，在 2021 年 10 月到 2022 年 3 月這一季共下了 481.8 毫米，光是 2021 年 12 月就下了 194.4 毫米。照常理，這時候沼澤應該最滿。可是衛星量出來，淹水面積最小的月份是 1、2 月，剛好在雨季正中間。流進三角洲的河水，也是在 10、11 月最少，每秒只有 100 到 200 立方公尺。"
+    },
+    {
+      "type": "h",
+      "text": "乾季：幾乎沒雨，水反而最多"
+    },
+    {
+      "type": "p",
+      "text": "5 月到 8 月，當地通常幾乎不下雨。2020 年 5 月，波札那統計局列出的 13 個測站，雨量全部是 0。偏偏河水在 4、5 月衝到最大，每秒 400 到 1,000 立方公尺；淹水面積在 7 到 9 月到頂。NASA 比過 2008 年 8 月的衛星綠度圖：四周的喀拉哈里大多泛黃，只有三角洲還是深綠色。"
+    },
+    {
+      "type": "p",
+      "text": "淹多大？1972 到 2000 年的衛星影像量出來，淹水面積在大約 2,450 到 11,400 平方公里之間變動，最大是最小的四倍多。最大的時候差不多是三分之一個台灣，最小的時候只有台灣的 6.8%。下面那張 2018 年 8 月的空拍，岸上的草已經黃了，撐篙的小船還在淺水裡走。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "photo",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Vista_a%C3%A9rea_del_delta_del_Okavango%2C_Botsuana%2C_2018-08-01%2C_DD_42.jpg/1280px-Vista_a%C3%A9rea_del_delta_del_Okavango%2C_Botsuana%2C_2018-08-01%2C_DD_42.jpg",
+      "width": 1280,
+      "height": 766,
+      "alt": "從空中斜看一片深藍色的淺水，水面零星冒出綠草。中間偏右有六艘窄長的小船排成兩、三列往同一個方向走，每艘船尾站著一個人拿長篙撐船，船上坐著幾個人。畫面最上方是長著枯黃草和幾棵樹的岸，最下方是一片淺綠的水草。",
+      "caption": "2018 年 8 月 1 日從空中拍的奧卡萬戈三角洲。8 月是波札那的乾季，岸上的草已經黃了，水卻正是一年裡最多的時候；船尾的人撐長篙推船前進。",
+      "credit": "Diego Delso，Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_delta_del_Okavango,_Botsuana,_2018-08-01,_DD_42.jpg",
+      "made": "2018"
+    },
+    {
+      "type": "table",
+      "title": "同一片地方，兩個季節",
+      "head": [
+        "",
+        "雨季（10 月～3 月）",
+        "乾季（4 月～9 月）"
+      ],
+      "rows": [
+        [
+          "本地下雨",
+          "馬翁測站 2021 年 10 月到 2022 年 3 月共 481.8 毫米",
+          "5 到 8 月通常幾乎不下雨；2020 年 5 月，統計局列的 13 個測站全是 0"
+        ],
+        [
+          "流進三角洲的河水（莫杭博）",
+          "10–11 月最小，每秒 100–200 立方公尺",
+          "4–5 月最大，每秒 400–1,000 立方公尺"
+        ],
+        [
+          "三角洲淹水面積",
+          "1–2 月最小",
+          "7–9 月最大"
+        ],
+        [
+          "周圍的喀拉哈里",
+          "雨季剛過的 4 月，整區偏綠",
+          "8 月最乾，大多枯黃，只剩三角洲是綠的"
+        ]
+      ],
+      "caption": "資料：波札那統計局氣候摘要（2020 年 9 月號、2022 年 3 月號，雨量來自波札那氣象局）；Milzow 等人（2009）；NASA Earth Observatory（2009）。"
+    },
+    {
+      "type": "h",
+      "text": "水遲到半年，因為地太平"
+    },
+    {
+      "type": "p",
+      "text": "原因很簡單：**雨根本不是下在三角洲上**。NASA 說，灌滿奧卡萬戈的雨下在北邊的安哥拉高地，那裡一年可以下到 1,300 毫米；三角洲本地一年只有大約 450 毫米。拿台灣比，台灣 2013 到 2022 年平均一年下 2,458 毫米，是三角洲的五倍多。安哥拉 10 月到 3 月下的雨，要沿著彎彎曲曲的河道走大約 450 公里，通常到 7 月才流到三角洲最下緣。"
+    },
+    {
+      "type": "p",
+      "text": "為什麼走這麼慢？因為地平得不像話。整片扇面的坡度大約 **1:3,550**，每走 3.55 公里才降 1 公尺。從入口的莫杭博到下游的馬翁約 250 公里，差不多是台灣南北長度的六成多；照這個坡度算，整段只降 70 公尺左右。洪水 4 月到入口，要花三、四個月才走完這 250 公里，一天只前進兩、三公里。"
+    },
+    {
+      "type": "svg",
+      "title": "雨在一頭，水在另一頭",
+      "svg": "<svg viewBox=\"0 0 640 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"奧卡萬戈三角洲一年的月曆示意：下雨在 10 月到 3 月，入口河水在 4 到 5 月最大，三角洲淹水在 7 到 9 月最大\">\n<rect class=\"soft\" x=\"270\" y=\"34\" width=\"240\" height=\"226\" stroke-width=\"0\"/>\n<text x=\"390\" y=\"24\" font-size=\"13\" text-anchor=\"middle\" class=\"muted\">波札那乾季（4–9 月）</text>\n<text x=\"210\" y=\"24\" font-size=\"13\" text-anchor=\"middle\" class=\"muted\">雨季</text>\n<text x=\"570\" y=\"24\" font-size=\"13\" text-anchor=\"middle\" class=\"muted\">雨季</text>\n<g font-size=\"12\" text-anchor=\"middle\">\n<text x=\"170\" y=\"52\">1月</text><text x=\"210\" y=\"52\">2月</text><text x=\"250\" y=\"52\">3月</text><text x=\"290\" y=\"52\">4月</text><text x=\"330\" y=\"52\">5月</text><text x=\"370\" y=\"52\">6月</text><text x=\"410\" y=\"52\">7月</text><text x=\"450\" y=\"52\">8月</text><text x=\"490\" y=\"52\">9月</text><text x=\"530\" y=\"52\">10月</text><text x=\"570\" y=\"52\">11月</text><text x=\"610\" y=\"52\">12月</text>\n</g>\n<text x=\"10\" y=\"88\" font-size=\"13\">安哥拉高地下雨</text>\n<rect class=\"gold\" x=\"152\" y=\"72\" width=\"116\" height=\"24\" fill-opacity=\"0.7\" stroke-width=\"0\"/>\n<rect class=\"gold\" x=\"512\" y=\"72\" width=\"116\" height=\"24\" fill-opacity=\"0.7\" stroke-width=\"0\"/>\n<text x=\"10\" y=\"138\" font-size=\"13\">三角洲本地下雨</text>\n<rect class=\"gold\" x=\"152\" y=\"122\" width=\"116\" height=\"24\" fill-opacity=\"0.7\" stroke-width=\"0\"/>\n<rect class=\"gold\" x=\"512\" y=\"122\" width=\"116\" height=\"24\" fill-opacity=\"0.7\" stroke-width=\"0\"/>\n<text x=\"10\" y=\"188\" font-size=\"13\">入口的河水流量</text>\n<rect class=\"accent\" x=\"272\" y=\"172\" width=\"76\" height=\"24\" fill-opacity=\"0.8\" stroke-width=\"0\"/>\n<text x=\"310\" y=\"189\" font-size=\"12\" text-anchor=\"middle\" class=\"paper\" stroke-width=\"0\">最大</text>\n<rect class=\"paper\" x=\"512\" y=\"172\" width=\"76\" height=\"24\" stroke-width=\"1\"/>\n<text x=\"550\" y=\"189\" font-size=\"12\" text-anchor=\"middle\">最小</text>\n<text x=\"10\" y=\"238\" font-size=\"13\">三角洲淹水面積</text>\n<rect class=\"accent\" x=\"392\" y=\"222\" width=\"116\" height=\"24\" fill-opacity=\"0.8\" stroke-width=\"0\"/>\n<text x=\"450\" y=\"239\" font-size=\"12\" text-anchor=\"middle\" class=\"paper\" stroke-width=\"0\">最大</text>\n<rect class=\"paper\" x=\"152\" y=\"222\" width=\"76\" height=\"24\" stroke-width=\"1\"/>\n<text x=\"190\" y=\"239\" font-size=\"12\" text-anchor=\"middle\">最小</text>\n<path class=\"ink line\" d=\"M330 198 C 340 215, 370 222, 388 230\" stroke-width=\"1.5\"/>\n<path class=\"ink\" d=\"M388 230 l -9 -1 l 4 -7 z\" stroke-width=\"0\"/>\n<text x=\"345\" y=\"280\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">走 250 公里要 3～4 個月</text>\n<text x=\"10\" y=\"292\" font-size=\"11\" class=\"muted\">示意，不按比例</text>\n</svg>",
+      "caption": "示意，不按比例。安哥拉高地的雨季依 NASA Earth Observatory（2012）；波札那雨季依波札那統計局氣候摘要（2021）；入口莫杭博的流量高低與淹水面積最大、最小的月份，依 Milzow 等人 2009 年的水文綜述。每年會提早或延後。",
+      "credit": "本報原創示意圖"
+    },
+    {
+      "type": "p",
+      "text": "這種慢，對動物剛剛好。NASA 寫道，水到的時候，正是四周沙漠最乾、野生動物最需要喝水的時候。"
+    },
+    {
+      "type": "p",
+      "text": "也有不守時的年份。2012 年，水 5 月就到了，還溢進東北方約 80 公里外的薩伍提河。納米比亞的水文專家 Guido van Langenhove 說那是一次特殊的水文事件。"
+    },
+    {
+      "type": "h",
+      "text": "別的三角洲流進海，它蒸發掉"
+    },
+    {
+      "type": "p",
+      "text": "用 1933 到 2006 年的平均流量換算，奧卡萬戈河一年流進三角洲大約 92 億立方公尺的水，約等於台灣全島一年降雨總量的十分之一。這麼多水，最後從另一頭流出去的只有 2% 到 5%。研究估計，河水加上本地的雨，有**九成五以上**被植物用掉，或在乾燥的空氣裡蒸發。剩下一點從博泰蒂河流出去，流個幾十公里也乾了。把它也算進去，整個系統從地面流出去的水是零。"
+    },
+    {
+      "type": "h",
+      "text": "盆子是地殼裂出來的"
+    },
+    {
+      "type": "p",
+      "text": "河為什麼偏偏在這裡散開？因為它流進了一個裂谷盆地。地殼被拉開時會裂出長長的線，叫斷層，一邊往下沉，沉下去的那塊就是盆地。最早說這裡和東非大裂谷系統有關的，是研究者杜托伊。河一進盆地就攤開，盆子多寬，三角洲就多寬，從頂端到下緣約 150 公里。下緣由兩條斷層圍住，水流到斷層崖前被擋下，只能沿著斷層走。最上面那張照片右邊那條直得不自然的邊，就是這兩條斷層。"
+    },
+    {
+      "type": "p",
+      "text": "這裡也會地震。1952 年 10 月 11 日一場規模 6.7 的地震，據報讓馬翁的房子嚴重受損。1965 年 9 月到 1971 年 8 月，波札那記到 38 次地震，其中 28 次擠在三角洲沼澤底下。Reeves 在 1972 年、Scholtz 和 Hutchins 兩組研究者在 1976 年，都根據這些地震推測三角洲底下的地殼正在裂開。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Okavango Delta — 2025 Conservation Outlook Assessment",
+      "publisher": "IUCN World Heritage Outlook",
+      "date": "2025-10-11",
+      "url": "https://worldheritageoutlook.iucn.org/node/1179",
+      "note": "[S1] 2026-12-09 讀全頁（頁面寫 Finalised on 11 Oct 2025）。乾季淹水、6–7 月高峰、無出海口、面積兩組數字、物種數、三個村子 2022 年人口、桑人後代與 //Anikhwe、Bugakhwe、上游取水威脅與 OKACOM。UNESCO 世界遺產中心網頁（whc.unesco.org/en/list/1432）對本報抓取回 403，改讀 IUCN 評估頁。"
+    },
+    {
+      "title": "Iconic Okavango Delta becomes 1,000th World Heritage site",
+      "publisher": "IUCN（新聞稿）",
+      "date": "2014-06-22",
+      "url": "https://iucn.org/node/13441",
+      "note": "[S2] 讀全文。第 1,000 個世界遺產、杜哈第 38 屆世界遺產委員會、乾季淹水、面積約卡達兩倍、波札那 13 萬頭大象（2014 年）、原住民族支持申遺。"
+    },
+    {
+      "title": "Regional review: the hydrology of the Okavango Delta, Botswana—processes, data and modelling",
+      "publisher": "Hydrogeology Journal 17:1297–1328（Milzow C., Kgotlhang L., Bauer-Gottwein P., Meier P., Kinzelbach W.）",
+      "date": "2009-02-20",
+      "url": "https://www.research-collection.ethz.ch/handle/20.500.11850/19789",
+      "note": "[S3] DOI 10.1007/s10040-009-0436-0；讀 ETH Research Collection 的開放全文。位置與東非裂谷、年雨量 450 與 1,300 毫米、蒸散超過 95%、4 月入口高峰與 3–4 個月走 250 公里、莫杭博流量季節與 1933–2006 年平均 292 m³/s、淹水 7–9 月最大 1–2 月最小（轉述 McCarthy et al. 2003）、坡度 1:3550、斷層與 1952 年地震、白蟻丘與島、鹽分、2001 年人口、1996 年拉姆薩登錄。"
+    },
+    {
+      "title": "Flooding patterns of the Okavango Wetland in Botswana between 1972 and 2000",
+      "publisher": "Ambio 32(7):453–457（McCarthy J. M., Gumbricht T., McCarthy T., Frost P., Wessels K., Seidel F.）",
+      "date": "2003-11",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14703903/",
+      "note": "[S4] DOI 10.1579/0044-7447-32.7.453；只讀摘要。3,000 多張衛星影像，淹水面積約 2,450 至 11,400 平方公里。"
+    },
+    {
+      "title": "Kalahari and Okavango Delta",
+      "publisher": "NASA Earth Observatory",
+      "date": "2009-04-30",
+      "url": "https://science.nasa.gov/earth/earth-observatory/kalahari-and-okavango-delta-38367/",
+      "note": "[S5] 讀全文。MODIS 綠度圖 2009-04-19 對 2008-08-06；8 月是乾季高峰、三角洲在乾季反而最茂盛、坡度極緩所以要走幾個月、面積 5,000 擴到 6,000–12,000 平方公里、大象。"
+    },
+    {
+      "title": "Okavango Swamp, Botswana",
+      "publisher": "NASA Earth Observatory",
+      "date": "2011-06-27",
+      "url": "https://science.nasa.gov/earth/earth-observatory/okavango-swamp-botswana-51190/",
+      "note": "[S6] 讀全文。頭圖同一張照片 ISS028-E-6830（2011-06-02 拍）的圖說：裂谷盆地、頂端到下緣 150 公里、下緣兩條斷層、只有 2–5% 流出、博泰蒂河與恩加米湖。"
+    },
+    {
+      "title": "Not Your Usual Flooding in Botswana",
+      "publisher": "NASA Earth Observatory",
+      "date": "2012-06-05",
+      "url": "https://science.nasa.gov/earth/earth-observatory/not-your-usual-flooding-in-botswana-78166/",
+      "note": "[S7] 讀全文。雨不下在三角洲本身、安哥拉 10–3 月的雨通常 7 月才到三角洲下緣、走約 450 公里、2012 年提早到並溢入薩伍提河。"
+    },
+    {
+      "title": "Okavango Delta",
+      "publisher": "NASA Earth Observatory",
+      "date": "2014-07-28",
+      "url": "https://science.nasa.gov/earth/earth-observatory/okavango-delta-84078/",
+      "note": "[S8] 讀全文。大部分水被森林用掉或蒸發、只有 2% 流出、經博泰蒂河、非洲最有名的觀光地之一。"
+    },
+    {
+      "title": "Botswana Environment Statistics Climate Digest, September 2020",
+      "publisher": "Statistics Botswana",
+      "date": "2021-02",
+      "url": "https://unstats.un.org/unsd/envstats/Compendia/Botswana_EnvironmentStatisticsClimateDigest_Sep%202020.pdf",
+      "note": "[S9] 讀第 2 節雨量（2020 年 4–9 月，資料來自 Department of Meteorological Services and SASSCAL）。正常雨季 10 月到 3 月、5–8 月雨量微不足道、表 1 各站月雨量。聯合國統計司收錄的版本。"
+    },
+    {
+      "title": "Botswana Environment Statistics Climate Digest, March 2022",
+      "publisher": "Statistics Botswana",
+      "date": "2023-04",
+      "url": "https://unstats.un.org/unsd/envstats/Compendia/Botswana_Environment_Statistics_Climate_Digest_March2022.pdf",
+      "note": "[S10] 讀摘要與表 1、表 2。2021 年 10 月–2022 年 3 月雨季，馬翁 481.8 毫米、2021 年 12 月 194.4 毫米。聯合國統計司收錄的版本。"
+    },
+    {
+      "title": "國情簡介：土地",
+      "publisher": "行政院（資料來源內政部）",
+      "date": "",
+      "url": "https://www.ey.gov.tw/state/4447F4A951A1EC45/094b1d53-de8d-4393-bde6-ab092969cce4",
+      "note": "[S11] 2026-12-09 讀。有效管轄土地面積 36,197.3371 平方公里、本島南北縱長 394 公里。"
+    },
+    {
+      "title": "Water Resources Utilization (Average from 2013 to 2022)",
+      "publisher": "經濟部水利署",
+      "date": "",
+      "url": "https://www.wra.gov.tw/en/cp.aspx?n=5155",
+      "note": "[S12] 2026-12-09 讀。2013–2022 年平均年雨量約 2,458 毫米、年降雨總量約 885 億噸。"
+    },
+    {
+      "title": "Okavango Delta（relation 349348）",
+      "publisher": "OpenStreetMap",
+      "date": "",
+      "url": "https://www.openstreetmap.org/relation/349348",
+      "note": "[S13] 只用來取 spot 的點（−19.154, 22.980），並用 Nominatim 反查確認落在波札那 North-West District。比較距離（莫杭博到馬翁、台北到高雄、到約翰尼斯堡）也用 OSM 座標自算。"
+    }
+  ]
+}
