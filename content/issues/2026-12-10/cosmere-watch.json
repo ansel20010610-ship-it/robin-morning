@@ -1,0 +1,51 @@
+{
+  "column": "cosmere-watch",
+  "date": "2026-12-10",
+  "status": "undetermined",
+  "voice": "watchman",
+  "title": "12 月 8 日的《迷霧之子》電影更新影片，還是打不開",
+  "dek": "Sanderson 的每週更新標題寫著電影開發，影片內容兩天來都讀不到，也沒有媒體轉述。",
+  "brief": "奇幻作家 Sanderson 在 12 月 8 日（美國時間）上傳的每週更新，標題帶「Mistborn Movie Development」。影片內容我們仍讀不到，產業媒體也沒有轉述，所以《迷霧之子》電影有沒有新進展，今天仍無法判定。",
+  "topic_key": "cosmere-watch:2026-12-10-weekly-update-undetermined",
+  "updated_at": "2026-12-10T05:19:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": null,
+  "body": [
+    {
+      "type": "p",
+      "text": "《迷霧之子》是奇幻作家 **Brandon Sanderson** 的小說，Apple TV 在 2026 年 1 月買下它的影視改編權，計畫拍成電影。Sanderson 每週會上傳一支更新影片，向讀者報告寫作和改編進度。**12 月 8 日**那一支的標題是〈The Dragonsteel Nexus Weekly Update + Mistborn Movie Development〉，也就是「大會現場更新，加上《迷霧之子》電影開發」。"
+    },
+    {
+      "type": "p",
+      "text": "這支影片的說明欄只提到他在 Dragonsteel Nexus 大會主舞台錄製，以及他為《Fires of December》實體書上市做的一個小東西，沒有章節，也沒有影視文字摘要。影片本身 YouTube 不讓我們打開，Deadline、Variety、《好萊塢報導者》與 Apple 新聞室都沒有相關新稿；Sanderson 部落格最新一篇仍是 10 月 30 日，官網影視新聞頁最後更新仍是 7 月 28 日。"
+    },
+    {
+      "type": "p",
+      "text": "目前能確認的只有兩件舊事：Deadline 在 **12 月 4 日**報導 Chernin Entertainment 加入電影製作，片子在 Apple 旗下早期開發；官網上的劇本 2.0 版進度條現在是 **65%**，但進度條沒有更新日期。標題裡的「電影開發」到底是這兩件事，還是有導演、時程等新消息，我們判斷不了，所以今天**無法判定**。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Dragonsteel Nexus Weekly Update + Mistborn Movie Development",
+      "publisher": "Brandon Sanderson（YouTube）",
+      "date": "2026-12-08",
+      "url": "https://www.youtube.com/watch?v=Wn0xYaQYLiw",
+      "note": "只讀到標題與說明欄；影片內容無法開啟"
+    },
+    {
+      "title": "Brandon Sanderson 官方網站（進度條與影視新聞頁）",
+      "publisher": "Dragonsteel Entertainment",
+      "date": "2026-12-09",
+      "url": "https://www.brandonsanderson.com/",
+      "note": "進度條 Mistborn Screenplay 2.0 Draft 65%，無更新日期；影視新聞頁最新仍為 2026-07-28"
+    },
+    {
+      "title": "North Road Company 的 Chernin Entertainment 加入《迷霧之子》電影",
+      "publisher": "Deadline",
+      "date": "2026-12-04",
+      "url": "https://deadline.com/2026/12/north-road-company-brandon-sanderson-mistborn-apple-1237240201/",
+      "note": "前一期已報；此處只作背景，付費牆"
+    }
+  ]
+}
