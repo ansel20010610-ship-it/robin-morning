@@ -172,5 +172,33 @@ console.log("6 推播的偷看：不改真的 state，偷看到的＝真的打�
   ok(run(["--push", "0"]) === run([]), "sim_player --push 0 與不給 --push：輸出逐位相同（4 輪）");
 }
 
+console.log("7 隨行專長（三、12）：安撫同族、找碎片、雨夜現形");
+{
+  const sp = W.sp.find((o) => o.skill === "soothe" && o.rarity !== "legendary");
+  const kin = W.sp.find((o) => o.family === sp.family && o.rarity === "common" && o.id !== sp.id);
+  const other = W.sp.find((o) => o.family !== sp.family && o.rarity === "common");
+  ok(E.partyKey(W, sp.id) === `soothe:${sp.family}`, `partyKey：安撫記成 soothe:${sp.family}`);
+  const s = E.newState(0); s.party = [E.partyKey(W, sp.id)];
+  ok(E.soothed(W, s, kin.id) && !E.soothed(W, s, other.id), "soothed：同族算、別族不算");
+  const p0 = E.catchProbability(W, { tier: "common" }), p1 = E.catchProbability(W, { tier: "common", soothe: true });
+  ok(near(p1, Math.min(W.catch.cap, p0 * 1.2)), `安撫：常見收服 ${p0.toFixed(3)} → ${p1.toFixed(3)}（×1.2，封頂 cap）`);
+  const t = E.newState(0); t.party = ["shard"];
+  let sum = 0;
+  for (let n = 1; n <= 9; n++) { const before = t.items.shards + t.items.silver * W.R.silverRing.shards; E.beginDay(W, t, mkDay("2026-02-" + String(n).padStart(2, "0"), n), null, fixed(0.5), null); sum += t.items.shards + t.items.silver * W.R.silverRing.shards - before; }
+  ok(sum === 3, `找碎片：連開 9 天拿到 ${sum} 片（每 3 天 1 片）`);
+  const u = E.newState(0); u.today = { n: 3 };
+  E.beginDay(W, u, mkDay("2026-02-09", 9), null, fixed(0.5), null);
+  ok(u.items.shards === 0, "沒帶找碎片的：開門不給碎片");
+  const v = E.newState(0); v.today = { n: 0 }; v.party = ["shard"];
+  E.beginDay(W, v, mkDay("2026-02-07", 7), null, fixed(0.5), null);
+  ok(v.items.shards + v.items.silver * W.R.silverRing.shards === 2, "找碎片：隔了 7 天才開，補上中間的 2 片");
+  const T = W.R.tiers, r = T.rare * 1.2; // 落在 rare 與 rare×1.5 之間
+  const rain = { slot: "night", cat: "rain" }, dry = { slot: "night", cat: "clear" }, day = { slot: "day", cat: "rain" };
+  const w = E.newState(0); w.party = ["reveal"];
+  ok(E.drawTier(W, fixed(r), w, rain) === "rare" && E.drawTier(W, fixed(r), w, dry) !== "rare" && E.drawTier(W, fixed(r), w, day) !== "rare" && E.drawTier(W, fixed(r), E.newState(0), rain) !== "rare",
+    "雨夜現形：只有夜裡下雨、有帶牠，稀有的門檻才 ×1.5");
+  ok(E.drawTier(W, fixed(r)) === E.drawTier(W, fixed(r), E.newState(0), rain), "drawTier 不給 state／ctx 照舊");
+}
+
 console.log(`\n${pass} 過、${fail} 沒過`);
 process.exit(fail ? 1 : 0);

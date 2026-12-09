@@ -488,7 +488,9 @@ export function openMeet(uid, { onClose } = {}) {
   let lineIds = [null, null, null], ci = 1, cellInfo = [null, null, null];
   let have = { nectar: 0, silver: 0, gold: 0 };
 
-  const tension = () => Math.max(0, Math.min(2, (TENSE[stir?.tier] ?? 1) - fed + breaks));
+  // 隨行有同族的安撫（三、12）：一開始就少一級緊張（收服 ×1.2 在 world.js 算）
+  const calmed = () => { try { return stir && typeof G.soothed === "function" && G.soothed(stir.id) ? 1 : 0; } catch { return 0; } };
+  const tension = () => Math.max(0, Math.min(2, (TENSE[stir?.tier] ?? 1) - calmed() - fed + breaks));
   const ringState = (st) => { ring.classList.remove("is-wild", "is-tight", "is-calm"); if (st) ring.classList.add(`is-${st}`); };
   const nectarMax = () => Math.min(R?.catch?.nectarMax ?? 2, have.nectar);
   // 收服機率（world.js 的純函式）：只拿來決定環的亮度

@@ -307,7 +307,7 @@ function loadSave() {
   if (!o.lg || typeof o.lg !== "object" || Array.isArray(o.lg)) o.lg = {};
   if (!o.house || typeof o.house !== "object" || Array.isArray(o.house)) o.house = { party: [] }; // 三、12
   if (!Array.isArray(o.house.party)) o.house.party = [];
-  o.state.party = o.house.party.map((id) => W.byId[id] && W.byId[id].skill).filter(Boolean); // 隨行的專長照隨行的種重算（種類表改過專長也跟著）
+  o.state.party = o.house.party.map((id) => E.partyKey(W, id)).filter(Boolean); // 隨行的專長照隨行的種重算（種類表改過專長也跟著；安撫帶族）
   return o;
 }
 
@@ -1157,7 +1157,7 @@ function houseRec() {
   if (!Array.isArray(S.house.party)) S.house.party = [];
   return S.house;
 }
-function syncParty() { S.state.party = houseRec().party.map((id) => W.byId[id] && W.byId[id].skill).filter(Boolean); }
+function syncParty() { S.state.party = houseRec().party.map((id) => E.partyKey(W, id)).filter(Boolean); }
 const owns = (id) => S.state.got[id] !== undefined;
 
 export function party() { need(); return houseRec().party.filter(owns); }
@@ -1170,6 +1170,8 @@ export function setParty(ids) {
   save();
   return out.slice();
 }
+/** 隨行裡有沒有這一種的同族安撫（遭遇頁讓緊張少一級）。 */
+export function soothed(id) { need(); return E.soothed(W, S.state, id); }
 export function eggs() { need(); const n = W.R.eggs.hatchAfterEncounters; return (S.state.eggs || []).map((e) => ({ n: e, need: n })); }
 
 function grantOnce() {

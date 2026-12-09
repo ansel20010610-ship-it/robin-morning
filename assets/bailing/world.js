@@ -54,7 +54,8 @@ const TIERS = ["common", "uncommon", "rare"];
 // 資料裡沒有數字、sim.py 用假設值的（三、5 回報列為資料缺口；之後寫進 species.json 就自動改讀資料）。
 export const DEFAULTS = {
   dupe: { shard: 0.10, nectar: 0.20 },             // 重複抓到給碎片／花蜜的機率（sim.py P.dupe_shard／dupe_nectar，假設）
-  skills: { sense: 1.5, linger: 0.8, trail: 1, nectar: 1 }, // rules.skills 只有說明文字：沒收過 ×1.5、逃走 ×0.8、多記 1 次蹤跡、每天 1 滴
+  skills: { sense: 1.5, linger: 0.8, trail: 1, nectar: 1, soothe: 1.2, shardDays: 3, reveal: 1.5 }, // rules.skills 只有說明文字：沒收過 ×1.5、逃走 ×0.8、多記 1 次蹤跡、每天 1 滴、
+  //   同族收服 ×1.2（三、12）、每 3 天 1 片碎片（三、12）、雨夜抽級少見與稀有 ×1.5（三、12）
   dayStartMin: 600,                                 // 晝的起點 10:00（rules.slots.dawnUntil 是字串，下面會讀它）
 };
 
@@ -369,7 +370,7 @@ export function newState(startN = 0) {
     items: { gold: 0, silver: 0, shards: 0, nectar: 0 },
     firstShiny: false,
     traces: {},     // 傳說 id → 蹤跡數
-    party: [],      // 隨行夥伴的專長（sense／linger／trail／nectar…；誰隨行是玩家的事）
+    party: [],      // 隨行夥伴的專長（sense／linger／trail／nectar／shard／reveal；安撫寫成 "soothe:<族>"，見 partyKey；誰隨行是玩家的事）
     eggs: [],       // 每顆蛋經歷了幾次遭遇
     amber: [],      // 琥珀復原的日序
     letter: { key: null, prog: 0, done: false },
@@ -384,6 +385,17 @@ export function cloneState(s) {
 
 const owned = (s, id) => s.got[id] !== undefined;
 const inParty = (s, sk) => s.party.includes(sk);
+/** 隨行的那一種在 state.party 裡記成什麼：專長；安撫只對同族，記成 "soothe:<族>"（三、12）。 */
+export function partyKey(W, id) {
+  const o = W.byId[id];
+  if (!o || !o.skill) return null;
+  return o.skill === "soothe" ? `soothe:${o.family}` : o.skill;
+}
+/** 這一種現身時，隨行裡有沒有同族的安撫（meet.js 拿來讓緊張少一級）。 */
+export function soothed(W, state, id) {
+  const o = W.byId[id];
+  return !!o && inParty(state, `soothe:${o.family}`);
+}
 
 // ───────────── 一天開始 ─────────────
 /** 那一天第一次打開（就地改 state）：夥伴的花蜜、蛋送來、琥珀復原、傳說「一片」的界線、今天的進度歸零。
@@ -392,6 +404,13 @@ export function beginDay(W, state, d, ctx, rng, fx) {
   const prevN = state.today ? state.today.n : null;
   state.today = { n: d.n, date: d.date, done: {}, idx: {}, evDone: [], music: false, rolled: {} };
   if (inParty(state, "nectar")) state.items.nectar += W.skillNum.nectar;
+  // 找碎片（三、12）：從 startN 起每 shardDays 天一片（跳過沒開的日子也補上，跟蛋同一種算法）
+  if (inParty(state, "shard")) {
+    const sd = W.skillNum.shardDays, f0 = prevN == null ? d.n : prevN + 1;
+    let k = 0;
+    for (let n = Math.max(f0, state.startN + 1); n <= d.n; n++) if ((n - state.startN) % sd === 0) k++;
+    if (k) addShards(W, state, k, fx);
+  }
   // 蛋：從 startN 起每 everyDays 天一顆（跳過沒開的日子也補上）
   const every = W.R.eggs.everyDays;
   const from = prevN == null ? d.n : prevN + 1;
@@ -500,11 +519,12 @@ export function dynOk(W, state, o, ctx) {
   return true;
 }
 
-/** 抽級（rules.tiers）。 */
-export function drawTier(W, rng) {
+/** 抽級（rules.tiers）。隨行有雨夜現形、此刻是夜裡又下雨（雨、雷雨）：少見與稀有各 ×reveal（三、12）。 */
+export function drawTier(W, rng, state = null, ctx = null) {
   const r = rng.random(), t = W.R.tiers;
-  if (r < t.rare) return "rare";
-  if (r < t.rare + t.uncommon) return "uncommon";
+  const k = state && ctx && ctx.slot === "night" && (ctx.cat === "rain" || ctx.cat === "storm") && inParty(state, "reveal") ? W.skillNum.reveal : 1;
+  if (r < t.rare * k) return "rare";
+  if (r < (t.rare + t.uncommon) * k) return "uncommon";
   return "common";
 }
 
@@ -523,7 +543,7 @@ function musicCands(W, key, tier) {
  *  回 { id, tier, music: 曲子招來的 bool, fork: 音叉一線 bool, shiny, size: giant|palm|null, habitat } 或 null（這一刻什麼都出不來）。
  *  不改 state。 */
 export function drawStir(W, state, ctx, rng, stir = {}) {
-  const tier = drawTier(W, rng);
+  const tier = drawTier(W, rng, state, ctx);
   let o = null, viaMusic = false;
   if (stir.music) {
     const mc = musicCands(W, ctx.musicKey, tier).filter((x) => !x.drawnBy.length || x.drawnBy.some((y) => owned(state, y)));
@@ -556,7 +576,7 @@ export function legendStir(W, id, rng) {
 // ───────────── 收服 ─────────────
 /** 一次拋出的收服機率。tier 是稀有度；item：bronze／silver／gold；nectar：撒了幾口（≤ nectarMax）；timing：抓準時機；
  *  meetIdx：傳說第幾次見面（0 起算＝已留的蹤跡數，封頂在 meetingCatch 最後一格）。傳說最後一格帶金笛＝thirdWithGold（必中）。 */
-export function catchProbability(W, { tier, item = "bronze", nectar = 0, timing = false, meetIdx = null }) {
+export function catchProbability(W, { tier, item = "bronze", nectar = 0, timing = false, meetIdx = null, soothe = false }) {
   const C = W.catch;
   let base;
   if (tier === "legendary") {
@@ -565,7 +585,7 @@ export function catchProbability(W, { tier, item = "bronze", nectar = 0, timing 
     base = W.meet[idx];
   } else base = C.base[tier];
   const nn = Math.min(C.nectarMax, nectar);
-  const p = base * C.item[item] * C.nectar ** nn * (timing ? C.timing : 1);
+  const p = base * C.item[item] * C.nectar ** nn * (timing ? C.timing : 1) * (soothe ? W.skillNum.soothe : 1); // soothe：隨行有同族的安撫（三、12）
   return Math.min(C.cap, p);
 }
 
@@ -626,7 +646,7 @@ export function throwOnce(W, state, enc, { item = "bronze", timing = false }, rn
     fx?.push({ t: item + "_used", id: enc.id, tier: enc.tier, legend: enc.legend, isNew: enc.isNew });
   }
   if (enc.legend && item === "gold" && enc.last && W.thirdWithGold >= 1) return "caught";
-  const p = catchProbability(W, { tier: enc.tier, item, nectar: enc.nectar, timing, meetIdx: enc.meetIdx });
+  const p = catchProbability(W, { tier: enc.tier, item, nectar: enc.nectar, timing, meetIdx: enc.meetIdx, soothe: soothed(W, state, enc.id) });
   if (rng.random() < p) return "caught";
   if (rng.random() < fleeProbability(W, state, enc.tier)) return "fled";
   return "stay";
