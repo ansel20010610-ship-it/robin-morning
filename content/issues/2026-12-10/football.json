@@ -1,0 +1,625 @@
+{
+  "column": "football",
+  "date": "2026-12-10",
+  "title": "巴薩歐冠 15 分，前兩季的第 8 名都是 16 分",
+  "dek": "巴薩歐冠聯賽階段 6 場拿 15 分、排第 1，但過去兩季的第 8 名都要 16 分。皇馬和 Como 今天凌晨也上場，榜首會再動。",
+  "brief": "巴薩歐冠打了 6 場，5 勝 1 敗拿 15 分，ESPN 榜單排第 1，還剩 2 場。過去兩季第 8 名都是 16 分，15 分還不保險。皇馬今天凌晨 4 點作客 Arsenal，寫稿時還沒開踢；巴薩下一場是 12 月 13 日凌晨 1 點 30 分客場 Málaga。",
+  "topic_key": "football:2026-12-10",
+  "updated_at": "2026-12-10T02:49:06+08:00",
+  "form": "number",
+  "voice": "fan",
+  "spoiler": null,
+  "disclaimer": null,
+  "next": {
+    "opponent": "馬拉加",
+    "competition": "西甲",
+    "kickoff": "2026-12-13T01:30+08:00",
+    "venue": "La Rosaleda",
+    "home": false
+  },
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Ferm%C3%ADn_L%C3%B3pez.jpg/1280px-Ferm%C3%ADn_L%C3%B3pez.jpg",
+    "width": 1280,
+    "height": 2217,
+    "alt": "淺綠色西班牙國家隊熱身衣、藍色短褲的年輕球員在草地上腳下控球，捲髮，背景是模糊的看台與廣告板。",
+    "caption": "Fermín López 在 2025 年 9 月 4 日西班牙作客保加利亞（索菲亞瓦西爾·萊夫斯基國家體育場）賽前熱身，Biso 攝。資料照片，非當日比賽畫面，穿的也不是巴薩球衣。",
+    "credit": "Biso／Wikimedia Commons",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ferm%C3%ADn_L%C3%B3pez.jpg",
+    "made": "2025"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "**15 分。**這是巴薩歐冠聯賽階段打了 6 場拿到的分數：5 勝 0 和 1 敗，進 20 球、丟 8 球，ESPN 的積分榜把巴薩排在第 1。"
+    },
+    {
+      "type": "p",
+      "text": "先講規則，因為歐冠現在不分小組了。36 支球隊排成一張大表，每隊踢 8 場。**前 8 名直接進十六強**，第 9 到 24 名 2 月要多打一輪附加賽，第 25 名以後淘汰。「第 6 輪」的意思，就是 8 場裡打完了 6 場，剩下兩場在 1 月。"
+    },
+    {
+      "type": "p",
+      "text": "為什麼今天要講這個數字：昨天凌晨巴薩 2 比 1 贏曼城，拿到第 15 分；而今天凌晨，皇馬、Como 這些緊貼在後面的球隊也要上場，榜首的位子還會動。15 分夠不夠，我們一項一項看。"
+    },
+    {
+      "type": "h",
+      "text": "15 分是這樣來的"
+    },
+    {
+      "type": "table",
+      "title": "15 分是這樣來的（歐冠聯賽階段 6 場）",
+      "head": [
+        "輪次",
+        "台灣時間",
+        "對手",
+        "場地",
+        "比分",
+        "累計積分"
+      ],
+      "rows": [
+        [
+          "1",
+          "9 月 10 日 00:45",
+          "Feyenoord",
+          "主場",
+          "5–1 勝",
+          "3"
+        ],
+        [
+          "2",
+          "10 月 14 日 03:00",
+          "Galatasaray",
+          "客場",
+          "4–1 勝",
+          "6"
+        ],
+        [
+          "3",
+          "10 月 21 日 03:00",
+          "巴黎聖日耳曼",
+          "客場",
+          "2–4 敗",
+          "6"
+        ],
+        [
+          "4",
+          "11 月 4 日 04:00",
+          "Aston Villa",
+          "主場",
+          "3–0 勝",
+          "9"
+        ],
+        [
+          "5",
+          "11 月 26 日 01:45",
+          "Sabah",
+          "客場",
+          "4–1 勝",
+          "12"
+        ],
+        [
+          "6",
+          "12 月 9 日 04:00",
+          "曼城",
+          "主場",
+          "2–1 勝",
+          "15"
+        ]
+      ],
+      "caption": "資料：ESPN 巴薩歐冠賽程（API），UTC 換算台灣時間。合計 5 勝 0 和 1 敗，進 20 失 8。"
+    },
+    {
+      "type": "p",
+      "text": "全部就輸過一場：10 月 21 日客場 2 比 4 輸給巴黎聖日耳曼。其他 5 場都贏，而且不是小贏，Feyenoord 5 比 1、Galatasaray 4 比 1、Sabah 4 比 1。巴薩官網的恢復訓練稿，講法就是「18 分裡拿了 15 分」。"
+    },
+    {
+      "type": "h",
+      "text": "15 分夠不夠？前兩季的答案是不夠"
+    },
+    {
+      "type": "p",
+      "text": "先看前兩季。2024–25 賽季，第 8 名是 Aston Villa，16 分，13 球進 6 球失，進失球差 +7。第 9 名 Atalanta 只差 1 分，15 分，進失球差反而更漂亮，+14，結果還是掉到附加賽。同分看進失球差，分數不同就先看分數。"
+    },
+    {
+      "type": "p",
+      "text": "2025–26 賽季一樣。第 8 名曼城 16 分，進 15 失 9；第 9 名皇馬 15 分，進 21 失 12，+9。就是 1 分的差別。"
+    },
+    {
+      "type": "table",
+      "title": "前兩季，第 8 名和第 9 名差在哪",
+      "head": [
+        "賽季",
+        "第 8 名",
+        "積分",
+        "進失球差",
+        "第 9 名",
+        "積分",
+        "進失球差"
+      ],
+      "rows": [
+        [
+          "2024–25",
+          "Aston Villa",
+          "16",
+          "+7",
+          "Atalanta",
+          "15",
+          "+14"
+        ],
+        [
+          "2025–26",
+          "曼城",
+          "16",
+          "+6",
+          "皇馬",
+          "15",
+          "+9"
+        ]
+      ],
+      "caption": "資料：ESPN 歐冠積分榜（season 參數 2024、2025），UEFA 歷屆聯賽階段頁面核對。前兩季的結果，不是今年的保證門檻。"
+    },
+    {
+      "type": "p",
+      "text": "這是前兩季的結果，不是今年的保證門檻。但拿來套巴薩，算式很簡單：**再拿 1 分，也就是一場和局，就到 16 分**。"
+    },
+    {
+      "type": "p",
+      "text": "巴薩剩的兩場：1 月 20 日客場 Sporting Lisbon，在里斯本的 José Alvalade 球場（西班牙時間晚上 9 點，台灣 1 月 21 日凌晨 4 點）；1 月 27 日主場 Como，在 Spotify Camp Nou（台灣 1 月 28 日凌晨 4 點）。Sporting 現在排第 8，6 場 11 分；Como 排第 4，5 場 12 分，進失球差 +14，這個差距比巴薩的 +12 還大。兩場全贏，最多是 21 分。"
+    },
+    {
+      "type": "h",
+      "text": "榜首今天凌晨還會動"
+    },
+    {
+      "type": "p",
+      "text": "巴薩和皇馬同樣 15 分，只是皇馬少踢一場，才打了 5 場，全勝。進失球差，也就是進球減去失球，巴薩 +12、皇馬 +10。皇馬今天台灣時間凌晨 4 點作客 Arsenal。Goal 賽前的算法是：皇馬贏，18 分獨居榜首；皇馬輸，15 分，和巴薩同分。"
+    },
+    {
+      "type": "p",
+      "text": "再加上 Como。這支球隊從義大利乙級升上來，這是第一次打歐冠，今天凌晨 1 點 45 分開球，作客打 Betis。Como 贏就是 15 分。Goal 賽前的算法是，Como 贏、皇馬又輸的話，Como 的進失球差 +14，比巴薩的 +12 好，會暫居第 1。這些都是賽前的算式，兩場的比分出來，全部要重算。我寫稿的時候，Betis 對 Como 還在踢，半場 0 比 0；皇馬對 Arsenal 還沒開球。"
+    },
+    {
+      "type": "table",
+      "title": "歐冠聯賽階段前十（12 月 10 日 02:40 左右）",
+      "head": [
+        "名次",
+        "球隊",
+        "已賽",
+        "積分",
+        "進失球差",
+        "12-10 凌晨場次"
+      ],
+      "rows": [
+        [
+          "1",
+          "巴薩",
+          "6",
+          "15",
+          "+12",
+          "—"
+        ],
+        [
+          "2",
+          "皇馬",
+          "5",
+          "15",
+          "+10",
+          "04:00 作客 Arsenal"
+        ],
+        [
+          "3",
+          "巴黎聖日耳曼",
+          "6",
+          "14",
+          "+15",
+          "—"
+        ],
+        [
+          "4",
+          "Como",
+          "5",
+          "12",
+          "+14",
+          "01:45 作客 Betis，進行中"
+        ],
+        [
+          "5",
+          "Liverpool",
+          "5",
+          "12",
+          "+7",
+          "04:00 主場對 Porto"
+        ],
+        [
+          "6",
+          "Betis",
+          "5",
+          "12",
+          "+4",
+          "01:45 主場對 Como，進行中"
+        ],
+        [
+          "7",
+          "Arsenal",
+          "5",
+          "11",
+          "+5",
+          "04:00 主場對皇馬"
+        ],
+        [
+          "8",
+          "Sporting CP",
+          "6",
+          "11",
+          "+4",
+          "—"
+        ],
+        [
+          "9",
+          "Aston Villa",
+          "6",
+          "10",
+          "+5",
+          "—"
+        ],
+        [
+          "10",
+          "曼城",
+          "6",
+          "10",
+          "+4",
+          "—"
+        ]
+      ],
+      "caption": "資料：ESPN 歐冠積分榜（API），12-10 02:40 左右讀取，當時 Betis–Como 在半場；04:00 的場次尚未開球。"
+    },
+    {
+      "type": "h",
+      "text": "賽後的巴薩：Fermín 的 10 球，Flick 和 Rodri 怎麼說"
+    },
+    {
+      "type": "p",
+      "text": "**Fermín López** 本季到了第 10 球，西甲 8 球、歐冠 2 球，另外有 8 次助攻。官網算過：他出賽 19 場就到了兩位數，平均每場 0.53 球，官網說是他職業生涯最高。他過去三季是這樣："
+    },
+    {
+      "type": "list",
+      "items": [
+        "2023–24：11 球，42 場，每場 0.26 球",
+        "2024–25：8 球，46 場，每場 0.17 球",
+        "2025–26：13 球，46 場，每場 0.28 球，這是他先前的最佳"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "官網說，他現在的速度幾乎是先前最佳的兩倍，會很快超過去年的 13 球。"
+    },
+    {
+      "type": "p",
+      "text": "進球後他在嘴上比了噓的手勢，又做出說話的動作，外面猜他是對 Mourinho（皇馬教練）或皇馬隔空喊話。Fermín 在賽後說，「這跟他無關，我百分之百向你保證」，再問下去他就一句「你別想從我這裡問出來」。"
+    },
+    {
+      "type": "p",
+      "text": "Flick 賽後的說法。ESPN 引述記者會：「還有很長的路要走，但我們往前跨了一大步。我們想進前 8，今天這三分，讓我們又往前一步。」他也承認「有些時刻我們有一點運氣，但我覺得今天我們應得」。他提到狀況：「比賽很多，很多球員受傷，水準還是非常高，所以我驕傲。」官網另外登了他的話：「精神面非常好。我們防守得好，拚戰的方式讓這場成了精彩的比賽。」"
+    },
+    {
+      "type": "p",
+      "text": "Rodri 是離開曼城以後，第一次面對老東家，他在那裡待了 7 年。賽後他對 CBS 說，今天很特別，對他來說是一場很情緒化的比賽，「我們苦撐到最後才贏，而且是非常重要的一場勝利」。他也稱讚 Olmo 是了不起的球員：Pedri、De Jong 缺陣，Flick 把 Olmo 往後拉到 Rodri 旁邊，Rodri 說，他平常是 10 號，今天踢的是 8 號。"
+    },
+    {
+      "type": "p",
+      "text": "曼城教練 Maresca 那邊，ESPN 記了他賽後的說法：下半場一開始 4 分鐘就把 Elliot Anderson 換下來，是怕他吃紅牌，「他已經一張黃牌，這種比賽很多戰術犯規，很危險」。他又說，「以他們付出的努力來說，這個結果太重了」，並提到曼城各賽事 11 場只贏 2 場。"
+    },
+    {
+      "type": "p",
+      "text": "場邊有一個小爭議。前巴薩球員 Gerard López 在西班牙 COPE 電台說，球員席後面坐的多是帶相機的外國人，「主看台的外國人比巴薩會員多」。巴薩回應：每場約有 4 萬名會員到場。Goal 補了幾個數字：會員數 2026 年 6 月 30 日是 151,787 人，2024 年 6 月是 133,164 人；2024–25 賽季在 Montjuïc 的平均入場是 45,962 人，其中會員和季票 56%，觀光客 27%。"
+    },
+    {
+      "type": "p",
+      "text": "傷兵沒有新消息。巴薩官網 12 月 9 日的恢復訓練稿，出賽時間多的球員進健身房，其他人在場上練，另外有四位 B 隊球員（Campos、Jesse Bisiwu、Orian Goren、Guillem Víctor）一起練。週四休息，週五回來練，準備週六客場 Málaga；稿子沒提傷兵。照舊：Yamal 大腿後側肌肉傷，Goal 12 月 9 日引述寫到 2027 年，ESPN 12 月 3 日寫到 1 月；Pedri 腹股溝輕傷，12 月 19 日（台灣 20 日凌晨）對 Real Sociedad 那場還沒排除。"
+    },
+    {
+      "type": "p",
+      "text": "Balde（23 歲）的事是傳聞。義大利媒體 Tuttosport 報導，巴薩把他提供給 Juventus，Juventus 想要半年租借；Roma 也被報導有興趣，兩邊俱樂部都沒有官方說法。這是 Goal 轉述的，不是定案。",
+      "tag": "傳聞"
+    },
+    {
+      "type": "h",
+      "text": "歐洲足壇速覽"
+    },
+    {
+      "type": "news",
+      "items": [
+        {
+          "headline": "Como 作客 Betis，半場 0 比 0（比賽進行中）",
+          "summary": "歐冠第 6 輪，台灣時間 1 點 45 分開球。我寫稿時比賽進行中，半場 0 比 0，Betis 的 Ruibal（24 分鐘）和 Como 的 Nico Paz（43 分鐘）各吃一張黃牌。Como 是第一次打歐冠，賽前排第 4，Betis 排第 6，都是 12 分。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401915283",
+          "when": "12 月 10 日 01:45 開球，寫稿時比賽進行中，半場 0–0",
+          "place": [
+            "ES",
+            "IT"
+          ]
+        },
+        {
+          "headline": "Shakhtar 在 Slovan 那裡半場 1 比 0 領先（比賽進行中）",
+          "summary": "Slovan Bratislava 是斯洛伐克的球隊，Shakhtar Donetsk 是烏克蘭的球隊，同樣 1 點 45 分開球。Shakhtar 的 Alisson Santana 第 4 分鐘就進球，第 44 分鐘他又吃了一張黃牌。我寫稿時比賽進行中，這是半場比分。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401915282",
+          "when": "12 月 10 日 01:45 開球，寫稿時比賽進行中，半場 0–1",
+          "place": [
+            "SK",
+            "UA"
+          ]
+        },
+        {
+          "headline": "皇馬 4 點作客 Arsenal，寫稿時還沒開踢",
+          "summary": "比賽台灣時間凌晨 4 點開踢，這篇寫的時候沒有結果。Goal 賽前寫，Arsenal 星期天在 Tottenham 1 比 1，已經是所有賽事連 5 場和局；皇馬歐冠 5 戰全勝，15 分，Arsenal 11 分排第 7。結果請看這篇後面的更新。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50715787/champions-league-live-updates-arsenal-real-madrid",
+          "when": "12 月 10 日 04:00 開球，寫稿時尚未開踢",
+          "place": [
+            "GB",
+            "ES"
+          ]
+        },
+        {
+          "headline": "Dani Alves 的無罪判決，最高法院維持",
+          "summary": "前巴西國腳 Dani Alves 的性侵案，西班牙最高法院一致維持無罪判決，理由是證據「不足」。這個案子是 2022 年 12 月的夜店案，Alves 一審被判有罪、4 年半徒刑，2025 年 3 月加泰隆尼亞高等法院推翻。最高法院的聲明指出證據「稀少而不足」，也強調上訴法院「從未說原告說謊」。Alves 審前羈押 14 個月，2024 年 3 月交 100 萬歐元保釋出獄。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50731453/dani-alves-acquittal-upheld-barcelona",
+          "when": "12 月 10 日 01:44",
+          "place": [
+            "ES",
+            "BR"
+          ]
+        },
+        {
+          "headline": "傳聞：PSG 看上 Betis 的 Ezzalzouli，巴薩有分成",
+          "summary": "這是傳聞。法國 RMC 報導，PSG 對 Betis 的摩洛哥翼鋒 Abdessamad Ezzalzouli（24 歲）有興趣；西班牙媒體說解約金 6,000 萬歐元，Betis 主席 Haro 在 COPE 說這個金額「合理」。巴薩 2023 年用 750 萬歐元把他賣給 Betis，保留回購權，原本有 50% 轉售分成，2025 年 2 月 Vitor Roque 交易中讓出 30% 給 Palmeiras，剩 20%。PSG 的興趣和 6,000 萬金額都沒有證實。",
+          "source": "Goal（引述法國 RMC）",
+          "url": "https://www.goal.com/en/news/psg-set-their-sights-on-morocco-star-as-barcelona-await-their-share/bltf4b66988702acad4",
+          "when": "12 月 10 日（頁面只標相對時間）",
+          "place": [
+            "FR",
+            "ES",
+            "MA"
+          ]
+        },
+        {
+          "headline": "傳聞：Juventus 左後衛 Cabal 傷缺，被點名的是 Balde",
+          "summary": "這是傳聞。Juventus 左後衛 Juan Cabal 傷缺至少 3 個月，義大利媒體寫 Juventus 想補人，點名巴薩的 Balde，Roma 也有興趣。細節見上面巴薩部分。",
+          "source": "Goal（引述義大利 Tuttosport）",
+          "url": "https://www.goal.com/en/news/juventus-transfer-window-spalletti-awaits-a-solution-from-barcelona/blt49b9815898c7638b",
+          "when": "12 月 9 日（頁面標 04:43 更新，時區不明）",
+          "place": [
+            "IT",
+            "ES"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "接下來：週日凌晨去 Málaga"
+    },
+    {
+      "type": "p",
+      "text": "巴薩下一場是 **12 月 13 日（週日）凌晨 1 點 30 分**（西班牙週六晚上 6 點半），西甲第 16 輪，客場 Málaga，在 La Rosaleda。巴薩官網賽程頁和 LaLiga 官網的時間一致。Málaga 墊底，15 場 0 勝 5 和 10 敗，5 分，排第 20；12 月 7 日被 Sevilla 灌了 6 比 1。巴薩在西甲領先 8 分。"
+    },
+    {
+      "type": "p",
+      "text": "再往後：12 月 16 日（三）凌晨 4 點，國王盃第 32 強客場 Zaragoza；12 月 20 日（日）凌晨 4 點，西甲主場對 Real Sociedad；2027 年 1 月 3 日凌晨 4 點，客場 Espanyol。官網另外提到，西班牙 1 月 2 日這場德比被列為「高風險」比賽，國家反暴力委員會常設委員會週三宣布，兩隊球迷全程分隔。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ESPN 歐冠聯賽階段積分榜（API）",
+      "publisher": "ESPN",
+      "date": "2026-12-10",
+      "url": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
+      "note": "12-10 02:40 左右讀取，Betis–Como 半場時；巴薩 6 場 5-0-1、20 進 8 失、15 分排第 1"
+    },
+    {
+      "title": "Barça top current Champions League table",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-08",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4620783/barca-top-current-champions-league-table",
+      "note": "官網稿：15 分，皇馬同為 15 分少踢一場，PSG 14 分，剩兩輪"
+    },
+    {
+      "title": "Recovery session in high spirits after victory",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-09",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4621074/recovery-session-in-high-spirits-after-victory",
+      "note": "歐冠 18 分裡拿 15 分；週四休息、週五復訓；準備週六客場 Málaga"
+    },
+    {
+      "title": "ESPN 巴薩歐冠賽程與賽果（API）",
+      "publisher": "ESPN",
+      "date": "2026-12-09",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/teams/83/schedule",
+      "note": "本季歐冠 6 場比分與日期，UTC 換算台灣時間"
+    },
+    {
+      "title": "FC Barcelona 賽程",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-10",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/schedule",
+      "note": "頁面註明 peninsular Spain time：Málaga 12-12 18:30；歐冠第 7 輪 1-20 21:00 客場 Sporting；第 8 輪 1-27 21:00 主場 Como"
+    },
+    {
+      "title": "2026/27 Champions League: All the league phase fixtures and results",
+      "publisher": "UEFA",
+      "date": "2026-12-10",
+      "url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/",
+      "note": "第 7、8 輪對手與日期，頁面註明 all times CET"
+    },
+    {
+      "title": "ESPN 歐冠聯賽階段積分榜（2024–25、2025–26 賽季）",
+      "publisher": "ESPN",
+      "date": "2026-12-10",
+      "url": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings?season=2025",
+      "note": "season=2024 為 2024–25、season=2025 為 2025–26；兩季第 8 名都是 16 分、第 9 名 15 分"
+    },
+    {
+      "title": "Season 2024/25 Groups（UEFA 歷屆聯賽階段排名）",
+      "publisher": "UEFA",
+      "date": "2026-12-10",
+      "url": "https://www.uefa.com/uefachampionsleague/history/seasons/2025/groups/",
+      "note": "核對 2024–25：第 8 Aston Villa 16 分，第 11 Real Madrid 15 分（經搜尋摘要核對，頁面表格未直接讀到）"
+    },
+    {
+      "title": "Season 2025/26 Groups（UEFA 歷屆聯賽階段排名）",
+      "publisher": "UEFA",
+      "date": "2026-12-10",
+      "url": "https://www.uefa.com/uefachampionsleague/history/seasons/2026/groups/",
+      "note": "核對 2025–26：第 8 Manchester City 16 分，第 9 Real Madrid 15 分（經搜尋摘要核對，頁面表格未直接讀到）"
+    },
+    {
+      "title": "Matchday 6（UEFA 比賽日頁）",
+      "publisher": "UEFA",
+      "date": "2026-12-09",
+      "url": "https://www.uefa.com/uefachampionsleague/matchday-live/36603--md-6/",
+      "note": "同分排名規則：第 1–7 輪 a–e 項，第 8 輪起 a–j 項（搜尋摘要）"
+    },
+    {
+      "title": "Not just Real Madrid: Champions League surprise package threatens Barcelona's top spot",
+      "publisher": "Goal",
+      "date": "2026-12-09",
+      "url": "https://www.goal.com/en/news/not-just-real-madrid-champions-league-surprise-package-threatens-barcelona-s-top-spot/blt092a1f0ddb8656a4",
+      "note": "榜首情境：皇馬贏 18 分、皇馬輸 15 分同分、Como 贏球可超車；Como 首度歐冠"
+    },
+    {
+      "title": "ESPN 歐冠 scoreboard（12 月 9 日場次）",
+      "publisher": "ESPN",
+      "date": "2026-12-10",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20261209",
+      "note": "12-10 02:40 左右讀取：Betis 0–0 Como、Slovan 0–1 Shakhtar 皆半場；其餘 04:00 場次未開球"
+    },
+    {
+      "title": "Champions League live updates: Arsenal vs. Real Madrid, Liverpool vs. Porto",
+      "publisher": "ESPN",
+      "date": "2026-12-10",
+      "url": "https://www.espn.com/soccer/story/_/id/50715787/champions-league-live-updates-arsenal-real-madrid",
+      "note": "12-10 當晚歐冠場次一覽"
+    },
+    {
+      "title": "Fermín hits ten goals",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-09",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4621023/fermin-hits-ten-goals",
+      "note": "10 球（西甲 8、歐冠 2）、19 場、0.53 球／場；過去三季數字"
+    },
+    {
+      "title": "Rodri calls Barça win over former team Man City 'special' and 'emotional'",
+      "publisher": "ESPN",
+      "date": "2026-12-09",
+      "url": "https://www.espn.com/soccer/story/_/id/50726043/rodri-barcelona-manchester-city-champions-league",
+      "note": "Flick 與 Rodri 賽後說法（ESPN 引述 CBS 與賽後記者會）"
+    },
+    {
+      "title": "Hansi Flick: 'I am proud of the team'",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-09",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4620786/hansi-flick-i-am-proud-of-the-team",
+      "note": "Flick 賽後說法；官網頁面只標相對發布時間"
+    },
+    {
+      "title": "Enzo Maresca: Elliot Anderson's early sub vs. Barcelona due to red card fears",
+      "publisher": "ESPN",
+      "date": "2026-12-09",
+      "url": "https://www.espn.com/soccer/story/_/id/50726039/enzo-maresca-elliot-anderson-man-city-barcelona",
+      "note": "Maresca 賽後說法；曼城 11 場只贏 2 場"
+    },
+    {
+      "title": "Was he aiming at Mourinho? Fermín López explains his controversial celebration",
+      "publisher": "Goal",
+      "date": "2026-12-09",
+      "url": "https://www.goal.com/en/news/fermin-lopez-emphatically-denies-cryptic-goal-celebration-was-aimed-at-jose-mourinho-or-real-madrid/blt02049598e902f8b7",
+      "note": "Fermín 的手勢與否認"
+    },
+    {
+      "title": "'A worrying impression': Man City match opens a sensitive issue at Barcelona",
+      "publisher": "Goal",
+      "date": "2026-12-09",
+      "url": "https://www.goal.com/en/news/a-worrying-impression-man-city-match-opens-a-sensitive-issue-at-barcelona/blt1ada89d82eb8f78b",
+      "note": "Gerard López 的說法與巴薩回應；頁面標 12-09 06:53 更新，時區不明"
+    },
+    {
+      "title": "Yamal (hamstring) out for LaLiga leaders Barcelona until January",
+      "publisher": "ESPN",
+      "date": "2026-12-03",
+      "url": "https://www.espn.com/soccer/story/_/id/50674952/yamal-hamstring-out-barcelona-until-january"
+    },
+    {
+      "title": "LaLiga EA SPORTS 第 16 輪賽果頁",
+      "publisher": "LaLiga",
+      "date": "2026-12-10",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-16",
+      "note": "Málaga vs Barcelona：12-12 17:30（頁面未標時區，與官網 18:30 西班牙時間一致，相差 1 小時為 UTC）"
+    },
+    {
+      "title": "ESPN 西甲積分榜（API）",
+      "publisher": "ESPN",
+      "date": "2026-12-10",
+      "url": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings"
+    },
+    {
+      "title": "High risk: exceptional measures put in place ahead of the Catalan derby",
+      "publisher": "Goal",
+      "date": "2026-12-09",
+      "url": "https://www.goal.com/en/news/high-risk-exceptional-measures-put-in-place-ahead-of-the-catalan-derby/blt756ab0f94bd588c8",
+      "note": "Espanyol–Barça 2027-01-02 列高風險比賽"
+    },
+    {
+      "title": "Arsenal vs Real Madrid: Where to Watch, TV Channel and Kick-Off Time",
+      "publisher": "Goal",
+      "date": "2026-12-09",
+      "url": "https://www.goal.com/en-gb/news/arsenal-v-real-madrid-preview-team-news-injury-latest/blt1c48fb90ae620d03",
+      "note": "賽前稿（搜尋摘要，細節須再讀原文）"
+    },
+    {
+      "title": "Dani Alves acquittal upheld by Supreme Court after sexual assault conviction",
+      "publisher": "ESPN",
+      "date": "2026-12-10",
+      "url": "https://www.espn.com/soccer/story/_/id/50731453/dani-alves-acquittal-upheld-barcelona",
+      "note": "12-09 17:44 UTC 發"
+    },
+    {
+      "title": "PSG set their sights on Morocco star as Barcelona await their share",
+      "publisher": "Goal",
+      "date": "2026-12-10",
+      "url": "https://www.goal.com/en/news/psg-set-their-sights-on-morocco-star-as-barcelona-await-their-share/bltf4b66988702acad4",
+      "note": "傳聞：RMC 報導 PSG 興趣；頁面只標相對時間"
+    },
+    {
+      "title": "Juventus transfer window: Spalletti awaits a solution from Barcelona",
+      "publisher": "Goal",
+      "date": "2026-12-09",
+      "url": "https://www.goal.com/en/news/juventus-transfer-window-spalletti-awaits-a-solution-from-barcelona/blt49b9815898c7638b",
+      "note": "傳聞：Tuttosport 報導；頁面標 12-09 04:43 更新，時區不明"
+    },
+    {
+      "title": "Real Betis vs Como（ESPN 比賽頁）",
+      "publisher": "ESPN",
+      "date": "2026-12-10",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401915283"
+    },
+    {
+      "title": "Slovan Bratislava vs Shakhtar Donetsk（ESPN 比賽頁）",
+      "publisher": "ESPN",
+      "date": "2026-12-10",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401915282"
+    },
+    {
+      "title": "Wikimedia Commons：Fermín López.jpg",
+      "publisher": "Wikimedia Commons",
+      "date": "2025-09-06",
+      "url": "https://commons.wikimedia.org/wiki/File:Ferm%C3%ADn_L%C3%B3pez.jpg",
+      "note": "Biso 攝，CC BY 4.0；Bulgaria v Spain，2025-09-04"
+    }
+  ]
+}
