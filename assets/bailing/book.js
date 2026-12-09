@@ -342,6 +342,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   <div class="bl-bk-seal" style="left:${f1(rc.x + U.seal - 25)}px;top:${f1(rc.y + rc.h - 16 - 25)}px"><div class="bl-bk-laurel">${laurelSvg()}</div>${sealSvg()}</div>
   <div class="bl-bk-ttl" style="${box(rt)}"><h2 class="bl-bk-zh">${esc(sp.zh)}</h2><p class="bl-bk-de">${esc(sp.de)}</p><p class="bl-bk-la">${esc(sp.latin)}</p><p class="bl-bk-fam"><span>${esc(fam.zh)}</span><span class="bl-bk-dot">·</span><span class="bl-bk-famde">${esc(fam.de)}</span><span class="bl-bk-rar">${esc(RAR[sp.rarity] || "")}</span></p></div>
   <div class="bl-bk-txt${evo ? "" : " is-wide"}" style="${box(rx)}">${where ? `<p class="bl-bk-row"><b>出沒</b><span>${esc(where)}</span></p>` : ""}${evoRow ? `<p class="bl-bk-row bl-bk-evorow"><b>進化</b><span>${dropsHtml(d.drops, evo.drops, ready)}</span></p>` : ""}</div>
+  <div class="bl-bk-matewrap" style="top:${f1(SH - MATE_H - 9)}px;height:${MATE_H}px">${mateInner(sp.id)}</div>
   ${evo ? `<div class="bl-bk-evo" style="${box(rn)}"></div><span class="bl-bk-q${known(nd) ? " is-name" : ""}" style="left:${f1(q.x)}px;top:${f1(q.y)}px">${esc(nameOf(evo.to))}</span>` : ""}
 </div>`;
   }
@@ -380,7 +381,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     const b = bodyBox();
     return Object.keys(D.families || {}).map((f, j) => {
       const fam = D.families[f], ids = D.species.filter((s) => s.family === f).map((s) => s.id);
-      return leaf(j, "plain", `<div class="bl-bk-toc" style="${box(b)}"><div class="bl-bk-tochead"><h3>${esc(fam.zh)}</h3><p>${esc(fam.de)}</p></div><div class="bl-bk-grid">${ids.map(cellHtml).join("")}</div></div>`, " bl-bk-tocleaf");
+      return leaf(j + 1, "plain", `<div class="bl-bk-toc" style="${box(b)}"><div class="bl-bk-tochead"><h3>${esc(fam.zh)}</h3><p>${esc(fam.de)}</p></div><div class="bl-bk-grid">${ids.map(cellHtml).join("")}</div></div>`, " bl-bk-tocleaf");
     }).join("");
   }
 
@@ -398,6 +399,36 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
 <p class="bl-bk-lgwin">${esc(winLine(lg))}</p>
 <div class="bl-bk-lgtr"${tr ? ` role="img" aria-label="牠留下的${esc(tk)}"` : ' aria-hidden="true"'}>${tr}</div></div>`, " bl-bk-lgleaf");
     }).join("");
+  }
+  // 隨行（三、12；社長 12-09「要可以在單隻按 也要有總隨行可以看」）：每一種收到的那一頁正面有一顆銅鈕；
+  // 目錄最前面一張紙看三隻（第一隻大框在上、兩隻在下；空的就是空金框；點牠翻到牠那一頁）。框裡的圖照圖鑑四階（d.view）。
+  const MATE_H = 26; // 銅鈕夾在內框下緣與紙邊之間、置中（出沒那一格不讓位：有進化那一行的種會擠）
+  function mateInner(id) {
+    const pt = G.party(), on = pt.includes(id), full = !on && pt.length >= G.PARTY_MAX;
+    const dots = Array.from({ length: G.PARTY_MAX }, (_, i) => `<i${i < pt.length ? ' class="is-on"' : ""}></i>`).join("");
+    return `<button type="button" class="bl-bk-mate${on ? " is-on" : ""}"${full ? " disabled" : ""} aria-pressed="${on}">${on ? "不帶牠了" : full ? "已帶三隻" : "帶牠隨行"}<span class="bl-bk-matedots" aria-hidden="true">${dots}</span></button>`;
+  }
+  function partyHtml() {
+    const b = bodyBox(), pt = G.party(), sk = D.rules?.skills || {};
+    const one = (id, big) => {
+      const cls = `bl-bk-ptmed${big ? " is-big" : ""}`;
+      if (!id) return `<div class="bl-bk-ptone"><div class="${cls}" aria-hidden="true">${medalSvg()}</div></div>`;
+      const d = DX[id] || {}, sp = SPD[id] || {}, k = sk[sp.skill] || {}, nm = d.rep?.name || d.zh || sp.zh;
+      return `<div class="bl-bk-ptone"><button type="button" class="${cls} bl-bk-golink" data-go="${esc(id)}" aria-label="${esc(nm)}">${medalSvg()}<span class="bl-bk-lgart" data-art="${esc(id)}"></span></button>`
+        + `<p class="bl-bk-ptnm">${esc(nm)}</p>${k.zh ? `<p class="bl-bk-ptsk">${esc(k.zh)}</p>` : ""}</div>`;
+    };
+    return leaf(0, "plain", `<div class="bl-bk-pt" style="${box(b)}"><div class="bl-bk-tochead"><h3>隨行</h3><p>Begleiter</p></div>`
+      + `<div class="bl-bk-ptrow">${one(pt[0], true)}</div><div class="bl-bk-ptrow">${one(pt[1])}${one(pt[2])}</div></div>`, " bl-bk-ptleaf");
+  }
+  function updateParty() {
+    const p0 = built.get(0), lf = p0?.el.querySelector(".bl-bk-ptleaf");
+    if (lf) { const t = document.createElement("div"); t.innerHTML = partyHtml(); lf.replaceWith(t.firstElementChild); loadArts(p0); }
+    for (const [, q] of built) q.el.querySelectorAll(".bl-bk-matewrap").forEach((w) => { if (q.id) w.innerHTML = mateInner(q.id); });
+  }
+  function toggleMate(id) {
+    const pt = G.party(), on = pt.includes(id);
+    G.setParty(on ? pt.filter((x) => x !== id) : [...pt, id]);
+    updateParty();
   }
   // 古生靈：學會寄回來復原的那幾種，一個玻璃面的標本木盒（沒有紙）
   function amberHtml() {
@@ -434,7 +465,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     el.className = "bl-bk-panel"; el.dataset.i = String(i); el.setAttribute("role", "group");
     el.style.left = `${i * W}px`; el.style.width = `${W}px`;
     p.el = el;
-    if (s.kind === "toc") { el.setAttribute("aria-label", "目錄"); el.innerHTML = tocHtml() + tailHtml(); }
+    if (s.kind === "toc") { el.setAttribute("aria-label", "目錄"); el.innerHTML = partyHtml() + tocHtml() + tailHtml(); }
     else if (s.kind === "legends") { el.setAttribute("aria-label", "傳說"); el.innerHTML = legendsHtml() + tailHtml(); }
     else if (s.kind === "amber") { el.setAttribute("aria-label", "古生靈"); el.innerHTML = amberHtml() + tailHtml(); }
     else {
@@ -480,7 +511,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   // ——— 補圖：art.js 讀、解完碼才放上去 ———
   async function hydrate(p) {
     try {
-      if (p.kind === "toc") { wireToc(p); await capped(loadCells(p.el.querySelector(".bl-bk-tocleaf"), p), 3000); }
+      if (p.kind === "toc") { wireToc(p); await capped(Promise.all([loadArts(p), loadCells(p.el.querySelector(".bl-bk-tocleaf"), p)]), 3000); }
       else if (p.kind === "legends" || p.kind === "amber") await capped(loadArts(p), 3000);
       else if (p.stage === "got") {
         p.info = await info(p.id);
@@ -861,6 +892,8 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     if (held) { held = false; return; } // 長按進化放手的那一下
     const p = pageOf(t);
     if (!p || moving) return;
+    const mb = t.closest(".bl-bk-mate"); // 三、12：帶牠隨行／不帶牠了
+    if (mb) { if (!mb.disabled && p.id) toggleMate(p.id); return; }
     const cell = t.closest(".bl-bk-cell");
     if (cell) { const j = idxOf(cell.dataset.go); if (j > 0) jump(j); return; }
     const gl = t.closest(".bl-bk-golink"); // 傳說、古生靈：翻到牠那一頁

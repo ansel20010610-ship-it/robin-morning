@@ -214,3 +214,25 @@ html.bl-bk-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播
 @media (prefers-reduced-motion: reduce) {
   .bl-book *, .bl-book *::before, .bl-book *::after { animation: none !important; transition: none !important; }
 }
+
+/* ——— 隨行（三、12）：正面的銅鈕、目錄最前面那張紙 ——— */
+.bl-bk-matewrap { position: absolute; left: 0; right: 0; display: flex; align-items: center; justify-content: center; }
+.bl-book .bl-bk-mate { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 24px; padding: 0 11px 0 13px; border: 0; border-radius: 12px;
+  font-family: "Noto Serif TC", serif; font-weight: 600; font-size: 12.5px; letter-spacing: .14em; color: #3b2508;
+  background: linear-gradient(180deg, #f6e2a8 0%, #d9b064 45%, #a97a2c 100%); box-shadow: inset 0 0 0 .6px rgba(60, 36, 8, .55), inset 0 1px 0 rgba(255, 246, 214, .7), 0 1px 1.5px rgba(40, 24, 4, .3);
+  -webkit-tap-highlight-color: transparent; }
+.bl-book .bl-bk-mate::before { content: ""; position: absolute; inset: -9px -4px; }
+.bl-book .bl-bk-mate.is-on { color: #7a1018; background: linear-gradient(180deg, #fff3cc 0%, #ebc06a 42%, #b8862e 100%); }
+.bl-book .bl-bk-mate[disabled] { opacity: .55; }
+.bl-bk-matedots { display: inline-flex; gap: 3.5px; }
+.bl-bk-matedots i { display: block; width: 6.5px; height: 6.5px; border-radius: 50%; box-shadow: inset 0 0 0 1px #5b3d12; }
+.bl-bk-matedots i.is-on { background: #5b3d12; box-shadow: none; }
+.bl-bk-pt { position: absolute; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.bl-bk-pt .bl-bk-tochead { align-self: stretch; }
+.bl-bk-ptrow { display: flex; justify-content: center; gap: 22px; margin-top: 14px; }
+.bl-bk-ptone { display: flex; flex-direction: column; align-items: center; width: 104px; }
+.bl-bk-ptmed { position: relative; flex: none; display: block; width: 92px; height: 108px; padding: 0; border: 0; background: none; -webkit-tap-highlight-color: transparent; }
+.bl-bk-ptmed.is-big { width: 114px; height: 134px; }
+.bl-bk-ptmed .bl-bk-medal { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bl-bk-ptnm { margin: 7px 0 0; font-family: "Shippori Mincho B1", "Noto Serif TC", serif; font-weight: 700; font-size: 15px; line-height: 1.3; letter-spacing: .12em; padding-left: .12em; color: var(--bl-bk-ink-t); }
+.bl-bk-ptsk { margin: 2px 0 0; font-size: 12px; line-height: 1.4; letter-spacing: .2em; padding-left: .2em; color: var(--bl-bk-ink-b); opacity: .9; }
