@@ -137,6 +137,57 @@ console.log("3. 自己先打開那個時辰：下次登記就不列；舊釘子�
   }
 }
 
+console.log("5. 真的路徑：昨晚玩過、今天 07:30 只開報紙就登記（還沒開觀測鏡）；之後重算（過了那一格、預報改成整天下雨）釘子不動，到時辰最後幾分鐘才開也一樣");
+{
+  const WX0 = JSON.stringify(WX);
+  const rainAll = () => { WX.hourly.weather_code = WX.hourly.weather_code.map(() => 63); WX.hourly.precipitation = WX.hourly.precipitation.map(() => 3); };
+  const dropWx = () => { LS().removeItem(K.wx); G.reload(); };
+  let devs = 0, slotsN = 0, twoTicks = 0, pinMoved = 0, lost = 0, curSlot = 0;
+  for (let k = 0; k < N; k++) {
+    Object.assign(WX, JSON.parse(WX0));
+    const id = `push-real-${k}`;
+    await device(id);
+    at("2026-12-07", 1200); await G.look(); // 昨晚玩過
+    at(DATE, 450);
+    const p = await G.pushPlan(); // 今天 07:30：只開報紙
+    if (!p || !p.at.length) continue;
+    devs++;
+    const pins0 = JSON.stringify(raw().pins.slots);
+    if (p.at.some((a) => a.slot === "dawn")) curSlot++;
+    rainAll(); dropWx();
+    for (const a of p.at) {
+      slotsN++;
+      const t = toMin(a.m);
+      const ticks = new Set([a.m]);
+      at(DATE, t + 1); // 那一格剛過，看報紙又登記一次
+      const p2 = await G.pushPlan();
+      for (const x of p2.at) if (x.slot === a.slot) ticks.add(x.m);
+      at(DATE, t - 5); // 還沒到那一格又登記一次（離那一格 2 分鐘內就不再登記：接力可能已經在問了）
+      const p3 = await G.pushPlan();
+      for (const x of p3.at) if (x.slot === a.slot) ticks.add(x.m);
+      if (ticks.size !== 1 || p3.at.filter((x) => x.slot === a.slot).length !== 1) twoTicks++;
+      if (JSON.stringify(raw().pins.slots[a.slot]) !== JSON.stringify(JSON.parse(pins0)[a.slot])) pinMoved++;
+    }
+    // 每個推過的時辰：到那個時辰最後幾分鐘才開（天氣已經改成雨）
+    const ls = cloneLS();
+    for (const a of p.at) {
+      await device(id, copyLS(ls));
+      at(DATE, toMin(a.m));
+      const end = G.clock().until; // 這個時辰到幾點
+      at(DATE, Math.min(end - 3, 1439));
+      const sc = await G.look();
+      const want = JSON.parse(pins0)[a.slot].recs;
+      if (sc.slot === a.slot && !want.every((w) => sc.stirs.some((s) => s.id === w.id && s.key === w.key))) lost++;
+    }
+  }
+  Object.assign(WX, JSON.parse(WX0));
+  console.log(`   ${N} 支：${devs} 支 07:30 有登記、共 ${slotsN} 個時辰（其中 ${curSlot} 支連當下的晨也排了）`);
+  ok(devs > 0 && curSlot > 0, "這條路有跑到（含當下的時辰也排）");
+  ok(twoTicks === 0, `重算不換格、一個時辰只一則（${twoTicks} 次換了或多了）`);
+  ok(pinMoved === 0, `過了那一格、預報改了，釘子原樣（${pinMoved} 次動了）`);
+  ok(lost === 0, `到時辰最後幾分鐘、天氣已經變了才開，還是那一隻（${lost} 次不是）`);
+}
+
 console.log("4. 過了 23:30 沒有可推的格");
 {
   await device("push-dev-late");

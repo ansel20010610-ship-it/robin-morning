@@ -665,12 +665,12 @@ export async function look() {
     const key = `${o.slot}:legend:${id}`;
     if (!rec.stirs.some((x) => x.key === key)) rec.stirs.push(drawLegend(day, ctx, o.slot, id));
   }
-  if (pin) { // 推的時候有傳說現身：這一刻的天氣不合窗口也照樣在（openAt 沒抽到的補上，記成這一片已現身）
+  if (pin) { // 釘住的每一隻都在：預報改了、原本「天氣一變」那一處沒了，或傳說這一刻的天氣不合窗口，也照樣在（記成這一片已現身）
     for (const x of pin.recs) {
-      if (!x.legend || rec.stirs.some((y) => y.key === x.key)) continue;
+      if (rec.stirs.some((y) => y.key === x.key)) continue;
       rec.stirs.push(copy(x));
-      st.legend.hit[x.id] = true;
-      st.today.rolled[`${x.id}|${o.slot}`] = true;
+      if (x.kind === "weather") rec.wc++;
+      if (x.legend) { st.legend.hit[x.id] = true; st.today.rolled[`${x.id}|${o.slot}`] = true; }
     }
   }
   prune(day.date);
@@ -716,10 +716,17 @@ export async function pushPlan() {
   }
   const old = S.pins && S.pins.date === day.date ? S.pins.slots || {} : {};
   const slots = {}, at = [];
+  const soon = (t) => t > gc.t + 1; // 這一格的接力還沒跑過（過了的格不再登記）
   for (const sl of E.SLOTS) {
-    if (base.today.done[sl]) { if (old[sl]) slots[sl] = old[sl]; continue; }
-    const t = E.pushTick(W, day, dev, sl, gc.t + 2); // 至少晚兩分鐘：這一格的接力還沒跑過
-    if (t == null) continue;
+    // 已經釘過的時辰原樣留著（推的那一刻、那一隻都不重看）：預報改了、這一格過了也一樣，推了點開才一定是那一隻、一個時辰最多一則
+    if (old[sl]) {
+      slots[sl] = old[sl];
+      if (!base.today.done[sl] && soon(old[sl].t)) at.push({ m: pad(Math.floor(old[sl].t / 60)) + pad(old[sl].t % 60), slot: sl, legend: old[sl].recs.some((x) => x.legend) });
+      continue;
+    }
+    if (base.today.done[sl]) continue;
+    const t = E.pushTick(W, day, dev, sl); // 這一天這個時辰固定一格（不隨現在幾點換）；已經過了就不排
+    if (t == null || !soon(t)) continue;
     const st = E.cloneState(base);
     const ctx = ctxAt(day, t, mu.comp);
     const hold = mu.state === "wait" && !st.today.music;
