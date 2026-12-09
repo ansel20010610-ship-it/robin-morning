@@ -29,9 +29,9 @@
   "morning": "turn.garten.pool.50/morning.cfd00706.webp",
   "noon": "turn.garten.pool.50/noon.c7f60eed.webp",
   "afternoon": "turn.garten.pool.50/afternoon.57904a8e.webp",
-  "golden": "turn.garten.pool.50/golden.e8280c0c.webp",
-  "dusk": "turn.garten.pool.50/dusk.65b3560b.webp",
-  "night": "turn.garten.pool.50/night.314e3f1c.webp"
+  "golden": "turn.garten.pool.50/golden.e91503ed.webp",
+  "dusk": "turn.garten.pool.50/dusk.2539aa7a.webp",
+  "night": "turn.garten.pool.50/night.6ca8c09a.webp"
  },
  "bytes": {
   "sunrise": {
@@ -51,15 +51,15 @@
    "quality": 86
   },
   "golden": {
-   "bytes": 227086,
+   "bytes": 227974,
    "quality": 86
   },
   "dusk": {
-   "bytes": 136370,
+   "bytes": 153302,
    "quality": 86
   },
   "night": {
-   "bytes": 158492,
+   "bytes": 176464,
    "quality": 86
   }
  },
@@ -146,19 +146,19 @@
      189
     ],
     "golden": [
-     207,
+     208,
      179,
-     148
+     149
     ],
     "dusk": [
-     44,
-     35,
-     29
+     104,
+     66,
+     35
     ],
     "night": [
-     51,
-     38,
-     34
+     123,
+     84,
+     54
     ]
    }
   },
@@ -243,19 +243,19 @@
      147
     ],
     "golden": [
-     130,
-     121,
-     101
+     137,
+     125,
+     103
     ],
     "dusk": [
-     46,
-     34,
-     26
+     94,
+     66,
+     40
     ],
     "night": [
-     53,
-     38,
-     30
+     121,
+     85,
+     51
     ]
    }
   },
@@ -340,19 +340,19 @@
      161
     ],
     "golden": [
-     136,
-     132,
-     119
+     139,
+     135,
+     120
     ],
     "dusk": [
-     45,
-     34,
-     27
+     69,
+     51,
+     34
     ],
     "night": [
-     49,
-     37,
-     32
+     86,
+     63,
+     43
     ]
    }
   },
@@ -442,13 +442,13 @@
      66
     ],
     "dusk": [
-     44,
-     33,
+     46,
+     34,
      26
     ],
     "night": [
-     48,
-     35,
+     50,
+     36,
      27
     ]
    }
@@ -534,18 +534,18 @@
      162
     ],
     "golden": [
-     126,
+     127,
      109,
      85
     ],
     "dusk": [
-     47,
-     35,
+     49,
+     36,
      26
     ],
     "night": [
-     59,
-     39,
+     65,
+     40,
      27
     ]
    }

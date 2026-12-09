@@ -29,9 +29,9 @@
   "morning": "turn.garten.pool.17/morning.f5bce867.webp",
   "noon": "turn.garten.pool.17/noon.77b62a0d.webp",
   "afternoon": "turn.garten.pool.17/afternoon.c1f481d0.webp",
-  "golden": "turn.garten.pool.17/golden.6a802b09.webp",
-  "dusk": "turn.garten.pool.17/dusk.05880200.webp",
-  "night": "turn.garten.pool.17/night.f2f2c9a7.webp"
+  "golden": "turn.garten.pool.17/golden.90ad78e2.webp",
+  "dusk": "turn.garten.pool.17/dusk.dc3b53c0.webp",
+  "night": "turn.garten.pool.17/night.7da20846.webp"
  },
  "bytes": {
   "sunrise": {
@@ -51,15 +51,15 @@
    "quality": 86
   },
   "golden": {
-   "bytes": 175490,
+   "bytes": 176694,
    "quality": 86
   },
   "dusk": {
-   "bytes": 107694,
+   "bytes": 120740,
    "quality": 86
   },
   "night": {
-   "bytes": 124540,
+   "bytes": 140074,
    "quality": 86
   }
  },
@@ -151,14 +151,14 @@
      151
     ],
     "dusk": [
-     45,
-     35,
-     29
+     112,
+     70,
+     35
     ],
     "night": [
-     54,
-     40,
-     34
+     133,
+     91,
+     57
     ]
    }
   },
@@ -243,19 +243,19 @@
      146
     ],
     "golden": [
-     131,
-     120,
-     99
+     139,
+     125,
+     102
     ],
     "dusk": [
-     45,
-     34,
-     26
+     96,
+     68,
+     41
     ],
     "night": [
-     50,
-     37,
-     29
+     123,
+     88,
+     53
     ]
    }
   },
@@ -340,19 +340,19 @@
      156
     ],
     "golden": [
-     132,
-     127,
-     112
+     136,
+     129,
+     113
     ],
     "dusk": [
-     44,
-     34,
-     27
+     67,
+     50,
+     34
     ],
     "night": [
-     46,
-     36,
-     30
+     83,
+     61,
+     42
     ]
    }
   },
@@ -442,13 +442,13 @@
      79
     ],
     "dusk": [
-     53,
+     55,
      38,
      28
     ],
     "night": [
-     59,
-     42,
+     62,
+     43,
      30
     ]
    }
@@ -539,13 +539,13 @@
      87
     ],
     "dusk": [
-     44,
-     34,
+     46,
+     35,
      26
     ],
     "night": [
-     53,
-     37,
+     60,
+     38,
      27
     ]
    }
