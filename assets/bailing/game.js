@@ -1153,7 +1153,8 @@ export function legends() {
 //          shiny: 代表那一隻的異色|null, skill, skillZh, skillText（rules.skills）, out: 今天溜出去還沒帶回 }。照 species.json 的順序。
 //   sets＝[{ id, zh, have, total, done, lamp, medal }]（套組：溫室多亮一盞燈、門上多一枚銅章）；seals＝[{ family, zh, have, total, done, look, text }]（族印）。
 // 覆寫點（驗收台用，跟上面幾個一樣設了才有作用）：
-//   window.__blGrant = { ids: [...] }   下一次 house() 先把這幾種當作收到（照收到的路走：圖鑑多一隻、靈露、進化不自動）；同一個物件只用一次。
+//   window.__blGrant = { ids: [...], eggs: [經歷次數…] }   下一次 house() 先把這幾種當作收到（照收到的路走：圖鑑多一隻、靈露、進化不自動），
+//                                     eggs 有給就多放這幾顆蛋；同一個物件只用一次。
 //   window.__blStray = true             今天一定有一隻溜出去（還沒決定的話；已經決定「沒有」的也重抽一次）。
 export const PARTY_MAX = 3;
 function houseRec() {
@@ -1184,6 +1185,7 @@ function grantOnce() {
   const before = snap(), fx = [];
   for (const id of g.ids) { const o = W.byId[id]; if (!o) continue; fx.push({ t: "caught", id, tier: o.rarity }); E.obtain(W, S.state, o, "catch", ctx, rng, fx, n); }
   collect(before, fx, null, ctx, gc);
+  if (Array.isArray(g.eggs)) for (const e of g.eggs) if (Number.isInteger(e) && e >= 0) S.state.eggs.push(e);
   save();
   return true;
 }

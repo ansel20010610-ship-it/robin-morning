@@ -123,6 +123,7 @@ function overlays(id, d, mix) {
   });
   const R = ROOMS[S.room];
   if (R?.overlay) s += R.overlay(id, d, { mix, quadMatrix, bbox, lit, W, H, st: S });
+  s += ROOMS.ballsaal?.strayHtml?.(id, d, { mix, quadMatrix, bbox, lit, W, H, st: S }) || ""; // 百靈誌三、12：今天溜出溫室的那一隻（坐在牠那一間的門檻站）
   if (d.bird && S.bird) s += `<svg class="pl-robin" viewBox="6 16 54 38" style="left:${f(S.bird[0])}px;top:${f(S.bird[1])}px;width:${f(S.bird[2])}px" aria-hidden="true">${ROBIN_PATHS.replace(/class="e-robin"/g, 'fill="#c0562a"').replace(/class="e-(wing|legs)"/g, 'fill="none" stroke="#2a1a10"').replace(/class="e-[a-z]+"/g, 'fill="#2a1a10"')}</svg>`;
   return s;
 }
@@ -1118,6 +1119,7 @@ function settle() {
   live.unwire?.(); live.unwire = null;
   const R = ROOMS[P.ST[live.at]?.room];
   if (R?.wire) live.unwire = R.wire(live.root, live.at, live.data, { mix: live.mix || nowMix(), quadMatrix, bbox, lit, W, H, st: P.ST[live.at], walkAlong, alongReady, enterSub, pullBack }) || null; // 沿牆走（一、8）、推近進子畫面與拉回（二、1）交給房間（房間不 import 這個模組：版本化後會載成兩份）
+  { const sw = ROOMS.ballsaal?.strayWire?.(live.root, live.at, live.data, { mix: live.mix || nowMix(), quadMatrix, bbox, lit, W, H, st: P.ST[live.at] }); if (sw) { const u = live.unwire; live.unwire = () => { u?.(); sw(); }; } } // 百靈誌三、12：溜出溫室的那一隻，點牠帶回
   live.root.querySelector(".pl-hot").innerHTML = hotspots(live.at, live.data);
   nameAt(live.at);
   sideAt(live.at); // 門檻兩側的直排金字（一、8）：換成這一間的；看不看得到照 style.css .pl-side

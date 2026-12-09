@@ -3249,7 +3249,7 @@ async function drawRoute(h, art, my) {
   else if (h.startsWith("#/records")) viewRecords();
   else if (h.startsWith("#/medals")) viewMedals();
   else if (h.startsWith("#/games")) viewGames();
-  else if (h.startsWith("#/ballsaal")) { drawEnfilade(efStation(h) || "ballsaal.axis"); document.title = `棕櫚溫室｜${S.cfg.title}`; } // 宮殿穿堂 (三、6): the palm house, room 10 — no page of its own yet (百靈誌 moves in at 三、12)
+  else if (h.startsWith("#/ballsaal")) { drawEnfilade(efStation(h) || "ballsaal.axis"); document.title = `棕櫚溫室｜${S.cfg.title}`; } // 宮殿穿堂 (三、6): the palm house, room 10; 百靈誌 lives in it from 三、12 (rooms/ballsaal.js: the creatures on its perches, the companion card)
   else if (h.startsWith("#/wish")) { drawEnfilade(efStation(h) || "garten.axis"); document.title = `許願池｜${S.cfg.title}`; } // 宮殿穿堂 (三、17): the garden and its wishing pool, out past the palm house — coins and wishes come with the full version
   else if (h.startsWith("#/prints")) viewPrints();
   else if (h.startsWith("#/poems")) viewPoems();
