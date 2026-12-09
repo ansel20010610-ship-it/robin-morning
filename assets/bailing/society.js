@@ -947,7 +947,7 @@ async function sealPost(item) {
   await S.play(P.name, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 480, easing: "ease-out" });
   await S.wait(1600);
   const out = [{ opacity: 1 }, { opacity: 0 }];
-  await Promise.all([P.dim, P.x, P.pback, P.pfront, P.pflap, P.pwl, P.pwr, P.pfrom, P.name].map((el) => S.play(el, out, { duration: RM ? 1 : 320 })));
+  await Promise.all([P.dim, P.x, P.pback, P.pfront, P.pflap, P.pwl, P.pwr, P.name].map((el) => S.play(el, out, { duration: RM ? 1 : 320 }))); // pfrom 已經收掉了：再淡一次會從 1 閃回來
   S.end();
 }
 export function playSealPost(item) { return enqueue(() => sealPost(item)); }
@@ -1023,7 +1023,7 @@ async function openPost(L, crack) {
   S.unfast();
   await S.tap();
   const out = [{ opacity: 1 }, { opacity: 0 }];
-  await Promise.all(Object.values(P).filter(Boolean).map((el) => S.play(el, out, { duration: RM ? 1 : 320 })));
+  await Promise.all(Object.values(P).filter((el) => el && +getComputedStyle(el).opacity > 0.01).map((el) => S.play(el, [{ opacity: +getComputedStyle(el).opacity }, { opacity: 0 }], { duration: RM ? 1 : 320 }))); // 只收還看得到的（掉下去的火漆、寄件行再淡一次會從 1 閃回來）
   S.end();
   return result;
 }

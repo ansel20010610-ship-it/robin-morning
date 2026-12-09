@@ -1123,7 +1123,8 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
       const p = attach(cur);
       await capped(p.ready, 4500);
       if (dead) return;
-      p.el.scrollTop = 0; // 從正面（目錄從第一張）開始
+      const hs = startId === "nest" ? p.el.querySelector(".bl-bk-hsleaf") : null; // 三、13：#/bailing/book/nest＝收到火漆信的蛋，直接翻到溫室紙
+      p.el.scrollTop = hs ? hs.offsetTop : 0; // 從正面（目錄從第一張）開始
       around();
       tiltGrant().then(sense); // 已經允許過（這次開著的期間）或不用問的手機：馬上就有
     }

@@ -15,6 +15,8 @@ const SHINY_ZH = { moon: "月光白", gold: "金箔", blue: "青花" };
 const SWATCH = { moon: "#EEF0F4", gold: "#D9A93C", blue: "#2F5597" };
 const ERR = { name: "寫上你的名字，對方才知道是誰送的", gone: "這一顆／這一隻已經不在了", busy: "今天寄的信太多了，明天再寄", net: "連不上，等一下再試一次" };
 const twDay = (iso) => { const t = Date.parse(iso); if (!Number.isFinite(t)) return ""; const d = new Date(t + 8 * 3600e3); return `${d.getUTCMonth() + 1}／${d.getUTCDate()}`; }; // 台灣日期
+// 收到蛋：開圖鑑、翻到溫室紙（苔巢在那一張；book.js 認 nest）
+function toNest() { location.hash = "#/bailing/book/nest"; }
 const ls = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* 私密模式 */ } } };
 
 function css() {
@@ -130,11 +132,11 @@ export function mountLetter(id, main) {
     const L = await G.peekLetter(String(id || "").toUpperCase());
     if (dead) return;
     if (L.error) { say(L.error === "net" ? "連不上，等一下再點一次連結。" : "找不到這封信（可能已經過了一年）。"); return; }
-    if (L.opened) { if (L.got) { location.hash = L.k === "shiny" && L.it ? `#/bailing/book/${L.it.id}` : "#/bailing/book"; return; } say(`這封${L.from}寄的信已經被拆開收下了。`); return; }
+    if (L.opened) { if (L.got) { if (L.k === "shiny" && L.it) location.hash = `#/bailing/book/${L.it.id}`; else toNest(); return; } say(`這封${L.from}寄的信已經被拆開收下了。`); return; }
     const so = await society();
     const r = await so.playOpenPost(L, () => G.openLetter(String(id).toUpperCase()));
     if (dead) return;
-    if (r && !r.error) location.hash = r.k === "shiny" && r.indiv ? `#/bailing/book/${r.indiv.id}` : "#/bailing/book";
+    if (r && !r.error) { if (r.k === "shiny" && r.indiv) location.hash = `#/bailing/book/${r.indiv.id}`; else toNest(); }
     else if (r && r.error === "closed") location.hash = "#/bailing";
     else say(r && r.error === "opened" ? "這封信已經被拆開收下了。" : "拆不開，等一下再點一次連結。");
   })().catch(() => say("拆不開，等一下再點一次連結。"));
