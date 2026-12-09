@@ -1,0 +1,394 @@
+{
+  "column": "canon",
+  "date": "2026-12-10",
+  "title": "《波坦金戰艦》：一部電影改掉了一道石階的名字",
+  "dek": "片中最有名的那場屠殺，歷史上沒有照那樣發生過；可是後來一百年，導演和畫家都在抄它。一部 1925 年的宣傳默片，憑什麼？",
+  "brief": "《波坦金戰艦》是 1925 年的蘇聯默片，拍 1905 年一艘戰艦上的水兵叛變。它證明了不靠明星、不靠對白，光靠鏡頭怎麼接，就能讓觀眾害怕、憤怒。片中「奧德薩階梯」的屠殺被抄了一百年，最有名的是《鐵面無私》裡滾下樓梯的嬰兒車。",
+  "topic_key": "canon:battleship-potemkin",
+  "updated_at": "2026-12-10T02:54:00+08:00",
+  "form": "qa",
+  "voice": "critic",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "type": "figure",
+    "id": "hero",
+    "kind": "still",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Odessastepsbaby.jpg",
+    "width": 912,
+    "height": 720,
+    "alt": "黑白電影畫面：一輛藤編嬰兒車停在石階上，車裡的嬰兒裹著白毯，張嘴哭；車後的台階上躺著幾個不動的人，只看得到手臂和身體。",
+    "caption": "《波坦金戰艦》「奧德薩階梯」那一段：士兵沿著石階往下開槍，一輛嬰兒車滑下台階。這輛嬰兒車後來被很多電影搬去用，最有名的是 1987 年的《鐵面無私》。",
+    "credit": "謝爾蓋．艾森斯坦（Sergei Eisenstein）導演，《波坦金戰艦》（1925）片中畫面；經 Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Odessastepsbaby.jpg",
+    "made": "1925"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "烏克蘭的奧德薩港邊有一道 192 級的大石階，1955 年改名叫「波坦金階梯」。改名是因為一部電影在這裡拍了一場屠殺，而那場屠殺，歷史上並沒有照片中那樣發生過。"
+    },
+    {
+      "type": "p",
+      "text": "社長，這部電影就是 1925 年的《波坦金戰艦》。它是經典，原因有兩個。第一，它證明了電影不靠明星、不靠對白，光靠鏡頭怎麼一個接一個排，就能讓觀眾害怕、憤怒，這種接法叫**蒙太奇**。第二，片中「**奧德薩階梯**」那一段，後來的電影抄了一百年；你如果看過《鐵面無私》裡滾下車站樓梯的嬰兒車，就已經看過它的影子。"
+    },
+    {
+      "type": "p",
+      "text": "它是一部黑白默片，沒有同步錄音，人物講話靠字卡，全片約 72 到 74 分鐘。導演**謝爾蓋．艾森斯坦**拍它時才 27 歲，之前在劇場工作。蘇聯政府要紀念 1905 年革命二十週年，委託他拍。1925 年 12 月 21 日，它在莫斯科大劇院第一次放映，到 2025 年底正好滿一百年。"
+    },
+    {
+      "type": "facts",
+      "title": "作品資料",
+      "items": [
+        [
+          "片名",
+          "《波坦金戰艦》（俄文 Броненосец «Потёмкин»，英文 Battleship Potemkin）"
+        ],
+        [
+          "類型",
+          "蘇聯黑白默片，約 72–74 分鐘，分五段"
+        ],
+        [
+          "導演",
+          "謝爾蓋．艾森斯坦（Sergei Eisenstein，1898–1948），拍片時 27 歲"
+        ],
+        [
+          "劇本",
+          "艾森斯坦，根據 Nina Agadzhanova-Shutko 的構想"
+        ],
+        [
+          "攝影",
+          "Eduard Tisse"
+        ],
+        [
+          "題材",
+          "1905 年 6 月黑海艦隊「波坦金號」戰艦的水兵叛變"
+        ],
+        [
+          "拍攝地",
+          "奧德薩（今屬烏克蘭）"
+        ],
+        [
+          "首映",
+          "1925 年 12 月 21 日，莫斯科大劇院的 1905 年革命 20 週年紀念會；1926 年 1 月 18 日在莫斯科正式上映"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "它拍的事是真的嗎？"
+    },
+    {
+      "type": "p",
+      "text": "叛變是真的。1905 年 6 月 27 日，俄國黑海艦隊的戰艦波坦金號上，水兵拒吃一鍋羅宋湯，因為煮湯的肉爛了，還長了蛆。艦上 18 名軍官，水兵殺了 7 名，艦長也在裡面。他們掛上紅旗，當晚把船開到黑海邊的奧德薩。那一年俄國正在鬧革命，史稱 1905 年革命，比 1917 年推翻沙皇那一次早了 12 年。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "still",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/History_of_Battleship_Potemkin_by_mos.ru_04.jpg/1280px-History_of_Battleship_Potemkin_by_mos.ru_04.jpg",
+      "width": 1280,
+      "height": 921,
+      "alt": "黑白電影畫面：戰艦側舷，兩名戴白帽的水兵站在一門伸出船外的長砲管旁；上方一個穿深色上衣、白褲子的人頭下腳上，正從甲板邊緣跌向海面。",
+      "caption": "叛變那一段：一個人被從戰艦上拋進海裡。片中的叛變照真實事件的骨架拍——1905 年 6 月，水兵拒吃用長蛆的肉煮的湯，最後殺了艦上 18 名軍官中的 7 名。",
+      "credit": "《波坦金戰艦》（1925）片中畫面，艾森斯坦導演；莫斯科市總檔案館（Главархив Москвы）經 mos.ru 釋出，Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:History_of_Battleship_Potemkin_by_mos.ru_04.jpg",
+      "made": "1925",
+      "depicts": "1905 年"
+    },
+    {
+      "type": "p",
+      "text": "可是片中最有名的那一段是編的。英文維基百科寫，階梯上的屠殺不是在白天，也不是照片中那樣發生，是拿當時奧德薩其他地方的暴亂改編的。英國杜倫大學兩位學者講得更乾脆：那一段幾乎完全是虛構的。"
+    },
+    {
+      "type": "p",
+      "text": "好玩的是後來。那道石階本來只是港邊一道 142 公尺長的台階，1955 年為了紀念叛變五十週年，正式改名「波坦金階梯」。維基百科的石階條目開頭就寫：它是因為艾森斯坦的電影出名的。一場編出來的屠殺，讓一個真的地方改了名字，電影能做到這一步的，不多。"
+    },
+    {
+      "type": "h",
+      "text": "沒有明星也沒有對白，它靠什麼抓住人？"
+    },
+    {
+      "type": "p",
+      "text": "靠剪接。蒙太奇就是把一個個鏡頭排在一起，讓前後兩個畫面撞出單看一個畫面沒有的意思。英文維基百科乾脆把這部片叫做蘇聯蒙太奇理論的首要範例。拍片同一年的 8 月，艾森斯坦在《電影》雜誌上寫了一句很霸道的話："
+    },
+    {
+      "type": "quote",
+      "text": "拍任何電影都只有一種方法：吸引力的蒙太奇。",
+      "original": "There is only one method for making any film. A montage of attractions.",
+      "cite": "艾森斯坦〈拍工人電影的方法〉，刊於《電影》（Kino）1925 年 8 月 11 日，正是他拍《波坦金戰艦》那一年；據密西根州立大學「Seventeen Moments in Soviet History」網站所載英譯（William G. Rosenberg 編《Bolshevik Visions》），本文自英譯轉譯"
+    },
+    {
+      "type": "p",
+      "text": "同一篇文章裡，他說要靠「一串安排好的刺激」，在觀眾身上產生「有社會用處」的情緒。他要的很清楚：讓坐在椅子上的人氣起來。"
+    },
+    {
+      "type": "p",
+      "text": "最常被拿出來講的是三尊石獅子。他在克里米亞的沃龍佐夫宮拍了三尊石獅，三個鏡頭接在一起，銀幕上看起來就像一頭獅子站了起來。三個不會動的東西，接起來卻動了。演員也大多不是明星，很多是照外型挑來的普通人；沒有大明星可認，觀眾記住的就只剩畫面。"
+    },
+    {
+      "type": "h",
+      "text": "奧德薩階梯那一段，到底有什麼好抄的？"
+    },
+    {
+      "type": "p",
+      "text": "士兵朝一大群平民開槍，受害的人裡有一個戴夾鼻眼鏡的老婦人，還有一輛嬰兒車滑下台階。當年這是真的嚇到人：英國 1926 年送審就判「不予分級」，等於禁演，到 1954 年才放行；德國審查員一開始也整部禁映，美國和法國都禁過。"
+    },
+    {
+      "type": "p",
+      "text": "後來的導演就是被這一段抓住的。最明顯的是 1987 年布萊恩．狄帕瑪的**《鐵面無私》**：芝加哥聯合車站一場槍戰，主角一不小心，讓嬰兒車連車帶孩子沿著樓梯往下滾。杜倫那兩位學者說，這是向奧德薩階梯致敬最露骨的一次。"
+    },
+    {
+      "type": "p",
+      "text": "這場戲本來不在劇本裡，原本要在火車車廂裡打。派拉蒙的高層嫌搭一列 1930 年代的火車太貴，狄帕瑪才改到車站。影評網站 Den of Geek 的萊恩．蘭比寫這段幕後時，還補了一句："
+    },
+    {
+      "type": "quote",
+      "text": "和艾森斯坦那一場比起來，《鐵面無私》的致敬算是很節制了。",
+      "original": "Compared to Eisenstein's scene, The Untouchables' homage is positively restrained.",
+      "cite": "Ryan Lambie，Den of Geek，2011 年 11 月 16 日；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "抄它的不只這一部。泰瑞．吉連 1985 年的《巴西》拿這一段開玩笑。杜倫那兩位作者還說，希區考克 1960 年《驚魂記》的浴室戲，用的就是艾森斯坦那種又快又亂的剪法；這是他們的看法，不是希區考克自己講的。"
+    },
+    {
+      "type": "h",
+      "text": "怎麼連畫家也被它影響？"
+    },
+    {
+      "type": "figure",
+      "id": "f2",
+      "kind": "still",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Eisenstein_Potemkin_2.jpg",
+      "width": 345,
+      "height": 450,
+      "alt": "黑白電影特寫：一個頭髮散亂的中年女人張大嘴尖叫，右眼一片血肉模糊，血沿著臉頰流下，鼻樑上的夾鼻眼鏡碎了一邊。",
+      "caption": "階梯上那個戴夾鼻眼鏡、眼睛中彈的女人。英國畫家法蘭西斯．培根從 1949 年起一再畫這張張大的嘴，1957 年還畫了一幅《電影〈波坦金戰艦〉護士習作》。",
+      "credit": "《波坦金戰艦》（1925）片中畫面裁切，艾森斯坦導演；經 Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Eisenstein_Potemkin_2.jpg",
+      "made": "1925"
+    },
+    {
+      "type": "p",
+      "text": "英國畫家**法蘭西斯．培根**可能早在 1929 年就看過這部片。階梯上那個女人張大嘴尖叫的樣子，讓他印象很深。從 1949 年起，他一再把這張嘴畫進畫裡：培根遺產基金會說，1949 年的《頭像六》、1951 年的《教宗三》、1952 年的《尖叫教宗頭像習作》都看得到她。到了 1957 年，他乾脆把片名寫進畫名：《電影〈波坦金戰艦〉護士習作》。培根自己講過：「當然，在默片時代，影像有巨大的力量。」"
+    },
+    {
+      "type": "h",
+      "text": "它不就是一部宣傳片？評價不是一直往下掉嗎？"
+    },
+    {
+      "type": "p",
+      "text": "這兩個質疑都有道理，我先把它們講到最強。它確實是政府委託的片子，英國電影協會叫它「鼓動劇」。排名也真的在掉：英國電影雜誌《視與聽》的影評人票選，1952 年它排第 4，1972 年爬到第 3，2012 年掉到第 11，2022 年只剩並列第 54。協會的評論者 Kevin B. Lee 說，1972 年能排那麼高，可能是因為當時左派和前衛電影正強。杜倫那兩位學者講得更重：片子歌頌的理想後來被背叛了，它也就失去很多吸引力。"
+    },
+    {
+      "type": "timeline",
+      "title": "從一場叛變到一百年的票選",
+      "items": [
+        {
+          "when": "1905.6.27",
+          "label": "波坦金號水兵叛變",
+          "note": "起因是長蛆的肉；當晚掛紅旗開到奧德薩，7 月在羅馬尼亞康斯坦察交船"
+        },
+        {
+          "when": "1925.3",
+          "label": "艾森斯坦受託拍片",
+          "note": "紀念 1905 年革命 20 週年；原本是多段式的系列，到了奧德薩才把叛變這段拍成整部長片"
+        },
+        {
+          "when": "1925.12.21",
+          "label": "莫斯科大劇院首映",
+          "note": "1926 年 1 月 18 日在莫斯科正式上映"
+        },
+        {
+          "when": "1926.4",
+          "label": "柏林首映，轟動",
+          "note": "德國審查員先整部禁映，後來要求刪剪；Edmund Meisel 只用十二天寫配樂"
+        },
+        {
+          "when": "1926.9.30",
+          "label": "英國不予分級",
+          "note": "英國電影分級委員會判定「不適合分級」，等於禁映"
+        },
+        {
+          "when": "1952 年",
+          "label": "《視與聽》影評人票選第 4",
+          "note": "英國電影雜誌的第一屆「史上最佳電影」票選，63 位影評人回覆"
+        },
+        {
+          "when": "1954.1.11",
+          "label": "英國終於通過分級",
+          "note": "距第一次送審二十七年多"
+        },
+        {
+          "when": "1955 年",
+          "label": "奧德薩石階改名「波坦金階梯」",
+          "note": "紀念叛變 50 週年"
+        },
+        {
+          "when": "1958 年",
+          "label": "布魯塞爾世博：「有史以來最偉大的電影」",
+          "note": "BFI 的說法"
+        },
+        {
+          "when": "1972 年",
+          "label": "《視與聽》票選第 3",
+          "note": "歷屆最高名次，排在《大國民》《遊戲規則》之後"
+        },
+        {
+          "when": "1987 年",
+          "label": "《鐵面無私》的嬰兒車",
+          "note": "布萊恩．狄帕瑪在芝加哥聯合車站重演滾下階梯的嬰兒車"
+        },
+        {
+          "when": "2022 年",
+          "label": "《視與聽》票選並列第 54",
+          "note": "影評人票選；導演票選並列第 93"
+        }
+      ],
+      "caption": "依英文維基百科、TCM、BBFC 分級紀錄、BFI 歷屆票選頁、Den of Geek 整理。"
+    },
+    {
+      "type": "p",
+      "text": "這些我都認，可是我還是站在它這一邊。排名量的是一個年代的口味，經典要看後來的人有沒有跟著它做，而這方面它的證據一直都在：石階改了名，狄帕瑪重拍了嬰兒車，培根畫了好幾年那張嘴。英國電影協會一面記下它名次滑落，一面還是說，被引用、被惡搞了無數次，奧德薩階梯那場屠殺打在人身上，還是像一把大槌。"
+    },
+    {
+      "type": "p",
+      "text": "至於宣傳片這件事，我倒覺得它是答案的一部分。艾森斯坦本來就要用剪接逼觀眾生氣，他把這套方法做得太好，好到片子要宣傳的理想褪了色，方法還留著，誰都能拿去用：狄帕瑪拿它拍車站槍戰，培根拿它畫尖叫的教宗。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Battleship Potemkin",
+      "publisher": "維基百科（英文版）",
+      "date": "2026-12-10（讀取日）",
+      "url": "https://en.wikipedia.org/wiki/Battleship_Potemkin",
+      "note": "首映日期與地點、片長、五段標題、劇情（帆布、石獅、夾鼻眼鏡老婦人）、攝影 Tisse、在奧德薩拍、手繪紅旗 108 格、Meisel 十二天寫配樂、英美法禁映、2012 年第 11 名、致敬片單（《巴西》《鐵面無私》）；階梯屠殺「did not take place in daylight or as portrayed」，條目轉引 Bascomb《Red Mutiny》與 Fabe《Closely Watched Films》"
+    },
+    {
+      "title": "Battleship Potemkin (1925)",
+      "publisher": "BFI（英國電影協會）",
+      "date": "",
+      "url": "https://www.bfi.org.uk/film/9c02c20b-1487-52c8-bbfc-0849e204fe59/battleship-potemkin",
+      "note": "作品頁：72 分鐘；1958 年布魯塞爾世博「greatest film of all time」；2022 年影評人並列第 54、導演並列第 93；Ian Aitken、Eithne O'Neill 評語；「still packs a sledgehammer punch」"
+    },
+    {
+      "title": "The Greatest Films of All Time… in 1952",
+      "publisher": "BFI（Sight and Sound）",
+      "date": "2021-05-26",
+      "url": "https://www.bfi.org.uk/sight-and-sound/polls/greatest-films-all-time/1952",
+      "note": "85 位影評人受邀、63 位回覆；《波坦金戰艦》16 票第 4；「revolutionary in both form and content」；接在布魯塞爾公投之後"
+    },
+    {
+      "title": "The Greatest Films of All Time… in 1972",
+      "publisher": "BFI（Sight and Sound）",
+      "date": "2021-06-17",
+      "url": "https://www.bfi.org.uk/sight-and-sound/polls/greatest-films-all-time/1972",
+      "note": "第 3 名；「A fixture in the critical canon almost since its premiere」"
+    },
+    {
+      "title": "Poll position: past masters",
+      "publisher": "BFI（Sight and Sound，Kevin B. Lee 撰）",
+      "date": "2023-11-30",
+      "url": "https://bfi.org.uk/sight-and-sound/poll-position-past-masters",
+      "note": "1972 年最佳名次的可能原因、被《持攝影機的人》取代為蘇聯代表、2022 年「lost their footing」"
+    },
+    {
+      "title": "Battleship Potemkin（分級紀錄）",
+      "publisher": "BBFC（英國電影分級委員會）",
+      "date": "",
+      "url": "https://www.bbfc.co.uk/release/battleship-potemkin-q29sbgvjdglvbjpwwc0yndy0mdy",
+      "note": "1926-09-30「Unsuitable for classification」；1954-01-11 通過；2025 年分級說明"
+    },
+    {
+      "title": "Battleship Potemkin (1925)",
+      "publisher": "TCM（James Steffen 撰）",
+      "date": "2007-08-17",
+      "url": "https://www.tcm.com/articles/silent/180855/battleship-potemkin-1925",
+      "note": "多段式系列的委託、移到奧德薩、Agadzhanova-Shutko 的構想、專業與非專業演員、大劇院首映、1926 年 4 月柏林首映與德國審查、Meisel 配樂、影響 Fritz Lang 與 Brecht"
+    },
+    {
+      "title": "The Battleship Potemkin at 100",
+      "publisher": "Durham University（Dušan Radunović、Daniel O'Brien 撰，轉載自 The Conversation）",
+      "date": "2026-01-09",
+      "url": "https://dur.ac.uk/research/current/thought-leadership/2026/01/the-battleship-potemkin-at-100/",
+      "note": "1925 年 3 月受託、階梯段落幾乎是虛構、《鐵面無私》「the most explicit homage」、作者認為《驚魂記》浴室戲採用艾森斯坦的剪法、《巴西》的惡搞、吸引力衰退的看法；首映日寫「may have first been shown … December 24 1925」，與他處不同"
+    },
+    {
+      "title": "Iconic movie scene: The Untouchables' Union Station shoot-out",
+      "publisher": "Den of Geek（Ryan Lambie 撰）",
+      "date": "2011-11-16",
+      "url": "https://www.denofgeek.com/us/movies/18343/iconic-movie-scene-the-untouchables%E2%80%99-union-station-shoot-out",
+      "note": "嬰兒車受奧德薩階梯啟發、原劇本在火車上打、預算考量、芝加哥聯合車站實景"
+    },
+    {
+      "title": "Sergei Eisenstein（Influence）",
+      "publisher": "The Estate of Francis Bacon",
+      "date": "",
+      "url": "https://www.francis-bacon.com/art/influence-inspiration/influence/sergei-eisenstein",
+      "note": "培根可能 1929 年就看過；尖叫的嘴與《頭像六》（1949）、《教宗三》（1951）、《尖叫教宗頭像習作》（1952）、《護士習作》（1957）；培根語「during the silent era, the image had tremendous force」"
+    },
+    {
+      "title": "Eisenstein on Workers' Films（The Method of Making Workers Films，Kino，1925-08-11）",
+      "publisher": "Seventeen Moments in Soviet History（密西根州立大學）",
+      "date": "1925-08-11",
+      "url": "https://soviethistory.msu.edu/1924/socialist-cinema/socialist-cinema-texts/eisenstein-on-workers-films/",
+      "note": "英譯據 William G. Rosenberg 編《Bolshevik Visions》（Ardis，1984），頁 375–77，網頁未署譯者"
+    },
+    {
+      "title": "Russian battleship Potemkin",
+      "publisher": "維基百科（英文版）",
+      "date": "2026-12-10（讀取日）",
+      "url": "https://en.wikipedia.org/wiki/Russian_battleship_Potemkin",
+      "note": "1905-06-27（新曆）叛變、長蛆的肉煮的羅宋湯、Vakulinchuk 與 Giliarovsky、殺 18 名軍官中的 7 名、22:00 抵奧德薩、康斯坦察交船、列寧「dress rehearsal」、1905 年法國片"
+    },
+    {
+      "title": "Potemkin Stairs",
+      "publisher": "維基百科（英文版）",
+      "date": "2026-12-10（讀取日）",
+      "url": "https://en.wikipedia.org/wiki/Potemkin_Stairs",
+      "note": "1837–1841 年建、Boffo 設計、192 級 10 個平台、142 公尺、1955 年改名"
+    },
+    {
+      "title": "Sergei Eisenstein",
+      "publisher": "維基百科（英文版）",
+      "date": "2026-12-10（讀取日）",
+      "url": "https://en.wikipedia.org/wiki/Sergei_Eisenstein",
+      "note": "1898-01-22 生於里加、讀土木工程與建築、1918 年加入紅軍、Proletkult 劇場、1948-02-11 逝世"
+    },
+    {
+      "title": "Battleship Potemkin (film)",
+      "publisher": "EBSCO Research Starters（Rebecca Kraft Rector 撰）",
+      "date": "2019",
+      "url": "https://ebsco.com/research-starters/film/battleship-potemkin-film",
+      "note": "蒙太奇「set contrasting images against each other for maximum emotional effect」、多數演員是依外表挑的普通人；本文不採它「一週拍完」的說法"
+    },
+    {
+      "title": "File:Odessastepsbaby.jpg",
+      "publisher": "Wikimedia Commons",
+      "date": "1925",
+      "url": "https://commons.wikimedia.org/wiki/File:Odessastepsbaby.jpg",
+      "note": "頭圖：片中奧德薩階梯的嬰兒車畫面，公版"
+    },
+    {
+      "title": "File:History of Battleship Potemkin by mos.ru 04.jpg",
+      "publisher": "Wikimedia Commons（莫斯科市總檔案館經 mos.ru）",
+      "date": "1925",
+      "url": "https://commons.wikimedia.org/wiki/File:History_of_Battleship_Potemkin_by_mos.ru_04.jpg",
+      "note": "f1：片中畫面，CC BY 4.0"
+    },
+    {
+      "title": "File:Eisenstein Potemkin 2.jpg",
+      "publisher": "Wikimedia Commons",
+      "date": "1925",
+      "url": "https://commons.wikimedia.org/wiki/File:Eisenstein_Potemkin_2.jpg",
+      "note": "f2：片中畫面裁切，公版"
+    }
+  ]
+}

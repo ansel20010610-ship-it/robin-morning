@@ -5,7 +5,7 @@
   "dek": "巴薩歐冠聯賽階段 6 場拿 15 分、排第 1，但過去兩季的第 8 名都要 16 分。皇馬和 Como 今天凌晨也上場，榜首會再動。",
   "brief": "巴薩歐冠打了 6 場，5 勝 1 敗拿 15 分，ESPN 榜單排第 1，還剩 2 場。過去兩季第 8 名都是 16 分，15 分還不保險。皇馬今天凌晨 4 點作客 Arsenal，寫稿時還沒開踢；巴薩下一場是 12 月 13 日凌晨 1 點 30 分客場 Málaga。",
   "topic_key": "football:2026-12-10",
-  "updated_at": "2026-12-10T02:49:06+08:00",
+  "updated_at": "2026-12-10T02:54:42+08:00",
   "form": "number",
   "voice": "fan",
   "spoiler": null,
@@ -42,7 +42,7 @@
     },
     {
       "type": "p",
-      "text": "為什麼今天要講這個數字：昨天凌晨巴薩 2 比 1 贏曼城，拿到第 15 分；而今天凌晨，皇馬、Como 這些緊貼在後面的球隊也要上場，榜首的位子還會動。15 分夠不夠，我們一項一項看。"
+      "text": "為什麼今天要講這個數字：12 月 9 日凌晨巴薩 2 比 1 贏曼城，拿到第 15 分；12 月 10 日今天凌晨，皇馬、Como 這些緊貼在後面的球隊也要上場，榜首的位子還會動。更要緊的是，過去兩季的第 8 名都是 16 分，15 分夠不夠，我們一項一項看。"
     },
     {
       "type": "h",
@@ -167,7 +167,7 @@
     },
     {
       "type": "p",
-      "text": "巴薩剩的兩場：1 月 20 日客場 Sporting Lisbon，在里斯本的 José Alvalade 球場（西班牙時間晚上 9 點，台灣 1 月 21 日凌晨 4 點）；1 月 27 日主場 Como，在 Spotify Camp Nou（台灣 1 月 28 日凌晨 4 點）。Sporting 現在排第 8，6 場 11 分；Como 排第 4，5 場 12 分，進失球差 +14，這個差距比巴薩的 +12 還大。兩場全贏，最多是 21 分。"
+      "text": "巴薩剩的兩場：1 月 20 日客場 Sporting Lisbon，在里斯本的 José Alvalade 球場（西班牙時間晚上 9 點，台灣 1 月 21 日凌晨 4 點）；1 月 27 日主場 Como，在 Spotify Camp Nou（台灣 1 月 28 日凌晨 4 點）。Sporting 現在排第 8，6 場 11 分；Como 排第 4，5 場 12 分，進失球差賽前是 +14，今天凌晨作客 Betis，打完還會變。兩場全贏，最多是 21 分。"
     },
     {
       "type": "h",
@@ -179,7 +179,7 @@
     },
     {
       "type": "p",
-      "text": "再加上 Como。這支球隊從義大利乙級升上來，這是第一次打歐冠，今天凌晨 1 點 45 分開球，作客打 Betis。Como 贏就是 15 分。Goal 賽前的算法是，Como 贏、皇馬又輸的話，Como 的進失球差 +14，比巴薩的 +12 好，會暫居第 1。這些都是賽前的算式，兩場的比分出來，全部要重算。我寫稿的時候，Betis 對 Como 還在踢，半場 0 比 0；皇馬對 Arsenal 還沒開球。"
+      "text": "再加上 Como。這支球隊第一次打歐冠，今天凌晨 1 點 45 分開球，作客打 Betis。Como 現在 12 分，贏球就變 15 分。Goal 賽前說，Como 贏、皇馬又輸的話，Como、皇馬、巴薩三隊都是 15 分，Como 會暫居第 1。原因是同分先比進失球差：Como 賽前是 +14，贏球之後至少 +15，比巴薩的 +12 好。這些都是賽前的算式，兩場的比分出來，全部要重算。我寫稿的時候，Betis 對 Como 還在踢，半場 0 比 0；皇馬對 Arsenal 還沒開球。"
     },
     {
       "type": "table",
@@ -310,19 +310,15 @@
     },
     {
       "type": "p",
-      "text": "曼城教練 Maresca 那邊，ESPN 記了他賽後的說法：下半場一開始 4 分鐘就把 Elliot Anderson 換下來，是怕他吃紅牌，「他已經一張黃牌，這種比賽很多戰術犯規，很危險」。他又說，「以他們付出的努力來說，這個結果太重了」，並提到曼城各賽事 11 場只贏 2 場。"
+      "text": "曼城教練 Maresca 那邊，ESPN 記了他賽後的說法：下半場一開始 4 分鐘就把 Elliot Anderson 換下來，是怕他吃紅牌，「他已經一張黃牌，這種比賽很多戰術犯規，很危險」。他又說，「以球隊付出的努力來說，這個結果太重了」，並提到曼城各賽事 11 場只贏 2 場。"
     },
     {
       "type": "p",
-      "text": "場邊有一個小爭議。前巴薩球員 Gerard López 在西班牙 COPE 電台說，球員席後面坐的多是帶相機的外國人，「主看台的外國人比巴薩會員多」。巴薩回應：每場約有 4 萬名會員到場。Goal 補了幾個數字：會員數 2026 年 6 月 30 日是 151,787 人，2024 年 6 月是 133,164 人；2024–25 賽季在 Montjuïc 的平均入場是 45,962 人，其中會員和季票 56%，觀光客 27%。"
+      "text": "傷兵沒有新消息。巴薩官網 12 月 9 日的恢復訓練稿，出賽時間多的球員進健身房，其他人在場上練，另外有四位 B 隊球員（Campos、Jesse Bisiwu、Orian Goren、Guillem Víctor）一起練。週四休息，週五回來練，準備週六客場 Málaga；稿子沒提傷兵。照舊：Yamal 大腿後側肌肉傷，ESPN 12 月 3 日寫缺席到 1 月，Málaga、Real Sociedad 和國王盃都不會出現在名單上；Pedri 腹股溝輕傷，12 月 19 日（台灣 20 日凌晨）對 Real Sociedad 那場還沒排除。"
     },
     {
       "type": "p",
-      "text": "傷兵沒有新消息。巴薩官網 12 月 9 日的恢復訓練稿，出賽時間多的球員進健身房，其他人在場上練，另外有四位 B 隊球員（Campos、Jesse Bisiwu、Orian Goren、Guillem Víctor）一起練。週四休息，週五回來練，準備週六客場 Málaga；稿子沒提傷兵。照舊：Yamal 大腿後側肌肉傷，Goal 12 月 9 日引述寫到 2027 年，ESPN 12 月 3 日寫到 1 月；Pedri 腹股溝輕傷，12 月 19 日（台灣 20 日凌晨）對 Real Sociedad 那場還沒排除。"
-    },
-    {
-      "type": "p",
-      "text": "Balde（23 歲）的事是傳聞。義大利媒體 Tuttosport 報導，巴薩把他提供給 Juventus，Juventus 想要半年租借；Roma 也被報導有興趣，兩邊俱樂部都沒有官方說法。這是 Goal 轉述的，不是定案。",
+      "text": "Balde（23 歲）的事是傳聞。義大利媒體 Tuttosport 報導，巴薩把他提供給 Juventus，Juventus 想要半年租借；Roma 也被報導有興趣，Goal 的報導沒有引任何一方俱樂部的說法。這是 Goal 轉述的，不是定案。",
       "tag": "傳聞"
     },
     {
@@ -356,7 +352,7 @@
         },
         {
           "headline": "皇馬 4 點作客 Arsenal，寫稿時還沒開踢",
-          "summary": "比賽台灣時間凌晨 4 點開踢，這篇寫的時候沒有結果。Goal 賽前寫，Arsenal 星期天在 Tottenham 1 比 1，已經是所有賽事連 5 場和局；皇馬歐冠 5 戰全勝，15 分，Arsenal 11 分排第 7。結果請看這篇後面的更新。",
+          "summary": "比賽台灣時間凌晨 4 點開踢，這篇寫的時候沒有結果。Goal 賽前寫，Arsenal 星期天在 Tottenham 1 比 1，已經是所有賽事連 5 場和局；皇馬歐冠 5 戰全勝，15 分，Arsenal 11 分排第 7。結果請看 ESPN 這篇直播頁。",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/story/_/id/50715787/champions-league-live-updates-arsenal-real-madrid",
           "when": "12 月 10 日 04:00 開球，寫稿時尚未開踢",
@@ -407,11 +403,11 @@
     },
     {
       "type": "p",
-      "text": "巴薩下一場是 **12 月 13 日（週日）凌晨 1 點 30 分**（西班牙週六晚上 6 點半），西甲第 16 輪，客場 Málaga，在 La Rosaleda。巴薩官網賽程頁和 LaLiga 官網的時間一致。Málaga 墊底，15 場 0 勝 5 和 10 敗，5 分，排第 20；12 月 7 日被 Sevilla 灌了 6 比 1。巴薩在西甲領先 8 分。"
+      "text": "巴薩下一場是 **12 月 13 日（週日）凌晨 1 點 30 分**（西班牙週六晚上 6 點半），西甲第 16 輪，客場 Málaga，在 La Rosaleda。巴薩官網賽程頁標的是西班牙時間 18:30，換成台灣時間就是這個鐘點。Málaga 墊底，15 場 0 勝 5 和 10 敗，5 分，排第 20；12 月 7 日被 Sevilla 灌了 6 比 1。巴薩在西甲領先 8 分。"
     },
     {
       "type": "p",
-      "text": "再往後：12 月 16 日（三）凌晨 4 點，國王盃第 32 強客場 Zaragoza；12 月 20 日（日）凌晨 4 點，西甲主場對 Real Sociedad；2027 年 1 月 3 日凌晨 4 點，客場 Espanyol。官網另外提到，西班牙 1 月 2 日這場德比被列為「高風險」比賽，國家反暴力委員會常設委員會週三宣布，兩隊球迷全程分隔。"
+      "text": "再往後：12 月 16 日（三）凌晨 4 點，國王盃第 32 強客場 Zaragoza；12 月 20 日（日）凌晨 4 點，西甲主場對 Real Sociedad；2027 年 1 月 3 日凌晨 4 點，客場 Espanyol。Goal 報導，客場 Espanyol 的加泰隆尼亞德比（西班牙時間 1 月 2 日）被列為「高風險」比賽，國家反暴力委員會常設委員會週三宣布，兩隊球迷全程分隔。"
     }
   ],
   "sources": [
@@ -542,17 +538,11 @@
       "note": "Fermín 的手勢與否認"
     },
     {
-      "title": "'A worrying impression': Man City match opens a sensitive issue at Barcelona",
-      "publisher": "Goal",
-      "date": "2026-12-09",
-      "url": "https://www.goal.com/en/news/a-worrying-impression-man-city-match-opens-a-sensitive-issue-at-barcelona/blt1ada89d82eb8f78b",
-      "note": "Gerard López 的說法與巴薩回應；頁面標 12-09 06:53 更新，時區不明"
-    },
-    {
       "title": "Yamal (hamstring) out for LaLiga leaders Barcelona until January",
       "publisher": "ESPN",
       "date": "2026-12-03",
-      "url": "https://www.espn.com/soccer/story/_/id/50674952/yamal-hamstring-out-barcelona-until-january"
+      "url": "https://www.espn.com/soccer/story/_/id/50674952/yamal-hamstring-out-barcelona-until-january",
+      "note": "12-03：缺席到 1 月，不會出現在 Málaga、Real Sociedad、國王盃名單"
     },
     {
       "title": "LaLiga EA SPORTS 第 16 輪賽果頁",
@@ -572,7 +562,7 @@
       "publisher": "Goal",
       "date": "2026-12-09",
       "url": "https://www.goal.com/en/news/high-risk-exceptional-measures-put-in-place-ahead-of-the-catalan-derby/blt756ab0f94bd588c8",
-      "note": "Espanyol–Barça 2027-01-02 列高風險比賽"
+      "note": "Espanyol–Barça 2027-01-02（第 18 輪）列高風險；常設委員會週三宣布，兩隊球迷看台完全分隔"
     },
     {
       "title": "Arsenal vs Real Madrid: Where to Watch, TV Channel and Kick-Off Time",
