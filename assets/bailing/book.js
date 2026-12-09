@@ -14,6 +14,9 @@
 // 三、11（學會員）：目錄之後兩頁——「傳說」（#/bailing/book/legends：一隻傳說一張紙，金框橢圓裡是牠（沒遇過＝空框、名字？？？），
 //   底下一句出現的時候，再底下牠留下的蹤跡一根一根擺著，不寫數字）與「古生靈」（#/bailing/book/amber：學會寄回來復原的那幾種，
 //   一個玻璃面的標本木盒，一種一格；沒復原的格子空著、標籤空白）。遇過的傳說、復原過的古生靈點了翻到牠那一頁。資料照 G.legends()／G.amber()／G.dex()。
+// 三、12（社長 12-09 23:2x「搬進圖鑑」：本來在棕櫚溫室的蛋、燈、銅章、族印）：目錄「隨行」紙後面一張「溫室」紙——上面一道穹頂肋拱垂著八盞燈
+//   （一套一盞，收齊才亮；燈的樣子照 species.json sets[].lamp），中間苔巢裡的蛋（快孵的殼上一道裂），下面兩排八格銅章（收齊才有，照 sets[].medal）；
+//   族印蓋在那一族目錄紙抬頭的右端（一族收齊才蓋，照 families[].seal.look）。資料照 G.house()。都不能點、不寫數字。
 // 不放計數、百分比、提示小字（v0 第 12 節）。只有這個檔、book.css 屬於這頁；class 前綴 bl-bk-。動畫只動 transform 與 opacity；
 // prefers-reduced-motion 時直接切換、不閃。離開這頁（app.js 的 cleanup）時拆掉所有監聽、計時器、動畫與 blob 網址。
 import { defsSvg, sealSvg, laurelSvg, postmarkSvg, closeSvg, plaqueSvg, WOOD, VIEWS, UNDER } from "./try.js";
@@ -221,12 +224,141 @@ function individuals(d) {
   return out;
 }
 
+// ══════════ 三、12：溫室紙（燈、蛋、銅章）與族印的圖。全是向量、不用濾鏡（WebKit DPR 3 會糊）；漸層在 mountBook 的 defs（bl-bk-*） ══════════
+const BR = 'fill="url(#bl-brassV)" stroke="#5b3d10" stroke-width=".45"'; // 黃銅零件
+// 八盞燈：24×46 的小框，(12,0) 是掛鉤；樣子照 species.json sets[].lamp。lit＝那一套收齊
+const LAMP = {
+  pastorale: (lit) => `<path d="M9.5 3.5h5l1 4h-7z" ${BR}/><path d="M4.6 19C4.6 11.4 19.4 11.4 19.4 19L21.4 26.4H2.6Z" fill="${lit ? "#9ad48c" : "#3d5a45"}" fill-opacity="${lit ? 1 : 0.78}" stroke="#23361f" stroke-width=".5"/>`
+    + `<path d="M6.4 22.2q2.8-2 5.6 0t5.6 0" fill="none" stroke="${lit ? "#3f7a3a" : "#1f3324"}" stroke-width=".6"/><path d="M9 15.6l1.2 3M12 14.8v3.2M15 15.6l-1.2 3" stroke="${lit ? "#3f7a3a" : "#1f3324"}" stroke-width=".5"/>`
+    + `<path d="M7.6 8h8.8l1.4 3.4C17 12.6 7 12.6 6.2 11.4Z" ${BR}/><path d="M8.4 26.4h7.2l-1 4.6h-5.2z" ${BR}/><ellipse cx="12" cy="35" rx="6.4" ry="4.2" ${BR}/>`
+    + (lit ? `<path d="M12 21.6c1.6 1.8 1.6 3.6 0 4.6c-1.6-1-1.6-2.8 0-4.6z" fill="#fff3c0"/>` : ""),
+  zauberfloete: (lit) => `<path d="M4.6 20C4.6 9.4 19.4 9.4 19.4 20" fill="${lit ? "#ffe6a6" : "#6b5a3c"}" fill-opacity="${lit ? 0.55 : 0.25}" stroke="#7a5418" stroke-width="1.1"/>`
+    + `<rect x="4.6" y="20" width="14.8" height="15" fill="${lit ? "#ffe2a0" : "#5a4a30"}" fill-opacity="${lit ? 0.5 : 0.18}"/>`
+    + `<path d="M4.6 20v15M8.3 14v21M12 11.8v23.2M15.7 14v21M19.4 20v15" stroke="#7a5418" stroke-width=".7"/><path d="M4 20h16M4 27.6h16" stroke="#7a5418" stroke-width=".55"/>`
+    + `<path d="M19.4 27.6l3.6-2.2v8.6l-3.6 1" fill="none" stroke="#7a5418" stroke-width=".7"/>`
+    + (lit ? `<path d="M12 25c2 2.4 2 4.8 0 6.2c-2-1.4-2-3.8 0-6.2z" fill="#fff6c8"/>` : "")
+    + `<rect x="3.6" y="35" width="16.8" height="3.4" rx=".8" ${BR}/><circle cx="12" cy="7.4" r="2.4" ${BR}/>`,
+  jahreszeiten: (lit) => {
+    const pane = ["#a6d48a", "#f0a07a", "#e8c066", "#bcd8ee"], dim = ["#4a5c42", "#5c4438", "#5c5034", "#46525c"];
+    let s = `<path d="M5.4 10.6L12 4.6l6.6 6Z" ${BR}/>`;
+    for (let k = 0; k < 2; k++) s += `<rect x="${6 + k * 6.2}" y="11.6" width="5.8" height="19" fill="${lit ? pane[k + 1] : dim[k + 1]}" fill-opacity="${lit ? 0.9 : 0.75}"/>`
+      + `<circle cx="${8.9 + k * 6.2}" cy="${16 + k * 5}" r="1.3" fill="${lit ? "#fff7e0" : "#2a2418"}" fill-opacity=".8"/>`;
+    return s + `<rect x="5.2" y="11" width="13.6" height="20.2" fill="none" stroke="#6f4a12" stroke-width="1"/><path d="M12 11v20.2" stroke="#6f4a12" stroke-width=".9"/><path d="M5.2 31.2h13.6l-2 4H7.2z" ${BR}/>`;
+  },
+  kaffeehaus: (lit) => `<path d="M12 1v10" stroke="#6f4a12" stroke-width=".9"/><path d="M7.6 11h8.8l-1.2 3.4H8.8z" ${BR}/>`
+    + `<circle cx="12" cy="26" r="11" fill="url(#bl-bk-${lit ? "milk" : "milkd"})" stroke="${lit ? "#b9a57c" : "#5b5444"}" stroke-width=".5"/>`
+    + `<path d="M5.4 21.6c1.6-3.6 4.4-5.4 7.8-5.6" fill="none" stroke="#fff" stroke-opacity="${lit ? 0.9 : 0.35}" stroke-width="1.1" stroke-linecap="round"/><circle cx="12" cy="38.4" r="1.6" ${BR}/>`,
+  orion: (lit) => {
+    const P = [[9, 19], [11.6, 17.4], [13.6, 19.6], [15.6, 18], [11, 22.4], [14.4, 23.4], [12.4, 26]];
+    return `<path d="M9 3.4h6l.8 3.8H8.2z" ${BR}/><path d="M7.4 7.2Q12 4.4 16.6 7.2L21.2 30Q12 34.6 2.8 30Z" fill="${lit ? "#2d4f9c" : "#1b2547"}" stroke="#0d1430" stroke-width=".5"/>`
+      + `<path d="M8.6 9.6Q7 18 5.6 28.4" fill="none" stroke="#8fb0ee" stroke-opacity="${lit ? 0.6 : 0.25}" stroke-width=".8"/>`
+      + P.map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".95" fill="${lit ? "#fff3c4" : "#0b1026"}"/>`).join("");
+  },
+  wetter: (lit) => `<path d="M10 2.6h4l.6 3.6h-5.2z" ${BR}/><path d="M12 6.2C12 6.2 3.6 18.6 3.6 25.8a8.4 8.4 0 0 0 16.8 0C20.4 18.6 12 6.2 12 6.2Z" fill="${lit ? "#d8eef2" : "#40565a"}" fill-opacity="${lit ? 0.85 : 0.6}" stroke="#2e4448" stroke-width=".55"/>`
+    + `<path d="M7.6 16.4c-1.2 2.4-1.8 5-1.6 7" fill="none" stroke="#fff" stroke-opacity="${lit ? 0.9 : 0.3}" stroke-width=".9" stroke-linecap="round"/>`
+    + (lit ? `<ellipse cx="12" cy="24" rx="3.4" ry="4.4" fill="#ffe9a6" fill-opacity=".7"/>` : "")
+    + `<ellipse cx="13.6" cy="29.2" rx="2" ry="2.8" fill="#7a5226" stroke="#3e2810" stroke-width=".4"/><path d="M11.8 28.2h3.6M11.8 30.2h3.6M13.6 26.6v5.2" stroke="#3e2810" stroke-width=".35"/>`
+    + `<path d="M8.4 34.2h7.2l-.8 2.8H9.2z" ${BR}/>`,
+  stunde: (lit) => {
+    let t = ""; for (let h = 0; h < 12; h++) { const a = (h / 12) * Math.PI * 2; t += `M${f1(12 + 8.2 * Math.sin(a))} ${f1(24 - 8.2 * Math.cos(a))}L${f1(12 + 9.4 * Math.sin(a))} ${f1(24 - 9.4 * Math.cos(a))}`; }
+    return `<path d="M12 1v11" stroke="#6f4a12" stroke-width=".9"/><circle cx="12" cy="24" r="11.2" ${BR}/><circle cx="12" cy="24" r="9.8" fill="${lit ? "#fff1c6" : "#6e6655"}" fill-opacity="${lit ? 1 : 0.7}"/>`
+      + `<path d="${t}" stroke="#3e2810" stroke-width=".5"/><path d="M12 24V16.6M12 24v-5" stroke="#2a1a06" stroke-width=".9" stroke-linecap="round"/>`
+      + `<path d="M12 13.2l.7 1.5 1.6.1-1.2 1 .4 1.6-1.5-.9-1.5.9.4-1.6-1.2-1 1.6-.1z" fill="${lit ? "#e8a72a" : "#a88648"}" stroke="#5b3d10" stroke-width=".25"/><circle cx="12" cy="24" r=".9" fill="#2a1a06"/>`;
+  },
+  nachtgarten: (lit) => {
+    const fill = lit ? "#fffaf0" : "#a9a494", ed = lit ? "#c9bfa4" : "#5e594c";
+    let s = `<path d="M12 1v11" stroke="#4e6a3a" stroke-width=".9"/><path d="M12 9c-3 0-4.4 2-4.6 3.4M12 9c3 0 4.4 2 4.6 3.4" fill="none" stroke="#4e6a3a" stroke-width=".7"/>`;
+    for (const r of [-38, 38, -16, 16]) s += `<path d="M12 13C16.4 18 16.6 28 12 34C7.4 28 7.6 18 12 13Z" transform="rotate(${r} 12 13)" fill="${fill}" stroke="${ed}" stroke-width=".45"/>`;
+    s += `<path d="M12 13C15 18 15.2 27 12 32.4C8.8 27 9 18 12 13Z" fill="${fill}" stroke="${ed}" stroke-width=".45"/>`;
+    return s + (lit ? `<path d="M10.6 31.6l.6 3.2M12 32.2v3.4M13.4 31.6l-.6 3.2" stroke="#e8b84a" stroke-width=".5"/>` : "");
+  },
+};
+// 燈列：一道穹頂肋拱（二次曲線，x 與 t 成正比）垂下八根鏈子，燈底齊在同一高
+function lampsSvg(sets) {
+  const n = sets.length, step = n > 1 ? 210 / (n - 1) : 0;
+  const ay = (x) => { const t = (x - 2) / 236; return 30 - 80 * t * (1 - t); };
+  let glow = "", body = "";
+  sets.forEach((x, i) => {
+    const cx = n > 1 ? 15 + step * i : 120, y0 = ay(cx), lit = !!x.done, draw = LAMP[x.id] || LAMP.kaffeehaus;
+    if (lit) glow += `<circle cx="${f1(cx)}" cy="66" r="19" fill="url(#bl-bk-lglow)"/>`;
+    body += `<path d="M${f1(cx)} ${f1(y0 + 1)}V42" stroke="#6f4a12" stroke-width=".6" stroke-dasharray="1.6 .9"/><g transform="translate(${f1(cx - 12)} 42)">${draw(lit)}</g>`;
+  });
+  return `<svg class="bl-bk-hssvg" viewBox="0 0 240 92" aria-hidden="true"><path d="M2 30Q120 -10 238 30" fill="none" stroke="url(#bl-giltLine)" stroke-width="2.6"/>`
+    + `<path d="M2 35Q120 -5 238 35" fill="none" stroke="#6f420c" stroke-width=".6" opacity=".7"/><circle cx="3" cy="31.4" r="3" fill="url(#bl-giltA)"/><circle cx="237" cy="31.4" r="3" fill="url(#bl-giltA)"/>`
+    + `<path d="M116 9.6L120 2l4 7.6z" fill="url(#bl-giltA)" stroke="#6f420c" stroke-width=".4"/>${glow}${body}</svg>`;
+}
+// 苔巢與蛋（最多畫三顆；蛋七天一顆、五次遭遇就孵，平常不會超過兩顆）。快孵＝再一次遭遇就孵，殼上一道裂
+function nestSvg(eggs) {
+  const shown = eggs.slice(0, 3), xs = [[80], [67, 93], [55, 80, 105]][shown.length - 1] || [];
+  let twigs = "";
+  for (let i = 0; i < 26; i++) { const a = (i / 26) * Math.PI * 2, x = 80 + 58 * Math.cos(a), y = 44 + 12 * Math.sin(a); twigs += `M${f1(x - 9 * Math.sin(a))} ${f1(y + 2 * Math.cos(a))}Q${f1(x)} ${f1(y - 3)} ${f1(x + 9 * Math.sin(a))} ${f1(y - 2 * Math.cos(a))}`; }
+  const egg = (x, e) => {
+    const crack = e.n >= e.need - 1;
+    return `<g transform="translate(${x - 11} 14)"><path d="M11 1C5.4 1 2 10.4 2 16.6C2 22.4 6 26 11 26S20 22.4 20 16.6C20 10.4 16.6 1 11 1Z" fill="url(#bl-bk-egg)" stroke="#5b4527" stroke-width=".7"/>`
+      + `<g fill="#7a5a33" opacity=".7"><circle cx="7.6" cy="9.4" r=".8"/><circle cx="13" cy="7" r=".6"/><circle cx="14.6" cy="13.6" r=".9"/><circle cx="6.6" cy="16.4" r=".7"/><circle cx="11.4" cy="20" r=".8"/><circle cx="16.4" cy="19" r=".55"/></g>`
+      + `<path d="M7 6.4C8 4.6 9.4 3.6 10.6 3.4" fill="none" stroke="#fffaf0" stroke-width=".9" stroke-linecap="round" opacity=".85"/>`
+      + (crack ? `<path d="M3.4 13.4l3 1.6 2.2-2 2.4 2.6 2.6-2.2 2.2 2 2.6-1.4" fill="none" stroke="#3e2a12" stroke-width=".7" stroke-linejoin="round"/>` : "") + `</g>`;
+  };
+  return `<svg class="bl-bk-hssvg" viewBox="0 0 160 62" aria-hidden="true"><ellipse cx="80" cy="47" rx="64" ry="14" fill="url(#bl-bk-moss)"/>`
+    + `<ellipse cx="80" cy="41.6" rx="46" ry="7.4" fill="#2c3418" opacity=".55"/><path d="${twigs}" fill="none" stroke="#6b4a22" stroke-width=".8" stroke-linecap="round" opacity=".8"/>`
+    + shown.map((e, i) => egg(xs[i], e)).join("")
+    + `<path d="M24 46Q80 62 136 46" fill="none" stroke="#7d5a2a" stroke-width="1.1" stroke-linecap="round"/><path d="M30 49Q80 63 130 49" fill="none" stroke="#4e6b2c" stroke-width="2.2" stroke-linecap="round" opacity=".75"/></svg>`;
+}
+// 銅章（48×48，章面刻的照 sets[].medal）
+const INK = 'fill="none" stroke="#4a2e0a" stroke-width=".95" stroke-linecap="round" stroke-linejoin="round"';
+const bird = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#4a2e0a"><ellipse cx="0" cy="0" rx="3" ry="1.9"/><circle cx="2.6" cy="-1.8" r="1.2"/><path d="M-2.6-.4l-2.4 1.6" stroke="#4a2e0a" stroke-width=".8"/><path d="M0 1.8v2.2" stroke="#4a2e0a" stroke-width=".5"/></g>`;
+const MEDAL = {
+  pastorale: () => `<path d="M10 30q3.5-2.6 7 0t7 0 7 0 7 0M12 34.4q3-2.2 6 0t6 0 6 0 6 0" ${INK}/>${bird(16, 23)}${bird(24.4, 20.6, 0.85)}${bird(32.4, 23.4, 1.05)}`,
+  zauberfloete: () => [24, 27, 30, 33, 36].map((b, k) => `<rect x="${13.4 + k * 4.4}" y="13" width="3.2" height="${b - 13}" rx="1.4" ${INK}/>`).join("") + `<path d="M12.4 18.4h23" ${INK}/>`,
+  jahreszeiten: () => `<path d="M24 9.6v28.8M9.6 24h28.8" ${INK} stroke-width=".7"/><path d="M12.4 19q2.6-3 5.2 0 2.6-3 5.2 0" ${INK}/><path d="M31.6 12.4l-3 5.4h4.2l-3 5.2" ${INK}/>`
+    + `<g fill="#4a2e0a">${[[15, 28], [18.4, 28], [16.7, 31], [20, 31], [13.4, 31], [15.2, 34], [18.6, 34], [16.9, 37]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.3"/>`).join("")}</g><path d="M28 31.6l8-4.4M28.4 35.4l8.4-4.6M31 29.4l1.4 2.6 1.6-.8" ${INK}/>`,
+  kaffeehaus: () => `<ellipse cx="24" cy="31" rx="14" ry="4.4" ${INK}/><path d="M12.6 19h8.6v5.4a4.3 4.3 0 0 1-8.6 0zM21.2 20.4c2.6 0 2.6 3.4 0 3.4" ${INK}/><path d="M14 16.4c.6-1.2-.6-1.8 0-3M17.4 16.4c.6-1.2-.6-1.8 0-3" ${INK} stroke-width=".6"/>`
+    + `<path d="M25.6 15.6h5.4l-.6 12.4h-4.2z" ${INK}/><rect x="32.6" y="23.4" width="4.2" height="4.2" ${INK}/>`,
+  orion: () => {
+    const star = (x, y, r) => `<path d="M${x} ${y - r}L${x + r * 0.28} ${y - r * 0.28}L${x + r} ${y}L${x + r * 0.28} ${y + r * 0.28}L${x} ${y + r}L${x - r * 0.28} ${y + r * 0.28}L${x - r} ${y}L${x - r * 0.28} ${y - r * 0.28}Z" fill="#4a2e0a"/>`;
+    return star(15.6, 32, 3) + star(21, 28, 3) + star(26.4, 24, 3) + [[31, 13.4], [33.6, 12], [35.4, 14.6], [32.4, 16.2], [34.8, 17.6], [36.8, 12.4], [30.4, 18.6]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".95" fill="#4a2e0a"/>`).join("");
+  },
+  wetter: () => `<path d="M18 11.4h12M19 11.4v3.2C15.4 16 14.6 18.4 14.6 21.6v13.2a3 3 0 0 0 3 3h12.8a3 3 0 0 0 3-3V21.6c0-3.2-.8-5.6-4.4-7V11.4" ${INK}/>`
+    + `<path d="M20.6 18.6v17.6M27.4 18.6v17.6M20.6 22.6h6.8M20.6 26.8h6.8M20.6 31h6.8" ${INK} stroke-width=".75"/><ellipse cx="24" cy="34.6" rx="2.8" ry="1.7" fill="#4a2e0a"/><circle cx="22.8" cy="33.2" r=".7" fill="#4a2e0a"/><circle cx="25.2" cy="33.2" r=".7" fill="#4a2e0a"/>`,
+  stunde: () => {
+    let t = ""; for (let h = 0; h < 12; h++) { const a = (h / 12) * Math.PI * 2; t += `M${f1(24 + 9.2 * Math.sin(a))} ${f1(26 - 9.2 * Math.cos(a))}L${f1(24 + 10.8 * Math.sin(a))} ${f1(26 - 10.8 * Math.cos(a))}`; }
+    return `<circle cx="24" cy="26" r="12" ${INK}/><path d="${t}" ${INK} stroke-width=".6"/><path d="M24 26v-9.4M24 26v-6.4" ${INK} stroke-width="1.4"/><path d="M20.6 12.6q3.4-3.4 6.8 0" ${INK}/><circle cx="24" cy="26" r="1.1" fill="#4a2e0a"/>`;
+  },
+  nachtgarten: () => {
+    let s = ""; for (let k = 0; k < 7; k++) s += `<path d="M21 28C23.4 24 24 19 21 14.4C18 19 18.6 24 21 28Z" transform="rotate(${k * 51.4} 21 28)" ${INK} stroke-width=".7"/>`;
+    return s + `<circle cx="21" cy="28" r="2" fill="#4a2e0a"/><path d="M33 15.6l-4.6-3 1 4.4zM33 15.6l4.4-3.4-.6 4.6z" ${INK} stroke-width=".7"/><path d="M33 15.6l-4.4 6.8" ${INK} stroke-width=".5" stroke-dasharray="1 1"/>`;
+  },
+};
+function medalSvgOf(x) {
+  if (!x.done) return `<svg class="bl-bk-hsmed" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20.4" fill="rgba(120,86,40,.06)" stroke="rgba(122,82,30,.38)" stroke-width=".7"/><circle cx="24" cy="24" r="17.6" fill="none" stroke="rgba(122,82,30,.2)" stroke-width=".5"/></svg>`;
+  let beads = ""; for (let i = 0; i < 36; i++) { const a = (i / 36) * Math.PI * 2; beads += `<circle cx="${f1(24 + 19.6 * Math.cos(a))}" cy="${f1(24 + 19.6 * Math.sin(a))}" r=".5"/>`; }
+  return `<svg class="bl-bk-hsmed" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24.6" cy="25" r="22" fill="#2a1805" opacity=".28"/><circle cx="24" cy="24" r="22" fill="url(#bl-bk-medalg)" stroke="#5b3d10" stroke-width=".6"/>`
+    + `<g fill="#6f4a12">${beads}</g><circle cx="24" cy="24" r="18" fill="none" stroke="url(#bl-giltLine)" stroke-width=".8"/>${(MEDAL[x.id] || (() => ""))()}`
+    + `<path d="M9.6 15.4A16 16 0 0 1 21 7.4" fill="none" stroke="#fff6dc" stroke-width=".9" stroke-linecap="round" opacity=".6"/></svg>`;
+}
+// 族印（48×48，形狀與印面照 families[].seal.look）
+const SEAL = {
+  avis: { shape: `<circle cx="24" cy="24" r="21"/>`, face: `<path d="M11 18.6h26M11 21.6h26M11 24.6h26M11 27.6h26M11 30.6h26" ${INK} stroke-width=".55"/><path d="M14.4 35.6C20 28 27.6 18.4 35.6 12.4C35 19.6 29 27 19.6 31.4Z" fill="#c99a4e" stroke="#4a2e0a" stroke-width=".8"/><path d="M14.4 35.6L33.4 14.4" ${INK} stroke-width=".7"/>` },
+  lumina: { shape: `<ellipse cx="24" cy="24" rx="22" ry="17"/>`, face: `<path d="M24 16.6v14.8" ${INK} stroke-width="1.6"/><path d="M23 19.4C17 12.6 9.6 14 10.4 20.6C11 25.6 17.6 26 23 23.6ZM25 19.4C31 12.6 38.4 14 37.6 20.6C37 25.6 30.4 26 25 23.6ZM23 24.6C18.6 25.6 15.2 29.4 17.6 32C19.6 33.8 22.6 30.4 23 27ZM25 24.6C29.4 25.6 32.8 29.4 30.4 32C28.4 33.8 25.4 30.4 25 27Z" ${INK} stroke-width=".8"/><circle cx="16.2" cy="20" r="2.4" ${INK}/><circle cx="31.8" cy="20" r="2.4" ${INK}/><circle cx="16.2" cy="20" r=".8" fill="#4a2e0a"/><circle cx="31.8" cy="20" r=".8" fill="#4a2e0a"/>` },
+  pluvia: { shape: `<path d="M24 2.4C24 2.4 6.4 21.4 6.4 30.4a17.6 17.6 0 0 0 35.2 0C41.6 21.4 24 2.4 24 2.4Z"/>`, face: `<path d="M18.4 26.4c3-3.4 9-3 10.6 1.4c1.6 4.6-2.4 8.4-6.6 7.4c-3.4-.8-4-4.6-1.4-6.2c2-1.2 4 .2 3.6 1.8" ${INK} stroke-width="1.4"/><ellipse cx="17" cy="24.2" rx="2.4" ry="1.7" transform="rotate(-38 17 24.2)" fill="#4a2e0a"/><path d="M20.6 30.4l-2.2 1.6M28.6 28.6l2.2.8M26 34.6l.8 2.2" ${INK} stroke-width=".8"/>` },
+  flora: { shape: `<rect x="3.6" y="3.6" width="40.8" height="40.8" rx="3.6"/>`, face: `<path d="M24 36.4V21.4" ${INK} stroke-width="1.4"/><path d="M24 21.4C20.4 18 15.6 18.4 13.4 21.6M24 21.4C27.6 18 32.4 18.4 34.6 21.6M24 21.4C21.6 16.6 18 14.6 14.4 15M24 21.4C26.4 16.6 30 14.6 33.6 15M24 21.4C24 17 25 14 26.6 12.4" ${INK}/><path d="M18 36.4h12" ${INK}/>`
+    + [[8.6, 8.6, 45], [39.4, 8.6, 135], [39.4, 39.4, 225], [8.6, 39.4, 315]].map(([x, y, r]) => `<path d="M0 0q4 1.4 7 0M2.2 .4l.8-1.8M4.4 .6l.8-1.8M2.2 .4l.4 1.8M4.4 .6l.4 1.8" transform="translate(${x} ${y}) rotate(${r})" ${INK} stroke-width=".7"/>`).join("") },
+  astra: { shape: `<path d="M15.2 2.8h17.6l12.4 12.4v17.6L32.8 45.2H15.2L2.8 32.8V15.2Z"/>`, face: `<path d="M30.6 10.6A14 14 0 1 0 34.4 33.4A11.4 11.4 0 1 1 30.6 10.6Z" ${INK} stroke-width="1"/><path d="M19.6 31.4c-.4-3.2 1-5.4 3.2-6l-.4-3 1.8 2 1.8-2-.4 3c2.2.6 3.6 2.8 3.2 6Z" fill="#4a2e0a"/><path d="M28.4 31.2c2.4 0 3.4-1.6 2.6-3.2" ${INK}/>` },
+  aula: { shape: `<path d="M6 5.6h36v15.6C42 33 33.6 40.6 24 44C14.4 40.6 6 33 6 21.2Z"/>`, face: `<path d="M15 33L32 13.4" ${INK} stroke-width="1.3"/><circle cx="33.6" cy="11.6" r="3" ${INK}/><path d="M17.6 30l-2.4-2.4M19.6 27.6l-1.8-1.8" ${INK}/><path d="M33 33.4L18.6 16.8M18.6 16.8l-3.4-3.8M18.6 16.8l3.8-3.4M15.2 13l1.6-1.4M22.4 13.4l-1.4-1.6M33 33.4l1.6 1.8" ${INK} stroke-width="1.1"/>` },
+};
+function sealSvgOf(fam) {
+  const s = SEAL[fam]; if (!s) return "";
+  const sh = (attrs) => s.shape.replace(/^<(\w+) /, `<$1 ${attrs} `);
+  return `<svg viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(.8 1)" opacity=".3">${sh('fill="#2a1805"')}</g>${sh('fill="url(#bl-bk-medalg)" stroke="#5b3d10" stroke-width=".7"')}`
+    + `<g transform="translate(24 24) scale(.86) translate(-24 -24)">${sh('fill="none" stroke="url(#bl-giltLine)" stroke-width=".9"')}</g>${s.face}</svg>`;
+}
+
 export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（三、12 池邊點池水）時，關閉回那一站
   const root = document.createElement("section");
   root.className = "bl-book";
   root.setAttribute("aria-label", "百靈誌圖鑑");
   root.style.opacity = "0";
-  root.innerHTML = `${defsSvg()}<svg class="bl-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="bl-bk-night" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#2c4478"/><stop offset=".5" stop-color="#18284e"/><stop offset="1" stop-color="#0c1430"/></linearGradient><radialGradient id="bl-bk-parch" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#fbf3df"/><stop offset=".7" stop-color="#efe0bd"/><stop offset="1" stop-color="#dcc595"/></radialGradient><linearGradient id="bl-bk-dew" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#e4f0fb"/><stop offset=".45" stop-color="#8fb3d8"/><stop offset="1" stop-color="#3f6894"/></linearGradient></defs></svg>
+  root.innerHTML = `${defsSvg()}<svg class="bl-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="bl-bk-night" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#2c4478"/><stop offset=".5" stop-color="#18284e"/><stop offset="1" stop-color="#0c1430"/></linearGradient><radialGradient id="bl-bk-parch" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#fbf3df"/><stop offset=".7" stop-color="#efe0bd"/><stop offset="1" stop-color="#dcc595"/></radialGradient><linearGradient id="bl-bk-dew" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#e4f0fb"/><stop offset=".45" stop-color="#8fb3d8"/><stop offset="1" stop-color="#3f6894"/></linearGradient><radialGradient id="bl-bk-medalg" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#f6dc9e"/><stop offset=".38" stop-color="#cf9f52"/><stop offset=".78" stop-color="#8d6526"/><stop offset="1" stop-color="#553a12"/></radialGradient><radialGradient id="bl-bk-lglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset=".5" stop-color="#ffc260" stop-opacity=".28"/><stop offset="1" stop-color="#ffb050" stop-opacity="0"/></radialGradient><radialGradient id="bl-bk-milk" cx=".4" cy=".36" r=".7"><stop offset="0" stop-color="#fffdf4"/><stop offset=".6" stop-color="#fbeccb"/><stop offset="1" stop-color="#e2c896"/></radialGradient><radialGradient id="bl-bk-milkd" cx=".4" cy=".36" r=".7"><stop offset="0" stop-color="#bfb8a8"/><stop offset=".7" stop-color="#8d8676"/><stop offset="1" stop-color="#6a6456"/></radialGradient><radialGradient id="bl-bk-egg" cx=".38" cy=".3" r=".78"><stop offset="0" stop-color="#fbf4e2"/><stop offset=".6" stop-color="#e7d6b2"/><stop offset="1" stop-color="#b59a6c"/></radialGradient><radialGradient id="bl-bk-moss" cx=".5" cy=".4" r=".55"><stop offset="0" stop-color="#5a6a36"/><stop offset=".7" stop-color="#3e4c26"/><stop offset="1" stop-color="#3e4c26" stop-opacity="0"/></radialGradient></defs></svg>
 <div class="bl-bk-desk" style="background-image:url('${WOOD}')"></div><div class="bl-bk-lamp"></div>
 <div class="bl-bk-view"><div class="bl-bk-track"></div></div>
 <button type="button" class="bl-bk-arrow bl-bk-prev" aria-label="上一頁">${arrowSvg(-1)}</button>
@@ -260,6 +392,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
 
   // ——— 資料 ———
   let D = null, SPD = {}, PM = {}, DX = {}; // 種類表、id → 那一筆、page manifest、id → G.dex(id)
+  let HS = { eggs: [], sets: [], seals: [] }; // 三、12：G.house() 的蛋、套組、族印
   const papers = { front: "", plain: "", noOval: "" };
   let slots = []; // 第 0 頁目錄，之後一種一頁（species.json 的順序）
   const idxOf = (id) => slots.findIndex((s) => s.id === id);
@@ -381,7 +514,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     const b = bodyBox();
     return Object.keys(D.families || {}).map((f, j) => {
       const fam = D.families[f], ids = D.species.filter((s) => s.family === f).map((s) => s.id);
-      return leaf(j + 1, "plain", `<div class="bl-bk-toc" style="${box(b)}"><div class="bl-bk-tochead"><h3>${esc(fam.zh)}</h3><p>${esc(fam.de)}</p></div><div class="bl-bk-grid">${ids.map(cellHtml).join("")}</div></div>`, " bl-bk-tocleaf");
+      return leaf(j + 1, "plain", `<div class="bl-bk-toc" style="${box(b)}"><div class="bl-bk-tochead"><h3>${esc(fam.zh)}</h3><p>${esc(fam.de)}</p>${famSealHtml(f)}</div><div class="bl-bk-grid">${ids.map(cellHtml).join("")}</div></div>`, " bl-bk-tocleaf");
     }).join("");
   }
 
@@ -419,6 +552,33 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     };
     return leaf(0, "plain", `<div class="bl-bk-pt" style="${box(b)}"><div class="bl-bk-tochead"><h3>隨行</h3><p>Begleiter</p></div>`
       + `<div class="bl-bk-ptrow">${one(pt[0], true)}</div><div class="bl-bk-ptrow">${one(pt[1])}${one(pt[2])}</div></div>`, " bl-bk-ptleaf");
+  }
+  // 三、12 溫室紙（社長 12-09 23:2x 蛋、燈、銅章、族印「搬進圖鑑」）：穹頂下八盞燈、苔巢裡的蛋、兩排銅章；都不能點、不寫數字
+  function hothouseHtml() {
+    const b = bodyBox(), sets = HS.sets || [];
+    const meds = sets.map((x) => `<div class="bl-bk-hsone${x.done ? " is-done" : ""}"${x.done ? ` role="img" aria-label="${esc(x.zh)}銅章"` : ' aria-hidden="true"'}>${medalSvgOf(x)}<span class="bl-bk-hsmn">${x.done ? cellName(x.zh) : ""}</span></div>`).join("");
+    const lit = sets.filter((x) => x.done).map((x) => x.zh);
+    return leaf(1, "plain", `<div class="bl-bk-hs" style="${box(b)}"><div class="bl-bk-tochead"><h3>溫室</h3><p>Palmenhaus</p></div>`
+      + `<div class="bl-bk-hslamps"${lit.length ? ` role="img" aria-label="${esc(lit.join("、"))}的燈亮著"` : ""}>${lampsSvg(sets)}</div>`
+      + `<div class="bl-bk-hsnest">${nestSvg(HS.eggs || [])}</div><div class="bl-bk-hsmeds">${meds}</div></div>`, " bl-bk-hsleaf");
+  }
+  // 族印：一族收齊，那一族的目錄紙抬頭右端蓋一枚
+  function famSealHtml(f) {
+    const x = (HS.seals || []).find((z) => z.family === f);
+    return x && x.done ? `<div class="bl-bk-fseal" role="img" aria-label="${esc(x.zh)}">${sealSvgOf(f)}</div>` : "";
+  }
+  // 圖鑑裡長按進化可能當場收齊一套或一族：溫室紙與族印跟著換（比照 updateParty）
+  function updateHothouse() {
+    try { HS = G.house(); } catch { return; }
+    const p0 = built.get(0); if (!p0) return;
+    const lf = p0.el.querySelector(".bl-bk-hsleaf");
+    if (lf) { const t = document.createElement("div"); t.innerHTML = hothouseHtml(); lf.replaceWith(t.firstElementChild); }
+    const fams = Object.keys(D.families || {});
+    p0.el.querySelectorAll(".bl-bk-tocleaf").forEach((tl, j) => {
+      const hd = tl.querySelector(".bl-bk-tochead"); if (!hd) return;
+      hd.querySelector(".bl-bk-fseal")?.remove();
+      const h = famSealHtml(fams[j]); if (h) hd.insertAdjacentHTML("beforeend", h);
+    });
   }
   function updateParty() {
     const p0 = built.get(0), lf = p0?.el.querySelector(".bl-bk-ptleaf");
@@ -465,7 +625,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     el.className = "bl-bk-panel"; el.dataset.i = String(i); el.setAttribute("role", "group");
     el.style.left = `${i * W}px`; el.style.width = `${W}px`;
     p.el = el;
-    if (s.kind === "toc") { el.setAttribute("aria-label", "目錄"); el.innerHTML = partyHtml() + tocHtml() + tailHtml(); }
+    if (s.kind === "toc") { el.setAttribute("aria-label", "目錄"); el.innerHTML = partyHtml() + hothouseHtml() + tocHtml() + tailHtml(); }
     else if (s.kind === "legends") { el.setAttribute("aria-label", "傳說"); el.innerHTML = legendsHtml() + tailHtml(); }
     else if (s.kind === "amber") { el.setAttribute("aria-label", "古生靈"); el.innerHTML = amberHtml() + tailHtml(); }
     else {
@@ -677,6 +837,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     for (const id of ids) DX[id] = G.dex(id);
     for (const [j] of built) if (j !== 0 && !(keepCur && j === cur)) drop(j);
     ids.forEach(updateCell);
+    updateHothouse();
   }
 
   // ——— 長按進化 ———
@@ -939,6 +1100,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
       ]);
       D = G.speciesData(); PM = pm; paperText = txt;
       SPD = Object.fromEntries(D.species.map((s) => [s.id, s]));
+      HS = G.house(); // 三、12：要在 dexAll 之前（驗收台的示範收到會在這裡先算進去）
       for (const d of G.dexAll()) DX[d.id] = d;
     } catch { D = null; /* 讀不到種類表或存檔：只留書桌與關閉 */ }
     if (dead) return;

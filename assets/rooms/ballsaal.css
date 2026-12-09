@@ -1,32 +1,6 @@
-/* 棕櫚溫室 Palmenhaus（宮殿穿堂 10 號房；三、12）。圖上的（.pl-ov 裡，圖的像素）：蛋、燈、銅章、族印；
-   點按層（百分比）：池邊站的池水 → 圖鑑。只動 transform 與 opacity；不用 filter、blend mode。 */
+/* 棕櫚溫室 Palmenhaus（宮殿穿堂 10 號房；三、12）。蛋、燈、銅章、族印 12-09 23:2x 搬進圖鑑（assets/bailing/book.*）；
+   這裡只剩點按層（百分比）：池邊站的池水 → 圖鑑。只動 transform 與 opacity；不用 filter、blend mode。 */
 
-.pl-ballsaal-it.pl-ballsaal-in { animation: pl-ballsaal-in .9s ease-out both; }
-@keyframes pl-ballsaal-in { from { opacity: 0; } to { opacity: 1; } }
-
-/* ——— 博物桌上的蛋與苔巢 ——— */
-.pl-ballsaal-egg, .pl-ballsaal-nest { position: absolute; display: block; pointer-events: none; }
-.pl-ballsaal-egg > svg { width: 100%; height: 100%; display: block; }
-.pl-ballsaal-nest { border-radius: 50%; background: radial-gradient(closest-side, rgba(84, 98, 52, .95), rgba(62, 74, 38, .85) 60%, rgba(40, 46, 24, 0)); }
-.pl-ballsaal-crack::after { content: ""; position: absolute; left: 30%; top: 30%; width: 40%; height: 18%; border-top: 1px solid #4b3720; transform: rotate(-18deg); }
-
-/* ——— 穹頂下緣的燈（套組） ——— */
-.pl-ballsaal-lamp { position: absolute; display: block; width: 14px; height: 30px; pointer-events: none; }
-.pl-ballsaal-lamp::before { content: ""; position: absolute; left: 6.5px; top: -16px; width: 1px; height: 16px; background: rgba(120, 96, 52, .8); } /* 吊鏈 */
-.pl-ballsaal-lamp > i { position: absolute; left: 1px; top: 0; width: 12px; height: 18px; border-radius: 40% 40% 48% 48%; display: block;
-  background: linear-gradient(180deg, rgba(150, 128, 86, .9) 0 14%, rgba(58, 66, 62, .55) 14% 86%, rgba(150, 128, 86, .9) 86%); box-shadow: inset 0 0 0 1px rgba(170, 140, 80, .6); }
-.pl-ballsaal-lamp.pl-ballsaal-on > i { background: linear-gradient(180deg, #a88a4c 0 14%, #ffe2a0 30%, #f7c565 60%, #e7a845 86%, #a88a4c 86%); }
-.pl-ballsaal-lamp.pl-ballsaal-glow::after { content: ""; position: absolute; left: -22px; top: -18px; width: 58px; height: 58px; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 214, 140, .55), rgba(255, 190, 100, .2) 50%, rgba(255, 170, 80, 0)); }
-
-/* ——— 門框上的銅章（套組）與台座上的族印 ——— */
-.pl-ballsaal-medal, .pl-ballsaal-seal { position: absolute; display: block; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(70% 70% at 34% 30%, #f4d79a 0%, #c99a4e 40%, #8d6526 78%, #553a12 100%);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 232, 170, .35), inset 0 0 0 3px rgba(80, 52, 12, .5), 0 1px 2px rgba(10, 16, 12, .45); }
-.pl-ballsaal-seal { border-radius: 22%; background: radial-gradient(75% 75% at 36% 30%, #e7c98e 0%, #b88a45 42%, #7c5620 80%, #4a3110 100%); }
-.pl-ballsaal-seal::after { content: ""; position: absolute; inset: 26%; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(60, 38, 8, .55), inset 1px 1px 0 2px rgba(255, 230, 170, .25); }
-
-/* ——— 點按層（.pl-hot 後面；百分比座標）：池水 ——— */
 .pl-ballsaal-tap { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 804 / 1748; pointer-events: none; z-index: 1; }
 .pl-ballsaal-pool { position: absolute; display: block; pointer-events: auto; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; cursor: pointer; }
 .pl.moving .pl-ballsaal-pool { pointer-events: none; }
