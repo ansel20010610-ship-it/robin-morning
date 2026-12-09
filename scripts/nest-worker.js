@@ -366,65 +366,6 @@ async function market(req) {
   }
   return json(marketMemo.body);
 }
-// 百靈誌 火漆信（宮殿接力單三、13，2026-12-10，編輯部自訂；v0 第 11 節「多的蛋或異色封進火漆信，傳連結給認識的人，對方敲碎
-// 火漆收下，永遠記著是誰送的。不用帳號」）。跟後院無關、不要代碼：每個用 app 的人都能寄。
-//   POST /bl/seal {k: "egg"|"shiny", it, from}  封一封：回 {id}（10 個字），連結是 app 的 #/bailing/letter/<id>。
-//   GET  /bl/<id>                                 看信封：{k, it, from, at, opened}（還沒拆也看得到裡面是什麼：信封上寫著）。
-//   POST /bl/<id>/open                            敲碎火漆：一封只能拆一次，第二次 409 {opened: true, at}。
-// 這裡只存信的內容（蛋經歷了幾次遭遇／那一隻異色的郵戳與樣子）、寄的人自己打的名字、拆了沒；不存裝置、不存誰拆的。
-// 信留一年（KV 到期自動刪）。一天最多 BL_DAY_MAX 封（KV 免費一天 1,000 次寫入，一封兩次寫）：超過 429，隔天再寄。
-const BL_ID = /^[A-Z2-9]{10}$/, BL_DAY_MAX = 100, BL_TTL = 365 * 86400, BL_AL = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-const blStr = (x, n) => typeof x === "string" && x.length <= n;
-const blItem = (k, it) => {
-  if (!it || typeof it !== "object") return null;
-  if (k === "egg") return Number.isInteger(it.n) && it.n >= 0 && it.n <= 50 ? { n: it.n } : null;
-  if (k !== "shiny") return null;
-  const ok = blStr(it.id, 32) && /^[a-z][a-z0-9_]{1,31}$/.test(it.id) && ["moon", "gold", "blue"].includes(it.shiny)
-    && (it.size == null || ["giant", "palm"].includes(it.size)) && (it.form == null || (blStr(it.form, 24) && /^[\w-]+$/.test(it.form)))
-    && (it.temper == null || blStr(it.temper, 80)) && (it.name == null || blStr(it.name, 12))
-    && /^\d{4}-\d{2}-\d{2}$/.test(it.date || "") && /^\d{2}:\d{2}$/.test(it.hm || "") && /^[a-z]{3,8}$/.test(it.wx || "")
-    && (it.temp == null || (typeof it.temp === "number" && Number.isFinite(it.temp) && Math.abs(it.temp) < 60)) && /^\d{4}-\d{2}-\d{2}$/.test(it.gd || "");
-  if (!ok) return null;
-  const o = { id: it.id, shiny: it.shiny, size: it.size || null, form: it.form || null, temper: it.temper || null, date: it.date, hm: it.hm, wx: it.wx, temp: it.temp ?? null, gd: it.gd };
-  if (it.name) o.name = it.name;
-  return o;
-};
-async function bailing(req, env, id, sub) {
-  if (id === "seal") {
-    if (req.method !== "POST") return json({ error: "POST only" }, 405);
-    let body;
-    try { body = await req.json(); } catch { return json({ error: "bad json" }, 400); }
-    const k = body?.k, it = blItem(k, body?.it);
-    if (!it) return json({ error: "bad letter" }, 400);
-    const from = Array.from(String(body.from ?? "").replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g, "").trim()).slice(0, 12).join("").trim();
-    if (!from) return json({ error: "no sender" }, 400);
-    const day = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10), ck = `bl:cap:${day}`, used = Number(await env.NEST.get(ck)) || 0;
-    if (used >= BL_DAY_MAX) return json({ error: "too many today" }, 429);
-    let nid = "";
-    for (let t = 0; t < 4 && !nid; t++) {
-      const b = crypto.getRandomValues(new Uint8Array(10)), c = Array.from(b, (x) => BL_AL[x % BL_AL.length]).join("");
-      if (!(await env.NEST.get(`bl:L:${c}`))) nid = c;
-    }
-    if (!nid) return json({ error: "try again" }, 503);
-    await env.NEST.put(`bl:L:${nid}`, JSON.stringify({ k, it, from, at: new Date().toISOString(), open: null }), { expirationTtl: BL_TTL });
-    await env.NEST.put(ck, String(used + 1), { expirationTtl: 2 * 86400 });
-    return json({ id: nid });
-  }
-  if (!BL_ID.test(id || "")) return json({ error: "bad letter id" }, 400);
-  const key = `bl:L:${id}`, L = await env.NEST.get(key, "json");
-  if (!L) return json({ error: "no such letter" }, 404);
-  if (sub === undefined || sub === "") {
-    if (req.method !== "GET") return json({ error: "GET only" }, 405);
-    return json({ k: L.k, it: L.it, from: L.from, at: L.at, opened: Boolean(L.open) });
-  }
-  if (sub !== "open") return json({ error: "not found" }, 404);
-  if (req.method !== "POST") return json({ error: "POST only" }, 405);
-  if (L.open) return json({ error: "opened", opened: true, at: L.open }, 409);
-  L.open = new Date().toISOString();
-  const left = Math.max(60, Math.round((Date.parse(L.at) + BL_TTL * 1000 - Date.now()) / 1000)); // 拆了照原本的到期日
-  await env.NEST.put(key, JSON.stringify(L), { expirationTtl: left });
-  return json({ k: L.k, it: L.it, from: L.from, at: L.at });
-}
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
 // Anything that throws (a KV hiccup, Anthropic's API unreachable, a malformed %-escape in the address) answers as JSON
@@ -440,7 +381,6 @@ async function route(req, env) {
     if (parts[0] === "done") return done(req, env); // a push device, not a yard: no code (below)
     if (parts[0] === "gnh") return gnh(req, env); // a push device too: which yard member it is, for the 23:00 goodnight reminder
     if (parts[0] === "market") return market(req); // the quote board's live figures: no code, nothing kept
-    if (parts[0] === "bl") return bailing(req, env, parts[1], parts[2]); // 百靈誌火漆信（三、13）：不要代碼，見 bailing()
     let code = "";
     try { code = decodeURIComponent(parts[0] || "").toUpperCase(); } catch { /* a malformed escape: bad code below */ }
     if (!CODE.test(code)) return json({ error: "bad code" }, 400);

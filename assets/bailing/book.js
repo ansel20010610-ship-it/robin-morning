@@ -22,7 +22,6 @@
 import { defsSvg, sealSvg, laurelSvg, postmarkSvg, closeSvg, plaqueSvg, WOOD, VIEWS, UNDER } from "./try.js";
 import { artInfo, artEl, artSrcs, decodeUrls, decodeEl, SHINY } from "./art.js";
 import * as G from "./game.js";
-import { waxDot } from "./letter.js"; // 三、13 溫室紙上的火漆鈕
 
 const SIL = { molch3: "kupfer/molch3/silhouette.svg" }; // 畫好剪影、還沒有 manifest 的（art.js 讀不到，下一階的橢圓框照舊直接指檔）
 // 中文：棲地與時辰照《百靈誌_系統設計_v0》第 3 節；天氣、季節、月相、郵戳天氣、大小是編輯部自訂（species.json 沒寫中文）
@@ -428,7 +427,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   function postmarkFor(ind) {
     const n = ++pmN;
     let s = postmarkSvg(String(ind.date || "").replaceAll("-", "."))
-      .replaceAll("台中・微雨", ind.gift && ind.gift.from ? `${esc([...ind.gift.from].slice(0, 6).join(""))}寄贈` : `台中・${WX1[ind.wx] || "晴"}`).replaceAll("首次收錄", esc(ind.hm || "")) // 三、13：火漆信收到的（或送來的蛋孵的）郵戳下緣寫誰送的
+      .replaceAll("台中・微雨", `台中・${WX1[ind.wx] || "晴"}`).replaceAll("首次收錄", esc(ind.hm || ""))
       .replaceAll("bl-pmTop", `bl-pmTop-${n}`).replaceAll("bl-pmBot", `bl-pmBot-${n}`);
     if (ind.shiny && PM_INK[ind.shiny]) s = s.replaceAll("#2b2440", PM_INK[ind.shiny]);
     return s;
@@ -561,7 +560,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     const lit = sets.filter((x) => x.done).map((x) => x.zh);
     return leaf(1, "plain", `<div class="bl-bk-hs" style="${box(b)}"><div class="bl-bk-tochead"><h3>溫室</h3><p>Palmenhaus</p></div>`
       + `<div class="bl-bk-hslamps"${lit.length ? ` role="img" aria-label="${esc(lit.join("、"))}的燈亮著"` : ""}>${lampsSvg(sets)}</div>`
-      + `<div class="bl-bk-hsnest">${nestSvg(HS.eggs || [])}</div><button type="button" class="bl-bk-post">${waxDot}寄火漆信</button><div class="bl-bk-hsmeds">${meds}</div></div>`, " bl-bk-hsleaf");
+      + `<div class="bl-bk-hsnest">${nestSvg(HS.eggs || [])}</div><div class="bl-bk-hsmeds">${meds}</div></div>`, " bl-bk-hsleaf");
   }
   // 族印：一族收齊，那一族的目錄紙抬頭右端蓋一枚
   function famSealHtml(f) {
@@ -1056,7 +1055,6 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     if (held) { held = false; return; } // 長按進化放手的那一下
     const p = pageOf(t);
     if (!p || moving) return;
-    if (t.closest(".bl-bk-post")) { import("./letter.js").then((m) => m.openPostSheet({ onChange: () => { updateHothouse(); updateParty(); } })).catch(() => {}); return; } // 三、13 火漆信
     const mb = t.closest(".bl-bk-mate"); // 三、12：帶牠隨行／不帶牠了
     if (mb) { if (!mb.disabled && p.id) toggleMate(p.id); return; }
     const cell = t.closest(".bl-bk-cell");
@@ -1123,8 +1121,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
       const p = attach(cur);
       await capped(p.ready, 4500);
       if (dead) return;
-      const hs = startId === "nest" ? p.el.querySelector(".bl-bk-hsleaf") : null; // 三、13：#/bailing/book/nest＝收到火漆信的蛋，直接翻到溫室紙
-      p.el.scrollTop = hs ? hs.offsetTop : 0; // 從正面（目錄從第一張）開始
+      p.el.scrollTop = 0; // 從正面（目錄從第一張）開始
       around();
       tiltGrant().then(sense); // 已經允許過（這次開著的期間）或不用問的手機：馬上就有
     }

@@ -61,18 +61,11 @@
 //     next／prev: 進化線的下一階／上一階 id, forms: { all, got }, rep: 代表那一隻|null, keep: 留著的其他個體, shiny: [異色個體],
 //     research: { count, weathers, trace, forms, full }（trace／forms 不適用時 null）, trace: { kind, text, known },
 //     follows: [生態鏈：先要收到其中一種牠才會來], followsMet: bool, brings: [收到牠以後才會來的], legendTraces: 傳說留的蹤跡數 }
-//   個體＝{ uid, id, via: catch|evolve|hatch|amber|letter, date, hm, wx, temp（郵戳：真的日期、時刻、收到那一刻台中的天氣類別與氣溫；火漆信收到的照寄的人收到牠那一刻）,
+//   個體＝{ uid, id, via: catch|evolve|hatch|amber, date, hm, wx, temp（郵戳：真的日期、時刻、收到那一刻台中的天氣類別與氣溫）,
 //           gd: 遊戲日期, size, shiny, form, temper, name? }
 // G.canEvolve(id)              這一頁現在能不能進化：回要進化成的 id 或 null（world.js evolveReady）。
 // G.evolveNow(id)              長按進化：回 { to, fx, made } 或 null。新的一頁＝dex(to)。
 // G.setRep(id, uid)            換代表（rep、keep、shiny 裡的任一隻）；換過以後不再自動換。
-// ── 三、13 火漆信（規則見檔尾那一段）──
-// G.sealables()                { eggs: 有幾顆蛋, shiny: [{ id, uid, zh, shiny, name }]（不是代表的異色） }
-// await G.seal(k, uid, from)   k＝"egg"（封最新那顆）|"shiny"（要 uid）；回 { id, url } 或 { error: name|gone|busy|net }；成功才從存檔拿掉
-// G.sent()                     寄出過的信 [{ id, k, it, from, at, url }]（新的在前）
-// await G.peekLetter(id)       看信封不拆：{ k, it, from, at, opened, mine, got } 或 { error: bad|none|net }
-// await G.openLetter(id)       敲碎火漆收下：蛋 { k:"egg", from, n }；異色 { k:"shiny", from, fx, made, indiv }；或 { error: bad|opened|none|net|odd }
-//   個體多一欄 gift: { from, date, letter }＝誰送的（火漆信收到的、送來的蛋孵出的）。
 // G.rename(id, name)           給代表那一隻取名（去頭尾空白、去控制字元，最多 NAME_MAX＝12 個字；空字串＝拿掉名字）。回存下的名字或 null。
 // G.items()                    { nectar, silver, shards, gold }。
 // G.species(id) / G.speciesData() / G.world()   種類表那一筆／整份 species.json／prepare 好的 W（給 world.js 純函式用，例如 catchProbability(G.world(), …)）。
@@ -175,7 +168,7 @@
 import * as E from "./world.js";
 import * as A from "./astro.js";
 
-export const GAME = "game.js 2026-12-10 v3";
+export const GAME = "game.js 2026-12-08 v2";
 export const SAVE_V = 1;
 export const KEYS = { save: "rm.bailing.save", bad: "rm.bailing.save.bad.", device: "rm.bailing.device", wx: "rm.bailing.wx", glance: "rm.bailing.glance", music: "rm.bailing.music" };
 export const MUSIC_RETRY_MIN = 5;
@@ -759,15 +752,10 @@ function nowWx(gc) {
 function collect(before, fx, catchStir, ctx, gc) {
   const st = S.state;
   const src = [];
-  // 三、13：送來的蛋是誰送的（S.eggFrom 跟 eggs 對齊；這一串孵掉幾顆，就從頭拿掉幾個）
-  const nh = fx.filter((e) => e.t === "hatch").length, ef = (S.eggFrom ||= []);
-  while (ef.length < st.eggs.length + nh) ef.push(null);
-  const hatchGift = ef.splice(0, nh);
   for (const e of fx) {
     if (e.t === "caught") src.push({ id: e.id, via: "catch", e });
-    else if (e.t === "hatch") src.push({ id: e.id, via: "hatch", e, gift: hatchGift.shift() || null });
+    else if (e.t === "hatch") src.push({ id: e.id, via: "hatch", e });
     else if (e.t === "evolve") src.push({ id: e.to, via: "evolve", e });
-    else if (e.t === "letter_in") src.push({ id: e.id, via: "letter", e });
   }
   const made = [];
   for (const id of Object.keys(st.count)) {
@@ -776,8 +764,7 @@ function collect(before, fx, catchStir, ctx, gc) {
       if (d <= 0) break;
       if (s.id !== id || s.used) continue;
       s.used = true;
-      const ind = s.via === "letter" ? letterIndiv(s.e.it, s.e.gift) : makeIndiv(id, s.via, s.via === "catch" ? catchStir : null, ctx, gc);
-      if (s.gift) ind.gift = s.gift;
+      const ind = makeIndiv(id, s.via, s.via === "catch" ? catchStir : null, ctx, gc);
       dexAdd(ind);
       made.push(ind);
       if (s.via === "catch") s.e.indiv = copy(ind);
@@ -1196,7 +1183,6 @@ function grantOnce() {
   collect(before, fx, null, ctx, gc);
   if (Array.isArray(g.eggs)) for (const e of g.eggs) if (Number.isInteger(e) && e >= 0) S.state.eggs.push(e);
   S.state.eggs.sort((a, b) => b - a); // world.js 孵化只看排頭：經歷最多的（最早的）排前面
-  S.eggFrom = S.state.eggs.map(() => null); // 重排過就對不上了：驗收台給的蛋都不是送來的
   save();
   return true;
 }
@@ -1209,132 +1195,6 @@ export function house() {
   const seals = Object.keys(fp).map((f) => ({ family: f, zh: D.families[f] && D.families[f].seal ? D.families[f].seal.zh : f, ...fp[f],
     look: D.families[f] && D.families[f].seal ? D.families[f].seal.look : null, text: D.families[f] && D.families[f].seal ? D.families[f].seal.text : null }));
   return { date: gc.date, party: party(), eggs: eggs(), sets, seals };
-}
-
-// ───────────── 三、13 火漆信（v0 第 11 節；編輯部自訂 12-10） ─────────────
-// 能封的：任何一顆蛋（封最新的那顆＝經歷最少的；另一種讀法「留一顆、多的才封」沒做）、不是代表的異色個體。
-// 封＝送出：Worker 回了信號才從存檔拿掉（寄的人那顆就沒了）；寄出的信記在 S.sent（最近 50 封，可以再分享連結）。
-// 收：拆開那一刻照信裡的放進來：蛋插進 eggs（照經歷排，最多到差一次就孵）；異色＝那一種收到一隻（world.js obtain via letter，
-//   郵戳照寄的人收到牠那一刻，另記 gift: { from, date, letter }）。送來的蛋孵出來的那隻也帶 gift（S.eggFrom 跟 eggs 對齊）。
-// 自己的信自己拆也可以（等於收回）。拆過的記在 S.recv。
-// 網路：content/config.json 的 nest.api（跟後院同一個 Worker，scripts/nest-worker.js 的 /bl/…）。
-//   驗收台：window.__blPost = async (path, body) => ({ status, json })（body：undefined＝GET、null＝空 POST）就不連網。
-export const LETTER_FROM_MAX = 12;
-const LETTER_ID = /^[A-Z2-9]{10}$/;
-let apiP = null;
-async function letterApi() {
-  if (!apiP) apiP = fetch("content/config.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null))
-    .then((c) => (c && c.nest && typeof c.nest.api === "string" ? c.nest.api.replace(/\/+$/, "") : null)).catch(() => null);
-  const a = await apiP;
-  if (!a) apiP = null; // 下次再試
-  return a;
-}
-async function call(path, body) {
-  const stub = ov("__blPost");
-  if (typeof stub === "function") { try { return await stub(path, body); } catch { return null; } }
-  const base = await letterApi();
-  if (!base) return null;
-  try {
-    const r = await fetch(`${base}/${path}`, body === undefined ? { cache: "no-store" }
-      : { method: "POST", cache: "no-store", headers: { "Content-Type": "text/plain" }, body: body === null ? "" : JSON.stringify(body) });
-    let j = null;
-    try { j = await r.json(); } catch { j = null; }
-    return { status: r.status, json: j };
-  } catch { return null; }
-}
-function cleanName(x) { return Array.from(String(x ?? "").replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g, "").trim()).slice(0, LETTER_FROM_MAX).join("").trim(); }
-export function letterUrl(id) {
-  const loc = globalThis.location;
-  return loc && loc.origin ? `${loc.origin}${loc.pathname}#/bailing/letter/${id}` : `#/bailing/letter/${id}`;
-}
-function eggGifts() { const a = (S.eggFrom ||= []), n = S.state.eggs.length; while (a.length < n) a.push(null); while (a.length > n) a.shift(); return a; }
-function sealItem(k, uid) {
-  if (k === "egg") { const n = S.state.eggs.length; return n ? { i: n - 1, it: { n: S.state.eggs[n - 1] } } : null; }
-  if (k !== "shiny") return null;
-  for (const [id, e] of Object.entries(S.dex)) {
-    const ind = e.shiny.find((x) => x.uid === uid);
-    if (!ind) continue;
-    if (ind.uid === e.rep) return null; // 代表不能封：先換一隻當代表
-    const it = { id, shiny: ind.shiny, size: ind.size || null, form: ind.form || null, temper: ind.temper || null, date: ind.date, hm: ind.hm, wx: ind.wx, temp: ind.temp ?? null, gd: ind.gd };
-    if (ind.name) it.name = ind.name;
-    return { e, ind, it };
-  }
-  return null;
-}
-/** 能封進火漆信的：{ eggs: 有幾顆蛋（封的是最新那顆）, shiny: [{ id, uid, zh, shiny, name }]（不是代表的異色） }。 */
-export function sealables() {
-  need();
-  const shiny = [];
-  for (const [id, e] of Object.entries(S.dex)) for (const ind of e.shiny) if (ind.uid !== e.rep) shiny.push({ id, uid: ind.uid, zh: (SPD[id] && SPD[id].zh) || id, shiny: ind.shiny, name: ind.name || null });
-  return { eggs: S.state.eggs.length, shiny };
-}
-/** 封一封寄出：k＝"egg"|"shiny"（shiny 要 uid），from＝寄件人自己打的名字。回 { id, url } 或 { error: name|gone|busy|net }。 */
-export async function seal(k, uid, from) {
-  need();
-  const name = cleanName(from);
-  if (!name) return { error: "name" };
-  const x = sealItem(k, uid);
-  if (!x) return { error: "gone" };
-  const r = await call("bl/seal", { k, it: x.it, from: name });
-  if (!r || r.status !== 200 || !r.json || !LETTER_ID.test(r.json.id || "")) return { error: r && r.status === 429 ? "busy" : "net" };
-  const y = sealItem(k, uid); // 等回信號的時候存檔可能動過：照現在的找
-  if (k === "egg") { if (y) { const g = eggGifts(); S.state.eggs.splice(y.i, 1); g.splice(y.i, 1); } }
-  else if (y) y.e.shiny = y.e.shiny.filter((z) => z.uid !== uid);
-  (S.sent ||= []).push({ id: r.json.id, k, it: x.it, from: name, at: new Date().toISOString() });
-  S.sent = S.sent.slice(-50);
-  save();
-  return { id: r.json.id, url: letterUrl(r.json.id) };
-}
-/** 寄出過的信（新的在前）：[{ id, k, it, from, at, url }]。 */
-export function sent() { need(); return (S.sent || []).slice().reverse().map((x) => ({ ...copy(x), url: letterUrl(x.id) })); }
-/** 看信封（不拆）：{ k, it, from, at, opened, mine: 是我寄的, got: 我拆過 } 或 { error: bad|none|net }。 */
-export async function peekLetter(id) {
-  need();
-  if (!LETTER_ID.test(id || "")) return { error: "bad" };
-  const r = await call(`bl/${id}`);
-  if (!r || r.status !== 200 || !r.json) return { error: r && (r.status === 404 || r.status === 400) ? "none" : "net" };
-  return { ...r.json, mine: (S.sent || []).some((x) => x.id === id), got: Boolean(S.recv && S.recv[id]) };
-}
-/** 敲碎火漆收下。回 { k, from, n（蛋）| indiv、made、fx（異色） } 或 { error: bad|opened|none|net|odd }。 */
-export async function openLetter(id) {
-  need();
-  if (!LETTER_ID.test(id || "")) return { error: "bad" };
-  const r = await call(`bl/${id}/open`, null);
-  if (r && r.status === 409) return { error: "opened", at: r.json && r.json.at };
-  if (!r || r.status !== 200 || !r.json) return { error: r && (r.status === 404 || r.status === 400) ? "none" : "net" };
-  return receiveLetter(id, r.json);
-}
-function receiveLetter(id, L) {
-  const { gc, ctx } = nowMoment();
-  const gift = { from: cleanName(L.from) || "一位朋友", date: gc.cal.date, letter: id };
-  const it = L.it || {};
-  if (L.k === "egg") {
-    const eg = S.state.eggs, g = eggGifts();
-    const n = Math.max(0, Math.min(Number.isInteger(it.n) ? it.n : 0, W.R.eggs.hatchAfterEncounters - 1));
-    let i = eg.findIndex((v) => v < n);
-    if (i < 0) i = eg.length;
-    eg.splice(i, 0, n); g.splice(i, 0, gift);
-    (S.recv ||= {})[id] = gc.cal.date;
-    save();
-    return { k: "egg", from: gift.from, n };
-  }
-  const o = L.k === "shiny" ? W.byId[it.id] : null;
-  if (!o || !["moon", "gold", "blue"].includes(it.shiny)) return { error: "odd" }; // 種類表裡沒有這一種（版本對不上）
-  const n = dayN(gc.date), rng = E.makeRng(E.slotSeed(dev, gc.date, "letter:" + id));
-  const before = snap(), fx = [{ t: "letter_in", g: true, id: o.id, it, gift, from: gift.from }];
-  E.obtain(W, S.state, o, "letter", ctx, rng, fx, n);
-  const made = collect(before, fx, null, ctx, gc);
-  synth(before, fx);
-  (S.recv ||= {})[id] = gc.cal.date;
-  save();
-  return { k: "shiny", from: gift.from, fx, made, indiv: made.find((x) => x.via === "letter") || null };
-}
-function letterIndiv(it, gift) {
-  S.seq = (S.seq || 0) + 1;
-  const o = { uid: "i" + S.seq, id: it.id, via: "letter", date: it.date, hm: it.hm, wx: it.wx, temp: it.temp ?? null, gd: it.gd,
-    size: it.size || null, shiny: it.shiny, form: it.form || null, temper: it.temper || null, gift };
-  if (it.name) o.name = cleanName(it.name);
-  return o;
 }
 
 export function species(id) { need(); return SPD[id] || null; }
