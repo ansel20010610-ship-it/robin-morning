@@ -1,0 +1,170 @@
+{
+  "column": "obituary",
+  "date": "2026-12-10",
+  "status": "update",
+  "form": "scene",
+  "voice": "eulogist",
+  "title": "Micha Bar-Am 拍下傘兵抬頭的那一刻",
+  "dek": "他留下五十多萬張底片，每一張都由太太編號、記下拍了什麼。以色列攝影師 Micha Bar-Am 12 月 7 日過世，96 歲。",
+  "brief": "以色列攝影師 Micha Bar-Am 於 2026 年 12 月 7 日（週一）過世，享年 96 歲。他生在柏林，六歲隨家人逃到巴勒斯坦，之後幾十年拍遍以色列的戰爭與日常，是國際攝影師合作社 Magnum 的通訊員，也當過《紐約時報》駐以色列的攝影記者。他的照片收藏在紐約現代藝術博物館和巴黎龐畢度中心。",
+  "topic_key": "obituary:bar-am-2026",
+  "updated_at": "2026-12-10T05:26:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "f0",
+    "kind": "portrait",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Micha_Bar-Am.jpg/1280px-Micha_Bar-Am.jpg",
+    "width": 1280,
+    "height": 1896,
+    "alt": "黑白近照：一位留著濃密灰白大鬍子的男人，頭髮微亂，眼睛直視鏡頭，下巴靠在交疊的手臂上，背景是深灰色。",
+    "caption": "Micha Bar-Am 的黑白肖像。Commons 標示拍攝者是 Tina Ruisinger；檔案日期是 2006 年 2 月 9 日，那是檔案日期，不一定是拍攝年份，所以這不是他近年的樣子。",
+    "credit": "Tina Ruisinger（Wikimedia Commons）",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Micha_Bar-Am.jpg",
+    "made": "拍攝年份不詳（Commons 檔案日期 2006-02-09）"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "1967 年 6 月，耶路撒冷舊城裡的聖殿山上，一群年輕傘兵肩並肩站著，有人在笑，有人抬頭望向畫面外面。這張黑白照片是以色列攝影師 **Micha Bar-Am** 拍的。他 12 月 7 日（週一）過世，96 歲。德國的猶太人週報 Jüdische Allgemeine 和以色列的新聞網站 Ynet 都報導了這個消息，兩家都沒有寫死因。"
+    },
+    {
+      "type": "p",
+      "text": "那年 6 月是六日戰爭，以色列打下了耶路撒冷舊城。傘兵抬頭看的，是聖殿山上那座金色圓頂的岩石圓頂清真寺，當時有人在上面升起了以色列國旗。Bar-Am 2022 年對媒體 Media Line 說，那面旗幾分鐘後就被降下，因為當時的國防部長 Moshe Dayan 下了命令，他怕這面旗會激怒整個穆斯林世界。照片裡的人看著的，就是那面旗。"
+    },
+    {
+      "type": "p",
+      "text": "他怎麼進到舊城的？他 2026 年對以色列的 Davar 報紙說過：他搭上一輛預備役軍人的卡車，一路搭到戰爭所在的地方，「我沒問任何人」（這句是法文報導轉引的）。那年他 36 歲，已經替軍方的週刊 Bamahane 拍了十年照片。"
+    },
+    {
+      "type": "h",
+      "text": "借來的相機"
+    },
+    {
+      "type": "p",
+      "text": "他 1930 年 8 月 26 日生在柏林，本名 Michael Anguli。1936 年全家逃到當時由英國託管的巴勒斯坦，他在海法長大，後來去了基布茲，也就是以色列的集體農場。年輕時他參加過猶太人的地下組織，1948 年被徵召打仗，退下來以後參與創辦加利利的 Malkiya 基布茲，再搬到 Gesher HaZiv 基布茲。"
+    },
+    {
+      "type": "p",
+      "text": "他最早拍照用的相機，是在 Gesher HaZiv 向一位美國籍的成員借來的，用來拍猶地亞沙漠的考古挖掘。那位成員取笑他：你拍得比我好，可是這些照片永遠不會被用上，因為你只是個「基布茲裡的業餘玩票」。結果他的照片登上了軍方雜誌 Bamahane，1957 年雜誌請他當專任攝影師。法文報導引他的話說，1954 年買下第一台 Leica 之前，他不認為自己是攝影師。"
+    },
+    {
+      "type": "h",
+      "text": "從艾希曼到拉賓"
+    },
+    {
+      "type": "p",
+      "text": "1961 年，他獲選進入一個人數有限的攝影團隊，在耶路撒冷拍納粹官員艾希曼（Adolf Eichmann）的審判。1967 年的戰爭裡，他遇到 Cornell Capa，戰地攝影師 Robert Capa 的弟弟。Cornell Capa 把他介紹給 **Magnum**，那是一個攝影師合作社，1947 年由 Robert Capa 和法國的 Henri Cartier-Bresson 創辦。1968 年起，他是 Magnum 的通訊員，同一年也成了《紐約時報》駐以色列的攝影記者，一直做到 1992 年。"
+    },
+    {
+      "type": "p",
+      "text": "1974 年他幫 Cornell Capa 在紐約創辦國際攝影中心（ICP）。1977 年，他在特拉維夫美術館創辦了攝影部，在那裡當攝影策展人，做到 1990 年代初。他也拍過 1982 年夏天黎巴嫩境內的猶太人遺址，1983 年 1 月，這批照片有一場展覽。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "photo",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Photographic_exhibition_of_Jewish_sites_in_Lebanon_by_Micha_Bar_Am_%28FL45846491%29.jpg/1280px-Photographic_exhibition_of_Jewish_sites_in_Lebanon_by_Micha_Bar_Am_%28FL45846491%29.jpg",
+      "width": 1280,
+      "height": 813,
+      "alt": "一間展覽廳：左邊有人背對鏡頭看牆上的照片，中間立著一塊白色展板，上面有希伯來文和英文「Jewish Sites in Lebanon, Summer 1982」，右邊一位戴眼鏡、留鬍子的男人站在展板旁，手裡夾著一根菸。",
+      "caption": "1983 年 1 月 26 日拍攝的 Micha Bar-Am 攝影展《黎巴嫩境內的猶太遺址》，展板上有他的希伯來文名字。圖庫說明沒有寫展覽地點，也沒有寫站在展板旁的人是誰。",
+      "credit": "Dan Hadani（以色列國家圖書館 Dan Hadani 典藏，經 Wikimedia Commons）",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Photographic_exhibition_of_Jewish_sites_in_Lebanon_by_Micha_Bar_Am_(FL45846491).jpg",
+      "made": "1983-01-26（攝影）"
+    },
+    {
+      "type": "p",
+      "text": "他常引 Robert Capa 的一句話：「照片拍得不夠好，是因為你離得不夠近。」法文報導說，他自己在後面補了一句：離事件太近，也會失去視角。1995 年 11 月 4 日，他在特拉維夫的和平集會上拍照，集會結束時，總理拉賓（Yitzhak Rabin）被刺殺。"
+    },
+    {
+      "type": "p",
+      "text": "他的照片也惹過麻煩。Jüdische Allgemeine 寫到，2023 年 5 月，耶路撒冷的寬容博物館為了不冒犯觀眾的宗教感情，把他一張 1973 年贖罪日戰爭的照片從展覽裡撤下。照片拍的是一名裸身洗澡的士兵。"
+    },
+    {
+      "type": "h",
+      "text": "照片阻止不了什麼"
+    },
+    {
+      "type": "p",
+      "text": "法文報導引 Haaretz 的話說，他不喜歡別人叫他戰地攝影師。2022 年，以色列導演 Ran Tal 拍了一部紀錄片，叫《1341 Frames of Love and War》，整部片只用他的照片當畫面，他在旁邊講每一張怎麼拍的。耶路撒冷郵報的報導引他說：「你靠近危險，是為了感覺自己還活著。」還有一句：「沒有一張照片能阻止下一場戰爭。」"
+    },
+    {
+      "type": "p",
+      "text": "他起初天真地以為，攝影能讓事情變好。同一年他對 Media Line 說："
+    },
+    {
+      "type": "quote",
+      "text": "後來我明白，我得了攝影獎，也許讓我自己心裡好過一點，可是對被拍的人一點好處也沒有。",
+      "cite": "Micha Bar-Am，Maya Margit／The Media Line，2022 年 6 月（本文自譯）",
+      "original": "But later on, I understood that when I received a photography prize, perhaps it made me feel better but it didn't do any good to the person being photographed."
+    },
+    {
+      "type": "h",
+      "text": "今天可以在哪裡遇見他"
+    },
+    {
+      "type": "p",
+      "text": "想看他的照片，可以從《Israel: A Photobiography》（Simon & Schuster，1998）開始，這本書把以色列建國頭五十年排成照片集，文字是記者 Thomas L. Friedman 寫的。想看他怎麼講自己的照片，就看那部《1341 Frames of Love and War》。他的作品收藏在紐約現代藝術博物館（MoMA）和巴黎的龐畢度中心，他的檔案網站 michabaram.com 也能看到。"
+    },
+    {
+      "type": "p",
+      "text": "這些照片的底片有五十多萬張。太太 Orna Bar-Am 是藝術家，替他管檔案：他出門拍，她在家做筆記。每一張照片依拍攝順序編號，記下拍了什麼，寫滿了三本厚筆記本。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Israelischer Fotograf Micha Bar-Am gestorben",
+      "publisher": "Jüdische Allgemeine（Andrea Krogmann，KNA 稿）",
+      "date": "2026-12-08",
+      "url": "https://www.juedische-allgemeine.de/israel/israelischer-fotograf-micha-bar-am-gestorben/",
+      "note": "全文讀過；死訊與週一、96 歲、兒子 Nimrod 的話、生平、1995 和平集會、2023 年撤照事件。此頁寫策展到 1993，與其他來源（1992）不同，正文寫「1990 年代初」"
+    },
+    {
+      "title": "Israel Prize-Winning Photographer Micha Bar-Am Dies at 96",
+      "publisher": "Ynetnews（Yoav Birenberg）",
+      "date": "2026-12-07",
+      "url": "https://www.ynetnews.com/article/daimfo1qc",
+      "note": "全文讀過（短訊）；Eichmann 審判、Bamahane、紐約時報至 1992、特拉維夫美術館攝影部、MoMA 與龐畢度收藏"
+    },
+    {
+      "title": "Micha Bar-Am（傳記，Kaitlin Vaughan 撰）",
+      "publisher": "International Center of Photography（ICP）",
+      "date": "",
+      "url": "https://www.icp.org/browse/archive/constituents/micha-bar-am",
+      "note": "全文讀過；借相機與「kibbutz dilettante」、1957 年 Bamahane、1967 年遇見 Cornell Capa、1974 年 ICP、1977–1992 年特拉維夫美術館；網頁沒有標發布日期"
+    },
+    {
+      "title": "‘You seek out danger to feel alive,’ Micha Bar-Am says of photographing Israel’s history",
+      "publisher": "The Jerusalem Post（Maya Margit／The Media Line）",
+      "date": "2022-06-15",
+      "url": "https://www.jpost.com/israel-news/article-709429",
+      "note": "全文讀過；聖殿山傘兵照與 Dayan 下令降旗的說法（Bar-Am 所述）、攝影獎的那段話、底片超過五十萬張"
+    },
+    {
+      "title": "Israeli photojournalism exhibit: ‘No picture prevents the next war’",
+      "publisher": "The Jerusalem Post（Hannah Brown）",
+      "date": "2022-06-18",
+      "url": "https://www.jpost.com/israel-news/culture/article-709671",
+      "note": "全文讀過；《1341 Frames of Love and War》與他在片中的話；Orna 的筆記"
+    },
+    {
+      "title": "Mort de Micha Bar-Am, photographe de Magnum, à 96 ans",
+      "publisher": "L’Art de la Photo",
+      "date": "2026-12-09",
+      "url": "https://lartdelaphoto.fr/micha-bar-am-mort-photographe-magnum/",
+      "note": "全文讀過；轉引 Davar、Magnum、ICP、JPost、Haaretz：1954 年 Leica、便車進舊城的話、Capa 的格言與他的補充、《Israel: A Photobiography》。這些轉引的細節未回到 Davar、Magnum 原頁核對"
+    },
+    {
+      "title": "Micha Bar-Am Archive（個人檔案網站）",
+      "publisher": "michabaram.com",
+      "date": "",
+      "url": "https://michabaram.com/mba/",
+      "note": "讀過頁面文字；1957 年起 Bamahane、1961 年 Eichmann 審判團隊、1967 年與 Cornell Capa 採訪六日戰爭後受邀加入 Magnum、1968–1992 年紐約時報；網頁沒有標發布日期"
+    }
+  ]
+}
