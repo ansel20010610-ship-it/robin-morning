@@ -26,14 +26,15 @@ import { codaHtml, codaVoices, playCoda } from "./jupiter.js";
 import { shelf, shelved, shelve, markShown, shelfHtml, bookHtml, openBook, marksHtml, shelfBookView, shelfNotebook } from "./shelf.js";
 import { crateHtml, wireCrate, deckHtml, fillPlate, playRecord, boxBusy, workName, spreadHtml, wireSpread, toFront, frontRecord } from "./records.js";
 import { medalMonths, medalsHtml, wireMedals } from "./medals.js";
-import { printsHtml, wirePrints, resetPrints, toTop as printOnTop } from "./prints.js";
+import { printsFolioView, resetPrints, toTop as printOnTop } from "./prints.js"; // 宮殿穿堂 二、5：版畫冊子畫面（prints.js 檔尾 printsFolioView）
 import { poemsHtml, wirePoems, toTop as letterOnTop } from "./poems.js";
-import { salonHtml, roomHtml, wireRoom, wallSilk } from "./museum.js";
+import { salonHtml, roomHtml, wireRoom, wallSilk, artistOf as museumArtist, workTitle as museumTitle, museumWorkView } from "./museum.js";
 import { gamesHtml, wireGames, deskHtml } from "./games.js";
 import { salonRoom, wireSalon, redrawBird, roomMove, arrive } from "./salon.js";
 import { spotsRead as worldSpots, mapsHtml as worldMapsHtml, wireMaps as wireWorldMaps, sheetOf as worldSheetOf } from "./rooms/kartenzimmer.js"; // 宮殿穿堂 三、1：地圖室 kartenzimmer 的掛毯近看（#/world 底下）
 import { enfiladeHtml, wireEnfilade, walk as efWalk, station as efStation, mounted as efMounted, rushHome as efRushHome, homeFrom as efHomeFrom } from "./enfilade.js"; // sample 丙 (宮殿穿堂)
 import { recordsCrateView, recordsSpreadView, recordsDeckView } from "./records.js"; // 宮殿穿堂 二、2：音樂廳三個子畫面（records.js 檔尾）
+import { vorzimmerLetters } from "./palace/vorzimmer.letters.js"; // 宮殿穿堂 二、5：前廳信插 #/saved/list（vorzimmer.letters.js）
 
 const S = { cfg: null, index: null, articles: new Map() };
 const main = $("#main");
@@ -485,6 +486,7 @@ function viewMuseum() {
 function viewMuseumWork(date) {
   const list = museum(), i = list.findIndex((w) => w.date === date);
   if (i < 0) { location.replace("#/museum"); return; }
+  if (efStation("#/museum")) { cleanup = museumWorkView(main, { list, date, site: S.cfg.title }); return; } // 宮殿穿堂 二、4: the work alone before the gallery wall (museum.js museumWorkView); the old room below stays for a palace without the gallery
   main.innerHTML = scenePage("Museum", "美術館", "#/museum", `<div class="sc-scene mu-wall museum-scene one">${wallSilk}<i class="sc-lamp"></i>${roomHtml(list, i)}<i class="mu-rail" aria-hidden="true"></i></div>`);
   wireBack();
   wireRoom(main.querySelector(".museum-scene"), list, i);
@@ -508,12 +510,7 @@ function viewPrints() {
   if (efStation(cameFrom)) resetPrints(); // from the palace (the easel's portfolio tapped) the portfolio opens on every print laid out, as from 收藏 (viewSaved)
   const list = prints(), fresh = freshIn("prints", list);
   if (fresh) printOnTop(fresh);
-  main.innerHTML = scenePage("Radierungen", "版畫冊", "#/saved", `<div class="sc-scene sc-desk prints-scene"><i class="sc-lamp"></i>${list.length ? printsHtml(list) : '<p class="sc-empty">讀完一篇建築，就會收進一張版畫。</p>'}</div>`);
-  wireBack();
-  wirePrints(main.querySelector(".prints-scene"), list);
-  const sc = main.querySelector(".prints-scene"); // laid on the desk among the others, or on top in the portfolio
-  if (fresh) arrive(sc && (sc.classList.contains("spread") ? sc.querySelector(`.pr-mini[data-pick="${list.findIndex((p) => p.date === fresh)}"]`) : sc.querySelector(".pr-top")), { seen: saw("prints", list) });
-  document.title = `版畫冊｜${S.cfg.title}`;
+  cleanup = printsFolioView(main, { list, fresh, seen: saw("prints", list), back: efStation("#/prints") ? "#/prints" : "#/saved", site: S.cfg.title }); // 宮殿穿堂 二、5: the portfolio seen close (prints.js printsFolioView): every print laid out, one in the leather folio; the one come in is laid down once the page has arrived
 }
 // 紀念章 (#/medals, one of 收藏's corners; the owner, 2026-11-19): a month with every issue read through (medals.js).
 const medals = () => medalMonths(publishedIssues(), digestDone(), twNow().date);
@@ -2474,7 +2471,7 @@ function drawEnfilade(at) {
   const DRAWERS = [["stamps", "郵票冊", st, st ? "張" : "還沒有郵票"], ["marks", "劃線本", n, n ? "處劃線" : "還沒有劃線"], ["world", "你讀過的世界", worldPlaces.length, worldPlaces.length ? "處" : "還沒出發"],
     ["museum", "美術館", mul, mul ? "件" : "還沒有作品"], ["poems", "詩箋", pol, pol ? "張" : "還沒有詩箋"], ["prints", "版畫冊", prl, prl ? "張" : "還沒有版畫"], ["medals", "紀念章", mdl, mdl ? "枚" : "還沒有紀念章"],
     ["records", "唱片櫃", rc, rc ? "張" : "還沒有唱片"], ["shelf", "我的書架", bk, bk ? "冊" : "書架空著"], ["list", "收進來的", sv, sv ? "篇" : "還沒有收藏的文章"]];
-  const d = { drawers: DRAWERS, medals: { earned: medals(), first: publishedIssues().map((i) => i.date).sort()[0] || twNow().date }, books, reading, records: rcl, museum: mu, fresh: { museum: freshIn("museum", mu) }, seen: { museum: saw("museum", mu) }, bird: sonder(), at, enter: at === "vorzimmer.axis" && !efStation(cameFrom) };
+  const d = { drawers: DRAWERS, medals: { earned: medals(), first: publishedIssues().map((i) => i.date).sort()[0] || twNow().date }, books, reading, records: rcl, museum: mu.map((w) => ({ ...w, name: `${museumArtist(w.a)}：${museumTitle(w.a) || w.a.title}` })), fresh: { museum: freshIn("museum", mu), records: freshIn("records", rcl), prints: freshIn("prints", prl0) }, seen: { museum: saw("museum", mu) }, bird: sonder(), at, enter: at === "vorzimmer.axis" && !efStation(cameFrom) }; // fresh：新到小銅點（二、5；museum／records／prints 各是 freshIn 的日期，"" 是沒有）
   d.spots = worldPlaces; // 地圖室 kartenzimmer：北牆兩幅掛毯上的金結
   d.recordsFront = (() => { recordsFresh(rcl); const r = frontRecord(rcl); return r ? { date: r.date, ...workName(r.a) } : null; })(); // records: 唱片箱最前面那一張（留聲機要放的、唱盤標籤；音樂廳不 import records.js）
   d.stamps = { list: stl, html: (i) => stampHtml({ ...i, articles: sortArticles(i.articles || [], i.date) }, { earned: true, bird: birdsFound().has(i.date) }) }; // 郵票冊 in the coin room (一、7 粗版): the stamps earned, newest first, drawn as the album page draws them (muenzkabinett.js does not import stamps.js)
@@ -2522,20 +2519,10 @@ async function viewSaved(my) {
     syncNest(S.cfg.nest?.api).then((ok) => { if (ok && room.isConnected) { redrawBird(room); nestSeen(); liveBird(room.querySelector(".sl-bird"), { fly: false }); } });
   }
 }
-// #/saved/list (the letter rack in 收藏's room): the saved articles as numbered rows in the lookbook's manner, the column
-// and the day in spaced small type above the title, the dek under it, the picture a square at the right.
+// #/saved/list (宮殿穿堂 二、5): the letter rack on the 前廳's wall, close (palace/vorzimmer.letters.js): each saved article a clipping tucked under a gilt rod, the last saved on top
 function viewSavedList() {
-  const read = readSet(), rows = savedRows();
-  const row = ({ date, a, k }, i) => {
-    const h = a.hero, th = h?.src ? `<span class="th"><img src="${esc(h.thumb || h.src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>` : "";
-    return `<li><a class="sv${read.has(k) ? " read" : ""}" href="#/a/${date}/${a.column}" style="--i:${i}"><span class="no" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
-      <span class="t"><span class="m"><span class="k">${esc(col(a.column, date).name)}</span><span class="d">${esc(fmtDate(date, "short"))}</span>${read.has(k) ? `<span class="tick" role="img" aria-label="讀過">✓</span>` : ""}</span><b>${esc(a.title)}</b>${a.dek ? `<span class="dek">${esc(a.dek)}</span>` : ""}${a.corrected ? `<span class="corr"><b>更正</b>${esc(a.correction || `${md(a.corrected)} 有更正，見文末`)}</span>` : ""}</span>${th}</a></li>`;
-  };
-  main.innerHTML = `<div class="topbar"><div class="in"><a class="icon-btn" data-back href="#/saved" aria-label="返回">${ICON.back}</a><div class="title">收藏</div></div></div>
-    <div class="wrap sammlung">${rows.length ? `<div class="sec-head"><h2>收進來的</h2><span class="de">Gesammelt</span><span class="note">${rows.length} 篇</span></div><ol class="svl">${rows.map(row).join("")}</ol>`
-      : `<p class="empty">還空空的。讀到喜歡的，按右上角的星星收進來。<br><a href="#/random">或者先隨手翻一篇 →</a></p>`}</div>`;
-  wireBack();
-  document.title = `收進來的｜${S.cfg.title}`;
+  const read = readSet(), rows = savedRows().map(({ date, a, k }) => ({ href: `#/a/${date}/${a.column}`, col: col(a.column, date).name, date: fmtDate(date, "short"), read: read.has(k), title: a.title, dek: a.dek || "", corr: a.corrected ? a.correction || `${md(a.corrected)} 有更正，見文末` : "", thumb: a.hero?.src ? a.hero.thumb || a.hero.src : "" })); // #/saved/list: the old page's fields, as plain data for the vorzimmer rack
+  cleanup = vorzimmerLetters(main, { rows, site: S.cfg.title }); // #/saved/list: back (data-sv-back, no wireBack), the pull-back to the 前廳 and the page's title live in vorzimmer.letters.js
 }
 
 // ——— 劃線本 (Anstreichungen): every pencil line this phone holds, by article, the one marked most recently first ———
@@ -3198,6 +3185,7 @@ async function route(ev) {
   if (efStation(h) && (efMounted() || efStation(h) === "vorzimmer.axis")) morph = null; // 宮殿穿堂: the palace moves its own camera
   if (document.querySelector("body > .pl-sv-veil, body > .pl-sv-leave") || (/^#\/shelf\/[^/]+$/.test(h) && /^#\/shelf\/[^/]+$/.test(cameFrom))) morph = null; // 宮殿穿堂 二、1 書房 (#/shelf, #/marks): into a page the engine pushed in on (its veil on top) or back out (subview.js's leave layer), the engine's camera is the move; a book swapped on the desk (#/shelf/<slug> to the next) is the page's own slide. A cross-fade there only cost a frame, and its draw, run later, came in over a page tapped meanwhile (收藏 as the veil went up: #/saved with the book on screen)
   if (/^#\/records\/./.test(h) && /^#\/records\/./.test(cameFrom)) morph = null; // 宮殿穿堂 二、2: between the records pages (crate, desk, turntable) the page makes its own move (records.js)
+  if (/^#\/museum\/./.test(h) && /^#\/museum\/./.test(cameFrom) && efStation("#/museum")) morph = null; // 宮殿穿堂 二、4: one museum work to the next (museum.js museumWorkView) is the wall sliding under the finger; a cross-fade there would also swallow the next swipe while it ran
   lastTapped = null;
   plateLater = Boolean(art && morph?.to);
   const draw = async () => {

@@ -6,6 +6,9 @@
 //   跟底下的圖一樣兩個時段淡入淡出，看著引擎換圖跟著換（MutationObserver）；到站後挪到 .pl-ov 底下（降臨環火焰的光暈蓋在它上面）。補圖與熱區的資料是 palace/vorzimmer.data.js
 //   （共同底子/blender/palace/rooms/vorzimmer_tex.py --app 產生）。
 // - 平面圖：點了到近看（#/saved/plan）。
+// - 信插（二、5）：熱區是引擎畫的（suite.js 這一站 hot 的 vorzimmer.letters，.pl-hot 底下 href #/saved/list）；點了交給引擎的共同鏡頭
+//   enterSub——從門檻照深度往信插推近，再開 #/saved/list；返回時引擎拉回門檻。引擎在 settle() 叫完 wire 才重寫 .pl-hot 的內容，
+//   所以監聽綁在 .pl-hot 本身（委派），不綁在那個連結上。沒有 enterSub（舊引擎）就直接換網址。
 // 近看站 vorzimmer.plan：每一間一塊熱區（格子，加上從格子邊到房名外緣、至少 44 點高的一條）。蓋好的房間開那一間的門檻
 //   （#/saved/<key>，前廳是 #/saved；一、8 社長 12-06 23:2x「點平面圖之後不要進子畫面」），引擎不走路、直接換場，平面圖上的字飛下來
 //   變成房名（enfilade.js flyCut；字從哪裡起飛由這裡的 planWords 給）；還沒蓋好的房間打開它現在的內頁（舞廳、花園還沒有內頁，蓋好以前不給點）。
@@ -25,6 +28,9 @@ const f = (n) => (Math.round(n * 100) / 100).toString();
 const minutes = () => (Number.isFinite(window.__efMinutes) ? window.__efMinutes : twNow().minutes);
 const item = (st, id) => (st.items || []).find((i) => i.id === id);
 const listCount = (d) => Number(d.drawers.find((x) => x[0] === "list")?.[2]) || 0;
+// 推近進子畫面的錨點（引擎 ready() 照這張在門檻站定時備好推近；門檻站的 items 路由引擎一律當成門檻點得到的網址，認不出來）
+export const routes = { "vorzimmer.letters": "#/saved/list" };
+const enter = (c, spec) => (c.enterSub ? c.enterSub(spec) : ((location.hash = spec.href), Promise.resolve("cut")));
 
 // ——— the long-case clock: blued-steel hands, the hour's with a Breguet ring, the minute's a slender spear; drawn
 // pointing at twelve (1000 units to the dial's width), laid on the dial's four corners, each turned about the centre ———
@@ -49,7 +55,8 @@ function rackHtml(d, mix) {
   const R = rackFor(d);
   if (!R) return "";
   const [x0, y0, x1, y1] = RACK.box, box = `left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px`;
-  return `<img class="pl-vorzimmer-rack" src="${DIR + R[mix.a]}" style="${box}" alt="" draggable="false"><img class="pl-vorzimmer-rack" src="${DIR + R[mix.b]}" style="${box};opacity:${f(mix.t)}" alt="" draggable="false">`;
+  const dd = RACK.d ? ` data-d="${RACK.d}"` : ""; // its depth (m): the engine's moves (push in, walk) carry it with the picture (fasten)
+  return `<img class="pl-vorzimmer-rack"${dd} src="${DIR + R[mix.a]}" style="${box}" alt="" draggable="false"><img class="pl-vorzimmer-rack"${dd} src="${DIR + R[mix.b]}" style="${box};opacity:${f(mix.t)}" alt="" draggable="false">`;
 }
 
 export function overlay(id, d, ctx) {
@@ -99,6 +106,14 @@ export function wire(root, id, d, ctx) {
   } else if (id === "vorzimmer.axis") {
     const pl = item(ctx.st, "vorzimmer.plan");
     if (pl) hot.innerHTML = hotLink("#/saved/plan", "看平面圖", [clampSafe(ctx.bbox(pl.quad))]);
+    const eh = root.querySelector(".pl-hot"), letters = (e) => { // the letter rack: the engine's camera pushes in to it, then the page
+      const a = e.target.closest?.("a[href]");
+      if (!a || a.getAttribute("href") !== routes["vorzimmer.letters"]) return;
+      e.preventDefault();
+      if (root.classList.contains("moving") || !root.isConnected) return;
+      enter(ctx, { href: routes["vorzimmer.letters"], item: "vorzimmer.letters" }); // 站上點（item 寫成字面：重算.sh push_targets 照它排推近關鍵格）
+    };
+    if (eh) { eh.addEventListener("click", letters); off.push(() => eh.removeEventListener("click", letters)); }
     const st = root.querySelector('.pl-st[data-id="vorzimmer.axis"]'), ck = item(ctx.st, "vorzimmer.clock");
     const face = st?.querySelector(".pl-vorzimmer-clock"), R = rackFor(d);
     let timer = 0, last = ctx.mix;
