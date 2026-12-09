@@ -1,0 +1,239 @@
+{
+  "column": "perio",
+  "date": "2026-12-10",
+  "title": "骨高不夠時，6 毫米短植體撐了 5 年",
+  "dek": "上顎後牙骨高不夠：直接放短植體，還是先做上顎竇增高再放長的？一個多中心試驗追到第五年。",
+  "brief": "上顎後牙骨頭不夠高，該直接放短植體，還是先做上顎竇增高再放長的？一個 101 人的試驗追了五年，存活率 98.5% 對 100%，邊緣骨高也沒差。短植體手術較短、費用較低，但目前只有這一個試驗追到五年。",
+  "takeaway": "上顎後牙骨高只剩 5 到 7 毫米、做單顆牙冠時，6 毫米短植體五年存活率 98.5%，邊緣骨高跟上顎竇增高加長植體（100%）沒有顯著差別；手術較短、費用較低，可以和增高並列讓病人選。",
+  "chairside": "您這個位置上方的骨頭比較薄。有研究追蹤五年，直接放短一點的植體，跟先把骨頭墊高再放長植體，植體留下來的比例和骨頭狀況差不多；短的那種手術時間比較短，費用也比較低。",
+  "topic_key": "perio:doi:10.1111/jcpe.13025",
+  "form": "argument",
+  "voice": "colleague",
+  "updated_at": "2026-12-10T00:52:20+08:00",
+  "spoiler": null,
+  "disclaimer": "醫學教學導讀，非個別診療建議。",
+  "hero": {
+    "id": "hero",
+    "kind": "illustration",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Gray1003.png",
+    "width": 600,
+    "height": 468,
+    "alt": "黑白解剖版畫：從右側看的上下顎恆牙，外層骨頭部分移除，露出牙根；上排大臼齒牙根上方的上顎竇被打開。",
+    "caption": "上排大臼齒的牙根就在上顎竇底下方。牙掉了以後，竇底下方剩下的骨頭有時太薄，放不下一般長度的植體。",
+    "credit": "Henry Vandyke Carter 繪，Henry Gray《Anatomy of the Human Body》（1918 年版）圖 1003，原圖標注依 Spalteholz",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gray1003.png",
+    "made": "1858 年以前"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "**6 毫米的短植體**，種在上顎後牙、骨頭只剩 5 到 7 毫米的地方，五年後還在不在？有一個多中心試驗追到了答案：短植體那組五年存活率 98.5%，掉了 1 支。另一組先做上顎竇增高、再放 11 到 15 毫米的長植體，五年是 100%。差距在統計上不顯著。"
+    },
+    {
+      "type": "p",
+      "text": "這個試驗由瑞士蘇黎世大學的 **Daniel Thoma** 和 Christoph Hämmerle 帶頭，維也納、波蘭什切青、西班牙和美國康乃狄克大學的團隊一起收病人。負重 1 年的結果 2015 年刊出，3 年在 2017 年，5 年資料 2018 年 11 月登在 *J Clin Periodontol*。"
+    },
+    {
+      "type": "p",
+      "text": "上顎後牙缺牙、骨頭不夠，要不要開上顎竇，是診間會碰到的決定。同一題有兩篇系統性回顧，就是把現有試驗收齊合起來算的研究，等級較高，但只追到 1 年和 3 年。五年這一問要看這篇。"
+    },
+    {
+      "type": "h",
+      "text": "先複習：骨頭為什麼不夠"
+    },
+    {
+      "type": "p",
+      "text": "上排大臼齒的牙根上方就是上顎竇。牙掉了以後，竇底下的骨頭有時候太薄，上顎竇本身也可能變大，一般長度的植體就放不下。傳統做法是**上顎竇增高術**：把竇底墊高，填自己的骨頭或骨替代材料，再放長植體。另一條路是乾脆用短植體，不動上顎竇。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "photo",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Externer_Sinuslift_mit_Implantation_Regio_26_-_Pr%C3%A4paration_bukkales_Knochenfenster_Sinus.jpg",
+      "width": 449,
+      "height": 604,
+      "alt": "口內手術照片：上顎左側後牙區牙齦翻開，頰側骨壁上磨出一個骨窗。",
+      "caption": "側窗式上顎竇增高的一個步驟：在上顎竇的頰側骨壁磨出骨窗。上傳者標注為 26 部位、同時植入植體的病例，與本文的試驗受試者無關。",
+      "credit": "Drmscmuc（Wikimedia Commons，自攝）",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Externer_Sinuslift_mit_Implantation_Regio_26_-_Pr%C3%A4paration_bukkales_Knochenfenster_Sinus.jpg",
+      "made": "2019 年上傳"
+    },
+    {
+      "type": "h",
+      "text": "試驗怎麼做"
+    },
+    {
+      "type": "p",
+      "text": "收的是上顎後牙部分缺牙、剩餘骨高 5 到 7 毫米的病人，一共 101 人、137 支植體。抽籤分兩組：一組直接放 6 毫米短植體；一組做側窗式上顎竇增高，同時植骨、放 11 到 15 毫米的長植體。兩組都在植入 6 個月後裝單顆牙冠，負重後 1、3、5 年回來檢查。"
+    },
+    {
+      "type": "svg",
+      "title": "骨高只剩 5–7 毫米：試驗裡的兩條路",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 440\">\n<rect class=\"paper\" x=\"0\" y=\"0\" width=\"720\" height=\"440\"/>\n<text class=\"ink\" x=\"20\" y=\"30\" font-size=\"17\" font-weight=\"bold\">骨高只剩 5–7 毫米：試驗裡的兩條路</text>\n<text class=\"muted\" x=\"20\" y=\"52\" font-size=\"12\">上顎後牙縱切面示意，不按比例；依 Thoma 等 2015–2018 年試驗摘要繪製</text>\n<rect class=\"soft\" x=\"40\" y=\"80\" width=\"280\" height=\"120\" rx=\"6\"/>\n<text class=\"muted\" x=\"180\" y=\"110\" font-size=\"13\" text-anchor=\"middle\">上顎竇</text>\n<rect class=\"gold\" fill-opacity=\"0.35\" x=\"40\" y=\"200\" width=\"280\" height=\"70\"/>\n<text class=\"ink\" x=\"60\" y=\"240\" font-size=\"12\">剩下的骨 5–7 毫米</text>\n<rect class=\"muted\" fill-opacity=\"0.45\" x=\"165\" y=\"215\" width=\"30\" height=\"55\" rx=\"5\"/>\n<rect class=\"soft\" stroke-width=\"1.5\" x=\"150\" y=\"270\" width=\"60\" height=\"90\" rx=\"10\"/>\n<text class=\"muted\" x=\"180\" y=\"320\" font-size=\"11\" text-anchor=\"middle\">牙冠</text>\n<text class=\"accent\" x=\"180\" y=\"395\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\">短植體組：6 毫米</text>\n<text class=\"ink\" x=\"180\" y=\"418\" font-size=\"12\" text-anchor=\"middle\">不動上顎竇；冠根比 1.86</text>\n<rect class=\"soft\" x=\"400\" y=\"80\" width=\"280\" height=\"120\" rx=\"6\"/>\n<text class=\"muted\" x=\"540\" y=\"104\" font-size=\"13\" text-anchor=\"middle\">上顎竇</text>\n<path class=\"gold\" fill-opacity=\"0.6\" d=\"M455 200 Q540 120 625 200 Z\"/>\n<text class=\"ink\" x=\"540\" y=\"190\" font-size=\"11\" text-anchor=\"middle\">側窗植骨</text>\n<rect class=\"gold\" fill-opacity=\"0.35\" x=\"400\" y=\"200\" width=\"280\" height=\"70\"/>\n<rect class=\"muted\" fill-opacity=\"0.45\" x=\"525\" y=\"140\" width=\"30\" height=\"130\" rx=\"5\"/>\n<rect class=\"soft\" stroke-width=\"1.5\" x=\"510\" y=\"270\" width=\"60\" height=\"90\" rx=\"10\"/>\n<text class=\"muted\" x=\"540\" y=\"320\" font-size=\"11\" text-anchor=\"middle\">牙冠</text>\n<text class=\"accent\" x=\"540\" y=\"395\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\">增高組：11–15 毫米</text>\n<text class=\"ink\" x=\"540\" y=\"418\" font-size=\"12\" text-anchor=\"middle\">上顎竇增高同時植骨；冠根比 0.99</text>\n</svg>",
+      "caption": "示意，不按比例。左：短植體組直接放 6 毫米植體；右：增高組做側窗式上顎竇增高、同時植骨並放 11–15 毫米植體。兩組都在植入 6 個月後裝單顆牙冠。冠根比（牙冠高度除以植體長度）為負重 1 年時的平均值。依 Thoma 等 2015、2018 年與 Pohl 等 2017 年、Schincaglia 等 2015 年摘要繪製。",
+      "credit": "本報原創圖解"
+    },
+    {
+      "type": "p",
+      "text": "五年時回來 90 人、124 支植體，流失 10%。邊緣骨高，就是 X 光上植體頸部周圍骨頭的位置，短植體組平均 0.54 毫米，增高組 0.46 毫米，沒有差別。生物和技術性併發症、病人自己填的生活品質問卷，兩組都沒有顯著差異。"
+    },
+    {
+      "type": "quote",
+      "text": "兩種治療方式都適用於萎縮上顎後牙區的植體治療，在存活率、邊緣骨高（變化）、病人自評結果與技術／生物併發症上都沒有差異。",
+      "original": "Both treatment modalities were suitable for implant therapy in the atrophied posterior maxilla revealing no differences in terms of survival rates, marginal bone levels (changes), patient-reported outcomes and technical/biological complications.",
+      "cite": "Thoma 等 2018，5 年資料摘要結論；本文自譯"
+    },
+    {
+      "type": "h",
+      "text": "短植體省在開刀那天"
+    },
+    {
+      "type": "p",
+      "text": "1 年的報告算過帳：短植體組平均手術 52.6 分鐘、費用 941 歐元；增高組 74.6 分鐘、1946 歐元。作者口氣很保守，只說短植體在短期不適、時間和價格上「可能」比較有利。"
+    },
+    {
+      "type": "p",
+      "text": "2014 年那篇 **Cochrane** 系統性回顧收了 4 篇試驗、102 人，比較 5 到 8.5 毫米的短植體和上顎竇增高。做增高的部位併發症比較多，勝算約是 4.77 倍，95% 信賴區間 1.79 到 12.71。列出來的有鼻竇炎、感染、出血；從病人身上取骨的話，還可能傷到神經、影響走路。"
+    },
+    {
+      "type": "table",
+      "title": "6 毫米短植體 vs 上顎竇增高加長植體，數字一次看",
+      "head": [
+        "項目",
+        "短植體組（6 毫米）",
+        "增高組（11–15 毫米）",
+        "出處"
+      ],
+      "rows": [
+        [
+          "平均手術時間",
+          "52.6 分鐘",
+          "74.6 分鐘",
+          "Thoma 等 2015（Part 1）"
+        ],
+        [
+          "平均費用",
+          "941 歐元",
+          "1946 歐元",
+          "同上"
+        ],
+        [
+          "冠根比（負重 1 年）",
+          "1.86 ± 0.23",
+          "0.99 ± 0.17",
+          "Schincaglia 等 2015（Part 2）"
+        ],
+        [
+          "植體存活（負重 3 年）",
+          "100%",
+          "100%",
+          "Pohl 等 2017"
+        ],
+        [
+          "植體存活（負重 5 年，以病人計）",
+          "98.5%（掉 1 支）",
+          "100%（p = 0.49）",
+          "Thoma 等 2018"
+        ],
+        [
+          "平均邊緣骨高（負重 5 年）",
+          "0.54 ± 0.87 毫米",
+          "0.46 ± 1.00 毫米（p = 0.34）",
+          "同上"
+        ],
+        [
+          "5 年回診",
+          "60 支植體",
+          "64 支植體",
+          "同上；共 90 人，流失 10%"
+        ]
+      ],
+      "caption": "依四篇試驗報告的 PubMed 摘要整理，非原表轉載。生物與技術性併發症、OHIP-49 病人自評在 5 年時兩組都沒有顯著差異（Thoma 等 2018）。"
+    },
+    {
+      "type": "h",
+      "text": "哪裡還不夠硬"
+    },
+    {
+      "type": "p",
+      "text": "我還不會把它當成定案。"
+    },
+    {
+      "type": "list",
+      "items": [
+        "只有一個試驗、101 個人。密西根大學 **Hom-Lay Wang** 團隊 2019 年的統合分析收了 18 篇試驗，也說 6 毫米以下的短植體到 3 年為止跟 10 毫米以上的長植體相當，但長期效果還要再研究。",
+        "冠根比，就是牙冠高度除以植體長度，差很多：1 年時短植體組 1.86，增高組 0.99。不過 1 年時，冠根比跟邊緣骨高沒有相關。",
+        "Wang 團隊那篇也看到，長植體的假牙併發症比較少。",
+        "1 年時短植體組的探診出血比較多。Cochrane 的合併證據只追到負重 1 年，品質評為中等。"
+      ]
+    },
+    {
+      "type": "h",
+      "text": "明天怎麼用"
+    },
+    {
+      "type": "p",
+      "text": "骨高 5 到 7 毫米、做單顆牙冠的上顎後牙，6 毫米短植體可以正式擺上桌，跟上顎竇增高一起讓病人選。開刀時間短、錢少，五年存活和骨高跟長植體打平。骨頭比 5 毫米更少，或要做連在一起的牙冠，這個試驗沒做過，就別硬套。"
+    },
+    {
+      "type": "paper",
+      "citation": "Thoma DS, Haas R, Sporniak-Tutak K, Garcia A, Taylor TD, Hämmerle CHF. Randomized controlled multicentre study comparing short dental implants (6 mm) versus longer dental implants (11-15 mm) in combination with sinus floor elevation procedures: 5-Year data. *J Clin Periodontol*. 2018;45(12):1465–1474.",
+      "doi": "10.1111/jcpe.13025",
+      "pmid": "30341961",
+      "link": "https://doi.org/10.1111/jcpe.13025",
+      "evidence": "多中心隨機對照試驗：101 人、137 支植體，負重後追蹤 5 年",
+      "design": "多中心隨機對照試驗：上顎後牙骨高 5–7 毫米者隨機分為 6 毫米短植體，或 11–15 毫米長植體加上顎竇植骨；植入 6 個月後裝單顆牙冠，負重 1、3、5 年回診；無母數統計",
+      "sample": "101 人、137 支植體；5 年回診 90 人、124 支（短植體 60、增高 64），流失 10%",
+      "question": "上顎後牙骨高只剩 5–7 毫米時，6 毫米短植體能不能和上顎竇增高加長植體一樣撐過 5 年？",
+      "access": "依 PubMed 摘要整理（本篇及同一試驗 2015 年 Part 1、Part 2 與 2017 年 3 年報告）；Wiley 全文未讀"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Randomized controlled multicentre study comparing short dental implants (6 mm) versus longer dental implants (11-15 mm) in combination with sinus floor elevation procedures: 5-Year data",
+      "publisher": "Journal of Clinical Periodontology（Thoma DS、Haas R、Sporniak-Tutak K、Garcia A、Taylor TD、Hämmerle CHF）",
+      "date": "2018-11-25",
+      "url": "https://doi.org/10.1111/jcpe.13025",
+      "note": "主角文獻。J Clin Periodontol 2018;45(12):1465–1474（PubMed 30341961 efetch 與 Crossref 核對，線上 2018-11-25）。讀 PubMed 摘要；全文未讀。"
+    },
+    {
+      "title": "Randomized controlled multicentre study comparing short dental implants (6 mm) versus longer dental implants (11-15 mm) in combination with sinus floor elevation procedures. Part 1: demographics and patient-reported outcomes at 1 year of loading",
+      "publisher": "Journal of Clinical Periodontology（Thoma DS、Haas R、Tutak M、Garcia A、Schincaglia GP、Hämmerle CHF）",
+      "date": "2014-12-26",
+      "url": "https://doi.org/10.1111/jcpe.12323",
+      "note": "J Clin Periodontol 2015;42(1):72–80（PMID 25418606）。依摘要：手術時間、費用、OHIP、1 年存活。"
+    },
+    {
+      "title": "Randomized controlled multicenter study comparing short dental implants (6 mm) versus longer dental implants (11-15 mm) in combination with sinus floor elevation procedures. Part 2: clinical and radiographic outcomes at 1 year of loading",
+      "publisher": "Journal of Clinical Periodontology（Schincaglia GP、Thoma DS、Haas R 等）",
+      "date": "2015-11-27",
+      "url": "https://doi.org/10.1111/jcpe.12465",
+      "note": "J Clin Periodontol 2015;42(11):1042–1051（PMID 26425812）。依摘要：冠根比、探診出血、邊緣骨高。"
+    },
+    {
+      "title": "Short dental implants (6 mm) versus long dental implants (11-15 mm) in combination with sinus floor elevation procedures: 3-year results from a multicentre, randomized, controlled clinical trial",
+      "publisher": "Journal of Clinical Periodontology（Pohl V、Thoma DS、Sporniak-Tutak K 等）",
+      "date": "2017-03-06",
+      "url": "https://doi.org/10.1111/jcpe.12694",
+      "note": "J Clin Periodontol 2017;44(4):438–445（PMID 28081288）。依摘要：3 年存活、邊緣骨高、側窗式增高同時植骨。"
+    },
+    {
+      "title": "Interventions for replacing missing teeth: augmentation procedures of the maxillary sinus",
+      "publisher": "Cochrane Database of Systematic Reviews（Esposito M、Felice P、Worthington HV）",
+      "date": "2014-05-13",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10821778/",
+      "note": "Cochrane Database Syst Rev 2014;(5):CD008397.pub2（PMID 24825543，DOI 10.1002/14651858.CD008397.pub2）。讀 PMC 收錄的摘要與白話摘要：短植體對上顎竇增高 4 篇、102 人，證據品質中等，併發症 OR 4.77。"
+    },
+    {
+      "title": "Meta-analysis of randomized clinical trials comparing clinical and patient-reported outcomes between extra-short (≤6 mm) and longer (≥10 mm) implants",
+      "publisher": "Journal of Clinical Periodontology（Ravidà A、Wang IC、Barootchi S、Askar H、Tavelli L、Gargallo-Albiol J、Wang HL）",
+      "date": "2018-11-29",
+      "url": "https://doi.org/10.1111/jcpe.13026",
+      "note": "J Clin Periodontol 2019;46(1):118–142（PMID 30362137）。依 PubMed 摘要；摘要無效果量與信賴區間，只取方向。"
+    }
+  ]
+}
