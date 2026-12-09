@@ -5,7 +5,8 @@
 // 淺顯＝短句、一段一件事、先講怎麼做，數字講成「大約十天一次」，從 species.json 的 rules 算，不手抄、不放百分比。
 // 只講怎麼玩，不是名冊：示範只用赤紋雨蠑螈那一條線（試玩頁就是牠）；沒遇過的稀有、傳說、異色不放真圖（傳說畫空的金框，
 // 異色只放三個色票蓋在剪影上）。另一種讀法（直接放各族代表的真圖）沒做。
-// 問博物學家、稀有現身推播兩段等三、13 定了再補（那兩樣還在做）。
+// 問博物學家、稀有現身推播（三、13，12-10 02:3x `[x]`）：細節照窗 10 回覆與 game.js「稀有現身推播」、book.js askable()。
+// 「問博士」那段跟圖鑑同一個條件才出現（加入過後院）；推播那段人人都有（開了出刊通知就收得到）。
 //
 // 只有這個檔與 guide.css 屬於這頁；路由在 app.js（#/bailing/guide[/<段>] → mountGuide({ back })，回收拾函式）。
 // 全螢幕掛在 body 上（#main 有 translate；照 book.js）。class 前綴 bl-gd-，不寫 localStorage。
@@ -55,6 +56,8 @@ function daysWord(d) { // 平均幾天一次 → 話
 }
 const oneIn = (p) => (p > 0 ? zhNum(Math.round(1 / p)) : "很多");
 const fleeWord = (p) => (p < 0.2 ? "很少逃" : p < 0.45 ? "有時會逃" : "多半會逃");
+// 圖鑑出不出「問博士」的條件（照 book.js askable() 原樣：加入過後院；預覽站的假伺服器也算）
+const askable = () => { try { if (typeof window.__blAsk === "function") return true; const n = JSON.parse(localStorage.getItem("rm.nest") || "null"); return !!(n && typeof n.code === "string" && n.me); } catch { return false; } };
 const md = (s) => { const [m, d] = String(s).split("-").map(Number); return `${m} 月 ${d} 日`; };
 
 // ——— 器物與小插圖（器物借遭遇、圖鑑真的畫法；沒有現成的才在這裡用同一套描金、墨線畫） ———
@@ -206,6 +209,10 @@ function chapters(D) {
       { key: "trace", h: "先見蹤跡",
         fig: `<div class="bl-gd-slipfig"><img class="bl-gd-mark2" src="${esc(ART("trace/water.svg"))}" alt=""><span class="bl-gd-slip">${esc(slipText)}</span></div>`,
         p: ["有動靜的那一處，先只看得到一個記號。", "點記號，鏡子下面掛出一張紙條，寫著牠留下的痕跡；認得的會連名字一起寫。", "再點記號或紙條，牠就現身。"] },
+      { key: "push", h: "博士的便條（手機通知）",
+        fig: `<div class="bl-gd-note"><span class="bl-gd-noteapp">知更鳥</span><b>阿姆澤爾博士的便條</b><span>溫室外的灌木叢有不尋常的動靜……</span></div>`,
+        p: ["設定裡開了「出刊通知」、玩過百靈誌的手機，就收得到。", "某個時辰窗外來了稀有或傳說、你還沒打開觀測鏡，手機會在那個時辰裡推一則博士的便條（早上七點到晚上十一點半之間）。",
+          "便條不說是哪一隻；點開就到觀測鏡，看到的一定是牠。", "那個時辰已經打開看過就不推；那天沒開過 app 也不會有。稀有和傳說本來就少，不常收到。不想收，關掉出刊通知就好。"] },
     ] },
     { key: "catch", title: "收服", secs: [
       { key: "throw", h: "按住、等最亮、往上滑",
@@ -284,6 +291,10 @@ function chapters(D) {
       { key: "sets", h: "套組與族印", fig: lampSvg(),
         p: [`有${zhNum(sets.length)}套名單，例如「${esc(sets[0]?.zh || "")}」「${esc(sets[1]?.zh || "")}」。收齊一套，圖鑑「溫室」紙上多亮一盞燈、多一枚銅章。`,
           `一族${zhNum(sealN)}種全收齊（傳說不算），那一族目錄紙的抬頭蓋上族印：${fams.map((f) => esc(f.seal?.zh || "")).filter(Boolean).join("、")}。`] },
+      ...(askable() ? [{ key: "ask", h: "問博士",
+        fig: `<div class="bl-gd-row"><span class="bl-gd-chip">帶牠隨行</span><span class="bl-gd-chip is-ask">問博士</span></div>`,
+        p: ["圖鑑收到的那一頁，「帶牠隨行」旁邊有一顆「問博士」。", "問阿姆澤爾博士這一種的事：有三個現成的問題可以點，也可以自己打。",
+          "圖鑑沒寫的，博士會推想，並且講明是推想。每天最多四十題，跟「問這篇」合計，整個後院一起算。", "每一種留最近五則問答；不要了，按兩次「清除問答」。"] }] : []),
     ] },
   ];
 }

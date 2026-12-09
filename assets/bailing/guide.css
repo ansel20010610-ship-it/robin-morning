@@ -155,6 +155,15 @@ html.bl-gd-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); }
 .bl-gd-letter { position: relative; display: flex; width: 80px; height: 72px; align-items: center; justify-content: center; pointer-events: none; }
 .bl-gd-letter > * { transform: scale(1.7); }
 
+.bl-gd-note { display: flex; flex-direction: column; gap: 2px; width: 270px; padding: 10px 14px 11px; border-radius: 14px; background: rgba(250, 246, 236, .92);
+  box-shadow: 0 6px 16px -6px rgba(40, 24, 6, .55), inset 0 0 0 .6px rgba(60, 40, 20, .25); font-family: -apple-system, "PingFang TC", sans-serif; }
+.bl-gd-note .bl-gd-noteapp { font-size: 12px; color: #7a6a58; letter-spacing: .04em; }
+.bl-gd-note b { font-size: 14px; color: #1d150c !important; font-weight: 600; }
+.bl-gd-note span:last-child { font-size: 13px; color: #3d2c1c; }
+.bl-gd-chip { display: inline-block; height: 30px; padding: 0 12px; font-weight: 600; font-size: 13px; line-height: 30px; letter-spacing: .12em; color: #3a2507; border-radius: 2px;
+  background: linear-gradient(180deg, #f1d590 0%, #d3a24d 44%, #a0702a 100%); box-shadow: inset 0 1px 0 rgba(255, 246, 220, .8), inset 0 -1px 0 rgba(60, 36, 8, .6), 0 1px 2px rgba(40, 24, 6, .45); }
+.bl-gd-chip.is-ask { color: #7a1018; }
+
 @media (prefers-reduced-motion: reduce) {
   .bl-guide, .bl-gd-art > *, .bl-gd-sil, .bl-gd-pcell > *, .bl-gd-scene img { transition: none; }
   .bl-gd-tap { animation: none; opacity: .8; }
