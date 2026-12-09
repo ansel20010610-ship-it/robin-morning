@@ -26,7 +26,7 @@
  "alpha": true,
  "slots": {
   "noon": "garten.axis/noon.0af19dc2.webp",
-  "night": "garten.axis/night.066080ce.webp"
+  "night": "garten.axis/night.c7b4c377.webp"
  },
  "bytes": {
   "noon": {
@@ -34,7 +34,7 @@
    "quality": 86
   },
   "night": {
-   "bytes": 81272,
+   "bytes": 81316,
    "quality": 86
   }
  },

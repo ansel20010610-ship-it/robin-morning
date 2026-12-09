@@ -26,7 +26,7 @@
  "alpha": true,
  "slots": {
   "noon": "garten.pool/noon.603c8196.webp",
-  "night": "garten.pool/night.d039b865.webp"
+  "night": "garten.pool/night.c462ea97.webp"
  },
  "bytes": {
   "noon": {
@@ -34,7 +34,7 @@
    "quality": 86
   },
   "night": {
-   "bytes": 160892,
+   "bytes": 160784,
    "quality": 86
   }
  },
@@ -107,7 +107,7 @@
     ],
     "night": [
      148,
-     111,
+     110,
      84
     ]
    }
