@@ -3249,7 +3249,7 @@ async function drawRoute(h, art, my) {
   else if (h.startsWith("#/records")) viewRecords();
   else if (h.startsWith("#/medals")) viewMedals();
   else if (h.startsWith("#/games")) viewGames();
-  else if (h.startsWith("#/ballsaal")) { drawEnfilade(efStation(h) || "ballsaal.axis"); document.title = `棕櫚溫室｜${S.cfg.title}`; } // 宮殿穿堂 (三、6): the palm house, room 10; 百靈誌 lives in it from 三、12 (rooms/ballsaal.js: the creatures on its perches, the companion card)
+  else if (h.startsWith("#/ballsaal")) { drawEnfilade(efStation(h) || "ballsaal.axis"); document.title = `棕櫚溫室｜${S.cfg.title}`; } // 宮殿穿堂 (三、6): the palm house, room 10; 三、12 (rooms/ballsaal.js): the eggs, the set lamps and medals, the family seals; at the pool tapping the water opens 百靈誌's book
   else if (h.startsWith("#/wish")) { drawEnfilade(efStation(h) || "garten.axis"); document.title = `許願池｜${S.cfg.title}`; } // 宮殿穿堂 (三、17): the garden and its wishing pool, out past the palm house — coins and wishes come with the full version
   else if (h.startsWith("#/prints")) viewPrints();
   else if (h.startsWith("#/poems")) viewPoems();
@@ -3262,7 +3262,7 @@ async function drawRoute(h, art, my) {
   else if (h.startsWith("#/concerts")) await viewConcerts(my);
   else if (/^#\/bailing\/?$/.test(h) || h.startsWith("#/bailing/scope")) { const mod = await import("./bailing/scope.js"); if (my === routeSeq) { const z = lensZ; if (!z) main.innerHTML = ""; cleanup = mod.mountScope(z && { ...z, behind: () => { if (my === routeSeq) { main.innerHTML = ""; window.scrollTo(0, 0); } } }); document.title = `百靈誌｜${S.cfg.title}`; } } // 百靈誌觀測鏡（三、10：首頁小觀測鏡點進來；全螢幕，掛在 body 上；遭遇在這頁裡開）
   else if (h.startsWith("#/bailing/try")) { const mod = await import("./bailing/try.js"); if (my === routeSeq) { main.innerHTML = ""; cleanup = mod.mountTry(); document.title = `百靈誌｜${S.cfg.title}`; } } // 百靈誌樣張：30 秒遭遇頁（全螢幕，掛在 body 上；#main 有 translate，fixed 會跟著它走）
-  else if (h.startsWith("#/bailing/book")) { const mod = await import("./bailing/book.js"); if (my === routeSeq) { main.innerHTML = ""; cleanup = mod.mountBook(h.split("/")[3]); document.title = `百靈誌｜${S.cfg.title}`; } } // 百靈誌三隻圖鑑頁（全螢幕，掛在 body 上；#/bailing/book/<id> 直接開那一隻）
+  else if (h.startsWith("#/bailing/book")) { const mod = await import("./bailing/book.js"); if (my === routeSeq) { main.innerHTML = ""; cleanup = mod.mountBook(h.split("/")[3], { back: efStation(cameFrom) ? cameFrom : "" }); document.title = `百靈誌｜${S.cfg.title}`; } } // 百靈誌三隻圖鑑頁（全螢幕，掛在 body 上；#/bailing/book/<id> 直接開那一隻）
   else viewFront();
 }
 

@@ -1,22 +1,13 @@
-/* 棕櫚溫室 Palmenhaus（宮殿穿堂 10 號房；三、12 粗版）。圖上的（.pl-ov 裡，圖的像素）：棲位上的生靈、蛋、燈、銅章、族印、溜出去的那一隻；
-   點按層（百分比）；夥伴卡（CSS px，蓋在宮殿上）。只動 transform 與 opacity；不用 filter、blend mode。 */
+/* 棕櫚溫室 Palmenhaus（宮殿穿堂 10 號房；三、12）。圖上的（.pl-ov 裡，圖的像素）：蛋、燈、銅章、族印；
+   點按層（百分比）：池邊站的池水 → 圖鑑。只動 transform 與 opacity；不用 filter、blend mode。 */
 
-/* ——— 生靈 ——— */
-.pl-ballsaal-it.pl-ballsaal-in, .pl-ballsaal-stray.pl-ballsaal-in { animation: pl-ballsaal-in .9s ease-out both; }
+.pl-ballsaal-it.pl-ballsaal-in { animation: pl-ballsaal-in .9s ease-out both; }
 @keyframes pl-ballsaal-in { from { opacity: 0; } to { opacity: 1; } }
-.pl-ballsaal-cr, .pl-ballsaal-stray { position: absolute; pointer-events: none; }
-.pl-ballsaal-cr > *, .pl-ballsaal-stray > * { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-.pl-ballsaal-lids { pointer-events: none; }
-.pl-ballsaal-dk { display: block; background: #0d1416; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
-.pl-ballsaal-sleep { transform: translateY(2%) scaleY(.94); transform-origin: 50% 100%; } /* 睡著：縮一點、眼皮闔上 */
-.pl-ballsaal-hide { -webkit-clip-path: inset(0 0 55% 0); clip-path: inset(0 0 55% 0); transform: translateY(38%); } /* 躲雨：鑽到葉下，只露上半 */
-.pl-ballsaal-stray.pl-ballsaal-home { transition: transform .65s ease-in, opacity .65s ease; transform: translateY(-14%) scale(.6); opacity: 0; }
 
 /* ——— 博物桌上的蛋與苔巢 ——— */
 .pl-ballsaal-egg, .pl-ballsaal-nest { position: absolute; display: block; pointer-events: none; }
 .pl-ballsaal-egg > svg { width: 100%; height: 100%; display: block; }
 .pl-ballsaal-nest { border-radius: 50%; background: radial-gradient(closest-side, rgba(84, 98, 52, .95), rgba(62, 74, 38, .85) 60%, rgba(40, 46, 24, 0)); }
-.pl-ballsaal-crack > svg path:first-child { stroke-dasharray: none; }
 .pl-ballsaal-crack::after { content: ""; position: absolute; left: 30%; top: 30%; width: 40%; height: 18%; border-top: 1px solid #4b3720; transform: rotate(-18deg); }
 
 /* ——— 穹頂下緣的燈（套組） ——— */
@@ -35,26 +26,7 @@
 .pl-ballsaal-seal { border-radius: 22%; background: radial-gradient(75% 75% at 36% 30%, #e7c98e 0%, #b88a45 42%, #7c5620 80%, #4a3110 100%); }
 .pl-ballsaal-seal::after { content: ""; position: absolute; inset: 26%; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(60, 38, 8, .55), inset 1px 1px 0 2px rgba(255, 230, 170, .25); }
 
-/* ——— 點按層（.pl-hot 後面；百分比座標） ——— */
+/* ——— 點按層（.pl-hot 後面；百分比座標）：池水 ——— */
 .pl-ballsaal-tap { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 804 / 1748; pointer-events: none; z-index: 1; }
-.pl-ballsaal-tap > button { position: absolute; display: block; pointer-events: auto; padding: 0; margin: 0; border: 0; background: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; cursor: pointer; }
-.pl.moving .pl-ballsaal-tap > button { pointer-events: none; }
-
-/* ——— 夥伴卡（CSS px） ——— */
-.pl-ballsaal-sheet { position: absolute; inset: 0; z-index: 6; display: flex; align-items: flex-end; justify-content: center; padding: 0 14px 150px; background: rgba(8, 14, 12, .28); animation: pl-ballsaal-in .25s ease-out both; }
-.pl-ballsaal-sheet.pl-ballsaal-going { transition: opacity .3s ease; opacity: 0; }
-.pl-ballsaal-card { position: relative; width: min(360px, 100%); padding: 16px 18px 18px; border-radius: 6px; color: #2a2418; font-family: var(--serif, "Noto Serif TC", serif);
-  background: linear-gradient(170deg, #f6efdc, #ece0c2); box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(150, 118, 60, .5), inset 0 0 0 5px rgba(246, 239, 220, 1), inset 0 0 0 6px rgba(170, 136, 70, .55); }
-.pl-ballsaal-pic { position: relative; width: 100%; aspect-ratio: 4 / 3; margin: 0 0 6px; }
-.pl-ballsaal-name { font-size: 20px; letter-spacing: .06em; text-align: center; }
-.pl-ballsaal-name small { display: block; font-size: 12px; color: #6a5a3c; letter-spacing: .1em; margin-top: 2px; }
-.pl-ballsaal-state, .pl-ballsaal-skill { margin: 6px 0 0; font-size: 14px; line-height: 1.55; text-align: center; color: #4a3e28; }
-.pl-ballsaal-mates { display: flex; justify-content: center; gap: 10px; margin: 12px 0 4px; }
-.pl-ballsaal-slot { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #9a7a3e; }
-.pl-ballsaal-slot.pl-ballsaal-filled { background: radial-gradient(70% 70% at 35% 30%, #f4d79a, #b8873c 70%, #7a5420); box-shadow: none; }
-.pl-ballsaal-acts { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
-.pl-ballsaal-acts > button, .pl-ballsaal-acts > a { flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 4px; font: inherit; font-size: 15px; text-decoration: none;
-  color: #f6efdc; background: #3e4a34; border: 0; box-shadow: inset 0 0 0 1px rgba(220, 196, 140, .5); }
-.pl-ballsaal-acts > a { color: #3e4a34; background: none; box-shadow: inset 0 0 0 1px rgba(62, 74, 52, .6); }
-.pl-ballsaal-acts > button[disabled] { opacity: .5; }
-.pl-ballsaal-x { position: absolute; right: 6px; top: 4px; width: 40px; height: 40px; border: 0; background: none; font-size: 24px; color: #6a5a3c; }
+.pl-ballsaal-pool { position: absolute; display: block; pointer-events: auto; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; cursor: pointer; }
+.pl.moving .pl-ballsaal-pool { pointer-events: none; }

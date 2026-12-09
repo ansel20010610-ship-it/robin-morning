@@ -649,41 +649,24 @@ console.log("19 天象：月相、頭頂的星座、星夜獸");
   delete window.__blMoon;
 }
 
-console.log("20 溫室與夥伴（三、12）：住民、隨行、溜出溫室、存檔");
+console.log("20 水池圖鑑與夥伴（三、12）：隨行、蛋、套組族印、存檔（溫室不住生靈，社長 12-09 22:5x）");
 {
   await fresh("test-dev-0031");
   at("2026-12-08", 720);
   const h0 = G.house();
-  ok(h0.residents.length === 0 && h0.party.length === 0 && h0.stray === null && h0.sets.length === 8 && h0.seals.length === 6, "新玩家：溫室空的、沒人隨行、沒溜出去；8 套組、6 族印");
-  window.__blGrant = { ids: ["fuenfton1", "frosch2", "eule3", "nacht2", "molch2"] };
+  ok(h0.party.length === 0 && h0.eggs.length === 0 && h0.sets.length === 8 && h0.seals.length === 6 && !("residents" in h0) && !("stray" in h0), "新玩家：沒人隨行、沒蛋；8 套組、6 族印；沒有住民與溜出");
+  ok(typeof G.stray === "undefined" && typeof G.strayBack === "undefined", "溜出溫室拿掉了（沒有 stray／strayBack）");
+  window.__blGrant = { ids: ["fuenfton1", "frosch2", "eule3", "nacht2", "molch2"], eggs: [1, 4] };
   const h1 = G.house();
-  ok(h1.residents.length === 5 && G.dex("frosch2").got && G.dex("frosch2").rep, `__blGrant：五種住進來（${h1.residents.map((r) => r.zh).join("、")}），圖鑑有代表那一隻`);
-  ok(G.house().residents.length === 5, "__blGrant 同一個物件只用一次");
-  const eu = h1.residents.find((r) => r.id === "eule3"), fu = h1.residents.find((r) => r.id === "fuenfton1"), sp = G.species("eule3");
-  ok(h1.slot === "day" && !eu.awake && fu.awake && eu.perch === sp.perch, `作息：中午（${h1.slot}）滿月大梟睡著（出沒 ${sp.where.slot.join("/")}）、五音雛雀醒著；棲位 ${eu.perch}`);
-  at("2026-12-08", 1320);
-  const hn = G.house();
-  ok(hn.slot === "night" && hn.residents.find((r) => r.id === "eule3").awake && !hn.residents.find((r) => r.id === "fuenfton1").awake, "夜裡（22:00）反過來：大梟醒著、雛雀睡著");
-  at("2026-12-08", 720);
+  ok(G.dex("frosch2").got && G.dex("frosch2").rep && h1.eggs.map((e) => e.n).join() === "1,4", "__blGrant：五種收到（圖鑑有代表那一隻）、兩顆蛋");
+  ok(G.house().eggs.length === 2, "__blGrant 同一個物件只用一次");
   const set = G.setParty(["frosch2", "eule3", "frosch2", "hund3", "fuenfton1", "nacht2"]);
   ok(set.join() === "frosch2,eule3,fuenfton1", `setParty：去重、只留收到過的、最多三隻 → ${set.join("、")}`);
   const st = JSON.parse(LS().getItem(K.save));
   ok(st.house.party.join() === set.join() && st.state.party.join() === set.map((id) => G.species(id).skill).join(), `存檔：house.party 與 state.party（專長 ${st.state.party.join("、")}）一起存`);
   G.reload(); await G.ready();
-  ok(G.party().join() === set.join() && G.house().residents.filter((r) => r.party).length === 3, "重開讀回同樣三隻隨行");
-  window.__blWx = "rain";
-  const hr = G.house();
-  ok(hr.rain && hr.residents.every((r) => r.hidden === !!G.species(r.id).rainHide), "下雨：rainHide 的躲進葉下");
-  delete window.__blWx;
-  window.__blStray = true;
-  const s1 = G.stray();
-  ok(s1 && !set.includes(s1.id) && s1.room === G.species(s1.id).wander && !s1.back, `__blStray：今天 ${s1 && s1.zh} 溜到 ${s1 && s1.room}（不從隨行裡抽）`);
-  delete window.__blStray;
-  ok(G.stray().id === s1.id && G.house().residents.find((r) => r.id === s1.id).out, "當天不換；住民清單標著溜出去");
-  ok(G.strayBack() === true && G.stray().back && !G.strayBack() && !G.house().residents.find((r) => r.id === s1.id).out, "點牠帶回：記今天，再點一次沒作用");
-  at("2026-12-09", 720);
-  const s2 = G.stray();
-  ok(s2 === null || !s2.back, `隔天重新決定（${s2 ? s2.zh : "沒有溜出去的"}）`);
+  ok(G.party().join() === set.join() && G.house().party.join() === set.join(), "重開讀回同樣三隻隨行");
+  ok(G.setParty([]).length === 0 && JSON.parse(LS().getItem(K.save)).state.party.length === 0, "setParty([])：不帶了，專長也清掉");
   ok(Array.isArray(G.eggs()) && G.eggs().every((e) => e.need === G.speciesData().rules.eggs.hatchAfterEncounters), "eggs()：每顆蛋經歷幾次、要幾次");
 }
 

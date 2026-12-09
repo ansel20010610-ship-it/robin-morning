@@ -221,7 +221,7 @@ function individuals(d) {
   return out;
 }
 
-export function mountBook(startId) {
+export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（三、12 池邊點池水）時，關閉回那一站
   const root = document.createElement("section");
   root.className = "bl-book";
   root.setAttribute("aria-label", "百靈誌圖鑑");
@@ -853,7 +853,7 @@ export function mountBook(startId) {
   on(root, "click", (e) => {
     const t = e.target;
     if (!(t instanceof Element) || t.closest(".bl-bk-in")) return;
-    if (t.closest(".bl-bk-x")) { location.hash = "#/bailing"; return; }
+    if (t.closest(".bl-bk-x")) { location.hash = opts.back || "#/bailing"; return; }
     if (t.closest(".bl-bk-tocb")) { if (!moving) jump(0); return; }
     if (t.closest(".bl-bk-prev")) { if (!moving) go(cur - 1); return; }
     if (t.closest(".bl-bk-next")) { if (!moving) go(cur + 1); return; }
