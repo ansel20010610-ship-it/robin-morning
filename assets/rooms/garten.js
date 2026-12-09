@@ -128,6 +128,46 @@ function nestHtml(st, mix) {
   return s;
 }
 
+// ——— 許願池的天空（三、17；社長 12-09 挑甲）———
+// 七個時段各一張畫好的天空（assets/palace/garten.sky/<時段>.webp，804×1100，地平線在 vp 的 y=1080；花園各格、舞廳到花園那幾步都朝東 yaw 0，
+// 天空在無限遠，同一張對得上每一格）。日月都在畫面外（light.py 的方位），只畫光暈。墊在引擎的 .pl-sky 裡、站圖後面：
+// 引擎每次 paint 與走路的每一格都叫 sky(el, pose, mix)（enfilade.js skyOwn）。兩張照 mix.t 交叉淡化；整片淡進來的程度照相機
+// 往前走到哪（pose[1]：67.15 m 是 0、76.95 m 是 1，平滑），轉向側面（舞廳水池那一面）就淡掉。只動 opacity；
+// 換時段時新的那張解碼好才換上（不閃一下空白）。圖用 <img>：引擎進子畫面時複製 .pl-sky 那一份（veilUp）也帶得走。
+const SKY0 = 67.15, SKY1 = 76.95, SKYC = `${K}-sky`;
+const clamp01 = (x) => Math.min(1, Math.max(0, x));
+const skySrc = (k) => new URL(`../palace/garten.sky/${k}.webp`, import.meta.url).href;
+const SKYP = new Map(); // 時段 → 解碼好的承諾
+const skyReady = (k) => { if (!SKYP.has(k)) { const im = new Image(); im.src = skySrc(k); SKYP.set(k, (im.decode ? im.decode() : Promise.resolve()).then(() => k, () => k)); } return SKYP.get(k); };
+function skyPut(box, im, k) {
+  if (im.dataset.k === k || im.dataset.want === k) return;
+  im.dataset.want = k;
+  skyReady(k).then(() => {
+    if (im.dataset.want !== k) return;
+    im.src = skySrc(k); im.dataset.k = k;
+    box.style.transition = "opacity .6s ease-out"; skyShow(box); // 第一次解碼好（還站著不動、下一次 paint 要兩分鐘後）：慢慢淡進來，不一下跳出來
+    setTimeout(() => { box.style.transition = ""; }, 700);
+  });
+}
+function skyShow(box) {
+  const s = box.plSky, [ia, ib] = box.children;
+  if (!s) return;
+  // 還沒解碼好的那張先不露臉：a 沒好時整片先不淡進來（引擎的漸層墊著），b 沒好時停在 a
+  box.style.opacity = ia.dataset.k === s.mix.a ? f(s.w) : "0";
+  ib.style.opacity = ib.dataset.k === s.mix.b ? f(s.mix.t) : "0";
+}
+export function sky(el, pose, mix) {
+  if (!el || !pose || !mix) return;
+  const w = smooth(clamp01((pose[1] - SKY0) / (SKY1 - SKY0))) * clamp01(1 - Math.abs(pose[2] || 0) / 30);
+  let box = el.querySelector(`.${SKYC}`);
+  if (!(w > 0.001)) { if (box) { box.plSky = null; box.style.opacity = "0"; } return; }
+  if (!box) { box = document.createElement("i"); box.className = SKYC; box.setAttribute("aria-hidden", "true"); box.innerHTML = `<img alt=""><img alt="">`; el.append(box); }
+  box.plSky = { w, mix };
+  const [ia, ib] = box.children;
+  skyPut(box, ia, mix.a); skyPut(box, ib, mix.b);
+  skyShow(box);
+}
+
 export function overlay(id, d, c) {
   if (id !== AXIS && id !== POOL) return "";
   return coinsHtml(c.st, coins(), c.mix, c.lit, c.quadMatrix) + (d.bird ? nestHtml(c.st, c.mix) : "");
@@ -223,12 +263,12 @@ const glowUrl = () => pre("glow", 256, (x, N) => { // 水下暈開的一團暖�
 function zoomPlan(root, P, s) {
   const k = root.clientWidth / W || 0.5, hv = root.clientHeight / k || H;
   const tx = Math.min(0, Math.max(W - s * W, W / 2 - s * P[0])), ty = Math.min(0, Math.max(hv - s * H, hv * 0.55 - s * P[1]));
-  const frames = (out) => {
+  const frames = (out, m = 1) => { // m：天空那一層在螢幕的像素裡（圖的像素 × k）
     const kf = [], ex = tx + s * P[0], ey = ty + s * P[1];
     for (let j = 0, n = 16; j <= n; j++) {
       const e = smooth(j / n), v = out ? 1 - e : e, sc = Math.exp(Math.log(s) * v);
       const x = Math.min(0, Math.max(W - sc * W, P[0] + (ex - P[0]) * v - sc * P[0])), y = Math.min(0, Math.max(hv - sc * H, P[1] + (ey - P[1]) * v - sc * P[1]));
-      kf.push({ transform: `translate(${f(x)}px,${f(y)}px) scale(${sc.toFixed(5)})` });
+      kf.push({ transform: `translate(${f(x * m)}px,${f(y * m)}px) scale(${sc.toFixed(5)})` });
     }
     return kf;
   };
@@ -576,17 +616,20 @@ export function wire(root, id, d, c) {
     root.append(hold);
     el0.style.transformOrigin = "0 0";
     el0.animate(Z.frames(false), { duration: ms, easing: "linear", fill: "forwards" });
-    Zst = { Z, el: el0, hold };
+    const sk = root.querySelector(`.${SKYC}`); // 天空跟著一起推近（不然樹縫裡的雲不動，像貼在後面的紙）
+    if (sk) { sk.style.transformOrigin = "0 0"; sk.animate(Z.frames(false, Z.k), { duration: ms, easing: "linear", fill: "forwards" }); }
+    Zst = { Z, el: el0, hold, sk };
     return Z;
   }
   function pullOut(ms = 800, delay = 0) {
     const z = Zst; if (!z) return; Zst = null;
     let gone = false;
-    const end = () => { if (gone) return; gone = true; z.el.getAnimations().forEach((x) => x.cancel()); z.el.style.transformOrigin = ""; z.hold.remove(); };
+    const end = () => { if (gone) return; gone = true; z.el.getAnimations().forEach((x) => x.cancel()); z.el.style.transformOrigin = ""; z.sk?.getAnimations().forEach((x) => x.cancel()); z.hold.remove(); };
     z.el.animate(z.Z.frames(true), { duration: ms, delay, easing: "linear", fill: "forwards" }).finished.then(end, end);
+    z.sk?.animate(z.Z.frames(true, z.Z.k), { duration: ms, delay, easing: "linear", fill: "forwards" });
     setTimeout(end, delay + ms + 500);
   }
-  const unzoom = () => { const z = Zst; Zst = null; if (z) { z.el.getAnimations().forEach((x) => x.cancel()); z.el.style.transformOrigin = ""; z.hold.remove(); } };
+  const unzoom = () => { const z = Zst; Zst = null; if (z) { z.el.getAnimations().forEach((x) => x.cancel()); z.el.style.transformOrigin = ""; z.sk?.getAnimations().forEach((x) => x.cancel()); z.hold.remove(); } };
 
   function toss() {
     const ta = sh?.querySelector(`textarea.${K}-wish`), words = (ta?.value || "").replace(/\s+/g, " ").trim();

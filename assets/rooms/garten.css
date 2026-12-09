@@ -132,3 +132,7 @@
 .pl-garten-yrs button.pl-garten-on { color: #f7e3a8 !important; border-bottom-color: #e2c47e; }
 /* 浮上來的那一則：在水面上方打開（不貼頂） */
 .pl-garten-risen { top: 34%; max-height: calc(66% - 12px); }
+
+/* 許願池的天空（三、17，甲）：畫好的一張墊在 .pl-sky 裡；寬跟畫面一樣、高照 804:1100，地平線在圖的 y=1080 */
+.pl-garten-sky { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 804 / 1100; opacity: 0; pointer-events: none; transform-origin: 0 0; }
+.pl-garten-sky img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
