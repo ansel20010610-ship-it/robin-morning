@@ -1,0 +1,250 @@
+{
+  "column": "wildcard",
+  "date": "2026-12-10",
+  "title": "20 億年前，加彭地底有一座自己會開關的核反應爐",
+  "dek": "1972 年，一批鈾礦石的 235U 少了 200 公斤。查下去，是大自然早在 20 億年前就跑過核反應爐。",
+  "brief": "一批加彭的鈾礦石，235U 比正常值少了 0.003 個百分點，換算下來少了 200 公斤。原因是 20 億年前那裡有一座天然反應爐，運轉十幾萬年，還自己開關。這篇講科學家怎麼從釹、釤和氙的比例認出它。",
+  "topic_key": "wildcard:physics-oklo-natural-nuclear-reactor",
+  "form": "document",
+  "voice": "visitor",
+  "updated_at": "2026-12-10T01:49:38+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "hero",
+    "kind": "illustration",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Gabon_Geology_Oklo.svg/1280px-Gabon_Geology_Oklo.svg.png",
+    "width": 1280,
+    "height": 875,
+    "alt": "地層剖面示意圖：左側灰色岩塊呈階梯狀斷開，中間米黃色砂岩夾著一條由左上斜向右下的白色礦層，礦層左上段有四塊黑色橢圓形區域，下方是灰色岩層；圖上用圓圈標了 1 到 4 號。",
+    "caption": "加彭東南部 Franceville 盆地的地層剖面示意（不按比例）。1 是反應爐區，2 是砂岩，3 是鈾礦層，4 是花崗岩。反應爐區就是鈾礦層裡鈾特別集中的幾塊。",
+    "credit": "MesserWoland（原圖出自美國能源部資料）",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gabon_Geology_Oklo.svg",
+    "made": "2007 年"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "1972 年，法國一座核燃料處理廠量了一批從非洲加彭運來的鈾礦石，發現數字有一點點不對。鈾裡面真正會裂變的那一種叫 **235U**（鈾 235）。在地球上、月球上、掉下來的隕石裡，它都占天然鈾的 **0.720%**。這批礦石只有 **0.717%**。"
+    },
+    {
+      "type": "p",
+      "text": "差 0.003 個百分點，看起來是誤差。但把整批礦石算下來，少掉的 235U 大約有 200 公斤。Scientific American 上的作者說，這個量夠做六顆左右的核彈。這些鈾是跑去哪了？"
+    },
+    {
+      "type": "p",
+      "text": "答案是：被燒掉了。20 億年前，加彭的地底下有一座天然的核反應爐，沒人蓋它，它自己跑了十幾萬年。我原本以為核反應爐是人類 20 世紀才發明的東西，讀到這裡才知道，大自然比我們早了 20 億年。"
+    },
+    {
+      "type": "h",
+      "text": "為什麼天然鈾今天燒不起來，當年卻可以"
+    },
+    {
+      "type": "p",
+      "text": "先講反應爐是什麼。它就是把鈾原子打裂、放出熱的機器。天然鈾裡大部分是 238U，不容易裂；會裂的是 235U。現代核電廠的燃料，要先把 235U 濃縮到約 3.5%。另外還要用水把中子減速，因為慢的中子比較容易讓 235U 裂開。天然鈾今天只有 0.72%，直接丟進水裡是燒不起來的。"
+    },
+    {
+      "type": "p",
+      "text": "關鍵在 235U 會自己衰變，而且比 238U 快。235U 的半衰期是 7.1 億年，238U 是 45.1 億年。所以越往過去，天然鈾裡的 235U 越多：7 億年前是 1.3%，14 億年前是 2.3%，21 億年前是 4.0%。20 億年前的天然鈾，濃度已經跟今天核電廠的燃料差不多了。"
+    },
+    {
+      "type": "svg",
+      "title": "20 億年前，天然鈾的「燃料」比今天濃",
+      "svg": "<svg viewBox=\"0 0 520 320\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"長條圖：天然鈾裡 235U 的比例隨時間下降。21 億年前 4.0%，14 億年前 2.3%，7 億年前 1.3%，今天 0.72%。一條虛線標在 3%，是 Oklo 的條件之一：235U 至少要有 3%。\"><line x1=\"50\" y1=\"260\" x2=\"500\" y2=\"260\" class=\"muted\" stroke=\"currentColor\" stroke-width=\"1\"/><rect x=\"70\" y=\"82\" width=\"80\" height=\"178\" class=\"accent\"/><rect x=\"170\" y=\"158\" width=\"80\" height=\"102\" class=\"soft\" stroke=\"currentColor\" stroke-width=\"1\"/><rect x=\"270\" y=\"202\" width=\"80\" height=\"58\" class=\"soft\" stroke=\"currentColor\" stroke-width=\"1\"/><rect x=\"370\" y=\"228\" width=\"80\" height=\"32\" class=\"soft\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"50\" y1=\"127\" x2=\"500\" y2=\"127\" class=\"gold\" stroke=\"currentColor\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/><text x=\"496\" y=\"118\" text-anchor=\"end\" class=\"ink\" font-size=\"14\">3%：Oklo 需要的下限</text><text x=\"110\" y=\"72\" text-anchor=\"middle\" class=\"ink\" font-size=\"17\">4.0%</text><text x=\"210\" y=\"148\" text-anchor=\"middle\" class=\"ink\" font-size=\"17\">2.3%</text><text x=\"310\" y=\"192\" text-anchor=\"middle\" class=\"ink\" font-size=\"17\">1.3%</text><text x=\"410\" y=\"218\" text-anchor=\"middle\" class=\"ink\" font-size=\"17\">0.72%</text><text x=\"110\" y=\"284\" text-anchor=\"middle\" class=\"ink\" font-size=\"14\">21 億年前</text><text x=\"210\" y=\"284\" text-anchor=\"middle\" class=\"ink\" font-size=\"14\">14 億年前</text><text x=\"310\" y=\"284\" text-anchor=\"middle\" class=\"ink\" font-size=\"14\">7 億年前</text><text x=\"410\" y=\"284\" text-anchor=\"middle\" class=\"ink\" font-size=\"14\">今天</text><text x=\"260\" y=\"308\" text-anchor=\"middle\" class=\"muted\" font-size=\"13\">天然鈾裡 235U 占的比例（其餘幾乎都是 238U）</text></svg>",
+      "caption": "原創示意圖，數字取自 Davis、Gould 與 Sharapov（2014）：235U 半衰期 7.1 億年，238U 45.1 億年，所以往回推，235U 的比例越來越高。Oklo 的反應爐約在 19.5 億年前（1950 ± 40 百萬年）運轉，介於最左邊那根和 14 億年前之間。現代輕水式發電用反應爐要把 235U 濃縮到約 3.5%。"
+    },
+    {
+      "type": "p",
+      "text": "光有濃度還不夠。論文列了三個條件：鈾要高度集中，235U 至少 3%；岩石的孔隙和裂縫裡要有大量的水；還不能有太多會吃掉中子的雜質，比如硼、鋰和稀土元素。另外礦體要大過中子能跑的距離，約三分之二公尺。"
+    },
+    {
+      "type": "p",
+      "text": "鈾本來是不溶於水的。約 22 億年前的大氧化事件中，藍綠菌讓大氣的氧含量增加約 100 倍，鈾因此變成可溶的，被水帶著走，後來又在沉積物裡沉澱成高品位的礦。Davis 等人的論文說，Oklo 是目前已知唯一在 20 億年前湊齊這些條件的地方。"
+    },
+    {
+      "type": "h",
+      "text": "其實早就有人猜到了"
+    },
+    {
+      "type": "p",
+      "text": "有意思的是，1972 年的科學家困惑了好幾個星期，才有人想起近 20 年前的一個預言。1953 年，Wetherill 與 Inghram 分析剛果的鈾礦，寫下這段話："
+    },
+    {
+      "type": "quote",
+      "text": "這處礦床已經走完通往「反應爐」的四分之一路程；若往回推 20 億年……這樣的礦床當時肯定接近一座運轉中的反應爐。",
+      "original": "the deposit was twenty-five percent of the way to becoming a pile; it is interesting to extrapolate back 2000 million years . . . Certainly such a deposit would be close to being an operating pile.",
+      "cite": "Wetherill 與 Inghram，1953 年（Davis 等人 2014 轉引，原文拼寫作 Wetherhill、Ingram；本文自譯；pile 是早年對核反應爐的稱呼）"
+    },
+    {
+      "type": "p",
+      "text": "1956 年，Kuroda 用費米的反應爐理論算了薩克森的一處鈾礦，結論是："
+    },
+    {
+      "type": "quote",
+      "text": "若礦體的規模大於，比方說，幾英尺的厚度，鈾的臨界連鎖反應就可能發生過。",
+      "original": "critical uranium chain reactions could have taken place if the size of the assemblage was greater than, say, a thickness of a few feet.",
+      "cite": "Kuroda，1956 年（Davis 等人 2014 轉引；本文自譯）"
+    },
+    {
+      "type": "p",
+      "text": "但他找了幾處鈾礦，都沒有找到連鎖反應的痕跡。他寫這篇的時候，覺得在地球上找到天然反應爐「看起來不太可能」。"
+    },
+    {
+      "type": "p",
+      "text": "1972 年 9 月 25 日，法國原子能委員會的負責人 André Giraud 宣布，加彭 Oklo 鈾礦區發現了一座 20 億年前的核反應爐。後來法國原子能委員會暫停鈾礦開採兩年，專門去探查地層，先找到 6 個反應爐區。"
+    },
+    {
+      "type": "h",
+      "text": "怎麼確定是核反應，不是礦石本來就這樣"
+    },
+    {
+      "type": "p",
+      "text": "鈾少了，不見得就是核反應。真正的證據在裂變留下的灰。鈾裂開之後，碎片會變成別的元素，其中有稀土元素釹，每一種釹同位素的比例有固定的數字。研究者把 Oklo 的礦石拿去量，和天然釹比、和理論上的裂變產物比："
+    },
+    {
+      "type": "table",
+      "title": "同一塊 Oklo 礦石（樣本 M）和天然值的對照",
+      "head": [
+        "項目",
+        "天然的比例",
+        "235U 裂變產物的理論比例",
+        "Oklo 樣本 M"
+      ],
+      "rows": [
+        [
+          "235U 占天然鈾的比例（%）",
+          "0.720",
+          "—",
+          "0.440"
+        ],
+        [
+          "142Nd 占釹的比例（%）",
+          "27.11",
+          "0.00",
+          "1.38"
+        ],
+        [
+          "143Nd（%）",
+          "12.17",
+          "28.8",
+          "22.1"
+        ],
+        [
+          "144Nd（%）",
+          "23.85",
+          "26.5",
+          "32.0"
+        ],
+        [
+          "145Nd（%）",
+          "8.30",
+          "18.9",
+          "17.7"
+        ],
+        [
+          "146Nd（%）",
+          "17.22",
+          "14.4",
+          "15.6"
+        ],
+        [
+          "148Nd（%）",
+          "5.73",
+          "8.26",
+          "8.01"
+        ],
+        [
+          "150Nd（%）",
+          "5.62",
+          "3.12",
+          "3.40"
+        ],
+        [
+          "149Sm／147Sm（釤的兩種同位素的比）",
+          "0.92",
+          "0.47",
+          "0.003"
+        ]
+      ],
+      "caption": "原子百分比。資料是 Neuilly 等人 1972 年的分析，由 Davis 等人 2014 年的 Table I 轉載。142Nd 不是裂變產生的，樣本裡的 1.38% 來自原本就混在礦石裡的天然釹；某些釹同位素會吃中子而改變比例，把這些修正做完，各種釹的比例才和裂變值精確吻合（Davis 等人 2014 的說法）。"
+    },
+    {
+      "type": "p",
+      "text": "看第一列，這塊礦石的 235U 從 0.720% 掉到 0.440%。看釹，143Nd 從天然的 12.17% 升到 22.1%，更接近裂變理論的 28.8%。最後一列的釤更直接：149Sm 很會吃中子，一吃就被燒掉，所以 149Sm 對 147Sm 的比，天然是 0.92，Oklo 只剩 0.003。釹的部分還要做幾項修正，我讀不懂細節。Davis 等人的說法是，修正完之後，各種釹的比例精確對應裂變的數據。"
+    },
+    {
+      "type": "h",
+      "text": "它自己會開關"
+    },
+    {
+      "type": "p",
+      "text": "這座反應爐沒有爆炸，也沒有熔毀。它的反應區是透鏡狀的礦層，約 10 公尺長、10 公尺寬、最厚 0.8 公尺。Oklo 和相鄰的 Okelobondo 礦一共有十幾個這樣的區。運轉的溫度和壓力，估計跟現代壓水式反應爐差不多，約 300 °C、150 大氣壓。有的區運轉了 10 萬到 30 萬年，平均功率不到 100 千瓦，大約是幾十個烤麵包機。"
+    },
+    {
+      "type": "p",
+      "text": "它不是一直燒。水是減速劑，反應一熱，水變成蒸氣跑掉，中子慢不下來，反應就停了。等岩石冷卻，水又滲回來，反應再啟動。Meshik 形容它像間歇泉。1977 年 Petrov 先提出這個機制，後來是從氙這種氣體找到證據。"
+    },
+    {
+      "type": "p",
+      "text": "氙大多被關在一種不含鈾的磷酸鋁顆粒裡，這種顆粒在水冷到約 300 °C 時形成。不同的氙同位素在裂變後的不同時間才生成：136Xe 約 1 分鐘，134Xe 約 1 小時，132Xe 和 131Xe 要幾天。所以氙的比例就像一本計時簿。2004 年，Meshik 等人分析 13 號區的一塊約 1 毫米乘 4 毫米的碎片，得出的週期是：**運轉 30 分鐘，休息 2.5 小時**，然後再來一輪。嚴格說這個數字只適用 13 號區。"
+    },
+    {
+      "type": "h",
+      "text": "剩下什麼"
+    },
+    {
+      "type": "p",
+      "text": "Oklo 還有一個後續用途。Oklo 的鈾和大多數稀土元素，在過去 20 億年沒有明顯移動。所以研究核廢料能不能在地底埋幾億年的人，會拿 Oklo 當天然的對照，歐盟甚至另設了一個以它為名的計畫。"
+    },
+    {
+      "type": "p",
+      "text": "可惜 Oklo 和 Okelobondo 的反應爐區，都已經被採光了。目前還保存下來的只有 Bangombé，在 Oklo 東南約 30 公里，埋在地下 10 到 12 公尺。它的大部分，已經被地下水沖刷過了。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Oklo reactors and implications for nuclear science",
+      "publisher": "Davis、Gould、Sharapov，Int. J. Mod. Phys. E 23(4)（arXiv:1404.4948）",
+      "date": "2014-04-19",
+      "url": "https://arxiv.org/abs/1404.4948",
+      "note": "讀了全文：發現經過與 1972 年 9 月 25 日宣布、235U 比例與年代、反應爐區數量與形狀、三個條件、週期運轉（Meshik 2004）、Table I 樣本 M、核廢料保存、Wetherill 與 Kuroda 的預言引文。"
+    },
+    {
+      "title": "The Workings of an Ancient Nuclear Reactor",
+      "publisher": "Alex P. Meshik，Scientific American 293(5)",
+      "date": "2005-11",
+      "url": "https://www.scientificamerican.com/article/ancient-nuclear-reactor/",
+      "note": "讀了全文（經網頁摘取）：1972 年 5 月、0.717% 對 0.720%、約 200 公斤 235U 不見、16 個區、小於 100 千瓦、30 分鐘開／至少 2.5 小時關、氙在磷酸鋁顆粒裡。"
+    },
+    {
+      "title": "Researchers describe how natural reactor worked",
+      "publisher": "Washington University in St. Louis 新聞稿",
+      "date": "2004-11",
+      "url": "https://source.washu.edu/2004/11/researchers-describe-how-natural-reactor-worked/",
+      "note": "讀了全文：Meshik、Hohenberg、Pravdivtseva 的 Physical Review Letters 論文（2004 年 10 月 29 日）、30 分鐘反應加 2.5 小時冷卻、像間歇泉、樣本小於八分之一英寸。稿中不採其「運轉 1.5 億年」一句（與論文和 Davis 等人矛盾）。"
+    },
+    {
+      "title": "Record of Cycling Operation of the Natural Nuclear Reactor in the Oklo/Okelobondo Area in Gabon",
+      "publisher": "Meshik、Hohenberg、Pravdivtseva，Physical Review Letters 93(18)，182302",
+      "date": "2004-10-29",
+      "url": "https://doi.org/10.1103/PhysRevLett.93.182302",
+      "note": "只讀到摘要層級的轉述（WashU 新聞稿、Physics Today 與 Davis 等人）：氙同位素顯示反應爐以 30 分鐘活躍、2.5 小時休止的週期運轉。"
+    },
+    {
+      "title": "Natural nuclear fission reactor",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Natural_nuclear_fission_reactor",
+      "note": "2026-12-09 查閱：頭圖的圖例（1 反應爐區、2 砂岩、3 鈾礦層、4 花崗岩）、臨界時 235U 約 3.1%、約 16 處。只用來核對圖說與補充，數字以上列論文與期刊文章為準。"
+    },
+    {
+      "title": "Nature's Nuclear Reactors: The 2-Billion-Year-Old Natural Fission Reactors in Gabon, Western Africa",
+      "publisher": "Evelyn Mervin，Scientific American 部落格",
+      "date": "",
+      "url": "https://www.scientificamerican.com/blog/guest-blog/natures-nuclear-reactors-the-2-billion-year-old-natural-fission-reactors-in-gabon-western-africa/",
+      "note": "讀了全頁：Bangombé 在 Oklo 東南約 30 公里、Oklo 的礦已全部採完、1997 年有人在 Nature 呼籲保存 Bangombé。"
+    }
+  ]
+}
