@@ -5,7 +5,7 @@ import { initSpotify, handleCallback, initDock, login, logout, isLoggedIn, hasCl
   autoPlaylist, setAutoPlaylist, choosePlaylist, autoAdd, resolve as spResolve, play as spPlay, preloadPlayer, canStream } from "./spotify.js";
 import { pitchThumb } from "./pitch.js";
 import { canSpeak, createReader, RATES, getRate, setRate } from "./speak.js";
-import { renderPush, clearNotices, tellDone, tellYard } from "./notify.js";
+import { renderPush, clearNotices, tellDone, tellYard, tellBailing } from "./notify.js";
 import { initPull } from "./pull.js";
 import { calm, reveal, transition, celebrate, seal, digestRing, mastheadShow, pressRun, ripples, flip, shine, tiltGrant } from "./motion.js";
 import { allMarks, removeMark, applyMarks, pencil, land } from "./marks.js";
@@ -64,6 +64,7 @@ async function loadData() {
   loadLetters(); // needs the config (the yard's store); draws its slot when it arrives
   setLookup((date, column) => issueBy(date)?.articles?.find((a) => a.column === column)); // the yard names its songs after the music column read
   syncDone(); // the reminder gate (rm-state) sees today's issue as soon as the index is in
+  setTimeout(() => tellBailing(cfg.nest?.api, index?.push), 3000); // 百靈誌 稀有現身推播 (notify.js): after the first page has drawn
   initSpotify(cfg.spotify);
   loadGigs().then(fillGigs); // not waited for: the front page draws without it
 }
@@ -3441,7 +3442,7 @@ async function boot() {
   // iOS keeps a home-screen app's page alive in the background, so opening it again shows the page as it was left;
   // back on the front page after a while, still near the top, it is drawn afresh so the masthead and the cards play again.
   document.addEventListener("visibilitychange", async () => {
-    if (document.hidden) { hiddenAt = Date.now(); dropBag(); return; } // a rain bag left unopened is not there when the reader comes back (rainbag.js)
+    if (document.hidden) { hiddenAt = Date.now(); dropBag(); tellBailing(S.cfg?.nest?.api, S.index?.push); return; } // a rain bag left unopened is not there when the reader comes back (rainbag.js)
     agePaper();
     clearNotices();
     const replay = hiddenAt && Date.now() - hiddenAt > 30 * 1000 && (location.hash || "#/") === "#/" && scrollY < 400 && !typing();
@@ -3465,6 +3466,7 @@ async function boot() {
     if (yard) { const y = scrollY; route().then(() => window.scrollTo(0, y)); }
     else if (replay && (location.hash || "#/") === "#/" && scrollY < 400 && !typing()) route(); else refreshFront();
     if (stale) runAutoAdd();
+    tellBailing(S.cfg?.nest?.api, S.index?.push); // a new day, or slots gone by: today's 百靈誌 notices again (notify.js)
   });
   clearNotices();
   // A tapped notice while the app is open (sw.js notificationclick): go where it points.

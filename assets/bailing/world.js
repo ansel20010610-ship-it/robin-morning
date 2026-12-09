@@ -57,6 +57,8 @@ export const DEFAULTS = {
   skills: { sense: 1.5, linger: 0.8, trail: 1, nectar: 1, soothe: 1.2, shardDays: 3, reveal: 1.5 }, // rules.skills 只有說明文字：沒收過 ×1.5、逃走 ×0.8、多記 1 次蹤跡、每天 1 滴、
   //   同族收服 ×1.2（三、12）、每 3 天 1 片碎片（三、12）、雨夜抽級少見與稀有 ×1.5（三、12）
   dayStartMin: 600,                                 // 晝的起點 10:00（rules.slots.dawnUntil 是字串，下面會讀它）
+  push: { from: 420, to: 1410, step: 30 },          // 稀有現身推播（三、13，編輯部自訂）：只在 07:00–23:30 的整點與半點（半小時接力的格），
+  //   一個時辰最多一則；照三、5 驗過的模型（sim_player.mjs 檔頭 --push），所以這三個數字跟模擬共用 pushTick
 };
 
 // ───────────── 亂數 ─────────────
@@ -490,6 +492,21 @@ export function openAt(W, state, d, ctx, deviceId) {
     }
   }
   return { slot: sl, stirs, weather: wcn, base, legends };
+}
+
+/** 稀有現身推播（三、13）：這一天 slot 時辰裡可以推的那幾格（DEFAULTS.push：07:00–23:30 的整點、半點，落在這個時辰裡），只留 > after 的。 */
+export function pushTicks(W, d, slot, after = -Infinity) {
+  const P = DEFAULTS.push, out = [];
+  for (let t = Math.ceil(P.from / P.step) * P.step; t <= P.to; t += P.step) if (t > after && slotOf(d.b, t) === slot) out.push(t);
+  return out;
+}
+
+/** 這支手機這一天 slot 時辰「推播那一刻」：在 pushTicks 裡用（裝置、日期、slot:push）的種子挑一格；沒有可推的格回 null。
+ *  手機（game.js pushPlan）與模擬（sim_player.mjs --push）用同一支，偷看的那一刻才跟三、5 驗過的一樣。 */
+export function pushTick(W, d, deviceId, slot, after = -Infinity) {
+  const ts = pushTicks(W, d, slot, after);
+  if (!ts.length) return null;
+  return ts[Math.floor(makeRng(slotSeed(deviceId, d.date, `${slot}:push`)).random() * ts.length)];
 }
 
 function weightOf(W, state, ctx, o) {

@@ -10,6 +10,7 @@ content/config.json → push.key. The devices are listed in state/push/devices.j
   python3 scripts/push.py issue [--date YYYY-MM-DD] [--now]   waits for 07:30, then for the live site; --now skips the 07:30 wait
   python3 scripts/push.py remind [--which noon|evening]         the 12:30 / 21:00 nudge; nothing while a Sunday issue is held
   python3 scripts/push.py goodnight [--now]                     23:00: the yard's readers who have not said goodnight tonight
+  python3 scripts/push.py bailing --at HHMM                     百靈誌: the devices whose phone said a rare creature stirs at that tick
   python3 scripts/push.py test [--new-since <git rev>]          only devices added since that commit
   python3 scripts/push.py late --before <git rev>               a 週日補刊 this push finished (or gave up): tell the phone
   python3 scripts/push.py alert                                 watch.yml found the day out of order: one line to the owner
@@ -23,6 +24,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -43,6 +45,15 @@ REMIND_WINDOW = {"noon": ((12, 30), (17, 0)), "evening": ((21, 0), (23, 30))}
 # wording is the one the owner picked from three samples. A run GitHub starts after midnight says nothing.
 GOODNIGHT_AT = (23, 0)
 GOODNIGHT = ("小瓜還醒著", "睡前跟牠說聲晚安。")
+# 百靈誌 稀有現身推播 (宮殿接力單三、13, 2026-12-10): the phone works out its notices and tells the yard's Worker the ticks
+# (assets/bailing/game.js pushPlan, assets/notify.js tellBailing, scripts/nest-worker.js blp); the relay (wire.yml) asks the
+# Worker at each half hour and starts notify.yml mode=bailing only for a tick somebody asked for. A run GitHub starts more
+# than BAILING_LATE minutes after its tick sends nothing (the creature may be gone with its slot); TTL short for the same reason.
+# The wording: 樣張甲 until the owner picks (接力單_附件/三13_1210/推播/通知字樣張.md); the notice never names the creature.
+BAILING = {"rare": ("窗外有稀有的動靜", "百靈誌：有一隻不常見的生靈現身了，趁牠還在去看看。"),
+           "legend": ("傳說現身", "百靈誌：窗外有傳說中的生靈，這個時辰過了就不在了。")}
+BAILING_LATE = 20
+BAILING_TTL = 30 * 60
 WAIT_SITE = 45 * 60    # seconds to wait for the live site to carry today's issue
 WAIT_DEPLOY = 10 * 60  # seconds to wait for a deploy still running at 07:30 (e.g. a late reserve fill)
 TTL = 4 * 3600         # a phone that is switched off still gets the notice within this time
@@ -472,6 +483,50 @@ def cmd_goodnight(a):
     return send(devs, payload, ttl=3600)  # a phone switched off hears nothing after about midnight
 
 
+def cmd_bailing(a):
+    """notify.yml mode=bailing, started by the relay at a half-hour tick the yard's Worker has on its list: a notice to each
+    registered device whose phone said a rare (or legendary) creature stirs at that tick in a slot it has not opened. The
+    phone decided and pinned what will be there (game.js pushPlan), so the notice cannot promise what is not. A run
+    later than BAILING_LATE minutes after its tick says nothing; asking the Worker fails → nobody is told and the run fails."""
+    if not re.fullmatch(r"([01]\d|2[0-3])[03]0", a.at or ""):
+        sys.exit("--at 要像 1330（整點或半點）")
+    devs = load_devices()
+    if not devs:
+        print("沒有登記的裝置，不發通知。")
+        return 0
+    now = tw_now()
+    date = a.date or now.date().isoformat()
+    tick = now.replace(hour=int(a.at[:2]), minute=int(a.at[2:]), second=0, microsecond=0)
+    if not a.date and not (tick - dt.timedelta(minutes=5) <= now <= tick + dt.timedelta(minutes=BAILING_LATE)):
+        print("現在 %s，不在 %s 這一格（之前 5 分到之後 %d 分），不發。" % (now.strftime("%H:%M"), a.at, BAILING_LATE))
+        return 0
+    try:
+        hs = [endpoint_hash(d["subscription"]["endpoint"]) for d in devs]
+        url = "%s/blp?d=%s&m=%s&h=%s" % (load_config()["nest"]["api"].rstrip("/"), date, a.at, ",".join(hs))
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "robin-morning-push"}), timeout=10) as r:
+            due = json.loads(r.read().decode("utf-8"))["due"]
+        if not isinstance(due, list):
+            raise ValueError("due is %s" % type(due).__name__)
+        due = {x["h"]: bool(x.get("l")) for x in due}
+    except Exception as e:  # noqa: BLE001 — the Worker unreachable, not updated yet, or answering oddly
+        print("::error::問不到哪幾台這一格有稀有（%s %s），不發。" % (type(e).__name__, getattr(e, "code", "") or ""))
+        return 1
+    rc = 0
+    for legend in (False, True):
+        group = [d for d, h in zip(devs, hs) if h in due and due[h] == legend]
+        for d in group:
+            print("%s：%s" % (d.get("name"), "傳說" if legend else "稀有"))
+        if not group:
+            continue
+        title, body = BAILING["legend" if legend else "rare"]
+        payload = {"kind": "bailing", "date": date, "title": title, "body": body, "url": "./#/bailing", "tag": "bailing-%s-%s" % (date, a.at)}
+        print(json.dumps(payload, ensure_ascii=False, indent=1))
+        rc = send(group, payload, ttl=BAILING_TTL) or rc
+    if not due:
+        print("%s %s 沒有一台要推（手機登記之後那個時辰自己開過了）。" % (date, a.at))
+    return rc
+
+
 def cmd_late(a):
     """notify.yml on a push that changed content/late.json: if it finished a 週日補刊, announce that issue; if it gave
     one up (late.py giveup → "unfinished"), send the apology at once rather than at 21:00 — the owner learns the same
@@ -591,6 +646,9 @@ def main():
     s = sub.add_parser("goodnight")
     s.add_argument("--date", help="the night (its evening's date); default today")
     s.add_argument("--now", action="store_true", help="ask at once, whatever the hour (the ping file: a test of the reminder)")
+    s = sub.add_parser("bailing")
+    s.add_argument("--at", required=True, help="the half-hour tick, HHMM (the relay's)")
+    s.add_argument("--date", help="the day (default today; given: no window check, a manual test)")
     s = sub.add_parser("test")
     s.add_argument("--new-since")
     s = sub.add_parser("late")
@@ -599,7 +657,7 @@ def main():
     s = sub.add_parser("keys")
     s.add_argument("out")
     a = p.parse_args()
-    return {"add": cmd_add, "issue": cmd_issue, "remind": cmd_remind, "goodnight": cmd_goodnight, "test": cmd_test, "late": cmd_late, "alert": cmd_alert,
+    return {"add": cmd_add, "issue": cmd_issue, "remind": cmd_remind, "goodnight": cmd_goodnight, "bailing": cmd_bailing, "test": cmd_test, "late": cmd_late, "alert": cmd_alert,
             "keys": cmd_keys}[a.cmd](a)
 
 

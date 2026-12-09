@@ -217,6 +217,43 @@ async function done(req, env) {
   return json({ ok: true });
 }
 
+// 百靈誌 稀有現身推播 (宮殿接力單三、13, 2026-12-10): only the phone knows whether a rare creature will stir (the save and the
+// device's seed live in its localStorage), so each time the app opens it works out today's slots it has not opened yet
+// (assets/bailing/game.js pushPlan) and says at which half-hour ticks a notice is due (assets/notify.js tellBailing):
+// POST /blp {h, d, at: [{m: "HHMM", l: 0|1}]} (text/plain), under the device's short hash as for /done; only the times and
+// whether it is a legendary, never which creature. The relay (wire.yml) asks GET /blp?d=<date>&m=<HHMM> → {any} (one key
+// a day lists the ticks anybody asked for) and starts notify.yml only then; scripts/push.py bailing asks
+// GET /blp?d=…&m=…&h=<h>,… → {due: [{h, l}]}. Written only when it changed; gone after two days. Nothing here is secret:
+// anyone can ask for a notice for some device at some tick; the worst is a stray notice.
+const TICK = /^([01]\d|2[0-3])[03]0$/;
+async function blp(req, env) {
+  if (req.method === "GET") {
+    const q = new URL(req.url).searchParams, d = q.get("d") || "", m = q.get("m") || "", hq = q.get("h");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !TICK.test(m)) return json({ error: "bad request" }, 400);
+    if (hq === null) return json({ any: ((await env.NEST.get(`blpi:${d}`, "json")) || []).includes(m) });
+    const hs = hq.split(",").slice(0, 20);
+    if (!hs.every((h) => DEVICE.test(h))) return json({ error: "bad request" }, 400);
+    const got = await Promise.all(hs.map((h) => env.NEST.get(`blp:${h}`, "json")));
+    const due = [];
+    hs.forEach((h, i) => { const r = got[i]; const a = r && r.d === d && Array.isArray(r.at) ? r.at.find((x) => x.m === m) : null; if (a) due.push({ h, l: a.l ? 1 : 0 }); });
+    return json({ due });
+  }
+  if (req.method !== "POST") return json({ error: "GET or POST only" }, 405);
+  let b;
+  try { b = await req.json(); } catch { return json({ error: "bad json" }, 400); }
+  if (typeof b?.h !== "string" || !DEVICE.test(b.h) || ![twDay(), twDay(1)].includes(b.d) || !Array.isArray(b.at) || b.at.length > 4) return json({ error: "bad request" }, 400);
+  if (!b.at.every((x) => x && typeof x.m === "string" && TICK.test(x.m))) return json({ error: "bad request" }, 400);
+  const rec = { d: b.d, at: b.at.map((x) => ({ m: x.m, l: x.l ? 1 : 0 })).sort((x, y) => (x.m < y.m ? -1 : 1)) };
+  const key = `blp:${b.h}`, cur = await env.NEST.get(key, "json");
+  if (JSON.stringify(cur) !== JSON.stringify(rec)) await env.NEST.put(key, JSON.stringify(rec), { expirationTtl: 2 * 864e2 });
+  // the day's ticks, for the relay's one question a half hour: only ever added to (a tick nobody needs any more costs one
+  // notify run that finds nobody due); written only when a tick is new
+  const ik = `blpi:${b.d}`, idx = (await env.NEST.get(ik, "json")) || [];
+  const more = rec.at.map((x) => x.m).filter((m) => !idx.includes(m));
+  if (more.length) await env.NEST.put(ik, JSON.stringify([...idx, ...more].sort()), { expirationTtl: 2 * 864e2 });
+  return json({ ok: true });
+}
+
 // 晚安提醒 (2026-11-28): which yard member a push device's reader is, so that scripts/push.py can leave out at 23:00 the
 // devices whose reader has said goodnight, without knowing any yard's code. The app says it (assets/notify.js tellYard):
 // POST /gnh {h, code, member} (text/plain), kept only for a real member of that yard, or {h} alone when the phone has left
@@ -435,6 +472,7 @@ async function route(req, env) {
     const parts = new URL(req.url).pathname.replace(/^\/+/, "").split("/");
     if (parts[0] === "done") return done(req, env); // a push device, not a yard: no code (below)
     if (parts[0] === "gnh") return gnh(req, env); // a push device too: which yard member it is, for the 23:00 goodnight reminder
+    if (parts[0] === "blp") return blp(req, env); // a push device too: when its 百靈誌 rare-creature notice is due (三、13)
     if (parts[0] === "market") return market(req); // the quote board's live figures: no code, nothing kept
     let code = "";
     try { code = decodeURIComponent(parts[0] || "").toUpperCase(); } catch { /* a malformed escape: bad code below */ }
