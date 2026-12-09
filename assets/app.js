@@ -3125,7 +3125,7 @@ let landMark = null; // 劃線本: the id of the mark tapped there, for viewArti
 let landHit = null; // 往期's search: the words of the query, when a full-text hit was tapped, for viewArticle to light
 let turnDir = null, turnLean = 0, turnMs = 0; // 翻頁: the way the page turns on the route about to fire (turnTo, openContents), how far the finger carried it, how long the slide takes
 // The bottom-bar tab a page belongs to.
-const tabOf = (h) => h.startsWith("#/serial") || h.startsWith("#/column/serial") ? "#/serial" : h.startsWith("#/archive") || h.startsWith("#/issue") || h.startsWith("#/column") || h.startsWith("#/random") || h.startsWith("#/chronik") ? "#/archive" : h.startsWith("#/saved") || h.startsWith("#/nest") || h.startsWith("#/marks") || h.startsWith("#/gallery") || h.startsWith("#/stamp") || h.startsWith("#/shelf") || h.startsWith("#/records") || h.startsWith("#/medals") || h.startsWith("#/games") || h.startsWith("#/ballsaal") || h.startsWith("#/prints") || h.startsWith("#/poems") || h.startsWith("#/museum") || h.startsWith("#/stats") || h.startsWith("#/world") || h.startsWith("#/stamps") || h.startsWith("#/world") ? "#/saved" : h.startsWith("#/music") ? "#/archive" : h.startsWith("#/settings") || h.startsWith("#/press") ? "#/settings" : "#/";
+const tabOf = (h) => h.startsWith("#/serial") || h.startsWith("#/column/serial") ? "#/serial" : h.startsWith("#/archive") || h.startsWith("#/issue") || h.startsWith("#/column") || h.startsWith("#/random") || h.startsWith("#/chronik") ? "#/archive" : h.startsWith("#/saved") || h.startsWith("#/nest") || h.startsWith("#/marks") || h.startsWith("#/gallery") || h.startsWith("#/stamp") || h.startsWith("#/shelf") || h.startsWith("#/records") || h.startsWith("#/medals") || h.startsWith("#/games") || h.startsWith("#/ballsaal") || h.startsWith("#/wish") || h.startsWith("#/prints") || h.startsWith("#/poems") || h.startsWith("#/museum") || h.startsWith("#/stats") || h.startsWith("#/world") || h.startsWith("#/stamps") || h.startsWith("#/world") ? "#/saved" : h.startsWith("#/music") ? "#/archive" : h.startsWith("#/settings") || h.startsWith("#/press") ? "#/settings" : "#/";
 
 let enteredFront = false; // this draw of the front page came from another page (route), not from a redraw in place
 let cameFrom = ""; // the hash the reader left for this one
@@ -3248,6 +3248,7 @@ async function drawRoute(h, art, my) {
   else if (h.startsWith("#/medals")) viewMedals();
   else if (h.startsWith("#/games")) viewGames();
   else if (h.startsWith("#/ballsaal")) { drawEnfilade(efStation(h) || "ballsaal.axis"); document.title = `棕櫚溫室｜${S.cfg.title}`; } // 宮殿穿堂 (三、6): the palm house, room 10 — no page of its own yet (百靈誌 moves in at 三、12)
+  else if (h.startsWith("#/wish")) { drawEnfilade(efStation(h) || "garten.axis"); document.title = `許願池｜${S.cfg.title}`; } // 宮殿穿堂 (三、17): the garden and its wishing pool, out past the palm house — coins and wishes come with the full version
   else if (h.startsWith("#/prints")) viewPrints();
   else if (h.startsWith("#/poems")) viewPoems();
   else if ((m = h.match(/^#\/museum\/(\d{4}-\d{2}-\d{2})/))) viewMuseumWork(m[1]);
