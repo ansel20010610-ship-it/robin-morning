@@ -670,5 +670,60 @@ console.log("20 水池圖鑑與夥伴（三、12）：隨行、蛋、套組族�
   ok(Array.isArray(G.eggs()) && G.eggs().every((e) => e.need === G.speciesData().rules.eggs.hatchAfterEncounters), "eggs()：每顆蛋經歷幾次、要幾次");
 }
 
+console.log("21 火漆信（三、13）：封蛋、封異色、對方拆開收下、記得是誰送的、一封只拆一次");
+{
+  // 假的 Worker：直接叫 scripts/nest-worker.js（假 KV），不連網
+  const WK = (await import("../nest-worker.js")).default, kv = new Map();
+  const env = { NEST: { async get(k, t) { const v = kv.get(k); return v === undefined ? null : t === "json" ? JSON.parse(v) : v; }, async put(k, v) { kv.set(k, v); }, async delete(k) { kv.delete(k); } } };
+  const post = async (path, body) => { const r = await WK.fetch(new Request("https://w.example/" + path, body === undefined ? {} : { method: "POST", body: body === null ? "" : JSON.stringify(body) }), env); let j = null; try { j = await r.json(); } catch { j = null; } return { status: r.status, json: j }; };
+  // 寄的人（A）：收一隻夜鶯當代表，再收一隻異色的；一顆經歷 4 次的蛋
+  await fresh("test-dev-0041");
+  window.__blPost = post;
+  await grant({ gold: 40 });
+  await catchOne("nacht1");
+  let shinyR = null;
+  for (let k = 0; k < 20 && !shinyR; k++) { window.__blForce = { id: "nacht1", shiny: true }; const { s } = await nextWaiting(); const { r } = playOut(s.uid, "gold"); if (r.caught) shinyR = r; }
+  ok(shinyR && shinyR.indiv.shiny, "A 收到一隻異色的夜鶯（不是代表）");
+  window.__blGrant = { ids: [], eggs: [4] }; G.house();
+  const sa = G.sealables();
+  ok(sa.eggs === 1 && sa.shiny.length === 1 && sa.shiny[0].uid === shinyR.indiv.uid, "sealables：一顆蛋、一隻不是代表的異色");
+  G.rename("nacht1", "小黑"); // 取名的是代表，不是那隻異色
+  const rep = G.dex("nacht1").rep;
+  ok((await G.seal("shiny", rep.uid, "阿德")).error === "gone", "代表不能封");
+  ok((await G.seal("shiny", shinyR.indiv.uid, "   ")).error === "name", "沒寫名字封不了");
+  window.__blPost = async () => null;
+  ok((await G.seal("egg", null, "阿德")).error === "net" && G.eggs().length === 1, "連不上：蛋還在");
+  window.__blPost = post;
+  const s1 = await G.seal("shiny", shinyR.indiv.uid, "阿德"), s2 = await G.seal("egg", null, "阿德");
+  ok(/^[A-Z2-9]{10}$/.test(s1.id) && s1.url.endsWith("#/bailing/letter/" + s1.id) && /^[A-Z2-9]{10}$/.test(s2.id), "封了兩封，拿到連結");
+  ok(G.dex("nacht1").shiny.length === 0 && G.eggs().length === 0, "封了就從 A 的存檔拿掉（送出去了）");
+  ok(G.sent().length === 2 && G.sent()[0].id === s2.id && G.sent()[0].k === "egg", "寄出的信記著（新的在前）");
+  await reopen();
+  ok(G.sent().length === 2 && G.dex("nacht1").shiny.length === 0, "重開還記得寄過、異色沒回來");
+  // 收的人（B）：新的玩家
+  await fresh("test-dev-0042");
+  window.__blPost = post;
+  at("2026-12-10", 720);
+  const pk = await G.peekLetter(s1.id);
+  ok(pk.k === "shiny" && pk.from === "阿德" && pk.opened === false && pk.mine === false && pk.got === false, "B 看信封：異色、阿德寄的、還沒拆");
+  ok((await G.peekLetter("AAAAAAAAAA")).error === "none" && (await G.peekLetter("abc")).error === "bad", "沒有這封／編號不對");
+  const o1 = await G.openLetter(s1.id);
+  ok(o1.k === "shiny" && o1.indiv && o1.indiv.via === "letter" && o1.indiv.gift.from === "阿德" && o1.indiv.shiny === shinyR.indiv.shiny, "敲碎火漆：收到那隻異色，記著阿德送的");
+  ok(o1.indiv.date === shinyR.indiv.date && o1.indiv.hm === shinyR.indiv.hm, "郵戳照阿德收到牠那一刻");
+  ok(G.dex("nacht1").got && G.dex("nacht1").via === "letter" && o1.fx.some((e) => e.t === "new"), "B 的圖鑑：夜鶯收到了（第一次，via letter）");
+  ok((await G.openLetter(s1.id)).error === "opened", "一封只能拆一次");
+  ok((await G.peekLetter(s1.id)).got === true, "信封上記得我拆過");
+  const o2 = await G.openLetter(s2.id);
+  ok(o2.k === "egg" && o2.n === 4 && G.eggs().length === 1 && G.eggs()[0].n === 4, "蛋送到了，照阿德那邊的經歷（再一次遭遇就孵）");
+  await reopen();
+  ok(JSON.parse(LS().getItem(K.save)).eggFrom[0].from === "阿德", "存檔記著那顆蛋是阿德送的");
+  await grant({ gold: 10 });
+  let hatched = null;
+  for (let k = 0; k < 10 && !hatched; k++) { const { s } = await nextWaiting(); const { r } = playOut(s.uid, "gold"); hatched = (r.made || []).find((x) => x.via === "hatch") || (r.all || []).find((e) => e.t === "hatch") && G.dexAll().flatMap((d) => d.rep ? [d.rep, ...(d.keep || [])] : []).find((x) => x.via === "hatch"); }
+  ok(hatched && hatched.gift && hatched.gift.from === "阿德", "送來的蛋孵出來，那一隻記著阿德送的");
+  ok(JSON.parse(LS().getItem(K.save)).eggFrom.length === G.eggs().length, "孵掉以後送來的紀錄跟蛋一樣多");
+  delete window.__blPost;
+}
+
 console.log(`\n${pass} 過、${fail} 沒過`);
 process.exit(fail ? 1 : 0);
