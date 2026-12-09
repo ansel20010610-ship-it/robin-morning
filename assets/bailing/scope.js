@@ -765,16 +765,16 @@ export function mountScope(zoom) {
     amberBusy = false;
   }
 
-  // 三、12：今天夥伴推來的蛋（還沒經歷遭遇的那幾顆）：同一天只演一次（rm.bailing.so.seen 的 egg 欄 { date, k: 演過幾顆 }）
+  // 三、12：夥伴推來的蛋（還沒經歷遭遇的那幾顆）：只在比上次看到的多時演多出來的那幾顆（rm.bailing.so.seen 的 egg 欄 { k: 上次看到幾顆 }；隔天不重演）
   let eggBusy = false;
   async function maybeEgg() {
     if (eggBusy || meeting || !shown || dead || !soMod || typeof soMod.playEggCame !== "function") return;
     let k = 0, gd = null;
     try { k = G.eggs().filter((e) => e.n === 0).length; gd = G.clock().date; } catch { return; }
-    const seen = readSeen().egg, had = seen && seen.date === gd ? seen.k || 0 : 0;
+    const seen = readSeen().egg, had = seen && Number.isInteger(seen.k) ? seen.k : 0;
+    if (k !== had) writeSeenEgg({ date: gd, k });
     if (k <= had) return;
     eggBusy = true;
-    writeSeenEgg({ date: gd, k });
     try { await soMod.playEggCame(k - had); } catch { /* 演不出來就算了 */ }
     eggBusy = false;
   }

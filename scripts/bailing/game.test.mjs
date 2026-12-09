@@ -658,7 +658,7 @@ console.log("20 水池圖鑑與夥伴（三、12）：隨行、蛋、套組族�
   ok(typeof G.stray === "undefined" && typeof G.strayBack === "undefined", "溜出溫室拿掉了（沒有 stray／strayBack）");
   window.__blGrant = { ids: ["fuenfton1", "frosch2", "eule3", "nacht2", "molch2"], eggs: [1, 4] };
   const h1 = G.house();
-  ok(G.dex("frosch2").got && G.dex("frosch2").rep && h1.eggs.map((e) => e.n).join() === "1,4", "__blGrant：五種收到（圖鑑有代表那一隻）、兩顆蛋");
+  ok(G.dex("frosch2").got && G.dex("frosch2").rep && h1.eggs.map((e) => e.n).join() === "4,1", "__blGrant：五種收到（圖鑑有代表那一隻）、兩顆蛋（經歷多的排前面：再一次遭遇就孵）");
   ok(G.house().eggs.length === 2, "__blGrant 同一個物件只用一次");
   const set = G.setParty(["frosch2", "eule3", "frosch2", "hund3", "fuenfton1", "nacht2"]);
   ok(set.join() === "frosch2,eule3,fuenfton1", `setParty：去重、只留收到過的、最多三隻 → ${set.join("、")}`);

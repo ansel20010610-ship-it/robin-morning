@@ -1182,6 +1182,7 @@ function grantOnce() {
   for (const id of g.ids) { const o = W.byId[id]; if (!o) continue; fx.push({ t: "caught", id, tier: o.rarity }); E.obtain(W, S.state, o, "catch", ctx, rng, fx, n); }
   collect(before, fx, null, ctx, gc);
   if (Array.isArray(g.eggs)) for (const e of g.eggs) if (Number.isInteger(e) && e >= 0) S.state.eggs.push(e);
+  S.state.eggs.sort((a, b) => b - a); // world.js 孵化只看排頭：經歷最多的（最早的）排前面
   save();
   return true;
 }
