@@ -659,8 +659,12 @@ console.log("20 溫室與夥伴（三、12）：住民、隨行、溜出溫室�
   const h1 = G.house();
   ok(h1.residents.length === 5 && G.dex("frosch2").got && G.dex("frosch2").rep, `__blGrant：五種住進來（${h1.residents.map((r) => r.zh).join("、")}），圖鑑有代表那一隻`);
   ok(G.house().residents.length === 5, "__blGrant 同一個物件只用一次");
-  const eu = h1.residents.find((r) => r.id === "eule3"), sp = G.species("eule3");
-  ok(eu.awake === sp.where.slot.includes("day") && eu.perch === sp.perch, `作息：滿月大梟中午 ${eu.awake ? "醒著" : "睡著"}（出沒 ${sp.where.slot.join("/")}），棲位 ${eu.perch}`);
+  const eu = h1.residents.find((r) => r.id === "eule3"), fu = h1.residents.find((r) => r.id === "fuenfton1"), sp = G.species("eule3");
+  ok(h1.slot === "day" && !eu.awake && fu.awake && eu.perch === sp.perch, `作息：中午（${h1.slot}）滿月大梟睡著（出沒 ${sp.where.slot.join("/")}）、五音雛雀醒著；棲位 ${eu.perch}`);
+  at("2026-12-08", 1320);
+  const hn = G.house();
+  ok(hn.slot === "night" && hn.residents.find((r) => r.id === "eule3").awake && !hn.residents.find((r) => r.id === "fuenfton1").awake, "夜裡（22:00）反過來：大梟醒著、雛雀睡著");
+  at("2026-12-08", 720);
   const set = G.setParty(["frosch2", "eule3", "frosch2", "hund3", "fuenfton1", "nacht2"]);
   ok(set.join() === "frosch2,eule3,fuenfton1", `setParty：去重、只留收到過的、最多三隻 → ${set.join("、")}`);
   const st = JSON.parse(LS().getItem(K.save));

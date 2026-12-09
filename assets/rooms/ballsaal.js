@@ -47,7 +47,7 @@ const GROUP = { 棕櫚: "leaf", 蕨叢: "leaf", 穹頂: "leaf", 水池: "rim", �
 const SEATS = ["stand0", "rim_s", "rim_n", "stand1", "ledge2", "leaf4", "stand2", "leaf1", "ledge3", "leaf0", "desk"];
 const seatGroup = (s) => (s === "desk" ? "desk" : s.replace(/\d+$/, "").replace(/_[ns]$/, ""));
 const seatAnchor = (st, s) => item(st, s === "desk" ? "ballsaal.desk" : `ballsaal.perch.${s}`);
-const SHOW_MAX = 7; // 同屏只露幾隻，保持留白（v0 第 10 節）；粗版先 7
+const SHOW_MAX = 6; // 同屏只露幾隻，保持留白（v0 第 10 節）；粗版先 6
 function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 function assign(house) {
   const live = house.residents.filter((r) => !r.out);
@@ -66,18 +66,20 @@ function assign(house) {
 }
 
 // ═══════════ 畫一隻 ═══════════
-const BOX_K = 2.6; // 生靈的寬＝棲位錨點長邊 × BOX_K（粗版；大小交給社長看）
-function creatureBox(an, info) {
-  const [x0, y0, x1, y1] = bb(an.quad), side = Math.max(x1 - x0, y1 - y0), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+// 生靈多大：照真實身長與棲位的距離（近大遠小，跟房間對得上），再統一放大 SCALE 倍（真的大小在 5～13 m 外只有幾個像素）；
+// 太遠的夾到最小 MIN_PX（圖的像素，手機上約一半），太近的夾到 MAX_PX。粗版的倍數交給社長看。
+const F_PX = 1003.2, SCALE = 2.4, MIN_PX = 46, MAX_PX = 130;
+function creatureBox(an, info, len) {
+  const [x0, y0, x1, y1] = bb(an.quad), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, d = an.d || 8;
   const [vw, vh] = info.viewBox, [bx0, by0, bx1, by1] = info.bbox || [0, 0, vw, vh];
-  const want = Math.min(190, Math.max(54, side * BOX_K)), k = want / Math.max(1, bx1 - bx0);
+  const want = Math.min(MAX_PX, Math.max(MIN_PX, (F_PX * ((len || 20) / 100) * SCALE) / d)), k = want / Math.max(1, bx1 - bx0);
   // 這隻的 bbox 底邊正中落在棲位正中
   return { x: cx - ((bx0 + bx1) / 2) * k, y: cy - by1 * k, w: vw * k, h: vh * k, k, foot: [cx, cy] };
 }
 function creatureHtml(st, s, r, mix, lit) {
   const an = seatAnchor(st, s), info = INFO.get(r.id);
   if (!an || !info) return "";
-  const b = creatureBox(an, info);
+  const b = creatureBox(an, info, r.len);
   const el = A.artEl(info, { view: "plate", shiny: r.shiny || undefined, alt: r.zh });
   let lids = "";
   if (!r.awake && info.order && info.order.includes("lids")) { try { lids = `<img class="${K}-lids" src="${esc(A.layerUrl(info, "lids", { shiny: r.shiny || undefined }))}" alt="" decoding="async">`; } catch { lids = ""; } }
@@ -216,7 +218,7 @@ export function wire(root, id, d, c) {
     for (const seat of SEATS) {
       const r = SNAP.seats[seat], an = seatAnchor(c.st, seat), info = r && INFO.get(r.id);
       if (!r || !an || !info) continue;
-      const b = creatureBox(an, info), [bx0, by0, bx1, by1] = info.bbox;
+      const b = creatureBox(an, info, r.len), [bx0, by0, bx1, by1] = info.bbox;
       const rc = [Math.max(SAFE[0], b.x + bx0 * b.k - 10), Math.max(SAFE[1], b.y + by0 * b.k - 10), Math.min(SAFE[2], b.x + bx1 * b.k + 10), Math.min(TAP_Y, b.y + by1 * b.k + 10)];
       if (rc[3] - rc[1] < 30 || rc[2] - rc[0] < 30) continue;
       links.push(`<button type="button" class="${K}-who" data-id="${esc(r.id)}" style="${pc(rc)}" aria-label="${esc(r.zh)}"></button>`);

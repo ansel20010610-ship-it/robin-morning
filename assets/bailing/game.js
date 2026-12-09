@@ -1150,7 +1150,7 @@ export function legends() {
 // G.house()                     溫室此刻 { date, slot, cat: 天氣類別, rain, residents: [住民], party, eggs, sets, seals, stray }。
 //   住民＝收到過的每一種 { id, zh, family, rarity, perch: 棲位種類（species.json perch）, awake: 這個時辰是牠出沒的時辰
 //          （沒有 where 的傳說與琥珀種＝醒著）, hidden: 下雨而且 rainHide（躲進葉下）, party: 隨行中, name: 代表那一隻的名字|null,
-//          shiny: 代表那一隻的異色|null, skill, skillZh, skillText（rules.skills）, out: 今天溜出去還沒帶回 }。照 species.json 的順序。
+//          shiny: 代表那一隻的異色|null, len: 身長公分（species.json length_cm）, skill, skillZh, skillText（rules.skills）, out: 今天溜出去還沒帶回 }。照 species.json 的順序。
 //   sets＝[{ id, zh, have, total, done, lamp, medal }]（套組：溫室多亮一盞燈、門上多一枚銅章）；seals＝[{ family, zh, have, total, done, look, text }]（族印）。
 // 覆寫點（驗收台用，跟上面幾個一樣設了才有作用）：
 //   window.__blGrant = { ids: [...], eggs: [經歷次數…] }   下一次 house() 先把這幾種當作收到（照收到的路走：圖鑑多一隻、靈露、進化不自動），
@@ -1224,16 +1224,16 @@ export function house() {
   for (const o of W.sp) {
     if (!owns(o.id)) continue;
     const s = SPD[o.id], e = S.dex[o.id], rep = e ? findInd(e, e.rep) : null, k = sk[o.skill] || {};
-    const awake = !s.where || !Array.isArray(s.where.slot) || s.where.slot.includes(gc.slot);
+    const awake = !s.where || !Array.isArray(s.where.slot) || s.where.slot.includes(ctx.slot);
     residents.push({ id: o.id, zh: s.zh, family: o.family, rarity: o.rarity, perch: s.perch || null, awake, hidden: wet && !!s.rainHide,
-      party: pt.includes(o.id), name: rep && rep.name ? rep.name : null, shiny: rep ? rep.shiny : null,
+      party: pt.includes(o.id), name: rep && rep.name ? rep.name : null, shiny: rep ? rep.shiny : null, len: s.length_cm || null,
       skill: o.skill, skillZh: k.zh || null, skillText: k.effect || null, out: !!(st && st.id === o.id && !st.back) });
   }
   const sp = E.setProgress(W, S.state), fp = E.sealProgress(W, S.state);
   const sets = (D.sets || []).map((x) => ({ id: x.id, zh: x.zh, ...sp[x.id], lamp: x.lamp || null, medal: x.medal || null }));
   const seals = Object.keys(fp).map((f) => ({ family: f, zh: D.families[f] && D.families[f].seal ? D.families[f].seal.zh : f, ...fp[f],
     look: D.families[f] && D.families[f].seal ? D.families[f].seal.look : null, text: D.families[f] && D.families[f].seal ? D.families[f].seal.text : null }));
-  return { date: gc.date, slot: gc.slot, cat: ctx.cat, rain: wet, residents, party: pt, eggs: eggs(), sets, seals, stray: st };
+  return { date: gc.date, slot: ctx.slot, cat: ctx.cat, rain: wet, residents, party: pt, eggs: eggs(), sets, seals, stray: st };
 }
 
 export function species(id) { need(); return SPD[id] || null; }
