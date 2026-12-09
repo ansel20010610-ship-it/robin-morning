@@ -36,9 +36,8 @@
 .pl-garten-coin3 > .pl-garten-dim { transform: scale(1.35); opacity: 0; background: radial-gradient(closest-side, rgba(8, 20, 18, .85), rgba(8, 20, 18, .5) 70%, rgba(8, 20, 18, 0)); }
 /* 紙封（摺好的紙籤）：清楚的那層、模糊的那層、暗的那層 */
 .pl-garten-env > i { position: absolute; inset: 0; display: block; }
-.pl-garten-sharp { box-sizing: border-box; background: linear-gradient(170deg, #1d312b, #121f1b 75%); border: 1.5px solid rgba(226, 196, 126, .8);
-  box-shadow: inset 0 0 0 3px rgba(18, 30, 26, .9), inset 0 0 0 3.8px rgba(226, 196, 126, .4), 0 2px 3px rgba(0, 0, 0, .35); display: grid !important; place-items: center; }
-.pl-garten-sharp b { font-weight: normal; font-size: 16px; line-height: 1; color: rgba(232, 204, 136, .9); }
+.pl-garten-sharp { background: center / 100% 100% no-repeat; }
+.pl-garten-gloss { opacity: 0; background: linear-gradient(158deg, rgba(255, 255, 255, 0) 18%, rgba(236, 250, 248, .34) 40%, rgba(255, 255, 255, .06) 52%, rgba(222, 242, 240, .2) 68%, rgba(255, 255, 255, 0) 84%); }
 .pl-garten-env > .pl-garten-soft { inset: -20%; border-radius: 26%; opacity: 0; background: radial-gradient(closest-side, rgba(26, 40, 35, .9), rgba(26, 40, 35, .45) 62%, rgba(26, 40, 35, 0)); }
 .pl-garten-env > .pl-garten-dim { background: #07100e; opacity: 0; }
 .pl-garten-clip { overflow: hidden; }
@@ -59,15 +58,18 @@
 .pl-garten-face2, .pl-garten-flap > .pl-garten-paper, .pl-garten-fr > .pl-garten-paper { position: absolute; inset: 0; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .pl-garten-flap > .pl-garten-paper { transform: rotateX(180deg); }
 .pl-garten-fr { position: absolute; left: 50%; top: 0; width: 50%; height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; }
-.pl-garten-fr > .pl-garten-sealed { transform: rotateY(180deg); display: grid; place-items: center; }
+.pl-garten-fr > .pl-garten-sealed { transform: rotateY(180deg); }
 .pl-garten-fl { position: absolute; left: 0; top: 0; width: 50%; height: 100%; }
-.pl-garten-paper { box-sizing: border-box; background: linear-gradient(180deg, #172823, #111d1a); border: 1px solid rgba(233, 201, 119, .42);
-  box-shadow: inset 0 0 0 4px rgba(16, 27, 24, .6), inset 0 0 0 4.6px rgba(233, 201, 119, .22); }
-.pl-garten-sealed b { font-weight: normal; font-size: 34px; line-height: 1; color: rgba(232, 204, 136, .85); }
+.pl-garten-paper { background: 0 0 / 100% 100% no-repeat; } /* 紙背＝事先畫好的那封信的紙（canvas） */
+.pl-garten-fl, .pl-garten-pr { background-size: 200% 100% !important; }
+.pl-garten-pr { background-position: 100% 0 !important; }
+.pl-garten-crease { position: absolute; left: 0; right: 0; height: 28px; pointer-events: none; }
+.pl-garten-ct { top: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0)); }
+.pl-garten-cb { bottom: 0; background: linear-gradient(0deg, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0)); }
 .pl-garten-shade { position: absolute; inset: 0; opacity: 0; background: linear-gradient(180deg, rgba(3, 8, 7, .9), rgba(3, 8, 7, .2)); }
 .pl-garten-shadev { position: absolute; inset: 0; opacity: 0; background: linear-gradient(90deg, rgba(3, 8, 7, .9), rgba(3, 8, 7, .2)); }
 .pl-garten-card.pl-garten-ghost { position: absolute; right: auto; max-height: none; overflow: hidden; margin: 0; translate: none; will-change: auto; background: linear-gradient(180deg, #172823, #111d1a); }
-.pl-garten-blank .pl-garten-ink, .pl-garten-blank .pl-garten-top, .pl-garten-blank .pl-garten-date, .pl-garten-blank .pl-garten-toss { opacity: 0; }
+.pl-garten-blank .pl-garten-ink, .pl-garten-blank .pl-garten-date, .pl-garten-blank .pl-garten-toss { opacity: 0; }
 
 /* ——— 紙籤：丙二 池面金幣（深色半透明，浮在水面上） ——— */
 .pl-garten-sheet { position: absolute; inset: 0; z-index: 5; -webkit-user-select: none; user-select: none; touch-action: manipulation; }

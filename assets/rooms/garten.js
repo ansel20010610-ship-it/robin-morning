@@ -160,6 +160,47 @@ function el(fx, cls, [x, y], w, h, html = "") { // 中心放在 (x, y)，transfo
   fx.append(e);
   return e;
 }
+// 一封信的紙（事先畫一次）：深墨綠的厚紙、手工毛邊、邊上一圈金色細框、很淡的紙紋；seal：正中封一枚小金幣當封蠟（丙二金幣同一種畫法）
+const LET = {};
+function letterUrl(aspect, seal) {
+  const key = `${aspect.toFixed(2)}${seal ? "s" : ""}`;
+  if (LET[key]) return LET[key];
+  const w = 480, h = Math.max(60, Math.round(480 * aspect)), cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+  const x = cv.getContext("2d");
+  let sd = 20261209 + Math.round(aspect * 1000);
+  const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, m = 6, jit = () => (rnd() - 0.5) * 3.4, pts = [];
+  for (let X = m; X < w - m; X += 5) pts.push([X, m + jit()]);
+  for (let Y = m; Y < h - m; Y += 5) pts.push([w - m + jit(), Y]);
+  for (let X = w - m; X > m; X -= 5) pts.push([X, h - m + jit()]);
+  for (let Y = h - m; Y > m; Y -= 5) pts.push([m + jit(), Y]);
+  const path = () => { x.beginPath(); pts.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.closePath(); };
+  x.save(); x.shadowColor = "rgba(0,0,0,.45)"; x.shadowBlur = 5; x.shadowOffsetY = 2; path();
+  const g = x.createLinearGradient(0, 0, w * 0.35, h); g.addColorStop(0, "#264539"); g.addColorStop(0.55, "#1b3229"); g.addColorStop(1, "#14251f");
+  x.fillStyle = g; x.fill(); x.restore();
+  x.save(); path(); x.clip();
+  for (let i = 0; i < (w * h) / 70; i++) { x.fillStyle = rnd() < 0.5 ? "rgba(255,246,222,.045)" : "rgba(0,0,0,.08)"; x.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 1.6, 1); }
+  x.lineWidth = 0.7;
+  for (let i = 0; i < 60; i++) { const a = rnd() * w, b = rnd() * h; x.strokeStyle = "rgba(240,230,200,.05)"; x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo(a + rnd() * 24 - 12, b + rnd() * 24 - 12, a + rnd() * 34 - 17, b + rnd() * 34 - 17); x.stroke(); }
+  const v = x.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.2, w / 2, h / 2, Math.max(w, h) * 0.75); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.32)");
+  x.fillStyle = v; x.fillRect(0, 0, w, h); x.restore();
+  x.lineWidth = 1.3; x.strokeStyle = "rgba(242,228,186,.3)"; path(); x.stroke(); // 毛邊吃到一點光
+  x.strokeStyle = "rgba(226,196,126,.88)"; x.lineWidth = 2; x.strokeRect(20, 20, w - 40, h - 40);
+  x.strokeStyle = "rgba(226,196,126,.34)"; x.lineWidth = 1; x.strokeRect(26, 26, w - 52, h - 52);
+  if (seal) {
+    const r = Math.min(w, h) * 0.15, cx = w / 2, cy = h / 2;
+    x.save(); x.shadowColor = "rgba(0,0,0,.55)"; x.shadowBlur = 9; x.shadowOffsetY = 3;
+    const cg = x.createRadialGradient(cx - r * 0.32, cy - r * 0.44, 0, cx, cy, r * 1.05);
+    cg.addColorStop(0, "#fbe7a9"); cg.addColorStop(0.45, "#d9b45f"); cg.addColorStop(0.85, "#a87f33"); cg.addColorStop(1, "#7c5a1f");
+    x.fillStyle = cg; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill(); x.restore();
+    x.lineWidth = r * 0.09; x.strokeStyle = "rgba(255,236,170,.5)"; x.beginPath(); x.arc(cx, cy, r * 0.88, 0, Math.PI * 2); x.stroke();
+    x.lineWidth = r * 0.045; x.strokeStyle = "rgba(110,78,22,.6)"; x.beginPath(); x.arc(cx, cy, r * 0.79, 0, Math.PI * 2); x.stroke();
+    x.font = `${Math.round(r * 0.95)}px "Songti TC", serif`; x.textAlign = "center"; x.textBaseline = "middle";
+    x.fillStyle = "rgba(255,240,200,.55)"; x.fillText("❦", cx - 0.8, cy + r * 0.04 - 0.8);
+    x.fillStyle = "rgba(96,66,16,.8)"; x.fillText("❦", cx, cy + r * 0.04);
+  }
+  LET[key] = cv.toDataURL(); cv.width = 0; cv.height = 0;
+  return LET[key];
+}
 const URLS = {};
 function pre(key, N, draw) { // 事先畫一次的 canvas → 圖（之後只放大、淡入淡出）
   if (URLS[key]) return URLS[key];
@@ -322,9 +363,10 @@ function murk(e, ms, soft, dim, up = false, delay = 0) {
 }
 
 // ——— 紙封（摺好的紙籤；水下那一段在圖的像素裡） ———
-const ENV_IN = `<i class="${K}-sharp"><b>❦</b></i><i class="${K}-soft"></i><i class="${K}-dim"></i>`;
+const ENV_IN = `<i class="${K}-sharp"></i><i class="${K}-gloss"></i><i class="${K}-soft"></i><i class="${K}-dim"></i>`;
+const paperOn = (e, aspect) => { const p = e.querySelector(`.${K}-sharp`); if (p) p.style.backgroundImage = `url(${letterUrl(aspect, true)})`; return e; };
 function envPath(fx, A, B, ms, { up = false, aspect = 0.9, opa = [1, 0.85] }) { // 躺在水裡從 A 到 B（照兩點的透視），邊走邊晃；水下照水面折射扭一點
-  const w = A.w * SLIP, e = el(fx, `${K}-env`, [0, 0], w, w * aspect, ENV_IN), kf = [];
+  const w = A.w * SLIP, e = paperOn(el(fx, `${K}-env`, [0, 0], w, w * aspect, ENV_IN), aspect), kf = [];
   for (let j = 0, M = 40; j <= M; j++) {
     const t = j / M, q = up ? smooth(t) : 1 - (1 - t) ** 1.6, damp = up ? 1 - t * 0.8 : 1 - t * 0.5;
     const x = lerp(A.p[0], B.p[0], q) + Math.sin(t * Math.PI * (up ? 2 : 2.5)) * A.w * 0.7 * damp, y = lerp(A.p[1], B.p[1], q);
@@ -348,13 +390,16 @@ const mk = (cls, ...kids) => { const e = document.createElement("i"); e.classNam
 function foldBox(sh, R, B, card, { blank = false, packed = false } = {}) {
   const e = document.createElement("div"); e.className = `${K}-fold`; e.setAttribute("aria-hidden", "true");
   e.style.cssText = `left:${f(R.left - B.left)}px;top:${f(R.top - B.top)}px;width:${f(R.width)}px;height:${f(R.height)}px`;
-  const face = mk(`${K}-face2`, copyOf(card, R, -R.height / 2, blank), mk(`${K}-shade`)), back = mk(`${K}-paper`);
+  // 外面（紙背）是那封信的紙；裡面是丙二那張籤（金線、紋章），摺痕處有陰影
+  const half = `url(${letterUrl(R.height / 2 / R.width, false)})`, sealed = `url(${letterUrl(R.height / R.width, true)})`;
+  const face = mk(`${K}-face2`, copyOf(card, R, -R.height / 2, blank), mk(`${K}-crease ${K}-ct`), mk(`${K}-shade`)), back = mk(`${K}-paper`);
+  back.style.backgroundImage = half;
   const flap = mk(`${K}-flap`, face, back);
-  const f1 = mk(`${K}-f1`, mk(`${K}-fh`, copyOf(card, R, 0, blank)), flap);
-  const rface = mk(`${K}-paper`, mk(`${K}-shadev`)), rback = mk(`${K}-paper ${K}-sealed`);
-  rback.innerHTML = "<b>❦</b>";
+  const f1 = mk(`${K}-f1`, mk(`${K}-fh`, copyOf(card, R, 0, blank), mk(`${K}-crease ${K}-cb`)), flap);
+  const rface = mk(`${K}-paper ${K}-pr`, mk(`${K}-shadev`)), rback = mk(`${K}-paper ${K}-sealed`), lpan = mk(`${K}-paper ${K}-fl`);
+  rface.style.backgroundImage = half; lpan.style.backgroundImage = half; rback.style.backgroundImage = sealed;
   const right = mk(`${K}-fr`, rface, rback);
-  const f2 = mk(`${K}-f2`, mk(`${K}-paper ${K}-fl`), right);
+  const f2 = mk(`${K}-f2`, lpan, right);
   e.append(f1, f2);
   e.parts = { f1, f2, flap, face, back, right, rface, rback };
   if (packed) { f1.style.opacity = "0"; flap.style.transform = `perspective(${PERSP}px) rotateX(178deg)`; face.style.opacity = "0"; right.style.transform = `perspective(${PERSP}px) rotateY(-178deg)`; rface.style.opacity = "0"; }
@@ -568,11 +613,11 @@ export function wire(root, id, d, c) {
     if (!o || !here()) { put(i); return; }
     const fx = fxOf(o), [u, v] = coinAt(i), S = footAt(water.quad, u, v), F = footAt(floorA.quad, u, v);
     const from = [(W / 2 - Z.tx) / Z.s + (u - 0.5) * 90, Z.bottom + S.w * 2];
-    await flight(fx, S, from, 720, delay);
+    await flight(fx, S, from, 660, delay);
     if (!here() || !o.isConnected) return;
     crown(fx, S, 760, nightDim(water, c)); ripples(o, st, c, [u, v], 3, 1, 80);
     const fl = o.querySelector(`.${K}-floor`), opa = (fl && Number(getComputedStyle(fl).opacity)) || 0.7;
-    const e = await sinkCoin(fx, S, F, opa, 1250);
+    const e = await sinkCoin(fx, S, F, opa, 1050);
     if (!here() || !o.isConnected) { e.remove(); return; }
     put(i);
     e.animate([{ opacity: opa }, { opacity: 0 }], { duration: 380, fill: "forwards" }).finished.then(() => e.remove(), () => e.remove());
@@ -588,23 +633,23 @@ export function wire(root, id, d, c) {
     card.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" });
     fo.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, fill: "backwards" });
     const envW = S2.w * SLIP, aspect = R.height / R.width;
-    foldUp(fo, 440, 360, 120)
+    foldUp(fo, 360, 300, 60)
       .then(() => {
         if (!s.isConnected) return null;
         const to = packetAt(R, B, Z.screen(S2.p), envW * Z.s * Z.k, S2.flat), [cx, cy] = Z.screen(S2.p);
         const mid = packetAt(R, B, [lerp(R.left - B.left + R.width / 4, cx, 0.5), lerp(R.top - B.top + R.height / 4, cy, 0.5) - 30], lerp(R.width / 2, envW * Z.s * Z.k, 0.7), lerp(1, S2.flat, 0.5));
-        return done(fo.animate([{ transform: PACK0 }, { transform: mid }, { transform: to }], { duration: 520, easing: "cubic-bezier(.45,0,.7,.5)", fill: "forwards" }));
+        return done(fo.animate([{ transform: PACK0 }, { transform: mid }, { transform: to }], { duration: 420, easing: "cubic-bezier(.45,0,.7,.5)", fill: "forwards" }));
       })
       .then(() => {
         s.remove();
         if (!here() || !o.isConnected) return;
         ripples(o, st, c, [us, vs], 2, 0.55);
-        const { e, a } = envPath(fxOf(o), S2, F2, 1700, { aspect, opa: [1, 0.55] });
-        murk(e, 1700, 0.9, 0.75);
+        const { e, a } = envPath(fxOf(o), S2, F2, 1500, { aspect, opa: [1, 0.55] });
+        murk(e, 1500, 0.9, 0.75);
         done(a).then(() => e.animate([{ opacity: 0.55 }, { opacity: 0 }], { duration: 500, fill: "forwards" }).finished.then(() => e.remove(), () => e.remove()));
       });
     setTimeout(() => s.remove(), 3000);
-    throwCoin(i, Z, 1150).then(() => pullOut(850, 300));
+    throwCoin(i, Z, 780).then(() => pullOut(750, 80));
   }
 
   // ——— 到期的願望：推近到池底那一點 → 水下暈開一團暖光 → 紙封從水下搖晃浮起 → 破水（水線以下裁掉、一圈漣漪、幾滴水珠落回去）
@@ -621,54 +666,62 @@ export function wire(root, id, d, c) {
     const card = s.querySelector(`.${K}-card`), o = ov();
     const seen = () => { if (sh === s && here() && !document.hidden && s.contains(card)) { markSeen(w.id); s.dataset.seen = w.id; } };
     if (calm() || !floorA || !water || !o) { seen(); return; }
-    const Fp = footAt(floorA.quad, RU, RV), Sp = footAt(water.quad, RU, RV), Z = pushIn([Sp.p[0], (Sp.p[1] + Fp.p[1]) / 2], 900);
+    const Fp = footAt(floorA.quad, RU, RV), Sp = footAt(water.quad, RU, RV), Z = pushIn([Sp.p[0], (Sp.p[1] + Fp.p[1]) / 2], 750);
     if (!Z) { seen(); return; }
     s.classList.add(`${K}-going`); card.style.opacity = "0";
     const fx = fxOf(o), B = s.getBoundingClientRect(), R = card.getBoundingClientRect(), aspect = R.height / R.width, envW = Sp.w * SLIP, envH = envW * aspect;
     const g = el(fx, `${K}-glow`, Fp.p, Fp.w * 5, Fp.w * 5 * Fp.flat); g.style.backgroundImage = `url(${glowUrl()})`;
-    g.animate([{ opacity: 0, transform: "scale(.5)" }, { opacity: 0.9, transform: "scale(1)", offset: 0.45 }, { opacity: 0.6, transform: "scale(1.1)", offset: 0.8 }, { opacity: 0, transform: "scale(1.15)" }], { duration: 2300, delay: 300, easing: "ease-in-out", fill: "both" })
+    g.animate([{ opacity: 0, transform: "scale(.5)" }, { opacity: 0.9, transform: "scale(1)", offset: 0.45 }, { opacity: 0.6, transform: "scale(1.1)", offset: 0.8 }, { opacity: 0, transform: "scale(1.15)" }], { duration: 1600, delay: 150, easing: "ease-in-out", fill: "both" })
       .finished.then(() => g.remove(), () => g.remove());
     later(() => { // 水下：躺著、模糊、暗，搖晃著浮向水面
       if (!s.isConnected) return;
-      const { e, a } = envPath(fx, Fp, Sp, 1200, { up: true, aspect, opa: [0, 0.9] });
-      murk(e, 1200, 0.9, 0.7, true);
+      const { e, a } = envPath(fx, Fp, Sp, 950, { up: true, aspect, opa: [0, 0.9] });
+      murk(e, 950, 0.9, 0.7, true);
       done(a).then(() => { e.remove(); if (s.isConnected && o.isConnected) breach(); });
-    }, 700);
+    }, 400);
     const LIFT = envH * 1.25;
-    function breach() { // 破水：水線以下裁掉（overflow hidden 的容器底邊對齊水線），站起來往上升
-      const [sx, sy] = Sp.p, clip = document.createElement("i");
+    function breach() { // 破水：水線以下裁掉（overflow hidden 的容器底邊對齊水線），站起來往上升，微微 3D 搖擺、身上帶水光、往下滴水，水面上有淡淡的倒影
+      const [sx, sy] = Sp.p, RISE = 1000, top = envH * 1.06 + LIFT, clip = document.createElement("i"), mir = document.createElement("i");
       clip.className = `${K}-clip`; clip.style.cssText = `left:${f(sx - envW)}px;top:${f(sy - envH * 4)}px;width:${f(envW * 2)}px;height:${f(envH * 4)}px`;
-      const up = mk(`${K}-env ${K}-up`); up.innerHTML = ENV_IN;
+      mir.className = `${K}-clip`; mir.style.cssText = `left:${f(sx - envW)}px;top:${f(sy)}px;width:${f(envW * 2)}px;height:${f(envH * 3)}px`;
+      const up = paperOn(mk(`${K}-env ${K}-up`), aspect); up.innerHTML = ENV_IN; paperOn(up, aspect);
       up.style.cssText = `left:${f(envW / 2)}px;top:${f(envH * 4)}px;width:${f(envW)}px;height:${f(envH)}px`;
-      clip.append(up); fx.append(clip);
+      const rf = mk(`${K}-env ${K}-refl`); rf.innerHTML = ENV_IN; paperOn(rf, aspect);
+      rf.style.cssText = `left:${f(envW / 2)}px;top:${f(-envH)}px;width:${f(envW)}px;height:${f(envH)}px`;
+      clip.append(up); mir.append(rf); fx.append(mir, clip);
       ripples(o, st, c, [RU, RV], 3, 0.7);
-      const kf = [];
-      for (let j = 0, M = 20; j <= M; j++) { const t = j / M, q = 1 - (1 - t) ** 2.2; kf.push({ transform: `translateY(${f(-(envH * 1.06 + LIFT) * q)}px) rotateZ(${f(Math.sin(t * Math.PI * 2.5) * 4 * (1 - t))}deg)` }); }
-      done(up.animate(kf, { duration: 1300, easing: "linear", fill: "forwards" })).then(() => handOff(clip));
-      later(() => { // 紙封底邊離開水面那一下：幾滴水珠往下落回水裡
-        for (let k = 0; k < 4; k++) {
-          const dx = (k - 1.5) * envW * 0.28 + (Math.random() - 0.5) * envW * 0.08, d = el(fx, `${K}-drip`, [sx + dx, sy - envH * 0.08], Sp.w * 0.22, Sp.w * 0.3);
-          d.animate([{ transform: "translateY(0px) scale(.6,1.1)", opacity: 0 }, { transform: `translateY(${f(-Sp.w * 0.1)}px) scale(1,1.15)`, opacity: 0.95, offset: 0.15 }, { transform: `translateY(${f(Sp.w * 0.05)}px) scale(.8,1.4)`, opacity: 0.6 }], { duration: 420 + k * 70, delay: k * 90, easing: "cubic-bezier(.5,0,.9,.6)", fill: "both" })
-            .finished.then(() => d.remove(), () => d.remove());
-        }
-      }, 520);
+      const kf = [], rk = [], q = (t) => 1 - (1 - t) ** 2.2;
+      for (let j = 0, M = 30; j <= M; j++) {
+        const t = j / M, d = top * q(t), damp = 1 - t, ax = Math.sin(t * Math.PI * 2.2) * 6 * damp, ay = Math.sin(t * Math.PI * 1.6 + 0.8) * 8 * damp, az = Math.sin(t * Math.PI * 2.5) * 3 * damp;
+        kf.push({ transform: `translateY(${f(-d)}px) perspective(700px) rotateX(${f(ax)}deg) rotateY(${f(ay)}deg) rotateZ(${f(az)}deg)` });
+        rk.push({ transform: `translateY(${f(d)}px) scaleY(-1) perspective(700px) rotateX(${f(ax)}deg) rotateY(${f(ay)}deg) rotateZ(${f(-az)}deg) skewX(${f(Math.sin(t * Math.PI * 6) * 3)}deg)`, opacity: f(0.3 * (1 - 0.6 * t)) });
+      }
+      up.querySelector(`.${K}-gloss`).animate([{ opacity: 0.95 }, { opacity: 0.55, offset: 0.6 }, { opacity: 0.3 }], { duration: RISE, easing: "ease-out", fill: "forwards" });
+      rf.animate(rk, { duration: RISE, easing: "linear", fill: "forwards" });
+      done(up.animate(kf, { duration: RISE, easing: "linear", fill: "forwards" })).then(() => { mir.remove(); handOff(clip); });
+      [0.42, 0.55, 0.7].forEach((t, k) => later(() => { // 底邊離開水面之後：兩三滴水從紙封底下滴回水裡
+        const bottom = sy + envH - top * q(t), dx = (k - 1) * envW * 0.3 + (Math.random() - 0.5) * envW * 0.1;
+        const d = el(fx, `${K}-drip`, [sx + dx, bottom], Sp.w * 0.2, Sp.w * 0.28), fall = Math.max(2, sy - bottom);
+        d.animate([{ transform: "translateY(0px) scale(.5,.8)", opacity: 0 }, { transform: "translateY(0px) scale(1,1.2)", opacity: 0.95, offset: 0.2 }, { transform: `translateY(${f(fall)}px) scale(.8,1.5)`, opacity: 0.8, offset: 0.95 }, { transform: `translateY(${f(fall)}px) scale(1.4,.3)`, opacity: 0 }], { duration: 380 + k * 40, easing: "cubic-bezier(.55,0,.9,.5)", fill: "both" })
+          .finished.then(() => d.remove(), () => d.remove());
+      }, RISE * t));
     }
     function handOff(clip) { // 搬到紙籤那一層（同一個位置、同一個大小），推近退回，紙封升到籤的位置
       if (!s.isConnected) { clip.remove(); return; }
       const fo = foldBox(s, R, B, card, { blank: true, packed: true }), [sx, sy] = Z.screen([Sp.p[0], Sp.p[1] - envH / 2 - LIFT - envH * 0.06]);
       fo.style.transform = packetAt(R, B, [sx, sy], envW * Z.s * Z.k);
       clip.remove();
-      pullOut(800);
-      done(fo.animate([{ transform: fo.style.transform }, { transform: PACK0 }], { duration: 800, easing: "cubic-bezier(.3,.1,.25,1)", fill: "forwards" }))
-        .then(() => (s.isConnected ? unfoldUp(fo, 340, 420) : null))
+      pullOut(650);
+      done(fo.animate([{ transform: fo.style.transform }, { transform: PACK0 }], { duration: 600, easing: "cubic-bezier(.3,.1,.25,1)", fill: "forwards" }))
+        .then(() => (s.isConnected ? unfoldUp(fo, 300, 360) : null))
         .then(() => {
           if (!s.isConnected) return;
           // 字像墨在紙上暈開，一個一個顯出來（每個字只動 opacity）
           const top = card.querySelector(`.${K}-top`), inks = [...card.querySelectorAll(`.${K}-ink`)], rest = [...card.querySelectorAll(`.${K}-date, .${K}-toss`)];
-          const gap = Math.min(55, 750 / Math.max(1, inks.length)), t0 = 200, end = t0 + inks.length * gap + 650;
+          const gap = Math.min(40, 520 / Math.max(1, inks.length)), t0 = 120, end = t0 + inks.length * gap + 520;
           if (top) top.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 60, easing: "ease-out", fill: "backwards" });
-          inks.forEach((n, j) => n.animate([{ opacity: 0 }, { opacity: 0.3, offset: 0.2 }, { opacity: 1 }], { duration: 650, delay: t0 + j * gap, easing: "ease-out", fill: "backwards" }));
-          rest.forEach((n, j) => n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: end - 250 + j * 150, easing: "ease-out", fill: "backwards" }));
+          inks.forEach((n, j) => n.animate([{ opacity: 0 }, { opacity: 0.3, offset: 0.2 }, { opacity: 1 }], { duration: 520, delay: t0 + j * gap, easing: "ease-out", fill: "backwards" }));
+          rest.forEach((n, j) => n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, delay: end - 300 + j * 100, easing: "ease-out", fill: "backwards" }));
           card.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, fill: "backwards" });
           card.style.opacity = "";
           fo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 120, fill: "forwards" }).finished.then(() => fo.remove(), () => fo.remove());
@@ -687,16 +740,16 @@ export function wire(root, id, d, c) {
     const card = s.querySelector(`.${K}-card`), B = s.getBoundingClientRect(), R = card.getBoundingClientRect(), fo = foldBox(s, R, B, card), aspect = R.height / R.width, envW = Sp.w * SLIP;
     card.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, fill: "forwards" });
     fo.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, fill: "backwards" });
-    foldUp(fo, 480, 380, 160)
-      .then(() => (s.isConnected ? done(fo.animate([{ transform: PACK0 }, { transform: packetAt(R, B, Z.screen(Sp.p), envW * Z.s * Z.k, Sp.flat) }], { duration: 700, easing: "cubic-bezier(.45,0,.6,.6)", fill: "forwards" })) : null))
+    foldUp(fo, 400, 320, 100)
+      .then(() => (s.isConnected ? done(fo.animate([{ transform: PACK0 }, { transform: packetAt(R, B, Z.screen(Sp.p), envW * Z.s * Z.k, Sp.flat) }], { duration: 500, easing: "cubic-bezier(.45,0,.6,.6)", fill: "forwards" })) : null))
       .then(() => {
         s.remove();
         if (!here() || !o.isConnected) { unzoom(); return; }
         ripples(o, st, c, [RU, RV], 3, 0.6);
-        const { e, a } = envPath(fxOf(o), Sp, Fp, 1800, { aspect, opa: [1, 0.5] });
-        murk(e, 1800, 0.9, 0.8);
+        const { e, a } = envPath(fxOf(o), Sp, Fp, 1500, { aspect, opa: [1, 0.5] });
+        murk(e, 1500, 0.9, 0.8);
         done(a).then(() => e.animate([{ opacity: 0.5 }, { opacity: 0 }], { duration: 500, fill: "forwards" }).finished.then(() => e.remove(), () => e.remove()));
-        pullOut(850, 1500);
+        pullOut(750, 900);
       });
     setTimeout(() => s.remove(), 3500);
     if (was) later(surface, 5200);
