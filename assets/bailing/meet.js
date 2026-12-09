@@ -138,7 +138,7 @@ const DROP_D = "M5 .7C6.7 3.7 9.3 6.5 9.3 8.7A4.3 4.3 0 0 1 .7 8.7C.7 6.5 3.3 3.
 const dropSvg = (on) => `<svg viewBox="0 0 10 13" aria-hidden="true"><path d="${DROP_D}" class="${on ? "bl-mt-dpf" : "bl-mt-dpe"}"/>${on ? '<path d="M3.4 7.6C3.4 6.6 4 5.6 4.6 5" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".9"/>' : ""}</svg>`;
 
 // 金笛秘印（60×60）：斜放的金橫笛（吹口、六個按孔、兩道箍），笛尾用細繩掛一枚金印
-function fluteSvg() {
+export function fluteSvg() { // 三、15 說明頁也借它畫金笛
   let holes = "";
   [21, 25.4, 29.8, 34.2, 45, 49.4].forEach((x) => { holes += `<circle cx="${x}" cy="30.6" r="1.05" fill="#2a1704"/><circle cx="${x}" cy="30.6" r="1.5" fill="none" stroke="#fff3c8" stroke-opacity=".35" stroke-width=".4"/>`; });
   const band = (x) => `<rect x="${x}" y="26.8" width="2.4" height="7.6" rx=".9" fill="url(#bl-giltA)"/><path d="M${x + 0.6} 27.4V33.8" stroke="#fff6dc" stroke-opacity=".6" stroke-width=".4"/>`;

@@ -3262,6 +3262,7 @@ async function drawRoute(h, art, my) {
   else if (h.startsWith("#/concerts")) await viewConcerts(my);
   else if (/^#\/bailing\/?$/.test(h) || h.startsWith("#/bailing/scope")) { const mod = await import("./bailing/scope.js"); if (my === routeSeq) { const z = lensZ; if (!z) main.innerHTML = ""; cleanup = mod.mountScope(z && { ...z, behind: () => { if (my === routeSeq) { main.innerHTML = ""; window.scrollTo(0, 0); } } }); document.title = `百靈誌｜${S.cfg.title}`; } } // 百靈誌觀測鏡（三、10：首頁小觀測鏡點進來；全螢幕，掛在 body 上；遭遇在這頁裡開）
   else if (h.startsWith("#/bailing/try")) { const mod = await import("./bailing/try.js"); if (my === routeSeq) { main.innerHTML = ""; cleanup = mod.mountTry(); document.title = `百靈誌｜${S.cfg.title}`; } } // 百靈誌樣張：30 秒遭遇頁（全螢幕，掛在 body 上；#main 有 translate，fixed 會跟著它走）
+  else if (h.startsWith("#/bailing/guide")) { const mod = await import("./bailing/guide.js"); if (my === routeSeq) { main.innerHTML = ""; cleanup = mod.mountGuide({ back: cameFrom }); document.title = `百靈誌｜${S.cfg.title}`; } } // 百靈誌抓寶說明（三、15：觀測鏡右下角問號點進來；全螢幕，掛在 body 上；#/bailing/guide/<段> 直接捲到那段）
   else if (h.startsWith("#/bailing/book")) { const mod = await import("./bailing/book.js"); if (my === routeSeq) { main.innerHTML = ""; cleanup = mod.mountBook(h.split("/")[3], { back: efStation(cameFrom) ? cameFrom : "" }); document.title = `百靈誌｜${S.cfg.title}`; } } // 百靈誌三隻圖鑑頁（全螢幕，掛在 body 上；#/bailing/book/<id> 直接開那一隻）
   else viewFront();
 }

@@ -151,6 +151,9 @@ html.bl-sc-zoom .dock { z-index: 32; }
 .bl-sc-book svg { position: absolute; left: 1px; top: 1px; width: 44px; height: 40px; }
 .bl-sc-x { position: absolute; right: 10px; top: 0; width: 42px; height: 42px; pointer-events: auto; }
 .bl-sc-x svg { position: absolute; left: 4px; top: 4px; width: 34px; height: 34px; }
+/* 三、15 右下角問號（說明頁）：50 的熱區、34 的鈕，跟關閉同大 */
+.bl-sc .bl-sc-help { position: absolute; z-index: 2; pointer-events: auto; }
+.bl-sc-help svg { position: absolute; left: 8px; top: 8px; width: 34px; height: 34px; }
 
 /* ——— 三、11 天象員：月色、星圖、星夜獸的星光、遷徙日、學會的信（不寫字；會動的只有 transform 與 opacity） ——— */
 /* 月色：新月再暗一層、滿月一層偏銀的月光（中心對著月亮）；只在夜裡 */

@@ -59,6 +59,7 @@ const MARK = 48; // 蹤跡記號的熱區（CSS px）
 const MIG_AT = { eaves: [[250, 9, 0.95, 23, -6, false], [360, 7, 0.62, 33, -21, true], [170, 5, 1.35, 15, -11, false]],
   edge: [[150, 7, 0.8, 27, -4, true], [250, 9, 0.6, 35, -19, false], [95, 5, 1.3, 16, -9, true]],
   terrace: [[300, 11, 1, 24, -9, false], [175, 7, 0.66, 34, -2, true], [120, 5, 1.35, 15, -13, false]] };
+const HELP = { x: 340, y: 582, w: 50, h: 50 }; // 三、15 問號：右下角（x ≥ 330、y 556～640；熱區 50，避開底下播放列與 home 條）
 const LETTER = { x: 10, y: 560, w: 66, h: 60 }; // 學會的信：書桌左下、方位盤左邊（右下角 x ≥ 330、y ≥ 556 留給三、15）
 
 const RM = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -150,6 +151,11 @@ const flowSvg = (() => {
   const [hx0, hy0] = P(190, 190, 184.6, a0 + 0.18), [hx1, hy1] = P(190, 190, 184.6, a1 - 0.18);
   return `<svg viewBox="0 0 380 380" aria-hidden="true" focusable="false"><path d="M${ox0} ${oy0}A189 189 0 0 1 ${ox1} ${oy1}L${ix1} ${iy1}A171 171 0 0 0 ${ix0} ${iy0}Z" fill="url(#bl-flow)"/><path d="M${hx0} ${hy0}A184.6 184.6 0 0 1 ${hx1} ${hy1}" fill="none" stroke="url(#bl-flow)" stroke-width="1.6"/></svg>`;
 })();
+
+// 三、15：右下角的問號（說明頁 #/bailing/guide）。黃銅圓鈕，跟右上關閉同一套（try.js closeSvg 的銅與斜面），中間刻一個問號
+const helpSvg = `<svg class="bl-sc-help-svg" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><circle cx="17.6" cy="18.6" r="15" fill="#120804" opacity=".5"/><circle cx="17" cy="17" r="15" fill="url(#bl-brassA)"/><circle cx="17" cy="17" r="15" fill="none" stroke="url(#bl-bevel)" stroke-width="1.1"/><circle cx="17" cy="17" r="11.2" fill="url(#bl-brassD)" opacity=".55"/><circle cx="17" cy="17" r="11.2" fill="none" stroke="#fff3c8" stroke-opacity=".4" stroke-width=".5"/>
+<g transform="translate(.4 .6)" stroke="#fff3c8" stroke-opacity=".55"><path d="M13.3 13.6C13.3 11.3 15 9.9 17.1 9.9C19.3 9.9 20.9 11.3 20.9 13.3C20.9 15.9 17.4 16.4 17.4 19.3V20.1" fill="none" stroke-width="1.9" stroke-linecap="round"/></g><circle cx="17.8" cy="24.6" r="1.35" fill="#fff3c8" opacity=".55"/>
+<path d="M13.3 13.6C13.3 11.3 15 9.9 17.1 9.9C19.3 9.9 20.9 11.3 20.9 13.3C20.9 15.9 17.4 16.4 17.4 19.3V20.1" fill="none" stroke="#2a1704" stroke-width="1.9" stroke-linecap="round"/><circle cx="17.4" cy="24" r="1.35" fill="#2a1704"/></svg>`;
 
 // 圖鑑的入口：一本線刻小書（深酒紅皮面、描金框、中間一隻小鳥的徽記、書口一疊紙）
 const bookSvg = (() => {
@@ -391,6 +397,7 @@ export function mountScope(zoom) {
     ${HABS.map((h, i) => `<button type="button" class="bl-sc-hab" data-h="${h}" aria-label="${HAB_ZH[h]}" style="left:${habPos[i][0]}px;top:${habPos[i][1]}px">${habSvg(h, false)}${habSvg(h, true)}<i class="bl-sc-spark">${sparkSvg}</i></button>`).join("")}
   </div>
   <button type="button" class="bl-sc-letter" style="left:${LETTER.x}px;top:${LETTER.y}px;width:${LETTER.w}px;height:${LETTER.h}px" aria-label="學會的信" hidden></button>
+  <button type="button" class="bl-sc-help" style="left:${HELP.x}px;top:${HELP.y}px;width:${HELP.w}px;height:${HELP.h}px" aria-label="怎麼玩">${helpSvg}</button>
 </div>
 <div class="bl-sc-top">
   <button type="button" class="bl-sc-book" aria-label="圖鑑">${bookSvg}</button>
@@ -987,6 +994,7 @@ export function mountScope(zoom) {
     if (dragged) { dragged = false; return; }
     if (t.closest(".bl-sc-x")) { location.hash = "#/"; return; }
     if (t.closest(".bl-sc-book")) { location.hash = "#/bailing/book"; return; }
+    if (t.closest(".bl-sc-help")) { location.hash = "#/bailing/guide"; return; } // 三、15 說明頁
     if (meeting) return;
     if (t.closest(".bl-sc-letter")) { closeSlip(); openLetterNow(); return; }
     const hb = t.closest(".bl-sc-hab");
@@ -1024,7 +1032,7 @@ export function mountScope(zoom) {
     const s0 = ((2 * PH.r) / PH.w) * Z.w / (LENS * kk); // 小鏡鏡片直徑÷大鏡片直徑（畫面上）
     const dx = (Z.x + (PH.cx / PH.w) * Z.w - (b.left + b.width / 2)) / kk, dy = (Z.y + (PH.cy / PH.h) * Z.h - (b.top + b.height / 2)) / kk;
     const from = `translate(${f1(dx)}px,${f1(dy)}px) scale(${s0.toFixed(4)})`;
-    const fades = [$(".bl-sc-postw"), $(".bl-sc-dial"), $(".bl-sc-top")];
+    const fades = [$(".bl-sc-postw"), $(".bl-sc-dial"), $(".bl-sc-top"), $(".bl-sc-help")];
     sc.style.transform = from; back.style.opacity = "0"; fades.forEach((el) => { el.style.opacity = "0"; });
     root.style.opacity = "1";
     const grow = play(sc, [{ transform: from }, { transform: "none" }], { duration: ZOOM_MS, easing: ZOOM_EASE });
