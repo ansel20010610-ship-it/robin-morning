@@ -299,15 +299,17 @@ function chapters(D) {
   ];
 }
 
-function pageHtml(D) {
-  const chs = chapters(D);
-  const toc = chs.map((c, i) => `<button type="button" class="bl-gd-tocb" data-go="${c.key}"><span>${["一", "二", "三", "四", "五"][i]}</span>${esc(c.title)}</button>`).join("");
-  const body = chs.map((c, i) => `<section class="bl-gd-ch" id="bl-gd-${c.key}"><h2><span>${["一", "二", "三", "四", "五"][i]}</span>${esc(c.title)}</h2>${c.secs.map((s) => `
-    <article class="bl-gd-sec" id="bl-gd-${s.key}"><h3>${esc(s.h)}</h3><figure class="bl-gd-fig">${s.fig}</figure>${s.p.map((t) => (/^<ul/.test(t) ? t : `<p>${t}</p>`)).join("")}</article>`).join("")}</section>`).join("");
+const NUM = ["一", "二", "三", "四", "五"];
+const chapterHtml = (c, i) => `<section class="bl-gd-ch" id="bl-gd-${c.key}"><h2><span>${NUM[i]}</span>${esc(c.title)}</h2>${c.secs.map((s) => `
+    <article class="bl-gd-sec" id="bl-gd-${s.key}"><h3>${esc(s.h)}</h3><figure class="bl-gd-fig">${s.fig}</figure>${s.p.map((t) => (/^<ul/.test(t) ? t : `<p>${t}</p>`)).join("")}</article>`).join("")}</section>`;
+// 第一次開頁只建頁頂與第一章（WebKit 量到一次建完 25 段，開頁那一秒 47～50 格），其餘各章淡入後一章一章接在下面
+function pageHtml(chs, upTo) {
+  const toc = chs.map((c, i) => `<button type="button" class="bl-gd-tocb" data-go="${c.key}"><span>${NUM[i]}</span>${esc(c.title)}</button>`).join("");
+  const body = chs.slice(0, upTo).map(chapterHtml).join("");
   return `<div class="bl-gd-desk" style="background-image:url(&quot;${WOOD}&quot;)"></div><div class="bl-gd-lamp"></div>
 <div class="bl-gd-scroll"><div class="bl-gd-paper">
   <header class="bl-gd-head"><h1>百靈誌　怎麼玩</h1><p>從觀測鏡看出去，遇見、收服、養成</p><nav class="bl-gd-toc">${toc}</nav></header>
-  ${body}
+  ${body}<div class="bl-gd-more"></div>
   <p class="bl-gd-end">有哪幾種，翻圖鑑看；這裡只講怎麼玩。</p>
 </div><div class="bl-gd-tail"></div></div>
 <div class="bl-gd-top"><button type="button" class="bl-gd-x" aria-label="關閉">${closeSvg}</button></div>`;
@@ -334,7 +336,21 @@ export function mountGuide(opts = {}) {
   const offs = [], timers = new Set();
   const on = (el, ev, fn, o) => { el.addEventListener(ev, fn, o); offs.push(() => el.removeEventListener(ev, fn, o)); };
   const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); if (!dead) fn(); }, ms); timers.add(id); };
-  let io = null;
+  let io = null, chs = [], built = 0;
+  function watch(scope) { // 生靈圖、場景、剪影、信封：捲到附近才讀
+    const boxes = [...scope.querySelectorAll("[data-art], [data-mask], [data-bg], [data-letter]")];
+    if (io) boxes.forEach((b) => io.observe(b)); else boxes.forEach(fill);
+  }
+  function addChapter() {
+    const more = root.querySelector(".bl-gd-more");
+    if (!more || built >= chs.length) return;
+    const t = document.createElement("template");
+    t.innerHTML = chapterHtml(chs[built], built);
+    const sec = t.content.firstElementChild;
+    more.before(sec);
+    built++;
+    watch(sec);
+  }
   document.documentElement.classList.add("bl-gd-on");
   document.body.append(root);
 
@@ -347,7 +363,7 @@ export function mountGuide(opts = {}) {
     if (!t) return;
     if (t.closest(".bl-gd-x")) { close(); return; }
     const go = t.closest(".bl-gd-tocb");
-    if (go) { const el = root.querySelector(`#bl-gd-${go.dataset.go}`); if (el) jump(el); }
+    if (go) { while (built < chs.length && !root.querySelector(`#bl-gd-${go.dataset.go}`)) addChapter(); const el = root.querySelector(`#bl-gd-${go.dataset.go}`); if (el) jump(el); }
   });
   const stop = (e) => e.stopPropagation(); // 下拉更新（pull.js 綁在 document）不要從這頁開始
   on(root, "touchstart", stop, { passive: true });
@@ -364,6 +380,10 @@ export function mountGuide(opts = {}) {
   async function fill(box) {
     if (box.dataset.done) return;
     box.dataset.done = "1";
+    if ("letter" in box.dataset) { // 學會的信封（society.js 畫；載不到就不放）
+      import("./society.js").then((m) => { if (dead) return; const el = m.letterSeal?.(); if (el instanceof Element) { el.removeAttribute("role"); el.tabIndex = -1; el.setAttribute("aria-hidden", "true"); box.append(el); } }).catch(() => {});
+      return;
+    }
     if (box.dataset.mask) { box.style.webkitMaskImage = box.style.maskImage = `url("${box.dataset.mask}")`; box.classList.add("is-in"); return; }
     if (box.dataset.bg) {
       const im = new Image(); im.decoding = "async"; im.alt = ""; im.src = box.dataset.bg;
@@ -388,21 +408,22 @@ export function mountGuide(opts = {}) {
     if (!D) { try { D = await fetch(new URL("./species.json", import.meta.url)).then((r) => r.json()); } catch { D = {}; } }
     await css();
     if (dead) return;
-    root.insertAdjacentHTML("beforeend", pageHtml(D || {}));
-    // 學會的信封（society.js 畫；載不到就不放）
-    const lt = root.querySelector("[data-letter]");
-    if (lt) import("./society.js").then((m) => { if (dead) return; const el = m.letterSeal?.(); if (el instanceof Element) { el.removeAttribute("role"); el.tabIndex = -1; el.setAttribute("aria-hidden", "true"); lt.append(el); } }).catch(() => {});
-    const boxes = [...root.querySelectorAll("[data-art], [data-mask], [data-bg]")];
-    if (typeof IntersectionObserver === "function") {
-      io = new IntersectionObserver((ents) => { for (const en of ents) if (en.isIntersecting) { io.unobserve(en.target); fill(en.target); } }, { root: root.querySelector(".bl-gd-scroll"), rootMargin: "700px 0px" });
-      boxes.forEach((b) => io.observe(b));
-    } else boxes.forEach(fill);
-    // 書籤帶段名（#/bailing/guide/legend）：直接捲到那一段
+    chs = chapters(D || {});
+    // 書籤帶段名（#/bailing/guide/legend）：那一段在後面幾章的話，一開始就全建（直接捲過去，不能等）
     const key = (location.hash.split("/")[3] || "").replace(/[^\w-]/g, "");
+    const inFirst = !key || chs[0].key === key || chs[0].secs.some((x) => x.key === key);
+    built = inFirst ? 1 : chs.length;
+    root.insertAdjacentHTML("beforeend", pageHtml(chs, built));
+    const sc = root.querySelector(".bl-gd-scroll");
+    if (typeof IntersectionObserver === "function") io = new IntersectionObserver((ents) => { for (const en of ents) if (en.isIntersecting) { io.unobserve(en.target); fill(en.target); } }, { root: sc, rootMargin: "700px 0px" });
+    watch(root);
     const target = key && root.querySelector(`#bl-gd-${key}`);
-    if (target) { const sc = root.querySelector(".bl-gd-scroll"); sc.scrollTop = target.getBoundingClientRect().top - sc.getBoundingClientRect().top - 8; }
-    requestAnimationFrame(() => { if (!dead) root.classList.add("is-on"); });
+    if (target) sc.scrollTop = target.getBoundingClientRect().top - sc.getBoundingClientRect().top - 8;
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (!dead) root.classList.add("is-on"); })); // 隔一格才加，淡入才真的走
     later(() => root.classList.add("is-on"), 400);
+    // 其餘各章：淡入走完，一章隔一段接一章（接在畫面以下，不推動正在看的字）
+    const step = () => { if (dead || built >= chs.length) return; addChapter(); later(step, 140); };
+    later(step, 520);
   })();
 
   return () => {
