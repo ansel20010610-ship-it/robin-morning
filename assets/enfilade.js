@@ -331,7 +331,7 @@ function wideOf(id) {
 // the pictures a step drawn as before is made of, decoded (rig; 快速走 asks for them all at once, before making any canvas)
 function rigPics(A, B, mix) {
   const SA = P.ST[A], SB = P.ST[B], wide = wideOf(B);
-  return Promise.all([mixImages(A, mix), mixImages(B, mix), image(DIR + SA.masks.room), image(DIR + SA.masks.near),
+  return Promise.all([mixImages(A, mix), mixImages(B, mix), SA.masks?.room ? image(DIR + SA.masks.room) : null, SA.masks?.near ? image(DIR + SA.masks.near) : null,
     wide ? Promise.all([image(DIR + (wide.slots[mix.a] || wide.slots.noon)), image(DIR + (wide.slots[mix.b] || wide.slots.noon))]) : null, SB.masks?.room ? image(DIR + SB.masks.room) : null]);
 }
 // (when the move cannot be drawn by depth: no WebGL2, ?nogl=1, a variant shown, the pictures at different hours — see glRun)
@@ -350,7 +350,7 @@ async function rig(A, B, mix) {
   // early in the step and the picture behind them too large, two copies of the far doorways crossing as they faded
   const r = { c2: canvasOf(ia, mix, null, tone), c1: canvasOf(ia, mix, mr, tone), c0: canvasOf(ia, mix, mn, tone), cB: iw ? canvasOf(ib, mix, mbr, tone) : feather(canvasOf(ib, mix, mbr, tone), 64), cF: mbr ? canvasOf(ib, mix, farOf(mbr), tone) : null, // with the wide picture under it the next one needs no soft edge
     cW: iw ? canvasOf(iw, mix, null, tone) : softOf(ib, mix, tone),
-    wide: iw ? wide.k : 0, move: SB.loc[1] - SA.loc[1], dW: SA.masks.d_wall, dN: SA.masks.d_next, dB: SB.masks.d_wall, dBn: mbr ? SB.masks.d_next : 0, z0: SA.masks.d_near * 0.85, vp: SA.vp };
+    wide: iw ? wide.k : 0, move: SB.loc[1] - SA.loc[1], dW: SA.masks?.d_wall ?? 6, dN: SA.masks?.d_next ?? 12, dB: SB.masks?.d_wall ?? Math.max(2, (SA.masks?.d_next ?? 12) - (SB.loc[1] - SA.loc[1])), dBn: mbr ? SB.masks.d_next : 0, z0: (SA.masks?.d_near ?? 3) * 0.85, vp: SA.vp }; // （masks 防空：沒有門洞遮罩的站〔花園 garten.axis〕masks 是 null，照舊畫法走、不出錯；三、17 主線准）
   return keep(r);
 }
 const smooth = (t) => t * t * (3 - 2 * t), clamp = (x) => Math.max(0, Math.min(1, x));
