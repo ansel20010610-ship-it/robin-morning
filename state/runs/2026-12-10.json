@@ -31,6 +31,11 @@
     "missing": [],
     "note": "football 賽後版（皇馬登頂，精簡：football 走完查事實、試讀、自改）；news、obituary（Micha Bar-Am）精簡流程完成；cosmere-watch 無法判定（12-08 影片內容第三班仍讀不到）；網域實測可用：aljazeera、france24、cna、news.pts、espn api、fcbarcelona、goal；focustaiwan 僅文章可用（rss 404）；bbc/guardian/reuters/apnews/dw/nhk/rti 不用；全刊齊"
   },
+  "5": {
+    "finished_at": "2026-12-10T06:27:42+08:00",
+    "missing": [],
+    "note": "全刊齊，無缺稿；cosmere-watch 無法判定（時間窗 UTC 12-08 21:18 起，12-08 每週更新內容仍讀不到，06:32 補查無新轉述，維持短稿）；obituary 第 4 班已刊（Micha Bar-Am）；fm-watch 不在今日計畫；football 第 4 班已回報，未動；未補位"
+  },
   "concerts": {
     "finished_at": "2026-12-10T05:35:38+08:00",
     "missing": [],
