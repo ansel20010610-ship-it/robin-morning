@@ -26,6 +26,11 @@
     ],
     "note": "精簡：canon、football（非比賽夜，初稿已查事實與試讀並修正）；第 1 班正刊三欄齊，無需接手"
   },
+  "4": {
+    "finished_at": "2026-12-10T06:06:22+08:00",
+    "missing": [],
+    "note": "football 賽後版（皇馬登頂，精簡：football 走完查事實、試讀、自改）；news、obituary（Micha Bar-Am）精簡流程完成；cosmere-watch 無法判定（12-08 影片內容第三班仍讀不到）；網域實測可用：aljazeera、france24、cna、news.pts、espn api、fcbarcelona、goal；focustaiwan 僅文章可用（rss 404）；bbc/guardian/reuters/apnews/dw/nhk/rti 不用；全刊齊"
+  },
   "concerts": {
     "finished_at": "2026-12-10T05:35:38+08:00",
     "missing": [],
