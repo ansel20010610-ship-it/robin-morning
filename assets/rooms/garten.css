@@ -22,31 +22,51 @@
 .pl-garten-tap > [hidden] { display: none; }
 .pl.moving .pl-garten-tap > a, .pl.moving .pl-garten-tap > button { pointer-events: none; }
 
-/* ——— 特效（投幣、浮上來）：.pl-ov 裡一層，圖的像素；只動 transform、opacity，圖層是預先畫好的漸層 ——— */
+/* ——— 特效（投幣、浮上來）：.pl-ov 裡一層，圖的像素，跟著推近；只動 transform、opacity，圖層是預先畫好的（漸層、canvas） ——— */
 .pl-garten-fx { left: 0; top: 0; width: 804px; height: 1748px; pointer-events: none; }
 .pl-garten-fx > i { position: absolute; display: block; pointer-events: none; will-change: transform, opacity; }
-.pl-garten-flip { border-radius: 50%; backface-visibility: visible;
-  background: radial-gradient(72% 72% at 34% 30%, #fff1c4 0%, #e6c26e 38%, #b58a3a 72%, #6f4f19 100%);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 240, 190, .6), inset 0 0 0 3px rgba(96, 66, 18, .55); }
-.pl-garten-flip > i { position: absolute; inset: 0; border-radius: 50%; opacity: 0;
-  background: linear-gradient(118deg, rgba(255, 255, 240, 0) 28%, rgba(255, 252, 232, .95) 47%, rgba(255, 248, 220, .35) 55%, rgba(255, 255, 240, 0) 66%); }
-.pl-garten-drop { border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%;
-  background: radial-gradient(60% 55% at 38% 30%, rgba(255, 255, 252, .95), rgba(226, 236, 232, .72) 45%, rgba(170, 196, 190, .3) 80%, rgba(150, 180, 175, 0)); }
-.pl-garten-slip { box-sizing: border-box; background: linear-gradient(172deg, #22372f, #15241f 70%); border: 1.5px solid rgba(226, 196, 126, .75);
-  box-shadow: inset 0 0 0 2.5px rgba(18, 30, 26, .9), inset 0 0 0 3.2px rgba(226, 196, 126, .35); }
-.pl-garten-glim { border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 236, 180, .7), rgba(255, 222, 150, .26) 42%, rgba(255, 210, 140, 0)); }
+.pl-garten-hold { position: absolute; inset: 0; z-index: 4; touch-action: none; }
+/* 硬幣：金屬面（一道高光掃過）、預先畫好的模糊那層、暗的那層 */
+.pl-garten-coin3 { -webkit-backface-visibility: visible; backface-visibility: visible; }
+.pl-garten-coin3 > i { position: absolute; inset: 0; display: block; border-radius: 50%; }
+.pl-garten-face { overflow: hidden; background: radial-gradient(72% 72% at 34% 30%, #fff1c4 0%, #e6c26e 38%, #b58a3a 72%, #6f4f19 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 240, 190, .65), inset 0 0 0 3px rgba(96, 66, 18, .55); }
+.pl-garten-sweep { position: absolute; left: 0; top: -25%; width: 100%; height: 150%; opacity: 0; background: linear-gradient(90deg, rgba(255, 252, 235, 0) 34%, rgba(255, 252, 236, .95) 50%, rgba(255, 252, 235, 0) 66%); }
+.pl-garten-coin3 > .pl-garten-soft { transform: scale(1.4); opacity: 0; background: radial-gradient(closest-side, rgba(214, 180, 100, .9), rgba(190, 150, 70, .45) 55%, rgba(170, 130, 60, 0)); }
+.pl-garten-coin3 > .pl-garten-dim { transform: scale(1.35); opacity: 0; background: radial-gradient(closest-side, rgba(8, 20, 18, .85), rgba(8, 20, 18, .5) 70%, rgba(8, 20, 18, 0)); }
+/* 紙封（摺好的紙籤）：清楚的那層、模糊的那層、暗的那層 */
+.pl-garten-env > i { position: absolute; inset: 0; display: block; }
+.pl-garten-sharp { box-sizing: border-box; background: linear-gradient(170deg, #1d312b, #121f1b 75%); border: 1.5px solid rgba(226, 196, 126, .8);
+  box-shadow: inset 0 0 0 3px rgba(18, 30, 26, .9), inset 0 0 0 3.8px rgba(226, 196, 126, .4), 0 2px 3px rgba(0, 0, 0, .35); display: grid !important; place-items: center; }
+.pl-garten-sharp b { font-weight: normal; font-size: 16px; line-height: 1; color: rgba(232, 204, 136, .9); }
+.pl-garten-env > .pl-garten-soft { inset: -20%; border-radius: 26%; opacity: 0; background: radial-gradient(closest-side, rgba(26, 40, 35, .9), rgba(26, 40, 35, .45) 62%, rgba(26, 40, 35, 0)); }
+.pl-garten-env > .pl-garten-dim { background: #07100e; opacity: 0; }
+.pl-garten-clip { overflow: hidden; }
+.pl-garten-clip > .pl-garten-env { position: absolute; display: block; will-change: transform; }
+.pl-garten-crown canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; will-change: opacity; }
+.pl-garten-glow { background-size: 100% 100%; }
+.pl-garten-drip { border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; box-shadow: inset 0 0 0 .6px rgba(30, 52, 50, .35);
+  background: radial-gradient(60% 55% at 38% 30%, rgba(255, 255, 252, .95), rgba(226, 236, 232, .7) 50%, rgba(170, 196, 190, .25)); }
 .pl-garten-rip { left: 0; top: 0; width: 512px; height: 512px; transform-origin: 0 0; pointer-events: none; }
 .pl-garten-ring { position: absolute; display: block; background-size: 100% 100%; pointer-events: none; will-change: transform, opacity; }
-/* 紙籤摺起來／打開（紙籤那一層，CSS px）：上下兩半，下半張沿中線翻 */
-.pl-garten-fold { position: absolute; transform-origin: 50% 25%; pointer-events: none; will-change: transform, opacity; }
+/* 紙籤對摺（紙籤那一層，CSS px）：第一摺上下兩半（下半沿橫中線翻）；第二摺右半沿直中線翻，成左上那四分之一的一小封 */
+.pl-garten-fold { position: absolute; transform-origin: 25% 25%; pointer-events: none; will-change: transform, opacity; }
+.pl-garten-fold i { display: block; font-style: normal; }
+.pl-garten-f1, .pl-garten-f2 { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.pl-garten-f2 { height: 50%; }
 .pl-garten-fh { position: absolute; left: 0; right: 0; top: 0; height: 50%; overflow: hidden; }
 .pl-garten-flap { position: absolute; left: 0; right: 0; top: 50%; height: 50%; transform-origin: 50% 0; transform-style: preserve-3d; }
-.pl-garten-face, .pl-garten-back { position: absolute; inset: 0; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-.pl-garten-back { transform: rotateX(180deg); box-sizing: border-box; background: linear-gradient(0deg, rgba(20, 34, 30, .8), rgba(16, 27, 24, .86));
-  border: 1px solid rgba(233, 201, 119, .35); box-shadow: inset 0 0 0 4px rgba(16, 27, 24, .6), inset 0 0 0 4.6px rgba(233, 201, 119, .22); }
-.pl-garten-seal { position: absolute; left: 0; right: 0; top: 50%; margin-top: -.7em; text-align: center; font-style: normal; font-size: 22px; line-height: 1.4; color: rgba(226, 196, 126, .75); transform: rotateX(0deg); }
-.pl-garten-shade { position: absolute; inset: 0; background: #050b0a; opacity: 0; }
-.pl-garten-card.pl-garten-ghost { position: absolute; right: auto; max-height: none; overflow: hidden; margin: 0; translate: none; will-change: auto; }
+.pl-garten-face2, .pl-garten-flap > .pl-garten-paper, .pl-garten-fr > .pl-garten-paper { position: absolute; inset: 0; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.pl-garten-flap > .pl-garten-paper { transform: rotateX(180deg); }
+.pl-garten-fr { position: absolute; left: 50%; top: 0; width: 50%; height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; }
+.pl-garten-fr > .pl-garten-sealed { transform: rotateY(180deg); display: grid; place-items: center; }
+.pl-garten-fl { position: absolute; left: 0; top: 0; width: 50%; height: 100%; }
+.pl-garten-paper { box-sizing: border-box; background: linear-gradient(180deg, #172823, #111d1a); border: 1px solid rgba(233, 201, 119, .42);
+  box-shadow: inset 0 0 0 4px rgba(16, 27, 24, .6), inset 0 0 0 4.6px rgba(233, 201, 119, .22); }
+.pl-garten-sealed b { font-weight: normal; font-size: 34px; line-height: 1; color: rgba(232, 204, 136, .85); }
+.pl-garten-shade { position: absolute; inset: 0; opacity: 0; background: linear-gradient(180deg, rgba(3, 8, 7, .9), rgba(3, 8, 7, .2)); }
+.pl-garten-shadev { position: absolute; inset: 0; opacity: 0; background: linear-gradient(90deg, rgba(3, 8, 7, .9), rgba(3, 8, 7, .2)); }
+.pl-garten-card.pl-garten-ghost { position: absolute; right: auto; max-height: none; overflow: hidden; margin: 0; translate: none; will-change: auto; background: linear-gradient(180deg, #172823, #111d1a); }
 .pl-garten-blank .pl-garten-ink, .pl-garten-blank .pl-garten-top, .pl-garten-blank .pl-garten-date, .pl-garten-blank .pl-garten-toss { opacity: 0; }
 
 /* ——— 紙籤：丙二 池面金幣（深色半透明，浮在水面上） ——— */
