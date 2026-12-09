@@ -1,0 +1,312 @@
+{
+  "column": "artwork",
+  "date": "2026-12-10",
+  "title": "最早被拍進照片的人，只留下靴子和腿",
+  "dek": "今年 10 月，巴黎在共和國廣場地上嵌了一塊銅牌，標出 1838 年一張照片裡兩個路人站的位置。從這塊銅牌倒著走回去，看達蓋爾那片銀版到底拍到了什麼。",
+  "brief": "2026 年 10 月，巴黎在共和國廣場地上嵌了一塊銅牌，標出一張 1838 年老照片裡擦鞋匠和客人站的地方。那張達蓋爾拍的《聖殿大道》，通常被認為是現存最早拍到人的照片。看它先找左下角那個人，再記得整張圖是左右相反的。",
+  "topic_key": "artwork:daguerre-boulevard-du-temple",
+  "name_zh": "聖殿大道",
+  "form": "reverse",
+  "voice": "appraiser",
+  "updated_at": "2026-12-10T01:51:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Boulevard_du_Temple_by_Daguerre.jpg/1280px-Boulevard_du_Temple_by_Daguerre.jpg",
+    "src_large": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Boulevard_du_Temple_by_Daguerre.jpg",
+    "width": 1280,
+    "height": 920,
+    "alt": "從高處往下拍的黑白街景。左邊是一條兩旁種著小樹的寬闊大道，遠處一排多層樓房；右邊前景是一棟白色方樓和一片屋頂。路上看不到車馬。左下角人行道轉角，有一個站著的模糊人影，腳邊一團矮的黑影。",
+    "caption": "達蓋爾《聖殿大道》，銀版照片，1838 年春天某日早上八點，從他巴黎工作室的窗口拍。今天流通的都是這個版本：左右相反，來自 1936 或 1937 年的一張翻拍；慕尼黑的原版上，影像幾乎已經看不出來。",
+    "credit": "路易・達蓋爾（Louis Daguerre）；原版藏慕尼黑巴伐利亞國家博物館；Commons 檔案掃描自 Phaidon《The Photography Book》（1997）",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Boulevard_du_Temple_by_Daguerre.jpg",
+    "made": "1838"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "今年 10 月 15 日，巴黎在共和國廣場的地上嵌進一塊銅牌。它平貼地面，換掉了兩塊水泥地磚，名字叫「一個沒料到的細節」。它標的位置，是 1838 年一張照片裡，一個**擦鞋匠**和他的客人站的地方。"
+    },
+    {
+      "type": "p",
+      "text": "那張照片叫《**聖殿大道**》，拍的人是法國人**路易・達蓋爾**。他原本畫舞台布景，在巴黎經營一間透景畫館，就是用燈光讓大幅畫布變化的表演場。1838 年春天某個早上八點，他從工作室窗口對著樓下的大街拍了一張。這張通常被認為是現存最早拍到人的照片。"
+    },
+    {
+      "type": "p",
+      "text": "找出那個位置的電影人 Maximilien Van Aertryck 說：「他們不知道自己被拍了。1838 年連這個詞都還沒有。」"
+    },
+    {
+      "type": "timeline",
+      "title": "倒著走：從銅牌回到那個早上",
+      "items": [
+        {
+          "when": "2026.10.15",
+          "label": "銅牌揭幕",
+          "note": "巴黎共和國廣場，地上嵌進一塊銅牌「一個沒料到的細節」，標出擦鞋匠和客人站的位置。"
+        },
+        {
+          "when": "2024.6.24",
+          "label": "三人站在廣場上",
+          "note": "電影人 Van Aertryck、Danielson、Boman 想知道擦鞋匠站在哪裡，發現那裡什麼標記都沒有。"
+        },
+        {
+          "when": "1970 年代",
+          "label": "修復失敗",
+          "note": "慕尼黑的原版用了不適當的藥劑修復，影像幾乎整個被抹掉。"
+        },
+        {
+          "when": "1949 年",
+          "label": "印進攝影史",
+          "note": "紐霍爾把翻拍印進他的《攝影史》。"
+        },
+        {
+          "when": "1936–37",
+          "label": "唯一的翻拍",
+          "note": "紐霍爾向慕尼黑要了一張玻璃底片翻拍；今天看到的版本都從它而來，底片已下落不明。"
+        },
+        {
+          "when": "1839.10",
+          "label": "送給國王",
+          "note": "達蓋爾把早上、中午兩片和一幅靜物裝成三聯框，送給巴伐利亞國王路德維希一世。"
+        },
+        {
+          "when": "1839.8.19",
+          "label": "做法公開",
+          "note": "法國政府把銀版照相法公開給全世界。"
+        },
+        {
+          "when": "1839.3.9",
+          "label": "摩斯寫信",
+          "note": "摩斯看過這片之後寫信回紐約；前一天中午，達蓋爾的透景畫館燒掉了。"
+        },
+        {
+          "when": "1838 年春",
+          "label": "早上八點",
+          "note": "達蓋爾從工作室窗口對著聖殿大道曝光好幾分鐘，同一天中午、傍晚又各拍一次。"
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "兩年，找一個點"
+    },
+    {
+      "type": "p",
+      "text": "2024 年 6 月 24 日，Van Aertryck 和兩個瑞典同事 Axel Danielson、Kalle Boman 站在廣場中間，想知道擦鞋匠站在哪裡。他們原以為會有標記，結果什麼都沒有。他說：「我們會標記國王死去、戰役發生的地方。人類第一次出現在照片上，是一個擦鞋匠和他的客人，卻沒有人覺得值得標記。」"
+    },
+    {
+      "type": "p",
+      "text": "第一個突破很單純：流傳的版本是左右相反的，翻回來才對得上真實的街。接下來兩年，他們做了廣場和大道的 3D 掃描，又去巴黎幾家檔案館查版畫和老地圖。照片裡有三棟樓到今天還在，這是計算的關鍵。兩家建築事務所各自算位置，結果差兩公尺，他們取中間。1838 年還沒有這座廣場，那兩人其實站在一個街角。"
+    },
+    {
+      "type": "h",
+      "text": "我們看到的，都是翻拍"
+    },
+    {
+      "type": "p",
+      "text": "書上、網路上的每一張《聖殿大道》，都出自同一張翻拍，也就是拿相機對著原件再拍一張。那是 1936 或 1937 年，美國攝影史家紐霍爾為了紐約現代藝術館辦展，向慕尼黑要來的玻璃底片。底片後來也不見了。"
+    },
+    {
+      "type": "p",
+      "text": "原件在慕尼黑的巴伐利亞國家博物館。二戰時博物館被炸，銀版受潮發黑。1970 年代有人用不適當的藥品修復，幾乎把影像整個抹掉，而且沒留下任何紀錄。今天板上只剩極細微的痕跡。"
+    },
+    {
+      "type": "h",
+      "text": "1839 年：一封信、一場火、一份禮物"
+    },
+    {
+      "type": "p",
+      "text": "1839 年 3 月，美國人**塞繆爾・摩斯**，就是發明摩斯電碼的那位，去達蓋爾的工作室看了這些銀版。9 日他寫信回紐約，描述了這張街景。"
+    },
+    {
+      "type": "quote",
+      "text": "會動的東西印不上去。那條大道平常總擠滿來來往往的行人和馬車，在這裡卻空無一人。只有一個正在擦靴子的人。他的腳當然得停好一陣子，一隻踩在擦鞋匠的箱子上，一隻踩在地上。所以他的靴子和腿清清楚楚，身體和頭卻沒有，因為它們在動。",
+      "original": "Objects moving are not impressed. The Boulevard, so constantly filled with a moving throng of pedestrians and carriages, was perfectly solitary. Except an individual who was having his boots brushed. His feet were compelled, of course, to be stationary for some time, one being on the box of the boot-black, the other on the ground. Consequently, his boots and legs are well defined, but he is without body or head because these were in motion.",
+      "cite": "摩斯致紐約的弟弟，1839 年 3 月，刊於 1839 年 4 月 20 日《紐約觀察家報》（據 Gillespie 2020 年文中引錄；本文自譯）"
+    },
+    {
+      "type": "p",
+      "text": "同一封信還記了一件事。前一天中午，達蓋爾在摩斯那裡看電報看了一個多小時，就在那段時間，他的透景畫館、住家和多年的筆記燒掉了。"
+    },
+    {
+      "type": "p",
+      "text": "那年 7 月，天文學家阿拉戈在法國眾議院報告這項發明，說新儀器帶來的，往往是沒料到的發現。銅牌的名字就從這裡來。10 月，達蓋爾把早上、中午兩片和一幅靜物裝成一組，送給巴伐利亞國王。據研究者轉引，萊比錫一本雜誌當時寫：「看起來有一個男人在擦靴子，他一定站得極其靜止。」"
+    },
+    {
+      "type": "h",
+      "text": "終點：1838 年春天，早上八點"
+    },
+    {
+      "type": "p",
+      "text": "那天達蓋爾拍了三次，早上八點、中午、傍晚，傍晚那片已經遺失。時間是他自己寫在銀版下方的。Van Aertryck 說這是一次試拍，達蓋爾想測試正在發明的機器，就拍了窗外。窗外是巴黎最熱鬧的街之一，小劇院多，外號「犯罪大道」。"
+    },
+    {
+      "type": "p",
+      "text": "先講這東西是什麼。銀版照片是直接在一片鍍銀的銅板上成像，大約 13 × 16 公分。一片就是一張，沒有底片可以再洗。現在把頭圖攤開，看三個地方。"
+    },
+    {
+      "type": "p",
+      "text": "第一個是**左下角人行道的轉角**。那裡有一個站著的人，一隻腳抬起來踩在東西上，前面一團矮的黑影。站著的是摩斯信裡那位客人，黑影一般認為是擦鞋匠。巴黎市說他「多半是個孩子」，Van Aertryck 估計是 12 到 15 歲的少年。"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.16,
+        0.71,
+        0.1,
+        0.11
+      ],
+      "position": "畫面左下，人行道轉角，弧形路緣旁",
+      "caption": "局部：一個站著的人，一隻腳抬起踩在東西上，前面一團矮的黑影。摩斯 1839 年說，這人的靴子和腿很清楚，身體和頭卻沒有。"
+    },
+    {
+      "type": "p",
+      "text": "也有人不同意。有人懷疑那團影子是一座抽水機。史丹佛大學的 Nicholas Jenkins 拿中午那張比對，認為那是客人、擦鞋匠、兩個木箱和一棵小樹疊在一起。中午那張裡，看得到兩個方箱子。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "photo",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/6/62/Boulevard_du_Temple%2C_midi%2C_Daguerre.png",
+      "width": 1200,
+      "height": 859,
+      "alt": "和頭圖同一個角度的黑白街景：左邊大道、右邊前景的白色方樓。路上同樣看不到車馬，樹影比頭圖短。",
+      "caption": "同一天中午拍的那一片，當年裝在三聯框的左邊，標「midi」（中午）。拿它和早上八點那張比對左下角的轉角。",
+      "credit": "路易・達蓋爾（Louis Daguerre）；影像：Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Boulevard_du_Temple,_midi,_Daguerre.png",
+      "made": "1838"
+    },
+    {
+      "type": "p",
+      "text": "第二個是整條大道。路面、人行道、行道樹都很清楚，卻看不到一輛馬車。不是街上沒人。照相時要讓光照在感光板上好幾分鐘，這段時間叫曝光；走動的人和車留不下痕跡，只有站著不動的才拍得到。"
+    },
+    {
+      "type": "p",
+      "text": "第三個是方向。銀版照片的影像本來就左右相反，圖上的左邊，在真實的巴黎是右邊。三人找位置的第一步，就是把它翻回來。"
+    },
+    {
+      "type": "p",
+      "text": "我的判斷只有一句：照片第一次拍到人，拍到的不是誰找來站好的人，是兩個不知道自己被拍的路人。達蓋爾對著一條街試機器，相機替他留下了一個他沒打算拍的人。"
+    },
+    {
+      "type": "p",
+      "text": "下次看到這張圖，先找左下角那個轉角，再找那個人的腳。一隻踩在擦鞋匠的箱子上，一隻踩在地上。"
+    },
+    {
+      "type": "facts",
+      "title": "作品資料",
+      "items": [
+        [
+          "作品",
+          "《聖殿大道》（Boulevard du Temple），當年標題「huit heures du matin」（早上八點）"
+        ],
+        [
+          "作者",
+          "路易・達蓋爾（Louis Daguerre，1787–1851）"
+        ],
+        [
+          "年代",
+          "1838 年春天（一說 1837 年），拍於巴黎"
+        ],
+        [
+          "媒材與尺寸",
+          "銀版照片（鍍銀銅板），約 13 × 16 公分"
+        ],
+        [
+          "原版",
+          "慕尼黑，巴伐利亞國家博物館；影像幾乎已消失"
+        ],
+        [
+          "銅牌",
+          "巴黎共和國廣場，聖殿郊區街延長線上，2026 年 10 月 15 日揭幕"
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "« Un détail imprévu » fait revivre un cliché historique",
+      "publisher": "Ville de Paris（paris.fr）",
+      "date": "2026-10-15",
+      "url": "https://www.paris.fr/pages/un-detail-imprevu-fait-revivre-un-cliche-historique-36437",
+      "note": "全文與圖說：1838 年春天早上、擦鞋匠多半是孩子、1839 年 10 月送給路德維希一世、二戰受潮受損、1970 年代修復抹掉影像、1936 年翻拍底片遺失、2024 年 6 月三人開始找、左右相反、3D 掃描與檔案、Rumlab 與 Mater Studio、三棟樓仍在、10 月 14 日安裝 15 日揭幕、銅牌捐贈與製作者、四塊鑄造。頁面標「Mise à jour le 15/10/2026」"
+    },
+    {
+      "title": "Les deux premiers hommes au monde photographiés immortalisés à Paris par une plaque place de la République",
+      "publisher": "France Culture（Éric Chaverou）",
+      "date": "2026-10-17",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/l-info-culturelle-reportages-enquetes-analyses/a-paris-les-deux-premiers-hommes-photographies-au-monde-immortalises-par-une-plaque-place-de-la-republique-5049729",
+      "note": "Van Aertryck 訪談：試拍、達蓋爾自己寫下早上八點、三次拍攝、曝光 5 到 10 分鐘（他的說法）、犯罪大道、擦鞋匠 12–15 歲（他的推測）、檔案館與 Atlas Vasserot、兩點相差兩公尺取中間、銅牌尺寸重量與取代兩塊地磚、約五十個版本、市府照顧 100 年、紐霍爾與底片下落"
+    },
+    {
+      "title": "Louis Daguerre « Un Détail Imprévu »",
+      "publisher": "L'Œil de l'info（Gilles Courtinat）",
+      "date": "2026-10-16",
+      "url": "https://www.loeildelinfo.fr/2026/10/16/louis-daguerre-un-detail-imprevu/",
+      "note": "Van Aertryck 訪談：2024 年 6 月 24 日、原以為有標記、「我們會標記國王死去的地方」、登錄名 Rue à Paris、修復無紀錄、唯一翻拍、左右相反、阿拉戈與專案名稱、銅牌 68 × 95 公分；導言誤列 Ruben Östlund 為三人之一，不採"
+    },
+    {
+      "title": "Boulevard du Temple (photograph)",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Boulevard_du_Temple_(photograph)",
+      "note": "拍攝日期範圍（據 Darcy-Roquencourt 2002）、同日三片（據 Batchen 1999）、約 13 × 16 公分、三聯框與《Pfennig-Magazin》評語（據 Ballhause）、紐霍爾 1949 年出版、抽水機一說、可能還有其他人影；2026-12-10 查閱"
+    },
+    {
+      "title": "Samuel Morse and the Quest for the Daguerreotype Portrait",
+      "publisher": "The MIT Press Reader（Sarah Kate Gillespie；Bunk History 轉載）",
+      "date": "2020-03-16",
+      "url": "https://bunkhistory.org/exhibits/photography/798/8158",
+      "note": "摩斯信件中描述這張街景的整段引文；Sidney 1839 年 4 月 20 日刊於《紐約觀察家報》；美國第一篇親眼見過的報導"
+    },
+    {
+      "title": "Samuel F. B. Morse, His Letters and Journals, Vol. 2",
+      "publisher": "Project Gutenberg（Edward Lind Morse 編）",
+      "date": "",
+      "url": "https://www.gutenberg.org/ebooks/11018",
+      "note": "摩斯 1839 年 3 月 9 日致弟弟們的信：達蓋爾在他那裡看電報時，透景畫館和住家燒掉"
+    },
+    {
+      "title": "History and Practice of Photogenic Drawing on the True Principles of the Daguerreotype",
+      "publisher": "Smith, Elder and Co., London（L. J. M. Daguerre 著，J. S. Memes 譯；Internet Archive）",
+      "date": "1839",
+      "url": "https://archive.org/details/historypracticeo00dagu",
+      "note": "內收阿拉戈 1839 年 7 月 3 日對眾議院的報告：「it is upon the unforeseen that we are especially to reckon」"
+    },
+    {
+      "title": "Louis Daguerre",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Louis_Daguerre",
+      "note": "生卒、透景畫館 1822 年、與尼埃普斯合作、1839 年 1 月 7 日宣布與 8 月 19 日公開、銀版做法、左右相反、一片一張；2026-12-10 查閱"
+    },
+    {
+      "title": "traces",
+      "publisher": "Nicholas Jenkins, Stanford University（部落格）",
+      "date": "2007-08-22",
+      "url": "https://web.stanford.edu/~njenkins/archives/2007/08/traces.html",
+      "note": "比對中午那片：擦鞋匠有兩個木箱，那團形狀是客人、擦鞋匠、兩個箱子和一棵小樹（他的分析）"
+    },
+    {
+      "title": "File:Boulevard du Temple by Daguerre.jpg",
+      "publisher": "Wikimedia Commons",
+      "date": "",
+      "url": "https://commons.wikimedia.org/wiki/File:Boulevard_du_Temple_by_Daguerre.jpg",
+      "note": "頭圖：公有領域；掃描自 Phaidon《The Photography Book》（1997）"
+    },
+    {
+      "title": "File:Boulevard du Temple, midi, Daguerre.png",
+      "publisher": "Wikimedia Commons",
+      "date": "",
+      "url": "https://commons.wikimedia.org/wiki/File:Boulevard_du_Temple,_midi,_Daguerre.png",
+      "note": "內文圖：同日中午那片，公有領域"
+    }
+  ]
+}
