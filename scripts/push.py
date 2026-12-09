@@ -49,9 +49,9 @@ GOODNIGHT = ("小瓜還醒著", "睡前跟牠說聲晚安。")
 # (assets/bailing/game.js pushPlan, assets/notify.js tellBailing, scripts/nest-worker.js blp); the relay (wire.yml) asks the
 # Worker at each half hour and starts notify.yml mode=bailing only for a tick somebody asked for. A run GitHub starts more
 # than BAILING_LATE minutes after its tick sends nothing (the creature may be gone with its slot); TTL short for the same reason.
-# The wording: 樣張甲 until the owner picks (接力單_附件/三13_1210/推播/通知字樣張.md); the notice never names the creature.
-BAILING = {"rare": ("窗外有稀有的動靜", "百靈誌：有一隻不常見的生靈現身了，趁牠還在去看看。"),
-           "legend": ("傳說現身", "百靈誌：窗外有傳說中的生靈，這個時辰過了就不在了。")}
+# The wording: 樣張乙, the owner's pick of three (2026-12-10; 接力單_附件/三13_1210/推播/通知字樣張.md); the notice never names the creature.
+BAILING = {"rare": ("阿姆澤爾博士的便條", "溫室外的灌木叢有不尋常的動靜，像是稀有的那幾種。"),
+           "legend": ("博士：快來！", "我這輩子沒見過幾次——傳說中的那一位，就在窗外。")}
 BAILING_LATE = 20
 BAILING_TTL = 30 * 60
 WAIT_SITE = 45 * 60    # seconds to wait for the live site to carry today's issue
