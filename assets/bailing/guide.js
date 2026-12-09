@@ -15,7 +15,6 @@
 // 才經 art.js 解碼、解完才淡入；同一隻只抓一次。動畫只動 opacity。
 import * as G from "./game.js";
 import { defsSvg, closeSvg, WOOD, bellSvg, silverSvg, vialSvg, ringSvg, sealSvg, postmarkSvg, bezelSvg, twToday } from "./try.js";
-import { fluteSvg } from "./meet.js";
 import { artInfo, artEl, decodeEl, SHINY } from "./art.js"; // SHINY：異色色票只寫在 art.js（try.js 那個同名的是舊形狀）
 import { lensFace } from "./lens.js";
 
@@ -229,7 +228,7 @@ function chapters(D) {
         p: [`沒收到，牠可能逃走：常見的${fleeWord(fl.common ?? 0.15)}，少見的${fleeWord(fl.uncommon ?? 0.35)}，稀有的${fleeWord(fl.rare ?? 0.6)}。逃走了，這一處就空了。`,
           "右上角的 × 是先走開：牠還待在原處，這個時辰裡回來可以再試。"] },
       { key: "items", h: "三樣道具",
-        fig: `<div class="bl-gd-row">${item(bellSvg(), "黃銅鈴")}${item(silverSvg(), "銀響環")}${item(fluteSvg(), "金笛秘印")}</div>`,
+        fig: `<div class="bl-gd-row">${item(bellSvg(), "黃銅鈴")}${item(silverSvg(), "銀響環")}${item(`<span class="bl-gd-flute" data-flute></span>`, "金笛秘印")}</div>`,
         p: [`<b>黃銅鈴</b>：一直都有，用不完。`,
           `<b>銀響環</b>：比銅鈴容易收。湊滿${zhNum(shards)}片碎片換一個；碎片在重複收到時偶爾附一片，也有夥伴會帶回來。`,
           "<b>金笛秘印</b>：最容易收。學會的委託信做完、第一次收到異色，各給一枚。",
@@ -338,8 +337,8 @@ export function mountGuide(opts = {}) {
   const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); if (!dead) fn(); }, ms); timers.add(id); };
   let io = null, chs = [], built = 0;
   function watch(scope) { // 生靈圖、場景、剪影、信封：捲到附近才讀
-    const boxes = [...scope.querySelectorAll("[data-art], [data-mask], [data-bg], [data-letter]")];
-    if (io) boxes.forEach((b) => io.observe(b)); else boxes.forEach(fill);
+    const boxes = [...scope.querySelectorAll("[data-art], [data-mask], [data-bg], [data-letter], [data-flute]")];
+    if (io) boxes.forEach((b) => io.observe(b)); else boxes.forEach(queue);
   }
   function addChapter() {
     const more = root.querySelector(".bl-gd-more");
@@ -376,10 +375,17 @@ export function mountGuide(opts = {}) {
     sc.scrollTo({ top: Math.max(0, y), behavior: RM ? "auto" : "smooth" });
   }
 
+  // 一次只做一個（WebKit 量到進化那排三張同時解，捲動停 116 ms）
+  let chain = Promise.resolve();
+  const queue = (box) => { chain = chain.then(() => (dead ? null : fill(box))).catch(() => {}); };
   // 生靈圖：捲到附近才讀、解完才淡入（同一隻同一看法只做一次）
   async function fill(box) {
     if (box.dataset.done) return;
     box.dataset.done = "1";
+    if ("flute" in box.dataset) { // 金笛借遭遇的畫法（meet.js 119 KB：捲到才載，不放在開頁那一下）
+      import("./meet.js").then((m) => { if (!dead && typeof m.fluteSvg === "function") box.innerHTML = m.fluteSvg(); }).catch(() => {});
+      return;
+    }
     if ("letter" in box.dataset) { // 學會的信封（society.js 畫；載不到就不放）
       import("./society.js").then((m) => { if (dead) return; const el = m.letterSeal?.(); if (el instanceof Element) { el.removeAttribute("role"); el.tabIndex = -1; el.setAttribute("aria-hidden", "true"); box.append(el); } }).catch(() => {});
       return;
@@ -415,7 +421,7 @@ export function mountGuide(opts = {}) {
     built = inFirst ? 1 : chs.length;
     root.insertAdjacentHTML("beforeend", pageHtml(chs, built));
     const sc = root.querySelector(".bl-gd-scroll");
-    if (typeof IntersectionObserver === "function") io = new IntersectionObserver((ents) => { for (const en of ents) if (en.isIntersecting) { io.unobserve(en.target); fill(en.target); } }, { root: sc, rootMargin: "700px 0px" });
+    if (typeof IntersectionObserver === "function") io = new IntersectionObserver((ents) => { for (const en of ents) if (en.isIntersecting) { io.unobserve(en.target); queue(en.target); } }, { root: sc, rootMargin: "700px 0px" });
     watch(root);
     const target = key && root.querySelector(`#bl-gd-${key}`);
     if (target) sc.scrollTop = target.getBoundingClientRect().top - sc.getBoundingClientRect().top - 8;

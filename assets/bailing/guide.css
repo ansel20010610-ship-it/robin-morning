@@ -168,3 +168,4 @@ html.bl-gd-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); }
   .bl-guide, .bl-gd-art > *, .bl-gd-sil, .bl-gd-pcell > *, .bl-gd-scene img { transition: none; }
   .bl-gd-tap { animation: none; opacity: .8; }
 }
+.bl-gd-flute, .bl-gd-flute svg { position: absolute; inset: 0; width: 100%; height: 100%; }
