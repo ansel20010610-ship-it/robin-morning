@@ -4,7 +4,7 @@
 // 這個時辰還沒處理的動靜（game.js look() 的 stirs 裡 status==="wait"）先只見蹤跡：牠那處棲地上一個記號；點一下，鏡子下面
 // 掛出一張紙條寫那句蹤跡（trace.text；trace.known 時連名字一起寫）；再點記號或紙條，牠現身 → 遭遇（meet.js 的 openMeet）。
 // 收到或逃走的那處就空了；這個時辰什麼都沒有，就是一扇靜止的窗。不放提示小字、計數、百分比、倒數（v0 第 12 節）。
-// 左上角線刻書本到圖鑑（#/bailing/book），右上角關閉回首頁（跟試玩頁、圖鑑頁同一個位置）。右下角留空（三、15 放問號說明）。
+// 左上角線刻書本到圖鑑（#/bailing/book），右上角關閉回首頁（跟試玩頁、圖鑑頁同一個位置）。右下角是問號，到說明頁（#/bailing/guide，三、15）。
 //
 // 只有這個檔與 scope.css 屬於這頁；路由在 app.js（#/bailing → mountScope()，回收拾函式）。全螢幕掛在 body 上
 // （#main 有 translate，fixed 會跟著走；照 try.js／book.js）。class 前綴 bl-sc-，SVG id 前綴 bl-sc-；不寫 localStorage。
@@ -31,7 +31,7 @@
 //     牠在露台的話，從那座星最亮的一顆垂一縷金色星光到牠的蹤跡記號。
 //   遷徙日（G.migration().today）：三處窗景的天邊都有一列列遠遠飛過的鳥影，偶爾一根羽毛飄過鏡前。
 //   學會委託信（society.js，學會員寫；這裡只呼叫）：開頁淡入完才動態載入（載不到就沒有這封信、不壞）；書桌左下（方位盤左邊）放 letterSeal()，
-//     點它 openLetter()。右下角照舊留給三、15 的問號。每天第一次打開、有今天復原的琥珀 → playAmberRevived(今天復原的個體)，
+//     點它 openLetter()。右下角是三、15 的問號。每天第一次打開、有今天復原的琥珀 → playAmberRevived(今天復原的個體)，
 //     演過的記在 localStorage rm.bailing.so.seen 的 amber 欄 { date: 遊戲日期, uids: [...] }（game 存檔外；同一隻同一天只演一次，別的欄不動）。
 //   進遭遇：點記號／紙條那一下（使用者手勢裡）先叫 meet.js 的 prime()，讓遭遇的聲音在 iPhone 上一現身就響得出來。
 import * as G from "./game.js";
@@ -45,7 +45,7 @@ const SLOTS = ["dawn", "day", "dusk", "night"];
 const RAINY = new Set(["rain", "storm"]);
 
 // 版面（舞台座標：寬 402、從頁頂安全區往下算；社長的 iPhone 是 402×874、上 62／下 34）。
-// 可點的東西都在舞台 y 640 以上（＝畫面 CSS y 702，下面留給播放列與 home 條）；右下角 x ≥ 330、y ≥ 556 留空（三、15）。
+// 可點的東西都在舞台 y 640 以上（＝畫面 CSS y 702，下面留給播放列與 home 條）；右下角 x ≥ 330、y ≥ 556 只放三、15 的問號。
 const W0 = 402, NEED_H = 748; // 窄一點、矮一點的手機整塊等比縮（同 try.js）
 const SCOPE = { x: TRY_SCOPE.x, y: TRY_SCOPE.y, d: TRY_SCOPE.d }, LENS = TRY_SCOPE.lens, RING = (SCOPE.d - LENS) / 2; // 銅框 380、鏡片 340；位置跟遭遇（try.js 的 SCOPE）同一處，進遭遇時鏡子不跳
 const GAP = 56, STEP = LENS + GAP; // 兩處棲地之間的窗間柱
@@ -60,7 +60,7 @@ const MIG_AT = { eaves: [[250, 9, 0.95, 23, -6, false], [360, 7, 0.62, 33, -21, 
   edge: [[150, 7, 0.8, 27, -4, true], [250, 9, 0.6, 35, -19, false], [95, 5, 1.3, 16, -9, true]],
   terrace: [[300, 11, 1, 24, -9, false], [175, 7, 0.66, 34, -2, true], [120, 5, 1.35, 15, -13, false]] };
 const HELP = { x: 340, y: 582, w: 50, h: 50 }; // 三、15 問號：右下角（x ≥ 330、y 556～640；熱區 50，避開底下播放列與 home 條）
-const LETTER = { x: 10, y: 560, w: 66, h: 60 }; // 學會的信：書桌左下、方位盤左邊（右下角 x ≥ 330、y ≥ 556 留給三、15）
+const LETTER = { x: 10, y: 560, w: 66, h: 60 }; // 學會的信：書桌左下、方位盤左邊（右下角 x ≥ 330、y ≥ 556 是三、15 的問號）
 
 const RM = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const TAU = Math.PI * 2;

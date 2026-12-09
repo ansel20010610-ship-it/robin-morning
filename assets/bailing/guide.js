@@ -190,6 +190,8 @@ function chapters(D) {
   const meet0 = R.legendary?.meetingCatch?.[0] ?? 0.05, meets = R.legendary?.meetingCatch?.length || 3;
   const egg = R.eggs || {}, amber = R.amber || {};
   const demo = (D.species || []).find((s) => s.id === "molch2") || {};
+  const spById = Object.fromEntries((D.species || []).map((s) => [s.id, s]));
+  const chain = (D.species || []).find((s) => (s.drawnBy || []).length && spById[s.drawnBy[0]]?.zh && s.zh); // 生態鏈的例子（world.js dynOk）
   const slipText = demo.trace?.text || "簷溝邊一道細細的濕痕，盡頭四個小趾印";
 
   return [
@@ -222,7 +224,9 @@ function chapters(D) {
           `用銅鈴拋：常見的${chanceWord(cb.common ?? 0.6)}收到，少見的${chanceWord(cb.uncommon ?? 0.4)}，稀有的${chanceWord(cb.rare ?? 0.2)}。`] },
       { key: "calm", h: "讓牠安心",
         fig: `<div class="bl-gd-row">${item(vialSvg(), "雨露花蜜")}</div>`,
-        p: ["共鳴環晃得越急，牠越緊張，越難收。", `第一次拋之前，點托盤上的雨露花蜜，撒一口讓牠放鬆；最多撒${zhNum(nectarMax)}口。`, "每掙脫一次，牠又緊張一點。"] },
+        p: ["共鳴環晃得越急，是牠越緊張：越稀有的越緊張，掙脫過一次也會晃得更急。晃得急只是牠的樣子，不會因此更難收。",
+          `真正讓牠好收的是這兩樣。第一次拋之前，點托盤上的雨露花蜜，撒一口讓牠放鬆，也比較好收；最多撒${zhNum(nectarMax)}口。`,
+          `隨行夥伴裡有「${esc(sk.soothe?.zh || "安撫")}」本事的，遇到跟牠同一族的生靈，那一隻一現身就比較安心，也比較好收。`] },
       { key: "flee", h: "逃走與走開",
         fig: `<div class="bl-gd-row">${item(`<span class="bl-gd-xbox">${closeSvg}</span>`, "先走開")}</div>`,
         p: [`沒收到，牠可能逃走：常見的${fleeWord(fl.common ?? 0.15)}，少見的${fleeWord(fl.uncommon ?? 0.35)}，稀有的${fleeWord(fl.rare ?? 0.6)}。逃走了，這一處就空了。`,
@@ -265,7 +269,8 @@ function chapters(D) {
       { key: "when", h: "看天出門", fig: skySvg(),
         p: ["每一種都有自己出來的時候：哪個時辰、什麼天氣、什麼季節。圖鑑上「出沒」那一行寫著。",
           `有的只在滿月或新月前後、有的在雨停後${zhNum(R.afterRain?.hours ?? 2)}小時內、有的只在維也納時間整點後的${zhNum(R.viennaHour?.minutes ?? 10)}分鐘裡。`,
-          "星夜獸要等牠那座星座升到台中頭頂夠高才出來。夜裡露台的天空畫著真的星座，那座星的金線亮起來，就是牠在附近。"] },
+          "星夜獸要等牠那座星座升到台中頭頂夠高才出來。夜裡露台的天空畫著真的星座，那座星的金線亮起來，就是牠在附近。",
+          chain ? `有幾種要先收過另一種，才會被引來：例如收了${esc(spById[chain.drawnBy[0]].zh)}，${esc(chain.zh)}才會跟著來。圖鑑背面「生態」那一行寫著牠跟著誰。` : ""].filter(Boolean) },
       { key: "music", h: "今日曲目", fig: staffSvg(),
         p: ["報上古典欄今天的曲子，夜裡會招來對應的樂靈：夜的時辰有動靜時，其中一處可能就是牠。", "這樣收到的，卡上多一塊曲目牌。對不上作曲家的日子，由音叉一線回應。"] },
       { key: "migrate", h: "遷徙日", fig: birdsSvg(),

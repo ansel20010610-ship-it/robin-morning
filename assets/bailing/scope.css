@@ -1,6 +1,6 @@
 /* 百靈誌「完整觀測鏡」（#/bailing，assets/bailing/scope.js；三、10 第二波，2026-12-08，編輯部自訂）。
    全部在 .bl-sc 底下，class 前綴 bl-sc-；會動的只有 transform 與 opacity。html.bl-sc-on 只在這頁開著時掛上。
-   字最小 12 px；右下角（舞台 x ≥ 330、y ≥ 556）什麼都不放，留給三、15 的問號。 */
+   字最小 12 px；右下角（舞台 x ≥ 330、y ≥ 556）只放三、15 的問號。 */
 html.bl-sc-on, html.bl-sc-on body { overflow: hidden; }
 html.bl-sc-on .nav { visibility: hidden; } /* 蓋住 app 的底列 */
 html.bl-sc-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播放列照舊浮在最上面、貼底 */
