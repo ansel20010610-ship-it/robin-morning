@@ -5,7 +5,7 @@
   "dek": "巴薩歐冠聯賽階段 6 場拿 15 分，但過去兩季的第 8 名都要 16 分。皇馬今天凌晨 4 比 2 贏了 Arsenal，18 分登頂，巴薩退到第 2。",
   "brief": "巴薩歐冠打了 6 場，5 勝 1 敗拿 15 分，還剩 2 場。皇馬今天凌晨作客 Arsenal，4 比 2 贏球，18 分獨居第 1，巴薩退到第 2。過去兩季第 8 名都是 16 分，15 分還不保險；巴薩下一場是 12 月 13 日凌晨 1 點 30 分客場 Málaga。",
   "topic_key": "football:2026-12-10",
-  "updated_at": "2026-12-10T05:59:00+08:00",
+  "updated_at": "2026-12-10T06:06:00+08:00",
   "form": "number",
   "voice": "fan",
   "spoiler": null,
@@ -34,7 +34,7 @@
   "body": [
     {
       "type": "p",
-      "text": "**15 分。**這是巴薩歐冠聯賽階段打了 6 場拿到的分數：5 勝 0 和 1 敗，進 20 球、丟 8 球，今天凌晨皇馬 4 比 2 贏了 Arsenal，18 分登頂，巴薩（ESPN 榜單前一晚排第 1）退到第 2。"
+      "text": "**15 分。**這是巴薩歐冠聯賽階段打了 6 場拿到的分數：5 勝 0 和 1 敗，進 20 球、丟 8 球，今天凌晨皇馬 4 比 2 贏了 Arsenal，18 分登頂，巴薩退到第 2。昨天巴薩和皇馬同是 15 分，巴薩因進失球差（進球數減失球數，+12 比 +10）排在前面。"
     },
     {
       "type": "p",
@@ -159,7 +159,7 @@
           "+9"
         ]
       ],
-      "caption": "資料：ESPN 歐冠積分榜（season 參數 2024、2025），UEFA 歷屆聯賽階段頁面核對。前兩季的結果，不是今年的保證門檻。"
+      "caption": "資料：ESPN 歐冠積分榜（season 參數 2024、2025）。前兩季的結果，不是今年的保證門檻。"
     },
     {
       "type": "p",
@@ -274,7 +274,7 @@
           "—"
         ]
       ],
-      "caption": "資料：ESPN 歐冠積分榜（API）12-10 05:55–06:00 讀取。皇馬、Arsenal、Dortmund 在當時榜上還沒入帳，用 ESPN 終場比分加進去自算（皇馬 18 分 +12、Arsenal 11 分 +3、Dortmund 13 分 +3）；排名依 ESPN 榜單的進失球差順序。"
+      "caption": "資料：ESPN 歐冠積分榜（API）12-10 05:55–06:00 讀取。皇馬、Arsenal、Dortmund 的賽果在讀取時榜上還沒入帳，用 ESPN 終場比分加進去自算（皇馬 18 分 +12、Arsenal 11 分 +3、Dortmund 13 分 +3）；排名依 ESPN 榜單的進失球差順序。"
     },
     {
       "type": "h",
@@ -282,7 +282,7 @@
     },
     {
       "type": "p",
-      "text": "**Fermín López** 本季到了第 10 球，西甲 8 球、歐冠 2 球，另外有 8 次助攻。官網算過：他出賽 19 場就到了兩位數，平均每場 0.53 球，官網說是他職業生涯最高。他過去三季是這樣："
+      "text": "**Fermín López** 本季到了第 10 球，西甲 8 球、歐冠 2 球，另外有 8 次助攻。官網算過：他出賽 19 場就到了兩位數，平均每場 0.53 球，比前三季都高。他過去三季是這樣："
     },
     {
       "type": "list",
@@ -294,7 +294,7 @@
     },
     {
       "type": "p",
-      "text": "官網說，他現在的速度幾乎是先前最佳的兩倍，會很快超過去年的 13 球。"
+      "text": "官網說，他現在的速度幾乎是先前最佳賽季的兩倍，照這個速度，會很快超過去年的 13 球。"
     },
     {
       "type": "p",
@@ -330,7 +330,7 @@
       "items": [
         {
           "headline": "Como 作客 Betis，0 比 0 收場",
-          "summary": "歐冠第 6 輪，台灣時間 1 點 45 分開球，終場沒有進球。Como 是第一次打歐冠，賽前排第 4，Betis 排第 6，都是 12 分，各拿 1 分後都是 13 分。這場 Como 吃了 4 張黃牌，Betis 吃了 3 張。",
+          "summary": "歐冠第 6 輪，台灣時間 1 點 45 分開球，終場沒有進球。Como 是第一次打歐冠，賽前排第 4，Betis 排第 6，都是 12 分，各拿 1 分後都是 13 分。這場 Como 吃了 3 張黃牌，Betis 吃了 4 張。",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/match/_/gameId/401915283",
           "when": "12 月 10 日 01:45 開球",
@@ -438,7 +438,7 @@
       "publisher": "ESPN",
       "date": "2026-12-10",
       "url": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
-      "note": "12-10 05:55–06:00 讀取：巴薩 6 場 5-0-1、20 進 8 失、15 分；皇馬、Arsenal（後來已入帳）與 Dortmund（未入帳）用終場比分自算"
+      "note": "12-10 05:55–06:00 讀取：巴薩 6 場 5-0-1、20 進 8 失、15 分；皇馬、Arsenal、Dortmund 的賽果當時榜上還沒入帳，用 ESPN 終場比分自算"
     },
     {
       "title": "Barça top current Champions League table",
@@ -558,6 +558,13 @@
       "date": "2026-12-09",
       "url": "https://www.goal.com/en/news/fermin-lopez-emphatically-denies-cryptic-goal-celebration-was-aimed-at-jose-mourinho-or-real-madrid/blt02049598e902f8b7",
       "note": "Fermín 的手勢與否認"
+    },
+    {
+      "title": "Barcelona's Pedri out of Man City Champions League clash with groin injury",
+      "publisher": "ESPN",
+      "date": "2026-12-06",
+      "url": "https://www.espn.com/soccer/story/_/id/50702888/pedri-miss-barcelona-man-city-champions-league-game",
+      "note": "Pedri 右腹股溝輕傷；12 月 19 日對 Real Sociedad 那場「not ruled out」，視恢復情況而定"
     },
     {
       "title": "Yamal (hamstring) out for LaLiga leaders Barcelona until January",
