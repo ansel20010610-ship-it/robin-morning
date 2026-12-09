@@ -1,0 +1,353 @@
+{
+ "id": "turn.ballsaal.pool.45",
+ "variant_of": null,
+ "variant": null,
+ "when": null,
+ "room": "ballsaal",
+ "kind": "walk",
+ "route": null,
+ "res": [
+  804,
+  1748
+ ],
+ "f_px": 1003.2,
+ "vp": [
+  402.0,
+  1080.0
+ ],
+ "camera": {
+  "loc": [
+   1.831,
+   67.487,
+   1.6
+  ],
+  "yaw": 45.0
+ },
+ "alpha": true,
+ "slots": {
+  "sunrise": "turn.ballsaal.pool.45/sunrise.8de178b8.webp",
+  "morning": "turn.ballsaal.pool.45/morning.284dbd6e.webp",
+  "noon": "turn.ballsaal.pool.45/noon.d1d3440b.webp",
+  "afternoon": "turn.ballsaal.pool.45/afternoon.34946031.webp",
+  "golden": "turn.ballsaal.pool.45/golden.1a46fcec.webp",
+  "dusk": "turn.ballsaal.pool.45/dusk.a7c49bec.webp",
+  "night": "turn.ballsaal.pool.45/night.6e3c5a03.webp"
+ },
+ "bytes": {
+  "sunrise": {
+   "bytes": 187460,
+   "quality": 86
+  },
+  "morning": {
+   "bytes": 178052,
+   "quality": 86
+  },
+  "noon": {
+   "bytes": 175038,
+   "quality": 86
+  },
+  "afternoon": {
+   "bytes": 177224,
+   "quality": 86
+  },
+  "golden": {
+   "bytes": 181508,
+   "quality": 86
+  },
+  "dusk": {
+   "bytes": 142474,
+   "quality": 86
+  },
+  "night": {
+   "bytes": 84412,
+   "quality": 86
+  }
+ },
+ "masks": null,
+ "anchors": [
+  {
+   "id": "ballsaal.desk",
+   "kind": "item",
+   "quad": [
+    [
+     433.06,
+     1235.24
+    ],
+    [
+     567.24,
+     1213.81
+    ],
+    [
+     480.17,
+     1203.84
+    ],
+    [
+     344.7,
+     1221.98
+    ]
+   ],
+   "depth_m": 5.971,
+   "visible": 1.0,
+   "on_screen": 1.0,
+   "route": null,
+   "label": "博物桌",
+   "world": [
+    [
+     -1.7999999999999998,
+     71.35000000000001,
+     0.78
+    ],
+    [
+     -1.7999999999999998,
+     72.55,
+     0.78
+    ],
+    [
+     -2.5,
+     72.55,
+     0.78
+    ],
+    [
+     -2.5,
+     71.35000000000001,
+     0.78
+    ]
+   ],
+   "size_m": [
+    1.2,
+    0.7
+   ],
+   "slot": "desk",
+   "light": {
+    "sunrise": [
+     129,
+     105,
+     81
+    ],
+    "morning": [
+     146,
+     141,
+     128
+    ],
+    "noon": [
+     155,
+     149,
+     135
+    ],
+    "afternoon": [
+     145,
+     137,
+     122
+    ],
+    "golden": [
+     119,
+     107,
+     86
+    ],
+    "dusk": [
+     64,
+     61,
+     61
+    ],
+    "night": [
+     44,
+     34,
+     27
+    ]
+   }
+  },
+  {
+   "id": "ballsaal.perch.leaf0",
+   "kind": "item",
+   "quad": [
+    [
+     571.72,
+     523.52
+    ],
+    [
+     606.35,
+     507.1
+    ],
+    [
+     606.35,
+     548.98
+    ],
+    [
+     571.72,
+     564.21
+    ]
+   ],
+   "depth_m": 7.778,
+   "visible": 0.778,
+   "on_screen": 1.0,
+   "route": null,
+   "label": null,
+   "world": [
+    [
+     -2.8048860168457033,
+     74.01093292236328,
+     5.97723991394043
+    ],
+    [
+     -2.484886016845703,
+     74.01093292236328,
+     5.97723991394043
+    ],
+    [
+     -2.484886016845703,
+     74.01093292236328,
+     5.65723991394043
+    ],
+    [
+     -2.8048860168457033,
+     74.01093292236328,
+     5.65723991394043
+    ]
+   ],
+   "size_m": [
+    0.32,
+    0.32
+   ],
+   "slot": "perch",
+   "perch": "leaf",
+   "light": {
+    "sunrise": [
+     87,
+     85,
+     65
+    ],
+    "morning": [
+     127,
+     134,
+     111
+    ],
+    "noon": [
+     157,
+     163,
+     132
+    ],
+    "afternoon": [
+     126,
+     131,
+     106
+    ],
+    "golden": [
+     109,
+     106,
+     77
+    ],
+    "dusk": [
+     54,
+     52,
+     47
+    ],
+    "night": [
+     42,
+     34,
+     26
+    ]
+   }
+  },
+  {
+   "id": "ballsaal.perch.rim_s",
+   "kind": "item",
+   "quad": [
+    [
+     232.74,
+     1215.76
+    ],
+    [
+     267.75,
+     1221.46
+    ],
+    [
+     267.75,
+     1281.03
+    ],
+    [
+     232.74,
+     1272.93
+    ]
+   ],
+   "depth_m": 5.503,
+   "visible": 1.0,
+   "on_screen": 1.0,
+   "route": null,
+   "label": null,
+   "world": [
+    [
+     -2.810000095367432,
+     70.78800201416016,
+     0.8399999809265137
+    ],
+    [
+     -2.4900000953674315,
+     70.78800201416016,
+     0.8399999809265137
+    ],
+    [
+     -2.4900000953674315,
+     70.78800201416016,
+     0.5199999809265137
+    ],
+    [
+     -2.810000095367432,
+     70.78800201416016,
+     0.5199999809265137
+    ]
+   ],
+   "size_m": [
+    0.32,
+    0.32
+   ],
+   "slot": "perch",
+   "perch": "rim_s",
+   "light": {
+    "sunrise": [
+     168,
+     146,
+     123
+    ],
+    "morning": [
+     181,
+     180,
+     168
+    ],
+    "noon": [
+     190,
+     189,
+     177
+    ],
+    "afternoon": [
+     177,
+     175,
+     162
+    ],
+    "golden": [
+     161,
+     151,
+     130
+    ],
+    "dusk": [
+     95,
+     89,
+     90
+    ],
+    "night": [
+     56,
+     39,
+     29
+    ]
+   }
+  }
+ ],
+ "hotspots": [],
+ "depth": {
+  "file": "turn.ballsaal.pool.45/depth.bfcf4b95.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 2.400390625
+ }
+}

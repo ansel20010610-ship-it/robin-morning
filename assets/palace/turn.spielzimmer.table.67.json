@@ -1,0 +1,397 @@
+{
+ "id": "turn.spielzimmer.table.67",
+ "variant_of": null,
+ "variant": null,
+ "when": null,
+ "room": "spielzimmer",
+ "kind": "walk",
+ "route": null,
+ "res": [
+  804,
+  1748
+ ],
+ "f_px": 1003.2,
+ "vp": [
+  402.0,
+  1080.0
+ ],
+ "camera": {
+  "loc": [
+   1.024,
+   59.641,
+   1.14
+  ],
+  "yaw": 67.5
+ },
+ "alpha": false,
+ "slots": {
+  "sunrise": "turn.spielzimmer.table.67/sunrise.590fd38a.webp",
+  "morning": "turn.spielzimmer.table.67/morning.26d79e25.webp",
+  "noon": "turn.spielzimmer.table.67/noon.e47515b6.webp",
+  "afternoon": "turn.spielzimmer.table.67/afternoon.9ce8749b.webp",
+  "golden": "turn.spielzimmer.table.67/golden.9f969014.webp",
+  "dusk": "turn.spielzimmer.table.67/dusk.96e40450.webp",
+  "night": "turn.spielzimmer.table.67/night.c449a995.webp"
+ },
+ "bytes": {
+  "sunrise": {
+   "bytes": 81214,
+   "quality": 86
+  },
+  "morning": {
+   "bytes": 111168,
+   "quality": 86
+  },
+  "noon": {
+   "bytes": 114448,
+   "quality": 86
+  },
+  "afternoon": {
+   "bytes": 111612,
+   "quality": 86
+  },
+  "golden": {
+   "bytes": 105390,
+   "quality": 86
+  },
+  "dusk": {
+   "bytes": 103758,
+   "quality": 86
+  },
+  "night": {
+   "bytes": 105342,
+   "quality": 86
+  }
+ },
+ "masks": null,
+ "anchors": [
+  {
+   "id": "spielzimmer.board",
+   "kind": "item",
+   "quad": [
+    [
+     230.63,
+     1196.68
+    ],
+    [
+     388.84,
+     1189.56
+    ],
+    [
+     388.84,
+     1231.85
+    ],
+    [
+     230.63,
+     1241.72
+    ]
+   ],
+   "depth_m": 2.53,
+   "visible": 1.0,
+   "on_screen": 1.0,
+   "route": "#/games/desk",
+   "label": "遊戲桌",
+   "world": [
+    [
+     -1.4,
+     60.19200000000001,
+     0.855
+    ],
+    [
+     -1.4,
+     60.608000000000004,
+     0.855
+    ],
+    [
+     -1.4,
+     60.608000000000004,
+     0.745
+    ],
+    [
+     -1.4,
+     60.19200000000001,
+     0.745
+    ]
+   ],
+   "size_m": [
+    0.416,
+    0.11
+   ],
+   "light": {
+    "sunrise": [
+     116,
+     87,
+     70
+    ],
+    "morning": [
+     152,
+     128,
+     114
+    ],
+    "noon": [
+     163,
+     138,
+     123
+    ],
+    "afternoon": [
+     155,
+     129,
+     111
+    ],
+    "golden": [
+     140,
+     103,
+     76
+    ],
+    "dusk": [
+     114,
+     73,
+     61
+    ],
+    "night": [
+     123,
+     62,
+     28
+    ]
+   }
+  },
+  {
+   "id": "spielzimmer.table",
+   "kind": "item",
+   "quad": [
+    [
+     115.77,
+     1187.12
+    ],
+    [
+     167.98,
+     1230.37
+    ],
+    [
+     167.98,
+     1661.09
+    ],
+    [
+     115.77,
+     1493.97
+    ]
+   ],
+   "depth_m": 2.365,
+   "visible": 1.0,
+   "on_screen": 1.0,
+   "route": "#/games/desk",
+   "label": "遊戲桌",
+   "world": [
+    [
+     -1.8299999999999998,
+     59.970000000000006,
+     0.845
+    ],
+    [
+     -0.97,
+     59.970000000000006,
+     0.845
+    ],
+    [
+     -0.97,
+     59.970000000000006,
+     0.0
+    ],
+    [
+     -1.8299999999999998,
+     59.970000000000006,
+     0.0
+    ]
+   ],
+   "size_m": [
+    0.86,
+    0.845
+   ],
+   "light": {
+    "sunrise": [
+     73,
+     59,
+     50
+    ],
+    "morning": [
+     100,
+     89,
+     81
+    ],
+    "noon": [
+     110,
+     98,
+     89
+    ],
+    "afternoon": [
+     100,
+     88,
+     77
+    ],
+    "golden": [
+     95,
+     71,
+     53
+    ],
+    "dusk": [
+     102,
+     59,
+     44
+    ],
+    "night": [
+     119,
+     60,
+     30
+    ]
+   }
+  },
+  {
+   "id": "ballsaal.perch.leaf2",
+   "kind": "item",
+   "quad": [
+    [
+     792.08,
+     388.44
+    ],
+    [
+     834.38,
+     352.13
+    ],
+    [
+     834.38,
+     409.15
+    ],
+    [
+     792.08,
+     442.61
+    ]
+   ],
+   "depth_m": 5.778,
+   "visible": 0.0,
+   "on_screen": 0.333,
+   "route": null,
+   "label": null,
+   "world": [
+    [
+     -3.5690795516967775,
+     64.03758239746094,
+     5.225068874359131
+    ],
+    [
+     -3.249079551696777,
+     64.03758239746094,
+     5.225068874359131
+    ],
+    [
+     -3.249079551696777,
+     64.03758239746094,
+     4.905068874359131
+    ],
+    [
+     -3.5690795516967775,
+     64.03758239746094,
+     4.905068874359131
+    ]
+   ],
+   "size_m": [
+    0.32,
+    0.32
+   ],
+   "slot": "perch",
+   "perch": "leaf",
+   "light": {
+    "sunrise": [
+     96,
+     76,
+     50
+    ],
+    "morning": [
+     135,
+     119,
+     85
+    ],
+    "noon": [
+     138,
+     122,
+     89
+    ],
+    "afternoon": [
+     139,
+     120,
+     83
+    ],
+    "golden": [
+     150,
+     110,
+     62
+    ],
+    "dusk": [
+     198,
+     147,
+     99
+    ],
+    "night": [
+     215,
+     167,
+     118
+    ]
+   }
+  }
+ ],
+ "hotspots": [
+  {
+   "id": "spielzimmer.board",
+   "quad": [
+    [
+     230.63,
+     1196.68
+    ],
+    [
+     388.84,
+     1189.56
+    ],
+    [
+     388.84,
+     1231.85
+    ],
+    [
+     230.63,
+     1241.72
+    ]
+   ],
+   "route": "#/games/desk",
+   "label": "遊戲桌"
+  },
+  {
+   "id": "spielzimmer.table",
+   "quad": [
+    [
+     115.77,
+     1187.12
+    ],
+    [
+     167.98,
+     1230.37
+    ],
+    [
+     167.98,
+     1661.09
+    ],
+    [
+     115.77,
+     1493.97
+    ]
+   ],
+   "route": "#/games/desk",
+   "label": "遊戲桌"
+  }
+ ],
+ "depth": {
+  "file": "turn.spielzimmer.table.67/depth.47765056.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 1.712890625
+ }
+}

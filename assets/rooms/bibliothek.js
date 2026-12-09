@@ -12,9 +12,12 @@
 // others stand spine out, the oldest on the left.
 //
 // On the wall a tap on his shelf looks closer: the picture enlarges about the shelf and gives way to the close one,
-// where every book can be told and tapped. A tap there draws the book forward and opens it (#/shelf/<slug>); coming
-// back from it, the shelf is still close. Back, a swipe up or a tap beside the books steps back to the wall. The
-// notebook on the standing desk opens 劃線本 (#/marks).
+// where every book can be told and tapped. A tap there opens the book (#/shelf/<slug>); coming back from it, the shelf
+// is still close. Back, a swipe up or a tap beside the books steps back to the wall. The notebook on the standing desk
+// opens 劃線本 (#/marks).
+// 進出的鏡頭歸引擎（二、1 共同鏡頭，enfilade.js enterSub／pullBack；房間不自己做推近）：點劃線本＝站上點（引擎照深度往立桌那本走）；
+// 近看裡點一本書＝近看裡點（引擎把近看那一層放大到那本書）。從書回來（resume）：近看照舊擺好，再叫 pullBack 從「現在這一本」縮回來——
+// 書頁左右翻（location.replace 換成 #/shelf/<另一本>）也算同一趟，resume 跟著記現在這一本。
 //
 // When nothing has been read yet the room is under dust sheets (the station's `empty` variant, chosen by enfilade.js);
 // the first time it is seen again with a book in it, the sheets slide off (once: rm.palace.bibliothek.*).
@@ -27,8 +30,15 @@ const DIR = "assets/palace/", SHELF = "bibliothek.shelf";
 const K_EMPTY = "palace.bibliothek.sawEmpty", K_UNVEILED = "palace.bibliothek.unveiled"; // store adds "rm." (localStorage rm.palace.bibliothek.*)
 const GOLD = [206, 166, 92]; // gold leaf pressed into leather, at noon (lit() carries it through the hours)
 const f = (n) => (Math.round(n * 100) / 100).toString();
+// 錨點的網址（suite.js 的 items 沒寫 route 的，這裡補；引擎 stationAt 照它反查：在劃線本按收藏，快走回前廳從書牆起）
+export const routes = { "bibliothek.marks": "#/marks" };
 let resume = null; // the book opened from the close look (its address): coming straight back from it, the shelf is still close
-if (typeof addEventListener === "function") addEventListener("hashchange", () => { if (resume && location.hash !== resume && !/^#\/shelf\/?$/.test(location.hash)) resume = null; }); // gone elsewhere (on to 連載…): the wall again next time
+// 在 #/shelf/<任何一本> 之間（書頁左右翻）留著、記現在這一本；回到 #/shelf 留給 wire；去別處（連載…）就清掉：下次是書牆
+if (typeof addEventListener === "function") addEventListener("hashchange", () => {
+  if (!resume) return;
+  if (/^#\/shelf\/[^/?]+$/.test(location.hash)) resume = location.hash;
+  else if (!/^#\/shelf\/?$/.test(location.hash)) resume = null;
+});
 
 if (typeof document !== "undefined" && !document.querySelector('link[data-room="bibliothek"]')) { // the room's own styles (收尾 may fold them into style.css)
   const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "assets/rooms/bibliothek.css"; l.dataset.room = "bibliothek"; document.head.append(l);
@@ -144,23 +154,8 @@ export function overlay(id, d, c) {
   return L ? books(L.wall, d, c) : "";
 }
 
-// ——— a tap: what was tapped comes forward (a copy, enlarging toward the middle and fading), its place shows empty ———
-// copy / hole: { srcs: [this hour's picture, the next], t: the fade between them, box: [x, y, w, h] of those pictures }
-const pair = (p, [x0, y0]) => p.srcs.map((s, k) => `<img src="${s}" style="left:${f(p.box[0] - x0)}px;top:${f(p.box[1] - y0)}px;width:${p.box[2]}px;height:${p.box[3]}px${k ? `;opacity:${f(p.t)}` : ""}" alt="">`).join("");
-function lift(root, into, rect, copy, hole, href) {
-  if (!into || calm()) { location.hash = href; return; }
-  const [x0, y0, x1, y1] = rect, box = `left:${f(x0)}px;top:${f(y0)}px;width:${f(x1 - x0)}px;height:${f(y1 - y0)}px`;
-  const tmp = document.createElement("div");
-  tmp.innerHTML = (hole ? `<div class="pl-bibliothek-lift hole" style="${box}">${pair(hole, [x0, y0])}</div>` : "") + `<div class="pl-bibliothek-lift" style="${box}">${pair(copy, [x0, y0])}</div>`;
-  const els = [...tmp.children]; into.append(...els);
-  const me = els.at(-1), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, dx = (402 - cx) * 0.42, dy = (800 - cy) * 0.42;
-  root.classList.add("moving");
-  let done = false;
-  const go = () => { if (done) return; done = true; root.classList.remove("moving"); location.hash = href; setTimeout(() => els.forEach((e) => e.remove()), 400); };
-  setTimeout(go, 700); // the page opens even if the animation's end never comes (a hidden tab)
-  me.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: `translate(${f(dx * 0.6)}px,${f(dy * 0.6)}px) scale(1.35)`, opacity: 1, offset: 0.55 },
-    { transform: `translate(${f(dx)}px,${f(dy)}px) scale(1.8)`, opacity: 0 }], { duration: 520, easing: "cubic-bezier(.3,.1,.3,1)" }).finished.catch(() => {}).then(go);
-}
+// ——— a tap: the engine's camera takes it in (enterSub; 二、1). Without the engine's (an older one): the page opens at once ———
+const enter = (c, spec) => (c.enterSub ? c.enterSub(spec) : ((location.hash = spec.href), Promise.resolve("cut")));
 
 const pc = ([x, y, w, h]) => `left:${f((x / 804) * 100)}%;top:${f((y / 1748) * 100)}%;width:${f((w / 804) * 100)}%;height:${f((h / 1748) * 100)}%`;
 const ease = "cubic-bezier(.45,0,.2,1)";
@@ -190,7 +185,7 @@ export function wire(root, id, d, c) {
   const mixNow = () => { const [a, b] = ims(); return { a: slotOf(a?.src) || c.mix.a, b: slotOf(b?.src) || c.mix.b, t: Number(b?.style.opacity || 0) }; };
   const srcs = (slots, m) => [DIR + slots[m.a], DIR + slots[m.b]];
   const K = ZOOM.k, O = [(ZOOM.x0 * K) / (K - 1), (ZOOM.y0 * K) / (K - 1)]; // the point that stays put as the wall enlarges onto the close look
-  const SB = ZOOM.strip.box, stripBox = [SB[0], SB[1], SB[2] - SB[0], SB[3] - SB[1]];
+  const SB = ZOOM.strip.box;
 
   // the wall: his shelf (a tap looks closer) and the notebook on the desk
   const wallTaps = document.createElement("div"); wallTaps.className = "pl-bibliothek-tap";
@@ -198,28 +193,30 @@ export function wire(root, id, d, c) {
   const bx0 = Math.min(rb[0], pb[0]) - 14, bay = [bx0, pb[1] - 12, Math.max(fb[2], rb[2]) + 16 - bx0, rb[3] + 70 - (pb[1] - 12)];
   const mr = mk ? bb(mk.quad) : null;
   wallTaps.innerHTML = `<a href="#/shelf" data-do="close" style="${pc(bay)}" aria-label="知更鳥藏書：讀完 ${(d.books || []).length} 冊${reading ? `，正在讀《${esc(reading.title)}》` : ""}，走近看"></a>`
-    + (mr ? `<a href="#/marks" data-do="marks" style="${pc([mr[0] - 10, mr[1] - 16, mr[2] - mr[0] + 20, mr[3] - mr[1] + 32])}" aria-label="劃線本"></a>` : "");
+    + (mr ? `<a href="${routes["bibliothek.marks"]}" data-do="marks" style="${pc([mr[0] - 10, mr[1] - 16, mr[2] - mr[0] + 20, mr[3] - mr[1] + 32])}" aria-label="劃線本"></a>` : "");
   // the close look: built when first wanted, over the wall's picture
-  let zoomed = false, zl = null, closeTaps = null;
+  let zoomed = false, zl = null, closeTaps = null, links = [];
+  const bookRect = (href) => links.find((x) => x[0] === href)?.[3] || null; // 那本書在近看裡的框（推近、拉回都照它）
   const buildClose = () => {
     const m = mixNow();
     zl = document.createElement("div"); zl.className = "pl-bibliothek-zoom"; zl.style.opacity = "0";
     zl.innerHTML = `<img class="pl-bibliothek-zim" src="${DIR + ZOOM.slots[m.a]}" alt="" draggable="false"><img class="pl-bibliothek-zim" src="${DIR + ZOOM.slots[m.b]}" style="opacity:${f(m.t)}" alt="" draggable="false"><div class="pl-bibliothek-zov">${books(L.close, d, { ...c, mix: m })}</div>`;
     box.append(zl);
-    const links = [], q = L.close.row, p = rowX(q, ROW.pitch) - rowX(q, 0);
+    const q = L.close.row, p = rowX(q, ROW.pitch) - rowX(q, 0);
+    links = []; // [網址, 讀的字, 熱區, 書本身的框（書背；朝外那本的封面）]
     spines.forEach((e, i) => { // each spine its own slice of the row (the two ends a little wider)
       const r = spineRect(q, i), g = (p - (r[2] - r[0])) / 2, l = i ? r[0] - g : r[0] - 18, rr = i < spines.length - 1 ? r[2] + g : r[2] + 18;
-      links.push([`#/shelf/${e.slug}`, `《${e.title}》`, [l, r[1] - 24, rr - l, r[3] - r[1] + 48], [r[0] - 2, r[1] - 8, r[2] + 2, r[3] + 6]]);
+      links.push([`#/shelf/${e.slug}`, `《${e.title}》`, [l, r[1] - 24, rr - l, r[3] - r[1] + 48], r]);
     });
-    if (face && L.close.face) { const r = bb(L.close.face); links.push([`#/shelf/${face.slug}`, `《${face.title}》${reading && face.slug === reading.slug ? "，正在讀" : ""}`, [r[0] - 18, r[1] - 20, r[2] - r[0] + 36, r[3] - r[1] + 120], [r[0] - 12, r[1] - 10, SB[2], SB[3]]]); }
-    closeTaps = document.createElement("div"); closeTaps.className = "pl-bibliothek-tap close"; closeTaps.hidden = true;
+    if (face && L.close.face) { const r = bb(L.close.face); links.push([`#/shelf/${face.slug}`, `《${face.title}》${reading && face.slug === reading.slug ? "，正在讀" : ""}`, [r[0] - 18, r[1] - 20, r[2] - r[0] + 36, r[3] - r[1] + 120], r]); }
+    closeTaps = document.createElement("div"); closeTaps.className = "pl-bibliothek-tap pl-bibliothek-close"; closeTaps.hidden = true;
     closeTaps.innerHTML = `<button type="button" class="pl-bibliothek-away" aria-label="退回書牆"></button>` + links.map(([href, label, rect]) => `<a href="${esc(href)}" style="${pc(rect)}" aria-label="${esc(label)}"></a>`).join("");
     [...closeTaps.querySelectorAll("a")].forEach((a, i) => a.addEventListener("click", (e) => {
       e.preventDefault();
       if (root.classList.contains("moving")) return;
-      const [href, , , rect] = links[i], m2 = mixNow();
+      const [href, , , rect] = links[i];
       resume = href;
-      lift(root, zl, rect, { srcs: srcs(ZOOM.strip.slots, m2), t: m2.t, box: stripBox }, { srcs: srcs(ZOOM.slots, m2), t: m2.t, box: [0, 0, 804, 1748] }, href);
+      enter(c, { href, layer: zl, rect }); // 近看裡點：引擎把這一層放大到那本書
     }));
     closeTaps.querySelector(".pl-bibliothek-away").addEventListener("click", () => far(true));
     let y0 = null; // a swipe up steps back to the wall (and no further: the palace's own swipe is not told; 社長 12-05 退回改往上滑)
@@ -238,9 +235,13 @@ export function wire(root, id, d, c) {
     wallTaps.hidden = true; closeTaps.hidden = false;
     if (!animate || calm()) { s.style.transform = `scale(${K})`; zl.style.opacity = "1"; return; }
     root.classList.add("moving");
+    // 近看那一層跟著書牆一起放大（同一個定點 O、同一條緩動：每一格都是 scale(書牆倍數／K)），淡進來時跟底下的書牆對齊。
+    // 原本它一出現就是放大完的位置、書牆還在半路：62%～100% 兩張半透明疊著錯開（銅牌、書背雙影），社長 12-08 看成「拉近時晃一下」
+    zl.style.transformOrigin = `${f(O[0])}px ${f(O[1])}px`;
     const a1 = anim(s, [{ transform: "scale(1)" }, { transform: `scale(${K})` }], 720), a2 = anim(zl, [{ opacity: 0 }, { opacity: 0, offset: 0.62 }, { opacity: 1 }], 720);
+    const a3 = anim(zl, [{ transform: `scale(${1 / K})` }, { transform: "scale(1)" }], 720);
     await both(a1, a2, 720);
-    s.style.transform = `scale(${K})`; zl.style.opacity = "1"; a1.cancel(); a2.cancel();
+    s.style.transform = `scale(${K})`; zl.style.opacity = "1"; zl.style.transform = ""; a1.cancel(); a2.cancel(); a3.cancel();
     root.classList.remove("moving");
   }
   async function far(animate) {
@@ -249,25 +250,27 @@ export function wire(root, id, d, c) {
     if (!s || !zl) return;
     if (!animate || calm()) { s.style.transform = ""; zl.style.opacity = "0"; return; }
     root.classList.add("moving");
+    zl.style.transformOrigin = `${f(O[0])}px ${f(O[1])}px`; // 退回也一樣：淡掉的那 180 ms 跟著書牆縮，不錯開
     const a2 = anim(zl, [{ opacity: 1 }, { opacity: 0 }], 180), a1 = anim(s, [{ transform: `scale(${K})` }, { transform: "scale(1)" }], 620);
+    const a3 = anim(zl, [{ transform: "scale(1)" }, { transform: `scale(${1 / K})` }], 620);
     await both(a1, a2, 620);
-    s.style.transform = ""; zl.style.opacity = "0"; a1.cancel(); a2.cancel();
+    s.style.transform = ""; zl.style.opacity = "0"; zl.style.transform = ""; a1.cancel(); a2.cancel(); a3.cancel();
     root.classList.remove("moving");
   }
   wallTaps.querySelector('[data-do="close"]').addEventListener("click", (e) => { e.preventDefault(); if (!root.classList.contains("moving")) near(true); });
   wallTaps.querySelector('[data-do="marks"]')?.addEventListener("click", (e) => {
     e.preventDefault();
     if (root.classList.contains("moving")) return;
-    const m = mixNow();
-    lift(root, root.querySelector(".pl-st .pl-ov"), [mr[0] - 6, mr[1] - 18, mr[2] + 6, mr[3] + 10], { srcs: srcs(st.slots, m), t: m.t, box: [0, 0, 804, 1748] }, null, "#/marks");
+    enter(c, { href: routes["bibliothek.marks"], item: "bibliothek.marks" }); // 站上點：引擎照深度往立桌上那本走
   });
   root.querySelector(".pl-hot")?.after(wallTaps);
-  gone.push(() => { wallTaps.remove(); closeTaps?.remove(); zl?.remove(); const s = stEl(); if (s) s.style.transform = ""; });
+  // (推近停下的那一格整個搬到幕上了（enfilade.js veilUp）：不在宮殿裡的就不動它，幕自己收)
+  gone.push(() => { wallTaps.remove(); closeTaps?.remove(); if (zl && root.contains(zl)) zl.remove(); const s = stEl(); if (s) s.style.transform = ""; });
   // close: the back arrow steps back to the wall first
   const backFirst = (e) => { if (zoomed && e.target.closest?.(".pl-back")) { e.preventDefault(); e.stopPropagation(); far(true); } };
   root.addEventListener("click", backFirst, true); gone.push(() => root.removeEventListener("click", backFirst, true));
   // leaving (the palace walks on: its station changes): the close look goes at once
-  const leave = new MutationObserver(() => { if (root.dataset.at !== SHELF && zl) { zoomed = false; zl.remove(); zl = null; closeTaps?.remove(); closeTaps = null; } });
+  const leave = new MutationObserver(() => { if (root.dataset.at !== SHELF && zl) { zoomed = false; if (root.contains(zl)) zl.remove(); zl = null; closeTaps?.remove(); closeTaps = null; } });
   leave.observe(root, { attributes: true, attributeFilter: ["data-at"] }); gone.push(() => leave.disconnect());
   // the hour: when enfilade.js changes the room's two pictures, the strips, the close picture and the gold follow
   const sync = () => {
@@ -286,6 +289,9 @@ export function wire(root, id, d, c) {
   gone.push(() => mo.disconnect());
   // the close pictures decoded while the wall stands still, so the first look closer does not wait
   setTimeout(() => { const m = mixNow(); for (const s of [...srcs(ZOOM.slots, m), ...srcs(ZOOM.strip.slots, m)]) { const i = new Image(); i.decoding = "async"; i.src = s; } }, 600);
-  if (resume) { resume = null; near(false); } // straight back from a book opened close: still close (once)
+  // straight back from a book opened close: still close (once); then the engine draws the camera back from the book now open
+  // (書頁左右翻過的話是翻到的那一本；它不在架上看得到的那幾本裡就給 null：只淡掉子畫面)
+  // (pullBack 在這裡同步叫：引擎的 subArrive 在 wire 之後才來，認不認得是從書回來由它定；它不拉時近看照樣擺好)
+  if (resume) { const h = resume; resume = null; c.pullBack?.(near(false).then(() => ({ layer: zoomed ? zl : null, rect: zoomed ? bookRect(h) : null }))); }
   return () => gone.forEach((g) => g());
 }

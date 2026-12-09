@@ -1,0 +1,269 @@
+<!doctype html>
+<!-- 二、1 手測頁（不進程式本體）：assets/palace/subview.js 的 mountSub 掛上、幕、明暗、播放列線、翻頁（PointerEvent）、返回、兩種離開。
+     開法：headless Chrome（file:// 要加 --allow-file-access-from-files），視窗 402×874；結果寫在 #out 與 document.title（DONE 過/總）。
+     加 --force-prefers-reduced-motion 再跑一次＝減少動態那一組。真手指、iPhone WebKit、安全區、下拉更新這頁驗不到。 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>subview demo</title>
+<style>
+  :root { --nav-h: 58px; --dock-h: 0px; }
+  html, body { margin: 0; background: #1c140e; color: #eee; font: 11px/1.35 ui-monospace, monospace; }
+  .demo { position: relative; width: 402px; overflow: hidden; background: #3a2c1e; }
+  #out { position: fixed; right: 0; top: 0; z-index: 200; margin: 0; white-space: pre-wrap; max-width: 60vw; }
+</style>
+<main id="main"></main>
+<pre id="out"></pre>
+<script type="module">
+const out = [];
+let pass = 0, total = 0;
+const log = (ok, name, info = "") => { total++; if (ok) pass++; out.push(`${ok ? "PASS" : "FAIL"} ${name}${info ? `（${info}）` : ""}`); document.getElementById("out").textContent = out.join("\n"); };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+window.__efMinutes = 705; // 正午正中（沒有存天氣：日出日落用預設 06:10／17:20，(370+1040)/2）
+const { mountSub, svLight } = await import("../../assets/palace/subview.js");
+const main = document.getElementById("main"), html = document.documentElement;
+const IMG = "../../assets/icon-192.png";
+const page = (h = innerHeight - 58) => {
+  main.innerHTML = `<div class="demo" style="height:${h}px"><img class="pic" src="${IMG}" width="96" height="96" alt=""><canvas class="cv" width="64" height="64"></canvas>
+    <button class="btn" type="button">tap</button><button type="button" data-sv-turn="1">next</button>
+    <a class="back" data-sv-back href="#/shelf" style="position:absolute;left:4px;bottom:5px;width:44px;height:44px;display:block;background:#a83" aria-label="返回">←</a></div>`;
+  return main.firstElementChild;
+};
+const pe = (el, type, x, y) => el.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, composed: true, clientX: x, clientY: y, pointerId: 11, isPrimary: true, button: 0, buttons: type === "pointerup" ? 0 : 1, pointerType: "touch" }));
+const drag = async (el, x0, y0, x1, y1, ms, steps) => {
+  pe(el, "pointerdown", x0, y0);
+  for (let k = 1; k <= steps; k++) { await sleep(ms / steps); pe(el, "pointermove", x0 + ((x1 - x0) * k) / steps, y0 + ((y1 - y0) * k) / steps); }
+  pe(el, "pointerup", x1, y1);
+};
+const veil = () => { const v = document.createElement("div"); v.className = "pl-sv-veil"; v.style.cssText = "position:fixed;inset:0;background:#000;z-index:90"; document.body.append(v); return v; };
+const hashTo = async (h) => { location.hash = h; await sleep(40); };
+const hashChanged = () => Promise.race([new Promise((r) => addEventListener("hashchange", r, { once: true })), sleep(1000)]);
+const freed = (root) => !root.querySelector(".pic").hasAttribute("src") && root.querySelector(".cv").width === 0;
+const v3 = (s) => s.toFixed(3);
+
+try {
+  // ——— 1. 幕、到了、明暗、播放列線、往上滑退回、回房間的 leave 層（沒人接）———
+  await hashTo("#/shelf"); await hashTo("#/sub1"); // enfilade.js 記下 efPrev = #/shelf
+  {
+    const v = veil(), root = page();
+    let arrived = 0, tArr = 0;
+    const t0 = performance.now();
+    const stop = mountSub(root, { back: "#/shelf", onArrive: () => { arrived++; tArr = performance.now() - t0; } });
+    log(v.getAttribute("data-sv") === "taken", "幕：掛上就標 data-sv=taken");
+    log(root.classList.contains("pl-sv-root") && getComputedStyle(root).touchAction === "none", "root 加 .pl-sv-root、touch-action none");
+    log(root.style.getPropertyValue("--sv-dark") === "0.000" && root.style.getPropertyValue("--sv-warm") === "0.000", "明暗：正午 --sv-dark/--sv-warm = 0", `${root.style.getPropertyValue("--sv-dark")}/${root.style.getPropertyValue("--sv-warm")}`);
+    await sleep(1200);
+    log(!v.isConnected, "幕：淡掉、拿走");
+    log(arrived === 1, "onArrive 叫一次", `第 ${tArr.toFixed(0)} ms`);
+    log(CALM ? tArr < 200 : tArr >= 200, CALM ? "減少動態：幕不淡（直接到）" : "幕淡完（約 220 ms）才到", `${tArr.toFixed(0)} ms`);
+    window.__efMinutes = 23 * 60; await sleep(1150);
+    log(root.style.getPropertyValue("--sv-dark") === "1.000" && root.style.getPropertyValue("--sv-warm") === "1.000", "明暗：改成夜晚，一秒內跟上（1/1）", `${root.style.getPropertyValue("--sv-dark")}/${root.style.getPropertyValue("--sv-warm")}`);
+    window.__efMinutes = 1040 - 30 - 20; await sleep(1150); // 夕照前 20 分：下午～夕照之間
+    const L = svLight(1040 - 30 - 20);
+    log(root.style.getPropertyValue("--sv-dark") === v3(L.dark) && root.style.getPropertyValue("--sv-warm") === v3(L.warm) && L.dark > 0 && L.dark < 1, "明暗：兩個時段之間內插", `${v3(L.dark)}/${v3(L.warm)}`);
+    window.__efMinutes = 705;
+    log(root.style.getPropertyValue("--sv-safe-b") === "0px", "播放列關：--sv-safe-b 0px", root.style.getPropertyValue("--sv-safe-b"));
+    html.style.setProperty("--dock-h", "80px"); html.classList.add("dock-on"); await sleep(30);
+    const line = innerHeight - 58 - 80, want = Math.round(root.getBoundingClientRect().bottom - line);
+    log(root.style.getPropertyValue("--sv-safe-b") === `${want}px` && want === 80, "播放列開 80 px（root 全高）：--sv-safe-b", `${root.style.getPropertyValue("--sv-safe-b")}，線 y ${line}`);
+    const probe = document.createElement("i"); probe.style.cssText = "position:absolute;left:0;bottom:calc(var(--sv-safe-b) + 5px);width:10px;height:10px"; root.append(probe);
+    log(probe.getBoundingClientRect().bottom <= line, "照公式擺（bottom: calc(var(--sv-safe-b) + 5px)）的下緣在線以上", `${probe.getBoundingClientRect().bottom} ≤ ${line}`);
+    probe.remove();
+    html.classList.remove("dock-on"); html.style.setProperty("--dock-h", "0px"); await sleep(30);
+    log(root.style.getPropertyValue("--sv-safe-b") === "0px", "播放列關回去：0px");
+    let docTouch = 0;
+    const onDocTouch = () => docTouch++;
+    document.addEventListener("touchstart", onDocTouch, { passive: true });
+    const touch = (el) => el.dispatchEvent(typeof TouchEvent === "function" ? new TouchEvent("touchstart", { bubbles: true, cancelable: true }) : new Event("touchstart", { bubbles: true, cancelable: true }));
+    touch(root.querySelector(".btn"));
+    log(docTouch === 0, "往下滑：root 裡的 touchstart 到不了 document（下拉更新收不到）", `document 收到 ${docTouch}`);
+    const len = history.length, hc = hashChanged();
+    await drag(root, 200, 500, 200, 380, 200, 8);
+    await hc; await sleep(30);
+    log(location.hash === "#/shelf" && history.length === len, "往上滑：上一筆是 back → history.back()", `${location.hash}，歷史 ${len}→${history.length}`);
+    stop(); // 網址是 #/shelf：回房間
+    touch(root.querySelector(".btn"));
+    log(docTouch === 1, "cleanup 後 touchstart 照常冒到 document", `document 收到 ${docTouch}`);
+    document.removeEventListener("touchstart", onDocTouch);
+    const layer = document.querySelector("body > .pl-sv-leave");
+    if (CALM) {
+      log(!layer && root.parentNode === main && !freed(root), "減少動態：不放 leave 層，root 還在 main 時不放圖");
+      main.innerHTML = ""; await sleep(250);
+      log(freed(root), "減少動態：root 離開畫面後放圖");
+    } else {
+      log(Boolean(layer) && layer.contains(root) && layer.inert, "回房間：root 搬進 body > .pl-sv-leave（inert）");
+      const r = layer?.getBoundingClientRect();
+      log(r && Math.round(r.top) === 0 && Math.round(r.height) === innerHeight - 58, "leave 層擺在原本的位置", r && `${r.left},${r.top} ${r.width}×${r.height}`);
+      log(!freed(root) && typeof layer?.__svRelease === "function", "回房間：先不放圖、掛著 __svRelease");
+      await sleep(1500 + 450);
+      log(!layer?.isConnected && freed(root), "沒人接：1500 ms 後自己淡掉、拿掉、放圖");
+    }
+  }
+
+  // ——— 2. 返回鍵（efPrev 是 back）＋引擎接手 leave 層 ———
+  await hashTo("#/sub2");
+  {
+    const root = page();
+    let wired = 0;
+    root.querySelector("[data-sv-back]").addEventListener("click", () => wired++); // 假裝有人另外綁了 wireBack
+    const stop = mountSub(root, { back: "#/shelf/" }); // 尾巴多一個 / 也要認得
+    await sleep(200);
+    const len = history.length, hc = hashChanged();
+    root.querySelector("[data-sv-back]").click();
+    await hc; await sleep(30);
+    log(location.hash === "#/shelf" && history.length === len && wired === 0, "返回鍵：history.back()，只退一步（別人綁的 click 沒收到）", `${location.hash}，wired ${wired}`);
+    stop();
+    const layer = document.querySelector("body > .pl-sv-leave");
+    if (!CALM) {
+      layer.setAttribute("data-sv", "taken"); await sleep(100);
+      layer.__svRelease(); layer.__svRelease();
+      log(!layer.isConnected && freed(root), "引擎接手：標 taken、叫 __svRelease（兩次）→ 層拿掉、放圖");
+    } else { main.innerHTML = ""; }
+  }
+
+  // ——— 3. 冷開（上一筆不是 back）→ location.hash = back ———
+  history.replaceState(null, "", "#/sub3");
+  {
+    const root = page(), stop = mountSub(root, { back: "#/shelf" });
+    await sleep(150);
+    const len = history.length, hc = hashChanged();
+    root.querySelector("[data-sv-back]").click();
+    await hc; await sleep(30);
+    // 新的一筆會截掉往前的那筆，歷史長度不一定變；新的一筆由 enfilade.js 記著從 #/sub3 來，history.back() 回到的舊筆不會是這樣
+    log(location.hash === "#/shelf" && history.state?.efPrev === "#/sub3", "冷開按返回：location.hash = back（新的一筆）", `${location.hash}，efPrev ${history.state?.efPrev}，歷史 ${len}→${history.length}`);
+    stop();
+    document.querySelector("body > .pl-sv-leave")?.__svRelease?.();
+    main.innerHTML = "";
+  }
+
+  // ——— 4. 翻頁 ———
+  await hashTo("#/sub4");
+  {
+    const root = page(), D = [], SX = [], PP = [];
+    let slow = 0, arrived = 0, left = null;
+    const stop = mountSub(root, {
+      back: "#/shelf",
+      pages: { n: 3, at: 0, drag: (p, to) => D.push([p, to]), settle: (i, dir, how) => { SX.push([i, dir, how]); return sleep(slow || 60); }, prep: (i) => { PP.push(i); return Promise.resolve(); } },
+      onArrive: () => arrived++, onLeave: (x) => { left = x; },
+    });
+    await sleep(150);
+    log(arrived === 1, "沒有幕（冷開）：下一格就到");
+    await sleep(100);
+    log(PP.join() === "1", "到了以後 prep 前後各一頁（第 0 頁只有 1）", PP.join());
+    await drag(root, 300, 400, 100, 400, 300, 16);
+    log(D.length >= 3 && D.every(([p, to]) => p <= 0 && p >= -1 && to === 1), "往左拖：drag(p ≤ 0, to = 1) 跟手", `${D.length} 次，最後 p ${D.at(-1)?.[0].toFixed(3)}`);
+    let s = SX.at(-1);
+    log(s?.[0] === 1 && s?.[1] === 1, "過三分之一：settle(1, 1)", JSON.stringify(s));
+    await sleep(250);
+    log(stop.at() === 1 && PP.slice(1).sort().join() === "0,2", "翻到第 1 頁：prep 0 與 2", PP.join());
+    await drag(root, 300, 400, 260, 400, 600, 16);
+    s = SX.at(-1);
+    log(s?.[0] === 1 && s?.[1] === 0, "沒過三分之一、慢慢放：settle(1, 0) 彈回", JSON.stringify(s));
+    await sleep(200);
+    await drag(root, 300, 400, 270, 400, 40, 2);
+    s = SX.at(-1);
+    log(s?.[0] === 2 && s?.[1] === 1 && s?.[2].v > 0.35, "往左甩（短、快）：settle(2, 1)", JSON.stringify(s));
+    await sleep(200);
+    D.length = 0;
+    await drag(root, 300, 400, 0, 400, 300, 16);
+    s = SX.at(-1);
+    log(D.every(([p, to]) => to === 2 && p <= 0 && p >= -0.12 - 1e-9) && s?.[0] === 2 && s?.[1] === 0, "最後一頁再往左：to = 2、p 只給 0.12 倍、彈回", `最小 p ${Math.min(...D.map((d) => d[0])).toFixed(3)}，${JSON.stringify(s)}`);
+    await sleep(200);
+    slow = 400;
+    await drag(root, 100, 400, 350, 400, 150, 8);
+    s = SX.at(-1);
+    log(s?.[0] === 1 && s?.[1] === -1 && D.at(-1)?.[0] >= 0, "往右拖：drag(p ≥ 0)、settle(1, -1)", JSON.stringify(s));
+    const nb = SX.length;
+    await drag(root, 100, 400, 350, 400, 100, 6);
+    log(SX.length === nb, "翻的當中：第二次不收");
+    log(stop.go(2) === false, "翻的當中：go() 也不收");
+    await sleep(450); slow = 0;
+    let taps = 0;
+    const btn = root.querySelector(".btn");
+    btn.addEventListener("click", () => taps++);
+    await drag(btn, 60, 60, 20, 60, 100, 4); btn.click(); // 拖完同一下的 click
+    log(taps === 0, "拖完那一下的 click 被吃掉");
+    await sleep(250);
+    btn.click();
+    log(taps === 1, "平常點一下照常");
+    if (stop.at() === 2) { stop.go(0); await sleep(200); } // 上面拖按鈕那一下若是甩，已翻到最後一頁
+    const at0 = stop.at();
+    root.querySelector("[data-sv-turn]").click();
+    s = SX.at(-1);
+    log(s?.[0] === at0 + 1 && s?.[1] === 1, "[data-sv-turn=1] 翻一頁", JSON.stringify(s));
+    await sleep(200);
+    log(stop.go(0) === true && SX.at(-1)[0] === 0 && SX.at(-1)[1] === -1 && stop.at() === 0, "go(0)：settle(0, -1)、at() 0", JSON.stringify(SX.at(-1)));
+    await sleep(200);
+    log(CALM ? SX.every((x) => x[2].ms === 0) : SX.every((x) => x[2].ms >= 150 && x[2].ms <= 420), CALM ? "減少動態：how.ms 都是 0" : "how.ms 在 150～420", SX.map((x) => x[2].ms).join(","));
+    await hashTo("#/a/2026-12-08/x"); // 去別處（例：點劃線進文章）
+    stop();
+    log(left && left.toRoom === false, "onLeave({ toRoom: false })");
+    log(!document.querySelector("body > .pl-sv-leave") && root.isConnected && !freed(root), "去別處：不放 leave 層，cleanup 當下不放圖（舊頁還在畫面上）");
+    const nD = D.length, nS = SX.length;
+    await drag(root, 300, 400, 100, 400, 100, 6);
+    log(D.length === nD && SX.length === nS, "cleanup 後監聽都拆了（拖了沒反應）");
+    main.innerHTML = ""; await sleep(250);
+    log(freed(root), "去別處：root 離開畫面後放圖");
+  }
+
+  // ——— 5. 幕等的當中被引擎逾時拿掉：onArrive 照樣只叫一次 ———
+  await hashTo("#/sub5");
+  {
+    const v = veil(), root = page();
+    root.insertAdjacentHTML("beforeend", `<img loading="lazy" src="${IMG}?far" style="position:absolute;top:6000px" alt="">`); // 畫面外的 lazy 圖：decode 一直不好
+    let arrived = 0;
+    const t0 = performance.now(); let tArr = 0;
+    const stop = mountSub(root, { back: "#/shelf", onArrive: () => { arrived++; tArr = performance.now() - t0; } });
+    await sleep(100); v.remove();
+    await sleep(900);
+    log(arrived === 1, "幕被引擎先拿掉：onArrive 照樣叫一次", `第 ${tArr.toFixed(0)} ms`);
+    stop(); main.innerHTML = "";
+  }
+
+  // ——— 6. 還沒到就離開：幕當場拿掉、不叫 onArrive ———
+  {
+    const v = veil(), root = page();
+    let arrived = 0;
+    const stop = mountSub(root, { back: "#/shelf", onArrive: () => arrived++ });
+    stop();
+    await sleep(800);
+    log(!v.isConnected && arrived === 0, "還沒到就 cleanup：幕拿掉、onArrive 不叫");
+    main.innerHTML = "";
+  }
+
+  // ——— 7. 新的子畫面掛上時，還站著的 leave 層當場放掉；同時只活一個 ———
+  if (!CALM) {
+    await hashTo("#/sub7");
+    const a = page(), stopA = mountSub(a, { back: "#/shelf" });
+    await sleep(150);
+    await hashTo("#/shelf");
+    stopA();
+    const layer = document.querySelector("body > .pl-sv-leave");
+    await hashTo("#/sub7b");
+    const b = page();
+    let bLeft = 0;
+    const stopB = mountSub(b, { back: "#/shelf", onLeave: () => bLeft++ });
+    log(Boolean(layer) && !layer.isConnected && freed(a), "新的掛上：舊的 leave 層當場放掉");
+    const c = page();
+    const stopC = mountSub(c, { back: "#/shelf" }); // 沒先 cleanup b
+    log(bLeft === 1, "沒 cleanup 就掛新的：替前一個 cleanup");
+    stopC(); stopB(); main.innerHTML = "";
+  }
+
+  // ——— 8. 同一個 root 再掛一次：前一個 cleanup 後等它離開畫面，過了 10 秒還在畫面上（還在用）就不放圖 ———
+  await hashTo("#/sub8");
+  {
+    const root = page();
+    mountSub(root, { back: "#/shelf" });
+    await sleep(100);
+    const stop2 = mountSub(root, { back: "#/shelf" }); // 頁面想重設：同一個 root 再掛
+    await sleep(10400);
+    log(root.isConnected && !freed(root), "同一個 root 再掛：過了 10 秒上限、圖還在");
+    stop2(); main.innerHTML = ""; await sleep(250);
+    log(freed(root), "之後真的離開畫面：放圖");
+  }
+} catch (e) {
+  log(false, "例外", String(e && e.stack || e));
+}
+document.title = `DONE ${pass}/${total}${CALM ? " calm" : ""}`;
+</script>

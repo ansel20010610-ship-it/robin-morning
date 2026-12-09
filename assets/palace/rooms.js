@@ -7,6 +7,8 @@ import * as vorzimmer from "../rooms/vorzimmer.js";
 import * as galerie from "../rooms/galerie.js"; // 長廊畫廊（派工 04）
 import * as kupferstich from "../rooms/kupferstich.js"; // 版畫室（派工 05）
 import * as muenzkabinett from "../rooms/muenzkabinett.js"; // 錢幣陳列室（派工 07）
+import * as kartenzimmer from "../rooms/kartenzimmer.js"; // 地圖室（派工 08）
+import * as garten from "../rooms/garten.js"; // 許願池（派工 11）
 export const ROOMS = {
   bibliothek,
   musikzimmer,
@@ -14,4 +16,6 @@ export const ROOMS = {
   galerie,
   kupferstich,
   muenzkabinett,
+  kartenzimmer,
+  garten,
 };

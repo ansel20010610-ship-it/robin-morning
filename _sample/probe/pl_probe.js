@@ -4,7 +4,11 @@
   addEventListener("error", (e) => post(`LOG ERR ${e.message} ${e.filename}:${e.lineno}`));
   addEventListener("unhandledrejection", (e) => post(`LOG REJ ${e.reason}`));
   const q = new URLSearchParams(location.search);
+  // calm=1（二、1 減少動態那一輪）：app.js 載入以前，把 prefers-reduced-motion: reduce 回成 true（不改系統設定；CSS 的 @media 不跟）
+  if (q.get("calm") === "1") { const mm = window.matchMedia.bind(window); window.matchMedia = (s) => (/prefers-reduced-motion:\s*reduce/.test(s) ? Object.assign(new EventTarget(), { matches: true, media: s, onchange: null, addListener() {}, removeListener() {} }) : mm(s)); }
   if (q.get("t")) window.__efMinutes = Number(q.get("t"));
+  // 二、1 整合（查「資料還沒載完就畫」）：content/*.json 抓失敗或不是 200 就記一行
+  { const f0 = window.fetch.bind(window); window.fetch = (u, o) => { const s = String(u?.url || u); return f0(u, o).then((r) => { if (/content\/.*\.json/.test(s) && !r.ok) post(`LOG FETCH ${r.status} ${s}`); return r; }, (e) => { if (/content\//.test(s)) post(`LOG FETCH 失敗 ${s} ${e}`); throw e; }); }; }
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const shot = (path) => new Promise((r) => { window.__shot = r; post(`SHOT ${path} ${innerWidth} ${innerHeight}`); });
   const grab = (path) => new Promise((r) => { window.__shot = r; post(`GRAB ${path}`); });

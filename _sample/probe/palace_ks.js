@@ -55,10 +55,10 @@
       const sheetAnim = () => document.getAnimations().find((a) => /pl-kupferstich-sheet/.test(String(a.effect?.target?.className || "")));
       let a0 = null; for (let n = 0; n < 400 && !a0; n++) { await sleep(20); a0 = sheetAnim(); }
       const t1 = performance.now(); out.push(`${"walk in (sheets carried in)".padEnd(36)} ${window.__stat(t0, t1 - 20)}`);
-      post(`LOG sheets anim=${Boolean(a0)} after ${Math.round(t1 - t0)} ms pieces=${[...document.querySelectorAll(".pl-kupferstich-drape > *")].map((e) => e.className).join(",")} imgs=${[...document.querySelectorAll(".pl-kupferstich-drape img")].map((i) => i.src.split("/").slice(-2).join("/")).join(",")}`);
+      post(`LOG sheets anim=${Boolean(a0)} after ${Math.round(t1 - t0)} ms pieces=${[...document.querySelectorAll(".pl-kupferstich-sheet, .pl-kupferstich-bare")].map((e) => e.className).join(",")} imgs=${[...document.querySelectorAll(".pl-kupferstich-sheet img, .pl-kupferstich-bare img")].map((i) => i.src.split("/").slice(-2).join("/")).join(",")}`);
       if (dir) { await sleep(1150); await grab(`${dir}/3_unveil_1150ms.png`); await sleep(1750); } else await sleep(2900);
       out.push(`${"sheets slide off (2.6 s)".padEnd(36)} ${window.__stat(t1, t1 + 2600)}`); }
-    post(`LOG unveiled=${localStorage.getItem("rm.palace.kupferstich.unveiled")} sheets_left=${document.querySelectorAll(".pl-kupferstich-drape").length}`);
+    post(`LOG unveiled=${localStorage.getItem("rm.palace.kupferstich.unveiled")} sheets_left=${document.querySelectorAll(".pl-kupferstich-sheet, .pl-kupferstich-bare").length}`);
   }
   // a tap, then the tab bar's 今日 at once — the page must stay 今日 (not be pulled to the portfolio)
   if (at() === "kupferstich.easel") {

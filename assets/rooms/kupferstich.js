@@ -5,11 +5,10 @@
 // a wine tie at either side, the brass plate) — and behind it a plan chest with a print, a brass-armed glass and a green-shaded
 // lamp on it. All of that is rendered (共同底子/blender rooms/kupferstich.py); what this module adds is small.
 //
-// #/prints is the easel (kupferstich.easel, facing the south wall). A tap on the portfolio or its brass takes a step toward
-// what was tapped (the station's picture enlarges about that point), then opens the 版畫冊 page as it was (#/prints/folio:
-// app.js viewPrints, prints.js untouched — the owner, 2026-11-19: 「入口是很多的那個」, so from here it opens on every print
-// laid out, as from 收藏; 2026-11-23, of the records page: 「唱片點進去是要和原本的一樣」 — reading it for the portfolio as
-// well is 編輯部自訂) — unless the palace was left meanwhile (the tab bar, back): then the step is undone and nothing opens.
+// #/prints is the easel (kupferstich.easel, facing the south wall). A tap on the portfolio or its brass: the engine's camera
+// takes it in (enterSub, 二、5, as 書房's 劃線本 and 音樂廳's crate): pushed in by depth to the portfolio, then the 版畫冊 page
+// opens (#/prints/folio; the owner, 2026-11-19: 「入口是很多的那個」, so from here it opens on every print laid out, as from
+// 收藏), and back from it the engine draws the camera back out — unless the palace was left meanwhile (then nothing opens).
 // The brass under the portfolio is cut with what is in it (DOM on the rendered brass, between its two screws, filled with black
 // wax like the plates under the lintels): 「Radierungen」 over the number in Roman figures, as the page's own brass says it; with
 // no print yet the portfolio is under a dust sheet (the station's `empty` variant, chosen by enfilade.js) and the brass says
@@ -48,7 +47,7 @@ function plateHtml(st, d, c) {
   const n = count(d), l = f(c.lit(an, c.mix));
   const fit = (s, em, max) => Math.min(max, INNER / Math.max(1, [...s].length * em)); // em: a letter's advance, spacing included
   let body;
-  if (!n) { const t = "還沒有版畫"; body = `<b class="zh" style="font-size:${f(fit(t, 1.14, 46))}px">${t}</b>`; }
+  if (!n) { const t = "還沒有版畫"; body = `<b class="pl-kupferstich-zh" style="font-size:${f(fit(t, 1.14, 46))}px">${t}</b>`; }
   else {
     const r = ROMAN(n);
     body = `<b style="font-size:${f(fit("Radierungen", 0.70, 40))}px">Radierungen</b><i style="font-size:${f(fit(r, 0.80, 44))}px">${esc(r)}</i>`;
@@ -58,10 +57,12 @@ function plateHtml(st, d, c) {
 
 // ——— the dust sheets, for the one turn after the easel was last seen empty: carried with the picture into the station, slid off
 // on arrival. Two pieces of the sheeted picture at this hour (kupferstich.unveil.js): the cloth, which slides down as it fades,
-// and the bits of wall where the lamp, the glass and the print were put away, which only fade (so nothing pokes out of the cloth)
+// and the bits of wall where the lamp, the glass and the print were put away, which only fade (so nothing pokes out of the cloth).
+// Each piece is a thing of its own on the picture with its depth (data-d, metres: kupferstich.unveil.js d), so the engine carries
+// it at the cloth's depth and the wall's, not as one flat sheet (走路規格 第三節第 3 點; as the 音樂廳 has it, 609f8582)
 const unveil = (d) => !empty(d) && store.get(K_EMPTY, 0) && !store.get(K_UNVEILED, 0);
 const pieceHtml = (L, cls, mix) => { const [x0, y0, x1, y1] = L.box;
-  return `<div class="pl-kupferstich-${cls}" style="left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px"><img src="${DIR + L.slots[mix.a]}" decoding="sync" alt=""><img src="${DIR + L.slots[mix.b]}" decoding="sync" style="opacity:${f(mix.t)}" alt=""></div>`; };
+  return `<div class="pl-kupferstich-${cls}"${L.d ? ` data-d="${L.d}"` : ""} style="left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px"><img src="${DIR + L.slots[mix.a]}" decoding="sync" alt=""><img src="${DIR + L.slots[mix.b]}" decoding="sync" style="opacity:${f(mix.t)}" alt=""></div>`; };
 const READY = new Map(); // the pieces' pictures decoded ahead (on the way in), so they show with the station's from its first frame
 function preload(mix) {
   for (const L of [SHEET, BARE]) for (const k of [mix.a, mix.b]) {
@@ -73,7 +74,7 @@ function preload(mix) {
 }
 function sheetsHtml(st, c) {
   if (!(st.variants || []).some((x) => x.when === "empty") || !SHEET.slots[c.mix.a] || !SHEET.slots[c.mix.b]) return "";
-  return `<div class="pl-kupferstich-drape">${pieceHtml(BARE, "bare", c.mix)}${pieceHtml(SHEET, "sheet", c.mix)}</div>`;
+  return pieceHtml(BARE, "bare", c.mix) + pieceHtml(SHEET, "sheet", c.mix);
 }
 
 export function overlay(id, d, c) {
@@ -81,39 +82,13 @@ export function overlay(id, d, c) {
   return (unveil(d) ? sheetsHtml(c.st, c) : "") + plateHtml(c.st, d, c); // the brass over the sheets (it stands outside the cloth)
 }
 
-// ——— a tap: a step toward what was tapped (the station's picture enlarges about the point tapped), then the page ———
-// The page opens only if the palace is still on screen, at the easel, at the address it had when tapped; gone elsewhere
-// meanwhile (the tab bar, back, a doorway), the step is undone and nothing opens. Only transform moves.
-const LIFT_MS = 380, LIFT_K = 1.45;
+// ——— a tap: the engine's camera takes it in (enterSub; 二、5). Without the engine's (an older one): the page opens at once ———
+// routes: the engine's ready() makes the push in ready on arriving here only for an anchor with a route (suite.js has none for
+// the portfolio), and finds the easel from the page's address (二、2 a4da46c, as 音樂廳)
+export const routes = { "kupferstich.folio": PAGE };
+const enter = (c, spec) => (c.enterSub ? c.enterSub(spec) : ((location.hash = spec.href), Promise.resolve("cut")));
 const pc = ([x, y, w, h]) => `left:${f((x / 804) * 100)}%;top:${f((y / 1748) * 100)}%;width:${f((w / 804) * 100)}%;height:${f((h / 1748) * 100)}%`;
 const inSafe = ([x0, y0, x1, y1]) => [Math.max(SAFE[0], x0), Math.max(SAFE[1], y0), Math.min(SAFE[2], x1), Math.min(SAFE[3], y1)];
-function lift(root, [px, py], href) { // returns what stops it (null once it cannot be stopped)
-  const s = root.querySelector(".pl-st"), from = location.hash;
-  if (!s || calm()) { location.hash = href; return null; }
-  root.classList.add("moving");
-  s.style.transformOrigin = `${f(px)}px ${f(py)}px`;
-  const a = s.animate([{ transform: "scale(1)" }, { transform: `scale(${LIFT_K})` }], { duration: LIFT_MS, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
-  let done = false, timer = 0;
-  const end = () => { done = true; clearTimeout(timer); removeEventListener("hashchange", stop); };
-  const undo = () => { a.cancel(); s.style.transformOrigin = ""; };
-  function stop() { // left before the page opened: no page, the picture as it was (and the walk, if one began, keeps its "moving")
-    if (done) return;
-    end(); undo();
-    if (root.dataset.at === EASEL) root.classList.remove("moving");
-  }
-  function go() {
-    if (done) return;
-    if (!(root.isConnected && root.dataset.at === EASEL && location.hash === from)) { stop(); return; }
-    end();
-    location.hash = href; // the page is drawn in the palace's place (app.js), the step held as it is cross-faded away
-    setTimeout(() => { if (root.isConnected && root.dataset.at === EASEL) { undo(); root.classList.remove("moving"); } }, 1500); // the palace still here after all
-  }
-  addEventListener("hashchange", stop);
-  timer = setTimeout(go, LIFT_MS + 250); // the page opens even if the animation's end never comes (a hidden tab)
-  a.finished.then(go, () => {});
-  return stop;
-}
-
 // the last wiring's undo, held weakly: enfilade.js's settle() calls it when the palace moves on, but nothing does when the
 // palace is left for a page — so the next wiring calls it if it is still there (and a wiring stops by itself on finding its
 // palace gone)
@@ -130,19 +105,20 @@ export function wire(root, id, d, c) {
   last = keep(undo);
   // the sheets carried in with the picture slide off, once, their pictures decoded first: the cloth down and away, the bits of
   // wall where things were put away fading
-  const sh = root.querySelector(".pl-st .pl-kupferstich-drape");
-  if (sh) {
+  const sheet = root.querySelector(".pl-st .pl-kupferstich-sheet"), wall = root.querySelector(".pl-st .pl-kupferstich-bare");
+  if (sheet || wall) {
     store.set(K_UNVEILED, 1);
-    if (calm()) sh.remove();
+    const drop = () => { sheet?.remove(); wall?.remove(); };
+    if (calm()) drop();
     else {
       const o = { duration: 2600, easing: "cubic-bezier(.45,0,.4,1)", fill: "forwards" };
-      Promise.all([...sh.querySelectorAll("img")].map((i) => (i.decode ? i.decode().catch(() => {}) : 0))).then(() => {
-        if (!sh.isConnected) return;
+      Promise.all([sheet, wall].flatMap((p) => (p ? [...p.querySelectorAll("img")] : [])).map((i) => (i.decode ? i.decode().catch(() => {}) : 0))).then(() => {
+        if (!(sheet || wall).isConnected) return;
         return Promise.all([
-          sh.querySelector(".pl-kupferstich-sheet")?.animate([{ transform: "translateY(0)", opacity: 1 }, { transform: "translateY(0)", opacity: 1, offset: 0.25 }, { transform: "translateY(26px)", opacity: 0 }], o).finished,
-          sh.querySelector(".pl-kupferstich-bare")?.animate([{ opacity: 1 }, { opacity: 1, offset: 0.25 }, { opacity: 0 }], o).finished,
+          sheet?.animate([{ transform: "translateY(0)", opacity: 1 }, { transform: "translateY(0)", opacity: 1, offset: 0.25 }, { transform: "translateY(26px)", opacity: 0 }], o).finished,
+          wall?.animate([{ opacity: 1 }, { opacity: 1, offset: 0.25 }, { opacity: 0 }], o).finished,
         ]);
-      }).catch(() => {}).then(() => sh.remove());
+      }).catch(() => {}).then(drop);
     }
   }
   // the tap: the portfolio and the brass under it, one link
@@ -153,17 +129,13 @@ export function wire(root, id, d, c) {
     const taps = document.createElement("div"); taps.className = "pl-kupferstich-tap";
     const n = count(d), label = n ? `版畫冊：${n} 張版畫` : "版畫冊：還沒有版畫";
     taps.innerHTML = `<a href="${PAGE}" style="${pc([rect[0], rect[1], rect[2] - rect[0], rect[3] - rect[1]])}" aria-label="${esc(label)}"></a>`;
-    let stopLift = null;
     taps.querySelector("a").addEventListener("click", (e) => {
       e.preventDefault();
       if (root.classList.contains("moving") || !root.isConnected) return;
-      const b = root.getBoundingClientRect(), k = b.width / 804;
-      const p = e.detail && k > 0 ? [(e.clientX - b.left) / k, (e.clientY - b.top) / k] : null; // the point tapped (a key: the middle)
-      const inside = p && p[0] >= rect[0] && p[0] <= rect[2] && p[1] >= rect[1] && p[1] <= rect[3];
-      stopLift = lift(root, inside ? p : [(rect[0] + rect[2]) / 2, (rect[1] + rect[3]) / 2], PAGE);
+      enter(c, { href: PAGE, item: "kupferstich.folio" }); // 站上點：引擎照深度往冊子推近（item 寫成字面：重算.sh push_targets 照它排推近關鍵格）
     });
     root.querySelector(".pl-hot")?.after(taps);
-    gone.push(() => { stopLift?.(); taps.remove(); });
+    gone.push(() => taps.remove());
   }
   // the hour: when enfilade.js changes the station's two pictures, the light on the brass follows
   const ims = () => [...root.querySelectorAll(".pl-st .pl-im")];

@@ -22,7 +22,7 @@
   post(`LOG wall at=${at()} plate="${document.querySelector(".pl-bibliothek-plate")?.textContent}" spines=${document.querySelectorAll(".pl-st .pl-bibliothek-t").length}`);
   if (dir) await grab(`${dir}/1_wall.png`);
   await run("look closer (tap the shelf)", () => click(document.querySelector('.pl-bibliothek-tap a[data-do="close"]')), 1300);
-  post(`LOG close zoomed=${zoomed()} taps=${[...document.querySelectorAll(".pl-bibliothek-tap.close a")].map((a) => a.getAttribute("href")).join(",")}`);
+  post(`LOG close zoomed=${zoomed()} taps=${[...document.querySelectorAll(".pl-bibliothek-tap.pl-bibliothek-close a")].map((a) => a.getAttribute("href")).join(",")}`);
   if (dir) await grab(`${dir}/2_close.png`);
   // the real hit areas: a quarter in from each side of every spine, and the cover's middle
   const ts = [...document.querySelectorAll(".pl-bibliothek-zoom .pl-bibliothek-t")], hits = [];
@@ -31,7 +31,7 @@
   const cv = document.querySelector(".pl-bibliothek-zoom .pl-bibliothek-c")?.getBoundingClientRect();
   if (cv) hits.push(`cover→${(document.elementFromPoint(cv.left + cv.width / 2, cv.top + cv.height / 2)?.closest("a")?.getAttribute("href") || "none").replace("#/shelf/", "")}`);
   post(`LOG hits ${hits.join(" ")}`);
-  await run("tap the book facing out", () => click(document.querySelector('.pl-bibliothek-tap.close a[aria-label*="正在讀"]')), 1800);
+  await run("tap the book facing out", () => click(document.querySelector('.pl-bibliothek-tap.pl-bibliothek-close a[aria-label*="正在讀"]')), 1800);
   post(`LOG after tap: ${location.hash}`);
   if (dir) await grab(`${dir}/3_book.png`);
   await run("back: still close (cold)", () => history.back(), 1800);
@@ -40,7 +40,7 @@
   await run("back arrow → the wall", () => click(document.querySelector(".pl-back")), 1200);
   post(`LOG after arrow at=${at()} zoomed=${zoomed()} hash=${location.hash}`);
   await run("look closer again", () => click(document.querySelector('.pl-bibliothek-tap a[data-do="close"]')), 1300);
-  const sp = document.querySelector('.pl-bibliothek-tap.close a[href^="#/shelf/test-"]');
+  const sp = document.querySelector('.pl-bibliothek-tap.pl-bibliothek-close a[href^="#/shelf/test-"]');
   await run("tap a spine", () => click(sp), 1800);
   post(`LOG after spine: ${location.hash}`);
   await run("back (close)", () => history.back(), 1800);

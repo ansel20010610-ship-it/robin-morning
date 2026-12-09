@@ -1,0 +1,270 @@
+{
+ "id": "turn.kartenzimmer.maps.45~drape",
+ "variant_of": "turn.kartenzimmer.maps.45",
+ "variant": "drape",
+ "when": "empty",
+ "room": "kartenzimmer",
+ "kind": "walk",
+ "route": null,
+ "res": [
+  804,
+  1748
+ ],
+ "f_px": 1003.2,
+ "vp": [
+  402.0,
+  1080.0
+ ],
+ "camera": {
+  "loc": [
+   0.834,
+   50.738,
+   1.6
+  ],
+  "yaw": 45.0
+ },
+ "alpha": false,
+ "slots": {
+  "sunrise": "turn.kartenzimmer.maps.45~drape/sunrise.23e98f03.webp",
+  "morning": "turn.kartenzimmer.maps.45~drape/morning.0794ad0e.webp",
+  "noon": "turn.kartenzimmer.maps.45~drape/noon.8303606f.webp",
+  "afternoon": "turn.kartenzimmer.maps.45~drape/afternoon.212f216c.webp",
+  "golden": "turn.kartenzimmer.maps.45~drape/golden.2f0be50b.webp",
+  "dusk": "turn.kartenzimmer.maps.45~drape/dusk.2325b987.webp",
+  "night": "turn.kartenzimmer.maps.45~drape/night.0ee00eb8.webp"
+ },
+ "bytes": {
+  "sunrise": {
+   "bytes": 71840,
+   "quality": 86
+  },
+  "morning": {
+   "bytes": 89718,
+   "quality": 86
+  },
+  "noon": {
+   "bytes": 90936,
+   "quality": 86
+  },
+  "afternoon": {
+   "bytes": 88114,
+   "quality": 86
+  },
+  "golden": {
+   "bytes": 85946,
+   "quality": 86
+  },
+  "dusk": {
+   "bytes": 76556,
+   "quality": 86
+  },
+  "night": {
+   "bytes": 86096,
+   "quality": 86
+  }
+ },
+ "masks": null,
+ "anchors": [
+  {
+   "id": "kartenzimmer.tap_asia",
+   "kind": "item",
+   "quad": [
+    [
+     -207.69,
+     378.65
+    ],
+    [
+     123.37,
+     522.61
+    ],
+    [
+     123.37,
+     1007.96
+    ],
+    [
+     -207.69,
+     989.35
+    ]
+   ],
+   "depth_m": 3.957,
+   "visible": 1.0,
+   "on_screen": 0.333,
+   "route": null,
+   "label": "地圖掛毯",
+   "world": [
+    [
+     -3.1500000000000004,
+     51.71,
+     4.05
+    ],
+    [
+     -3.1500000000000004,
+     52.99,
+     4.05
+    ],
+    [
+     -3.1500000000000004,
+     52.99,
+     1.9166666666666665
+    ],
+    [
+     -3.1500000000000004,
+     51.71,
+     1.9166666666666665
+    ]
+   ],
+   "size_m": [
+    1.28,
+    2.1333333333333333
+   ],
+   "light": {
+    "sunrise": [
+     101,
+     64,
+     37
+    ],
+    "morning": [
+     132,
+     96,
+     65
+    ],
+    "noon": [
+     136,
+     100,
+     69
+    ],
+    "afternoon": [
+     131,
+     93,
+     60
+    ],
+    "golden": [
+     118,
+     74,
+     38
+    ],
+    "dusk": [
+     109,
+     68,
+     47
+    ],
+    "night": [
+     131,
+     85,
+     63
+    ]
+   }
+  },
+  {
+   "id": "kartenzimmer.globe",
+   "kind": "item",
+   "quad": [
+    [
+     373.32,
+     1074.99
+    ],
+    [
+     562.23,
+     1074.02
+    ],
+    [
+     562.23,
+     1349.04
+    ],
+    [
+     373.32,
+     1305.36
+    ]
+   ],
+   "depth_m": 3.681,
+   "visible": 0.444,
+   "on_screen": 1.0,
+   "route": null,
+   "label": "地球儀",
+   "world": [
+    [
+     -2.0800000047683715,
+     53.49000076293945,
+     1.619999966621399
+    ],
+    [
+     -1.1600000047683716,
+     53.49000076293945,
+     1.619999966621399
+    ],
+    [
+     -1.1600000047683716,
+     53.49000076293945,
+     0.699999966621399
+    ],
+    [
+     -2.0800000047683715,
+     53.49000076293945,
+     0.699999966621399
+    ]
+   ],
+   "size_m": [
+    0.92,
+    0.92
+   ],
+   "center": [
+    -1.6200000047683716,
+    53.95000076293945,
+    1.159999966621399
+   ],
+   "radius": 0.46,
+   "axis": [
+    0.3258492648601532,
+    0.22816210985183716,
+    0.9174771308898926
+   ],
+   "face_lon": 121.0,
+   "light": {
+    "sunrise": [
+     155,
+     126,
+     99
+    ],
+    "morning": [
+     185,
+     168,
+     146
+    ],
+    "noon": [
+     191,
+     176,
+     155
+    ],
+    "afternoon": [
+     187,
+     170,
+     146
+    ],
+    "golden": [
+     174,
+     143,
+     107
+    ],
+    "dusk": [
+     147,
+     114,
+     100
+    ],
+    "night": [
+     161,
+     122,
+     99
+    ]
+   }
+  }
+ ],
+ "hotspots": [],
+ "depth": {
+  "file": "turn.kartenzimmer.maps.45~drape/depth.38185220.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 2.404296875
+ }
+}
