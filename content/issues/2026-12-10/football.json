@@ -2,10 +2,10 @@
   "column": "football",
   "date": "2026-12-10",
   "title": "巴薩歐冠 15 分，前兩季的第 8 名都是 16 分",
-  "dek": "巴薩歐冠聯賽階段 6 場拿 15 分、排第 1，但過去兩季的第 8 名都要 16 分。皇馬和 Como 今天凌晨也上場，榜首會再動。",
-  "brief": "巴薩歐冠打了 6 場，5 勝 1 敗拿 15 分，ESPN 榜單排第 1，還剩 2 場。過去兩季第 8 名都是 16 分，15 分還不保險。皇馬今天凌晨 4 點作客 Arsenal，寫稿時還沒開踢；巴薩下一場是 12 月 13 日凌晨 1 點 30 分客場 Málaga。",
+  "dek": "巴薩歐冠聯賽階段 6 場拿 15 分，但過去兩季的第 8 名都要 16 分。皇馬今天凌晨 4 比 2 贏了 Arsenal，18 分登頂，巴薩退到第 2。",
+  "brief": "巴薩歐冠打了 6 場，5 勝 1 敗拿 15 分，還剩 2 場。皇馬今天凌晨作客 Arsenal，4 比 2 贏球，18 分獨居第 1，巴薩退到第 2。過去兩季第 8 名都是 16 分，15 分還不保險；巴薩下一場是 12 月 13 日凌晨 1 點 30 分客場 Málaga。",
   "topic_key": "football:2026-12-10",
-  "updated_at": "2026-12-10T02:54:42+08:00",
+  "updated_at": "2026-12-10T05:59:00+08:00",
   "form": "number",
   "voice": "fan",
   "spoiler": null,
@@ -34,7 +34,7 @@
   "body": [
     {
       "type": "p",
-      "text": "**15 分。**這是巴薩歐冠聯賽階段打了 6 場拿到的分數：5 勝 0 和 1 敗，進 20 球、丟 8 球，ESPN 的積分榜把巴薩排在第 1。"
+      "text": "**15 分。**這是巴薩歐冠聯賽階段打了 6 場拿到的分數：5 勝 0 和 1 敗，進 20 球、丟 8 球，今天凌晨皇馬 4 比 2 贏了 Arsenal，18 分登頂，巴薩（ESPN 榜單前一晚排第 1）退到第 2。"
     },
     {
       "type": "p",
@@ -42,7 +42,7 @@
     },
     {
       "type": "p",
-      "text": "為什麼今天要講這個數字：12 月 9 日凌晨巴薩 2 比 1 贏曼城，拿到第 15 分；12 月 10 日今天凌晨，皇馬、Como 這些緊貼在後面的球隊也要上場，榜首的位子還會動。更要緊的是，過去兩季的第 8 名都是 16 分，15 分夠不夠，我們一項一項看。"
+      "text": "為什麼今天要講這個數字：12 月 9 日凌晨巴薩 2 比 1 贏曼城，拿到第 15 分；12 月 10 日今天凌晨，皇馬作客 Arsenal，4 比 2 贏球，榜首換人。更要緊的是，過去兩季的第 8 名都是 16 分，15 分夠不夠，我們一項一項看。"
     },
     {
       "type": "h",
@@ -167,47 +167,47 @@
     },
     {
       "type": "p",
-      "text": "巴薩剩的兩場：1 月 20 日客場 Sporting Lisbon，在里斯本的 José Alvalade 球場（西班牙時間晚上 9 點，台灣 1 月 21 日凌晨 4 點）；1 月 27 日主場 Como，在 Spotify Camp Nou（台灣 1 月 28 日凌晨 4 點）。Sporting 現在排第 8，6 場 11 分；Como 排第 4，5 場 12 分，進失球差賽前是 +14，今天凌晨作客 Betis，打完還會變。兩場全贏，最多是 21 分。"
+      "text": "巴薩剩的兩場：1 月 20 日客場 Sporting Lisbon，在里斯本的 José Alvalade 球場（西班牙時間晚上 9 點，台灣 1 月 21 日凌晨 4 點）；1 月 27 日主場 Como，在 Spotify Camp Nou（台灣 1 月 28 日凌晨 4 點）。Sporting 6 場 11 分，今天凌晨的場次打完排第 8；Como 6 場 13 分，進失球差 +14，今天凌晨作客 Betis 0 比 0 收場。兩場全贏，最多是 21 分。"
     },
     {
       "type": "h",
-      "text": "榜首今天凌晨還會動"
+      "text": "榜首換人了：皇馬 18 分"
     },
     {
       "type": "p",
-      "text": "巴薩和皇馬同樣 15 分，只是皇馬少踢一場，才打了 5 場，全勝。進失球差，也就是進球減去失球，巴薩 +12、皇馬 +10。皇馬今天台灣時間凌晨 4 點作客 Arsenal。Goal 賽前的算法是：皇馬贏，18 分獨居榜首；皇馬輸，15 分，和巴薩同分。"
+      "text": "皇馬今天台灣時間凌晨 4 點作客 Arsenal，**4 比 2 贏球**，歐冠 6 戰全勝，18 分獨居第 1，進失球差 +12，和巴薩一樣。進球：Mbappé 第 2、19 分鐘各一球，Diomande 第 4 分鐘，Bellingham 上半場補時 45+3 分鐘；Arsenal 是 Ødegaard 第 13 分鐘、Gyökeres 第 38 分鐘。巴薩 15 分，退到第 2，比皇馬少 3 分。Arsenal 這場輸球，11 分。"
     },
     {
       "type": "p",
-      "text": "再加上 Como。這支球隊第一次打歐冠，今天凌晨 1 點 45 分開球，作客打 Betis。Como 現在 12 分，贏球就變 15 分。Goal 賽前說，Como 贏、皇馬又輸的話，Como、皇馬、巴薩三隊都是 15 分，Como 會暫居第 1。原因是同分先比進失球差：Como 賽前是 +14，贏球之後至少 +15，比巴薩的 +12 好。這些都是賽前的算式，兩場的比分出來，全部要重算。我寫稿的時候，Betis 對 Como 還在踢，半場 0 比 0；皇馬對 Arsenal 還沒開球。"
+      "text": "Goal 賽前說，Como 贏球、皇馬又輸的話，Como 會暫居第 1，這個情境沒有發生。Como 作客打 Betis，0 比 0 收場，各拿 1 分，兩隊都是 13 分，Como 排第 4（進失球差 +14），Betis 排第 5（+4）。Como 是第一次打歐冠。"
     },
     {
       "type": "table",
-      "title": "歐冠聯賽階段前十（12 月 10 日 02:40 左右）",
+      "title": "歐冠聯賽階段前十（12 月 10 日 06:00 左右）",
       "head": [
         "名次",
         "球隊",
         "已賽",
         "積分",
         "進失球差",
-        "12-10 凌晨場次"
+        "12-10 凌晨結果"
       ],
       "rows": [
         [
           "1",
+          "皇馬",
+          "6",
+          "18",
+          "+12",
+          "4–2 贏 Arsenal"
+        ],
+        [
+          "2",
           "巴薩",
           "6",
           "15",
           "+12",
           "—"
-        ],
-        [
-          "2",
-          "皇馬",
-          "5",
-          "15",
-          "+10",
-          "04:00 作客 Arsenal"
         ],
         [
           "3",
@@ -220,34 +220,34 @@
         [
           "4",
           "Como",
-          "5",
-          "12",
+          "6",
+          "13",
           "+14",
-          "01:45 作客 Betis，進行中"
+          "0–0 Betis"
         ],
         [
           "5",
-          "Liverpool",
-          "5",
-          "12",
-          "+7",
-          "04:00 主場對 Porto"
+          "Betis",
+          "6",
+          "13",
+          "+4",
+          "0–0 Como"
         ],
         [
           "6",
-          "Betis",
-          "5",
-          "12",
-          "+4",
-          "01:45 主場對 Como，進行中"
+          "Dortmund",
+          "6",
+          "13",
+          "+3",
+          "2–1 贏 Inter"
         ],
         [
           "7",
-          "Arsenal",
-          "5",
-          "11",
-          "+5",
-          "04:00 主場對皇馬"
+          "Liverpool",
+          "6",
+          "12",
+          "+6",
+          "1–2 輸 Porto"
         ],
         [
           "8",
@@ -259,22 +259,22 @@
         ],
         [
           "9",
+          "Arsenal",
+          "6",
+          "11",
+          "+3",
+          "2–4 輸皇馬"
+        ],
+        [
+          "10",
           "Aston Villa",
           "6",
           "10",
           "+5",
           "—"
-        ],
-        [
-          "10",
-          "曼城",
-          "6",
-          "10",
-          "+4",
-          "—"
         ]
       ],
-      "caption": "資料：ESPN 歐冠積分榜（API），12-10 02:40 左右讀取，當時 Betis–Como 在半場；04:00 的場次尚未開球。"
+      "caption": "資料：ESPN 歐冠積分榜（API）12-10 05:55–06:00 讀取。皇馬、Arsenal、Dortmund 在當時榜上還沒入帳，用 ESPN 終場比分加進去自算（皇馬 18 分 +12、Arsenal 11 分 +3、Dortmund 13 分 +3）；排名依 ESPN 榜單的進失球差順序。"
     },
     {
       "type": "h",
@@ -329,36 +329,58 @@
       "type": "news",
       "items": [
         {
-          "headline": "Como 作客 Betis，半場 0 比 0（比賽進行中）",
-          "summary": "歐冠第 6 輪，台灣時間 1 點 45 分開球。我寫稿時比賽進行中，半場 0 比 0，Betis 的 Ruibal（24 分鐘）和 Como 的 Nico Paz（43 分鐘）各吃一張黃牌。Como 是第一次打歐冠，賽前排第 4，Betis 排第 6，都是 12 分。",
+          "headline": "Como 作客 Betis，0 比 0 收場",
+          "summary": "歐冠第 6 輪，台灣時間 1 點 45 分開球，終場沒有進球。Como 是第一次打歐冠，賽前排第 4，Betis 排第 6，都是 12 分，各拿 1 分後都是 13 分。這場 Como 吃了 4 張黃牌，Betis 吃了 3 張。",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/match/_/gameId/401915283",
-          "when": "12 月 10 日 01:45 開球，寫稿時比賽進行中，半場 0–0",
+          "when": "12 月 10 日 01:45 開球",
           "place": [
             "ES",
             "IT"
           ]
         },
         {
-          "headline": "Shakhtar 在 Slovan 那裡半場 1 比 0 領先（比賽進行中）",
-          "summary": "Slovan Bratislava 是斯洛伐克的球隊，Shakhtar Donetsk 是烏克蘭的球隊，同樣 1 點 45 分開球。Shakhtar 的 Alisson Santana 第 4 分鐘就進球，第 44 分鐘他又吃了一張黃牌。我寫稿時比賽進行中，這是半場比分。",
+          "headline": "Shakhtar 在 Slovan 那裡 3 比 0 贏球",
+          "summary": "Slovan Bratislava 是斯洛伐克的球隊，Shakhtar Donetsk 是烏克蘭的球隊，同樣 1 點 45 分開球。Shakhtar 的 Alisson Santana 第 4 分鐘先進球，Marlon Gomes 第 55 分鐘頭球、Luca Meirelles 第 59 分鐘再各進一球，終場 3 比 0。",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/match/_/gameId/401915282",
-          "when": "12 月 10 日 01:45 開球，寫稿時比賽進行中，半場 0–1",
+          "when": "12 月 10 日 01:45 開球",
           "place": [
             "SK",
             "UA"
           ]
         },
         {
-          "headline": "皇馬 4 點作客 Arsenal，寫稿時還沒開踢",
-          "summary": "比賽台灣時間凌晨 4 點開踢，這篇寫的時候沒有結果。Goal 賽前寫，Arsenal 星期天在 Tottenham 1 比 1，已經是所有賽事連 5 場和局；皇馬歐冠 5 戰全勝，15 分，Arsenal 11 分排第 7。結果請看 ESPN 這篇直播頁。",
+          "headline": "皇馬 4 比 2 在 Arsenal 主場贏球",
+          "summary": "台灣時間凌晨 4 點開踢。皇馬開賽 4 分鐘就 2 比 0，Mbappé 第 2 分鐘進球，Diomande 第 4 分鐘；Arsenal 靠 Ødegaard、Gyökeres 追到 2 比 3，Bellingham 在上半場補時 45+3 分鐘讓皇馬 4 比 2，下半場沒有再進球。皇馬歐冠 6 戰全勝。",
           "source": "ESPN",
-          "url": "https://www.espn.com/soccer/story/_/id/50715787/champions-league-live-updates-arsenal-real-madrid",
-          "when": "12 月 10 日 04:00 開球，寫稿時尚未開踢",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401915367",
+          "when": "12 月 10 日 04:00 開球",
           "place": [
             "GB",
             "ES"
+          ]
+        },
+        {
+          "headline": "Liverpool 1 比 2 輸給 Porto",
+          "summary": "同樣凌晨 4 點開球，在 Anfield。Liverpool 的 Wirtz 第 60 分鐘先進球，Porto 的 Pepê 第 80 分鐘追平，替補上場的 Borja Sainz 第 89 分鐘進球，Porto 2 比 1 贏。Liverpool 12 分，Porto 9 分。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401915369",
+          "when": "12 月 10 日 04:00 開球",
+          "place": [
+            "GB",
+            "PT"
+          ]
+        },
+        {
+          "headline": "Dortmund 補時 2 比 1 贏 Inter",
+          "summary": "Borussia Dortmund 是德國球隊，Inter 是義大利球隊。Inter 的 Dimarco 第 44 分鐘先進球，Dortmund 的 Guirassy 第 63 分鐘罰球追平，Beier 在 90+5 分鐘進球，Dortmund 2 比 1 贏。Dortmund 6 場 13 分。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401915368",
+          "when": "12 月 10 日 04:00 開球",
+          "place": [
+            "DE",
+            "IT"
           ]
         },
         {
@@ -416,7 +438,7 @@
       "publisher": "ESPN",
       "date": "2026-12-10",
       "url": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings",
-      "note": "12-10 02:40 左右讀取，Betis–Como 半場時；巴薩 6 場 5-0-1、20 進 8 失、15 分排第 1"
+      "note": "12-10 05:55–06:00 讀取：巴薩 6 場 5-0-1、20 進 8 失、15 分；皇馬、Arsenal（後來已入帳）與 Dortmund（未入帳）用終場比分自算"
     },
     {
       "title": "Barça top current Champions League table",
@@ -493,14 +515,14 @@
       "publisher": "ESPN",
       "date": "2026-12-10",
       "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20261209",
-      "note": "12-10 02:40 左右讀取：Betis 0–0 Como、Slovan 0–1 Shakhtar 皆半場；其餘 04:00 場次未開球"
+      "note": "12-10 05:57–05:59 讀取：Betis 0–0 Como、Slovan 0–3 Shakhtar、Arsenal 2–4 皇馬、Liverpool 1–2 Porto、Dortmund 2–1 Inter 皆 Full Time；summary keyEvents 取進球者與分鐘"
     },
     {
       "title": "Champions League live updates: Arsenal vs. Real Madrid, Liverpool vs. Porto",
       "publisher": "ESPN",
       "date": "2026-12-10",
       "url": "https://www.espn.com/soccer/story/_/id/50715787/champions-league-live-updates-arsenal-real-madrid",
-      "note": "12-10 當晚歐冠場次一覽"
+      "note": "12-10 當晚歐冠場次一覽（賽前直播頁）"
     },
     {
       "title": "Fermín hits ten goals",
@@ -569,7 +591,7 @@
       "publisher": "Goal",
       "date": "2026-12-09",
       "url": "https://www.goal.com/en-gb/news/arsenal-v-real-madrid-preview-team-news-injury-latest/blt1c48fb90ae620d03",
-      "note": "賽前稿（搜尋摘要，細節須再讀原文）"
+      "note": "賽前稿：榜首情境（搜尋摘要）"
     },
     {
       "title": "Dani Alves acquittal upheld by Supreme Court after sexual assault conviction",
@@ -596,13 +618,15 @@
       "title": "Real Betis vs Como（ESPN 比賽頁）",
       "publisher": "ESPN",
       "date": "2026-12-10",
-      "url": "https://www.espn.com/soccer/match/_/gameId/401915283"
+      "url": "https://www.espn.com/soccer/match/_/gameId/401915283",
+      "note": "終場 0–0"
     },
     {
       "title": "Slovan Bratislava vs Shakhtar Donetsk（ESPN 比賽頁）",
       "publisher": "ESPN",
       "date": "2026-12-10",
-      "url": "https://www.espn.com/soccer/match/_/gameId/401915282"
+      "url": "https://www.espn.com/soccer/match/_/gameId/401915282",
+      "note": "終場 Slovan 0–3 Shakhtar"
     },
     {
       "title": "Wikimedia Commons：Fermín López.jpg",
@@ -610,6 +634,27 @@
       "date": "2025-09-06",
       "url": "https://commons.wikimedia.org/wiki/File:Ferm%C3%ADn_L%C3%B3pez.jpg",
       "note": "Biso 攝，CC BY 4.0；Bulgaria v Spain，2025-09-04"
+    },
+    {
+      "title": "Arsenal vs Real Madrid（ESPN 比賽頁與 summary API）",
+      "publisher": "ESPN",
+      "date": "2026-12-10",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401915367",
+      "note": "終場 2–4，進球者與分鐘取自 keyEvents；Sky Sports 頁面 21:54（英國時間）顯示同樣比分，仍標 live"
+    },
+    {
+      "title": "Liverpool vs FC Porto（ESPN 比賽頁與 summary API）",
+      "publisher": "ESPN",
+      "date": "2026-12-10",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401915369",
+      "note": "終場 1–2；UEFA 比賽日頁（搜尋摘要）顯示 Porto 2–1（89'）"
+    },
+    {
+      "title": "Borussia Dortmund vs Inter（ESPN 比賽頁與 summary API）",
+      "publisher": "ESPN",
+      "date": "2026-12-10",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401915368",
+      "note": "終場 2–1；進球者與分鐘取自 keyEvents"
     }
   ]
 }
