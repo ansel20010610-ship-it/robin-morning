@@ -568,17 +568,19 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     return x && x.done ? `<div class="bl-bk-fseal" role="img" aria-label="${esc(x.zh)}">${sealSvgOf(f)}</div>` : "";
   }
   // 圖鑑裡長按進化可能當場收齊一套或一族：溫室紙與族印跟著換（比照 updateParty）
-  function updateHothouse() {
-    try { HS = G.house(); } catch { return; }
-    const p0 = built.get(0); if (!p0) return;
-    const lf = p0.el.querySelector(".bl-bk-hsleaf");
-    if (lf) { const t = document.createElement("div"); t.innerHTML = hothouseHtml(); lf.replaceWith(t.firstElementChild); }
-    const fams = Object.keys(D.families || {});
-    p0.el.querySelectorAll(".bl-bk-tocleaf").forEach((tl, j) => {
-      const hd = tl.querySelector(".bl-bk-tochead"); if (!hd) return;
-      hd.querySelector(".bl-bk-fseal")?.remove();
-      const h = famSealHtml(fams[j]); if (h) hd.insertAdjacentHTML("beforeend", h);
-    });
+  function updateHothouse() { // 整段包起來：出錯也不擋進化後翻頁（fire() 先 refresh 才 jump）
+    try {
+      HS = G.house();
+      const p0 = built.get(0); if (!p0) return;
+      const lf = p0.el.querySelector(".bl-bk-hsleaf");
+      if (lf) { const t = document.createElement("div"); t.innerHTML = hothouseHtml(); lf.replaceWith(t.firstElementChild); }
+      const fams = Object.keys(D.families || {});
+      p0.el.querySelectorAll(".bl-bk-tocleaf").forEach((tl, j) => {
+        const hd = tl.querySelector(".bl-bk-tochead"); if (!hd) return;
+        hd.querySelector(".bl-bk-fseal")?.remove();
+        const h = famSealHtml(fams[j]); if (h) hd.insertAdjacentHTML("beforeend", h);
+      });
+    } catch { /* 下次開圖鑑照存檔重畫 */ }
   }
   function updateParty() {
     const p0 = built.get(0), lf = p0?.el.querySelector(".bl-bk-ptleaf");
