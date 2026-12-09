@@ -121,6 +121,10 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 // 段落最後四個字綁在一起：末行不會只剩一兩個字（WebKit 的 text-wrap: pretty 會把整段排短、兩端對齊後字被拉開，所以不用它）
 const tail = (s) => { const a = [...String(s ?? "")]; return a.length <= 6 ? esc(a.join("")) : `${esc(a.slice(0, -4).join(""))}<span class="bl-bk-nb">${esc(a.slice(-4).join(""))}</span>`; };
 const url = (p) => new URL(p, import.meta.url).href;
+// 三、13 問博物學家（社長 12-10 挑「ㄧ 甲 子」：跟「帶牠隨行」並排、阿姆澤爾博士回答、沒記載的可以推想但講明）：
+// 有後院的手機才有（跟「問這篇」同一個條件，rm.nest）；驗收台的 window.__blAsk 也算。點了載 ask.js
+const askable = () => { try { if (typeof window.__blAsk === "function") return true; const n = JSON.parse(localStorage.getItem("rm.nest") || "null"); return !!(n && typeof n.code === "string" && n.me); } catch { return false; } };
+const ASK_BTN = `<button type="button" class="bl-bk-ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 4 8 9 6 16l-2 5 2-1c1-3 3-5 5-6-2 0-3 0-4 1 2-6 7-10 13-12z" fill="currentColor"/></svg>問博士</button>`;
 const join = (a, last) => (a.length < 2 ? a[0] || "" : `${a.slice(0, -1).join("、")}${last}${a[a.length - 1]}`);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -475,7 +479,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   <div class="bl-bk-seal" style="left:${f1(rc.x + U.seal - 25)}px;top:${f1(rc.y + rc.h - 16 - 25)}px"><div class="bl-bk-laurel">${laurelSvg()}</div>${sealSvg()}</div>
   <div class="bl-bk-ttl" style="${box(rt)}"><h2 class="bl-bk-zh">${esc(sp.zh)}</h2><p class="bl-bk-de">${esc(sp.de)}</p><p class="bl-bk-la">${esc(sp.latin)}</p><p class="bl-bk-fam"><span>${esc(fam.zh)}</span><span class="bl-bk-dot">·</span><span class="bl-bk-famde">${esc(fam.de)}</span><span class="bl-bk-rar">${esc(RAR[sp.rarity] || "")}</span></p></div>
   <div class="bl-bk-txt${evo ? "" : " is-wide"}" style="${box(rx)}">${where ? `<p class="bl-bk-row"><b>出沒</b><span>${esc(where)}</span></p>` : ""}${evoRow ? `<p class="bl-bk-row bl-bk-evorow"><b>進化</b><span>${dropsHtml(d.drops, evo.drops, ready)}</span></p>` : ""}</div>
-  <div class="bl-bk-matewrap" style="top:${f1(SH - MATE_H - 9)}px;height:${MATE_H}px">${mateInner(sp.id)}</div>
+  <div class="bl-bk-matewrap" style="top:${f1(SH - MATE_H - 9)}px;height:${MATE_H}px">${mateInner(sp.id)}${askable() ? ASK_BTN : ""}</div>
   ${evo ? `<div class="bl-bk-evo" style="${box(rn)}"></div><span class="bl-bk-q${known(nd) ? " is-name" : ""}" style="left:${f1(q.x)}px;top:${f1(q.y)}px">${esc(nameOf(evo.to))}</span>` : ""}
 </div>`;
   }
@@ -585,7 +589,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   function updateParty() {
     const p0 = built.get(0), lf = p0?.el.querySelector(".bl-bk-ptleaf");
     if (lf) { const t = document.createElement("div"); t.innerHTML = partyHtml(); lf.replaceWith(t.firstElementChild); loadArts(p0); }
-    for (const [, q] of built) q.el.querySelectorAll(".bl-bk-matewrap").forEach((w) => { if (q.id) w.innerHTML = mateInner(q.id); });
+    for (const [, q] of built) q.el.querySelectorAll(".bl-bk-matewrap .bl-bk-mate").forEach((b) => { if (q.id) b.outerHTML = mateInner(q.id); }); // 只換隨行鈕：旁邊的「問博士」留著
   }
   function toggleMate(id) {
     const pt = G.party(), on = pt.includes(id);
@@ -1055,6 +1059,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     if (held) { held = false; return; } // 長按進化放手的那一下
     const p = pageOf(t);
     if (!p || moving) return;
+    if (t.closest(".bl-bk-ask")) { if (p.sp) import("./ask.js").then((m) => m.openAsk(p.sp, whereText(p.sp, D))).catch(() => {}); return; } // 三、13 問博物學家（出沒照頁面那一行送）
     const mb = t.closest(".bl-bk-mate"); // 三、12：帶牠隨行／不帶牠了
     if (mb) { if (!mb.disabled && p.id) toggleMate(p.id); return; }
     const cell = t.closest(".bl-bk-cell");

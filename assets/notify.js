@@ -113,6 +113,32 @@ export async function tellYard(api, yard, registered) {
   } catch { /* no signal, or the Worker not updated yet: the next sync asks again */ }
 }
 
+// 百靈誌 稀有現身推播 (宮殿接力單三、13, 2026-12-10): the save and the device's seed are on the phone only, so the phone works out
+// today's notices (assets/bailing/game.js pushPlan: the slots not opened yet, a rare or a legendary at their tick) and tells
+// the yard's Worker the times (scripts/nest-worker.js blp); scripts/push.py bailing sends them when the relay reaches the tick.
+// Only from a device on the notice list and only for a reader who has played (pushPlan answers null otherwise, without
+// loading the game's tables); sent again only when the times changed (rm.bl.told). app.js calls it as the app opens and
+// as it goes to the background (a slot just opened in the scope drops out of the plan). Never throws, shows nothing.
+let blBusy = null, blAgain = null;
+export function tellBailing(api, registered) {
+  blAgain = [api, registered];
+  blBusy ||= (async () => { while (blAgain) { const w = blAgain; blAgain = null; await tellBlOnce(...w).catch(() => {}); } blBusy = null; })();
+}
+async function tellBlOnce(api, registered) {
+  if (!/^https:\/\//.test(api || "") || !Array.isArray(registered) || !navigator.serviceWorker) return;
+  try { if (localStorage.getItem("rm.bailing.save") == null) return; } catch { return; } // never played: not even the game's module is loaded
+  const sub = await (await navigator.serviceWorker.getRegistration())?.pushManager?.getSubscription();
+  if (!sub) return;
+  const h = await hashOf(sub.endpoint);
+  if (!registered.includes(h)) return;
+  const p = await (await import("./bailing/game.js")).pushPlan();
+  if (!p) return;
+  const body = JSON.stringify({ h, d: p.date, at: p.at.map((x) => ({ m: x.m, l: x.legend ? 1 : 0 })) });
+  if (store.get("bl.told") === body) return;
+  const r = await fetch(`${api.replace(/\/$/, "")}/blp`, { method: "POST", headers: { "Content-Type": "text/plain" }, body, keepalive: true, ...within(15000) });
+  if (r.ok) store.set("bl.told", body);
+}
+
 // A finished day, for the 12:30 and 21:00 reminders (scripts/push.py remind; 2026-11-16): iOS shows every push it gets, so the
 // phone cannot drop one, and push.py leaves out a device whose reader has finished the day. app.js syncDone decides
 // that; this tells the yard's Worker (scripts/nest-worker.js done) under the device's short hash, only for a device on

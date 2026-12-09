@@ -650,6 +650,7 @@ export async function look() {
   const o = E.openAt(W, st, day, ctx, dev);
   if (hold) st.today.music = false;
   const rec = slotRec(day.date, o.slot, gc.t);
+  const pin = pinOf(day.date, o.slot); // 稀有現身推播（三、13）：推過的那一處照推的時候抽的
   o.stirs.forEach((s, j) => {
     if (rec.stirs.some((x) => x.key === s.key)) return; // 時間倒回去（驗收台）時 openAt 會再給同一個 key：已存的不重抽
     const isBase = o.base != null && j < o.base;
@@ -657,11 +658,20 @@ export async function look() {
       if (W.wcMax != null && rec.wc >= W.wcMax) { rec.stirs.push({ key: s.key, i: s.i, kind: "weather", status: "skip", date: day.date }); return; }
       rec.wc++;
     }
-    rec.stirs.push(drawOne(day, ctx, s, isBase ? "base" : "weather", mu));
+    const pinned = pin && pin.recs.find((x) => x.key === s.key);
+    rec.stirs.push(pinned ? copy(pinned) : drawOne(day, ctx, s, isBase ? "base" : "weather", mu));
   });
   for (const id of o.legends) {
     const key = `${o.slot}:legend:${id}`;
     if (!rec.stirs.some((x) => x.key === key)) rec.stirs.push(drawLegend(day, ctx, o.slot, id));
+  }
+  if (pin) { // 釘住的每一隻都在：預報改了、原本「天氣一變」那一處沒了，或傳說這一刻的天氣不合窗口，也照樣在（記成這一片已現身）
+    for (const x of pin.recs) {
+      if (rec.stirs.some((y) => y.key === x.key)) continue;
+      rec.stirs.push(copy(x));
+      if (x.kind === "weather") rec.wc++;
+      if (x.legend) { st.legend.hit[x.id] = true; st.today.rolled[`${x.id}|${o.slot}`] = true; }
+    }
   }
   prune(day.date);
   synth(before, fx);
@@ -676,6 +686,70 @@ export async function look() {
     stirs, waiting: stirs.filter((x) => x.status === "wait").length, items: items(), fx,
     music: musicOf(day.date), mig: !!day.mig,
   };
+}
+
+// ───────────── 稀有現身推播（三、13，編輯部自訂；社長 12-05 23:4x 留「稀有現身推播」） ─────────────
+// 存檔、裝置 id 都只在手機上，iPhone 也不在背景跑：所以 app 每次打開（任何一頁，app.js 呼叫 notify.js tellBailing），
+// 手機先替今天還沒打開過的時辰「偷看」推播那一刻（world.js pushTick）打開會遇到什麼——跟 look() 同一套：存檔副本、beginDay、openAt、
+// drawStir、曲子保留——有稀有（抽到的種是稀有，往下掉成少見的不算）或傳說，就把那一刻登記到後院 Worker（只送時刻，不送種名）。
+// 半小時接力到那一格才由 scripts/push.py bailing 推出去。偷看的結果釘進存檔 S.pins：之後在那個時辰打開，同一處就是推的時候那一隻
+// （預報改了、晚一點才開也一樣），推了點開不會不是稀有。在那個時辰自己先打開過，下次登記就不再列（推播只給沒開的時辰）。
+// 限制：那一天一次都沒打開 app，就沒有人替那一天算，那天不會有推播。
+const pinOf = (date, slot) => (S && S.pins && S.pins.date === date && S.pins.slots && S.pins.slots[slot]) || null;
+
+/** 替今天還沒打開過的時辰算推播：回 { date, at: [{ m: "HHMM", slot, legend }] }（at 照時刻排）；沒玩過（沒存檔）、存檔讀不出來回 null。
+ *  就地寫 S.pins 並存檔（已經打開過的時辰，舊的釘子照留：同一時辰之後天氣一變多的那一處還要用）。 */
+export async function pushPlan() {
+  if (lsGet(KEYS.save) == null) return null; // 沒玩過的人不替他建存檔
+  await ready();
+  if (blocked) return null;
+  const cal = calNow();
+  const gd0 = gameClock(cal).date;
+  kickMusic(gd0);
+  await ensureWx(gd0);
+  const gc = gameClock(cal);
+  const { day } = buildDay(gc.date);
+  const mu = musicOf(day.date);
+  const base = E.cloneState(S.state);
+  if (!base.today || base.today.date !== day.date) {
+    E.beginDay(W, base, day, ctxAt(day, gc.t, mu.comp), E.makeRng(E.slotSeed(dev, day.date, "begin")), null);
+  }
+  const old = S.pins && S.pins.date === day.date ? S.pins.slots || {} : {};
+  const slots = {}, at = [];
+  const soon = (t) => t > gc.t + 1; // 這一格的接力還沒跑過（過了的格不再登記）
+  for (const sl of E.SLOTS) {
+    // 已經釘過的時辰原樣留著（推的那一刻、那一隻都不重看）：預報改了、這一格過了也一樣，推了點開才一定是那一隻、一個時辰最多一則
+    if (old[sl]) {
+      slots[sl] = old[sl];
+      if (!base.today.done[sl] && soon(old[sl].t)) at.push({ m: pad(Math.floor(old[sl].t / 60)) + pad(old[sl].t % 60), slot: sl, legend: old[sl].recs.some((x) => x.legend) });
+      continue;
+    }
+    if (base.today.done[sl]) continue;
+    const t = E.pushTick(W, day, dev, sl); // 這一天這個時辰固定一格（不隨現在幾點換）；已經過了就不排
+    if (t == null || !soon(t)) continue;
+    const st = E.cloneState(base);
+    const ctx = ctxAt(day, t, mu.comp);
+    const hold = mu.state === "wait" && !st.today.music;
+    if (hold) st.today.music = true;
+    const o = E.openAt(W, st, day, ctx, dev);
+    if (hold) st.today.music = false;
+    const recs = [];
+    let wc = 0;
+    o.stirs.forEach((s, j) => {
+      const isBase = o.base != null && j < o.base;
+      if (!isBase) { if (W.wcMax != null && wc >= W.wcMax) return; wc++; }
+      const r = E.drawStir(W, st, ctx, E.makeRng(E.slotSeed(dev, day.date, s.key)), s);
+      if (r) recs.push(stirRecord(day.date, s.key, s.i, isBase ? "base" : "weather", r, ctx, mu));
+    });
+    for (const id of o.legends) recs.push(drawLegend(day, ctx, sl, id));
+    const legend = recs.some((x) => x.legend), rare = recs.some((x) => x.tier === "rare");
+    if (!legend && !rare) continue;
+    slots[sl] = { t, recs: recs.filter((x) => x.legend || x.tier === "rare") };
+    at.push({ m: pad(Math.floor(t / 60)) + pad(t % 60), slot: sl, legend });
+  }
+  S.pins = { date: day.date, slots };
+  save();
+  return { date: day.date, at };
 }
 
 /** 驗收台「琥珀馬上復原」：送在學會的每一塊現在就復原。挑法照 world.js beginDay 的琥珀那一段（沒收過的優先、obtain via amber）。 */

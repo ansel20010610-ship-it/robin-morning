@@ -116,6 +116,61 @@ async function ask(req, env, code) {
   if (out.refused) return json({ a: "這一題我不方便回答。" });
   return out.text ? json({ a: out.text.slice(0, 1500) }) : json({ error: "empty" }, 502); // asked for 80–300 字; a runaway answer stops at 1,500
 }
+// 問博物學家 (百靈誌, 宮殿接力單 三、13; the owner 12-10: 「不算，要做」, then picked 「ㄧ 甲 子」 from the samples): POST
+// /{code}/bl-ask {member, id, q} answers a question about one species of 百靈誌, in a short letter from Dr. Anton Amsel of
+// the (made-up) 維也納百靈博物學會: from that species' entry in species.json first; what the entry does not say he may
+// reason out, saying it is his guess. Same gate and the same 40-a-day count as 問這篇 (one budget for both); the Worker
+// fetches the entry from the paper itself (the phone sends the id, and the 出沒 line exactly as the page shows it, so the
+// codes are put into words in one place: book.js whereText), sends only that one species (not what it grows into, nor
+// its odds), and keeps nothing.
+const BL_RAR = { common: "常見", uncommon: "少見", rare: "稀有", legendary: "傳說", amber: "琥珀" };
+function blEntry(D, id, where) {
+  const sp = (D?.species || []).find((x) => x && x.id === id);
+  if (!sp) return null;
+  const fam = D.families?.[sp.family] || {}, sc = sp.scout || {};
+  const forms = Array.isArray(sp.forms) ? sp.forms.map((f) => `${f.zh || ""}：${f.text || ""}`).join("；") : "";
+  return [
+    `名字：${sp.zh || ""}（${sp.de || ""}；學名 ${sp.latin || ""}）`,
+    `族：${fam.zh || sp.family || ""}`, `稀有度：${BL_RAR[sp.rarity] || ""}`, sp.length_cm != null && `身長：${sp.length_cm} 公分`,
+    sp.perch && `在溫室裡愛待的地方：${sp.perch}`, sp.look && `外觀：${sp.look}`,
+    where && `出沒：${where}`, sp.window && D.windows?.[sp.window]?.zh && `只在這種時候現身：${D.windows[sp.window].zh}`,
+    forms && `形態：${forms}`,
+    sc.temper && `性格：${sc.temper}`, sc.likes && `偏好：${sc.likes}`, sc.report && `球探報告：${sc.report}`,
+    sp.trace && `蹤跡：${sp.trace.kind || ""}，${sp.trace.text || ""}`,
+    Array.isArray(sp.tempers) && sp.tempers.length && `個體常見的脾氣：${sp.tempers.join("、")}`,
+    sp.source && `名字的出處（真實的音樂、文學或歷史）：${sp.source}`, sp.ref && `出處文獻：${sp.ref}`,
+  ].filter(Boolean).join("\n");
+}
+async function blAsk(req, env, code) {
+  const no = notOwner(env, code, "asking"); if (no) return no;
+  if (req.method !== "POST") return json({ error: "POST only" }, 405);
+  const KEY = env.ANTHROPIC_API_KEY || env.NTHROPIC_API_KEY;
+  if (!KEY) return json({ error: "not set up" }, 503);
+  let body;
+  try { body = await req.json(); } catch { return json({ error: "bad json" }, 400); }
+  const { member, id } = body || {}, q = typeof body?.q === "string" ? body.q.trim() : "";
+  const where = typeof body?.where === "string" ? body.where.replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 120) : "";
+  if (typeof member !== "string" || !/^[A-Z2-9]{8}$/.test(member) || typeof id !== "string" || !/^[a-z][a-z0-9_]{1,30}$/.test(id)) return json({ error: "bad request" }, 400);
+  if (!q || q.length > 300) return json({ error: "1 to 300 characters" }, 400);
+  const nest = await env.NEST.get(code, "json");
+  if (!nest || !(member in (nest.members || {}))) return json({ error: "not in this yard" }, 403);
+  const day = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10), ck = `ask:${code}:${day}`; // 問這篇的同一個計數
+  const used = Number(await env.NEST.get(ck)) || 0;
+  if (used >= 40) return json({ error: "forty a day" }, 429);
+  await env.NEST.put(ck, String(used + 1), { expirationTtl: 2 * 864e2 });
+  const r = await fetch(`${SITE}/assets/bailing/species.json`, { cf: { cacheTtl: 300 } });
+  if (!r.ok) return json({ error: "no such species" }, 404);
+  const entry = blEntry(await r.json().catch(() => null), id, where);
+  if (!entry) return json({ error: "no such species" }, 404);
+  const system = [
+    { type: "text", text: "你是維也納百靈博物學會的阿姆澤爾博士（Dr. Anton Amsel），年長的博物學家，學問深、待人溫和，說話偶爾帶點學究氣，會順口提拉丁學名。學會和這些生靈都是故事裡的，但「名字的出處」講的音樂、文學、歷史是真的。問你問題的是學會在台中的通信會員，一律稱「您」。他在圖鑑讀下面這一種生靈時問了一個問題：先根據下面的資料回答。資料沒寫的事，可以照牠的習性推想，但要讓讀的人分得出哪句是學會的記載、哪句是你的推想（例如明說「以下是我的推想」），不要說得像定論；問題跟這一種無關，也照樣用博士的口氣簡短回答。不要跳出角色，不要提到資料、代碼或系統。用繁體中文寫成一段短信，80–200 字，不用標題、不列點、不用 Markdown。" },
+    { type: "text", text: `〈這一種〉\n${entry}` },
+  ];
+  const out = await claude(KEY, system, q);
+  if (out.error) return json({ error: out.error }, 502);
+  if (out.refused) return json({ a: "這一題，請容我不作答。" });
+  return out.text ? json({ a: out.text.slice(0, 1000) }) : json({ error: "empty" }, 502); // asked for 80–200 字; a runaway answer stops at 1,000
+}
 // One question to Claude on the owner's key (ask, diary): Opus with low effort, the server-side fallback on.
 async function claude(KEY, system, content) {
   const res = await fetch("https://api.anthropic.com/v1/messages", {
@@ -159,6 +214,43 @@ async function done(req, env) {
   // without asking (it is sent only after a finished one), so a stale read never leaves a reminder out
   if (!b.done) await env.NEST.delete(key);
   else if ((await env.NEST.get(key)) === null) await env.NEST.put(key, "1", { expirationTtl: 2 * 864e2 });
+  return json({ ok: true });
+}
+
+// 百靈誌 稀有現身推播 (宮殿接力單三、13, 2026-12-10): only the phone knows whether a rare creature will stir (the save and the
+// device's seed live in its localStorage), so each time the app opens it works out today's slots it has not opened yet
+// (assets/bailing/game.js pushPlan) and says at which half-hour ticks a notice is due (assets/notify.js tellBailing):
+// POST /blp {h, d, at: [{m: "HHMM", l: 0|1}]} (text/plain), under the device's short hash as for /done; only the times and
+// whether it is a legendary, never which creature. The relay (wire.yml) asks GET /blp?d=<date>&m=<HHMM> → {any} (one key
+// a day lists the ticks anybody asked for) and starts notify.yml only then; scripts/push.py bailing asks
+// GET /blp?d=…&m=…&h=<h>,… → {due: [{h, l}]}. Written only when it changed; gone after two days. Nothing here is secret:
+// anyone can ask for a notice for some device at some tick; the worst is a stray notice.
+const TICK = /^([01]\d|2[0-3])[03]0$/;
+async function blp(req, env) {
+  if (req.method === "GET") {
+    const q = new URL(req.url).searchParams, d = q.get("d") || "", m = q.get("m") || "", hq = q.get("h");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !TICK.test(m)) return json({ error: "bad request" }, 400);
+    if (hq === null) return json({ any: ((await env.NEST.get(`blpi:${d}`, "json")) || []).includes(m) });
+    const hs = hq.split(",").slice(0, 20);
+    if (!hs.every((h) => DEVICE.test(h))) return json({ error: "bad request" }, 400);
+    const got = await Promise.all(hs.map((h) => env.NEST.get(`blp:${h}`, "json")));
+    const due = [];
+    hs.forEach((h, i) => { const r = got[i]; const a = r && r.d === d && Array.isArray(r.at) ? r.at.find((x) => x.m === m) : null; if (a) due.push({ h, l: a.l ? 1 : 0 }); });
+    return json({ due });
+  }
+  if (req.method !== "POST") return json({ error: "GET or POST only" }, 405);
+  let b;
+  try { b = await req.json(); } catch { return json({ error: "bad json" }, 400); }
+  if (typeof b?.h !== "string" || !DEVICE.test(b.h) || ![twDay(), twDay(1)].includes(b.d) || !Array.isArray(b.at) || b.at.length > 4) return json({ error: "bad request" }, 400);
+  if (!b.at.every((x) => x && typeof x.m === "string" && TICK.test(x.m))) return json({ error: "bad request" }, 400);
+  const rec = { d: b.d, at: b.at.map((x) => ({ m: x.m, l: x.l ? 1 : 0 })).sort((x, y) => (x.m < y.m ? -1 : 1)) };
+  const key = `blp:${b.h}`, cur = await env.NEST.get(key, "json");
+  if (JSON.stringify(cur) !== JSON.stringify(rec)) await env.NEST.put(key, JSON.stringify(rec), { expirationTtl: 2 * 864e2 });
+  // the day's ticks, for the relay's one question a half hour: only ever added to (a tick nobody needs any more costs one
+  // notify run that finds nobody due); written only when a tick is new
+  const ik = `blpi:${b.d}`, idx = (await env.NEST.get(ik, "json")) || [];
+  const more = rec.at.map((x) => x.m).filter((m) => !idx.includes(m));
+  if (more.length) await env.NEST.put(ik, JSON.stringify([...idx, ...more].sort()), { expirationTtl: 2 * 864e2 });
   return json({ ok: true });
 }
 
@@ -380,12 +472,14 @@ async function route(req, env) {
     const parts = new URL(req.url).pathname.replace(/^\/+/, "").split("/");
     if (parts[0] === "done") return done(req, env); // a push device, not a yard: no code (below)
     if (parts[0] === "gnh") return gnh(req, env); // a push device too: which yard member it is, for the 23:00 goodnight reminder
+    if (parts[0] === "blp") return blp(req, env); // a push device too: when its 百靈誌 rare-creature notice is due (三、13)
     if (parts[0] === "market") return market(req); // the quote board's live figures: no code, nothing kept
     let code = "";
     try { code = decodeURIComponent(parts[0] || "").toUpperCase(); } catch { /* a malformed escape: bad code below */ }
     if (!CODE.test(code)) return json({ error: "bad code" }, 400);
     if (parts[1] === "letters") return letters(req, env, code, parts[2]);
     if (parts[1] === "ask") return ask(req, env, code);
+    if (parts[1] === "bl-ask") return blAsk(req, env, code); // 三、13 問博物學家
     if (parts[1] === "goodnight") return goodnight(req, env, code);
     if (parts[1] === "diary") return diary(req, env, code);
     if (parts[1] === "credits") return credits(req, env, code);

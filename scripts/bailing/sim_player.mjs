@@ -9,7 +9,7 @@
 // 花蜜有就撒兩口；B 方案的隨行夥伴怎麼挑（sense／linger 收到就帶；nectar 收到就帶，收到稀有的 trail 換掉 nectar）。
 // 第 r 輪從 2023+(r mod 3) 年 1 月 1 日起，三年天氣輪著用（跟 sim.py 一樣；最後一天接回第一天）。
 // --push p：稀有／傳說現身推播「看到就來開」的機率（預設 0；模型是編輯部自訂，v0「稀有與傳說現身那則推播」，怎麼推是三、13 的事）：
-//   每一天，玩家自己會開的那幾次以外，沒有自己會開的時辰在「時辰 ∩ 07:00–23:30」裡均勻挑一刻，在存檔副本上偷看那一刻打開會遇到什麼；
+//   每一天，玩家自己會開的那幾次以外，沒有自己會開的時辰在「時辰 ∩ 07:00–23:30」的整點半點裡挑一格（world.js pushTick，三、13 起），在存檔副本上偷看那一刻打開會遇到什麼；
 //   有稀有或傳說就算發了一則推播，玩家以機率 p 在那一刻真的打開（跟其他開法一樣處理）。自己會開的時辰不推。
 //   推播的亂數另一條，p＝0 時結果跟沒有 --push 逐位相同。
 
@@ -201,11 +201,11 @@ function oneRun(r) {
     // 沒有自己會開的時辰：推播的那一刻（時辰 ∩ 07:00–23:30 裡均勻挑一刻）。推播亂數另一條，偷看不吃玩家亂數
     const own = new Set(opens.map((t) => E.slotOf(day.b, t)));
     const plan = opens.map((t) => ({ t, push: false }));
-    const ends = [day.b[1], day.b[2], day.b[3], 1440 + 600];
-    E.SLOTS.forEach((sl, i) => {
+    // 推的那一刻用 world.js pushTick（手機 game.js pushPlan 同一支：07:00–23:30 的整點半點、裝置種子挑一格；三、13 起，之前是均勻挑一刻）
+    E.SLOTS.forEach((sl) => {
       if (own.has(sl)) return;
-      const lo = Math.max(day.b[i], 420), hi = Math.min(ends[i], 1410);
-      if (hi > lo) plan.push({ t: prng.uniform(lo, hi), push: true, coin: prng.random() });
+      const t = E.pushTick(W, day, dev, sl);
+      if (t != null) plan.push({ t, push: true, coin: prng.random() });
     });
     plan.sort((a, b) => a.t - b.t);
     for (const p of plan) {
