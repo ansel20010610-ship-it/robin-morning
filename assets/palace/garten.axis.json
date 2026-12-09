@@ -29,9 +29,9 @@
   "morning": "garten.axis/morning.c126141d.webp",
   "noon": "garten.axis/noon.1ab74a17.webp",
   "afternoon": "garten.axis/afternoon.5b98c06e.webp",
-  "golden": "garten.axis/golden.cd69d65f.webp",
-  "dusk": "garten.axis/dusk.3a840fc0.webp",
-  "night": "garten.axis/night.afcfa8bc.webp"
+  "golden": "garten.axis/golden.0dcd525d.webp",
+  "dusk": "garten.axis/dusk.616730f9.webp",
+  "night": "garten.axis/night.4e381253.webp"
  },
  "bytes": {
   "sunrise": {
@@ -51,15 +51,15 @@
    "quality": 86
   },
   "golden": {
-   "bytes": 164224,
+   "bytes": 164864,
    "quality": 86
   },
   "dusk": {
-   "bytes": 99846,
+   "bytes": 110414,
    "quality": 86
   },
   "night": {
-   "bytes": 116772,
+   "bytes": 128818,
    "quality": 86
   }
  },
@@ -147,18 +147,18 @@
     ],
     "golden": [
      210,
-     182,
-     152
+     183,
+     153
     ],
     "dusk": [
-     46,
-     35,
-     29
+     115,
+     71,
+     35
     ],
     "night": [
-     56,
-     40,
-     35
+     135,
+     92,
+     58
     ]
    }
   },
@@ -243,19 +243,19 @@
      147
     ],
     "golden": [
-     133,
-     121,
-     100
+     141,
+     127,
+     103
     ],
     "dusk": [
-     45,
-     34,
-     26
+     96,
+     68,
+     42
     ],
     "night": [
-     49,
-     37,
-     29
+     123,
+     88,
+     54
     ]
    }
   },
@@ -340,19 +340,19 @@
      154
     ],
     "golden": [
-     132,
-     125,
-     109
+     136,
+     128,
+     111
     ],
     "dusk": [
-     43,
-     33,
-     27
+     66,
+     49,
+     34
     ],
     "night": [
-     46,
-     35,
-     30
+     81,
+     60,
+     42
     ]
    }
   },
@@ -442,13 +442,13 @@
      82
     ],
     "dusk": [
-     58,
+     59,
      42,
      30
     ],
     "night": [
-     64,
-     46,
+     67,
+     47,
      33
     ]
    }
@@ -534,18 +534,18 @@
      164
     ],
     "golden": [
-     131,
+     132,
      113,
      87
     ],
     "dusk": [
-     44,
+     46,
      35,
      26
     ],
     "night": [
-     55,
-     37,
+     62,
+     39,
      27
     ]
    }

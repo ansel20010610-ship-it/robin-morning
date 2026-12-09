@@ -29,9 +29,9 @@
   "morning": "garten.pool/morning.4a05efc9.webp",
   "noon": "garten.pool/noon.ab977fd5.webp",
   "afternoon": "garten.pool/afternoon.f36ebe4e.webp",
-  "golden": "garten.pool/golden.8ee8436f.webp",
-  "dusk": "garten.pool/dusk.f05cf9dd.webp",
-  "night": "garten.pool/night.f7a6dea8.webp"
+  "golden": "garten.pool/golden.392f34e2.webp",
+  "dusk": "garten.pool/dusk.3b9e17a4.webp",
+  "night": "garten.pool/night.bbac5e6f.webp"
  },
  "bytes": {
   "sunrise": {
@@ -51,15 +51,15 @@
    "quality": 86
   },
   "golden": {
-   "bytes": 337346,
+   "bytes": 339258,
    "quality": 86
   },
   "dusk": {
-   "bytes": 198234,
+   "bytes": 232362,
    "quality": 86
   },
   "night": {
-   "bytes": 232352,
+   "bytes": 274566,
    "quality": 86
   }
  },
@@ -148,17 +148,17 @@
     "golden": [
      207,
      179,
-     148
+     149
     ],
     "dusk": [
-     45,
-     35,
-     29
+     109,
+     69,
+     36
     ],
     "night": [
-     54,
-     40,
-     35
+     129,
+     89,
+     56
     ]
    }
   },
@@ -243,19 +243,19 @@
      144
     ],
     "golden": [
-     121,
-     116,
-     101
+     128,
+     120,
+     103
     ],
     "dusk": [
-     46,
-     35,
-     27
+     87,
+     63,
+     40
     ],
     "night": [
-     50,
-     38,
-     31
+     110,
+     79,
+     51
     ]
    }
   },
@@ -340,19 +340,19 @@
      124
     ],
     "golden": [
+     109,
      104,
-     101,
-     88
+     90
     ],
     "dusk": [
-     44,
-     35,
-     27
+     72,
+     53,
+     36
     ],
     "night": [
-     47,
-     37,
-     30
+     93,
+     67,
+     44
     ]
    }
   },
@@ -442,13 +442,13 @@
      151
     ],
     "dusk": [
-     72,
-     43,
+     83,
+     48,
      26
     ],
     "night": [
-     100,
-     58,
+     116,
+     67,
      31
     ]
    }
@@ -534,18 +534,18 @@
      149
     ],
     "golden": [
-     111,
+     112,
      100,
      82
     ],
     "dusk": [
-     47,
+     48,
      36,
      26
     ],
     "night": [
-     58,
-     39,
+     62,
+     40,
      28
     ]
    }

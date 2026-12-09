@@ -25,41 +25,41 @@
  },
  "alpha": true,
  "slots": {
-  "sunrise": "walk.ballsaal.980~wide/sunrise.eaf3b988.webp",
-  "morning": "walk.ballsaal.980~wide/morning.653a4d22.webp",
-  "noon": "walk.ballsaal.980~wide/noon.2dd6a734.webp",
-  "afternoon": "walk.ballsaal.980~wide/afternoon.87174294.webp",
-  "golden": "walk.ballsaal.980~wide/golden.256bda80.webp",
-  "dusk": "walk.ballsaal.980~wide/dusk.228d7af1.webp",
-  "night": "walk.ballsaal.980~wide/night.3b1ddb35.webp"
+  "sunrise": "walk.ballsaal.980~wide/sunrise.6c261980.webp",
+  "morning": "walk.ballsaal.980~wide/morning.ab256cab.webp",
+  "noon": "walk.ballsaal.980~wide/noon.7788708b.webp",
+  "afternoon": "walk.ballsaal.980~wide/afternoon.64e30f08.webp",
+  "golden": "walk.ballsaal.980~wide/golden.dd44d5c2.webp",
+  "dusk": "walk.ballsaal.980~wide/dusk.89f7f112.webp",
+  "night": "walk.ballsaal.980~wide/night.9bfedb92.webp"
  },
  "bytes": {
   "sunrise": {
-   "bytes": 226922,
+   "bytes": 224696,
    "quality": 86
   },
   "morning": {
-   "bytes": 248872,
+   "bytes": 244344,
    "quality": 86
   },
   "noon": {
-   "bytes": 248104,
+   "bytes": 244592,
    "quality": 86
   },
   "afternoon": {
-   "bytes": 249942,
+   "bytes": 246774,
    "quality": 86
   },
   "golden": {
-   "bytes": 244952,
+   "bytes": 241480,
    "quality": 86
   },
   "dusk": {
-   "bytes": 163810,
+   "bytes": 160886,
    "quality": 86
   },
   "night": {
-   "bytes": 106066,
+   "bytes": 104602,
    "quality": 86
   }
  },
@@ -67,7 +67,7 @@
   "d_wall": 4.55,
   "d_next": 12.55,
   "d_near": 2.73,
-  "room": "walk.ballsaal.980~wide/room.f446c3cd.png",
+  "room": "walk.ballsaal.980~wide/room.0ffba412.png",
   "near": "walk.ballsaal.980~wide/near.4d0010fc.png"
  },
  "anchors": [
@@ -376,7 +376,7 @@
     ],
     "noon": [
      175,
-     148,
+     149,
      88
     ],
     "afternoon": [
@@ -386,7 +386,7 @@
     ],
     "golden": [
      144,
-     105,
+     106,
      43
     ],
     "dusk": [
@@ -395,8 +395,8 @@
      31
     ],
     "night": [
-     135,
-     69,
+     136,
+     70,
      26
     ]
    }
@@ -423,45 +423,45 @@
     ]
    ],
    "depth_m": 5.23,
-   "visible": 0.889,
+   "visible": 1.0,
    "on_screen": 1.0,
    "route": "#/wish",
    "label": "許願池",
    "light": {
     "sunrise": [
-     107,
-     97,
-     80
-    ],
-    "morning": [
-     161,
-     160,
-     147
-    ],
-    "noon": [
-     161,
-     162,
-     149
-    ],
-    "afternoon": [
-     165,
-     162,
-     144
-    ],
-    "golden": [
-     149,
-     135,
-     108
-    ],
-    "dusk": [
-     67,
-     53,
+     65,
+     56,
      45
     ],
+    "morning": [
+     102,
+     101,
+     90
+    ],
+    "noon": [
+     108,
+     108,
+     96
+    ],
+    "afternoon": [
+     125,
+     118,
+     101
+    ],
+    "golden": [
+     116,
+     98,
+     74
+    ],
+    "dusk": [
+     60,
+     42,
+     28
+    ],
     "night": [
-     65,
-     45,
-     33
+     71,
+     48,
+     32
     ]
    }
   },
@@ -521,18 +521,18 @@
    "perch": "leaf",
    "light": {
     "sunrise": [
-     85,
-     87,
+     86,
+     88,
      56
     ],
     "morning": [
-     127,
-     139,
-     99
+     129,
+     141,
+     100
     ],
     "noon": [
      142,
-     152,
+     153,
      111
     ],
     "afternoon": [
@@ -543,7 +543,7 @@
     "golden": [
      104,
      105,
-     64
+     65
     ],
     "dusk": [
      52,
@@ -579,7 +579,7 @@
     ]
    ],
    "depth_m": 16.686,
-   "visible": 0.0,
+   "visible": 1.0,
    "on_screen": 1.0,
    "route": null,
    "label": "小瓜的家",
@@ -618,39 +618,39 @@
    ],
    "light": {
     "sunrise": [
-     124,
-     114,
-     93
+     127,
+     117,
+     96
     ],
     "morning": [
      170,
-     171,
-     160
+     170,
+     161
     ],
     "noon": [
-     171,
+     173,
      174,
-     164
+     166
     ],
     "afternoon": [
-     227,
+     228,
      217,
-     203
+     204
     ],
     "golden": [
-     217,
-     192,
-     163
+     220,
+     196,
+     169
     ],
     "dusk": [
-     45,
-     36,
-     31
+     120,
+     75,
+     38
     ],
     "night": [
-     53,
-     39,
-     34
+     144,
+     98,
+     60
     ]
    }
   },
@@ -676,7 +676,7 @@
     ]
    ],
    "depth_m": 14.75,
-   "visible": 0.111,
+   "visible": 0.778,
    "on_screen": 1.0,
    "route": "#/wish/pool",
    "label": "許願池",
@@ -715,39 +715,39 @@
    "r_m": 2.4,
    "light": {
     "sunrise": [
-     129,
-     118,
-     97
+     110,
+     102,
+     86
     ],
     "morning": [
-     168,
-     169,
-     159
+     147,
+     151,
+     146
     ],
     "noon": [
-     181,
-     182,
-     171
+     168,
+     172,
+     165
     ],
     "afternoon": [
-     176,
+     177,
      174,
-     161
+     162
     ],
     "golden": [
-     157,
+     163,
      146,
      122
     ],
     "dusk": [
-     55,
-     45,
-     40
+     95,
+     69,
+     46
     ],
     "night": [
-     51,
-     38,
-     31
+     116,
+     86,
+     60
     ]
    }
   },
@@ -812,39 +812,39 @@
    "r_m": 2.4,
    "light": {
     "sunrise": [
-     109,
-     97,
-     80
+     91,
+     82,
+     70
     ],
     "morning": [
-     171,
-     167,
-     157
+     160,
+     157,
+     150
     ],
     "noon": [
-     187,
      183,
-     172
+     179,
+     170
     ],
     "afternoon": [
-     174,
-     169,
-     155
+     173,
+     166,
+     154
     ],
     "golden": [
-     136,
-     128,
-     109
+     130,
+     122,
+     105
     ],
     "dusk": [
-     52,
-     44,
-     39
+     54,
+     41,
+     30
     ],
     "night": [
-     47,
-     35,
-     29
+     59,
+     45,
+     35
     ]
    }
   },
@@ -870,7 +870,7 @@
     ]
    ],
    "depth_m": 16.82,
-   "visible": 0.0,
+   "visible": 1.0,
    "on_screen": 1.0,
    "route": null,
    "label": null,
@@ -909,39 +909,39 @@
    ],
    "light": {
     "sunrise": [
-     118,
-     95,
-     63
+     76,
+     63,
+     47
     ],
     "morning": [
-     155,
-     148,
-     129
+     106,
+     100,
+     89
     ],
     "noon": [
-     153,
-     147,
-     128
+     108,
+     101,
+     90
     ],
     "afternoon": [
-     173,
-     159,
-     133
+     137,
+     122,
+     103
     ],
     "golden": [
-     160,
-     127,
-     84
+     133,
+     102,
+     71
     ],
     "dusk": [
-     66,
-     50,
-     40
+     48,
+     35,
+     26
     ],
     "night": [
-     67,
-     43,
-     29
+     52,
+     37,
+     28
     ]
    }
   },
@@ -967,7 +967,7 @@
     ]
    ],
    "depth_m": 16.965,
-   "visible": 0.0,
+   "visible": 1.0,
    "on_screen": 1.0,
    "route": null,
    "label": null,
@@ -1006,39 +1006,39 @@
    ],
    "light": {
     "sunrise": [
-     89,
-     80,
-     68
+     65,
+     60,
+     53
     ],
     "morning": [
-     159,
-     154,
-     142
+     142,
+     139,
+     132
     ],
     "noon": [
-     157,
-     157,
-     147
+     141,
+     144,
+     140
     ],
     "afternoon": [
-     202,
-     191,
-     174
+     207,
+     196,
+     179
     ],
     "golden": [
-     160,
+     163,
      136,
-     106
+     105
     ],
     "dusk": [
-     59,
-     49,
-     43
+     47,
+     36,
+     26
     ],
     "night": [
-     56,
-     39,
-     28
+     64,
+     41,
+     29
     ]
    }
   }
@@ -1089,10 +1089,33 @@
    ],
    "route": "#/wish",
    "label": "許願池"
+  },
+  {
+   "id": "garden.pool.water",
+   "quad": [
+    [
+     344.49,
+     1144.38
+    ],
+    [
+     459.51,
+     1144.38
+    ],
+    [
+     474.46,
+     1161.13
+    ],
+    [
+     329.54,
+     1161.13
+    ]
+   ],
+   "route": "#/wish/pool",
+   "label": "許願池"
   }
  ],
  "depth": {
-  "file": "walk.ballsaal.980~wide/depth.771c49a5.bin",
+  "file": "walk.ballsaal.980~wide/depth.92fe6296.bin",
   "step": 2,
   "w": 402,
   "h": 874,

@@ -29,9 +29,9 @@
   "morning": "turn.garten.pool.83/morning.4b745819.webp",
   "noon": "turn.garten.pool.83/noon.6fe93b20.webp",
   "afternoon": "turn.garten.pool.83/afternoon.e9aab330.webp",
-  "golden": "turn.garten.pool.83/golden.1c57e021.webp",
-  "dusk": "turn.garten.pool.83/dusk.2cc73c8c.webp",
-  "night": "turn.garten.pool.83/night.759a6533.webp"
+  "golden": "turn.garten.pool.83/golden.4581244e.webp",
+  "dusk": "turn.garten.pool.83/dusk.d17d085a.webp",
+  "night": "turn.garten.pool.83/night.40accb48.webp"
  },
  "bytes": {
   "sunrise": {
@@ -51,15 +51,15 @@
    "quality": 86
   },
   "golden": {
-   "bytes": 283854,
+   "bytes": 284700,
    "quality": 86
   },
   "dusk": {
-   "bytes": 171026,
+   "bytes": 196064,
    "quality": 86
   },
   "night": {
-   "bytes": 199014,
+   "bytes": 229354,
    "quality": 86
   }
  },
@@ -146,19 +146,19 @@
      185
     ],
     "golden": [
-     207,
+     208,
      179,
      149
     ],
     "dusk": [
-     45,
-     35,
-     29
+     109,
+     68,
+     35
     ],
     "night": [
-     54,
-     40,
-     35
+     130,
+     89,
+     57
     ]
    }
   },
@@ -243,19 +243,19 @@
      145
     ],
     "golden": [
-     126,
-     119,
-     101
+     133,
+     123,
+     103
     ],
     "dusk": [
-     47,
-     35,
-     27
+     91,
+     64,
+     39
     ],
     "night": [
-     53,
-     39,
-     30
+     116,
+     83,
+     51
     ]
    }
   },
@@ -340,19 +340,19 @@
      152
     ],
     "golden": [
-     125,
-     125,
-     114
+     130,
+     127,
+     115
     ],
     "dusk": [
-     45,
-     35,
-     27
+     71,
+     52,
+     35
     ],
     "night": [
-     50,
-     38,
-     32
+     91,
+     66,
+     45
     ]
    }
   },
@@ -437,19 +437,19 @@
      152
     ],
     "golden": [
-     177,
+     178,
      146,
      112
     ],
     "dusk": [
-     76,
-     45,
+     83,
+     49,
      26
     ],
     "night": [
-     99,
-     60,
-     31
+     110,
+     66,
+     32
     ]
    }
   },
@@ -534,18 +534,18 @@
      158
     ],
     "golden": [
-     118,
-     104,
+     119,
+     105,
      84
     ],
     "dusk": [
-     48,
+     50,
      36,
      26
     ],
     "night": [
-     62,
-     40,
+     65,
+     41,
      28
     ]
    }

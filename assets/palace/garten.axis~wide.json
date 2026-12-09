@@ -29,9 +29,9 @@
   "morning": "garten.axis~wide/morning.8ab9d0aa.webp",
   "noon": "garten.axis~wide/noon.5e73d4d1.webp",
   "afternoon": "garten.axis~wide/afternoon.8e86de38.webp",
-  "golden": "garten.axis~wide/golden.1ea10aa8.webp",
-  "dusk": "garten.axis~wide/dusk.6e0a275e.webp",
-  "night": "garten.axis~wide/night.2cc15a64.webp"
+  "golden": "garten.axis~wide/golden.b8f42d3a.webp",
+  "dusk": "garten.axis~wide/dusk.2488fba7.webp",
+  "night": "garten.axis~wide/night.3099d5d9.webp"
  },
  "bytes": {
   "sunrise": {
@@ -51,15 +51,15 @@
    "quality": 86
   },
   "golden": {
-   "bytes": 88330,
+   "bytes": 88716,
    "quality": 86
   },
   "dusk": {
-   "bytes": 50540,
+   "bytes": 54942,
    "quality": 86
   },
   "night": {
-   "bytes": 57482,
+   "bytes": 62734,
    "quality": 86
   }
  },
@@ -147,18 +147,18 @@
     ],
     "golden": [
      209,
-     183,
+     184,
      156
     ],
     "dusk": [
-     44,
-     35,
-     29
+     112,
+     70,
+     35
     ],
     "night": [
-     53,
-     39,
-     35
+     137,
+     93,
+     58
     ]
    }
   },
@@ -243,19 +243,19 @@
      147
     ],
     "golden": [
-     133,
-     122,
-     100
+     141,
+     127,
+     103
     ],
     "dusk": [
-     45,
-     34,
-     26
+     83,
+     60,
+     39
     ],
     "night": [
-     49,
-     36,
-     29
+     104,
+     75,
+     48
     ]
    }
   },
@@ -340,19 +340,19 @@
      154
     ],
     "golden": [
-     132,
-     125,
-     109
+     135,
+     127,
+     110
     ],
     "dusk": [
-     43,
-     33,
-     27
+     60,
+     45,
+     32
     ],
     "night": [
-     46,
-     35,
-     30
+     71,
+     53,
+     39
     ]
    }
   },
@@ -438,17 +438,17 @@
     ],
     "golden": [
      160,
-     124,
+     125,
      86
     ],
     "dusk": [
-     53,
+     54,
      40,
      31
     ],
     "night": [
-     56,
-     42,
+     59,
+     44,
      33
     ]
    }
@@ -534,7 +534,7 @@
      164
     ],
     "golden": [
-     133,
+     134,
      115,
      89
     ],
@@ -544,9 +544,9 @@
      26
     ],
     "night": [
-     45,
+     47,
      35,
-     28
+     27
     ]
    }
   }
