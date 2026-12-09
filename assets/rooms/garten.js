@@ -26,9 +26,10 @@ const bb = (q) => { const xs = q.map((p) => p[0]), ys = q.map((p) => p[1]); retu
 const pc = ([x0, y0, x1, y1]) => `left:${f((x0 / W) * 100)}%;top:${f((y0 / H) * 100)}%;width:${f(((x1 - x0) / W) * 100)}%;height:${f(((y1 - y0) / H) * 100)}%`;
 
 // ═══════════ 儲存 ═══════════
-export const KEYS = { wishes: "rm.palace.garten.wishes", coins: "rm.palace.garten.coins" };
-const load = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } };
-const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
+const WISHES = "rm.palace.garten.wishes", COINS = "rm.palace.garten.coins";
+export const KEYS = { wishes: WISHES, coins: COINS };
+const load = (k, d) => { try { const v = k === WISHES ? localStorage.getItem(WISHES) : localStorage.getItem(COINS); return v == null ? d : JSON.parse(v); } catch { return d; } };
+const save = (k, v) => { try { if (k === WISHES) localStorage.setItem(WISHES, JSON.stringify(v)); else localStorage.setItem(COINS, JSON.stringify(v)); return true; } catch { return false; } };
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 export const wishes = () => { const w = load(KEYS.wishes, []); return Array.isArray(w) ? w.filter((x) => x && typeof x.text === "string" && ISO.test(x.due)) : []; };
 export const coins = () => Math.max(0, Math.floor(Number(load(KEYS.coins, 0)) || 0));
@@ -181,12 +182,13 @@ function splash(layer, [px, py], scale = 1) { // px, py：圖的像素；水珠�
 // ═══════════ 紙籤（丙二 池面金幣） ═══════════
 function cardHtml(span, open, pick, cal) {
   const t = today(), due = pick || addMonths(t, SPANS.find((s) => s[0] === span)[2]);
-  return `<div class="${K}-card${open ? ` ${K}-open` : ""}" role="dialog" aria-label="許願">
+  const cc = open ? `${K}-card ${K}-open` : `${K}-card`;
+  return `<div class="${cc}" role="dialog" aria-label="許願">
     <button type="button" class="${K}-x" data-do="close" aria-label="收起">×</button>
     <div class="${K}-top"><div class="${K}-de">WUNSCHBRUNNEN</div><div class="${K}-zh">許願</div><div class="${K}-orn">· ❦ ·</div></div>
     <textarea class="${K}-wish" rows="2" maxlength="60" placeholder="寫一句願望（不寫也可以，只投一枚硬幣）" aria-label="願望"></textarea>
     <div class="${K}-lbl">${open ? "挑一天" : "幾時浮上來"}</div>
-    ${open ? calHtml(cal, due) : `<div class="${K}-coins">${SPANS.map(([k, zh]) => `<button type="button" class="${K}-cn${!pick && k === span ? ` ${K}-on` : ""}" data-span="${k}" aria-pressed="${!pick && k === span}"><b>${zh}</b><i></i></button>`).join("")}</div>`}
+    ${open ? calHtml(cal, due) : `<div class="${K}-coins">${SPANS.map(([k, zh]) => { const on = !pick && k === span, cn = on ? `${K}-cn ${K}-on` : `${K}-cn`; return `<button type="button" class="${cn}" data-span="${k}" aria-pressed="${on}"><b>${zh}</b><i></i></button>`; }).join("")}</div>`}
     <div class="${K}-silver"><button type="button" data-do="${open ? "spans" : "cal"}">${open ? "‹ 回到四枚金幣" : "挑一天…"}</button></div>
     <div class="${K}-date">浮上來的那天<b>${zhDate(due)}</b></div>
     <div class="${K}-toss"><button type="button" data-do="toss">投進池裡</button><small>只存在這支手機</small></div>
@@ -197,10 +199,10 @@ function calHtml(cal, pick) { // pick：現在選的那一天（挑過的，或�
   const first = addDays(today(), 1), [y0] = ymd(first), [y, m] = cal, lead = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(), n = daysIn(y, m);
   const minYM = first.slice(0, 7), ym = iso(y, m, 1).slice(0, 7), maxY = y0 + 4;
   let g = ["日", "一", "二", "三", "四", "五", "六"].map((w) => `<span class="${K}-w">${w}</span>`).join("") + "<span></span>".repeat(lead);
-  for (let d = 1; d <= n; d++) { const s = iso(y, m, d), off = s < first; g += `<button type="button" class="${K}-d${s === pick ? ` ${K}-on` : ""}"${off ? " disabled" : ` data-day="${s}"`}>${d}</button>`; }
+  for (let d = 1; d <= n; d++) { const s = iso(y, m, d), off = s < first; const dc = s === pick ? `${K}-d ${K}-on` : `${K}-d`; g += `<button type="button" class="${dc}"${off ? " disabled" : ` data-day="${s}"`}>${d}</button>`; }
   return `<div class="${K}-cal"><div class="${K}-mh"><button type="button" data-mon="-1" aria-label="上一個月"${ym <= minYM ? " disabled" : ""}>‹</button><span>${MON[m - 1]}</span><button type="button" data-mon="1" aria-label="下一個月"${y >= maxY && m === 12 ? " disabled" : ""}>›</button></div>
     <div class="${K}-g">${g}</div>
-    <div class="${K}-yrs">${[0, 1, 2, 3, 4].map((k) => `<button type="button" data-yr="${y0 + k}" class="${y0 + k === y ? `${K}-on` : ""}">${y0 + k}</button>`).join("")}</div></div>`;
+    <div class="${K}-yrs">${[0, 1, 2, 3, 4].map((k) => { const yc = y0 + k === y ? `${K}-yr ${K}-on` : `${K}-yr`; return `<button type="button" data-yr="${y0 + k}" class="${yc}">${y0 + k}</button>`; }).join("")}</div></div>`;
 }
 function riseHtml(w) {
   return `<div class="${K}-card ${K}-risen" role="dialog" aria-label="浮上來的願望">

@@ -3,7 +3,7 @@
    只動 transform 與 opacity；不用 blend mode、filter。 */
 
 /* ——— 池底的硬幣：1000×1000 的盒子貼在池底四角（quadMatrix），一枚是一個圓，透視交給轉換 ——— */
-.pl-garten-floor { left: 0; top: 0; width: 1000px; height: 1000px; transform-origin: 0 0; pointer-events: none; opacity: calc(.36 + .36 * min(1, var(--l, 1))); }
+.pl-garten-floor { left: 0; top: 0; width: 1000px; height: 1000px; transform-origin: 0 0; pointer-events: none; opacity: calc(.1 + .62 * min(1, var(--l, 1))); /* 夜裡池底的金幣跟著暗（只有 opacity） */ }
 .pl-garten-coin { position: absolute; width: 30px; height: 30px; border-radius: 50%; transform: rotate(var(--a, 0deg));
   background: radial-gradient(70% 70% at 34% 30%, #fbe7a9 0%, #d9b45f 42%, #a87f33 78%, #6e4f1a 100%);
   box-shadow: inset 0 0 0 3px rgba(255, 236, 170, .28), inset 0 0 0 4px rgba(90, 62, 16, .5), 0 3px 4px rgba(10, 20, 16, .45); }
@@ -52,7 +52,7 @@
 .pl-garten-cn b { width: 62px; height: 62px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; font-size: 14px; white-space: nowrap; letter-spacing: -.02em; color: #3c2b0b; font-weight: 600;
   background: radial-gradient(75% 75% at 34% 28%, #fbe7a9 0%, #d9b45f 45%, #a87f33 85%, #7c5a1f 100%);
   box-shadow: inset 0 0 0 3px rgba(255, 236, 170, .35), inset 0 0 0 4px rgba(110, 78, 22, .55), inset 0 -3px 4px rgba(70, 45, 8, .45), 0 5px 9px -5px #000;
-  text-shadow: 0 1px 0 rgba(255, 240, 200, .7); opacity: .72; transform: translateY(0); transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .35s ease; }
+  text-shadow: 0 1px 0 rgba(255, 240, 200, .7); opacity: .72; transform: translateY(0); transition: transform .35s ease-out, opacity .35s ease-out; }
 .pl-garten-cn i { display: block; height: 8px; margin: 6px auto 0; width: 54px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(246, 224, 160, .35), 0 0 0 5px rgba(246, 224, 160, .08); opacity: 0; transform: scale(.6); transition: transform .5s ease, opacity .5s ease; }
 .pl-garten-cn.pl-garten-on b { opacity: 1; transform: translateY(-8px) scale(1.08); }
 .pl-garten-cn.pl-garten-on b { box-shadow: inset 0 0 0 3px rgba(255, 244, 200, .55), inset 0 0 0 4px rgba(110, 78, 22, .6), inset 0 -3px 4px rgba(70, 45, 8, .45), 0 0 18px 2px rgba(246, 208, 106, .45), 0 10px 12px -6px #000; }
