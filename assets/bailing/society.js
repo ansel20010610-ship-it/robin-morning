@@ -7,6 +7,10 @@
 //   playAmberRevived(list)  學會寄回木盒、打開、復原的古生靈現身（list＝G.amber().today 的個體）；一隻一隻看，點最後一隻才 resolve。
 //   playEggCame(n)          三、12：隨行的夥伴推來 n 顆蛋：苔巢升上來、蛋滾進巢裡、一句話。演完自己 resolve（點一下快轉）。
 //   playHatched(list)       三、12：蛋孵化（list＝[{ id, form? }]）：晃、裂兩道、上半殼掀開、幼體升起來；點最後一隻才 resolve。
+//   playSealPost(item)      三、13 火漆信寄出：那一顆蛋／那一隻異色沉進信封、封口闔上、紅火漆落下壓印。演完自己 resolve（點一下快轉）。
+//                           item＝{ k: "egg" } 或 { k: "shiny", id, shiny, form?, name? }；寄件人名字 item.from。
+//   playOpenPost(L, crack)  三、13 收信：信封滑進來、「X 寄來的」、點火漆 → 呼叫 crack()（async，G.openLetter）→ 火漆裂成兩半掉下、
+//                           封口掀開、蛋或那一隻升起來、名字與「X 送來的」。crack 回 { error } 就把那句話寫在下面、不拆。點一下關，resolve 成 crack 的結果。
 //   letterSeal()            回一個小元素（信封；未完成＝紅火漆封著，已完成＝信封打開、信上一枚金印），給觀測鏡放；點它由天象員接到 openLetter()。
 //                           頁上所有的 .bl-so-seal 在信完成、或收到 bl:clock 時自己換樣子。
 // 全部回 Promise；同時只演一個（後叫的排隊）。疊層一律掛 document.body，class 前綴 bl-so-，SVG id 每次換成 bl-so<n>-（觀測鏡藏起來的那份
@@ -856,4 +860,173 @@ async function hatched(list) {
 }
 export function playHatched(list) { return enqueue(() => hatched(list)); }
 
-export const SOCIETY = "society.js 2026-12-09 v2";
+// ——— 三、13 火漆信（v0 第 11 節：多的蛋或異色封進火漆信，對方敲碎火漆收下，永遠記著是誰送的；編輯部自訂 12-10）———
+// 舞台上的信封 300×200（左 51、上 210），封口尖端（信封座標 150,112）壓一枚火漆（waxSvg，96×96）。只動 transform 與 opacity。
+const SHINY_ZH = { moon: "月光白", gold: "金箔", blue: "青花" };
+const POST_ENV = `<linearGradient id="bl-pEnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ead0"/><stop offset="1" stop-color="#dcc493"/></linearGradient>
+<linearGradient id="bl-pIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e4422"/><stop offset=".5" stop-color="#8c6c3c"/><stop offset="1" stop-color="#b8975e"/></linearGradient>
+<linearGradient id="bl-pFlap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ead9b0"/><stop offset="1" stop-color="#d4b98a"/></linearGradient>`;
+function postBackSvg() { // 信封背面與裡面（打開時看得到的暗處）
+  return `<svg viewBox="0 0 300 200" aria-hidden="true"><rect x="3" y="7" width="300" height="196" rx="4" fill="#1a0f04" opacity=".45"/>`
+    + `<rect x="0" y="0" width="300" height="200" rx="4" fill="url(#bl-pEnv)" stroke="#6e5128" stroke-width="1"/>`
+    + `<path d="M6 6H294L150 124Z" fill="url(#bl-pIn)" opacity=".9"/></svg>`;
+}
+function postFrontSvg() { // 前面的口袋（左右下三片摺）、描金邊、郵戳
+  let lines = ""; for (let i = 0; i < 4; i++) lines += `<path d="M${200 + i * 4} ${150 - i * 5}Q${236 + i * 4} ${144 - i * 5} ${272 + i * 4} ${150 - i * 5}" fill="none" stroke="#5a3d1b" stroke-width=".7" opacity=".5"/>`;
+  return `<svg viewBox="0 0 300 200" aria-hidden="true"><path d="M0 2L150 128L300 2V196Q300 200 296 200H4Q0 200 0 196Z" fill="url(#bl-pEnv)" stroke="#6e5128" stroke-width="1" stroke-linejoin="round"/>`
+    + `<path d="M0 196L128 112M300 196L172 112" stroke="#8a6a3a" stroke-width=".9" opacity=".75"/><path d="M2 4L150 129L298 4" fill="none" stroke="#fff8e4" stroke-width=".8" opacity=".6"/>`
+    + `<rect x="10" y="10" width="280" height="180" rx="2" fill="none" stroke="url(#bl-giltLine)" stroke-width="1" opacity=".8"/>`
+    + `<g opacity=".7"><circle cx="236" cy="160" r="20" fill="none" stroke="#5a3d1b" stroke-width="1"/><circle cx="236" cy="160" r="15.6" fill="none" stroke="#5a3d1b" stroke-width=".6"/>`
+    + `<text x="236" y="163.4" text-anchor="middle" font-family="'Cormorant SC', 'Cormorant Garamond', serif" font-size="9" letter-spacing="1.4" fill="#5a3d1b">WIEN</text></g>${lines}</svg>`;
+}
+const postFlapSvg = `<svg viewBox="0 0 300 132" aria-hidden="true"><path d="M0 2L150 128L300 2Z" fill="url(#bl-pFlap)" stroke="#6e5128" stroke-width="1" stroke-linejoin="round"/><path d="M6 6L150 124L294 6" fill="none" stroke="#fff8e4" stroke-width=".8" opacity=".55"/><path d="M0 2L150 128L300 2" fill="none" stroke="url(#bl-giltLine)" stroke-width=".8" opacity=".7" transform="translate(0 -3)"/></svg>`;
+const postCrackSvg = `<svg viewBox="0 0 120 120" aria-hidden="true"><polyline points="62,14 55,34 66,48 54,62 65,78 57,92 61,106" fill="none" stroke="#1c0204" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><polyline points="62,14 55,34 66,48 54,62 65,78 57,92 61,106" fill="none" stroke="#ff9a9f" stroke-width=".7" opacity=".5" transform="translate(1.2 0)"/></svg>`;
+const postEggSvg = () => `<svg viewBox="0 0 84 100" aria-hidden="true"><path d="${EGG_PATH}" fill="url(#bl-egg)" stroke="#4e3a1e" stroke-width="1.2"/><g fill="#7a5a33" opacity=".62">${[[29, 31, 1.5], [49, 20, 1.1], [60, 38, 1.7], [20, 46, 1.2], [38, 42, .9], [16, 72, 1.3], [66, 64, 1], [52, 79, 1.4], [27, 86, .9], [58, 92, .8]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g><path d="M26 22C30 14 35 9.6 40 8.6" fill="none" stroke="#fffdf4" stroke-width="2.4" stroke-linecap="round" opacity=".9"/></svg>`;
+const postHtml = () => `<div class="bl-so-rays">${raysSvg}</div><div class="bl-so-glow">${glowSvg}</div>`
+  + `<div class="bl-so-pback">${postBackSvg()}</div><div class="bl-so-pegg">${postEggSvg()}</div><div class="bl-so-fig is-post"></div>`
+  + `<div class="bl-so-pfront">${postFrontSvg()}</div><div class="bl-so-pflap">${postFlapSvg}</div>`
+  + `<div class="bl-so-pwax bl-so-pwl">${waxSvg()}</div><div class="bl-so-pwax bl-so-pwr">${waxSvg()}</div><div class="bl-so-pcrack">${postCrackSvg}</div>`
+  + `<div class="bl-so-pfrom"></div><div class="bl-so-name"></div>`;
+const postParts = (S) => Object.fromEntries(["dim", "x", "rays", "glow", "pback", "pegg", "fig", "pfront", "pflap", "pwl", "pwr", "pcrack", "pfrom", "name"].map((k) => [k, S.$(k === "dim" || k === "x" || k === "rays" || k === "glow" || k === "fig" || k === "name" ? `.bl-so-${k}` : `.bl-so-${k}`)]));
+async function postFig(it) {
+  if (!it || it.k !== "shiny" || !it.id) return null;
+  try {
+    const A = await artInfo(it.id);
+    if (!A) return null;
+    const el = artEl(A, { view: "plate", shiny: it.shiny, form: it.form || undefined, alt: (G.species(it.id) || {}).zh || "" });
+    await decodeEl(el, { timeout: 3000 });
+    el.style.opacity = "1";
+    return el;
+  } catch { return null; }
+}
+const postWho = (it) => { const sp = (it && it.id && G.species(it.id)) || null; return it && it.k === "shiny" ? (it.name || (sp ? sp.zh : "")) : "一顆蛋"; };
+const flapOpen = (P, open) => { P.pflap.style.transform = open ? "scaleY(-1)" : "none"; P.pflap.style.zIndex = open ? "0" : ""; };
+
+// 寄出：牠（或蛋）在打開的信封上面 → 沉進信封 → 封口闔上 → 火漆落下壓印、金光一閃 → 「封好了」
+async function sealPost(item) {
+  await G.ready().catch(() => {});
+  const S = session("post");
+  S.root.innerHTML = `${defs(S.n, AMBER_DEFS + EGG_DEFS + POST_ENV)}${rid(stageHtml(postHtml()), S.n)}`;
+  const fig = await postFig(item);
+  await css();
+  if (S.dead) return;
+  const P = postParts(S);
+  if (fig) P.fig.replaceChildren(fig);
+  const isEgg = !fig;
+  P.name.innerHTML = `<h2 class="bl-so-nzh">封好了</h2><p class="bl-so-ncap">${esc(item && item.from ? `${item.from}的火漆信` : "火漆信")}</p>`;
+  P.pfrom.innerHTML = `<p class="bl-so-pkind">火漆信</p><p class="bl-so-pwho">${esc(postWho(item))}${item && item.k === "shiny" && SHINY_ZH[item.shiny] ? `<span>${SHINY_ZH[item.shiny]}</span>` : ""}</p>`;
+  for (const el of Object.values(P)) if (el) el.style.opacity = "0";
+  flapOpen(P, true);
+  document.body.append(S.root);
+  fitStage(S);
+  S.on(window, "resize", () => fitStage(S));
+  S.on(S.root, "click", (e) => { if (e.target instanceof Element && e.target.closest(".bl-so-x")) { S.skip(); S.halt = true; return; } S.skip(); });
+  const thing = isEgg ? P.pegg : P.fig;
+  S.play(P.dim, [{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+  S.play(P.x, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 200 });
+  await Promise.all([
+    S.play(P.pfrom, [{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }], { duration: 500, easing: "ease-out" }),
+    S.play(P.glow, [{ opacity: 0, transform: "scale(.5)" }, { opacity: 0.7, transform: "scale(1)" }], { duration: 800, easing: "ease-out" }),
+    S.play(thing, [{ opacity: 0, transform: "translateY(20px) scale(.9)" }, { opacity: 1, transform: "none" }], { duration: 700, easing: "cubic-bezier(.2,.8,.3,1)" }),
+    ...[P.pback, P.pfront, P.pflap].map((el) => S.play(el, [{ opacity: 0, transform: el === P.pflap ? "scaleY(-1) translateY(60px)" : "translateY(60px)" }, { opacity: 1, transform: el === P.pflap ? "scaleY(-1)" : "none" }], { duration: 700, easing: "cubic-bezier(.2,.8,.3,1)" })),
+  ]);
+  await S.wait(700);
+  if (S.halt) { S.end(); return; }
+  // 沉進信封
+  S.play(P.glow, [{ opacity: 0.7 }, { opacity: 0 }], { duration: 600 });
+  await S.play(thing, [{ opacity: 1, transform: "none" }, { opacity: 1, transform: "translateY(120px) scale(.62)", offset: 0.8 }, { opacity: 0, transform: "translateY(150px) scale(.55)" }], { duration: 820, easing: "cubic-bezier(.45,0,.4,1)" });
+  // 封口闔上
+  await S.play(P.pflap, [{ transform: "scaleY(-1)" }, { transform: "scaleY(0.02)", offset: 0.5 }, { transform: "scaleY(1)" }], { duration: 520, easing: "ease-in-out" });
+  flapOpen(P, false);
+  // 火漆落下、壓一下
+  const drop = [{ opacity: 0, transform: "translateY(-70px) scale(1.5)" }, { opacity: 1, transform: "translateY(0) scale(.94)", offset: 0.75 }, { opacity: 1, transform: "none" }];
+  await Promise.all([S.play(P.pwl, drop, { duration: 520, easing: "cubic-bezier(.5,0,.75,.4)" }), S.play(P.pwr, drop, { duration: 520, easing: "cubic-bezier(.5,0,.75,.4)" })]);
+  S.play(P.rays, [{ opacity: 0, transform: "scale(.5)" }, { opacity: 0.55, transform: "rotate(10deg) scale(.9)", offset: 0.4 }, { opacity: 0, transform: "rotate(18deg) scale(1)" }], { duration: 1100, easing: "ease-out" });
+  await Promise.all([P.pback, P.pfront, P.pflap, P.pwl, P.pwr].map((el) => S.play(el, [{ transform: "none" }, { transform: "translateY(3px)" }, { transform: "none" }], { duration: 200, easing: "ease-out" })));
+  await S.play(P.pfrom, [{ opacity: 1 }, { opacity: 0 }], { duration: 240 });
+  await S.play(P.name, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 480, easing: "ease-out" });
+  await S.wait(1600);
+  const out = [{ opacity: 1 }, { opacity: 0 }];
+  await Promise.all([P.dim, P.x, P.pback, P.pfront, P.pflap, P.pwl, P.pwr, P.pfrom, P.name].map((el) => S.play(el, out, { duration: RM ? 1 : 320 })));
+  S.end();
+}
+export function playSealPost(item) { return enqueue(() => sealPost(item)); }
+
+// 收信：信封與火漆滑進來、上面「X 寄來的」、下面「點火漆，敲開」→ 點了才 crack()（拆的那一下才算收下）→ 裂、兩半掉下、封口掀開、牠升起來
+async function openPost(L, crack) {
+  await G.ready().catch(() => {});
+  const S = session("post");
+  S.root.innerHTML = `${defs(S.n, AMBER_DEFS + EGG_DEFS + POST_ENV)}${rid(stageHtml(postHtml()), S.n)}`;
+  const fig = await postFig(L);
+  await css();
+  if (S.dead) return { error: "closed" };
+  const P = postParts(S);
+  if (fig) P.fig.replaceChildren(fig);
+  const from = (L && L.from) || "一位朋友";
+  P.pfrom.innerHTML = `<p class="bl-so-pkind">火漆信</p><p class="bl-so-pwho">${esc(from)}<span>寄來的</span></p>`;
+  P.name.innerHTML = `<p class="bl-so-ncap">點火漆，敲開</p>`;
+  P.name.classList.add("is-low"); // 「X 寄來的」還在上面：提示放在它底下
+  for (const el of Object.values(P)) if (el) el.style.opacity = "0";
+  document.body.append(S.root);
+  fitStage(S);
+  S.on(window, "resize", () => fitStage(S));
+  let closing = false, result = null;
+  S.on(S.root, "click", (e) => {
+    if (e.target instanceof Element && e.target.closest(".bl-so-x")) { closing = true; S.skip(); S.tapped(); return; }
+    if (!S.tapped()) S.skip();
+  });
+  S.play(P.dim, [{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+  S.play(P.x, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 200 });
+  const slide = [{ opacity: 0, transform: "translate(-320px,24px) rotate(-8deg)" }, { opacity: 1, transform: "none" }];
+  await Promise.all([P.pback, P.pfront, P.pflap, P.pwl, P.pwr].map((el) => S.play(el, slide, { duration: 760, easing: "cubic-bezier(.2,.8,.3,1)" })));
+  await S.play(P.pfrom, [{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }], { duration: 480, easing: "ease-out" });
+  for (;;) {
+    S.play(P.name, [{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
+    S.loop(P.pwl, [{ transform: "none" }, { transform: "scale(1.04)" }, { transform: "none" }], { duration: 1400, easing: "ease-in-out" });
+    S.loop(P.pwr, [{ transform: "none" }, { transform: "scale(1.04)" }, { transform: "none" }], { duration: 1400, easing: "ease-in-out" });
+    S.unfast();
+    await S.tap();
+    if (closing || S.dead) { S.end(); return result || { error: "closed" }; }
+    // 敲：一裂、一頓
+    S.play(P.pcrack, [{ opacity: 0 }, { opacity: 1 }], { duration: 120 });
+    await Promise.all([P.pwl, P.pwr].map((el) => S.play(el, [{ transform: "none" }, { transform: "scale(.96)" }, { transform: "none" }], { duration: 220 })));
+    result = await Promise.resolve().then(() => crack()).catch(() => ({ error: "net" }));
+    if (!result || !result.error) break;
+    const msg = { opened: "這封已經被拆開收下了", none: "找不到這封信（可能已經過了一年）", odd: "這一隻還沒寫進你的百靈誌，先更新 app 再拆", net: "連不上，等一下再點一次", bad: "這封信的編號不對" }[result.error] || "拆不開，等一下再點一次";
+    P.name.innerHTML = `<p class="bl-so-ncap">${esc(msg)}</p>`;
+    S.play(P.pcrack, [{ opacity: 1 }, { opacity: 0 }], { duration: 200 });
+    if (result.error === "opened" || result.error === "none" || result.error === "bad") { await S.tap(); S.end(); return result; }
+  }
+  // 裂成兩半掉下
+  const isEgg = result.k === "egg";
+  if (!isEgg && !fig && result.indiv) { const f2 = await postFig({ k: "shiny", ...result.indiv }); if (f2) P.fig.replaceChildren(f2); }
+  const who = isEgg ? "一顆蛋" : (result.indiv && (result.indiv.name || (G.species(result.indiv.id) || {}).zh)) || "";
+  const sk = !isEgg && result.indiv ? SHINY_ZH[result.indiv.shiny] : "";
+  P.name.innerHTML = `<h2 class="bl-so-nzh">${esc(who)}</h2>${sk ? `<p class="bl-so-nde">${esc(sk)}</p>` : ""}<p class="bl-so-ncap">${esc(`${result.from || from}送來的`)}${isEgg ? "，放進苔巢了" : ""}</p>`;
+  S.play(P.name, [{ opacity: 1 }, { opacity: 0 }], { duration: 200 });
+  S.play(P.pfrom, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 });
+  setTimeout(() => P.name.classList.remove("is-low"), RM ? 0 : 220);
+  S.play(P.pcrack, [{ opacity: 1 }, { opacity: 0 }], { duration: 160 });
+  await Promise.all([
+    S.play(P.pwl, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translate(-46px,150px) rotate(-40deg)" }], { duration: 700, easing: "cubic-bezier(.5,0,.8,.6)" }),
+    S.play(P.pwr, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translate(52px,160px) rotate(36deg)" }], { duration: 760, easing: "cubic-bezier(.5,0,.8,.6)" }),
+  ]);
+  // 封口掀開、光、牠升起來
+  await S.play(P.pflap, [{ transform: "none" }, { transform: "scaleY(0.02)", offset: 0.5 }, { transform: "scaleY(-1)" }], { duration: 520, easing: "ease-in-out" });
+  flapOpen(P, true);
+  S.play(P.glow, [{ opacity: 0, transform: "translateY(80px) scale(.4)" }, { opacity: 1, transform: "none" }], { duration: 900, easing: "ease-out" });
+  S.play(P.rays, [{ opacity: 0, transform: "rotate(0deg) scale(.6)" }, { opacity: 0.75, transform: "rotate(12deg) scale(1)" }], { duration: 1400, easing: "ease-out" });
+  const thing = isEgg ? P.pegg : P.fig;
+  await S.play(thing, [{ opacity: 0, transform: "translateY(150px) scale(.5)" }, { opacity: 1, transform: "none" }], { duration: 1000, easing: "cubic-bezier(.2,.8,.3,1)" });
+  S.loop(P.glow, [{ opacity: 1 }, { opacity: 0.7 }, { opacity: 1 }], { duration: 1600, easing: "ease-in-out" });
+  await S.play(P.name, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 480, easing: "ease-out" });
+  S.unfast();
+  await S.tap();
+  const out = [{ opacity: 1 }, { opacity: 0 }];
+  await Promise.all(Object.values(P).filter(Boolean).map((el) => S.play(el, out, { duration: RM ? 1 : 320 })));
+  S.end();
+  return result;
+}
+export function playOpenPost(L, crack) { return enqueue(() => openPost(L, crack)); }
+
+export const SOCIETY = "society.js 2026-12-10 v3";
