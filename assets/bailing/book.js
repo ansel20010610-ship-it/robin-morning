@@ -353,6 +353,31 @@ function sealSvgOf(fam) {
     + `<g transform="translate(24 24) scale(.86) translate(-24 -24)">${sh('fill="none" stroke="url(#bl-giltLine)" stroke-width=".9"')}</g>${s.face}</svg>`;
 }
 
+// 三、12 卡頓修正（12-10）：隨行紙與溫室紙的金框、燈、苔巢、銅章、族印改成 <img>（data URL，漸層定義一起包進去）。
+// 行內 SVG 每次重畫、目錄每次拿下再掛回去都要整片重算漸層（WebKit 量到翻頁 120 ms、回目錄 370 ms）；圖片解一次碼就快取。
+const DEFMAP = new Map(); // id → 那個漸層的 outerHTML（mountBook 放好 defs 之後讀）
+const IMG_C = new Map();
+function svgImg(svg) {
+  let src = IMG_C.get(svg);
+  if (!src) {
+    const need = [], seen = new Set();
+    const scan = (s) => { for (const m of s.matchAll(/url\(#([\w-]+)\)|href="#([\w-]+)"/g)) { const id = m[1] || m[2]; if (!seen.has(id)) { seen.add(id); need.push(id); scan(DEFMAP.get(id) || ""); } } };
+    scan(svg);
+    const defs = need.map((id) => DEFMAP.get(id) || "").join("");
+    const s = svg.replace(/^<svg\b([^>]*)>/, (m, a) => {
+      const vb = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(a);
+      const keep = a.replace(/\s(class|aria-hidden|focusable)="[^"]*"/g, "");
+      return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"${keep}${vb ? ` width="${vb[1]}" height="${vb[2]}"` : ""}><defs>${defs}</defs>`;
+    });
+    // 行內寫法裡有重複的屬性（INK 已帶 stroke-width，又寫一次）：HTML 剖析器留第一個，XML 會整張讀不進來 → 先讓 HTML 剖析一遍再存成 XML
+    const t = document.createElement("template"); t.innerHTML = s;
+    src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(t.content.firstElementChild));
+    IMG_C.set(svg, src);
+  }
+  const cls = /^<svg\b[^>]*\sclass="([^"]*)"/.exec(svg);
+  return `<img${cls ? ` class="${cls[1]}"` : ""} alt="" aria-hidden="true" decoding="async" draggable="false" src="${src}">`;
+}
+
 export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（三、12 池邊點池水）時，關閉回那一站
   const root = document.createElement("section");
   root.className = "bl-book";
@@ -364,6 +389,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
 <button type="button" class="bl-bk-arrow bl-bk-prev" aria-label="上一頁">${arrowSvg(-1)}</button>
 <button type="button" class="bl-bk-arrow bl-bk-next" aria-label="下一頁">${arrowSvg(1)}</button>
 <div class="bl-bk-top"><button type="button" class="bl-bk-tocb" aria-label="目錄" hidden>${tocSvg}</button><button type="button" class="bl-bk-x" aria-label="關閉">${closeSvg}</button></div>`;
+  if (!DEFMAP.size) for (const d of root.querySelectorAll("defs > [id]")) DEFMAP.set(d.id, d.outerHTML);
   const $ = (s) => root.querySelector(s);
   const view = $(".bl-bk-view"), track = $(".bl-bk-track"), prev = $(".bl-bk-prev"), next = $(".bl-bk-next"), tocb = $(".bl-bk-tocb");
 
@@ -545,9 +571,9 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     const b = bodyBox(), pt = G.party(), sk = D.rules?.skills || {};
     const one = (id, big) => {
       const cls = `bl-bk-ptmed${big ? " is-big" : ""}`;
-      if (!id) return `<div class="bl-bk-ptone"><div class="${cls}" aria-hidden="true">${medalSvg()}</div></div>`;
+      if (!id) return `<div class="bl-bk-ptone"><div class="${cls}" aria-hidden="true">${svgImg(medalSvg())}</div></div>`;
       const d = DX[id] || {}, sp = SPD[id] || {}, k = sk[sp.skill] || {}, nm = d.rep?.name || d.zh || sp.zh;
-      return `<div class="bl-bk-ptone"><button type="button" class="${cls} bl-bk-golink" data-go="${esc(id)}" aria-label="${esc(nm)}">${medalSvg()}<span class="bl-bk-lgart" data-art="${esc(id)}"></span></button>`
+      return `<div class="bl-bk-ptone"><button type="button" class="${cls} bl-bk-golink" data-go="${esc(id)}" aria-label="${esc(nm)}">${svgImg(medalSvg())}<span class="bl-bk-lgart" data-art="${esc(id)}"></span></button>`
         + `<p class="bl-bk-ptnm">${esc(nm)}</p>${k.zh ? `<p class="bl-bk-ptsk">${esc(k.zh)}</p>` : ""}</div>`;
     };
     return leaf(0, "plain", `<div class="bl-bk-pt" style="${box(b)}"><div class="bl-bk-tochead"><h3>隨行</h3><p>Begleiter</p></div>`
@@ -556,16 +582,16 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   // 三、12 溫室紙（社長 12-09 23:2x 蛋、燈、銅章、族印「搬進圖鑑」）：穹頂下八盞燈、苔巢裡的蛋、兩排銅章；都不能點、不寫數字
   function hothouseHtml() {
     const b = bodyBox(), sets = HS.sets || [];
-    const meds = sets.map((x) => `<div class="bl-bk-hsone${x.done ? " is-done" : ""}"${x.done ? ` role="img" aria-label="${esc(x.zh)}銅章"` : ' aria-hidden="true"'}>${medalSvgOf(x)}<span class="bl-bk-hsmn">${x.done ? cellName(x.zh) : ""}</span></div>`).join("");
+    const meds = sets.map((x) => `<div class="bl-bk-hsone${x.done ? " is-done" : ""}"${x.done ? ` role="img" aria-label="${esc(x.zh)}銅章"` : ' aria-hidden="true"'}>${svgImg(medalSvgOf(x))}<span class="bl-bk-hsmn">${x.done ? cellName(x.zh) : ""}</span></div>`).join("");
     const lit = sets.filter((x) => x.done).map((x) => x.zh);
     return leaf(1, "plain", `<div class="bl-bk-hs" style="${box(b)}"><div class="bl-bk-tochead"><h3>溫室</h3><p>Palmenhaus</p></div>`
-      + `<div class="bl-bk-hslamps"${lit.length ? ` role="img" aria-label="${esc(lit.join("、"))}的燈亮著"` : ""}>${lampsSvg(sets)}</div>`
-      + `<div class="bl-bk-hsnest">${nestSvg(HS.eggs || [])}</div><div class="bl-bk-hsmeds">${meds}</div></div>`, " bl-bk-hsleaf");
+      + `<div class="bl-bk-hslamps"${lit.length ? ` role="img" aria-label="${esc(lit.join("、"))}的燈亮著"` : ""}>${svgImg(lampsSvg(sets))}</div>`
+      + `<div class="bl-bk-hsnest">${svgImg(nestSvg(HS.eggs || []))}</div><div class="bl-bk-hsmeds">${meds}</div></div>`, " bl-bk-hsleaf");
   }
   // 族印：一族收齊，那一族的目錄紙抬頭右端蓋一枚
   function famSealHtml(f) {
     const x = (HS.seals || []).find((z) => z.family === f);
-    return x && x.done ? `<div class="bl-bk-fseal" role="img" aria-label="${esc(x.zh)}">${sealSvgOf(f)}</div>` : "";
+    return x && x.done ? `<div class="bl-bk-fseal" role="img" aria-label="${esc(x.zh)}">${svgImg(sealSvgOf(f))}</div>` : "";
   }
   // 圖鑑裡長按進化可能當場收齊一套或一族：溫室紙與族印跟著換（比照 updateParty）
   function updateHothouse() { // 整段包起來：出錯也不擋進化後翻頁（fire() 先 refresh 才 jump）
@@ -673,7 +699,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   // ——— 補圖：art.js 讀、解完碼才放上去 ———
   async function hydrate(p) {
     try {
-      if (p.kind === "toc") { wireToc(p); await capped(Promise.all([loadArts(p), loadCells(p.el.querySelector(".bl-bk-tocleaf"), p)]), 3000); }
+      if (p.kind === "toc") { wireToc(p); await capped(Promise.all([loadArts(p), loadCells(p.el.querySelector(".bl-bk-tocleaf"), p), ...[...p.el.querySelectorAll("img[src^='data:image/svg']")].map((im) => im.decode().catch(() => {}))]), 3000); }
       else if (p.kind === "legends" || p.kind === "amber") await capped(loadArts(p), 3000);
       else if (p.stage === "got") {
         p.info = await info(p.id);
