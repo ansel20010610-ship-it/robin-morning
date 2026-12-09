@@ -349,6 +349,9 @@ const plumeSvg = `<svg viewBox="0 0 24 40" aria-hidden="true" focusable="false">
 const twkSvg = `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0L9 7L16 8L9 9L8 16L7 9L0 8L7 7Z" fill="#f6d78e"/><path d="M8 3.2L8.5 7.5L12.8 8L8.5 8.5L8 12.8L7.5 8.5L3.2 8L7.5 7.5Z" fill="#fff8e4"/></svg>`;
 const SEEN_KEY = "rm.bailing.so.seen";
 const readSeen = () => { try { const v = JSON.parse(localStorage.getItem(SEEN_KEY) || "null"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; } };
+function writeSeenEgg(rec) {
+  try { const v = readSeen(); v.egg = rec; localStorage.setItem(SEEN_KEY, JSON.stringify(v)); } catch { /* 私密模式：照演、只是不記 */ }
+}
 function writeSeenAmber(rec) {
   try { const v = readSeen(); v.amber = rec; localStorage.setItem(SEEN_KEY, JSON.stringify(v)); } catch { /* 私密模式：照演、只是不記 */ }
 }
@@ -762,6 +765,21 @@ export function mountScope(zoom) {
     amberBusy = false;
   }
 
+  // 三、12：今天夥伴推來的蛋（還沒經歷遭遇的那幾顆）：同一天只演一次（rm.bailing.so.seen 的 egg 欄 { date, k: 演過幾顆 }）
+  let eggBusy = false;
+  async function maybeEgg() {
+    if (eggBusy || meeting || !shown || dead || !soMod || typeof soMod.playEggCame !== "function") return;
+    let k = 0, gd = null;
+    try { k = G.eggs().filter((e) => e.n === 0).length; gd = G.clock().date; } catch { return; }
+    const seen = readSeen().egg, had = seen && seen.date === gd ? seen.k || 0 : 0;
+    if (k <= had) return;
+    eggBusy = true;
+    writeSeenEgg({ date: gd, k });
+    try { await soMod.playEggCame(k - had); } catch { /* 演不出來就算了 */ }
+    eggBusy = false;
+  }
+  async function maybeOpenings() { await maybeAmber(); await maybeEgg(); }
+
   // ——— 資料：G.look() 的結果畫上去 ———
   function apply(r) {
     if (!r) return;
@@ -782,7 +800,7 @@ export function mountScope(zoom) {
     let r = null;
     try { await G.ready(); r = await G.look(); } catch { r = null; } // 沒網路、存檔壞了：game.js 自己照常開；真的出錯就維持原樣，不跳訊息
     if (dead || my !== seq) return null;
-    if (r) { at = `${r.date}|${r.slot}`; apply(r); maybeAmber(); }
+    if (r) { at = `${r.date}|${r.slot}`; apply(r); maybeOpenings(); }
     return r;
   }
   // 時辰到了就重看（每 30 秒看一次時鐘，不抓網路）
@@ -1061,7 +1079,7 @@ export function mountScope(zoom) {
       if (dead) return;
       if (ph) ph.remove();
       revealLater();
-      later(() => loadSociety().then(() => { if (!dead) { updateLetter(); maybeAmber(); } }), 420);
+      later(() => loadSociety().then(() => { if (!dead) { updateLetter(); maybeOpenings(); } }), 420);
       return;
     }
     // 分格畫：桌面（上面已經在畫）→ 鏡框、方位盤 → 鏡片裡那一處的景 → 才開始淡入；每一步隔一整格
@@ -1075,7 +1093,7 @@ export function mountScope(zoom) {
     if (dead) return;
     shown = true;
     play(root, [{ opacity: 0 }, { opacity: 1 }], { duration: 380 }).then(() => { if (!dead) revealLater(); });
-    later(() => loadSociety().then(() => { if (!dead) { updateLetter(); maybeAmber(); } }), 800); // 學會的信：開頁淡入完才載（不拖慢開頁）
+    later(() => loadSociety().then(() => { if (!dead) { updateLetter(); maybeOpenings(); } }), 800); // 學會的信：開頁淡入完才載（不拖慢開頁）
     // 第一份 look 比淡入晚到（天氣慢）：記號到了自己淡入；還沒碰過畫面的話，鏡子順順轉到有動靜的那一處
     if (!r) first.then((r2) => { if (dead || !r2 || touched || moving || pos !== cur) return; const w2 = (r2.stirs || []).find((s) => s.status === "wait"); if (w2) goTo(HABS.indexOf(habOf(w2))); });
     later(tick, 30000);

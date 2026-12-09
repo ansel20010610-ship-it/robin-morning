@@ -115,3 +115,12 @@
 @media (prefers-reduced-motion: reduce) {
   .bl-so *, .bl-so *::before, .bl-so *::after { animation: none !important; transition: none !important; }
 }
+
+/* 三、12 蛋：苔巢、蛋的上下半殼、兩道裂（編輯部自訂 12-09） */
+.bl-so-nback, .bl-so-nfront { left: 81px; top: 344px; width: 240px; height: 92px; }
+.bl-so-eggb, .bl-so-eggt, .bl-so-ek { left: 159px; top: 313px; width: 84px; height: 100px; transform-origin: 50% 94%; }
+.bl-so-fig.is-nest { top: 150px; }
+.bl-so-hatch .bl-so-rays, .bl-so-egg .bl-so-rays { top: 150px; }
+.bl-so-hatch .bl-so-glow, .bl-so-egg .bl-so-glow { top: 210px; }
+.bl-so-hatch .bl-so-halo { top: 110px; }
+.bl-so-ncap { margin-top: 6px !important; font-family: "Shippori Mincho B1", "Noto Serif TC", serif; font-weight: 600; font-size: 14px; line-height: 1.4; letter-spacing: .16em; padding-left: .16em; color: #e9cf94; }

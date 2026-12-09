@@ -5,6 +5,8 @@
 //   playLetterDone(f)       letter_done 事件：信攤開、金印落下、金笛送到信上。點關閉（或信紙外）才 resolve。
 //   playAmberFound(f)       amber_found 事件：一塊發光的琥珀（裡面有模糊的古生靈影子）裝進學會的木盒、綁繩、寄走。演完自己 resolve（點一下快轉）。
 //   playAmberRevived(list)  學會寄回木盒、打開、復原的古生靈現身（list＝G.amber().today 的個體）；一隻一隻看，點最後一隻才 resolve。
+//   playEggCame(n)          三、12：隨行的夥伴推來 n 顆蛋：苔巢升上來、蛋滾進巢裡、一句話。演完自己 resolve（點一下快轉）。
+//   playHatched(list)       三、12：蛋孵化（list＝[{ id, form? }]）：晃、裂兩道、上半殼掀開、幼體升起來；點最後一隻才 resolve。
 //   letterSeal()            回一個小元素（信封；未完成＝紅火漆封著，已完成＝信封打開、信上一枚金印），給觀測鏡放；點它由天象員接到 openLetter()。
 //                           頁上所有的 .bl-so-seal 在信完成、或收到 bl:clock 時自己換樣子。
 // 全部回 Promise；同時只演一個（後叫的排隊）。疊層一律掛 document.body，class 前綴 bl-so-，SVG id 每次換成 bl-so<n>-（觀測鏡藏起來的那份
@@ -689,4 +691,169 @@ async function amberRevived(list) {
 }
 export function playAmberRevived(list) { return enqueue(() => amberRevived(list)); }
 
-export const SOCIETY = "society.js 2026-12-08 v1";
+// ——— 三、12 蛋：夥伴推來一顆蛋、蛋孵化（編輯部自訂，2026-12-09；畫法同琥珀：銅版線刻＋淡彩＋描金，只動 transform 與 opacity） ———
+const EGG_DEFS = `<radialGradient id="bl-egg" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fffaea"/><stop offset=".45" stop-color="#f1e2bc"/><stop offset=".82" stop-color="#cdb07a"/><stop offset="1" stop-color="#8f7146"/></radialGradient>
+<radialGradient id="bl-nestB" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="#6f5a2c"/><stop offset=".6" stop-color="#4a3a18"/><stop offset="1" stop-color="#2a1f0a"/></radialGradient>
+<linearGradient id="bl-nestF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a6232"/><stop offset=".5" stop-color="#584420"/><stop offset="1" stop-color="#2e220c"/></linearGradient>
+<radialGradient id="bl-hollow" cx=".5" cy=".62" r=".62"><stop offset="0" stop-color="#2a1d0a"/><stop offset=".6" stop-color="#4b3818"/><stop offset="1" stop-color="#7a6232"/></radialGradient>`;
+const EGG_PATH = "M42 4C21 4 8 40 8 63C8 85 23 97 42 97S76 85 76 63C76 40 63 4 42 4Z";
+const ZIG = "8,57 17,50 26,58 35,49 44,57 53,48 62,56 71,50 80,57";
+function eggHalfSvg(top) {
+  const clip = top ? `0,0 84,0 84,57 ${ZIG.split(" ").reverse().join(" ")}` : `${ZIG} 84,57 84,100 0,100 0,57`;
+  const dots = [[29, 31, 1.5], [49, 20, 1.1], [60, 38, 1.7], [20, 46, 1.2], [38, 42, .9], [16, 72, 1.3], [66, 64, 1], [52, 79, 1.4], [27, 86, .9], [58, 92, .8]];
+  return `<svg viewBox="0 0 84 100" aria-hidden="true"><defs><clipPath id="bl-eggC${top ? "t" : "b"}"><polygon points="${clip}"/></clipPath></defs>`
+    + `<g clip-path="url(#bl-eggC${top ? "t" : "b"})"><path d="${EGG_PATH}" fill="url(#bl-egg)" stroke="#4e3a1e" stroke-width="1.2"/>`
+    + `<g fill="#7a5a33" opacity=".62">${dots.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>`
+    + `<path d="M26 22C30 14 35 9.6 40 8.6" fill="none" stroke="#fffdf4" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>`
+    + `<path d="M70 52C72 68 68 82 58 90" fill="none" stroke="#8a6c42" stroke-width="1" stroke-linecap="round" opacity=".35"/></g>`
+    + `</svg>`;
+}
+// 裂痕：兩段，先左半、再右半（快孵那一道跟圖鑑苔巢裡的同一個位置）
+const crackSvg = (i) => `<svg viewBox="0 0 84 100" aria-hidden="true"><polyline points="${ZIG.split(" ").slice(i ? 4 : 0, i ? 9 : 5).join(" ")}" fill="none" stroke="#2e1d0a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+function nestPartSvg(front) {
+  // 苔巢：一圈交錯的細枝（前緣在蛋前面、後緣在蛋後面），枝間塞著苔；銅版線刻＋淡彩
+  let h = 7;
+  const rnd = () => { h = (h * 9301 + 49297) % 233280; return h / 233280; };
+  const twig = (cx, cy, rx, ry, a0, a1, col, w) => {
+    const p = (a) => `${f1(cx + rx * Math.cos(a))} ${f1(cy + ry * Math.sin(a))}`, am = (a0 + a1) / 2;
+    return `<path d="M${p(a0)}Q${f1(cx + rx * 1.06 * Math.cos(am))} ${f1(cy + ry * 1.12 * Math.sin(am) + (rnd() - 0.5) * 4)} ${p(a1)}" stroke="${col}" stroke-width="${w}"/>`;
+  };
+  const COL = ["#3e2810", "#7a5528", "#a07a40", "#5a3d1b", "#c39a58"];
+  let tw = "", moss = "";
+  for (let i = 0; i < 140; i++) {
+    const a = rnd() * Math.PI * 2, len = 0.35 + rnd() * 0.5, onFront = Math.sin(a + len / 2) > 0.05;
+    if (onFront !== front) continue;
+    const r = 0.9 + rnd() * 0.16;
+    tw += twig(130, front ? 70 : 56, 108 * r, (front ? 26 : 32) * r, a, a + len, COL[i % 5], f1(0.8 + rnd() * 1.4));
+  }
+  for (let i = 0; i < 22; i++) {
+    const a = rnd() * Math.PI * 2;
+    if ((Math.sin(a) > 0.05) !== front) continue;
+    const x = 130 + 102 * Math.cos(a), y = (front ? 72 : 56) + (front ? 24 : 30) * Math.sin(a);
+    moss += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(5 + rnd() * 6)}" ry="${f1(2.4 + rnd() * 2)}" fill="${i % 3 ? "#5d6b2c" : "#7f8c42"}" opacity=".85"/>`;
+  }
+  return front
+    ? `<svg viewBox="0 0 260 100" aria-hidden="true"><path d="M14 58Q130 112 246 58Q248 84 130 99Q12 84 14 58Z" fill="url(#bl-nestF)" stroke="#2a1a08" stroke-width=".7"/>`
+      + `${moss}<g fill="none" stroke-linecap="round">${tw}</g><path d="M34 74Q130 102 226 74" fill="none" stroke="url(#bl-giltLine)" stroke-width=".7" opacity=".55"/></svg>`
+    : `<svg viewBox="0 0 260 100" aria-hidden="true"><ellipse cx="130" cy="60" rx="118" ry="38" fill="url(#bl-nestB)" stroke="#2a1a08" stroke-width=".7"/>`
+      + `${moss}<ellipse cx="130" cy="58" rx="84" ry="20" fill="url(#bl-hollow)"/><g fill="none" stroke-linecap="round" opacity=".9">${tw}</g></svg>`;
+}
+const eggHtml = () => `<div class="bl-so-nback">${nestPartSvg(false)}</div><div class="bl-so-eggb">${eggHalfSvg(false)}</div><div class="bl-so-eggt">${eggHalfSvg(true)}</div>`
+  + `<div class="bl-so-ek bl-so-ek0">${crackSvg(0)}</div><div class="bl-so-ek bl-so-ek1">${crackSvg(1)}</div>`;
+const eggParts = (S) => ["nback", "eggb", "eggt", "ek0", "ek1", "nfront"].map((k) => S.$(`.bl-so-${k}`));
+
+// 夥伴推來一顆蛋：苔巢升上來、蛋從右邊滾進巢裡、晃一下、一句話。演完自己 resolve（點一下快轉）。
+async function eggCame(n) {
+  await G.ready();
+  const S = session("egg");
+  S.root.innerHTML = `${defs(S.n, AMBER_DEFS + EGG_DEFS)}${rid(stageHtml(`<div class="bl-so-glow">${glowSvg}</div>${eggHtml()}<div class="bl-so-nfront">${nestPartSvg(true)}</div><div class="bl-so-name"></div>`), S.n)}`;
+  await css();
+  if (S.dead) return;
+  const dim = S.$(".bl-so-dim"), x = S.$(".bl-so-x"), glow = S.$(".bl-so-glow"), name = S.$(".bl-so-name");
+  const [nb, eb, et, k0, k1, nf] = eggParts(S), egg = [eb, et];
+  for (const el of [dim, x, glow, name, nb, eb, et, k0, k1, nf]) el.style.opacity = "0";
+  const pt = (() => { try { return G.party().map((id) => G.species(id)).filter(Boolean); } catch { return []; } })();
+  const who = pt.length ? pt[Math.floor(Math.random() * pt.length)] : null;
+  name.innerHTML = `<h2 class="bl-so-nzh">${n > 1 ? `${cn(n)}顆蛋` : "一顆蛋"}</h2><p class="bl-so-ncap">${esc(who ? `隨行的${who.zh}推來的` : "悄悄出現在苔巢裡")}</p>`;
+  document.body.append(S.root);
+  fitStage(S);
+  S.on(window, "resize", () => fitStage(S));
+  S.on(S.root, "click", (e) => { if (e.target instanceof Element && e.target.closest(".bl-so-x")) { S.skip(); S.halt = true; return; } S.skip(); });
+  S.play(dim, [{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+  S.play(x, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 200 });
+  const rise = { duration: 700, easing: "cubic-bezier(.2,.8,.3,1)" };
+  await moveAll(S, [nb, nf], [{ opacity: 0, transform: "translateY(80px)" }, { opacity: 1, transform: "translateY(0)" }], rise);
+  // 從右邊滾進來（轉兩圈半，落進巢裡彈一下）
+  await moveAll(S, egg, [
+    { opacity: 0, transform: "translate(250px,-40px) rotate(560deg)" },
+    { opacity: 1, transform: "translate(90px,-26px) rotate(250deg)", offset: 0.4 },
+    { opacity: 1, transform: "translate(0,-14px) rotate(-8deg)", offset: 0.82 },
+    { opacity: 1, transform: "translate(0,0) rotate(0deg)" }], { duration: 1300, easing: "cubic-bezier(.3,.5,.4,1)" });
+  if (S.halt) { S.end(); return; }
+  S.play(glow, [{ opacity: 0, transform: "scale(.5)" }, { opacity: 0.75, transform: "scale(1)" }], { duration: 900, easing: "ease-out" });
+  await moveAll(S, egg, [{ transform: "rotate(0deg)" }, { transform: "rotate(-6deg)" }, { transform: "rotate(5deg)" }, { transform: "rotate(-2deg)" }, { transform: "rotate(0deg)" }], { duration: 760, easing: "ease-in-out" });
+  await S.play(name, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 480, easing: "ease-out" });
+  await S.wait(2200);
+  const out = [{ opacity: 1 }, { opacity: 0 }];
+  await Promise.all([dim, x, glow, name, nb, eb, et, nf].map((el) => S.play(el, out, { duration: RM ? 1 : 360 })));
+  S.end();
+}
+export function playEggCame(n = 1) { return enqueue(() => eggCame(n)); }
+
+// 孵化：蛋在巢裡晃、裂兩道、上半殼掀開、光、幼體從巢裡升起來、名字。一隻一隻，點一下換下一隻；最後一隻點了才關。
+async function hatched(list) {
+  const inds = (Array.isArray(list) ? list : []).filter((x) => x && x.id);
+  if (!inds.length) return;
+  await G.ready();
+  const S = session("hatch");
+  S.root.innerHTML = `${defs(S.n, AMBER_DEFS + EGG_DEFS)}${rid(stageHtml(`<div class="bl-so-rays">${raysSvg}</div><div class="bl-so-glow">${glowSvg}</div><div class="bl-so-halo"></div>${eggHtml()}<div class="bl-so-fig is-nest"></div><div class="bl-so-nfront">${nestPartSvg(true)}</div><div class="bl-so-name"></div>`), S.n)}`;
+  const figs = await Promise.all(inds.map(async (ind) => {
+    const sp = G.species(ind.id) || { zh: ind.id };
+    let el = null;
+    try {
+      const A = await artInfo(ind.id);
+      if (A) { el = artEl(A, { view: "engraving", form: ind.form || undefined, alt: sp.zh }); await decodeEl(el, { timeout: 3000 }); }
+    } catch { el = null; }
+    return { sp, el };
+  }));
+  await css();
+  if (S.dead) return;
+  const dim = S.$(".bl-so-dim"), x = S.$(".bl-so-x"), glow = S.$(".bl-so-glow"), rays = S.$(".bl-so-rays"), fig = S.$(".bl-so-fig"), name = S.$(".bl-so-name"), halo = S.$(".bl-so-halo");
+  const [nb, eb, et, k0, k1, nf] = eggParts(S), egg = [eb, et, k0, k1];
+  for (const el of [dim, x, glow, rays, fig, name, halo, nb, eb, et, k0, k1, nf]) el.style.opacity = "0";
+  document.body.append(S.root);
+  fitStage(S);
+  S.on(window, "resize", () => fitStage(S));
+  let closing = false;
+  S.on(S.root, "click", (e) => {
+    if (e.target instanceof Element && e.target.closest(".bl-so-x")) { closing = true; S.skip(); S.tapped(); return; }
+    if (!S.tapped()) S.skip();
+  });
+  const wob = (a, d) => moveAll(S, egg, [{ transform: "rotate(0deg)" }, { transform: `rotate(${-a}deg)` }, { transform: `rotate(${a}deg)` }, { transform: `rotate(${-a / 2}deg)` }, { transform: "rotate(0deg)" }], { duration: d, easing: "ease-in-out" });
+  for (let i = 0; i < figs.length && !S.dead; i++) {
+    const g = figs[i];
+    fig.replaceChildren(...(g.el ? [g.el] : []));
+    if (g.el) g.el.style.opacity = "1";
+    name.innerHTML = `<h2 class="bl-so-nzh">${esc(g.sp.zh)}</h2>${g.sp.de ? `<p class="bl-so-nde">${esc(g.sp.de)}</p>` : ""}<p class="bl-so-ncap">從蛋裡孵出來了</p>`;
+    if (!closing) {
+      // 1. 苔巢與蛋升上來（第一隻才淡入底）
+      if (i === 0) { S.play(dim, [{ opacity: 0 }, { opacity: 1 }], { duration: 300 }); S.play(x, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 200 }); }
+      for (const el of [eb, et]) { el.style.opacity = "1"; el.style.transform = "none"; }
+      for (const el of [k0, k1]) { el.style.opacity = "0"; el.style.transform = "none"; }
+      await moveAll(S, [nb, nf, eb, et], [{ opacity: 0, transform: "translateY(90px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 720, easing: "cubic-bezier(.2,.8,.3,1)" });
+      await S.wait(260);
+      // 2. 晃、裂一道、再晃、裂第二道
+      await wob(5, 620);
+      S.play(k0, [{ opacity: 0 }, { opacity: 1 }], { duration: 120 });
+      await S.wait(420);
+      await wob(8, 560);
+      S.play(k1, [{ opacity: 0 }, { opacity: 1 }], { duration: 120 });
+      await S.wait(360);
+      // 3. 上半殼掀開、光從殼裡出來
+      S.play(glow, [{ opacity: 0, transform: "translateY(120px) scale(.4)" }, { opacity: 1, transform: "translateY(0) scale(1)" }], { duration: 1000, easing: "ease-out" });
+      S.play(rays, [{ opacity: 0, transform: "rotate(0deg) scale(.6)" }, { opacity: 0.8, transform: "rotate(12deg) scale(1)" }], { duration: 1500, easing: "ease-out" });
+      await moveAll(S, [et, k0, k1], [{ opacity: 1, transform: "translate(0,0) rotate(0deg)" }, { opacity: 0, transform: "translate(70px,-130px) rotate(38deg)" }], { duration: 620, easing: "cubic-bezier(.3,.6,.4,1)" });
+      S.loop(glow, [{ opacity: 1 }, { opacity: 0.7 }, { opacity: 1 }], { duration: 1600, easing: "ease-in-out" });
+      // 4. 幼體從巢裡升起來、下半殼沉下去、名字
+      S.play(eb, [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(30px)" }], { duration: 700, easing: "ease-in" });
+      if (i === 0) S.play(halo, [{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "scale(1)" }], { duration: 1000, easing: "ease-out" });
+      await S.play(fig, [{ opacity: 0, transform: "translateY(150px) scale(.4)" }, { opacity: 1, transform: "translateY(0) scale(1)" }], { duration: 1000, easing: "cubic-bezier(.2,.8,.3,1)" });
+      await S.play(name, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 480, easing: "ease-out" });
+      await S.tap();
+    }
+    if (closing || i === figs.length - 1) break;
+    await Promise.all([
+      S.play(fig, [{ opacity: 1 }, { opacity: 0 }], { duration: 380 }),
+      S.play(name, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }),
+      S.play(glow, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }),
+      S.play(rays, [{ opacity: 0.8 }, { opacity: 0 }], { duration: 300 }),
+    ]);
+    S.unfast(); // 下一隻照常演（快轉只算這一隻）
+  }
+  const out = [{ opacity: 1 }, { opacity: 0 }];
+  await Promise.all([dim, x, glow, rays, fig, name, halo, nb, nf, eb].map((el) => S.play(el, out, { duration: RM ? 1 : 320 })));
+  S.end();
+}
+export function playHatched(list) { return enqueue(() => hatched(list)); }
+
+export const SOCIETY = "society.js 2026-12-09 v2";

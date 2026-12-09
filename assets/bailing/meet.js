@@ -1405,13 +1405,15 @@ export function openMeet(uid, { onClose } = {}) {
   async function society(result) {
     if (result !== "caught" && result !== "fled") return;
     const evs = fxAll.filter((e) => e && (e.t === "amber_found" || e.t === "letter_done"));
+    const hat = fxAll.filter((e) => e && e.t === "hatch" && e.id).map((e) => ({ id: e.id })); // 三、12：這次遭遇後蛋孵了
+    if (hat.length) evs.push({ t: "hatch", list: hat });
     if (!evs.length) return;
     const so = soMod || (await Promise.race([soP, new Promise((r) => setTimeout(() => r(null), 3000))]));
     for (const e of evs) {
       if (!so || dead || (closing && closing.sent)) return;
-      const fn = e.t === "amber_found" ? so.playAmberFound : so.playLetterDone;
+      const fn = e.t === "hatch" ? so.playHatched : e.t === "amber_found" ? so.playAmberFound : so.playLetterDone;
       if (typeof fn !== "function") continue;
-      try { await Promise.race([Promise.resolve(fn(e)), new Promise((r) => setTimeout(r, 120000))]); } catch { /* 學會那段出錯：照常回觀測鏡 */ }
+      try { await Promise.race([Promise.resolve(fn(e.t === "hatch" ? e.list : e)), new Promise((r) => setTimeout(r, 120000))]); } catch { /* 學會那段出錯：照常回觀測鏡 */ }
     }
   }
   function closeX() {
