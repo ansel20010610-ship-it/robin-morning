@@ -29,9 +29,10 @@ html.bl-gd-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); }
   -webkit-overflow-scrolling: touch; overscroll-behavior: contain; scrollbar-width: none; }
 .bl-gd-scroll::-webkit-scrollbar { display: none; }
 .bl-gd-paper { position: relative; width: min(372px, calc(100% - 24px)); margin: 0 auto; padding: 22px 20px 30px; box-sizing: border-box;
-  background: #efe2c4 url("art/kupfer/page/paper.svg") 50% 0 / 100% auto repeat-y;
+  background: radial-gradient(120% 40% at 50% 0%, rgba(255, 248, 228, .55), rgba(255, 248, 228, 0) 70%),
+              radial-gradient(140% 100% at 50% 50%, rgba(0, 0, 0, 0) 60%, rgba(120, 84, 30, .16) 100%), #efe2c4; /* 圖鑑那張 paper.svg 是帶框的整頁紙，直向重複會讓框穿過字：這裡只用紙色 */
   box-shadow: 0 18px 30px -12px rgba(0, 0, 0, .8), 0 3px 8px rgba(0, 0, 0, .45); }
-.bl-gd-paper::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(184, 134, 46, .55); pointer-events: none; }
+.bl-gd-paper::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(184, 134, 46, .7); box-shadow: inset 0 0 0 3px #efe2c4, inset 0 0 0 3.6px rgba(184, 134, 46, .45); pointer-events: none; }
 .bl-gd-tail { height: calc(var(--bl-gd-sb) + 150px); }
 
 .bl-gd-head { text-align: center; padding: 6px 0 4px; }
@@ -138,7 +139,8 @@ html.bl-gd-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); }
 .bl-gd-shinies { display: flex; justify-content: center; gap: 12px; }
 .bl-gd-shiny { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .bl-gd-shiny b { font-size: 12px !important; color: #5a4022 !important; letter-spacing: .1em; }
-.bl-gd-sil { display: block; width: 88px; height: 66px; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; opacity: 0; transition: opacity .45s ease-out;
+.bl-gd-plate { display: block; padding: 6px 8px; background: radial-gradient(circle at 50% 40%, #4a4234, #2a241a); border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(184, 134, 46, .6); }
+.bl-gd-sil { display: block; width: 80px; height: 60px; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; opacity: 0; transition: opacity .45s ease-out;
   box-shadow: inset 0 0 0 40px rgba(255, 255, 255, .05); }
 .bl-gd-sil.is-in { opacity: 1; }
 
@@ -146,12 +148,12 @@ html.bl-gd-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); }
 .bl-gd-party { display: flex; justify-content: center; gap: 10px; }
 .bl-gd-pcell { position: relative; width: 74px; height: 74px; border-radius: 50%; overflow: hidden; background: #f6ecd2; box-shadow: inset 0 0 0 2px #b8862e, 0 1px 3px rgba(40, 24, 6, .35); }
 .bl-gd-pcell.is-empty { background: rgba(246, 236, 210, .45); box-shadow: inset 0 0 0 1.2px rgba(184, 134, 46, .55); }
-.bl-gd-pcell > * { opacity: 0; transition: opacity .45s ease-out; transform: scale(1.35); }
+.bl-gd-pcell > * { opacity: 0; transition: opacity .45s ease-out; transform: scale(.92); }
 .bl-gd-pcell.is-in > * { opacity: 1; }
 
 /* 學會的信（society.js 畫的那枚） */
 .bl-gd-letter { position: relative; display: flex; width: 80px; height: 72px; align-items: center; justify-content: center; pointer-events: none; }
-.bl-gd-letter > * { max-width: 100%; max-height: 100%; }
+.bl-gd-letter > * { transform: scale(1.7); }
 
 @media (prefers-reduced-motion: reduce) {
   .bl-guide, .bl-gd-art > *, .bl-gd-sil, .bl-gd-pcell > *, .bl-gd-scene img { transition: none; }

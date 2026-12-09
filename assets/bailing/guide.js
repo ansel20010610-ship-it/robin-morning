@@ -13,9 +13,9 @@
 // 不能卡：一張紙一條直捲；圖框先留固定高度（iPhone 沒有捲動錨定），生靈圖捲到附近（IntersectionObserver，前後 700 px）
 // 才經 art.js 解碼、解完才淡入；同一隻只抓一次。動畫只動 opacity。
 import * as G from "./game.js";
-import { defsSvg, closeSvg, WOOD, bellSvg, silverSvg, vialSvg, ringSvg, sealSvg, postmarkSvg, bezelSvg, twToday, SHINY } from "./try.js";
+import { defsSvg, closeSvg, WOOD, bellSvg, silverSvg, vialSvg, ringSvg, sealSvg, postmarkSvg, bezelSvg, twToday } from "./try.js";
 import { fluteSvg } from "./meet.js";
-import { artInfo, artEl, decodeEl } from "./art.js";
+import { artInfo, artEl, decodeEl, SHINY } from "./art.js"; // SHINY：異色色票只寫在 art.js（try.js 那個同名的是舊形狀）
 import { lensFace } from "./lens.js";
 
 const RM = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -244,7 +244,7 @@ function chapters(D) {
           `研究滿要做到這幾件：<ul class="bl-gd-ul">${research}</ul>`,
           "左右滑換一頁，左上銅鈕回目錄。往下捲是同一張紙的背面：出處、球探報告、蹤跡、生態。"] },
       { key: "evolve", h: "靈露與進化",
-        fig: `<div class="bl-gd-frames is-line">${frame(DEMO[0], "sketch", `${zhNum(ev["1to2"] ?? 3)}滴`)}${frame(DEMO[1], "sketch", `${zhNum(ev["2to3"] ?? 5)}滴`)}${frame(DEMO[2], "sketch", "")}</div>`,
+        fig: `<div class="bl-gd-frames is-line">${frame(DEMO[0], "sketch", "第一階")}${frame(DEMO[1], "sketch", "第二階")}${frame(DEMO[2], "sketch", "第三階")}</div>`,
         p: ["已經收過的再收到一次，會變成那條線的一滴靈露；偶爾還附一口花蜜或一片碎片。",
           `第一階滴滿${zhNum(ev["1to2"] ?? 3)}滴、第二階滴滿${zhNum(ev["2to3"] ?? 5)}滴，在圖鑑牠那一頁長按，當場進化。`, "進化後的樣子，野外偶爾也遇得到。"] },
       { key: "forms", h: "形態、代表與名字",
@@ -252,7 +252,7 @@ function chapters(D) {
         p: ["有些種會隨季節或天氣換樣子；收過的形態，在圖鑑可以切換。", "同一種收了不只一隻，郵戳會疊成一疊；點那一疊，換一隻當代表。",
           `點名字就能替牠取名，最多${zhNum(G.NAME_MAX || 12)}個字。`] },
       { key: "shiny", h: "異色",
-        fig: `<div class="bl-gd-shinies">${["moon", "gold", "blue"].map((k) => `<span class="bl-gd-shiny"><span class="bl-gd-sil" data-mask="${esc(ART("molch2/silhouette.svg"))}" style="background-color:${SHINY[k] || "#ccc"}"></span><b>${esc(R.shiny?.kinds?.[{ moon: "moonwhite", gold: "goldleaf", blue: "blueware" }[k]] || "")}</b></span>`).join("")}</div>`,
+        fig: `<div class="bl-gd-shinies">${["moon", "gold", "blue"].map((k) => `<span class="bl-gd-shiny"><span class="bl-gd-plate"><span class="bl-gd-sil" data-mask="${esc(ART("molch2/silhouette.svg"))}" style="background-color:${SHINY[k] || "#ccc"}"></span></span><b>${esc(R.shiny?.kinds?.[{ moon: "moonwhite", gold: "goldleaf", blue: "blueware" }[k]] || "")}</b></span>`).join("")}</div>`,
         p: [`大約${oneIn(R.shiny?.rate ?? 1 / 120)}隻裡有一隻是異色：${Object.values(R.shiny?.kinds || {}).join("、")}。`, "異色那一頁傾斜手機，光會從牠身上滑過。", "第一次收到異色，學會送你一枚金笛秘印。"] },
     ] },
     { key: "world", title: "天地與日子", secs: [
