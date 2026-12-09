@@ -120,10 +120,11 @@ async function ask(req, env, code) {
 // /{code}/bl-ask {member, id, q} answers a question about one species of 百靈誌, in a short letter from Dr. Anton Amsel of
 // the (made-up) 維也納百靈博物學會: from that species' entry in species.json first; what the entry does not say he may
 // reason out, saying it is his guess. Same gate and the same 40-a-day count as 問這篇 (one budget for both); the Worker
-// fetches the entry from the paper itself (the phone sends only the id), sends only that one species (not what it grows
-// into, nor its odds), and keeps nothing.
+// fetches the entry from the paper itself (the phone sends the id, and the 出沒 line exactly as the page shows it, so the
+// codes are put into words in one place: book.js whereText), sends only that one species (not what it grows into, nor
+// its odds), and keeps nothing.
 const BL_RAR = { common: "常見", uncommon: "少見", rare: "稀有", legendary: "傳說", amber: "琥珀" };
-function blEntry(D, id) {
+function blEntry(D, id, where) {
   const sp = (D?.species || []).find((x) => x && x.id === id);
   if (!sp) return null;
   const fam = D.families?.[sp.family] || {}, sc = sp.scout || {};
@@ -132,7 +133,7 @@ function blEntry(D, id) {
     `名字：${sp.zh || ""}（${sp.de || ""}；學名 ${sp.latin || ""}）`,
     `族：${fam.zh || sp.family || ""}`, `稀有度：${BL_RAR[sp.rarity] || ""}`, sp.length_cm != null && `身長：${sp.length_cm} 公分`,
     sp.perch && `在溫室裡愛待的地方：${sp.perch}`, sp.look && `外觀：${sp.look}`,
-    sp.where && `出沒（代碼）：${JSON.stringify(sp.where)}`, sp.window && `只在這種時候現身（代碼）：${sp.window}`,
+    where && `出沒：${where}`, sp.window && D.windows?.[sp.window]?.zh && `只在這種時候現身：${D.windows[sp.window].zh}`,
     forms && `形態：${forms}`,
     sc.temper && `性格：${sc.temper}`, sc.likes && `偏好：${sc.likes}`, sc.report && `球探報告：${sc.report}`,
     sp.trace && `蹤跡：${sp.trace.kind || ""}，${sp.trace.text || ""}`,
@@ -148,6 +149,7 @@ async function blAsk(req, env, code) {
   let body;
   try { body = await req.json(); } catch { return json({ error: "bad json" }, 400); }
   const { member, id } = body || {}, q = typeof body?.q === "string" ? body.q.trim() : "";
+  const where = typeof body?.where === "string" ? body.where.replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 120) : "";
   if (typeof member !== "string" || !/^[A-Z2-9]{8}$/.test(member) || typeof id !== "string" || !/^[a-z][a-z0-9_]{1,30}$/.test(id)) return json({ error: "bad request" }, 400);
   if (!q || q.length > 300) return json({ error: "1 to 300 characters" }, 400);
   const nest = await env.NEST.get(code, "json");
@@ -158,7 +160,7 @@ async function blAsk(req, env, code) {
   await env.NEST.put(ck, String(used + 1), { expirationTtl: 2 * 864e2 });
   const r = await fetch(`${SITE}/assets/bailing/species.json`, { cf: { cacheTtl: 300 } });
   if (!r.ok) return json({ error: "no such species" }, 404);
-  const entry = blEntry(await r.json().catch(() => null), id);
+  const entry = blEntry(await r.json().catch(() => null), id, where);
   if (!entry) return json({ error: "no such species" }, 404);
   const system = [
     { type: "text", text: "你是維也納百靈博物學會的阿姆澤爾博士（Dr. Anton Amsel），年長的博物學家，學問深、待人溫和，說話偶爾帶點學究氣，會順口提拉丁學名。學會和這些生靈都是故事裡的，但「名字的出處」講的音樂、文學、歷史是真的。問你問題的是學會在台中的通信會員，一律稱「您」。他在圖鑑讀下面這一種生靈時問了一個問題：先根據下面的資料回答。資料沒寫的事，可以照牠的習性推想，但要讓讀的人分得出哪句是學會的記載、哪句是你的推想（例如明說「以下是我的推想」），不要說得像定論；問題跟這一種無關，也照樣用博士的口氣簡短回答。不要跳出角色，不要提到資料、代碼或系統。用繁體中文寫成一段短信，80–200 字，不用標題、不列點、不用 Markdown。" },

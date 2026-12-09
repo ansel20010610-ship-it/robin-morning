@@ -1059,7 +1059,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     if (held) { held = false; return; } // 長按進化放手的那一下
     const p = pageOf(t);
     if (!p || moving) return;
-    if (t.closest(".bl-bk-ask")) { if (p.sp) import("./ask.js").then((m) => m.openAsk(p.sp)).catch(() => {}); return; } // 三、13 問博物學家
+    if (t.closest(".bl-bk-ask")) { if (p.sp) import("./ask.js").then((m) => m.openAsk(p.sp, whereText(p.sp, D))).catch(() => {}); return; } // 三、13 問博物學家（出沒照頁面那一行送）
     const mb = t.closest(".bl-bk-mate"); // 三、12：帶牠隨行／不帶牠了
     if (mb) { if (!mb.disabled && p.id) toggleMate(p.id); return; }
     const cell = t.closest(".bl-bk-cell");

@@ -31,7 +31,7 @@ const day = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
 
 { // 1 正常問
   const env = env0();
-  const r = await post(env, { member: ME, id: "fuenfton1", q: "牠為什麼只會一個音？" });
+  const r = await post(env, { member: ME, id: "fuenfton1", q: "牠為什麼只會一個音？", where: "晴天或陰天的晨、晝，在窗簷或溫室林緣；一年四季都有。" });
   const j = await r.json();
   ok(r.status === 200 && j.a === "這個問題問得好。", "1 正常問回 {a}");
   const req = sent.at(-1), sys = req.system.map((x) => x.text).join("\n");
@@ -39,6 +39,7 @@ const day = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
   ok(sys.includes("五音雛雀") && sys.includes("Pentaphonus monotonus") && sys.includes("魔笛"), "1 只帶這一種的資料（名字、學名、出處）");
   ok(!sys.includes("五音雀") && !sys.includes("fuenfton2") && !/chance|drawnBy/.test(sys), "1 不帶下一階與機率");
   ok(!sys.includes("灰喉小鶯"), "1 不帶別種");
+  ok(sys.includes("出沒：晴天或陰天的晨、晝，在窗簷或溫室林緣") && !/eaves|edge|"habitat"/.test(sys), "1 出沒照頁面那一行、不送代碼");
   ok(req.messages[0].content === "牠為什麼只會一個音？", "1 問題原樣送出");
   ok(req.model === "claude-opus-5-5", "1 跟問這篇同一個模型");
   ok(env.NEST.m.get(`ask:${CODE}:${day}`) === "1", "1 記在問這篇同一個每日計數");
@@ -69,6 +70,13 @@ const day = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
   ok(typeof j.a === "string" && j.a.length > 0, "4 拒答也回一句");
   reply = { status: 200, body: { content: [{ type: "text", text: "長".repeat(3000) }], stop_reason: "end_turn" } };
   ok((await (await post(env0(), { member: ME, id: "fuenfton1", q: "?" })).json()).a.length === 1000, "4 太長截在 1000 字");
+}
+{ // 4b 特別時段用種類表的中文；出沒太長截掉、換行拿掉
+  await post(env0(), { member: ME, id: "schwan", q: "?", where: "甲\n乙" + "長".repeat(300) });
+  const sys = sent.at(-1).system.map((x) => x.text).join("\n");
+  ok(sys.includes("只在這種時候現身：滿月前後") && !sys.includes("fullMoon"), "4b 特別時段寫中文");
+  const line = sys.split("\n").find((l) => l.startsWith("出沒："));
+  ok(line && line.length <= 3 + 120 && line.includes("甲 乙"), "4b 出沒截在 120 字、換行拿掉");
 }
 { // 5 每一種都組得出資料、都不漏下一階
   const D = JSON.parse(SPECIES), byId = Object.fromEntries(D.species.map((s) => [s.id, s]));

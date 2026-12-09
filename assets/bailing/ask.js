@@ -2,7 +2,7 @@
 // 打一個問題，維也納百靈博物學會的阿姆澤爾博士寫一段短信回答（scripts/nest-worker.js POST /{code}/bl-ask；Claude、社長的
 // Console 額度；跟「問這篇」共用每天 40 題）。做法照「問這篇」（app.js askBox）：三顆現成問題只填字、手機留每一種最近 5 則、
 // 「清除問答」按兩次才清；伺服器不留問題。
-//   openAsk(sp)：sp＝species.json 的那一筆（book.js 傳進來）。
+//   openAsk(sp, where)：sp＝species.json 的那一筆、where＝頁面上「出沒」那一行（book.js whereText；伺服器不再自己翻代碼）。
 //   驗收台：window.__blAsk = async (id, q) => ({ status, json }) 就不連網（預覽站沒有這條路由，社長按 Deploy 才有）。
 import { esc, store, toast, paragraphs, within } from "../util.js";
 
@@ -22,12 +22,12 @@ function api() {
     .then((c) => (c && c.nest && typeof c.nest.api === "string" ? c.nest.api.replace(/\/+$/, "") : null)).catch(() => null);
   return apiP.then((a) => { if (!a) apiP = null; return a; });
 }
-async function send(id, q) {
+async function send(id, q, where) {
   if (typeof window.__blAsk === "function") { try { return await window.__blAsk(id, q); } catch { return null; } }
   const n = store.get("nest"), base = await api();
   if (!n || typeof n.code !== "string" || !n.me || !base) return { status: 503, json: {} };
   try {
-    const r = await fetch(`${base}/${encodeURIComponent(n.code)}/bl-ask`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ member: n.me, id, q }), ...within(60000) });
+    const r = await fetch(`${base}/${encodeURIComponent(n.code)}/bl-ask`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ member: n.me, id, q, where }), ...within(60000) });
     return { status: r.status, json: await r.json().catch(() => ({})) };
   } catch { return null; }
 }
@@ -38,7 +38,7 @@ const errText = (r) => !r ? "沒寄到，問題還留著" : r.status === 429 ? "
 
 const qaHtml = (x) => `<div class="bl-ak-qa"><p class="bl-ak-q">${esc(x.q)}</p><div class="bl-ak-a">${paragraphs(x.a)}<p class="bl-ak-sig">—— A. Amsel</p></div></div>`;
 
-export async function openAsk(sp) {
+export async function openAsk(sp, where = "") {
   if (!sp || !sp.id || document.querySelector(".bl-ak")) return;
   await css();
   const all = store.get("bl.ask", {}), mine = Array.isArray(all[sp.id]) ? all[sp.id] : [];
@@ -81,7 +81,7 @@ export async function openAsk(sp) {
     const q = ta.value.trim();
     if (!q) { toast("先寫一個問題"); return; }
     btn.disabled = true; wait.hidden = false;
-    const r = await send(sp.id, q);
+    const r = await send(sp.id, q, String(where || ""));
     if (!r || r.status !== 200 || !r.json?.a) toast(errText(r));
     else {
       const x = { q, a: String(r.json.a) }, cur = store.get("bl.ask", {});
