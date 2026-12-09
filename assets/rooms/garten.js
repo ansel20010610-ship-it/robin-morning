@@ -77,9 +77,13 @@ function inQuad(q, [x, y]) { // 凸四邊形裡面
 // 池底在兩站都被水面擋著（錨點 visible 0）：只畫落在水面四角裡、房名那一條以上的（池底看不到時＝擺在看得到的水面下緣；回報給主線）。
 const COIN_CAP = 160, COIN_U = 1000, COIN_PX = 30; // 盒子 1000 單位＝水面內接正方形（約 3.4 m），一枚 30 單位（約 10 cm 寬的金幣光斑）
 const rnd = (i, s) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
+// 噴泉的柱腳站在池心（garten.py：底座半徑約 0.44 m，正方形半邊 1.70 m）：從池前看，它後面那一條池底被擋著，硬幣不擺在那一條（|u − 0.5| < 0.16）
+const FOUNTAIN_U = 0.16;
 export function coinAt(i) {
-  const a = rnd(i, 1) * Math.PI * 2, r = Math.sqrt(rnd(i, 2)) * 0.44;
-  return [0.5 + r * Math.cos(a), 0.28 + 0.5 * r * Math.sin(a)]; // u 0.06～0.94、v 0.06～0.50
+  for (let j = 0; ; j++) {
+    const a = rnd(i + j * 9973, 1) * Math.PI * 2, r = Math.sqrt(rnd(i + j * 9973, 2)) * 0.44, u = 0.5 + r * Math.cos(a);
+    if (Math.abs(u - 0.5) >= FOUNTAIN_U || j > 40) return [u, 0.28 + 0.5 * r * Math.sin(a)]; // u 0.06～0.94、v 0.06～0.50
+  }
 }
 function coinHtml(i, st, cls = "") {
   const [u, v] = coinAt(i), floor = item(st, "garden.pool.floor"), water = item(st, "garden.pool.water");
@@ -182,14 +186,14 @@ function cardHtml(span, open, pick, cal) {
     <div class="${K}-top"><div class="${K}-de">WUNSCHBRUNNEN</div><div class="${K}-zh">許願</div><div class="${K}-orn">· ❦ ·</div></div>
     <textarea class="${K}-wish" rows="2" maxlength="60" placeholder="寫一句願望（不寫也可以，只投一枚硬幣）" aria-label="願望"></textarea>
     <div class="${K}-lbl">${open ? "挑一天" : "幾時浮上來"}</div>
-    ${open ? calHtml(cal, pick) : `<div class="${K}-coins">${SPANS.map(([k, zh]) => `<button type="button" class="${K}-cn${!pick && k === span ? ` ${K}-on` : ""}" data-span="${k}" aria-pressed="${!pick && k === span}"><b>${zh}</b><i></i></button>`).join("")}</div>`}
+    ${open ? calHtml(cal, due) : `<div class="${K}-coins">${SPANS.map(([k, zh]) => `<button type="button" class="${K}-cn${!pick && k === span ? ` ${K}-on` : ""}" data-span="${k}" aria-pressed="${!pick && k === span}"><b>${zh}</b><i></i></button>`).join("")}</div>`}
     <div class="${K}-silver"><button type="button" data-do="${open ? "spans" : "cal"}">${open ? "‹ 回到四枚金幣" : "挑一天…"}</button></div>
     <div class="${K}-date">浮上來的那天<b>${zhDate(due)}</b></div>
     <div class="${K}-toss"><button type="button" data-do="toss">投進池裡</button><small>只存在這支手機</small></div>
   </div>`;
 }
 const MON = ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"];
-function calHtml(cal, pick) {
+function calHtml(cal, pick) { // pick：現在選的那一天（挑過的，或四枚金幣算出來的）
   const first = addDays(today(), 1), [y0] = ymd(first), [y, m] = cal, lead = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(), n = daysIn(y, m);
   const minYM = first.slice(0, 7), ym = iso(y, m, 1).slice(0, 7), maxY = y0 + 4;
   let g = ["日", "一", "二", "三", "四", "五", "六"].map((w) => `<span class="${K}-w">${w}</span>`).join("") + "<span></span>".repeat(lead);

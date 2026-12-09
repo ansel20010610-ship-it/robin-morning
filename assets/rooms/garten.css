@@ -3,7 +3,7 @@
    只動 transform 與 opacity；不用 blend mode、filter。 */
 
 /* ——— 池底的硬幣：1000×1000 的盒子貼在池底四角（quadMatrix），一枚是一個圓，透視交給轉換 ——— */
-.pl-garten-floor { left: 0; top: 0; width: 1000px; height: 1000px; transform-origin: 0 0; pointer-events: none; opacity: calc(.5 + .4 * min(1, var(--l, 1))); }
+.pl-garten-floor { left: 0; top: 0; width: 1000px; height: 1000px; transform-origin: 0 0; pointer-events: none; opacity: calc(.36 + .36 * min(1, var(--l, 1))); }
 .pl-garten-coin { position: absolute; width: 30px; height: 30px; border-radius: 50%; transform: rotate(var(--a, 0deg));
   background: radial-gradient(70% 70% at 34% 30%, #fbe7a9 0%, #d9b45f 42%, #a87f33 78%, #6e4f1a 100%);
   box-shadow: inset 0 0 0 3px rgba(255, 236, 170, .28), inset 0 0 0 4px rgba(90, 62, 16, .5), 0 3px 4px rgba(10, 20, 16, .45); }
@@ -87,3 +87,5 @@
 .pl-garten-yrs { display: flex; justify-content: center; gap: 2px; margin: 8px 0 6px; font-family: "Palatino", "Cormorant Garamond", Georgia, serif; }
 .pl-garten-yrs button { padding: 4px 9px; border: 0; background: none; font-family: inherit !important; font-size: 14px; color: #a99d82 !important; border-bottom: 1.5px solid transparent; }
 .pl-garten-yrs button.pl-garten-on { color: #f7e3a8 !important; border-bottom-color: #e2c47e; }
+/* 浮上來的那一則：在水面上方打開（不貼頂） */
+.pl-garten-risen { top: 34%; max-height: calc(66% - 12px); }
