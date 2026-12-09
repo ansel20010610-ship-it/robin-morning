@@ -25,16 +25,41 @@
  },
  "alpha": true,
  "slots": {
-  "noon": "garten.pool/noon.603c8196.webp",
-  "night": "garten.pool/night.c462ea97.webp"
+  "sunrise": "garten.pool/sunrise.b0ff7e6b.webp",
+  "morning": "garten.pool/morning.4a05efc9.webp",
+  "noon": "garten.pool/noon.ab977fd5.webp",
+  "afternoon": "garten.pool/afternoon.f36ebe4e.webp",
+  "golden": "garten.pool/golden.8ee8436f.webp",
+  "dusk": "garten.pool/dusk.f05cf9dd.webp",
+  "night": "garten.pool/night.f7a6dea8.webp"
  },
  "bytes": {
+  "sunrise": {
+   "bytes": 262842,
+   "quality": 86
+  },
+  "morning": {
+   "bytes": 324158,
+   "quality": 86
+  },
   "noon": {
-   "bytes": 301140,
+   "bytes": 317046,
+   "quality": 86
+  },
+  "afternoon": {
+   "bytes": 337150,
+   "quality": 86
+  },
+  "golden": {
+   "bytes": 337346,
+   "quality": 86
+  },
+  "dusk": {
+   "bytes": 198234,
    "quality": 86
   },
   "night": {
-   "bytes": 160784,
+   "bytes": 232352,
    "quality": 86
   }
  },
@@ -100,15 +125,40 @@
     1.68
    ],
    "light": {
+    "sunrise": [
+     120,
+     109,
+     89
+    ],
+    "morning": [
+     151,
+     149,
+     141
+    ],
     "noon": [
-     156,
-     155,
-     147
+     153,
+     152,
+     144
+    ],
+    "afternoon": [
+     216,
+     202,
+     184
+    ],
+    "golden": [
+     207,
+     179,
+     148
+    ],
+    "dusk": [
+     45,
+     35,
+     29
     ],
     "night": [
-     148,
-     110,
-     84
+     54,
+     40,
+     35
     ]
    }
   },
@@ -172,15 +222,40 @@
    ],
    "r_m": 2.4,
    "light": {
+    "sunrise": [
+     90,
+     86,
+     74
+    ],
+    "morning": [
+     125,
+     134,
+     133
+    ],
     "noon": [
-     191,
-     194,
-     185
+     150,
+     161,
+     155
+    ],
+    "afternoon": [
+     148,
+     153,
+     144
+    ],
+    "golden": [
+     121,
+     116,
+     101
+    ],
+    "dusk": [
+     46,
+     35,
+     27
     ],
     "night": [
      50,
-     39,
-     32
+     38,
+     31
     ]
    }
   },
@@ -244,15 +319,40 @@
    ],
    "r_m": 2.4,
    "light": {
+    "sunrise": [
+     80,
+     76,
+     67
+    ],
+    "morning": [
+     123,
+     132,
+     128
+    ],
     "noon": [
-     201,
-     203,
-     192
+     151,
+     161,
+     153
+    ],
+    "afternoon": [
+     126,
+     131,
+     124
+    ],
+    "golden": [
+     104,
+     101,
+     88
+    ],
+    "dusk": [
+     44,
+     35,
+     27
     ],
     "night": [
-     50,
-     40,
-     33
+     47,
+     37,
+     30
     ]
    }
   },
@@ -316,15 +416,40 @@
     2.29
    ],
    "light": {
+    "sunrise": [
+     70,
+     63,
+     53
+    ],
+    "morning": [
+     131,
+     131,
+     125
+    ],
     "noon": [
-     151,
      150,
+     149,
      143
     ],
+    "afternoon": [
+     220,
+     207,
+     190
+    ],
+    "golden": [
+     218,
+     185,
+     151
+    ],
+    "dusk": [
+     72,
+     43,
+     26
+    ],
     "night": [
-     42,
-     34,
-     28
+     100,
+     58,
+     31
     ]
    }
   },
@@ -388,15 +513,40 @@
     -0.2
    ],
    "light": {
+    "sunrise": [
+     58,
+     54,
+     48
+    ],
+    "morning": [
+     129,
+     129,
+     120
+    ],
     "noon": [
      145,
      147,
      137
     ],
+    "afternoon": [
+     176,
+     169,
+     149
+    ],
+    "golden": [
+     111,
+     100,
+     82
+    ],
+    "dusk": [
+     47,
+     36,
+     26
+    ],
     "night": [
-     42,
-     33,
-     27
+     58,
+     39,
+     28
     ]
    }
   }
@@ -426,5 +576,13 @@
    "label": "許願池"
   }
  ],
- "label": "許願池"
+ "label": "許願池",
+ "depth": {
+  "file": "garten.pool/depth.f77ab879.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 1.578125
+ }
 }
