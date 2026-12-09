@@ -239,12 +239,15 @@ function keepNear(at) {
   depthKeep((u) => { const r = roomOf(u); return !r || near.has(r); });
 }
 
+// a room's own sky in .pl-sky (三、17 許願池): the room draws it for where the camera stands, at every paint and every frame of a walk
+const skyOwn = (pose, mix) => { const el = live.root.querySelector(".pl-sky"); for (const R of Object.values(ROOMS)) R.sky?.(el, pose, mix); };
 // the hour's light: the two pictures and the fade between them; the sky behind the panes (salon.js lightAt's sky)
 function paint() {
   if (!mounted() || live.moving || live.busy) return;
   const mix = nowMix(), st = live.box.querySelector(".pl-st"), [ia, ib] = st.querySelectorAll(".pl-im"), id = live.at;
   const { rise, set } = sunTimes(), L = lightAt(minutes(), rise, set);
   live.root.querySelector(".pl-sky").style.background = `linear-gradient(${L.sky.map((c, i) => `rgb(${c.map(Math.round).join(",")}) ${i * 33}%`).join(",")})`;
+  skyOwn([...P.ST[id].loc.slice(0, 2), P.ST[id].yaw || 0], mix);
   const same = live.mix && live.mix.a === mix.a && live.mix.b === mix.b;
   live.mix = mix;
   if (same) { ib.style.opacity = f(mix.t); return; }
@@ -797,6 +800,7 @@ async function glRun(segs, rigs, to, mix, last = true) {
     if (!glDraw(g, pose, weightsAt(p.r, pose), { F: F_PX, c: VP, dbg: PROBE.dbg, tone })) return false;
     for (const L of layers.values()) carryLayer(L, pose, L.id === p.s.A || L.id === p.s.B || L.id === p.s.S);
     live.pose = pose;
+    skyOwn(pose, mix);
     return true;
   };
   live.box.append(wrap);
