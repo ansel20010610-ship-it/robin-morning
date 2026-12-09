@@ -224,6 +224,14 @@ html.bl-bk-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播
 .bl-book .bl-bk-mate::before { content: ""; position: absolute; inset: -9px -4px; }
 .bl-book .bl-bk-mate.is-on { color: #7a1018; background: linear-gradient(180deg, #fff3cc 0%, #ebc06a 42%, #b8862e 100%); }
 .bl-book .bl-bk-mate[disabled] { opacity: .55; }
+/* 三、13「問博士」：跟隨行鈕同一款金色膠囊，並排 */
+.bl-bk-matewrap { gap: 10px; }
+.bl-book .bl-bk-ask { position: relative; display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 13px 0 11px; border: 0; border-radius: 12px;
+  font-family: "Noto Serif TC", serif; font-weight: 600; font-size: 12.5px; letter-spacing: .14em; color: #3b2508;
+  background: linear-gradient(180deg, #f6e2a8 0%, #d9b064 45%, #a97a2c 100%); box-shadow: inset 0 0 0 .6px rgba(60, 36, 8, .55), inset 0 1px 0 rgba(255, 246, 214, .7), 0 1px 1.5px rgba(40, 24, 4, .3);
+  -webkit-tap-highlight-color: transparent; }
+.bl-book .bl-bk-ask::before { content: ""; position: absolute; inset: -9px -4px; }
+.bl-book .bl-bk-ask svg { position: static; width: 13px; height: 13px; }
 .bl-bk-matedots { display: inline-flex; gap: 3.5px; }
 .bl-bk-matedots i { display: block; width: 6.5px; height: 6.5px; border-radius: 50%; box-shadow: inset 0 0 0 1px #5b3d12; }
 .bl-bk-matedots i.is-on { background: #5b3d12; box-shadow: none; }
