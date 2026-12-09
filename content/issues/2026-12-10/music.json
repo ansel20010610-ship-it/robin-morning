@@ -1,0 +1,310 @@
+{
+  "column": "music",
+  "date": "2026-12-10",
+  "title": "帕格尼尼《第 24 號隨想曲》：被借走最多次的旋律",
+  "dek": "五分鐘的小提琴獨奏，李斯特、布拉姆斯、拉赫曼尼諾夫都拿來改。",
+  "brief": "帕格尼尼的《第 24 號隨想曲》只有五分鐘左右，一把小提琴就能演完。後來的作曲家一個接一個把它的主題借去，李斯特、布拉姆斯、拉赫曼尼諾夫都寫過。今天沿著這條旋律，看它被借去哪些地方。",
+  "topic_key": "music:paganini-op1-24",
+  "updated_at": "2026-12-10T00:48:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "form": "walk",
+  "voice": "listener",
+  "hero": {
+    "type": "figure",
+    "id": "hero",
+    "kind": "document",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Paganini%2C_24_Capricci%2C_prima_edizione%2C_Ricordi_1820.jpg/1280px-Paganini%2C_24_Capricci%2C_prima_edizione%2C_Ricordi_1820.jpg",
+    "width": 1280,
+    "height": 1901,
+    "alt": "一頁泛黃的舊樂譜扉頁，邊緣有些破損，上方有鉛筆與藍色圓圈的館藏標記。正中是花體大字「24 Capricci」，底下依序是「Per Violino solo」「Composti e Dedicati」「Agli ARTISTI」「da Nicolò Paganini」，最下方一排小字寫著「OP. Ia」「MILANO」與出版商「Gio. Ricordi」；左下角另有一行紅筆手寫字。",
+    "caption": "《24 首隨想曲》1820 年 Ricordi 初版的扉頁掃描。「Composti e Dedicati agli Artisti」是「為藝術家們而寫、獻給藝術家們」，不是獻給某一個人；底下的 Op. Ia 是作品 1。Commons 沒有載明這份掃描的館藏單位。",
+    "credit": "帕格尼尼（Niccolò Paganini）作；Ricordi 1820 年初版；掃描由 Wikimedia Commons 使用者 1Divad 上傳",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Paganini,_24_Capricci,_prima_edizione,_Ricordi_1820.jpg",
+    "made": "1820"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "1941 年的華沙被德軍占領，禁止公開音樂會。盧托斯瓦夫斯基（Witold Lutosławski）和**潘努夫尼克**（Andrzej Panufnik）兩個音樂家，就在咖啡館和夜總會裡彈雙鋼琴賺錢，一人一架。兩人改編了兩百多首雙鋼琴曲，最後只有一首留下來，其他的一般推定毀在 1944 年的華沙起義。留下來的那一首，用的是**帕格尼尼《第 24 號隨想曲》**的主題。"
+    },
+    {
+      "type": "p",
+      "text": "帕格尼尼（Niccolò Paganini，1782–1840）是義大利小提琴家、作曲家。同代人覺得他拉得太神，就說他和魔鬼立過約。他死後，教會拒絕在熱那亞給他天主教葬禮，理由就是他「被廣泛傳說與魔鬼有關」。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "artwork",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Ferdinand-Victor-Eug%C3%A8ne_Delacroix_-_Paganini_-_Google_Art_Project.jpg/1280px-Ferdinand-Victor-Eug%C3%A8ne_Delacroix_-_Paganini_-_Google_Art_Project.jpg",
+      "width": 1280,
+      "height": 1864,
+      "alt": "一幅小幅油畫，整面幾乎是深褐近黑的背景。畫面中央偏上，一個瘦長的男人穿著深色衣服站著，頭微微低向左肩，下巴夾著小提琴；他的白襯衫領口與右手袖口被光照亮，其餘身體隱在暗處，腳下是一小塊泛黃的地面。",
+      "caption": "德拉克洛瓦（Eugène Delacroix）《帕格尼尼》，1831 年，油彩、紙板貼木板，華盛頓特區菲利浦收藏館（The Phillips Collection）藏。畫的是帕格尼尼本人拉琴的樣子。",
+      "credit": "德拉克洛瓦（Eugène Delacroix）；The Phillips Collection，經 Google Arts & Culture 與 Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ferdinand-Victor-Eug%C3%A8ne_Delacroix_-_Paganini_-_Google_Art_Project.jpg",
+      "made": "1831"
+    },
+    {
+      "type": "h",
+      "text": "先聽原曲"
+    },
+    {
+      "type": "p",
+      "text": "《24 首隨想曲》是**無伴奏小提琴**的作品，作品 1。每一首專門練一種技巧，有點像高階練習曲。第 24 首是最後一首。寫在哪一年，各家說法不同，大約在 1800 年代初到 1810 年代之間。1820 年米蘭的 Ricordi 出版社把它印出來，扉頁上寫的是「獻給藝術家們」，不是獻給某一個人，定價 9 里拉。"
+    },
+    {
+      "type": "p",
+      "text": "這首的樣子是先放一段短短的主題，接 **11 個變奏**，最後收一段終曲，全長約 5 分鐘。你按下播放，大概會聽到三種聲音：飛快上下的音階，一次拉兩個音的雙音，還有左手手指直接撥弦的聲音。主題短，好記。美國國會圖書館的部落格說，旋律停下來以後，和聲還留在聽的人耳朵裡，並且說它是整個西方古典樂**最常被引用的旋律之一**。"
+    },
+    {
+      "type": "facts",
+      "title": "這首曲子",
+      "items": [
+        [
+          "作品",
+          "帕格尼尼《24 首隨想曲》的最後一首（第 24 號），A 小調，作品 1，無伴奏小提琴"
+        ],
+        [
+          "結構",
+          "主題（Quasi presto，近乎急板）、11 個變奏、終曲"
+        ],
+        [
+          "出版",
+          "1820 年，米蘭 Ricordi 初版；扉頁寫明獻給「藝術家們」"
+        ],
+        [
+          "寫作年代",
+          "各來源說法不同，約在 1800 年代初到 1810 年代之間"
+        ],
+        [
+          "長度",
+          "約 5 分鐘，依演奏而異"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "這條旋律走過的幾站",
+      "head": [
+        "年",
+        "誰",
+        "作品",
+        "寫給誰演奏"
+      ],
+      "rows": [
+        [
+          "1820",
+          "帕格尼尼",
+          "《24 首隨想曲》Op. 1，第 24 首是最後一首",
+          "無伴奏小提琴"
+        ],
+        [
+          "1838、1851",
+          "李斯特",
+          "《帕格尼尼大練習曲》第 6 首（1838 年版為主題加 11 個變奏）",
+          "鋼琴獨奏"
+        ],
+        [
+          "1862–63",
+          "布拉姆斯",
+          "《帕格尼尼主題變奏曲》Op. 35，兩冊共 28 個變奏",
+          "鋼琴獨奏"
+        ],
+        [
+          "1934",
+          "拉赫曼尼諾夫",
+          "《帕格尼尼主題狂想曲》Op. 43，24 個變奏",
+          "鋼琴與管弦樂團"
+        ],
+        [
+          "1941",
+          "盧托斯瓦夫斯基",
+          "《帕格尼尼主題變奏曲》",
+          "兩架鋼琴"
+        ],
+        [
+          "1977–78",
+          "安德魯・洛伊・韋伯",
+          "《Variations》，23 個變奏",
+          "大提琴與搖滾樂團"
+        ]
+      ],
+      "caption": "年份依各作品的完成或首演年（李斯特兩個版本、洛伊・韋伯為 1977 年首演、1978 年錄音發行）。資料來源見文末。"
+    },
+    {
+      "type": "h",
+      "text": "1838：李斯特"
+    },
+    {
+      "type": "p",
+      "text": "李斯特（Franz Liszt）1838 年寫了《帕格尼尼超技練習曲》，1851 年修訂成《帕格尼尼大練習曲》，兩版都獻給克拉拉・舒曼（Clara Schumann）。第 6 首用的就是第 24 號，1838 年版跟原曲一樣，是主題加 11 個變奏，只是換成鋼琴獨奏。同一套的第 3 首〈鐘〉（La campanella）很多人聽過，但它的旋律來自帕格尼尼的《第 2 號小提琴協奏曲》，是另一首。"
+    },
+    {
+      "type": "h",
+      "text": "1862–63：布拉姆斯"
+    },
+    {
+      "type": "p",
+      "text": "布拉姆斯（Johannes Brahms）在維也納的冬天寫了《帕格尼尼主題變奏曲》，作品 35（Op. 35，作品編號）。他自己管這些變奏叫「我的指頭練習」，出版社 Henle 的編者說，一開始他甚至可能沒打算出版。每個變奏都專攻一種鋼琴技術問題，確實有點像練指法。"
+    },
+    {
+      "type": "p",
+      "text": "曲子題獻給鋼琴家塔烏西希（Carl Tausig），布拉姆斯不久前才在維也納認識他。布拉姆斯的傳記作者卡爾貝克稱這部作品是兩人友誼的「紀念碑」。1863 年秋天，布拉姆斯把第一份手稿寄給克拉拉・舒曼，她管它叫「女巫變奏曲」，似乎從沒公開演奏過；塔烏西希倒是常彈。布拉姆斯自己 1865 年 11 月 25 日在蘇黎世首演，1866 年 1 月才出版。全曲分兩冊，每冊一個主題加 14 個變奏，共 28 個。"
+    },
+    {
+      "type": "h",
+      "text": "1934：拉赫曼尼諾夫"
+    },
+    {
+      "type": "p",
+      "text": "拉赫曼尼諾夫（Sergei Rachmaninoff）1934 年夏天在瑞士家裡寫完《帕格尼尼主題狂想曲》，作品 43，給鋼琴和管弦樂團，24 個變奏，約 24 分鐘。同年 11 月 7 日在美國巴爾的摩首演，他自己彈鋼琴，斯托考斯基（Leopold Stokowski）指揮費城管弦樂團。波士頓交響樂團的解說說，他迷上了帕格尼尼和魔鬼的傳說，這首曲子常被看成是在寫那個傳說，多過寫那段主題。這首的內容這裡不展開，只講一件事：它的**第 18 變奏**把主題倒過來，常被單獨拿出來放進電影，《Somewhere in Time》（1980）、《Groundhog Day》（1993）、《Ronin》（1998）都用過。你若在電影裡聽過，聽到的是這一站，不是帕格尼尼原曲。"
+    },
+    {
+      "type": "h",
+      "text": "回到華沙，再到搖滾樂"
+    },
+    {
+      "type": "p",
+      "text": "1977 到 78 年，盧托斯瓦夫斯基回頭把那首雙鋼琴曲改寫成鋼琴與管弦樂團版，獻給費莉霞・布隆塔爾（Felicja Blumental），1979 年 11 月 18 日在邁阿密首演。"
+    },
+    {
+      "type": "p",
+      "text": "差不多同一時間，安德魯・洛伊・韋伯（Andrew Lloyd Webber）也在改這首。他的《Variations》有 23 個變奏，給大提琴和搖滾樂團，拉大提琴的是他弟弟朱利安（Julian Lloyd Webber）。1977 年先在 Sydmonton 音樂節首演，1978 年初重新編過、錄成專輯發行，吉他手有蓋瑞・摩爾（Gary Moore）。專輯開頭的主題，被英國電視台 ITV 的藝術節目《The South Bank Show》拿去當片頭，節目從 1978 年播到 2010 年。這條旋律也常被搖滾和金屬樂團的吉他手借去當快彈樂句。IMSLP 這個樂譜網站，光是以它為底的變奏作品就列了 20 筆，鋼琴、大提琴、低音提琴、烏克麗麗都有。"
+    },
+    {
+      "type": "h",
+      "text": "這次選的錄音"
+    },
+    {
+      "type": "p",
+      "text": "第一個把 24 首原版從頭到尾錄下來的是魯杰羅・里奇（Ruggiero Ricci），1947 年，Decca 唱片。下面選的是 1972 年帕爾曼（Itzhak Perlman）的版本，他當時 26 歲，Warner 稱它是「definitive recording」，近五十年後還是拿來比較其他錄音的標準。"
+    },
+    {
+      "type": "music",
+      "composer": "帕格尼尼（Niccolò Paganini）",
+      "work": "《24 首隨想曲》作品 1 之第 24 號，A 小調（主題與 11 個變奏、終曲）",
+      "work_original": "24 Caprices for Solo Violin, Op. 1: No. 24 in A minor",
+      "composed": "約 1800 年代初至 1810 年代（各來源不一）；1820 年出版",
+      "performers": "以撒・帕爾曼（Itzhak Perlman）小提琴",
+      "recording": "EMI／HMV（今屬華納），1972 年 1 月錄音於倫敦阿比路錄音室與布倫特市政廳；製作人 Suvi Raj Grubb",
+      "duration": "約 5 分鐘",
+      "movements": [
+        "單一樂章：主題、11 個變奏與終曲"
+      ],
+      "spotify": {
+        "album": "",
+        "tracks": [],
+        "query": "Paganini 24 Caprices Op. 1 Itzhak Perlman",
+        "artist_hint": "Perlman",
+        "track_filter": [
+          "No. 24"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "24 Caprices for Solo Violin (Paganini)",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/24_Caprices_for_Solo_Violin_(Paganini)",
+      "note": "作品 1、1820 年 Ricordi 初版、獻給藝術家們、各首是不同技巧的練習曲、第 24 號為主題加 11 變奏、衍生作品與首批錄音；2026-12-10 查閱"
+    },
+    {
+      "title": "Caprice No. 24 (Paganini)",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Caprice_No._24_(Paganini)",
+      "note": "結構與技巧、約 5 分鐘（頁面連結的演奏影片長度）、衍生作品列表；2026-12-10 查閱"
+    },
+    {
+      "title": "Song Stories: The Paganini Legacy",
+      "publisher": "美國國會圖書館 NLS 音樂部落格",
+      "date": "2021-01",
+      "url": "https://blogs.loc.gov/nls-music-notes/2021/01/song-stories-the-paganini-legacy/",
+      "note": "「最常被引用的旋律之一」、可能寫於 1801–1807、1820 年出版、布拉姆斯／拉赫曼尼諾夫／李斯特的變奏；2026-12-10 查閱"
+    },
+    {
+      "title": "Niccolò Paganini",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Niccol%C3%B2_Paganini",
+      "note": "生卒、與魔鬼的傳說、隨想曲寫作年代另一說法；2026-12-10 查閱"
+    },
+    {
+      "title": "Paganini-Variationen op. 35（HN 394）前言",
+      "publisher": "G. Henle Verlag（Hans Kann 撰，1985）",
+      "date": "1985",
+      "url": "https://www.henle.de/media/8a/85/58/1690886067/0394-1690886067-sync.pdf",
+      "note": "1862–63 年冬在維也納寫成、卡爾貝克說的「友誼的紀念碑」、「指頭練習」、1865-11-25 蘇黎世首演、1866-01 出版、克拉拉・舒曼與塔烏西希；2026-12-10 查閱"
+    },
+    {
+      "title": "Paganini Variations op. 35（HN 394）",
+      "publisher": "G. Henle Verlag",
+      "date": "未註明",
+      "url": "https://henle.de/Paganini-Variations-op.-35/HN-394",
+      "note": "布拉姆斯以第 24 號為藍本、1862/63 年作；2026-12-10 查閱"
+    },
+    {
+      "title": "Variations on a Theme of Paganini (Brahms)",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Variations_on_a_Theme_of_Paganini_(Brahms)",
+      "note": "兩冊各主題加 14 變奏、共 28 個；2026-12-10 查閱"
+    },
+    {
+      "title": "Grandes études de Paganini",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Grandes_%C3%A9tudes_de_Paganini",
+      "note": "李斯特 S.140（1838）、S.141（1851）、第 6 首、題獻克拉拉・舒曼；2026-12-10 查閱"
+    },
+    {
+      "title": "Rhapsody on a Theme of Paganini",
+      "publisher": "波士頓交響樂團（BSO）曲目解說",
+      "date": "未註明",
+      "url": "https://bso.org/works/rhapsody-on-a-theme-of-paganini",
+      "note": "1934 年夏瑞士寫成、1934-11-07 巴爾的摩首演、24 變奏、第 18 變奏、Dies irae、與魔鬼傳說；2026-12-10 查閱"
+    },
+    {
+      "title": "Variations on a Theme by Paganini (Lutosławski)",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Variations_on_a_Theme_by_Paganini_(Lutos%C5%82awski)",
+      "note": "1941 年華沙、禁止公開音樂會、與潘努夫尼克的二重奏、只剩這一首、1977–78 管弦樂版；2026-12-10 查閱"
+    },
+    {
+      "title": "Variations (Andrew Lloyd Webber album)",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Variations_(Andrew_Lloyd_Webber_album)",
+      "note": "1977 年 Sydmonton 首演、1978-01-22 MCA 發行、英國專輯榜第 2 名、South Bank Show 片頭；條目自帶需補引註標籤；2026-12-10 查閱"
+    },
+    {
+      "title": "List of Variations on Paganini's Caprice, Op.1 No.24",
+      "publisher": "IMSLP",
+      "date": "未註明",
+      "url": "https://imslp.org/wiki/List_of_Variations_on_Paganini%27s_Caprice,_Op.1_No.24",
+      "note": "以第 24 號為底的變奏作品 20 筆；2026-12-10 查閱"
+    },
+    {
+      "title": "Paganini: 24 Caprices（Perlman 1972 錄音資料）",
+      "publisher": "Radio Times CDs",
+      "date": "未註明",
+      "url": "https://www.radiotimescds.com/classical/149022/Paganini_-_24_Caprices_(Vinyl_LP).htm",
+      "note": "1972-01-10 阿比路、1972-01-11/12 布倫特市政廳、EMI/HMV ASD 3384、製作人 Suvi Raj Grubb、里奇第一位錄全套；2026-12-10 查閱"
+    },
+    {
+      "title": "Paganini: 24 Caprices",
+      "publisher": "Warner Classics",
+      "date": "2020-10-23",
+      "url": "https://www.warnerclassics.com/release/paganini-24-caprices",
+      "note": "帕爾曼 1972 年 26 歲錄音、被稱為定本；2026-12-10 查閱"
+    }
+  ]
+}
