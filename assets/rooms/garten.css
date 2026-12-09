@@ -7,7 +7,7 @@
 .pl-garten-coin { position: absolute; width: 30px; height: 30px; border-radius: 50%; transform: rotate(var(--a, 0deg));
   background: radial-gradient(70% 70% at 34% 30%, #fbe7a9 0%, #d9b45f 42%, #a87f33 78%, #6e4f1a 100%);
   box-shadow: inset 0 0 0 3px rgba(255, 236, 170, .28), inset 0 0 0 4px rgba(90, 62, 16, .5), 0 3px 4px rgba(10, 20, 16, .45); }
-.pl-garten-coin.pl-garten-new { animation: pl-garten-in .9s ease-out both; }
+.pl-garten-coin.pl-garten-new { animation: pl-garten-in .35s ease-out both; }
 @keyframes pl-garten-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* ——— 巢口的小燈（特供版）：暖光暈＋一點燈芯 ——— */
@@ -21,12 +21,33 @@
 .pl-garten-tap > a, .pl-garten-tap > button { position: absolute; display: block; pointer-events: auto; padding: 0; margin: 0; border: 0; background: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
 .pl-garten-tap > [hidden] { display: none; }
 .pl.moving .pl-garten-tap > a, .pl.moving .pl-garten-tap > button { pointer-events: none; }
-.pl-garten-drop { position: absolute; width: 5px; height: 7px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; pointer-events: none;
-  background: radial-gradient(circle at 40% 35%, rgba(255, 255, 250, .95), rgba(214, 230, 226, .7) 60%, rgba(180, 205, 200, 0)); }
-.pl-garten-falling { position: absolute; width: 16px; height: 16px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(70% 70% at 34% 30%, #fff3c9 0%, #e9c977 40%, #b98d3a 78%, #7c5a1f 100%); box-shadow: inset 0 0 0 1.5px rgba(110, 78, 22, .55), 0 0 8px rgba(246, 208, 106, .5); }
+
+/* ——— 特效（投幣、浮上來）：.pl-ov 裡一層，圖的像素；只動 transform、opacity，圖層是預先畫好的漸層 ——— */
+.pl-garten-fx { left: 0; top: 0; width: 804px; height: 1748px; pointer-events: none; }
+.pl-garten-fx > i { position: absolute; display: block; pointer-events: none; will-change: transform, opacity; }
+.pl-garten-flip { border-radius: 50%; backface-visibility: visible;
+  background: radial-gradient(72% 72% at 34% 30%, #fff1c4 0%, #e6c26e 38%, #b58a3a 72%, #6f4f19 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 240, 190, .6), inset 0 0 0 3px rgba(96, 66, 18, .55); }
+.pl-garten-flip > i { position: absolute; inset: 0; border-radius: 50%; opacity: 0;
+  background: linear-gradient(118deg, rgba(255, 255, 240, 0) 28%, rgba(255, 252, 232, .95) 47%, rgba(255, 248, 220, .35) 55%, rgba(255, 255, 240, 0) 66%); }
+.pl-garten-drop { border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%;
+  background: radial-gradient(60% 55% at 38% 30%, rgba(255, 255, 252, .95), rgba(226, 236, 232, .72) 45%, rgba(170, 196, 190, .3) 80%, rgba(150, 180, 175, 0)); }
+.pl-garten-slip { box-sizing: border-box; background: linear-gradient(172deg, #22372f, #15241f 70%); border: 1.5px solid rgba(226, 196, 126, .75);
+  box-shadow: inset 0 0 0 2.5px rgba(18, 30, 26, .9), inset 0 0 0 3.2px rgba(226, 196, 126, .35); }
+.pl-garten-glim { border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 236, 180, .7), rgba(255, 222, 150, .26) 42%, rgba(255, 210, 140, 0)); }
 .pl-garten-rip { left: 0; top: 0; width: 512px; height: 512px; transform-origin: 0 0; pointer-events: none; }
-.pl-garten-rip canvas { display: block; width: 512px; height: 512px; }
+.pl-garten-ring { position: absolute; display: block; background-size: 100% 100%; pointer-events: none; will-change: transform, opacity; }
+/* 紙籤摺起來／打開（紙籤那一層，CSS px）：上下兩半，下半張沿中線翻 */
+.pl-garten-fold { position: absolute; transform-origin: 50% 25%; pointer-events: none; will-change: transform, opacity; }
+.pl-garten-fh { position: absolute; left: 0; right: 0; top: 0; height: 50%; overflow: hidden; }
+.pl-garten-flap { position: absolute; left: 0; right: 0; top: 50%; height: 50%; transform-origin: 50% 0; transform-style: preserve-3d; }
+.pl-garten-face, .pl-garten-back { position: absolute; inset: 0; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.pl-garten-back { transform: rotateX(180deg); box-sizing: border-box; background: linear-gradient(0deg, rgba(20, 34, 30, .8), rgba(16, 27, 24, .86));
+  border: 1px solid rgba(233, 201, 119, .35); box-shadow: inset 0 0 0 4px rgba(16, 27, 24, .6), inset 0 0 0 4.6px rgba(233, 201, 119, .22); }
+.pl-garten-seal { position: absolute; left: 0; right: 0; top: 50%; margin-top: -.7em; text-align: center; font-style: normal; font-size: 22px; line-height: 1.4; color: rgba(226, 196, 126, .75); transform: rotateX(0deg); }
+.pl-garten-shade { position: absolute; inset: 0; background: #050b0a; opacity: 0; }
+.pl-garten-card.pl-garten-ghost { position: absolute; right: auto; max-height: none; overflow: hidden; margin: 0; translate: none; will-change: auto; }
+.pl-garten-blank .pl-garten-ink, .pl-garten-blank .pl-garten-top, .pl-garten-blank .pl-garten-date, .pl-garten-blank .pl-garten-toss { opacity: 0; }
 
 /* ——— 紙籤：丙二 池面金幣（深色半透明，浮在水面上） ——— */
 .pl-garten-sheet { position: absolute; inset: 0; z-index: 5; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
