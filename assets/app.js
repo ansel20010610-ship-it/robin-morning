@@ -542,7 +542,7 @@ function viewMedals() {
 // the list in the game table's tab 開局 (back to the table).
 function viewOpening() {
   const n = Number((location.hash.match(/^#\/opening\/(\d+)/) || [])[1]) || 0, zh = n ? "開局" : "今日開局";
-  main.innerHTML = scenePage("Eröffnung", zh, n ? "#/games" : "#/", `<div class="sc-scene sc-desk games-scene op-scene"><i class="sc-lamp"></i><div class="op-root">${openingPageHtml(n)}</div></div>`);
+  main.innerHTML = scenePage("Eröffnung", zh, n ? "#/games/desk" : "#/", `<div class="sc-scene sc-desk games-scene op-scene"><i class="sc-lamp"></i><div class="op-root">${openingPageHtml(n)}</div></div>`);
   wireBack();
   wireOpening(main.querySelector(".op-root"), n);
   document.title = `${zh}｜${S.cfg.title}`;
