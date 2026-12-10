@@ -1,0 +1,184 @@
+{
+  "column": "news",
+  "date": "2026-12-11",
+  "title": "以色列國會通過艾森科特新政府，納坦雅胡下台",
+  "dek": "川普說美中休戰會延長；美國政府經費台灣時間週六下午到期；北部東部今天有雨。",
+  "brief": "以色列國會通過前軍方參謀總長艾森科特組的新政府，掌權 19 年的納坦雅胡轉為在野。川普說美中貿易休戰會延長，但沒說延多久。台灣行政院通過修法，要把「非核家園」從環境基本法拿掉。",
+  "topic_key": "news:2026-12-11",
+  "form": "number",
+  "voice": "wire",
+  "updated_at": "2026-12-11T05:23:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "body": [
+    {
+      "type": "p",
+      "text": "以色列換了總理：**艾森科特**以 58 比 50 過關，納坦雅胡下台。普亭說春天前要拿下頓內茨克，美國政府經費還沒著落。台灣的內閣則要動「非核家園」。"
+    },
+    {
+      "type": "news",
+      "title": "世界",
+      "items": [
+        {
+          "headline": "艾森科特接任以色列總理",
+          "summary": "以色列國會 12 月 10 日晚間（台灣時間今天清晨）以 58 票對 50 票、12 人棄權，通過新政府，66 歲的前軍方參謀總長 **艾森科特**（Gadi Eisenkot）當場宣誓。納坦雅胡掌權 19 年，是任期最長的總理，表決前他說這個政府建立在「謊言」上。他說第一週就成立委員會，調查 2023 年 10 月 7 日的哈瑪斯攻擊。這是少數政府，得靠黨外議員支持。",
+          "source": "半島電視台、法國 24 電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/10/israels-gadi-eisenkot-wins-confidence-vote-ousting-netanyahu-as-pm",
+          "when": "12 月 10 日，以色列",
+          "place": "IL"
+        },
+        {
+          "headline": "普亭說春天前要拿下頓內茨克",
+          "summary": "俄羅斯總統普亭在莫斯科開了約四小時的年終記者會，說俄軍正在烏克蘭東部的頓內茨克州推進，烏軍只控制約 8% 的土地，目標是春天前拿下全州。他沒說戰爭何時結束。他稱已占約 8,100 平方公里，美國智庫戰爭研究所記到的不到 600 平方公里。",
+          "source": "半島電視台、法國 24 電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/10/putins-year-in-review-in-russia-what-are-the-key-takeaways",
+          "when": "12 月 10 日，俄羅斯",
+          "place": [
+            "RU",
+            "UA"
+          ]
+        },
+        {
+          "headline": "川普說美中貿易休戰會延長",
+          "summary": "美國總統川普 12 月 10 日對記者說會延長和中國的貿易休戰，原訂 **1 月 10 日**到期。這份協議去年在南韓釜山談成：美國降關稅，中國放寬稀土出口。川普沒說延多久。他預定週一（12 月 14 日）在邁阿密的 G20 峰會見習近平。",
+          "source": "半島電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/10/trump-says-us-will-extend-trade-truce-with-china",
+          "when": "12 月 10 日，美國",
+          "place": [
+            "US",
+            "CN"
+          ]
+        },
+        {
+          "headline": "美國政府經費今天還沒著落",
+          "summary": "美國眾議院週三以 344 比 74 通過臨時撥款，把大部分政府經費延到 3 月。現有經費在美東週五午夜（台灣時間週六下午 1 點）到期，沒有新法案，非必要的政府服務會暫停。參議院共和黨想綁大包法案，民主黨擋下，另提修正案要限制對伊朗戰爭的經費；海上封鎖是卡關處。",
+          "source": "法國 24 電視台、半島電視台",
+          "url": "https://www.france24.com/en/video/20261210-us-house-passes-short-term-government-funding-bill-to-avoid-looming-shutdown",
+          "when": "12 月 9 至 10 日，美國",
+          "place": "US"
+        }
+      ]
+    },
+    {
+      "type": "news",
+      "title": "台灣",
+      "items": [
+        {
+          "headline": "內閣要刪「非核家園」入法",
+          "summary": "行政院會 12 月 10 日通過兩部法律的修正草案，把 2002 年訂進環境基本法的「非核家園」，改成逐步達成淨零排放，新增核能三原則：**核安無虞、核廢有解、社會共識**。起因是 11 月公投，贊成廢除的 743 萬票、反對 455 萬票。草案送立法院審議，還沒有時程；廢核平台說遺憾與反對。",
+          "source": "中央社、焦點台灣",
+          "url": "https://www.cna.com.tw/news/aipl/202612100231.aspx",
+          "when": "12 月 10 日，台灣時間",
+          "place": "TW"
+        },
+        {
+          "headline": "北部東部有雨，下週一再降溫",
+          "summary": "氣象署 12 月 10 日晚間發布大雨特報，基隆北海岸、宜蘭、花蓮和蘭嶼要防局部大雨，預報員說 12 日以前都有雨。今天北部、東北部最低 17 到 19 度、最高 21 到 24 度。14、15 日（週一、週二）冷空氣較強，北部低溫降到 16 到 18 度。",
+          "source": "中央社",
+          "url": "https://www.cna.com.tw/news/ahel/202612100250.aspx",
+          "when": "12 月 10 日，台灣時間",
+          "place": "TW"
+        }
+      ]
+    },
+    {
+      "type": "timeline",
+      "title": "接下來的日子",
+      "items": [
+        {
+          "when": "12.11",
+          "label": "美國政府經費到期",
+          "note": "美東週五午夜；台灣時間週六下午 1 點"
+        },
+        {
+          "when": "12.14",
+          "label": "川普與習近平在 G20 見面",
+          "note": "美國邁阿密，週一，當地日期"
+        },
+        {
+          "when": "12.14",
+          "label": "台灣冷空氣增強",
+          "note": "14、15 日北部低溫 16 到 18 度"
+        },
+        {
+          "when": "1.10",
+          "label": "美中貿易休戰原訂到期",
+          "note": "川普說會延長，沒說多久"
+        }
+      ],
+      "caption": "日期以來源標示為準；外國事件為當地日期"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Israel's Gadi Eisenkot wins confidence vote, ousting Netanyahu as PM",
+      "publisher": "半島電視台",
+      "date": "2026-12-10",
+      "url": "https://www.aljazeera.com/news/2026/12/10/israels-gadi-eisenkot-wins-confidence-vote-ousting-netanyahu-as-pm",
+      "note": "W1：58 比 50、內閣、納坦雅胡說法"
+    },
+    {
+      "title": "Israel parliament approves Eisenkot as prime minister, ousting Netanyahu",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-10",
+      "url": "https://www.france24.com/en/israel-parliament-approves-eisenkot-as-prime-minister-ousting-netanyahu",
+      "note": "W1：58 比 50 第二來源"
+    },
+    {
+      "title": "Putin's year-end news conference: What are the key takeaways?",
+      "publisher": "半島電視台",
+      "date": "2026-12-10",
+      "url": "https://www.aljazeera.com/news/2026/12/10/putins-year-in-review-in-russia-what-are-the-key-takeaways",
+      "note": "W2：8%、春天、8,100 與 600 平方公里"
+    },
+    {
+      "title": "Putin declines to give timeline to end Ukraine war at annual end-of-year news conference",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-10",
+      "url": "https://www.france24.com/en/europe/20261210-putin-declines-to-give-timeline-to-end-ukraine-war-at-annual-end-of-year-news-conference",
+      "note": "W2：沒給時間表"
+    },
+    {
+      "title": "Trump says US will extend trade truce with China",
+      "publisher": "半島電視台",
+      "date": "2026-12-10",
+      "url": "https://www.aljazeera.com/news/2026/12/10/trump-says-us-will-extend-trade-truce-with-china",
+      "note": "W3：1 月 10 日、釜山、G20"
+    },
+    {
+      "title": "US House passes short-term government funding bill to avoid looming shutdown",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-10",
+      "url": "https://www.france24.com/en/video/20261210-us-house-passes-short-term-government-funding-bill-to-avoid-looming-shutdown",
+      "note": "W4：週五午夜、參院民主黨擋下"
+    },
+    {
+      "title": "US House passes stopgap funding bill as government shutdown looms",
+      "publisher": "半島電視台",
+      "date": "2026-12-09",
+      "url": "https://www.aljazeera.com/news/2026/12/9/us-house-passes-stopgap-funding-bill-as-government-shutdown-looms",
+      "note": "W4：344 比 74、伊朗修正案、海上封鎖"
+    },
+    {
+      "title": "核安3原則將入法 行政院：根據科學數據做專業判斷",
+      "publisher": "中央社",
+      "date": "2026-12-10",
+      "url": "https://www.cna.com.tw/news/aipl/202612100231.aspx",
+      "note": "T1：修正條文、三原則"
+    },
+    {
+      "title": "Cabinet moves to remove nuclear-free homeland goal from laws",
+      "publisher": "中央社焦點台灣",
+      "date": "2026-12-10",
+      "url": "https://focustaiwan.tw/politics/202612100015",
+      "note": "T1：公投 743 萬比 455 萬、2002 年入法"
+    },
+    {
+      "title": "基隆北海岸、宜花11日防大雨 下週北部與東北部低溫探16度",
+      "publisher": "中央社",
+      "date": "2026-12-10",
+      "url": "https://www.cna.com.tw/news/ahel/202612100250.aspx",
+      "note": "T2：預報員張承傳說明、氣溫"
+    }
+  ]
+}
