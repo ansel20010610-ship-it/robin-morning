@@ -1,0 +1,104 @@
+{
+ "id": "molch3",
+ "note": "赤金冠蠑螈（三階）：照 molch2 的原稿加粗、四肢加壯、頭頂一圈疣粒成冠（剪影與 12-08 前一樣）。三、7 畫成整隻：通身漆黑、赤紋換成熔銅漸層（copperStripe）、冠疣用 zones 上同一個熔銅色、眼更金。",
+ "extends": "molch2",
+ "radiusScale": 1.25,
+ "limbThick": 1.4,
+ "crown": {
+  "n": 13,
+  "s": 0.07,
+  "ru": 27,
+  "rt": 0.72,
+  "tc": 0.5,
+  "r": 6.6,
+  "lift": 8
+ },
+ "tone": {
+  "skin": 0.52,
+  "spec": 20
+ },
+ "palette": {
+  "body": "#181c22",
+  "shade": "#0a0d12",
+  "edge": "#080a0f",
+  "stripe": "url(#copperStripe)",
+  "stripeEdge": "#6e220a",
+  "iris": [
+   "#fbe05a",
+   "#e6aa26",
+   "#985f0a"
+  ],
+  "crownC": "url(#copperStripe)",
+  "crownA": 1,
+  "bodyA": 0.92,
+  "sky": "#8a9cb0"
+ },
+ "zones": [
+  {
+   "fill": "crownC",
+   "alpha": "crownA",
+   "th": [
+    0,
+    3.1416
+   ],
+   "soft": 1,
+   "units": [
+    "crown0",
+    "crown1",
+    "crown2",
+    "crown3",
+    "crown4",
+    "crown5",
+    "crown6",
+    "crown7",
+    "crown8",
+    "crown9",
+    "crown10",
+    "crown11",
+    "crown12"
+   ]
+  }
+ ],
+ "copperStripe": [
+  [
+   "0",
+   "#9a2c0e"
+  ],
+  [
+   ".25",
+   "#c84a1a"
+  ],
+  [
+   ".45",
+   "#e47e2e"
+  ],
+  [
+   ".58",
+   "#f4bc5c"
+  ],
+  [
+   ".66",
+   "#ffe29a"
+  ],
+  [
+   ".76",
+   "#e0882e"
+  ],
+  [
+   "1",
+   "#a8361a"
+  ]
+ ],
+ "shinies": {
+  "moon": {
+   "crownC": "#e3cf8c"
+  },
+  "gold": {
+   "crownC": "#9a2a10",
+   "stripe": "#8a2312"
+  },
+  "blue": {
+   "crownC": "#2a55a6"
+  }
+ }
+}

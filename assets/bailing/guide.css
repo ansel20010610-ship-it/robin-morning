@@ -1,0 +1,171 @@
+/* 百靈誌抓寶說明（#/bailing/guide；assets/bailing/guide.js；宮殿接力單三、15，編輯部自訂，2026-12-10）。
+   全部在 .bl-guide 底下，class 前綴 bl-gd-；會動的只有 opacity。html.bl-gd-on 只在這頁開著時掛上。
+   紙、字型、描金線照圖鑑（book.css）；字最小 12 px。底下 172 px（播放列試聽 130＋home 條 34＋8）只留紙尾，不放字。 */
+html.bl-gd-on, html.bl-gd-on body { overflow: hidden; }
+html.bl-gd-on .nav { visibility: hidden; }
+html.bl-gd-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); }
+
+.bl-guide { position: fixed; inset: 0; z-index: 31; overflow: hidden; overflow: clip; background: #1c1108; color: #2a1d10; contain: strict;
+  font-family: "Noto Serif TC", "Songti TC", serif; line-height: 1.6; -webkit-tap-highlight-color: transparent;
+  --bl-gd-st: var(--bl-st, env(safe-area-inset-top, 0px)); --bl-gd-sb: var(--bl-sb, env(safe-area-inset-bottom, 0px));
+  --bl-gd-lab: #7d2a32; opacity: 0; transition: opacity .35s ease-out; }
+.bl-guide.is-on { opacity: 1; }
+.bl-guide button { -webkit-appearance: none; appearance: none; background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; }
+.bl-guide button:focus-visible { outline: 1.5px solid #e9bd66; outline-offset: 3px; }
+.bl-guide svg { display: block; overflow: visible; }
+.bl-guide .bl-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.bl-gd-desk { position: absolute; inset: 0; background-size: cover; background-position: 50% 0; }
+.bl-gd-lamp { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(110% 62% at 16% 6%, rgba(255, 190, 110, .2), rgba(255, 190, 110, 0) 62%),
+              radial-gradient(130% 95% at 50% 40%, rgba(0, 0, 0, 0) 42%, rgba(8, 4, 1, .72) 100%); }
+
+/* 頁頂：只有右上關閉（跟觀測鏡、圖鑑同一個位置） */
+.bl-gd-top { position: absolute; left: 0; right: 0; top: calc(var(--bl-gd-st) + 6px); height: 42px; z-index: 3; pointer-events: none; }
+.bl-gd-x { position: absolute; right: 10px; top: 0; width: 42px; height: 42px; pointer-events: auto; }
+.bl-gd-x svg { position: absolute; left: 4px; top: 4px; width: 34px; height: 34px; }
+
+/* 一張紙一條直捲 */
+.bl-gd-scroll { position: absolute; left: 0; right: 0; top: calc(var(--bl-gd-st) + 52px); bottom: 0; overflow-x: hidden; overflow-y: auto;
+  -webkit-overflow-scrolling: touch; overscroll-behavior: contain; scrollbar-width: none; }
+.bl-gd-scroll::-webkit-scrollbar { display: none; }
+.bl-gd-paper { position: relative; width: min(372px, calc(100% - 24px)); margin: 0 auto; padding: 22px 20px 30px; box-sizing: border-box;
+  background: radial-gradient(120% 40% at 50% 0%, rgba(255, 248, 228, .55), rgba(255, 248, 228, 0) 70%),
+              radial-gradient(140% 100% at 50% 50%, rgba(0, 0, 0, 0) 60%, rgba(120, 84, 30, .16) 100%), #efe2c4; /* 圖鑑那張 paper.svg 是帶框的整頁紙，直向重複會讓框穿過字：這裡只用紙色 */
+  box-shadow: 0 18px 30px -12px rgba(0, 0, 0, .8), 0 3px 8px rgba(0, 0, 0, .45); }
+.bl-gd-paper::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(184, 134, 46, .7); box-shadow: inset 0 0 0 3px #efe2c4, inset 0 0 0 3.6px rgba(184, 134, 46, .45); pointer-events: none; }
+.bl-gd-tail { height: calc(var(--bl-gd-sb) + 150px); }
+
+.bl-gd-head { text-align: center; padding: 6px 0 4px; }
+.bl-gd-head h1 { margin: 0; font-family: "Shippori Mincho B1", "Noto Serif TC", serif; font-weight: 700; font-size: 23px; letter-spacing: .16em; padding-left: .16em; color: #24170b; }
+.bl-gd-head > p { margin: 4px 0 12px; font-size: 13px; color: #5a4022; letter-spacing: .08em; }
+.bl-gd-toc { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.bl-guide .bl-gd-tocb { position: relative; display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 10px; font-weight: 600; font-size: 13px; letter-spacing: .1em;
+  color: #3a2507; background: linear-gradient(180deg, #f1d590 0%, #d3a24d 44%, #a0702a 100%); border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgba(255, 246, 220, .8), inset 0 -1px 0 rgba(60, 36, 8, .6), 0 1px 2px rgba(40, 24, 6, .45); text-shadow: 0 1px 0 rgba(255, 240, 200, .55); }
+.bl-gd-tocb span { color: #7a1018; }
+.bl-gd-tocb::before { content: ""; position: absolute; inset: -7px -3px; }
+
+/* 章與段 */
+.bl-gd-ch { padding-top: 14px; }
+.bl-gd-ch h2 { display: flex; align-items: center; gap: 10px; margin: 18px 0 6px; font-family: "Shippori Mincho B1", "Noto Serif TC", serif; font-weight: 700; font-size: 18px;
+  letter-spacing: .18em; color: var(--bl-gd-lab); }
+.bl-gd-ch h2 span { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 14px; letter-spacing: 0; color: #fff6dc;
+  background: radial-gradient(circle at 35% 30%, #a8414b, #5a1520); box-shadow: inset 0 0 0 1.2px #d9a93c; }
+.bl-gd-ch h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #b8862e, rgba(184, 134, 46, 0)); }
+.bl-gd-sec { padding: 10px 0 8px; border-bottom: 1px dotted rgba(125, 90, 40, .35); }
+.bl-gd-sec:last-child { border-bottom: 0; }
+.bl-gd-sec h3 { display: flex; align-items: center; gap: 10px; margin: 4px 0 6px; font-family: "Shippori Mincho B1", "Noto Serif TC", serif; font-weight: 700; font-size: 16px;
+  letter-spacing: .14em; color: #24170b; }
+.bl-gd-sec h3::before { content: ""; width: 7px; height: 7px; transform: rotate(45deg); background: linear-gradient(135deg, #f1d590, #a0702a); box-shadow: 0 0 0 .6px #6f420c; flex: none; }
+.bl-gd-sec p { margin: 0 0 6px; font-size: 15px; color: #2a1d10; }
+.bl-gd-sec b { color: var(--bl-gd-lab); font-weight: 600; }
+.bl-gd-ul { margin: 2px 0 8px; padding: 0 0 0 1.2em; font-size: 15px; }
+.bl-gd-ul li { margin: 0 0 3px; }
+.bl-gd-ul li::marker { color: #b8862e; }
+.bl-gd-end { margin: 18px 0 0; text-align: center; font-size: 13px; color: #5a4022; letter-spacing: .06em; }
+
+/* 圖：每一框高度先留好（iPhone 沒有捲動錨定，圖晚到不能推字） */
+.bl-gd-fig { margin: 4px 0 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 92px; }
+.bl-gd-svg { width: 100%; max-width: 300px; height: auto; }
+.bl-gd-svgt { font: 600 12px "Noto Serif TC", serif; fill: #5a4022; text-anchor: middle; }
+.bl-gd-svgq { font: 700 18px "Noto Serif TC", serif; fill: #8a6a3a; text-anchor: middle; letter-spacing: 2px; }
+.bl-gd-row { display: flex; justify-content: center; align-items: flex-end; gap: 22px; }
+.bl-gd-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.bl-gd-item b { font-size: 12px; letter-spacing: .1em; color: #5a4022; }
+.bl-gd-itembox { position: relative; width: 64px; height: 64px; }
+.bl-gd-itembox svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bl-gd-xbox { position: absolute; inset: 14px; }
+.bl-gd-xbox svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* 首頁小觀測鏡 */
+.bl-gd-lensfig { position: relative; width: 150px; height: 106px; }
+.bl-gd-lensface, .bl-gd-lensface svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bl-gd-tap { position: absolute; left: 58%; top: 52%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
+  border: 1.5px solid rgba(184, 134, 46, .9); box-shadow: 0 0 0 5px rgba(233, 199, 122, .25); animation: bl-gd-tap 2.4s ease-in-out infinite; }
+@keyframes bl-gd-tap { 0%, 100% { opacity: .25; } 45% { opacity: 1; } }
+
+/* 觀測鏡裡的窗景：真的露台景＋真的蹤跡記號＋真的銅框 */
+.bl-gd-scope { position: relative; width: 200px; height: 200px; }
+.bl-gd-scene { position: absolute; left: 10.5%; top: 10.5%; width: 79%; height: 79%; border-radius: 50%; overflow: hidden; background: #3a3428; transform: translateZ(0); }
+.bl-gd-scene img { position: absolute; left: 50%; top: 50%; width: 140%; height: 140%; transform: translate(-50%, -50%); opacity: 0; transition: opacity .5s ease-out; }
+.bl-gd-scene.is-in img { opacity: 1; }
+.bl-gd-bezel, .bl-gd-bezel svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.bl-gd-mark { position: absolute; left: 56%; top: 60%; width: 34px; height: 34px; }
+
+/* 蹤跡紙條 */
+.bl-gd-slipfig { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.bl-gd-mark2 { width: 40px; height: 40px; }
+.bl-gd-slip { display: block; max-width: 260px; padding: 9px 14px; font-size: 14px; line-height: 1.5; color: #2a1d10; text-align: center;
+  background: #f6ecd2; box-shadow: 0 4px 10px -4px rgba(40, 24, 6, .55), inset 0 0 0 1px rgba(184, 134, 46, .5); transform: rotate(-1.2deg); }
+
+/* 拋：共鳴環、鈴、往上的箭 */
+.bl-gd-throw { position: relative; width: 200px; height: 130px; }
+.bl-gd-ringbox { position: absolute; left: 50%; top: 2px; width: 74px; height: 74px; margin-left: -37px; }
+.bl-gd-ringbox svg { width: 100%; height: 100%; }
+.bl-gd-bellbox { position: absolute; left: 50%; bottom: 0; width: 46px; height: 60px; margin-left: -23px; }
+.bl-gd-bellbox svg { width: 100%; height: 100%; }
+.bl-gd-up { position: absolute; left: calc(50% + 34px); top: 46px; width: 2px; height: 56px; background: linear-gradient(0deg, rgba(184, 134, 46, 0), #b8862e); }
+.bl-gd-up::before { content: ""; position: absolute; left: -5px; top: -4px; border: 6px solid transparent; border-bottom: 9px solid #b8862e; border-top: 0; }
+
+/* 稀有度一百點的圖例 */
+.bl-gd-key { display: flex; justify-content: center; align-items: center; gap: 6px; margin: 4px 0 0 !important; font-size: 12px !important; color: #5a4022 !important; }
+.bl-gd-key i { width: 8px; height: 8px; border-radius: 50%; margin-left: 8px; }
+.bl-gd-key i.is-c { background: #8a6a3a; } .bl-gd-key i.is-u { background: #2F5597; } .bl-gd-key i.is-r { background: #D9A93C; box-shadow: 0 0 0 .6px #6f420c; }
+
+/* 蠟印與郵戳 */
+.bl-gd-seal { position: relative; width: 70px; height: 70px; transform: rotate(-10deg); }
+.bl-gd-pm { position: relative; width: 78px; height: 78px; transform: rotate(-9deg); opacity: .9; }
+.bl-gd-seal svg, .bl-gd-pm svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* 圖鑑三階與進化：一排小框，生靈圖捲到才解碼 */
+.bl-gd-frames { display: flex; justify-content: center; gap: 6px; width: 100%; }
+.bl-gd-frame { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1 1 0; max-width: 84px; }
+.bl-gd-frames.is-line .bl-gd-frame { max-width: 100px; }
+.bl-gd-frame b { font-size: 12px !important; letter-spacing: .08em; color: #5a4022 !important; min-height: 18px; }
+.bl-gd-art { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; background: #f6ecd2; box-shadow: inset 0 0 0 1px rgba(184, 134, 46, .6); overflow: hidden; }
+.bl-gd-frame.is-empty .bl-gd-art { background: rgba(246, 236, 210, .5); box-shadow: inset 0 0 0 1px rgba(184, 134, 46, .35); }
+.bl-gd-art > * { opacity: 0; transition: opacity .45s ease-out; }
+.bl-gd-art.is-in > * { opacity: 1; }
+.bl-gd-frames.is-line .bl-gd-frame:not(:last-child) { position: relative; }
+.bl-gd-frames.is-line .bl-gd-frame:not(:last-child)::after { content: "›"; position: absolute; right: -7px; top: 22%; font-size: 16px; color: #b8862e; }
+
+/* 名字與郵戳一疊 */
+.bl-gd-namefig { position: relative; isolation: isolate; width: 220px; height: 92px; }
+.bl-gd-pm.is-small { position: absolute; left: 30px; top: 6px; width: 64px; height: 64px; }
+.bl-gd-pm.is-under { left: 36px; top: 12px; opacity: .45; z-index: -1; }
+.bl-gd-name { position: absolute; left: 112px; top: 28px; font-weight: 600; font-size: 16px; letter-spacing: .1em; color: #24170b; border-bottom: 1px dotted rgba(125, 42, 50, .7); padding: 0 4px; }
+
+/* 異色：同一個剪影蓋三個色票（不露真圖） */
+.bl-gd-shinies { display: flex; justify-content: center; gap: 12px; }
+.bl-gd-shiny { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.bl-gd-shiny b { font-size: 12px !important; color: #5a4022 !important; letter-spacing: .1em; }
+.bl-gd-plate { display: block; padding: 6px 8px; background: radial-gradient(circle at 50% 40%, #4a4234, #2a241a); border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(184, 134, 46, .6); }
+.bl-gd-sil { display: block; width: 80px; height: 60px; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; opacity: 0; transition: opacity .45s ease-out;
+  box-shadow: inset 0 0 0 40px rgba(255, 255, 255, .05); }
+.bl-gd-sil.is-in { opacity: 1; }
+
+/* 隨行三格 */
+.bl-gd-party { display: flex; justify-content: center; gap: 10px; }
+.bl-gd-pcell { position: relative; width: 74px; height: 74px; border-radius: 50%; overflow: hidden; background: #f6ecd2; box-shadow: inset 0 0 0 2px #b8862e, 0 1px 3px rgba(40, 24, 6, .35); }
+.bl-gd-pcell.is-empty { background: rgba(246, 236, 210, .45); box-shadow: inset 0 0 0 1.2px rgba(184, 134, 46, .55); }
+.bl-gd-pcell > * { opacity: 0; transition: opacity .45s ease-out; transform: scale(.92); }
+.bl-gd-pcell.is-in > * { opacity: 1; }
+
+/* 學會的信（society.js 畫的那枚） */
+.bl-gd-letter { position: relative; display: flex; width: 80px; height: 72px; align-items: center; justify-content: center; pointer-events: none; }
+.bl-gd-letter > * { transform: scale(1.7); }
+
+.bl-gd-note { display: flex; flex-direction: column; gap: 2px; width: 270px; padding: 10px 14px 11px; border-radius: 14px; background: rgba(250, 246, 236, .92);
+  box-shadow: 0 6px 16px -6px rgba(40, 24, 6, .55), inset 0 0 0 .6px rgba(60, 40, 20, .25); font-family: -apple-system, "PingFang TC", sans-serif; }
+.bl-gd-note .bl-gd-noteapp { font-size: 12px; color: #7a6a58; letter-spacing: .04em; }
+.bl-gd-note b { font-size: 14px; color: #1d150c !important; font-weight: 600; }
+.bl-gd-note span:last-child { font-size: 13px; color: #3d2c1c; }
+.bl-gd-chip { display: inline-block; height: 30px; padding: 0 12px; font-weight: 600; font-size: 13px; line-height: 30px; letter-spacing: .12em; color: #3a2507; border-radius: 2px;
+  background: linear-gradient(180deg, #f1d590 0%, #d3a24d 44%, #a0702a 100%); box-shadow: inset 0 1px 0 rgba(255, 246, 220, .8), inset 0 -1px 0 rgba(60, 36, 8, .6), 0 1px 2px rgba(40, 24, 6, .45); }
+.bl-gd-chip.is-ask { color: #7a1018; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-guide, .bl-gd-art > *, .bl-gd-sil, .bl-gd-pcell > *, .bl-gd-scene img { transition: none; }
+  .bl-gd-tap { animation: none; opacity: .8; }
+}
+.bl-gd-flute, .bl-gd-flute svg { position: absolute; inset: 0; width: 100%; height: 100%; }

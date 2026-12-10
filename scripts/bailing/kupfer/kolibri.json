@@ -1,0 +1,596 @@
+{
+ "id": "kolibri",
+ "note": "糖霜蜂鳥（甲 銅版線刻淡彩，三、7 禽一 kolibri 線）。停在半空：身子斜立、頭朝左、針一樣的長嘴平伸；兩翅振成一團霧（wing pose blur，近遠兩側）；尾羽扇張。不掛 perch、不畫腿著地；layers 不放 shadow（離地高，投影落在畫框外，照 nacht2）。spine z 照 nacht2 同一深度平面算。",
+ "outputs": [
+  "layers",
+  "pages"
+ ],
+ "view": {
+  "elev": 16,
+  "light": [
+   -0.55,
+   -0.35,
+   0.75
+  ],
+  "fit": [
+   130,
+   80,
+   1070,
+   820
+  ]
+ },
+ "spine": [
+  [
+   330,
+   292,
+   1062.6
+  ],
+  [
+   350,
+   280,
+   1075.1
+  ],
+  [
+   378,
+   282,
+   1073.0
+  ],
+  [
+   406,
+   296,
+   1058.5
+  ],
+  [
+   426,
+   318,
+   1035.6
+  ],
+  [
+   450,
+   346,
+   1006.4
+  ],
+  [
+   478,
+   378,
+   973.2
+  ],
+  [
+   506,
+   410,
+   939.9
+  ],
+  [
+   532,
+   442,
+   906.6
+  ],
+  [
+   556,
+   472,
+   875.4
+  ],
+  [
+   576,
+   500,
+   846.2
+  ]
+ ],
+ "radius": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0.006,
+   28,
+   30
+  ],
+  [
+   0.03,
+   39,
+   42
+  ],
+  [
+   0.08,
+   44,
+   48
+  ],
+  [
+   0.15,
+   46,
+   50
+  ],
+  [
+   0.22,
+   42,
+   46
+  ],
+  [
+   0.28,
+   42,
+   50
+  ],
+  [
+   0.36,
+   52,
+   66
+  ],
+  [
+   0.47,
+   58,
+   74
+  ],
+  [
+   0.58,
+   56,
+   70
+  ],
+  [
+   0.7,
+   48,
+   56
+  ],
+  [
+   0.82,
+   34,
+   38
+  ],
+  [
+   0.92,
+   22,
+   22
+  ],
+  [
+   0.98,
+   12,
+   12
+  ],
+  [
+   1,
+   0,
+   0
+  ]
+ ],
+ "belly": 1.0,
+ "seams": {
+  "neck": 0.26,
+  "tail": 0.88,
+  "under": 26,
+  "over": 14
+ },
+ "limbs": [],
+ "eye": {
+  "s": 0.1,
+  "theta": 1.3,
+  "r": 11,
+  "protrude": 0.3,
+  "up": 0.1,
+  "dome": 1.12,
+  "pupil": "round",
+  "far": "hide"
+ },
+ "wet": {
+  "*": 0.5,
+  "main": 0.85,
+  "beak": 0.6
+ },
+ "stipple": 1.5,
+ "zones": [
+  {
+   "fill": "belly",
+   "alpha": "bellyA",
+   "th": [
+    1.7,
+    3.1416
+   ],
+   "soft": 12,
+   "tone": 1.15
+  },
+  {
+   "fill": "flank",
+   "alpha": "flankA",
+   "th": [
+    1.2,
+    1.75
+   ],
+   "s": [
+    0.3,
+    0.88
+   ],
+   "soft": 12
+  },
+  {
+   "fill": "throat",
+   "alpha": "bellyA",
+   "th": [
+    1.55,
+    3.1416
+   ],
+   "s": [
+    0.03,
+    0.3
+   ],
+   "soft": 7,
+   "tone": 1.15
+  },
+  {
+   "fill": "mantle",
+   "alpha": "bodyA",
+   "th": [
+    0,
+    0.9
+   ],
+   "s": [
+    0.0,
+    0.9
+   ],
+   "soft": 14
+  }
+ ],
+ "layers": [
+  "tail",
+  "body",
+  "wing",
+  "head",
+  "eyes",
+  "lids"
+ ],
+ "tone": {
+  "skin": 0.82,
+  "stripe": 0.9,
+  "amb": 0.42,
+  "spec": 16,
+  "hl0": 0.36,
+  "hl1": 0.7
+ },
+ "parts": [
+  {
+   "use": "beak",
+   "shape": "needle",
+   "at": 0.035,
+   "len": 200,
+   "width": 8,
+   "depth": 9,
+   "gape": 0,
+   "pitch": -6,
+   "drop": 0.62
+  },
+  {
+   "use": "feather",
+   "what": "tail",
+   "at": 0.9,
+   "up": 0.1,
+   "n": 8,
+   "len": 170,
+   "w": 17,
+   "droop": 4,
+   "spread": 48,
+   "roll": 70,
+   "round": 0.25,
+   "fill": "tailF",
+   "alpha": "tailFA",
+   "tips": {
+    "fill": "tailTip",
+    "len": 0.22
+   },
+   "coverts": {
+    "n": 4,
+    "len": 70,
+    "w": 16,
+    "fill": "mantle"
+   },
+   "under": {
+    "n": 3,
+    "len": 40,
+    "w": 14,
+    "fill": "belly",
+    "alpha": "bellyA",
+    "shape": "lens"
+   }
+  },
+  {
+   "use": "wing",
+   "pose": "blur",
+   "at": 0.33,
+   "th": -0.8,
+   "len": 330,
+   "raise": 10,
+   "sweep": 42,
+   "copies": 3,
+   "base": false,
+   "primaries": {
+    "n": 7,
+    "w": 18
+   },
+   "secondaries": {
+    "n": 5,
+    "w": 19
+   },
+   "far": {
+    "scale": 0.85
+   }
+  }
+ ],
+ "palette": {
+  "body": "#8fae7c",
+  "bodyA": 0.8,
+  "shade": "#1f2a1c",
+  "edge": "#1d2418",
+  "sky": "#c8d8d0",
+  "sheen": "#ffffff",
+  "eyeball": "#0e0c0a",
+  "iris": [
+   "#2a2420",
+   "#16110d",
+   "#080605"
+  ],
+  "belly": "#f2f0e2",
+  "bellyA": 0.62,
+  "flank": "#c3d0a8",
+  "flankA": 0.66,
+  "throat": "#f8f6ec",
+  "eyeRing": "url(#ringGilt)",
+  "vane": "#5e6656",
+  "vaneA": 0.84,
+  "flight": "#7c8a7c",
+  "tertial": "#5a6450",
+  "covert": "#6f8a62",
+  "fringe": "#d8dcc8",
+  "fringeA": 0.75,
+  "beak": "#2a2420",
+  "beakA": 0.9,
+  "beakPale": "#5a4a40",
+  "tailF": "#5f7a58",
+  "tailFA": 0.84,
+  "fringeG": "url(#fringeGilt)",
+  "mantle": "#6f9a62",
+  "sugar": "#fffdf2",
+  "tailTip": "url(#tipGilt)",
+  "blurA": 0.2,
+  "flightFar": "#5c6a5e"
+ },
+ "ringGilt": [
+  [
+   "0.0",
+   "#fbf4e2"
+  ],
+  [
+   "0.125",
+   "#ead08c"
+  ],
+  [
+   "0.25",
+   "#fbf4e2"
+  ],
+  [
+   "0.375",
+   "#ead08c"
+  ],
+  [
+   "0.5",
+   "#fbf4e2"
+  ],
+  [
+   "0.625",
+   "#ead08c"
+  ],
+  [
+   "0.75",
+   "#fbf4e2"
+  ],
+  [
+   "0.875",
+   "#ead08c"
+  ],
+  [
+   "1.0",
+   "#fbf4e2"
+  ]
+ ],
+ "fringeGilt": [
+  [
+   "0.0",
+   "#d7a95e"
+  ],
+  [
+   "0.125",
+   "#f0d58e"
+  ],
+  [
+   "0.25",
+   "#d7a95e"
+  ],
+  [
+   "0.375",
+   "#f0d58e"
+  ],
+  [
+   "0.5",
+   "#d7a95e"
+  ],
+  [
+   "0.625",
+   "#f0d58e"
+  ],
+  [
+   "0.75",
+   "#d7a95e"
+  ],
+  [
+   "0.875",
+   "#f0d58e"
+  ],
+  [
+   "1.0",
+   "#d7a95e"
+  ]
+ ],
+ "tipGilt": [
+  [
+   "0.0",
+   "#e9d08a"
+  ],
+  [
+   "0.25",
+   "#fbf2d2"
+  ],
+  [
+   "0.5",
+   "#dcb862"
+  ],
+  [
+   "0.75",
+   "#f8ecc4"
+  ],
+  [
+   "1.0",
+   "#d6ae55"
+  ]
+ ],
+ "shinies": {
+  "moon": {
+   "body": "#d3dbe6",
+   "bodyA": 0.7,
+   "shade": "#6c7f99",
+   "edge": "#7c8ba2",
+   "sky": "#f1f6fb",
+   "sheen": "#ffffff",
+   "eyeball": "#2c3038",
+   "iris": [
+    "#5a6478",
+    "#2e3442",
+    "#14171e"
+   ],
+   "belly": "#f4f7fa",
+   "flank": "#dfe6ee",
+   "throat": "#ffffff",
+   "eyeRing": "#ffffff",
+   "vane": "#b4c0d0",
+   "flight": "#9aa8bc",
+   "tertial": "#a6b3c5",
+   "covert": "#c3cddb",
+   "fringe": "#f2f5f9",
+   "fringeG": "#efe3b4",
+   "beak": "#8f9bb0",
+   "beakPale": "#d9dfe8",
+   "tailF": "#b9c6d8",
+   "ground": "#f6f8fa",
+   "mantle": "#c9d4e2",
+   "spot": "#ffffff",
+   "tailTip": "#f4f0dc",
+   "flightFar": "#8896aa"
+  },
+  "gold": {
+   "body": "url(#goldBody)",
+   "bodyA": 1,
+   "shade": "#5a2a06",
+   "edge": "#4a2205",
+   "sky": "#fff0b8",
+   "sheen": "#fffbea",
+   "eyeball": "#1c1206",
+   "iris": [
+    "#3a250a",
+    "#1f1405",
+    "#0c0803"
+   ],
+   "belly": "url(#goldBody)",
+   "flank": "url(#goldBody)",
+   "throat": "#f8e8b0",
+   "eyeRing": "url(#ringGilt)",
+   "vane": "url(#goldBody)",
+   "flight": "#8a5a14",
+   "tertial": "#9a6a1c",
+   "covert": "url(#goldBody)",
+   "fringe": "#f6d878",
+   "fringeG": "#fff0b8",
+   "beak": "#5a3a0c",
+   "beakPale": "#c99a3a",
+   "tailF": "#b06a16",
+   "leaf": true,
+   "hammer": true,
+   "glazeA": [
+    0.26,
+    0.3,
+    0.34
+   ],
+   "bellyA": 0.78,
+   "flankA": 0.85,
+   "mantle": "url(#goldBody)",
+   "spot": "#fff6d8",
+   "tailTip": "#fff0b8",
+   "flightFar": "#6a4410"
+  },
+  "blue": {
+   "body": "#f2f6f8",
+   "bodyA": 0.55,
+   "shade": "#86a0c6",
+   "edge": "#7690b6",
+   "sky": "#ffffff",
+   "sheen": "#ffffff",
+   "eyeball": "#14203a",
+   "iris": [
+    "#2b4a8a",
+    "#16306a",
+    "#0a1838"
+   ],
+   "belly": "#fbfcfd",
+   "flank": "#e8eef5",
+   "throat": "#ffffff",
+   "eyeRing": "#ffffff",
+   "vane": "#4a72b8",
+   "flight": "#1d4a9b",
+   "tertial": "#2a58a8",
+   "covert": "#6f92c8",
+   "fringe": "#f4f7fb",
+   "fringeG": "#dfe8f5",
+   "beak": "#2a3f6a",
+   "beakPale": "#c9d6e6",
+   "tailF": "#1d4a9b",
+   "ground": "#fbfbf7",
+   "mantle": "#7f9fd0",
+   "spot": "#ffffff",
+   "tailTip": "#f4f7fb",
+   "flightFar": "#16306a"
+  }
+ },
+ "goldBody": [
+  [
+   "0",
+   "#7a4a06"
+  ],
+  [
+   ".12",
+   "#b07a12"
+  ],
+  [
+   ".28",
+   "#e0a92a"
+  ],
+  [
+   ".42",
+   "#f7d45e"
+  ],
+  [
+   ".5",
+   "#fff0b0"
+  ],
+  [
+   ".58",
+   "#f0c040"
+  ],
+  [
+   ".72",
+   "#b8800e"
+  ],
+  [
+   ".86",
+   "#e2ae2e"
+  ],
+  [
+   "1",
+   "#8a560a"
+  ]
+ ]
+}

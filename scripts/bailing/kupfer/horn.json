@@ -1,0 +1,459 @@
+{
+ "id": "horn",
+ "note": "圓號蝸牛：殼是一把盤成圓圈的自然圓號（parts/horn_shell.mjs，盤管借 shell.mjs），喇叭口朝前，身體從喇叭口探出來；觸角頂著小銅珠。",
+ "outputs": [
+  "layers",
+  "pages"
+ ],
+ "view": {
+  "elev": 24,
+  "light": [
+   -0.55,
+   -0.4,
+   0.73
+  ],
+  "fit": [
+   90,
+   110,
+   1110,
+   800
+  ]
+ },
+ "spine": [
+  [
+   270,
+   575,
+   124
+  ],
+  [
+   285,
+   608,
+   110
+  ],
+  [
+   305,
+   640,
+   90
+  ],
+  [
+   340,
+   668,
+   66
+  ],
+  [
+   392,
+   690,
+   44
+  ],
+  [
+   465,
+   684,
+   38
+  ],
+  [
+   538,
+   666,
+   38
+  ],
+  [
+   588,
+   653,
+   40
+  ],
+  [
+   612,
+   647,
+   40
+  ]
+ ],
+ "radius": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0.01,
+   24,
+   22
+  ],
+  [
+   0.04,
+   36,
+   33
+  ],
+  [
+   0.09,
+   41,
+   38
+  ],
+  [
+   0.2,
+   42,
+   39
+  ],
+  [
+   0.4,
+   44,
+   40
+  ],
+  [
+   0.65,
+   48,
+   42
+  ],
+  [
+   0.85,
+   52,
+   46
+  ],
+  [
+   1,
+   54,
+   48
+  ]
+ ],
+ "belly": 0.75,
+ "caps": true,
+ "layers": [
+  "shadow",
+  "shell",
+  "body",
+  "rim"
+ ],
+ "follow": {
+  "rim": "shell"
+ },
+ "wet": {
+  "*": 0.8,
+  "shell": 0.95,
+  "hornRim": 1
+ },
+ "stipple": {
+  "*": 1
+ },
+ "warts": {
+  "n": 60,
+  "s0": 0.03,
+  "s1": 0.95,
+  "t": [
+   0.15,
+   2.0
+  ],
+  "r": [
+   2.6,
+   4.6
+  ],
+  "h": 0.9,
+  "seed": 7
+ },
+ "tone": {
+  "skin": 0.74,
+  "stripe": 0.45,
+  "amb": 0.24,
+  "spec": 18,
+  "hl0": 0.4,
+  "hl1": 0.76
+ },
+ "parts": [
+  {
+   "use": "pattern",
+   "streaks": {
+    "n": 36,
+    "seed": 4,
+    "s": [
+     0.04,
+     0.95
+    ],
+    "th": [
+     0.1,
+     1.9
+    ],
+    "len": [
+     0.05,
+     0.12
+    ],
+    "w": 1.4,
+    "dark": 0.6
+   }
+  },
+  {
+   "use": "horn_shell",
+   "coil": {
+    "at": [
+     770,
+     470,
+     200
+    ],
+    "axis": [
+     0,
+     -1,
+     0.15
+    ],
+    "turns": 3.1,
+    "W": 1.45,
+    "r": 140,
+    "cr": 0.13,
+    "ca": 0.13,
+    "spire": 0,
+    "phase": -10,
+    "hand": -1,
+    "order": "u",
+    "shadow": false,
+    "hatchW": 0.8,
+    "diag": false
+   },
+   "bell": {
+    "len": 150,
+    "r": 76,
+    "dir": [
+     -0.85,
+     -0.52,
+     0.04
+    ],
+    "bend": 0.4,
+    "rim": {
+     "r": 0.075
+    },
+    "mouth": false
+   },
+   "throat": {
+    "fill": "mouth",
+    "alpha": "mouthA"
+   },
+   "foot": {
+    "s": [
+     0.3,
+     0.88
+    ],
+    "k": 1.1
+   },
+   "piece": {
+    "len": 30,
+    "r": 4.5,
+    "cup": 11,
+    "depth": 12
+   },
+   "ferrules": [
+    {
+     "at": "bell",
+     "w": 12
+    },
+    {
+     "at": "piece",
+     "w": 8
+    }
+   ]
+  },
+  {
+   "use": "appendage",
+   "type": "feeler",
+   "name": "hi",
+   "layer": "body",
+   "before": "body",
+   "after": "body",
+   "at": 0.03,
+   "th": 0.5,
+   "joints": [
+    [
+     30,
+     18,
+     58
+    ],
+    [
+     24,
+     12,
+     54
+    ],
+    [
+     14,
+     6,
+     44
+    ]
+   ],
+   "r": 7.5,
+   "tip": 0.5,
+   "wave": 4,
+   "knob": {
+    "r": 10,
+    "fill": "bead"
+   }
+  },
+  {
+   "use": "appendage",
+   "type": "feeler",
+   "name": "lo",
+   "layer": "body",
+   "before": "body",
+   "after": "body",
+   "at": 0.012,
+   "th": 1.25,
+   "joints": [
+    [
+     30,
+     8,
+     -2
+    ],
+    [
+     18,
+     5,
+     -10
+    ]
+   ],
+   "r": 6,
+   "tip": 0.5
+  }
+ ],
+ "palette": {
+  "body": "#b9ab98",
+  "bodyA": 0.82,
+  "shade": "#3a2c22",
+  "edge": "#2a2018",
+  "sky": "#c9d2d8",
+  "sheen": "#fbf6ea",
+  "shell": "#c99a36",
+  "shellA": 0.9,
+  "rim": "#e2bb4e",
+  "rimA": 0.95,
+  "mouth": "#2a1a0c",
+  "mouthA": 0.95,
+  "feeler": "#ab9c88",
+  "feelerA": 0.88,
+  "eyeDot": "#15110d",
+  "bead": "#d6a63a",
+  "toe": "#ab9c88",
+  "gild": true,
+  "foot": "#d8ccb8",
+  "footA": 0.85
+ },
+ "gilt": [
+  [
+   "0",
+   "#6b400e"
+  ],
+  [
+   ".22",
+   "#a8741f"
+  ],
+  [
+   ".42",
+   "#d9ab45"
+  ],
+  [
+   ".58",
+   "#f3d98c"
+  ],
+  [
+   ".7",
+   "#fff4cf"
+  ],
+  [
+   ".82",
+   "#e2b752"
+  ],
+  [
+   "1",
+   "#8c5a15"
+  ]
+ ],
+ "goldBody": [
+  [
+   "0",
+   "#7a4a06"
+  ],
+  [
+   ".12",
+   "#b07a12"
+  ],
+  [
+   ".28",
+   "#e0a92a"
+  ],
+  [
+   ".42",
+   "#f7d45e"
+  ],
+  [
+   ".5",
+   "#fff0b0"
+  ],
+  [
+   ".58",
+   "#f0c040"
+  ],
+  [
+   ".72",
+   "#b8800e"
+  ],
+  [
+   ".86",
+   "#e2ae2e"
+  ],
+  [
+   "1",
+   "#8a560a"
+  ]
+ ],
+ "shinies": {
+  "moon": {
+   "body": "#d2dbe6",
+   "bodyA": 0.72,
+   "shade": "#6c7f99",
+   "edge": "#7c8ba2",
+   "sky": "#f1f6fb",
+   "sheen": "#ffffff",
+   "shell": "#e6ebf1",
+   "shellA": 0.85,
+   "rim": "#ffffff",
+   "mouth": "#4a5568",
+   "feeler": "#c3cdd9",
+   "bead": "#f2f5f8",
+   "toe": "#c3cdd9",
+   "ground": "#f6f8fa",
+   "glow": false,
+   "foot": "#e9eef4"
+  },
+  "gold": {
+   "body": "url(#goldBody)",
+   "bodyA": 1,
+   "shade": "#5a2a06",
+   "edge": "#4a2205",
+   "sky": "#fff0b8",
+   "sheen": "#fffbea",
+   "shell": "url(#goldBody)",
+   "shellA": 1,
+   "rim": "#fff4cf",
+   "mouth": "#4a2205",
+   "feeler": "url(#goldBody)",
+   "bead": "#fff4cf",
+   "toe": "url(#goldBody)",
+   "foot": "#f3d98c",
+   "leaf": true,
+   "hammer": true,
+   "glazeA": [
+    0.26,
+    0.3,
+    0.34
+   ]
+  },
+  "blue": {
+   "body": "#dce7f6",
+   "bodyA": 0.6,
+   "shade": "#3a62b0",
+   "edge": "#1b3d86",
+   "sky": "#ffffff",
+   "sheen": "#ffffff",
+   "shell": "#fbfcfd",
+   "shellA": 0.9,
+   "rim": "#1d4a9b",
+   "mouth": "#122a5a",
+   "feeler": "#dce7f6",
+   "bead": "#1d4a9b",
+   "toe": "#dce7f6",
+   "foot": "#eef3fa",
+   "inkLine": "#1a3470",
+   "ground": "#fbfbf7",
+   "glow": false
+  }
+ }
+}

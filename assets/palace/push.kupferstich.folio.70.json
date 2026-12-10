@@ -1,0 +1,262 @@
+{
+ "id": "push.kupferstich.folio.70",
+ "variant_of": null,
+ "variant": null,
+ "when": null,
+ "room": "kupferstich",
+ "kind": "walk",
+ "route": null,
+ "res": [
+  804,
+  1748
+ ],
+ "f_px": 1003.2,
+ "vp": [
+  402.0,
+  1080.0
+ ],
+ "camera": {
+  "loc": [
+   -0.192,
+   40.758,
+   1.394
+  ],
+  "yaw": -90.0
+ },
+ "alpha": false,
+ "slots": {
+  "sunrise": "push.kupferstich.folio.70/sunrise.9c0e1928.webp",
+  "morning": "push.kupferstich.folio.70/morning.6b9b6072.webp",
+  "noon": "push.kupferstich.folio.70/noon.d66712f2.webp",
+  "afternoon": "push.kupferstich.folio.70/afternoon.22337554.webp",
+  "golden": "push.kupferstich.folio.70/golden.7ae9c12a.webp",
+  "dusk": "push.kupferstich.folio.70/dusk.cde49fae.webp",
+  "night": "push.kupferstich.folio.70/night.2ae547a5.webp"
+ },
+ "bytes": {
+  "sunrise": {
+   "bytes": 76160,
+   "quality": 86
+  },
+  "morning": {
+   "bytes": 84118,
+   "quality": 86
+  },
+  "noon": {
+   "bytes": 83696,
+   "quality": 86
+  },
+  "afternoon": {
+   "bytes": 83724,
+   "quality": 86
+  },
+  "golden": {
+   "bytes": 82520,
+   "quality": 86
+  },
+  "dusk": {
+   "bytes": 76164,
+   "quality": 86
+  },
+  "night": {
+   "bytes": 64936,
+   "quality": 86
+  }
+ },
+ "masks": null,
+ "anchors": [
+  {
+   "id": "kupferstich.plate",
+   "kind": "item",
+   "quad": [
+    [
+     187.46,
+     1237.66
+    ],
+    [
+     587.15,
+     1220.69
+    ],
+    [
+     597.53,
+     1303.71
+    ],
+    [
+     189.26,
+     1331.36
+    ]
+   ],
+   "depth_m": 1.246,
+   "visible": 1.0,
+   "on_screen": 1.0,
+   "route": null,
+   "label": "版畫冊的黃銅牌",
+   "world": [
+    [
+     0.9962078332901001,
+     41.012107849121094,
+     1.2072670459747314
+    ],
+    [
+     1.139539361000061,
+     40.51225280761719,
+     1.2072670459747314
+    ],
+    [
+     1.1109236478805542,
+     40.504051208496094,
+     1.1034507751464844
+    ],
+    [
+     0.9675922393798828,
+     41.00390625,
+     1.1034507751464844
+    ]
+   ],
+   "size_m": [
+    0.52,
+    0.108
+   ],
+   "screws_m": [
+    0.035,
+    0.485
+   ],
+   "light": {
+    "sunrise": [
+     168,
+     146,
+     114
+    ],
+    "morning": [
+     188,
+     167,
+     138
+    ],
+    "noon": [
+     189,
+     169,
+     140
+    ],
+    "afternoon": [
+     187,
+     165,
+     136
+    ],
+    "golden": [
+     178,
+     156,
+     124
+    ],
+    "dusk": [
+     164,
+     132,
+     96
+    ],
+    "night": [
+     128,
+     68,
+     27
+    ]
+   }
+  },
+  {
+   "id": "kupferstich.folio",
+   "kind": "item",
+   "quad": [
+    [
+     130.51,
+     604.87
+    ],
+    [
+     555.48,
+     658.43
+    ],
+    [
+     612.65,
+     1189.66
+    ],
+    [
+     132.91,
+     1205.66
+    ]
+   ],
+   "depth_m": 1.37,
+   "visible": 1.0,
+   "on_screen": 1.0,
+   "route": null,
+   "label": "版畫冊",
+   "world": [
+    [
+     1.1792206764221191,
+     41.129085540771484,
+     2.043431520462036
+    ],
+    [
+     1.3534234762191772,
+     40.521568298339844,
+     2.043431520462036
+    ],
+    [
+     1.1761093139648438,
+     40.470726013183594,
+     1.244447946548462
+    ],
+    [
+     1.0019065141677856,
+     41.078243255615234,
+     1.244447946548462
+    ]
+   ],
+   "size_m": [
+    0.62,
+    0.82
+   ],
+   "light": {
+    "sunrise": [
+     53,
+     49,
+     54
+    ],
+    "morning": [
+     60,
+     65,
+     74
+    ],
+    "noon": [
+     61,
+     67,
+     76
+    ],
+    "afternoon": [
+     59,
+     64,
+     72
+    ],
+    "golden": [
+     58,
+     57,
+     62
+    ],
+    "dusk": [
+     70,
+     54,
+     47
+    ],
+    "night": [
+     78,
+     53,
+     34
+    ]
+   }
+  }
+ ],
+ "hotspots": [],
+ "depth": {
+  "file": "push.kupferstich.folio.70/depth.531f41e5.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 1.0986328125
+ }
+}

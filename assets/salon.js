@@ -721,7 +721,7 @@ const minutesOf = (s) => Number(s.slice(0, 2)) * 60 + Number(s.slice(3, 5));
 // patch as it was drawn, 37 and 215 below the foot of the wall) and `reach` (the shadows' length, 1 at about nine).
 // The panes (`sun`) and the shadows cast (`shade`) go with the sun over the horizon, fading in its first 3°: below it
 // neither, only the contact shadows under the feet.
-function lightAt(m, rise, set) {
+export function lightAt(m, rise, set) { // exported for the enfilade sample (enfilade.js)
   let [R, S] = [minutesOf(rise), minutesOf(set)];
   if (!(R + 240 < S)) { const f = sunTimes(null); [R, S] = [minutesOf(f.rise), minutesOf(f.set)]; } // a day that cannot be: the times sunTimes falls back on
   const noon = (R + S) / 2, at = { R, N: noon, S }, K = DAY.map(([a, dt, k]) => [at[a] + dt, FRAMES[k]]), j = K.findIndex(([t]) => t > m);
@@ -1067,7 +1067,7 @@ export function salonRoom(d) {
   const link = (k, href, label, inner) => { const [hx, hy, hw, hh] = SPOTS[k];
     return `<a class="sl-o${k === "records" ? " sl-rec" : k === "nest" ? " sl-bird nest" : ""}" data-k="${k}" href="${href}" style="left:${hx}px;top:${hy}px;width:${hw}px;height:${hh}px" aria-label="${esc(label)}">${inner}</a>`; };
   const box = (k, [x, y, w, h, html, turn]) => { const [hx, hy] = SPOTS[k]; return `<span class="sl-draw" style="left:${x - hx}px;top:${y - hy}px;width:${w}px;height:${h}px${turn ? `;transform:${turn}` : ""}">${html}</span>`; };
-  const obj = (k) => link(k, k === "list" ? "#/saved/list" : `#/${k}`, `${by[k]?.name || k}：${n(k)} ${u(k)}`, k === "records" ? crateCopy(d.records, n("records"), u("records"), fresh.records) : box(k, draw[k]));
+  const obj = (k) => link(k, k === "list" ? "#/saved/list" : k === "stamps" ? "#/stamps/album" : `#/${k}`, `${by[k]?.name || k}：${n(k)} ${u(k)}`, k === "records" ? crateCopy(d.records, n("records"), u("records"), fresh.records) : box(k, draw[k]));
   const deco = (x, y, w, h, html, cls = "") => `<b class="sl-deco${cls ? ` ${cls}` : ""}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${html}</b>`;
   const bird = () => { if (!d.bird) return ""; const rb = roomBird(), [bx, bt, bs] = BIRD; // its shadow on the sill, then the bird (nest.js roomBird)
     return deco(100, 292, 40, 10, svg(40, 10, `<ellipse cx="20" cy="5" rx="12" ry="2.2" fill="url(#sl-contact)"/><ellipse cx="27" cy="5.5" rx="13" ry="2.4" fill="rgba(30,14,4,.18)"/>`))
@@ -1102,7 +1102,7 @@ const SUBJECT = {
   shelf: { page: ".bcase" },
   poems: { page: ".po-leaf.cur .po-sheet, .po-sb" }, // the letters onto the letter read (not the unseen ones under it), the box's brass onto the brass under it
   list: { page: ".sammlung" },
-  stamps: { page: ".album .page", fit: "w" },
+  stamps: { page: ".pl-muenzkabinett-alb-book", fit: "w" }, // #/stamps/album (stamps.js): the album close, onto the one on the sill
   medals: { page: ".md-box" },
   prints: { page: ".pr-all" },
   marks: { page: ".marks", fit: "w", tl: true }, // the notebook's title onto the page's
@@ -1161,9 +1161,9 @@ let door = null; // the page last entered from the room, for the way back: { k, 
 // where the browser has it, else a touch that starts at the left edge and is taken over by the browser).
 let swipeAt = 0, edgeAt = 0;
 addEventListener("popstate", (e) => { if (e.hasUAVisualTransition) swipeAt = performance.now(); });
-addEventListener("touchstart", (e) => { edgeAt = e.touches.length === 1 && e.touches[0].clientX < 20 ? performance.now() : 0; }, { passive: true, capture: true });
+addEventListener("touchstart", (e) => { swipeAt = 0; edgeAt = e.touches.length === 1 && e.touches[0].clientX < 20 ? performance.now() : 0; }, { passive: true, capture: true }); // (a new touch: the reader's own, not the browser's back)
 addEventListener("touchcancel", () => { if (edgeAt && performance.now() - edgeAt < 1500) swipeAt = performance.now(); }, { passive: true, capture: true });
-const swiped = () => performance.now() - swipeAt < 1500;
+export const swiped = () => performance.now() - swipeAt < 1500; // (also enfilade.js: the palace drawn at once then, not walked)
 
 // ——— 新藏品入館 (the owner's pick of the samples, 2026-11-25) ———
 // Opened from its corner (or any other way), a page whose corner held a piece not yet seen there (app.js keeps what each

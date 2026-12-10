@@ -1,0 +1,306 @@
+{
+ "id": "spielzimmer.table",
+ "variant_of": null,
+ "variant": null,
+ "when": null,
+ "room": "spielzimmer",
+ "kind": "page",
+ "route": "#/games/table",
+ "res": [
+  804,
+  1748
+ ],
+ "f_px": 1003.2,
+ "vp": [
+  402.0,
+  1080.0
+ ],
+ "camera": {
+  "loc": [
+   1.0423880597014925,
+   59.95,
+   1.1
+  ],
+  "yaw": 90.0
+ },
+ "alpha": false,
+ "slots": {
+  "sunrise": "spielzimmer.table/sunrise.346fe719.webp",
+  "morning": "spielzimmer.table/morning.f8a8fa7e.webp",
+  "noon": "spielzimmer.table/noon.f58e51b6.webp",
+  "afternoon": "spielzimmer.table/afternoon.8bca0997.webp",
+  "golden": "spielzimmer.table/golden.d0edf233.webp",
+  "dusk": "spielzimmer.table/dusk.10e6500b.webp",
+  "night": "spielzimmer.table/night.b1507eae.webp"
+ },
+ "bytes": {
+  "sunrise": {
+   "bytes": 80970,
+   "quality": 86
+  },
+  "morning": {
+   "bytes": 103202,
+   "quality": 86
+  },
+  "noon": {
+   "bytes": 109592,
+   "quality": 86
+  },
+  "afternoon": {
+   "bytes": 104750,
+   "quality": 86
+  },
+  "golden": {
+   "bytes": 104612,
+   "quality": 86
+  },
+  "dusk": {
+   "bytes": 105972,
+   "quality": 86
+  },
+  "night": {
+   "bytes": 107998,
+   "quality": 86
+  }
+ },
+ "masks": null,
+ "anchors": [
+  {
+   "id": "spielzimmer.board",
+   "kind": "item",
+   "quad": [
+    [
+     501.4,
+     1180.63
+    ],
+    [
+     672.27,
+     1180.63
+    ],
+    [
+     672.27,
+     1225.81
+    ],
+    [
+     501.4,
+     1225.81
+    ]
+   ],
+   "depth_m": 2.442,
+   "visible": 0.667,
+   "on_screen": 1.0,
+   "route": "#/games/desk",
+   "label": "遊戲桌",
+   "world": [
+    [
+     -1.4,
+     60.19200000000001,
+     0.855
+    ],
+    [
+     -1.4,
+     60.608000000000004,
+     0.855
+    ],
+    [
+     -1.4,
+     60.608000000000004,
+     0.745
+    ],
+    [
+     -1.4,
+     60.19200000000001,
+     0.745
+    ]
+   ],
+   "size_m": [
+    0.416,
+    0.11
+   ],
+   "light": {
+    "sunrise": [
+     118,
+     87,
+     70
+    ],
+    "morning": [
+     155,
+     128,
+     114
+    ],
+    "noon": [
+     165,
+     138,
+     124
+    ],
+    "afternoon": [
+     157,
+     128,
+     111
+    ],
+    "golden": [
+     142,
+     102,
+     76
+    ],
+    "dusk": [
+     114,
+     72,
+     61
+    ],
+    "night": [
+     124,
+     61,
+     27
+    ]
+   }
+  },
+  {
+   "id": "spielzimmer.table",
+   "kind": "item",
+   "quad": [
+    [
+     408.99,
+     1169.06
+    ],
+    [
+     411.97,
+     1207.12
+    ],
+    [
+     411.97,
+     1628.36
+    ],
+    [
+     408.99,
+     1464.18
+    ]
+   ],
+   "depth_m": 2.442,
+   "visible": 1.0,
+   "on_screen": 1.0,
+   "route": "#/games/desk",
+   "label": "遊戲桌",
+   "world": [
+    [
+     -1.8299999999999998,
+     59.970000000000006,
+     0.845
+    ],
+    [
+     -0.97,
+     59.970000000000006,
+     0.845
+    ],
+    [
+     -0.97,
+     59.970000000000006,
+     0.0
+    ],
+    [
+     -1.8299999999999998,
+     59.970000000000006,
+     0.0
+    ]
+   ],
+   "size_m": [
+    0.86,
+    0.845
+   ],
+   "light": {
+    "sunrise": [
+     101,
+     83,
+     69
+    ],
+    "morning": [
+     132,
+     118,
+     108
+    ],
+    "noon": [
+     145,
+     130,
+     118
+    ],
+    "afternoon": [
+     133,
+     117,
+     104
+    ],
+    "golden": [
+     124,
+     97,
+     74
+    ],
+    "dusk": [
+     128,
+     76,
+     59
+    ],
+    "night": [
+     145,
+     69,
+     29
+    ]
+   }
+  }
+ ],
+ "hotspots": [
+  {
+   "id": "spielzimmer.board",
+   "quad": [
+    [
+     501.4,
+     1180.63
+    ],
+    [
+     672.27,
+     1180.63
+    ],
+    [
+     672.27,
+     1225.81
+    ],
+    [
+     501.4,
+     1225.81
+    ]
+   ],
+   "route": "#/games/desk",
+   "label": "遊戲桌"
+  },
+  {
+   "id": "spielzimmer.table",
+   "quad": [
+    [
+     408.99,
+     1169.06
+    ],
+    [
+     411.97,
+     1207.12
+    ],
+    [
+     411.97,
+     1628.36
+    ],
+    [
+     408.99,
+     1464.18
+    ]
+   ],
+   "route": "#/games/desk",
+   "label": "遊戲桌"
+  }
+ ],
+ "label": "棋桌",
+ "depth": {
+  "file": "spielzimmer.table/depth.8d5188e3.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 1.6533203125
+ }
+}

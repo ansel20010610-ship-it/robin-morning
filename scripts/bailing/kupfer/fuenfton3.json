@@ -1,0 +1,469 @@
+{
+ "id": "fuenfton3",
+ "extends": "nacht2",
+ "note": "捕鳥人金冠雀（甲，三、7 鱗一＋禽）。從 nacht2 起手（身形接 fuenfton2）：頭頂一圈立起的金羽冠（feather crest，底色用描金漸層）；翅綠褐相間、蓬鬆（wing 各排換色＋腹側絨毛）；胸前五個金點連成一道金線（spots row＋一條 zones 細帶）。",
+ "eye": {
+  "s": 0.11,
+  "theta": 1.36,
+  "r": 14,
+  "protrude": 0.3,
+  "up": 0.08,
+  "dome": 1.14,
+  "pupil": "round",
+  "far": "hide",
+  "ring": {
+   "w": 2.4,
+   "fill": "eyeRing"
+  }
+ },
+ "zones": [
+  {
+   "fill": "belly",
+   "alpha": "bellyA",
+   "th": [
+    1.6,
+    3.1416
+   ],
+   "soft": 12
+  },
+  {
+   "fill": "flank",
+   "alpha": "flankA",
+   "th": [
+    1.25,
+    1.75
+   ],
+   "s": [
+    0.33,
+    0.86
+   ],
+   "soft": 12
+  },
+  {
+   "fill": "throat",
+   "alpha": "bellyA",
+   "th": [
+    1.45,
+    3.1416
+   ],
+   "s": [
+    0.04,
+    0.33
+   ],
+   "soft": 7
+  },
+  {
+   "fill": "toe",
+   "th": [
+    0,
+    3.1416
+   ],
+   "units": [
+    "legNear",
+    "legFar"
+   ],
+   "soft": 2
+  },
+  {
+   "fill": "gold",
+   "signed": true,
+   "th": [
+    -2.03,
+    -1.87
+   ],
+   "s": [
+    0.19,
+    0.38
+   ],
+   "soft": 1.5
+  }
+ ],
+ "parts": [
+  {
+   "use": "perch",
+   "pts": [
+    [
+     230,
+     676,
+     0
+    ],
+    [
+     400,
+     662,
+     -6
+    ],
+    [
+     600,
+     648,
+     0
+    ],
+    [
+     780,
+     641,
+     8
+    ],
+    [
+     900,
+     628,
+     4
+    ],
+    [
+     985,
+     606,
+     0
+    ]
+   ],
+   "r": [
+    [
+     0,
+     11
+    ],
+    [
+     0.45,
+     9.5
+    ],
+    [
+     0.85,
+     6.5
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "cut": true,
+   "stub": {
+    "at": 0.72,
+    "dir": [
+     46,
+     -48,
+     10
+    ],
+    "r": 4.5
+   },
+   "toes": {
+    "front": [
+     26,
+     32,
+     24
+    ],
+    "hind": 24,
+    "r": 3.4,
+    "wrap": 105,
+    "claw": "claw"
+   }
+  },
+  {
+   "use": "beak",
+   "shape": "cone",
+   "at": 0.05,
+   "len": 58,
+   "width": 18,
+   "depth": 24,
+   "gape": 0,
+   "pitch": -6,
+   "drop": 0.4,
+   "pale": "beakPale"
+  },
+  {
+   "use": "feather",
+   "what": "tail",
+   "at": 0.92,
+   "up": 0.2,
+   "n": 6,
+   "len": 250,
+   "w": 19,
+   "droop": 6,
+   "spread": 12,
+   "roll": 26,
+   "round": 0.1,
+   "fill": "tailF",
+   "alpha": "tailFA",
+   "coverts": {
+    "n": 4,
+    "len": 120,
+    "w": 20,
+    "fill": "covert"
+   },
+   "under": {
+    "n": 3,
+    "len": 54,
+    "w": 18,
+    "fill": "belly",
+    "alpha": "bellyA",
+    "shape": "lens"
+   },
+   "fork": 0
+  },
+  {
+   "use": "wing",
+   "at": 0.32,
+   "th": -0.74,
+   "len": 370,
+   "depth": 118,
+   "droop": -15,
+   "tilt": 16,
+   "tertials": {
+    "fill": "tertialG",
+    "fringe": {
+     "w": 3.5,
+     "fill": "fringeG"
+    }
+   },
+   "greater": {
+    "fill": "covert",
+    "fringe": {
+     "w": 2.5,
+     "fill": "fringeG"
+    }
+   },
+   "primaries": {
+    "fill": "flightG",
+    "fringe": {
+     "w": 1.6,
+     "fill": "fringe",
+     "side": "left"
+    }
+   },
+   "lesser": {
+    "n": 4,
+    "fill": "covert"
+   },
+   "wrap": 0.55,
+   "secondaries": {
+    "fill": "flight",
+    "fringe": {
+     "w": 2,
+     "fill": "fringe"
+    }
+   },
+   "median": {
+    "fill": "covertG"
+   }
+  },
+  {
+   "use": "feather",
+   "what": "crest",
+   "at": 0.13,
+   "pose": "up",
+   "n": 10,
+   "len": 34,
+   "w": 7,
+   "fill": "crest",
+   "alpha": "crestA",
+   "span": 0.085,
+   "lean": 0
+  },
+  {
+   "use": "pattern",
+   "spots": {
+    "row": {
+     "from": [
+      0.37,
+      -1.95
+     ],
+     "to": [
+      0.2,
+      -1.95
+     ],
+     "n": 5,
+     "r": [
+      3.5,
+      7.5
+     ]
+    },
+    "fill": "gold",
+    "soft": 0.6
+   }
+  }
+ ],
+ "palette": {
+  "body": "#86664a",
+  "belly": "#ecdfc6",
+  "flank": "#d2bc98",
+  "throat": "#f3eadb",
+  "tailF": "#55452e",
+  "covert": "#7a5a3c",
+  "gold": "#dca02a",
+  "goldA": 1,
+  "beak": "#6a5646",
+  "beakPale": "#cdb08c",
+  "flightG": "#4e5a30",
+  "tertialG": "#5c6a36",
+  "covertG": "#6f7a40",
+  "flight": "#5a4230",
+  "crest": "url(#fringeGilt)",
+  "crestA": 1
+ },
+ "shinies": {
+  "moon": {
+   "flightG": "#9aa8bc",
+   "tertialG": "#a6b3c5",
+   "covertG": "#c3cddb",
+   "crest": "#efe3b4",
+   "tailF": "#9aa8bc"
+  },
+  "blue": {
+   "flightG": "#1d4a9b",
+   "tertialG": "#2a58a8",
+   "covertG": "#6f92c8",
+   "crest": "#dfe8f5",
+   "gold": "#c9a04a"
+  },
+  "gold": {
+   "flightG": "#8a5a14",
+   "tertialG": "#9a6a1c",
+   "covertG": "url(#goldBody)",
+   "crest": "#fff0b8",
+   "tailF": "#8a5a14"
+  }
+ },
+ "radius": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0.004,
+   16,
+   18
+  ],
+  [
+   0.015,
+   32,
+   38
+  ],
+  [
+   0.05,
+   48,
+   56
+  ],
+  [
+   0.11,
+   56,
+   63
+  ],
+  [
+   0.2,
+   52,
+   58
+  ],
+  [
+   0.27,
+   48,
+   58
+  ],
+  [
+   0.36,
+   58,
+   80
+  ],
+  [
+   0.47,
+   64,
+   92
+  ],
+  [
+   0.58,
+   66,
+   94
+  ],
+  [
+   0.7,
+   60,
+   84
+  ],
+  [
+   0.8,
+   50,
+   64
+  ],
+  [
+   0.9,
+   36,
+   42
+  ],
+  [
+   0.96,
+   22,
+   24
+  ],
+  [
+   1,
+   0,
+   0
+  ]
+ ],
+ "spine": [
+  [
+   288,
+   272,
+   1083.3
+  ],
+  [
+   312,
+   261,
+   1094.8
+  ],
+  [
+   342,
+   262,
+   1093.7
+  ],
+  [
+   372,
+   281,
+   1074.0
+  ],
+  [
+   398,
+   309,
+   1044.8
+  ],
+  [
+   428,
+   346,
+   1006.3
+  ],
+  [
+   470,
+   392,
+   958.5
+  ],
+  [
+   520,
+   438,
+   910.6
+  ],
+  [
+   575,
+   481,
+   865.9
+  ],
+  [
+   628,
+   514,
+   831.6
+  ],
+  [
+   672,
+   538,
+   806.6
+  ]
+ ],
+ "view": {
+  "elev": 16,
+  "light": [
+   -0.55,
+   -0.35,
+   0.75
+  ],
+  "fit": [
+   215,
+   120,
+   985,
+   790
+  ]
+ }
+}

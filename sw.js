@@ -9,12 +9,29 @@ const FONTS = "robin-fonts";
 // 名人眉批's handwriting comes as the glyphs of the day's line only (app.js mpFont): a new stylesheet and font file every
 // day, so kept apart and only the last four — they neither grow nor push the paper's own type out of FONTS.
 const DAYFONT = "robin-fonts-day";
-const KEEP = [CACHE, CONTENT, IMAGES, FONTS, DAYFONT];
-const LIMIT = { [IMAGES]: 400, [FONTS]: 400, [DAYFONT]: 4 }; // entries; the oldest go first
-const BYTES = { [IMAGES]: 60 * 1024 * 1024 }; // and a byte budget for the pictures: 400 heroes ran to ~180 MB (audit 2026-11-08), Safari's quota is the real limit
+// 宮殿穿堂's pictures (assets/palace/, ~1 MB a station): their names carry their content's hash, so they are kept
+// across deploys (the shell cache is not) and only the ones seen are fetched; the oldest go first past the budget.
+const PALACE = "robin-palace";
+const KEEP = [CACHE, CONTENT, IMAGES, FONTS, DAYFONT, PALACE];
+const LIMIT = { [IMAGES]: 400, [FONTS]: 400, [DAYFONT]: 4, [PALACE]: 400 }; // entries; the oldest go first
+const BYTES = { [IMAGES]: 60 * 1024 * 1024, [PALACE]: 80 * 1024 * 1024 }; // and a byte budget for the pictures: 400 heroes ran to ~180 MB (audit 2026-11-08), Safari's quota is the real limit
 const IMAGE_HOSTS = new Set(["upload.wikimedia.org", "thumb.wikimedia.org", "tile.loc.gov"]);
-const SHELL = ["index.html", "assets/style.css", "assets/app.js", "assets/games.js", "assets/lessons.js", "assets/opening.js", "assets/util.js", "assets/blocks.js", "assets/stamps.js", "assets/feasts.js", "assets/advent.js", "assets/masthead.js",
-  "assets/pitch.js", "assets/pull.js", "assets/spotify.js", "assets/speak.js", "assets/notify.js", "assets/motion.js", "assets/cat.js", "assets/marks.js", "assets/press.js", "assets/wetter.js", "assets/outdoor.js", "assets/outdoor-card.js", "assets/rainbag.js", "assets/almanac.js", "assets/market.js", "assets/boerse.js", "assets/world.js", "assets/nest.js", "assets/jupiter.js", "assets/shelf.js", "assets/records.js", "assets/cabinet.js", "assets/phono.js", "assets/medals.js", "assets/prints.js", "assets/poems.js", "assets/museum.js", "assets/salon.js", "assets/cities.js", "assets/yueling.js", "assets/jiabao.js", "assets/jiabao-data.js", "assets/jiabao.css", "assets/robin.svg", "assets/world.svg", "assets/globe.json", "manifest.webmanifest"];
+const SHELL = ["index.html", "assets/style.css", "assets/app.js", "assets/games.js", "assets/lessons.js", "assets/opening.js", "assets/util.js", "assets/blocks.js", "assets/stamps.js",
+  "assets/feasts.js", "assets/advent.js", "assets/masthead.js", "assets/pitch.js", "assets/pull.js", "assets/spotify.js", "assets/speak.js", "assets/notify.js", "assets/motion.js",
+  "assets/cat.js", "assets/marks.js", "assets/press.js", "assets/wetter.js", "assets/outdoor.js", "assets/outdoor-card.js", "assets/rainbag.js", "assets/almanac.js", "assets/market.js",
+  "assets/boerse.js", "assets/world.js", "assets/nest.js", "assets/jupiter.js", "assets/shelf.js", "assets/records.js", "assets/cabinet.js", "assets/phono.js", "assets/medals.js",
+  "assets/prints.js", "assets/poems.js", "assets/museum.js", "assets/salon.js", "assets/cities.js", "assets/yueling.js", "assets/jiabao.js", "assets/jiabao-data.js", "assets/jiabao.css",
+  "assets/robin.svg", "assets/world.svg", "assets/globe.json", "manifest.webmanifest", "assets/enfilade.js", "assets/palace/suite.js", "assets/palace/rooms.js", "assets/palace/walkgl.js",
+  "assets/palace/subview.js", "assets/rooms/vorzimmer.js", "assets/rooms/vorzimmer.css", "assets/rooms/bibliothek.js", "assets/rooms/bibliothek.css", "assets/rooms/musikzimmer.js",
+  "assets/rooms/musikzimmer.css", "assets/rooms/galerie.js", "assets/rooms/galerie.css", "assets/rooms/kupferstich.js", "assets/rooms/kupferstich.css", "assets/rooms/muenzkabinett.js",
+  "assets/rooms/muenzkabinett.css", "assets/rooms/kartenzimmer.js", "assets/rooms/kartenzimmer.css", "assets/rooms/garten.js", "assets/rooms/garten.css", "assets/rooms/ballsaal.js",
+  "assets/rooms/ballsaal.css", "assets/palace/garten.sky/sunrise.webp", "assets/palace/garten.sky/morning.webp", "assets/palace/garten.sky/noon.webp",
+  "assets/palace/garten.sky/afternoon.webp", "assets/palace/garten.sky/golden.webp", "assets/palace/garten.sky/dusk.webp", "assets/palace/garten.sky/night.webp",
+  "assets/palace/vorzimmer.data.js", "assets/palace/vorzimmer.letters.js", "assets/palace/bibliothek.row.js", "assets/palace/musikzimmer.unveil.js", "assets/palace/galerie.hang.js",
+  "assets/palace/kupferstich.unveil.js", "assets/palace/muenzkabinett.crops.js", "assets/bailing/try.js", "assets/bailing/try.css", "assets/bailing/book.js", "assets/bailing/book.css",
+  "assets/bailing/world.js", "assets/bailing/astro.js", "assets/bailing/game.js", "assets/bailing/art.js", "assets/bailing/lens.js", "assets/bailing/scope.js", "assets/bailing/scope.css",
+  "assets/bailing/meet.js", "assets/bailing/meet.css", "assets/bailing/society.js", "assets/bailing/society.css", "assets/bailing/guide.js", "assets/bailing/guide.css",
+  "assets/bailing/ask.js", "assets/bailing/ask.css", "assets/bailing/species.json"];
 const DATA = ["content/config.json", "content/index.json", "content/onthisday.json"];
 const TIMEOUT = 4000; // ms to wait for the network before answering content from the cache
 const ROOT = new URL(self.registration.scope).pathname;
@@ -119,6 +136,7 @@ self.addEventListener("fetch", (e) => {
   const p = u.pathname.slice(ROOT.length);
   // Other pages (oauth/spotify/callback) are left to the network.
   if (e.request.mode === "navigate") { if (p === "" || p === "index.html") e.respondWith(appPage(e.request)); }
+  else if (p.startsWith("assets/palace/") && /\.(webp|png|bin)$/.test(p)) e.respondWith(kept(e, PALACE)); // 宮殿穿堂: hashed names (pictures, depth), kept across deploys
   else if (p.startsWith("content/") || p.startsWith("ics/")) e.respondWith(networkFirst(e)); // ics/: calendar files, rewritten at every deploy
   else e.respondWith(cacheFirst(e.request));
 });

@@ -1,0 +1,270 @@
+{
+ "id": "turn.kartenzimmer.maps.56",
+ "variant_of": null,
+ "variant": null,
+ "when": null,
+ "room": "kartenzimmer",
+ "kind": "walk",
+ "route": null,
+ "res": [
+  804,
+  1748
+ ],
+ "f_px": 1003.2,
+ "vp": [
+  402.0,
+  1080.0
+ ],
+ "camera": {
+  "loc": [
+   0.96,
+   51.043,
+   1.6
+  ],
+  "yaw": 56.25
+ },
+ "alpha": false,
+ "slots": {
+  "sunrise": "turn.kartenzimmer.maps.56/sunrise.33404ca0.webp",
+  "morning": "turn.kartenzimmer.maps.56/morning.4c582443.webp",
+  "noon": "turn.kartenzimmer.maps.56/noon.23f1ec03.webp",
+  "afternoon": "turn.kartenzimmer.maps.56/afternoon.e2556fb6.webp",
+  "golden": "turn.kartenzimmer.maps.56/golden.75d7442f.webp",
+  "dusk": "turn.kartenzimmer.maps.56/dusk.d6e994f5.webp",
+  "night": "turn.kartenzimmer.maps.56/night.275e13a0.webp"
+ },
+ "bytes": {
+  "sunrise": {
+   "bytes": 66252,
+   "quality": 86
+  },
+  "morning": {
+   "bytes": 92044,
+   "quality": 86
+  },
+  "noon": {
+   "bytes": 94350,
+   "quality": 86
+  },
+  "afternoon": {
+   "bytes": 84952,
+   "quality": 86
+  },
+  "golden": {
+   "bytes": 76248,
+   "quality": 86
+  },
+  "dusk": {
+   "bytes": 70416,
+   "quality": 86
+  },
+  "night": {
+   "bytes": 83832,
+   "quality": 86
+  }
+ },
+ "masks": null,
+ "anchors": [
+  {
+   "id": "kartenzimmer.tap_asia",
+   "kind": "item",
+   "quad": [
+    [
+     -55.86,
+     431.13
+    ],
+    [
+     253.82,
+     533.7
+    ],
+    [
+     253.82,
+     1009.39
+    ],
+    [
+     -55.86,
+     996.13
+    ]
+   ],
+   "depth_m": 4.143,
+   "visible": 1.0,
+   "on_screen": 0.667,
+   "route": null,
+   "label": "地圖掛毯",
+   "world": [
+    [
+     -3.1500000000000004,
+     51.71,
+     4.05
+    ],
+    [
+     -3.1500000000000004,
+     52.99,
+     4.05
+    ],
+    [
+     -3.1500000000000004,
+     52.99,
+     1.9166666666666665
+    ],
+    [
+     -3.1500000000000004,
+     51.71,
+     1.9166666666666665
+    ]
+   ],
+   "size_m": [
+    1.28,
+    2.1333333333333333
+   ],
+   "light": {
+    "sunrise": [
+     100,
+     63,
+     37
+    ],
+    "morning": [
+     131,
+     97,
+     65
+    ],
+    "noon": [
+     135,
+     100,
+     69
+    ],
+    "afternoon": [
+     129,
+     93,
+     59
+    ],
+    "golden": [
+     117,
+     73,
+     37
+    ],
+    "dusk": [
+     108,
+     67,
+     47
+    ],
+    "night": [
+     130,
+     88,
+     68
+    ]
+   }
+  },
+  {
+   "id": "kartenzimmer.globe",
+   "kind": "item",
+   "quad": [
+    [
+     491.21,
+     1074.84
+    ],
+    [
+     677.3,
+     1073.57
+    ],
+    [
+     677.3,
+     1369.18
+    ],
+    [
+     491.21,
+     1312.27
+    ]
+   ],
+   "depth_m": 3.505,
+   "visible": 1.0,
+   "on_screen": 1.0,
+   "route": null,
+   "label": "地球儀",
+   "world": [
+    [
+     -2.0800000047683715,
+     53.49000076293945,
+     1.619999966621399
+    ],
+    [
+     -1.1600000047683716,
+     53.49000076293945,
+     1.619999966621399
+    ],
+    [
+     -1.1600000047683716,
+     53.49000076293945,
+     0.699999966621399
+    ],
+    [
+     -2.0800000047683715,
+     53.49000076293945,
+     0.699999966621399
+    ]
+   ],
+   "size_m": [
+    0.92,
+    0.92
+   ],
+   "center": [
+    -1.6200000047683716,
+    53.95000076293945,
+    1.159999966621399
+   ],
+   "radius": 0.46,
+   "axis": [
+    0.3258492648601532,
+    0.22816210985183716,
+    0.9174771308898926
+   ],
+   "face_lon": 121.0,
+   "light": {
+    "sunrise": [
+     110,
+     73,
+     37
+    ],
+    "morning": [
+     144,
+     110,
+     67
+    ],
+    "noon": [
+     153,
+     119,
+     76
+    ],
+    "afternoon": [
+     147,
+     111,
+     66
+    ],
+    "golden": [
+     130,
+     87,
+     39
+    ],
+    "dusk": [
+     104,
+     67,
+     42
+    ],
+    "night": [
+     119,
+     77,
+     49
+    ]
+   }
+  }
+ ],
+ "hotspots": [],
+ "depth": {
+  "file": "turn.kartenzimmer.maps.56/depth.306e259e.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 2.404296875
+ }
+}

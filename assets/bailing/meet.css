@@ -1,0 +1,121 @@
+/* 百靈誌「遭遇與收服」（assets/bailing/meet.js；三、10，2026-12-08，編輯部自訂）。
+   根元素同時是 .bl-try：鏡框、鏡片、雷達、托盤、鈴、銀環、花蜜、金線、金星、蠟印、圖鑑紙都吃 try.css；這裡只補這頁多的東西，
+   全在 .bl-meet 底下。會動的只有 transform 與 opacity；濾鏡不加。 */
+.bl-meet { z-index: 31; } /* 跟試玩頁同一層；後掛上 body，蓋在觀測鏡上面；播放列（z 32）照舊浮在最上 */
+.bl-meet[data-phase="load"] .bl-x { pointer-events: auto; }
+/* 開頁第一格（meet.js is-boot）：只畫鏡框、鏡片與關閉鈕，桌面與燈下一格才鋪（底下觀測鏡的桌面先露著） */
+.bl-meet.is-boot { background: transparent; }
+.bl-meet.is-boot > .bl-desk, .bl-meet.is-boot > .bl-lamp { visibility: hidden; }
+.bl-meet.is-boot-fx .bl-fx, .bl-meet.is-boot-fx .bl-ring { visibility: hidden; } /* 共鳴環、蠟印（各自一層）最後一格才給畫 */
+
+/* 鏡片裡的景：底圖解碼完才淡入；夜空與月、時辰色調、霧、雨與簷滴各一層（讀法與觀測鏡相同） */
+.bl-meet .bl-mt-bg { opacity: 0; }
+.bl-mt-sky, .bl-mt-wet, .bl-mt-air, .bl-mt-fogl { position: absolute; inset: 0; pointer-events: none; }
+.bl-mt-sky[data-wx="cloudy"] > *, .bl-mt-sky[data-wx="fog"] > * { opacity: .32; }
+.bl-mt-sky[data-wx="rain"] > *, .bl-mt-sky[data-wx="storm"] > * { opacity: .1; }
+.bl-mt-moon { position: absolute; }
+.bl-mt-moon svg { width: 100%; height: 100%; display: block; }
+.bl-mt-tint { position: absolute; inset: 0; pointer-events: none; }
+.bl-mt-tintlow { opacity: 0; } /* 生靈底下那層色調：跟底圖一起淡入（meet.js） */
+.bl-mt-mosst { position: absolute; inset: 0; pointer-events: none; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; mix-blend-mode: multiply; }
+.bl-mt-fogw { position: absolute; inset: 0; overflow: hidden; overflow: clip; animation: bl-mt-drift 26s ease-in-out infinite alternate; }
+.bl-mt-foga, .bl-mt-fogb { position: absolute; top: 18%; width: 170%; height: 82%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(238, 232, 218, .8), rgba(232, 226, 210, .45) 55%, rgba(232, 226, 210, 0)); }
+.bl-mt-foga { left: -55%; }
+.bl-mt-fogb { left: -15%; top: 40%; opacity: .75; }
+@keyframes bl-mt-drift { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
+
+/* 生靈：art.js layers() 一層一個框（外框給回頭、內框給呼吸甩尾振翅）；轉軸由 meet.js 照 pivots 設 */
+.bl-mt-ly, .bl-mt-in { position: absolute; inset: 0; }
+.bl-mt-ly[data-kind="lids"] { opacity: 0; }
+.bl-meet.is-up .bl-mt-ly[data-kind="tail"] > .bl-mt-in { animation: bl-tail 3.4s ease-in-out infinite; }
+.bl-meet.is-up .bl-mt-ly[data-kind="body"] > .bl-mt-in,
+.bl-meet.is-up .bl-mt-ly[data-kind="whole"] > .bl-mt-in { animation: bl-breathe 2.3s ease-in-out infinite; }
+.bl-meet.is-up .bl-mt-ly[data-kind="head"] > .bl-mt-in { animation: bl-throat 2.3s ease-in-out infinite; }
+.bl-meet.is-up .bl-mt-ly[data-kind="wing"] > .bl-mt-in { animation: bl-mt-wing 2.1s ease-in-out infinite; }
+@keyframes bl-mt-wing { 0%, 100% { transform: rotate(0deg); } 40% { transform: rotate(-7deg); } 55% { transform: rotate(-2deg); } 70% { transform: rotate(-5deg); } }
+
+/* 托盤：金笛（手上有才擺）；手上沒有的那一樣整格不出 */
+.bl-meet .bl-slot[hidden] { display: none; }
+.bl-meet .bl-slot-gold .bl-shake { transform-origin: 50% 50%; }
+.bl-meet .bl-slot-gold .bl-halo { top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; }
+.bl-meet .bl-slot-gold:not(.is-active) .bl-halo { animation: bl-halo 3.4s ease-in-out infinite; }
+.bl-meet .bl-slot-silver:not(.is-active) .bl-halo { animation-duration: 4.2s; }
+
+/* 雷達：這條進化線三格；左邊那一階收到了、右邊還沒有，兩格之間存靈露（從下往上，亮的是有了的） */
+.bl-mt-gauge { position: absolute; width: 8px; pointer-events: none; z-index: 2; }
+.bl-mt-gauge[hidden] { display: none; }
+.bl-mt-dp { position: absolute; left: 1px; width: 6px; height: 8px; }
+.bl-mt-dp svg, .bl-mt-dpon { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bl-mt-dpe { fill: #2a1805; fill-opacity: .28; stroke: #3b2306; stroke-opacity: .75; stroke-width: 1; }
+.bl-mt-dpf { fill: url(#bl-mt-dew); stroke: #1d3446; stroke-opacity: .7; stroke-width: .7; }
+.bl-mt-gauge::after { content: ""; position: absolute; left: -10px; right: -10px; top: -4px; bottom: -4px; border-radius: 10px; opacity: 0; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 238, 186, .75), rgba(233, 189, 102, .25) 60%, rgba(233, 189, 102, 0)); }
+.bl-mt-gauge.is-ready::after { animation: bl-halo 2.2s ease-in-out infinite; }
+.bl-mt-cellglow { position: absolute; inset: 0; border-radius: 6px; opacity: 0; pointer-events: none; z-index: 2;
+  box-shadow: inset 0 0 0 1.5px rgba(246, 214, 140, .9), inset 0 0 10px rgba(246, 214, 140, .8); }
+.bl-cell.is-ready .bl-mt-cellglow { animation: bl-halo 2.2s ease-in-out infinite; }
+
+/* 飛的小東西：靈露、碎片、金粉 */
+.bl-mt-dew { position: absolute; left: 0; top: 0; width: 12px; height: 15px; opacity: 0; will-change: transform, opacity; }
+.bl-mt-dew svg { width: 100%; height: 100%; display: block; }
+.bl-mt-shard { position: absolute; left: 0; top: 0; width: 7px; height: 10px; opacity: 0; will-change: transform, opacity;
+  background: linear-gradient(135deg, #fbfcff, #9aa3ae 45%, #eef2f7 60%, #5b636d); clip-path: polygon(50% 0, 100% 42%, 55% 100%, 0 58%); }
+.bl-mt-dust { position: absolute; left: 0; top: 0; width: 5px; height: 5px; border-radius: 50%; opacity: 0; will-change: transform, opacity;
+  background: radial-gradient(closest-side, #fffaf0, #f3d58f 50%, rgba(217, 164, 65, 0)); }
+.bl-mt-sealin { position: absolute; inset: 0; }
+
+/* 個體卡：生靈框上緣的小金牌（異色的色名、形態名）；下一階框下的靈露 */
+.bl-meet .bl-mt-tags { display: flex; justify-content: center; gap: 6px; height: 24px; pointer-events: none; }
+.bl-mt-tag { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px 0 10px; font-weight: 600; font-size: 12px; letter-spacing: .18em; line-height: 22px;
+  color: #7a1018; background: linear-gradient(180deg, #fff3cc 0%, #ebc06a 42%, #b8862e 100%); border-radius: 1.5px;
+  box-shadow: inset 0 1px 0 rgba(255, 246, 220, .8), inset 0 -1px 0 rgba(60, 36, 8, .6), 0 1px 2px rgba(40, 24, 6, .45); text-shadow: 0 1px 0 rgba(255, 240, 200, .55); }
+.bl-mt-tag::after { content: ""; position: absolute; inset: 3px; border: .5px solid rgba(60, 36, 8, .45); pointer-events: none; }
+.bl-mt-sw { display: inline-block; width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 .6px rgba(40, 24, 6, .6); }
+.bl-meet .bl-mt-nextu { transform: translateX(-50%); display: flex; gap: 4px; align-items: flex-end; font-size: 12px; letter-spacing: .3em; padding-left: .3em; color: var(--bl-ink-b); line-height: 1; white-space: nowrap; }
+.bl-meet .bl-mt-nextu[hidden] { display: none; }
+.bl-mt-ndp { display: block; width: 9px; height: 12px; }
+.bl-mt-ndp svg { width: 100%; height: 100%; display: block; }
+.bl-meet .bl-next[hidden] { display: none; }
+.bl-meet .bl-next::after { content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: 0; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(246, 214, 140, 0) 62%, rgba(246, 214, 140, .7) 86%, rgba(246, 214, 140, 0)); }
+.bl-meet .bl-next.is-ready::after { animation: bl-halo 2.2s ease-in-out infinite; }
+.bl-meet .bl-cap p[hidden] { display: none; }
+
+/* ——— 三、11 天象員：今日曲目（五線譜）、音叉、傳說（光柱、光芒、暗下來）、金羽金鱗、曲目戳。濾鏡不加，只動 transform 與 opacity ——— */
+.bl-mt-staff { position: absolute; left: 0; top: 0; width: 340px; height: 58px; opacity: 0; will-change: transform, opacity; transform-origin: 50% 50%; }
+.bl-mt-staff svg, .bl-mt-note svg, .bl-mt-orb-spin svg, .bl-mt-rays svg, .bl-mt-relic svg { display: block; width: 100%; height: 100%; }
+.bl-mt-note { position: absolute; left: 0; top: 0; width: 16px; height: 22px; opacity: 0; will-change: transform, opacity; }
+.bl-mt-orb { position: absolute; overflow: hidden; overflow: clip; pointer-events: none; opacity: 0; will-change: transform, opacity; transform-origin: 50% 0; }
+.bl-mt-orb.is-back { transform-origin: 50% 100%; }
+.bl-mt-orb-flat { position: absolute; left: 0; }
+.bl-mt-orb-spin { position: absolute; inset: 0; will-change: transform; }
+.bl-mt-fork { position: absolute; width: 24px; height: 64px; opacity: 0; will-change: transform, opacity; }
+.bl-mt-fork-in { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.bl-mt-fork-in svg { display: block; width: 100%; height: 100%; }
+.bl-mt-wave { position: absolute; left: 0; top: 0; width: 60px; height: 60px; border-radius: 50%; opacity: 0; pointer-events: none; will-change: transform, opacity;
+  box-shadow: inset 0 0 0 1px rgba(226, 231, 240, .9), 0 0 0 .5px rgba(40, 40, 52, .35); }
+.bl-mt-hush { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+.bl-mt-beam { position: absolute; pointer-events: none; opacity: 0; transform-origin: 50% 0; will-change: transform, opacity;
+  background: linear-gradient(90deg, rgba(255, 240, 200, 0), rgba(255, 240, 200, .5) 30%, rgba(255, 250, 230, .8) 50%, rgba(255, 240, 200, .5) 70%, rgba(255, 240, 200, 0));
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0), #000 22%, #000 78%, rgba(0, 0, 0, .25)); mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0), #000 22%, #000 78%, rgba(0, 0, 0, .25)); }
+.bl-mt-rays { position: absolute; pointer-events: none; opacity: 0; will-change: transform, opacity; }
+.bl-mt-relic { position: absolute; left: 0; top: 0; width: 56px; height: 62px; opacity: 0; will-change: transform, opacity; }
+.bl-mt-relic.is-feather { width: 40px; height: 80px; }
+/* 傳說第三次、帶金笛：托盤上的金笛整圈發亮 */
+.bl-meet.is-destined .bl-slot-gold .bl-halo { width: 132px; height: 132px; margin: -66px 0 0 -66px; animation: bl-mt-destined 1.5s ease-in-out infinite !important;
+  background: radial-gradient(closest-side, rgba(255, 236, 178, .85), rgba(240, 200, 110, .35) 50%, rgba(233, 189, 102, 0)); }
+.bl-meet .bl-ring.is-sure .bl-ring-glow { animation: bl-mt-sure 1.5s ease-in-out infinite; }
+@keyframes bl-mt-sure { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes bl-mt-destined { 0%, 100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.28); } }
+/* 曲目牌：跟異色、形態的小金牌同一排（三樣都有時排第二行）；音叉一線是素色紙牌、墨色字 */
+.bl-meet .bl-mt-tags { flex-wrap: wrap; row-gap: 5px; }
+.bl-mt-tag-tune { max-width: 100%; letter-spacing: .1em; padding: 0 9px 0 8px; gap: 5px; color: #5a1a10; }
+.bl-mt-tag-tune > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bl-mt-tg { flex: none; width: 9px; height: 13px; display: block; }
+.bl-mt-tag-tune.is-fork { color: #2b2440; background: linear-gradient(180deg, #faf5e8, #e9dfc8); box-shadow: inset 0 0 0 .6px rgba(43, 36, 64, .55), 0 1px 1.5px rgba(40, 24, 6, .3); text-shadow: none; }
+.bl-mt-tag-tune.is-fork::after { border-color: rgba(43, 36, 64, .3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-meet *, .bl-meet *::before, .bl-meet *::after { animation: none !important; transition: none !important; }
+}

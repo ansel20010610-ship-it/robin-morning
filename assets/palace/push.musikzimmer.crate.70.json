@@ -1,0 +1,250 @@
+{
+ "id": "push.musikzimmer.crate.70",
+ "variant_of": null,
+ "variant": null,
+ "when": null,
+ "room": "musikzimmer",
+ "kind": "walk",
+ "route": null,
+ "res": [
+  804,
+  1748
+ ],
+ "f_px": 1003.2,
+ "vp": [
+  402.0,
+  1080.0
+ ],
+ "camera": {
+  "loc": [
+   -1.491,
+   19.186,
+   1.173
+  ],
+  "yaw": 90.0
+ },
+ "alpha": false,
+ "slots": {
+  "sunrise": "push.musikzimmer.crate.70/sunrise.ba2c3c12.webp",
+  "morning": "push.musikzimmer.crate.70/morning.61ff2bb4.webp",
+  "noon": "push.musikzimmer.crate.70/noon.ee50637b.webp",
+  "afternoon": "push.musikzimmer.crate.70/afternoon.94ff3e87.webp",
+  "golden": "push.musikzimmer.crate.70/golden.e2f8935d.webp",
+  "dusk": "push.musikzimmer.crate.70/dusk.c84ecf66.webp",
+  "night": "push.musikzimmer.crate.70/night.b79b7e67.webp"
+ },
+ "bytes": {
+  "sunrise": {
+   "bytes": 91554,
+   "quality": 86
+  },
+  "morning": {
+   "bytes": 89186,
+   "quality": 86
+  },
+  "noon": {
+   "bytes": 92628,
+   "quality": 86
+  },
+  "afternoon": {
+   "bytes": 89226,
+   "quality": 86
+  },
+  "golden": {
+   "bytes": 93332,
+   "quality": 86
+  },
+  "dusk": {
+   "bytes": 89042,
+   "quality": 86
+  },
+  "night": {
+   "bytes": 86652,
+   "quality": 86
+  }
+ },
+ "masks": null,
+ "anchors": [
+  {
+   "id": "musikzimmer.phono",
+   "kind": "item",
+   "quad": [
+    [
+     650.45,
+     341.86
+    ],
+    [
+     1148.8,
+     341.86
+    ],
+    [
+     1148.8,
+     1320.51
+    ],
+    [
+     650.45,
+     1320.51
+    ]
+   ],
+   "depth_m": 1.389,
+   "visible": 0.667,
+   "on_screen": 0.333,
+   "route": null,
+   "label": "留聲機",
+   "world": [
+    [
+     -2.8800000000000003,
+     19.530000381469726,
+     2.1949999809265135
+    ],
+    [
+     -2.8800000000000003,
+     20.220000381469728,
+     2.1949999809265135
+    ],
+    [
+     -2.8800000000000003,
+     20.220000381469728,
+     0.84
+    ],
+    [
+     -2.8800000000000003,
+     19.530000381469726,
+     0.84
+    ]
+   ],
+   "light": {
+    "sunrise": [
+     163,
+     118,
+     81
+    ],
+    "morning": [
+     176,
+     145,
+     115
+    ],
+    "noon": [
+     177,
+     147,
+     118
+    ],
+    "afternoon": [
+     172,
+     139,
+     107
+    ],
+    "golden": [
+     167,
+     123,
+     83
+    ],
+    "dusk": [
+     151,
+     101,
+     71
+    ],
+    "night": [
+     160,
+     99,
+     56
+    ]
+   }
+  },
+  {
+   "id": "musikzimmer.crate",
+   "kind": "item",
+   "quad": [
+    [
+     85.07,
+     958.51
+    ],
+    [
+     409.49,
+     958.51
+    ],
+    [
+     409.49,
+     1415.23
+    ],
+    [
+     85.07,
+     1415.23
+    ]
+   ],
+   "depth_m": 1.206,
+   "visible": 1.0,
+   "on_screen": 1.0,
+   "route": null,
+   "label": "唱片箱",
+   "world": [
+    [
+     -2.697,
+     18.805,
+     1.3190463829040526
+    ],
+    [
+     -2.697,
+     19.195,
+     1.3190463829040526
+    ],
+    [
+     -2.697,
+     19.195,
+     0.77
+    ],
+    [
+     -2.697,
+     18.805,
+     0.77
+    ]
+   ],
+   "light": {
+    "sunrise": [
+     131,
+     93,
+     70
+    ],
+    "morning": [
+     147,
+     120,
+     103
+    ],
+    "noon": [
+     154,
+     127,
+     110
+    ],
+    "afternoon": [
+     142,
+     113,
+     95
+    ],
+    "golden": [
+     135,
+     98,
+     73
+    ],
+    "dusk": [
+     121,
+     81,
+     61
+    ],
+    "night": [
+     129,
+     80,
+     47
+    ]
+   }
+  }
+ ],
+ "hotspots": [],
+ "depth": {
+  "file": "push.musikzimmer.crate.70/depth.54830cea.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 1.1845703125
+ }
+}

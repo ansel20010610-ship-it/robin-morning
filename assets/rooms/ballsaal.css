@@ -1,0 +1,6 @@
+/* 棕櫚溫室 Palmenhaus（宮殿穿堂 10 號房；三、12）。蛋、燈、銅章、族印 12-09 23:2x 搬進圖鑑（assets/bailing/book.*）；
+   這裡只剩點按層（百分比）：池邊站的池水 → 圖鑑。只動 transform 與 opacity；不用 filter、blend mode。 */
+
+.pl-ballsaal-tap { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 804 / 1748; pointer-events: none; z-index: 1; }
+.pl-ballsaal-pool { position: absolute; display: block; pointer-events: auto; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; cursor: pointer; }
+.pl.moving .pl-ballsaal-pool { pointer-events: none; }

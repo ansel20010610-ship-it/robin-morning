@@ -1,0 +1,421 @@
+{
+ "id": "bernsteinbluete",
+ "note": "琥珀古花（三、8 定稿，從 R5 乙起手）：斜躺的水滴琥珀，裡面封一朵五瓣花（amber_flower），底下兩根分岔的金根（branch）當腳；淡金投影。",
+ "outputs": [
+  "layers",
+  "pages"
+ ],
+ "view": {
+  "elev": 28,
+  "light": [
+   -0.3,
+   -0.6,
+   0.75
+  ],
+  "fit": [
+   190,
+   100,
+   850,
+   800
+  ]
+ },
+ "spine": [
+  [
+   790,
+   300,
+   502
+  ],
+  [
+   780,
+   360,
+   490
+  ],
+  [
+   750,
+   425,
+   475
+  ],
+  [
+   700,
+   485,
+   460
+  ],
+  [
+   630,
+   535,
+   445
+  ],
+  [
+   550,
+   570,
+   435
+  ],
+  [
+   470,
+   590,
+   430
+  ],
+  [
+   400,
+   600,
+   430
+  ]
+ ],
+ "radius": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0.05,
+   6,
+   6
+  ],
+  [
+   0.14,
+   17,
+   16
+  ],
+  [
+   0.26,
+   36,
+   34
+  ],
+  [
+   0.38,
+   62,
+   59
+  ],
+  [
+   0.5,
+   95,
+   90
+  ],
+  [
+   0.62,
+   128,
+   122
+  ],
+  [
+   0.73,
+   150,
+   143
+  ],
+  [
+   0.82,
+   155,
+   148
+  ],
+  [
+   0.9,
+   140,
+   134
+  ],
+  [
+   0.955,
+   108,
+   103
+  ],
+  [
+   0.98,
+   74,
+   71
+  ],
+  [
+   0.992,
+   46,
+   44
+  ],
+  [
+   0.998,
+   24,
+   23
+  ],
+  [
+   1,
+   0,
+   0
+  ]
+ ],
+ "belly": 1.0,
+ "wet": {
+  "*": 1,
+  "feeler": 0.8
+ },
+ "stipple": {
+  "*": 1,
+  "main": 0.12
+ },
+ "tone": {
+  "skin": 0.95,
+  "stripe": 0.95,
+  "amb": 0.45,
+  "spec": 48,
+  "hl0": 0.3,
+  "hl1": 0.62
+ },
+ "layers": [
+  "shadow",
+  "body"
+ ],
+ "parts": [
+  {
+   "use": "amber_flower",
+   "at": 0.72,
+   "th": -0.7,
+   "k": 0.2,
+   "petals": 5,
+   "len": 108,
+   "w": 50,
+   "tilt": 30,
+   "turn": 20,
+   "cup": 0.22,
+   "stamens": 18,
+   "sLen": 40,
+   "heart": 15,
+   "outw": [
+    0.8,
+    2.2
+   ],
+   "veinW": 0.75
+  },
+  {
+   "use": "branch",
+   "name": "rootA",
+   "root": [
+    530,
+    600,
+    345
+   ],
+   "dir": [
+    0.3,
+    -0.2,
+    -1
+   ],
+   "len": 190,
+   "r": 6.5,
+   "depth": 3,
+   "fork": 2,
+   "angle": 34,
+   "shrink": 0.52,
+   "thin": 0.62,
+   "bend": 0.75,
+   "droop": 0.22,
+   "side": 0,
+   "seed": 3,
+   "fill": "root",
+   "alpha": "rootA",
+   "wet": 0.9,
+   "layer": "body",
+   "before": "body"
+  },
+  {
+   "use": "branch",
+   "name": "rootB",
+   "root": [
+    580,
+    588,
+    345
+   ],
+   "dir": [
+    0.05,
+    0.25,
+    -1
+   ],
+   "len": 190,
+   "r": 6.5,
+   "depth": 3,
+   "fork": 2,
+   "angle": 34,
+   "shrink": 0.52,
+   "thin": 0.62,
+   "bend": 0.75,
+   "droop": 0.22,
+   "side": 0,
+   "seed": 8,
+   "fill": "root",
+   "alpha": "rootA",
+   "wet": 0.9,
+   "layer": "body",
+   "before": "body"
+  }
+ ],
+ "palette": {
+  "body": "#e39a2c",
+  "bodyA": 0.66,
+  "glow": false,
+  "shade": "#5a3208",
+  "edge": "#7a4a0c",
+  "sky": "#fff3c8",
+  "sheen": "#fffaf0",
+  "petal": "#d9875a",
+  "petalA": 0.7,
+  "heart": "#a8641a",
+  "heartA": 1,
+  "stamen": "#6e4410",
+  "stamenA": 0.9,
+  "anther": "#8a4a10",
+  "antherA": 1,
+  "root": "url(#goldBody)",
+  "rootA": 1,
+  "feeler": "#b8862a",
+  "feelerA": 0.9,
+  "gild": false,
+  "shadowGold": "#e0ac45",
+  "shadowLine": "#a8741f"
+ },
+ "gilt": [
+  [
+   "0",
+   "#6b400e"
+  ],
+  [
+   ".22",
+   "#a8741f"
+  ],
+  [
+   ".42",
+   "#d9ab45"
+  ],
+  [
+   ".58",
+   "#f3d98c"
+  ],
+  [
+   ".7",
+   "#fff4cf"
+  ],
+  [
+   ".82",
+   "#e2b752"
+  ],
+  [
+   "1",
+   "#8c5a15"
+  ]
+ ],
+ "goldBody": [
+  [
+   "0",
+   "#7a4a10"
+  ],
+  [
+   ".3",
+   "#c08a2a"
+  ],
+  [
+   ".5",
+   "#f0cf78"
+  ],
+  [
+   ".62",
+   "#fff0b8"
+  ],
+  [
+   ".78",
+   "#d6a640"
+  ],
+  [
+   "1",
+   "#8a5a14"
+  ]
+ ],
+ "shinies": {
+  "moon": {
+   "body": "#dfe6ee",
+   "bodyA": 0.45,
+   "shade": "#6c7f99",
+   "edge": "#7c8ba2",
+   "sky": "#f1f6fb",
+   "sheen": "#ffffff",
+   "petal": "#aab6c6",
+   "heart": "#c8d2de",
+   "stamen": "#7c8ba2",
+   "anther": "#e2cf8e",
+   "root": "#b9c2ce",
+   "ground": "#f6f8fa",
+   "glow": false,
+   "shadowLine": "#7c8ba2",
+   "shadowGold": "#a9b3c2"
+  },
+  "gold": {
+   "body": "url(#goldBody)",
+   "bodyA": 0.8,
+   "shade": "#5a2a06",
+   "edge": "#4a2205",
+   "sky": "#fff0b8",
+   "sheen": "#fffbea",
+   "petal": "#b8532a",
+   "anther": "#8a2312",
+   "leaf": true,
+   "hammer": true,
+   "shadowLine": "#8a5a14"
+  },
+  "blue": {
+   "body": "#e9eff7",
+   "bodyA": 0.5,
+   "shade": "#3a62a8",
+   "edge": "#1d3f80",
+   "sky": "#ffffff",
+   "sheen": "#ffffff",
+   "petal": "#123f96",
+   "heart": "#1d4a9b",
+   "stamen": "#0f2e6a",
+   "anther": "#1d4a9b",
+   "root": "#3a62a8",
+   "ground": "#fbfbf7",
+   "glow": false,
+   "petalA": 1,
+   "shadowLine": "#3a62a8",
+   "shadowGold": "#8fa8d4"
+  }
+ },
+ "clear": {
+  "main": 0.7
+ },
+ "hatch": {
+  "main": {
+   "ring": {
+    "h": 5.6,
+    "W": 2.0,
+    "d": [
+     0.55,
+     0.95
+    ],
+    "rim": [
+     0.5,
+     0.97
+    ]
+   },
+   "long": {
+    "h": 7,
+    "W": 1.4,
+    "d": [
+     0.75,
+     0.98
+    ],
+    "rim": [
+     0.72,
+     1.0
+    ]
+   },
+   "diag": false
+  }
+ },
+ "caps": true,
+ "pivots": {
+  "body": 0.7
+ },
+ "stack": [
+  "shadow",
+  "body"
+ ],
+ "follow": {},
+ "shadowTint": {
+  "fill": "shadowGold",
+  "alpha": 0.26,
+  "lines": 0.35,
+  "lineFill": "shadowLine"
+ }
+}

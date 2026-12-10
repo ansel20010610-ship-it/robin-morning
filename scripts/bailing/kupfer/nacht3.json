@@ -1,0 +1,366 @@
+{
+ "id": "nacht3",
+ "extends": "nacht2",
+ "note": "皇帝夜鶯。extends nacht2：同一套身體，整條 spine 繞腿根逆轉 9° 站得更直、喙閉著微仰（高傲）；羽色深如夜裡的絲綢，只頸後一道極細金紋、尾尖一點朱紅，翅緣不描金。",
+ "spine": [
+  [
+   333.5,
+   211.4,
+   1146.5
+  ],
+  [
+   358.2,
+   209.7,
+   1148.3
+  ],
+  [
+   386.7,
+   220.8,
+   1136.7
+  ],
+  [
+   413.0,
+   244.7,
+   1111.8
+  ],
+  [
+   433.7,
+   276.8,
+   1078.5
+  ],
+  [
+   456.8,
+   318.4,
+   1035.1
+  ],
+  [
+   490.2,
+   371.0,
+   980.4
+  ],
+  [
+   531.5,
+   425.0,
+   924.3
+  ],
+  [
+   578.2,
+   476.9,
+   870.3
+  ],
+  [
+   624.6,
+   518.6,
+   826.9
+  ],
+  [
+   663.8,
+   549.9,
+   794.3
+  ]
+ ],
+ "eye": {
+  "s": 0.11,
+  "theta": 1.36,
+  "r": 15,
+  "protrude": 0.3,
+  "up": 0.08,
+  "dome": 1.14,
+  "pupil": "round",
+  "far": "hide",
+  "ring": {
+   "w": 2.2,
+   "fill": "eyeRing"
+  }
+ },
+ "wet": 0.3,
+ "zones": [
+  {
+   "fill": "belly",
+   "alpha": "bellyA",
+   "th": [
+    1.6,
+    3.1416
+   ],
+   "soft": 12
+  },
+  {
+   "fill": "flank",
+   "alpha": "flankA",
+   "th": [
+    1.25,
+    1.75
+   ],
+   "s": [
+    0.33,
+    0.86
+   ],
+   "soft": 12
+  },
+  {
+   "fill": "throat",
+   "alpha": "bellyA",
+   "th": [
+    1.45,
+    3.1416
+   ],
+   "s": [
+    0.04,
+    0.33
+   ],
+   "soft": 7
+  },
+  {
+   "fill": "toe",
+   "th": [
+    0,
+    3.1416
+   ],
+   "units": [
+    "legNear",
+    "legFar"
+   ],
+   "soft": 2
+  }
+ ],
+ "parts": [
+  {
+   "use": "perch",
+   "pts": [
+    [
+     230,
+     676,
+     0
+    ],
+    [
+     400,
+     662,
+     -6
+    ],
+    [
+     600,
+     648,
+     0
+    ],
+    [
+     780,
+     641,
+     8
+    ],
+    [
+     900,
+     628,
+     4
+    ],
+    [
+     985,
+     606,
+     0
+    ]
+   ],
+   "r": [
+    [
+     0,
+     11
+    ],
+    [
+     0.45,
+     9.5
+    ],
+    [
+     0.85,
+     6.5
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "cut": true,
+   "stub": {
+    "at": 0.12,
+    "dir": [
+     -30,
+     -46,
+     10
+    ],
+    "r": 4
+   },
+   "toes": {
+    "front": [
+     26,
+     32,
+     24
+    ],
+    "hind": 24,
+    "r": 3.4,
+    "wrap": 105,
+    "claw": "claw"
+   }
+  },
+  {
+   "use": "beak",
+   "at": 0.05,
+   "len": 104,
+   "width": 15,
+   "depth": 18,
+   "gape": 0.4,
+   "pitch": -6,
+   "drop": 0.3,
+   "pale": "beakPale"
+  },
+  {
+   "use": "feather",
+   "what": "tail",
+   "at": 0.92,
+   "up": 0.2,
+   "n": 6,
+   "len": 360,
+   "w": 19,
+   "droop": 6,
+   "spread": 8,
+   "roll": 26,
+   "round": 0.1,
+   "fill": "tailN",
+   "alpha": "tailFA",
+   "coverts": {
+    "n": 4,
+    "len": 120,
+    "w": 20,
+    "fill": "tailN"
+   },
+   "under": {
+    "n": 3,
+    "len": 54,
+    "w": 18,
+    "fill": "belly",
+    "alpha": "bellyA",
+    "shape": "lens"
+   },
+   "tips": {
+    "fill": "vermil",
+    "len": 0.09
+   }
+  },
+  {
+   "use": "wing",
+   "at": 0.32,
+   "th": -0.74,
+   "len": 390,
+   "depth": 118,
+   "droop": -15,
+   "tilt": 16,
+   "tertials": {
+    "fringe": {
+     "w": 2.5,
+     "fill": "fringe"
+    }
+   },
+   "greater": {
+    "fringe": {
+     "w": 2.5,
+     "fill": "fringe"
+    }
+   },
+   "primaries": {
+    "fringe": {
+     "w": 1.6,
+     "fill": "fringe",
+     "side": "left"
+    }
+   },
+   "lesser": {
+    "n": 4
+   },
+   "wrap": 0.5
+  },
+  {
+   "use": "pattern",
+   "bands": {
+    "at": [
+     [
+      0.26,
+      0.272
+     ]
+    ],
+    "th": [
+     0,
+     1.45
+    ],
+    "fill": "neckGold",
+    "soft": 1.5
+   }
+  }
+ ],
+ "neckGilt": [
+  [
+   "0",
+   "#b8862e"
+  ],
+  [
+   ".2",
+   "#f3d98a"
+  ],
+  [
+   ".4",
+   "#c9963a"
+  ],
+  [
+   ".6",
+   "#fbeab0"
+  ],
+  [
+   ".8",
+   "#c18a30"
+  ],
+  [
+   "1",
+   "#e9c870"
+  ]
+ ],
+ "palette": {
+  "body": "#1e2650",
+  "bodyA": 0.9,
+  "shade": "#05060f",
+  "edge": "#090b18",
+  "sky": "#93a6dc",
+  "sheen": "#eef2ff",
+  "belly": "#33407a",
+  "bellyA": 0.75,
+  "flank": "#283368",
+  "flankA": 0.8,
+  "throat": "#3a4683",
+  "toe": "#6a6478",
+  "eyeRing": "#6a74a0",
+  "vane": "#1f2754",
+  "flight": "#121733",
+  "tertial": "#181f45",
+  "covert": "#27305e",
+  "fringe": "#4d5a96",
+  "fringeA": 0.6,
+  "fringeG": "#4d5a96",
+  "beak": "#181a26",
+  "beakPale": "#5c5864",
+  "tailN": "#1a2148",
+  "vermil": "#c8341c",
+  "neckGold": "url(#neckGilt)",
+  "claw": "#15151b"
+ },
+ "shinies": {
+  "moon": {
+   "tailN": "#b4c0d0",
+   "vermil": "#d98a7a",
+   "neckGold": "url(#neckGilt)"
+  },
+  "gold": {
+   "tailN": "url(#goldBody)",
+   "vermil": "#b8260f",
+   "neckGold": "#fff0b8"
+  },
+  "blue": {
+   "tailN": "#1d4a9b",
+   "vermil": "#0f2e6a",
+   "neckGold": "#f4f7fb"
+  }
+ }
+}

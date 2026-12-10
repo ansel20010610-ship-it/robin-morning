@@ -1,0 +1,389 @@
+{
+ "id": "uhr1",
+ "note": "齒輪幼蟲（三、9 器二，畫師 uhr）。七顆黃銅齒輪（專屬 gear.mjs）前後兩層交錯咬合、拱成一彎，頭＝最小那顆齒輪，軸心一顆黃銅圓頭帶眼與一對小顎（larva head）。",
+ "outputs": [
+  "layers",
+  "pages"
+ ],
+ "view": {
+  "elev": 20,
+  "light": [
+   -0.55,
+   -0.4,
+   0.73
+  ],
+  "fit": [
+   170,
+   150,
+   1030,
+   750
+  ]
+ },
+ "spine": [
+  [
+   276.0,
+   578.9,
+   25.0
+  ],
+  [
+   290.0,
+   578.9,
+   27.0
+  ],
+  [
+   306.0,
+   578.9,
+   28.0
+  ]
+ ],
+ "radius": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0.04,
+   7,
+   6
+  ],
+  [
+   0.15,
+   11.5,
+   10.5
+  ],
+  [
+   0.4,
+   14,
+   13.5
+  ],
+  [
+   0.7,
+   13,
+   13
+  ],
+  [
+   0.9,
+   9,
+   9
+  ],
+  [
+   1,
+   0,
+   0
+  ]
+ ],
+ "belly": 1,
+ "caps": true,
+ "wet": {
+  "*": 0.8
+ },
+ "stipple": 0.4,
+ "grainBlot": 0.5,
+ "eye": {
+  "s": 0.45,
+  "theta": 1.45,
+  "r": 5.6,
+  "protrude": 0.3,
+  "up": 0.05,
+  "dome": 0.9,
+  "pupil": "round",
+  "far": "hide"
+ },
+ "tone": {
+  "skin": 0.82,
+  "stripe": 0.5,
+  "amb": 0.38,
+  "spec": 30,
+  "hl0": 0.62,
+  "hl1": 0.9
+ },
+ "palette": {
+  "body": "#8a6a2a",
+  "bodyA": 0.92,
+  "shade": "#3e2a0c",
+  "edge": "#24180a",
+  "sky": "#d8d2c0",
+  "sheen": "#fffbe8",
+  "brass": "#c9a24a",
+  "brassA": 0.9,
+  "brassDark": "#a8832e",
+  "brassBack": "#a07a30",
+  "headCap": "#5a4018",
+  "mouth": "#3a2810",
+  "prolegA": 0.92,
+  "jewel": "#b0202a",
+  "jewelA": 0.95,
+  "eyeball": "#141210",
+  "iris": [
+   "#3a2a18",
+   "#1a120a",
+   "#060403"
+  ]
+ },
+ "zones": [],
+ "parts": [
+  {
+   "use": "larva",
+   "head": {
+    "s": 1,
+    "fill": "brass",
+    "soft": 2,
+    "shell": {
+     "grow": 1.04,
+     "wet": 0.8,
+     "suture": false
+    },
+    "mouth": {
+     "len": 9,
+     "r": 2.3,
+     "th": 2.5,
+     "at": 0.08,
+     "fill": "mouth"
+    }
+   }
+  },
+  {
+   "use": "gear",
+   "gears": [
+    {
+     "c": [
+      300.0,
+      574.6,
+      27.0
+     ],
+     "R": 27.0,
+     "t": 4.5,
+     "spokes": 0,
+     "hub": 0.34,
+     "name": "g0",
+     "dy": 0
+    },
+    {
+     "c": [
+      338.5,
+      551.6,
+      51.47909144572447
+     ],
+     "R": 33.0,
+     "t": 4.5,
+     "spokes": 4,
+     "hub": 0.24,
+     "name": "g1",
+     "dy": 10.799999999999999,
+     "fill": "brassBack",
+     "rim": "brassBack"
+    },
+    {
+     "c": [
+      389.9,
+      529.9,
+      74.54884882603207
+     ],
+     "R": 42.0,
+     "t": 4.5,
+     "spokes": 5,
+     "hub": 0.24,
+     "name": "g2",
+     "dy": 0
+    },
+    {
+     "c": [
+      457.6,
+      521.1,
+      83.94423805101839
+     ],
+     "R": 50.0,
+     "t": 4.5,
+     "spokes": 5,
+     "hub": 0.24,
+     "name": "g3",
+     "dy": 10.799999999999999,
+     "fill": "brassBack",
+     "rim": "brassBack"
+    },
+    {
+     "c": [
+      527.6,
+      530.6,
+      73.88736295528413
+     ],
+     "R": 46.0,
+     "t": 4.5,
+     "spokes": 5,
+     "hub": 0.24,
+     "name": "g4",
+     "dy": 0
+    },
+    {
+     "c": [
+      585.2,
+      550.3,
+      52.88090855427552
+     ],
+     "R": 38.0,
+     "t": 4.5,
+     "spokes": 4,
+     "hub": 0.24,
+     "name": "g5",
+     "dy": 10.799999999999999,
+     "fill": "brassBack",
+     "rim": "brassBack"
+    },
+    {
+     "c": [
+      628.8,
+      571.8,
+      30.0
+     ],
+     "R": 30.0,
+     "t": 4.5,
+     "spokes": 4,
+     "hub": 0.34,
+     "name": "g6",
+     "dy": 0
+    }
+   ],
+   "pitch": 10.5,
+   "fill": "brass",
+   "alpha": "brassA",
+   "rim": "brassDark",
+   "wet": 0.8
+  }
+ ],
+ "layers": [
+  "shadow",
+  "body",
+  "eyes",
+  "lids"
+ ],
+ "follow": {
+  "eyes": "body",
+  "lids": "body"
+ },
+ "goldBody": [
+  [
+   "0",
+   "#7a4a06"
+  ],
+  [
+   ".12",
+   "#b07a12"
+  ],
+  [
+   ".28",
+   "#e0a92a"
+  ],
+  [
+   ".42",
+   "#f7d45e"
+  ],
+  [
+   ".5",
+   "#fff0b0"
+  ],
+  [
+   ".58",
+   "#f0c040"
+  ],
+  [
+   ".72",
+   "#b8800e"
+  ],
+  [
+   ".86",
+   "#e2ae2e"
+  ],
+  [
+   "1",
+   "#8a560a"
+  ]
+ ],
+ "gilt": [
+  [
+   "0",
+   "#6b400e"
+  ],
+  [
+   ".22",
+   "#a8741f"
+  ],
+  [
+   ".42",
+   "#d9ab45"
+  ],
+  [
+   ".58",
+   "#f3d98c"
+  ],
+  [
+   ".7",
+   "#fff4cf"
+  ],
+  [
+   ".82",
+   "#e2b752"
+  ],
+  [
+   "1",
+   "#8c5a15"
+  ]
+ ],
+ "shinies": {
+  "moon": {
+   "brassBack": "#c4ccd8",
+   "headCap": "#5c6a80",
+   "mouth": "#3a4458",
+   "body": "#9aa2ae",
+   "brass": "#e4e8ee",
+   "brassDark": "#b8c0cc",
+   "shade": "#5c6a80",
+   "edge": "#4a5568",
+   "sky": "#f4f7fb",
+   "jewel": "#7aa0d0",
+   "eyeball": "#2c3038",
+   "iris": [
+    "#f5ebc6",
+    "#d8c792",
+    "#988a5c"
+   ],
+   "glow": false
+  },
+  "gold": {
+   "brassBack": "#c8902a",
+   "headCap": "#5a3a08",
+   "mouth": "#3a2006",
+   "body": "#6a4208",
+   "brass": "url(#goldBody)",
+   "brassA": 1,
+   "brassDark": "#b8800e",
+   "shade": "#5a2a06",
+   "edge": "#4a2205",
+   "sky": "#fff0b8",
+   "jewel": "#2a6a3a",
+   "leaf": true,
+   "hammer": true
+  },
+  "blue": {
+   "brassBack": "#2a5ab0",
+   "headCap": "#1d4a9b",
+   "mouth": "#122a5a",
+   "inkLine": "#1a3470",
+   "body": "#1d4a9b",
+   "brass": "#f4f6f8",
+   "brassA": 0.85,
+   "brassDark": "#3a68b8",
+   "shade": "#86a0c6",
+   "edge": "#2a4a86",
+   "sky": "#ffffff",
+   "jewel": "#1d4a9b",
+   "eyeball": "#26324a",
+   "iris": [
+    "#1d2a44",
+    "#121a2c",
+    "#060a12"
+   ],
+   "glow": false
+  }
+ }
+}

@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Version the assembled site's app shell (publish.yml runs this on _site/ before uploading).
 
-1. The shell hash (index.html, manifest, assets/*) names the service worker's cache, so sw.js changes only when
-   the shell does.
+1. The shell hash (index.html, manifest, assets/* and every .js/.css under assets/'s subfolders: rooms/, palace/,
+   bailing/) names the service worker's cache, so sw.js changes only when the shell does — and also when only a room
+   changed (宮殿穿堂 接力單 四、1, 收尾清單 2).
 2. Every module import and the app.js / style.css links get `?v=<hash>`. GitHub Pages lets browsers reuse each file
    for ten minutes; without versioned URLs a browser not yet under the service worker could pair a new app.js with a
-   cached old spotify.js, and a missing export stops the whole app on its loading line.
+   cached old spotify.js, and a missing export stops the whole app on its loading line. "Every import" means the
+   static `from "./x.js"`, `from "../x.js"`, `from "./sub/x.js"` and the literal dynamic `import("./x.js")`, in every
+   .js under assets/ (a module loaded once versioned and once not is two copies with two states). A relative import
+   left without a version fails the run.
 
 Usage: python3 scripts/version_shell.py _site
 """
@@ -15,7 +19,11 @@ import os
 import re
 import sys
 
-IMPORT = re.compile(r'(\bfrom\s+"\./[\w-]+\.js)(")')
+SPEC = r'\.{1,2}/(?:[\w.-]+/)*[\w.-]+\.js'                      # ./x.js  ../x.js  ./sub/x.js  ./a.b.js
+IMPORT = re.compile(r'(\bfrom\s+"' + SPEC + r')(")')              # import … from "./x.js"
+DYNAMIC = re.compile(r'(\bimport\s*\(\s*"' + SPEC + r')(")')      # import("./x.js")
+SIDE = re.compile(r'(\bimport\s+"' + SPEC + r')(")')              # import "./x.js"
+LEFT = re.compile(r'\b(?:from\s+|import\s*\(\s*|import\s+)"\.{1,2}/[^"?\n]*"')  # any relative import still without ?v= (wider than SPEC on purpose)
 LINKS = [(re.compile(r'(src="assets/app\.js)(")'), "app.js"), (re.compile(r'(href="assets/style\.css)(")'), "style.css"),
          (re.compile(r'(href="assets/jiabao\.css)(")'), "jiabao.css")]
 
@@ -23,6 +31,11 @@ LINKS = [(re.compile(r'(src="assets/app\.js)(")'), "app.js"), (re.compile(r'(hre
 def main(site):
     shell = [os.path.join(site, "index.html"), os.path.join(site, "manifest.webmanifest")]
     shell += sorted(p for p in glob.glob(os.path.join(site, "assets", "*")) if os.path.isfile(p))
+    # the rooms' code (assets/rooms/, palace/, bailing/ …) is part of the shell too: a deploy that changes only a room
+    # must change the cache name, or an installed app keeps the old room code and the old suite.js (pictures are not
+    # hashed: they carry their own hash in their names)
+    shell += sorted(p for p in glob.glob(os.path.join(site, "assets", "**", "*"), recursive=True)
+                    if os.path.isfile(p) and p.endswith((".js", ".css")) and os.path.dirname(p) != os.path.join(site, "assets"))
     h = hashlib.sha256()
     for p in shell:
         with open(p, "rb") as f:
@@ -35,12 +48,15 @@ def main(site):
         sys.exit("sw.js has no __SHELL_HASH__ placeholder")
     open(sw, "w", encoding="utf-8").write(text.replace("__SHELL_HASH__", v))
 
-    for p in glob.glob(os.path.join(site, "assets", "*.js")):
+    for p in sorted(glob.glob(os.path.join(site, "assets", "**", "*.js"), recursive=True)):
         text = open(p, encoding="utf-8").read()
-        new, n = IMPORT.subn(r"\1?v=%s\2" % v, text)
-        if re.search(r'\bimport\b[^;]*?from\s+"\./[\w-]+\.js"', new):
+        new = text
+        for rx in (IMPORT, DYNAMIC, SIDE):
+            new = rx.sub(r"\1?v=%s\2" % v, new)
+        if LEFT.search(new):
             sys.exit("%s: an import was left unversioned" % p)
-        open(p, "w", encoding="utf-8").write(new)
+        if new != text:
+            open(p, "w", encoding="utf-8").write(new)
 
     index = os.path.join(site, "index.html")
     text = open(index, encoding="utf-8").read()

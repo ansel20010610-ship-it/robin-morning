@@ -1,0 +1,85 @@
+{
+ "viewBox": [
+  1200,
+  900
+ ],
+ "pivots": {
+  "head": [
+   263.4,
+   471.5
+  ],
+  "tail": [
+   735.1,
+   486.7
+  ]
+ },
+ "eye": [
+  179.1,
+  467
+ ],
+ "eyes": [
+  {
+   "c": [
+    179.1,
+    467
+   ],
+   "r": 14.3
+  }
+ ],
+ "bbox": [
+  110,
+  311,
+  1090,
+  599
+ ],
+ "follow": {
+  "eyes": "head",
+  "lids": "head"
+ },
+ "order": [
+  "shadow",
+  "tail",
+  "body",
+  "head",
+  "eyes",
+  "lids"
+ ],
+ "stack": [
+  "shadow",
+  "tail",
+  "body",
+  "head",
+  "eyes"
+ ],
+ "shiny": {
+  "moon": "#moon",
+  "gold": "#gold",
+  "blue": "#blue"
+ },
+ "forms": {
+  "day": "#form-day",
+  "dusk": "#form-dusk"
+ },
+ "paper": "#efe2c4",
+ "ink": "#291f17",
+ "derived": {
+  "silhouette": "同一原稿",
+  "sketch": "同一原稿",
+  "engraving": "同一原稿",
+  "plate": "不另出檔：stack 那幾層（shadow＋tail＋body＋head＋eyes）照順序疊起來",
+  "shiny": "不另出檔：同一組分層，網址後面帶 #moon／#gold／#blue（見 shiny）",
+  "form": "不另出檔：同一組分層，網址後面帶 #form-day／#form-dusk（見 forms）；異色與形態同時出現只帶異色的 #（編輯部自訂）",
+  "layers": "同一原稿；每層自帶6套顏色（不帶 #＝原色，帶 #moon／#gold／#blue＝異色，帶 #form-day／#form-dusk＝形態）"
+ },
+ "bytes": {
+  "shadow.svg": 11385,
+  "tail.svg": 65095,
+  "body.svg": 233236,
+  "head.svg": 95229,
+  "eyes.svg": 12879,
+  "lids.svg": 4927,
+  "silhouette.svg": 8660,
+  "sketch.svg": 41141,
+  "engraving.svg": 141899
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "viewBox": [
+  1200,
+  900
+ ],
+ "pivots": {
+  "head": [
+   600,
+   331
+  ],
+  "tail": [
+   600,
+   691
+  ],
+  "wing": [
+   722.8,
+   348.6
+  ]
+ },
+ "eye": [
+  558.8,
+  242.9
+ ],
+ "eyes": [
+  {
+   "c": [
+    558.8,
+    242.9
+   ],
+   "r": 18.1
+  },
+  {
+   "c": [
+    641.2,
+    242.9
+   ],
+   "r": 18.1
+  }
+ ],
+ "bbox": [
+  448,
+  130,
+  752,
+  800
+ ],
+ "follow": {
+  "eyes": "head",
+  "lids": "head"
+ },
+ "order": [
+  "branch",
+  "tail",
+  "body",
+  "wing",
+  "head",
+  "eyes",
+  "lids"
+ ],
+ "stack": [
+  "branch",
+  "tail",
+  "body",
+  "wing",
+  "head",
+  "eyes"
+ ],
+ "shiny": {
+  "moon": "#moon",
+  "gold": "#gold",
+  "blue": "#blue"
+ },
+ "forms": {
+  "waxing": "#form-waxing",
+  "waning": "#form-waning"
+ },
+ "paper": "#efe2c4",
+ "ink": "#291f17",
+ "derived": {
+  "silhouette": "同一原稿",
+  "sketch": "同一原稿",
+  "engraving": "同一原稿",
+  "plate": "不另出檔：stack 那幾層（branch＋tail＋body＋wing＋head＋eyes）照順序疊起來",
+  "shiny": "不另出檔：同一組分層，網址後面帶 #moon／#gold／#blue（見 shiny）",
+  "form": "不另出檔：同一組分層，網址後面帶 #form-waxing／#form-waning（見 forms）；異色與形態同時出現只帶異色的 #（編輯部自訂）",
+  "layers": "同一原稿；每層自帶6套顏色（不帶 #＝原色，帶 #moon／#gold／#blue＝異色，帶 #form-waxing／#form-waning＝形態）"
+ },
+ "bytes": {
+  "branch.svg": 110148,
+  "tail.svg": 44479,
+  "body.svg": 271293,
+  "wing.svg": 132166,
+  "head.svg": 101956,
+  "eyes.svg": 28949,
+  "lids.svg": 8150,
+  "silhouette.svg": 24510,
+  "sketch.svg": 185700,
+  "engraving.svg": 471109
+ }
+}

@@ -1,0 +1,816 @@
+{
+ "id": "regenbogen",
+ "note": "雨後虹鱗（三、7 鱗一 regenbogen 線）",
+ "outputs": [
+  "layers",
+  "pages"
+ ],
+ "view": {
+  "elev": 18,
+  "light": [
+   -0.5,
+   -0.25,
+   0.83
+  ],
+  "fit": [
+   110,
+   160,
+   1090,
+   750
+  ]
+ },
+ "spine": [
+  [
+   250,
+   468,
+   80
+  ],
+  [
+   330,
+   460,
+   80
+  ],
+  [
+   450,
+   454,
+   80
+  ],
+  [
+   600,
+   458,
+   80
+  ],
+  [
+   730,
+   468,
+   80
+  ],
+  [
+   840,
+   484,
+   80
+  ],
+  [
+   910,
+   498,
+   80
+  ]
+ ],
+ "radius": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0.015,
+   11,
+   16
+  ],
+  [
+   0.05,
+   23,
+   40
+  ],
+  [
+   0.12,
+   31,
+   62
+  ],
+  [
+   0.28,
+   37,
+   80
+  ],
+  [
+   0.45,
+   35,
+   77
+  ],
+  [
+   0.62,
+   28,
+   60
+  ],
+  [
+   0.76,
+   18,
+   38
+  ],
+  [
+   0.86,
+   11,
+   24
+  ],
+  [
+   0.94,
+   7,
+   17
+  ],
+  [
+   0.985,
+   5,
+   15
+  ],
+  [
+   1,
+   0,
+   0
+  ]
+ ],
+ "belly": 0.95,
+ "seams": {
+  "neck": 0.18,
+  "tail": 0.72,
+  "under": 30,
+  "over": 22
+ },
+ "eye": {
+  "s": 0.07,
+  "theta": 1.2,
+  "r": 10,
+  "protrude": 0.25,
+  "up": 0.1,
+  "dome": 1.12,
+  "pupil": "round",
+  "far": "hide"
+ },
+ "mouth": {
+  "theta": -1.75,
+  "s0": 0.004,
+  "s1": 0.06,
+  "curl": 0
+ },
+ "tone": {
+  "skin": 0.84,
+  "stripe": 0.5,
+  "amb": 0.28,
+  "spec": 22,
+  "hl0": 0.4,
+  "hl1": 0.78
+ },
+ "wet": 0.85,
+ "stipple": {
+  "*": 1,
+  "main": 0.45
+ },
+ "palette": {
+  "body": "#647a6e",
+  "bodyA": 0.84,
+  "shade": "#1e2a2a",
+  "edge": "#18201f",
+  "sky": "#cfe0ea",
+  "sheen": "#fbf8ec",
+  "eyeball": "#1d1a18",
+  "iris": [
+   "#f0d27a",
+   "#c3922f",
+   "#6b4a14"
+  ],
+  "toe": "#6d7f78",
+  "belly": "#f4eedb",
+  "bellyA": 0.9,
+  "fin": "#cdbf98",
+  "finA": 0.6,
+  "r1": "#d2443a",
+  "r2": "#e8872e",
+  "r3": "#eccb44",
+  "r4": "#4fae68",
+  "r5": "#3f74c4",
+  "gild": true,
+  "glow": false,
+  "gillEdge": "#5e6a52",
+  "back": "#3c5458",
+  "backA": 0.9,
+  "finRim": "#fffdf4",
+  "finRimA": 0.85
+ },
+ "zones": [
+  {
+   "fill": "back",
+   "alpha": "backA",
+   "th": [
+    0,
+    0.85
+   ],
+   "soft": 10
+  },
+  {
+   "fill": "belly",
+   "alpha": "bellyA",
+   "th": [
+    1.8,
+    3.1416
+   ],
+   "soft": 8,
+   "tone": 1.2
+  }
+ ],
+ "parts": [
+  {
+   "use": "pattern",
+   "gradient": {
+    "s": [
+     0.05,
+     0.95
+    ],
+    "th": [
+     0.8,
+     1.75
+    ],
+    "fills": [
+     "r1",
+     "r2",
+     "r3",
+     "r4",
+     "r5"
+    ],
+    "soft": 16,
+    "tone": 1.25
+   },
+   "scales": {
+    "s": [
+     0.16,
+     0.95
+    ],
+    "th": [
+     -3.1416,
+     3.1416
+    ],
+    "size": 22,
+    "depth": 3
+   }
+  },
+  {
+   "use": "pattern",
+   "bands": {
+    "at": [
+     [
+      0.144911076378686,
+      0.150911076378686
+     ]
+    ],
+    "th": [
+     0.42000000000000004,
+     0.63
+    ],
+    "fill": "gillEdge",
+    "dark": 0.9,
+    "soft": 2
+   }
+  },
+  {
+   "use": "pattern",
+   "bands": {
+    "at": [
+     [
+      0.15058725561083433,
+      0.15658725561083434
+     ]
+    ],
+    "th": [
+     0.5700000000000001,
+     0.78
+    ],
+    "fill": "gillEdge",
+    "dark": 0.9,
+    "soft": 2
+   }
+  },
+  {
+   "use": "pattern",
+   "bands": {
+    "at": [
+     [
+      0.15583283398939873,
+      0.16183283398939874
+     ]
+    ],
+    "th": [
+     0.72,
+     0.9299999999999999
+    ],
+    "fill": "gillEdge",
+    "dark": 0.9,
+    "soft": 2
+   }
+  },
+  {
+   "use": "pattern",
+   "bands": {
+    "at": [
+     [
+      0.1603847763108502,
+      0.16638477631085022
+     ]
+    ],
+    "th": [
+     0.8700000000000001,
+     1.08
+    ],
+    "fill": "gillEdge",
+    "dark": 0.9,
+    "soft": 2
+   }
+  },
+  {
+   "use": "pattern",
+   "bands": {
+    "at": [
+     [
+      0.16401482917993537,
+      0.17001482917993538
+     ]
+    ],
+    "th": [
+     1.02,
+     1.23
+    ],
+    "fill": "gillEdge",
+    "dark": 0.9,
+    "soft": 2
+   }
+  },
+  {
+   "use": "pattern",
+   "bands": {
+    "at": [
+     [
+      0.16654096658801754,
+      0.17254096658801754
+     ]
+    ],
+    "th": [
+     1.1700000000000002,
+     1.3800000000000001
+    ],
+    "fill": "gillEdge",
+    "dark": 0.9,
+    "soft": 2
+   }
+  },
+  {
+   "use": "pattern",
+   "bands": {
+    "at": [
+     [
+      0.1678365174572243,
+      0.1738365174572243
+     ]
+    ],
+    "th": [
+     1.32,
+     1.53
+    ],
+    "fill": "gillEdge",
+    "dark": 0.9,
+    "soft": 2
+   }
+  },
+  {
+   "use": "pattern",
+   "bands": {
+    "at": [
+     [
+      0.1678365174572243,
+      0.1738365174572243
+     ]
+    ],
+    "th": [
+     1.47,
+     1.68
+    ],
+    "fill": "gillEdge",
+    "dark": 0.9,
+    "soft": 2
+   }
+  },
+  {
+   "use": "pattern",
+   "bands": {
+    "at": [
+     [
+      0.16654096658801754,
+      0.17254096658801754
+     ]
+    ],
+    "th": [
+     1.6199999999999999,
+     1.8299999999999998
+    ],
+    "fill": "gillEdge",
+    "dark": 0.9,
+    "soft": 2
+   }
+  },
+  {
+   "use": "pattern",
+   "bands": {
+    "at": [
+     [
+      0.16401482917993537,
+      0.17001482917993538
+     ]
+    ],
+    "th": [
+     1.77,
+     1.98
+    ],
+    "fill": "gillEdge",
+    "dark": 0.9,
+    "soft": 2
+   }
+  },
+  {
+   "use": "pattern",
+   "bands": {
+    "at": [
+     [
+      0.1603847763108502,
+      0.16638477631085022
+     ]
+    ],
+    "th": [
+     1.9200000000000004,
+     2.1300000000000003
+    ],
+    "fill": "gillEdge",
+    "dark": 0.9,
+    "soft": 2
+   }
+  },
+  {
+   "use": "pattern",
+   "bands": {
+    "at": [
+     [
+      0.15583283398939873,
+      0.16183283398939874
+     ]
+    ],
+    "th": [
+     2.0700000000000003,
+     2.2800000000000002
+    ],
+    "fill": "gillEdge",
+    "dark": 0.9,
+    "soft": 2
+   }
+  },
+  {
+   "use": "pattern",
+   "bands": {
+    "at": [
+     [
+      0.15058725561083433,
+      0.15658725561083434
+     ]
+    ],
+    "th": [
+     2.22,
+     2.43
+    ],
+    "fill": "gillEdge",
+    "dark": 0.9,
+    "soft": 2
+   }
+  },
+  {
+   "use": "pattern",
+   "bands": {
+    "at": [
+     [
+      0.144911076378686,
+      0.150911076378686
+     ]
+    ],
+    "th": [
+     2.37,
+     2.58
+    ],
+    "fill": "gillEdge",
+    "dark": 0.9,
+    "soft": 2
+   }
+  },
+  {
+   "use": "fin",
+   "type": "crest",
+   "from": 0.3,
+   "to": 0.52,
+   "th": 0,
+   "height": [
+    [
+     0,
+     0
+    ],
+    [
+     0.12,
+     50
+    ],
+    [
+     0.5,
+     44
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "lean": 55,
+   "edge": "smooth",
+   "name": "Dr",
+   "fill": "finRim",
+   "alpha": "finRimA",
+   "rays": {
+    "step": 60,
+    "W": 0.3
+   },
+   "shadow": false
+  },
+  {
+   "use": "fin",
+   "type": "crest",
+   "from": 0.62,
+   "to": 0.76,
+   "th": 3.1416,
+   "height": 34,
+   "name": "Ar",
+   "fill": "finRim",
+   "alpha": "finRimA",
+   "rays": {
+    "step": 60,
+    "W": 0.3
+   },
+   "shadow": false
+  },
+  {
+   "use": "fin",
+   "type": "caudal",
+   "len": 125,
+   "w": 70,
+   "fork": 0.45,
+   "spread": 30,
+   "name": "Cr",
+   "fill": "finRim",
+   "alpha": "finRimA",
+   "rays": {
+    "step": 60,
+    "W": 0.3
+   },
+   "shadow": false
+  },
+  {
+   "use": "fin",
+   "type": "crest",
+   "from": 0.3,
+   "to": 0.52,
+   "th": 0,
+   "height": [
+    [
+     0,
+     0
+    ],
+    [
+     0.12,
+     46
+    ],
+    [
+     0.5,
+     40
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "lean": 55,
+   "edge": "smooth",
+   "name": "D"
+  },
+  {
+   "use": "fin",
+   "type": "crest",
+   "from": 0.74,
+   "to": 0.8,
+   "th": 0,
+   "height": 16,
+   "name": "Ad"
+  },
+  {
+   "use": "fin",
+   "type": "crest",
+   "from": 0.62,
+   "to": 0.76,
+   "th": 3.1416,
+   "height": 30,
+   "name": "A"
+  },
+  {
+   "use": "fin",
+   "type": "caudal",
+   "len": 120,
+   "w": 66,
+   "fork": 0.45,
+   "spread": 30
+  },
+  {
+   "use": "fin",
+   "type": "paired",
+   "at": 0.17,
+   "th": 2.2,
+   "len": 46,
+   "w": 15,
+   "back": 55,
+   "down": 30,
+   "name": "P"
+  },
+  {
+   "use": "fin",
+   "type": "paired",
+   "at": 0.47,
+   "th": 2.6,
+   "len": 46,
+   "w": 16,
+   "back": 70,
+   "down": 25,
+   "name": "V"
+  }
+ ],
+ "forms": {
+  "day": {},
+  "dusk": {
+   "r1": "#c8402e",
+   "r2": "#e0663a",
+   "r3": "#d97a4e",
+   "r4": "#a0507a",
+   "r5": "#6a3e86",
+   "body": "#8a7a7e",
+   "fin": "#c99a80",
+   "sky": "#f0c8a8",
+   "sheen": "#ffe8d0",
+   "finRim": "#f0c49a",
+   "back": "#4c3f56"
+  }
+ },
+ "gilt": [
+  [
+   "0",
+   "#6b400e"
+  ],
+  [
+   ".22",
+   "#a8741f"
+  ],
+  [
+   ".42",
+   "#d9ab45"
+  ],
+  [
+   ".58",
+   "#f3d98c"
+  ],
+  [
+   ".7",
+   "#fff4cf"
+  ],
+  [
+   ".82",
+   "#e2b752"
+  ],
+  [
+   "1",
+   "#8c5a15"
+  ]
+ ],
+ "goldBody": [
+  [
+   "0",
+   "#7a4a06"
+  ],
+  [
+   ".12",
+   "#b07a12"
+  ],
+  [
+   ".28",
+   "#e0a92a"
+  ],
+  [
+   ".42",
+   "#f7d45e"
+  ],
+  [
+   ".5",
+   "#fff0b0"
+  ],
+  [
+   ".58",
+   "#f0c040"
+  ],
+  [
+   ".72",
+   "#b8800e"
+  ],
+  [
+   ".86",
+   "#e2ae2e"
+  ],
+  [
+   "1",
+   "#8a560a"
+  ]
+ ],
+ "shinies": {
+  "moon": {
+   "body": "#d2dbe6",
+   "bodyA": 0.72,
+   "shade": "#6c7f99",
+   "edge": "#7c8ba2",
+   "sky": "#f1f6fb",
+   "sheen": "#ffffff",
+   "belly": "#f8fafc",
+   "fin": "#dfe6ee",
+   "toe": "#c3cdd9",
+   "eyeball": "#3c4048",
+   "iris": [
+    "#f5ebc6",
+    "#d8c792",
+    "#988a5c"
+   ],
+   "r1": "#e9d2d8",
+   "r2": "#efdcc6",
+   "r3": "#efe8c8",
+   "r4": "#d2e6dc",
+   "r5": "#cfdcf0",
+   "ground": "#f6f8fa",
+   "glow": false,
+   "back": "#9aa8bf",
+   "backA": 0.8,
+   "gillEdge": "#7c8ba2",
+   "finRim": "#ffffff"
+  },
+  "gold": {
+   "body": "url(#goldBody)",
+   "bodyA": 1,
+   "shade": "#5a2a06",
+   "edge": "#4a2205",
+   "sky": "#fff0b8",
+   "sheen": "#fffbea",
+   "belly": "#f7e7b0",
+   "fin": "#e8c060",
+   "toe": "url(#goldBody)",
+   "eyeball": "#33240c",
+   "iris": [
+    "#fde892",
+    "#e3ab3a",
+    "#965f0e"
+   ],
+   "r1": "#b0601a",
+   "r2": "#d08a20",
+   "r3": "#f0c040",
+   "r4": "#c09a30",
+   "r5": "#a07418",
+   "leaf": true,
+   "hammer": true,
+   "glazeA": [
+    0.26,
+    0.3,
+    0.34
+   ],
+   "back": "#8a5a12",
+   "backA": 0.85,
+   "gillEdge": "#5a2a06",
+   "finRim": "#fff4cf"
+  },
+  "blue": {
+   "body": "#f2f6f8",
+   "bodyA": 0.55,
+   "shade": "#86a0c6",
+   "edge": "#7690b6",
+   "sky": "#ffffff",
+   "sheen": "#ffffff",
+   "belly": "#fbfbf7",
+   "fin": "#2a5aae",
+   "toe": "#dde5ec",
+   "eyeball": "#26324a",
+   "iris": [
+    "#f3d47e",
+    "#cf9e36",
+    "#86601a"
+   ],
+   "r1": "#ffffff",
+   "r2": "#2a5aae",
+   "r3": "#1d4a9b",
+   "r4": "#ffffff",
+   "r5": "#ffffff",
+   "ground": "#fbfbf7",
+   "glow": false,
+   "back": "#1d4a9b",
+   "backA": 1,
+   "gillEdge": "#1d4a9b",
+   "finRim": "#ffffff",
+   "finA": 0.8
+  }
+ }
+}

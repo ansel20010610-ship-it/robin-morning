@@ -13,7 +13,8 @@ name: Wire (外電)
 # The morning rides on the same ticks (2026-11-08: the 07:12 fill, the 07:30 notice and the 07:45 watch all ran around
 # 10:30, started by their own crons three hours late). At the 07:00 tick the relay also starts fill.yml (which waits to
 # 07:12 and, if need be, 07:22), notify.yml mode=morning (which waits to 07:30:20) and watch.yml (which waits to 07:45);
-# at 12:00 and 21:00 the two reminders, at 23:00 the goodnight one; on a Sunday at 19:00 the evening check on the 週日補刊. Their own crons stay as
+# at 12:00 and 21:00 the two reminders, at 23:00 the goodnight one; at each live half hour 07:00–23:30, notify.yml
+# mode=bailing when the yard's Worker says a phone asked for a 百靈誌 notice at that tick (宮殿接力單三、13); on a Sunday at 19:00 the evening check on the 週日補刊. Their own crons stay as
 # backup, and each of those workflows is written so that a second start sends or alarms nothing twice.
 # The 07:30 tick starts no deploy: publish.yml cancels a deploy still running when a new one starts, and a wire deploy
 # at 07:30 could push back the live issue the 07:30:20 notice waits for; the wires come again at 08:00.
@@ -54,6 +55,8 @@ jobs:
             fi
             gh workflow run "$1" --ref main "${@:2}" || echo "::warning::could not start $1 (tick $i)"
           }
+          # 百靈誌: the yard's Worker address, from the paper's own config (one place for it); none → no 百靈誌 notices this run
+          NEST=$(gh api "repos/$GH_REPO/contents/content/config.json?ref=main" -H "Accept: application/vnd.github.raw" 2>/dev/null | jq -r '.nest.api // empty' 2>/dev/null) || NEST=
           past=$(( $(date +%s) / 1800 * 1800 - 1800 ))
           for i in past past 1 2 3 4 5 6 7 8; do
             case "$i" in
@@ -63,6 +66,13 @@ jobs:
                 since=
                 sleep $(( 1800 - $(date +%s) % 1800 ))   # to the next :00 or :30
                 tick="$(TZ=Asia/Taipei date +%u%H%M)"    # weekday, hour, minute in Taiwan
+                # 百靈誌 稀有現身推播: only a live tick (a made-up past one is too late to be worth a notice), and only when
+                # somebody's phone asked for this one (one GET to the Worker; it answers {any})
+                hm="${tick:1:4}"
+                if [ -n "$NEST" ] && [[ "$hm" > 0659 && "$hm" < 2331 ]]; then
+                  any=$(curl -fsS --max-time 10 "${NEST%/}/blp?d=$(TZ=Asia/Taipei date +%F)&m=$hm" 2>/dev/null | jq -r '.any' 2>/dev/null) || any=
+                  if [ "$any" = true ]; then start notify.yml -f mode=bailing -f at="$hm"; fi
+                fi
                 case "$tick" in
                   ?0730) echo "07:30: no wire deploy, the issue is going out" ;;
                   *) start publish.yml -f hourly=true ;;

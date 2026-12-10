@@ -1,0 +1,150 @@
+{
+ "viewBox": [
+  1200,
+  1200
+ ],
+ "stage": {
+  "x": 150,
+  "y": 513,
+  "w": 641,
+  "h": 481,
+  "fromBbox": [
+   60,
+   197,
+   1140,
+   714
+  ]
+ },
+ "moss": {
+  "pivot": [
+   962.0,
+   932.0
+  ],
+  "bbox": [
+   860,
+   775,
+   1064,
+   949
+  ]
+ },
+ "rain": {
+  "tileH": 1200
+ },
+ "drip": {
+  "y": 124,
+  "x": [
+   318,
+   468,
+   602,
+   744,
+   884
+  ]
+ },
+ "lens": {
+  "cx": 600,
+  "cy": 600,
+  "r": 600
+ },
+ "bytes": {
+  "scene/bg.svg": 745805,
+  "scene/moss.svg": 89985,
+  "scene/rain.svg": 13913,
+  "scene/drip.svg": 3678,
+  "scene/edge.svg": 367999,
+  "scene/terrace.svg": 292756,
+  "scene/fog.svg": 10910,
+  "scene/sky-night.svg": 31862
+ },
+ "habitats": {
+  "eaves": {
+   "bg": "bg.svg",
+   "stage": {
+    "x": 150,
+    "y": 513,
+    "w": 641,
+    "h": 481,
+    "fromBbox": [
+     60,
+     197,
+     1140,
+     714
+    ]
+   },
+   "moss": true,
+   "drip": true
+  },
+  "edge": {
+   "bg": "edge.svg",
+   "stage": {
+    "x": 150,
+    "y": 549,
+    "w": 641,
+    "h": 481
+   },
+   "rain": false
+  },
+  "terrace": {
+   "bg": "terrace.svg",
+   "stage": {
+    "x": 190,
+    "y": 577,
+    "w": 641,
+    "h": 481
+   }
+  }
+ },
+ "tints": {
+  "dawn": {
+   "color": "#e2b2b4",
+   "opacity": 0.32,
+   "blend": "multiply"
+  },
+  "day": {
+   "color": "#fff2d4",
+   "opacity": 0.12,
+   "blend": "multiply"
+  },
+  "dusk": {
+   "color": "#cf7440",
+   "opacity": 0.42,
+   "blend": "multiply"
+  },
+  "night": {
+   "color": "#1d284a",
+   "opacity": 0.66,
+   "blend": "multiply"
+  }
+ },
+ "fog": {
+  "file": "fog.svg",
+  "x": 0,
+  "y": 0,
+  "w": 1200,
+  "h": 1200,
+  "opacity": 0.85
+ },
+ "skyNight": {
+  "file": "sky-night.svg",
+  "x": 0,
+  "y": 0,
+  "w": 1200,
+  "h": 1200,
+  "habitats": [
+   "terrace"
+  ],
+  "moon": {
+   "cx": 404,
+   "cy": 236,
+   "r": 34
+  }
+ },
+ "order": [
+  "bg",
+  "stage",
+  "tint",
+  "skyNight",
+  "fog",
+  "rain",
+  "drip"
+ ]
+}

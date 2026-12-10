@@ -1,0 +1,77 @@
+{
+ "id": "turn.galerie.wall0.56~drape",
+ "variant_of": "turn.galerie.wall0.56",
+ "variant": "drape",
+ "when": "empty",
+ "room": "galerie",
+ "kind": "walk",
+ "route": null,
+ "res": [
+  804,
+  1748
+ ],
+ "f_px": 1003.2,
+ "vp": [
+  402.0,
+  1080.0
+ ],
+ "camera": {
+  "loc": [
+   1.658,
+   27.15,
+   1.6
+  ],
+  "yaw": 56.25
+ },
+ "alpha": false,
+ "slots": {
+  "sunrise": "turn.galerie.wall0.56~drape/sunrise.1402f468.webp",
+  "morning": "turn.galerie.wall0.56~drape/morning.18fe6a22.webp",
+  "noon": "turn.galerie.wall0.56~drape/noon.5ebb71eb.webp",
+  "afternoon": "turn.galerie.wall0.56~drape/afternoon.f473bb13.webp",
+  "golden": "turn.galerie.wall0.56~drape/golden.1a6a6d9e.webp",
+  "dusk": "turn.galerie.wall0.56~drape/dusk.85837924.webp",
+  "night": "turn.galerie.wall0.56~drape/night.63a97c94.webp"
+ },
+ "bytes": {
+  "sunrise": {
+   "bytes": 85610,
+   "quality": 86
+  },
+  "morning": {
+   "bytes": 109158,
+   "quality": 86
+  },
+  "noon": {
+   "bytes": 110834,
+   "quality": 86
+  },
+  "afternoon": {
+   "bytes": 108358,
+   "quality": 86
+  },
+  "golden": {
+   "bytes": 99448,
+   "quality": 86
+  },
+  "dusk": {
+   "bytes": 97720,
+   "quality": 86
+  },
+  "night": {
+   "bytes": 91104,
+   "quality": 86
+  }
+ },
+ "masks": null,
+ "anchors": [],
+ "hotspots": [],
+ "depth": {
+  "file": "turn.galerie.wall0.56~drape/depth.d8f9bb0f.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 2.404296875
+ }
+}

@@ -4076,3 +4076,106 @@ html.room-in, html.room-in body { overflow-x: clip; } /* both: with the root's o
 .sec-head.rv.in + .mp-a { opacity: 1; }
 .reveal .lbl + .mp-a { margin: 4px 0 -4px; }
 @media (min-width: 720px) { .feuilleton .item > .mp-a { order: -2; display: block; height: 56px; white-space: normal; text-align: right; } } /* a third of the width: two lines, always two */
+
+/* ——— 宮殿穿堂 (enfilade.js; photographic, 共同底子 2026-11-29) ———
+   The pictures are 804×1748 (the phone's screen at 2×): .pl-box is that size, scaled to the width by --k, so every
+   anchor, overlay and the walk's canvases are laid in picture pixels. Only transform and opacity move. */
+.pl { position: relative; overflow: hidden; background: #1c140e; height: calc(100vh - var(--nav-h) - var(--dock-h) - env(safe-area-inset-bottom)); touch-action: pan-x; -webkit-user-select: none; user-select: none; contain: strict; }
+@supports (height: 100svh) { .pl { height: calc(100svh - var(--nav-h) - var(--dock-h) - env(safe-area-inset-bottom)); } }
+.pl-sky { position: absolute; inset: 0; background: #9cbcd8; }
+.pl-box { position: absolute; left: 0; top: 0; width: 804px; height: 1748px; transform-origin: 0 0; transform: scale(var(--k, .5)); }
+.pl-st { position: absolute; inset: 0; }
+.pl-im { position: absolute; left: 0; top: 0; width: 804px; height: 1748px; display: block; -webkit-user-drag: none; }
+.pl-ov { position: absolute; inset: 0; pointer-events: none; }
+.pl-ov > * { position: absolute; }
+/* the brass under a lintel: the count cut into it and filled with black wax; its lower edge catches the light */
+.pl-plaque { left: 0; top: 0; transform-origin: 0 0; display: flex; align-items: center; justify-content: center; }
+.pl-plaque span { font-family: "Cormorant Garamond", "Noto Serif TC", "Songti TC", serif; font-weight: 600; letter-spacing: .06em; line-height: 1; white-space: nowrap;
+  color: #2b2119; text-shadow: 0 .045em 0 rgba(255, 236, 190, calc(.42 * var(--l, 1))), 0 -.03em 0 rgba(40, 24, 8, .35); opacity: .92; }
+/* a candle's flame on the Advent wreath (lit by the week of Advent): a halo that breathes, a flame that wavers */
+.pl-flame { width: 0; height: 0; }
+.pl-flame::before { content: ""; position: absolute; left: -90px; top: -120px; width: 180px; height: 180px; border-radius: 50%; transform: scale(var(--s, 1));
+  background: radial-gradient(closest-side, rgba(255, 196, 120, .30), rgba(255, 160, 80, .10) 55%, transparent); animation: pl-breathe 3.1s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.pl-flame > i { position: absolute; left: -6px; top: -30px; width: 12px; height: 30px; transform-origin: 50% 100%; transform: scale(var(--s, 1));
+  border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%; background: radial-gradient(ellipse 40% 55% at 50% 72%, #fff7da, #ffd27a 45%, rgba(255, 140, 40, .85) 70%, rgba(255, 120, 30, 0) 100%);
+  animation: pl-waver 1.7s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes pl-waver { 0%, 100% { transform: scale(var(--s, 1)) rotate(-1.5deg); } 50% { transform: scale(calc(var(--s, 1) * 1.04), calc(var(--s, 1) * .95)) rotate(1.8deg); } }
+@keyframes pl-breathe { 0%, 100% { opacity: .85; } 50% { opacity: 1; } }
+.pl-robin { position: absolute; height: auto; }
+.pl-hot { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 804 / 1748; }
+.pl-door { position: absolute; display: block; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; } /* (a long press on a doorway: no iOS link menu) */
+.pl.moving .pl-hot, .pl.moving .pl-back { pointer-events: none; }
+.pl-walk { position: absolute; inset: 0; }
+.pl-walk canvas { position: absolute; left: 0; top: 0; width: 804px; height: 1748px; transform-origin: var(--vx) var(--vy); will-change: transform, opacity; }
+/* a move by depth (palace/walkgl.js): each thing on a station's picture in a wrapper of its own box, carried by its plane */
+.pl-ovd { position: absolute; transform-origin: 0 0; }
+.pl-ovi { position: absolute; width: 804px; height: 1748px; pointer-events: none; }
+.pl-ovi > * { position: absolute; }
+.pl-back { z-index: 2; }
+/* the room's name under the picture (社長 11-30 點樣張「甲」): gold on the picture itself, no ground; a soft dark halo keeps it legible on the noon floor */
+/* 播放列開著時（一、3；06 複核判斷第 12 行）：社長 12-05 在預覽站挑了乙——房名貼宮殿下緣，播放列一開就淡出（html.dock-on 由 spotify.js 設）。
+   沒選的甲（釘在圖上、播放列蓋到就蓋）已拿掉。 */
+.pl-name { position: absolute; left: 0; right: 0; bottom: 16px; z-index: 1; display: flex; flex-direction: column; align-items: center; pointer-events: none; will-change: opacity; transition: visibility 0s; }
+.pl-name:empty { display: none; }
+html.dock-on .pl-name { opacity: 0 !important; visibility: hidden; transition: visibility 0s .3s; }
+/* 房名只在門檻顯示（社長 12-06 在預覽站「房名位置」樣張挑丙；他的手機房名框在站圖 y 1332～1408，蓋住 07 的黃銅牌）：站種（suite.js ST[id].kind，
+   引擎寫在 .pl 的 data-kind）不是門檻 axis 就淡出藏起來，轉回門檻淡入。!important 蓋過引擎在名字上跑的淡入淡出；播放列那條照留。 */
+.pl:not([data-kind="axis"]) .pl-name { opacity: 0 !important; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
+.pl[data-kind="axis"] .pl-name { animation: pl-name-in .4s ease; }
+@keyframes pl-name-in { from { opacity: 0; } to { opacity: 1; } }
+.pl-name b { font: 600 19px/1 var(--serif); letter-spacing: .55em; margin-right: -.55em; color: #F2D896; white-space: nowrap;
+  text-shadow: 0 1px 1px rgba(38, 20, 6, .85), 0 0 6px rgba(30, 16, 4, .7), 0 0 16px rgba(30, 16, 4, .45); }
+.pl-name i { display: flex; align-items: center; gap: 9px; margin: 7px -.3em 0 0; font: normal 600 12px/1 "Cormorant SC", var(--latin); letter-spacing: .3em; color: #EBCF8A; white-space: nowrap;
+  text-shadow: 0 1px 1px rgba(38, 20, 6, .85), 0 0 6px rgba(30, 16, 4, .65); }
+.pl-name i::before, .pl-name i::after { content: ""; width: 22px; height: 1px; background: #E2C47E; box-shadow: 0 1px 1px rgba(38, 20, 6, .7); }
+.pl-name i::after { margin-left: -.3em; }
+/* 點平面圖直接換場的飛字（一、8，enfilade.js flyCut）：房名的複本，中文一字一個 span，從平面圖上刻字的地方飛到房名的位置，落地換成真的房名。
+   藏房名的那幾條（門檻以外、播放列開著、門檻的淡入）不管它：它自己的字跟著動畫淡入淡出。 */
+html .pl .pl-name.pl-fly { opacity: 1 !important; visibility: visible !important; animation: none !important; transition: none; }
+.pl-fly b > span { display: inline-block; transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) { .pl-flame > i, .pl-flame::before { animation: none; } }
+/* 門檻兩側的直排金字（一、8；社長 12-06 23:2x「在子畫面那側要有直的金字注記子畫面的方向與內容」，12-07 20:2x「直排金字選旁邊一條線的」）：
+   enfilade.js sideHtml 寫，字是那一側內頁站的 label（suite.js）。跟房名同一家族（同一種金、同一圈暗光暈）。字靠畫面邊那一側一條細金線（上下
+   漸隱，底下一條更寬的淡暗線讓它在白牆上也看得到），線中間一個朝外的小金尖指那一側（線放外側、小尖：編輯部自訂；放內側時 07 夜裡會跟牆上的
+   金色直線條混在一起）。出現的節奏跟房名一樣：只在門檻站，移動中（.moving）與別的站淡掉，到站淡入；不收點擊。位置釘在站圖上（--k 換算）：
+   中心在站圖 y 860（CSS 430，視線略高）；播放列開著也在 CSS 702 以上、房名那一條（762～800）與門洞熱區之外，所以播放列開著不藏。 */
+.pl-side { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
+.pl[data-kind="axis"]:not(.moving) .pl-side { opacity: 1; visibility: visible; transition: opacity .4s ease, visibility 0s; }
+.pl-sd { position: absolute; top: calc(var(--k, .5) * 860px); display: flex; transform: translateY(-50%); } /* (flex：直排的字算進寬度，線才貼在字外側) */
+.pl-sd[data-s="l"] { left: 10px; padding-left: 8px; }
+.pl-sd[data-s="r"] { right: 10px; padding-right: 8px; }
+.pl-sd b { display: block; writing-mode: vertical-rl; font: 600 15px/1 var(--serif); letter-spacing: .42em; margin-bottom: -.42em; color: #F2D896; white-space: nowrap;
+  text-shadow: 0 1px 1px rgba(38, 20, 6, .85), 0 0 6px rgba(30, 16, 4, .7), 0 0 16px rgba(30, 16, 4, .45); }
+.pl-sd i { position: absolute; top: -12px; bottom: -12px; width: 1px; }
+.pl-sd[data-s="l"] i { left: 0; }
+.pl-sd[data-s="r"] i { right: 0; }
+.pl-sd i::before, .pl-sd i::after { content: ""; position: absolute; top: 0; bottom: 0; }
+.pl-sd i::before { left: -1px; width: 3px; background: linear-gradient(rgba(30, 16, 4, 0), rgba(30, 16, 4, .4) 22%, rgba(30, 16, 4, .4) 78%, rgba(30, 16, 4, 0)); }
+.pl-sd i::after { left: 0; width: 1px; background: linear-gradient(rgba(232, 203, 134, 0), rgba(232, 203, 134, .95) 22%, rgba(232, 203, 134, .95) 78%, rgba(232, 203, 134, 0)); }
+.pl-sd::before { content: ""; position: absolute; top: 50%; width: 0; height: 0; border: 3px solid transparent; translate: 0 -50%; }
+.pl-sd[data-s="l"]::before { left: -4px; border-left-width: 0; border-right: 4px solid #E8CB86; }
+.pl-sd[data-s="r"]::before { right: -4px; border-right-width: 0; border-left: 4px solid #E8CB86; }
+@media (prefers-reduced-motion: reduce) { .pl-side, .pl[data-kind="axis"]:not(.moving) .pl-side { transition: none; } }
+
+/* ——— 百靈誌：首頁的小黃銅觀測鏡（assets/bailing/lens.js；三、10，2026-12-08，編輯部自訂） ———
+   今日氣象之後、外電之前自己一列，像報紙的分隔飾線：左右金線＋細線（首頁現有的用色），中間 68×48 的銅框鏡（向量畫，不用濾鏡）。
+   大小在這裡釘死：列高 48、鏡 68 寬；鏡片裡面換時辰、晃不晃都只換 .bl-lens-face 的內容，外框不動（iPhone Safari 沒有捲動錨定）。
+   晃只動 transform 與 opacity，只在鏡在視野裡（.bl-lens-run）時動；減少動態時不動、剪影照樣看得到。
+   class 一律 bl-lens-*：try.css 有一個單獨的 .bl-lens（試玩頁的鏡片），這裡不用那個名字。 */
+.bl-lens-row { display: flex; align-items: center; height: 48px; margin: 18px 0 -4px; }
+.bl-lens-row::before, .bl-lens-row::after { content: ""; flex: 1 1 0; min-width: 0; height: 4px; box-sizing: border-box; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--rule); }
+.bl-lens-a { flex: 0 0 68px; display: block; width: 68px; height: 48px; -webkit-tap-highlight-color: transparent; }
+.bl-lens-face { display: block; width: 68px; height: 48px; overflow: hidden; }
+.bl-lens-face svg { display: block; width: 68px; height: 48px; }
+.bl-lens-sway, .bl-lens-peek, .bl-lens-glint { transform-box: view-box; transform-origin: 0 0; animation-play-state: paused; }
+.bl-lens-sway { animation: bl-lens-sway 4.6s ease-in-out infinite alternate paused; }
+.bl-lens-peek { animation: bl-lens-peek 6.8s ease-in-out infinite paused; }
+.bl-lens-glint { animation: bl-lens-glint 5.3s linear infinite paused; }
+.bl-lens-run :is(.bl-lens-sway, .bl-lens-peek, .bl-lens-glint) { animation-play-state: running; }
+@keyframes bl-lens-sway { from { transform: rotate(-3.5deg); } to { transform: rotate(4.5deg); } }
+@keyframes bl-lens-peek { 0%, 48%, 100% { transform: rotate(0deg); } 56%, 68% { transform: rotate(-16deg); } 76% { transform: rotate(4deg); } 84% { transform: rotate(0deg); } }
+@keyframes bl-lens-glint { 0%, 88%, 94%, 100% { opacity: 1; } 91% { opacity: .05; } }
+/* 淡入（lens.js wireLens 加 class）：空鏡位第一次畫上鏡子整只淡入；看一眼做完才有動靜時，小鳥淡入。只動 opacity */
+.bl-lens-new > svg, .bl-lens-in .bl-lens-bird { animation: bl-lens-fade .6s ease-out both; }
+@keyframes bl-lens-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .bl-lens-sway, .bl-lens-peek, .bl-lens-glint, .bl-lens-new > svg, .bl-lens-in .bl-lens-bird { animation: none; } }

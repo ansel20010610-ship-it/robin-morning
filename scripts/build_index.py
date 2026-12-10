@@ -913,6 +913,9 @@ def main():
                 pl = news_places(art)
                 if pl:
                     entry["places"] = pl
+            sp = art.get("spot")
+            if isinstance(sp, dict) and isinstance(sp.get("lat"), (int, float)) and isinstance(sp.get("lon"), (int, float)):  # geography (SCHEMA.md spot): 地圖室's tapestries
+                entry["spot"] = {k: sp[k] for k in ("name", "lat", "lon", "country") if k in sp}
             toks = related_tokens(art)
             row = {"d": day, "c": col, "t": art.get("title", ""), "x": plain_text(art)}
             if cdate:

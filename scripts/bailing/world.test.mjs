@@ -1,0 +1,204 @@
+// 百靈誌規則引擎的確定性單元測（三、5，2026-12-08）。跑法：bun scripts/bailing/world.test.mjs（全過 exit 0）
+import { readFileSync } from "node:fs";
+import * as E from "../../assets/bailing/world.js";
+
+const here = decodeURIComponent(new URL(".", import.meta.url).pathname);
+const D = JSON.parse(readFileSync(here + "../../assets/bailing/species.json", "utf8"));
+const W = E.prepare(D);
+let fail = 0, pass = 0;
+function ok(cond, msg) { if (cond) { pass++; console.log("  ✓ " + msg); } else { fail++; console.log("  ✗ " + msg); } }
+const near = (a, b) => Math.abs(a - b) < 1e-9;
+const fixed = (v) => ({ random: () => v, int: () => 0, uniform: (a) => a, choice: (x) => x[0] });
+
+const hours = Array.from({ length: 72 }, (_, g) => ({ code: g % 24 >= 15 && g % 24 < 19 ? 61 : 1, temp: 20, precip: 0, visibility: 20000, cape: 0 }));
+const mkDay = (date, n) => E.dayWorld(W, { date, n, rise: 370, set: 1050, nextRise: 371, hours, rainDays3: [true, false, false] });
+
+console.log("1 同一支手機、同一天、同一個時辰重開一樣；不同手機不一樣");
+{
+  ok(E.slotSeed("dev-a", "2026-12-08", "dusk") === E.slotSeed("dev-a", "2026-12-08", "dusk"), "slotSeed 同輸入同值");
+  ok(E.slotSeed("dev-a", "2026-12-08", "dusk") !== E.slotSeed("dev-b", "2026-12-08", "dusk"), "slotSeed 不同手機不同值");
+  const roll = (dev, date, t) => {
+    const s = E.newState(0); s.got.zucker1 = { n: 0, via: "catch" };
+    const d = mkDay(date, 5);
+    E.beginDay(W, s, d, E.makeCtx(W, d, 450), fixed(0.5), null);
+    const ctx = E.makeCtx(W, d, t, { musicKey: "debussy" });
+    const o = E.openAt(W, s, d, ctx, dev);
+    return JSON.stringify([o.base, o.stirs.map((x) => E.drawStir(W, s, ctx, E.makeRng(E.slotSeed(dev, date, x.key)), x))]);
+  };
+  let same = true, diff = 0;
+  for (let k = 1; k <= 28; k++) {
+    const date = `2026-02-${String(k).padStart(2, "0")}`;
+    for (const t of [480, 700, 1050, 1300]) {
+      if (roll("dev-a", date, t) !== roll("dev-a", date, t)) same = false;
+      if (roll("dev-a", date, t) !== roll("dev-b", date, t)) diff++;
+    }
+  }
+  ok(same, "112 個（日×時辰）兩次重抽：處數與種類、異色、大小全一樣");
+  ok(diff > 40, `換一支手機，112 個裡有 ${diff} 個抽到的不一樣`);
+  const s = E.newState(0), d = mkDay("2026-02-03", 5);
+  E.beginDay(W, s, d, E.makeCtx(W, d, 450), fixed(0.5), null);
+  const c = E.makeCtx(W, d, 700);
+  const a = E.openAt(W, s, d, c, "dev-a"), b = E.openAt(W, s, d, E.makeCtx(W, d, 800), "dev-a");
+  ok(b.base === null && b.stirs.length === 0, `同一個時辰第二次打開不再給動靜（第一次 ${a.base} 處）`);
+}
+
+console.log("1b 同一個時辰、同一處動靜，天氣中途變了：引擎不替畫面記，第一次打開就要把抽到的存起來");
+{
+  // 種類是用「此刻的 ctx」抽的（天氣、氣溫、月相都進去）；seed 只固定隨機數，不固定 ctx。
+  // 所以同一個時辰裡先晴後雨再開一次，若畫面重抽，同一處動靜可能換成另一隻。v0 第 3 節要的是「重開看到同一個」→ 三、10 必須在第一次打開把抽到的存進存檔。
+  const roll = (date, cat) => {
+    const s = E.newState(0); s.got.zucker1 = { n: 0, via: "catch" };
+    const d = mkDay(date, 5);
+    E.beginDay(W, s, d, E.makeCtx(W, d, 450), fixed(0.5), null);
+    const ctx = { ...E.makeCtx(W, d, 1050, { musicKey: "debussy" }), cat };
+    const o = E.openAt(W, s, d, ctx, "dev-a");
+    return JSON.stringify(o.stirs.map((x) => E.drawStir(W, s, ctx, E.makeRng(E.slotSeed("dev-a", date, x.key)), x)));
+  };
+  let n = 0, same = true, diff = 0;
+  for (let k = 1; k <= 28; k++) {
+    const date = `2026-03-${String(k).padStart(2, "0")}`;
+    if (roll(date, "clear") !== roll(date, "clear")) same = false;
+    if (roll(date, "clear") !== "[]") { n++; if (roll(date, "clear") !== roll(date, "rain")) diff++; }
+  }
+  ok(same, "同一個 ctx 重抽兩次完全一樣（28 天）");
+  ok(n > 0 && diff > 0, `同一時辰晴→雨重抽：有動靜的 ${n} 天裡 ${diff} 天抽到不一樣的 → 不能靠重抽，畫面要在第一次打開存下來`);
+}
+
+console.log("2 catchProbability 手算值");
+{
+  ok(near(E.catchProbability(W, { tier: "common", item: "bronze" }), 0.6), "常見銅鈴 0.6");
+  ok(near(E.catchProbability(W, { tier: "uncommon", item: "silver" }), 0.64), "少見銀環 0.4×1.6＝0.64");
+  ok(near(E.catchProbability(W, { tier: "rare", item: "gold", timing: true, nectar: 2 }), 0.2 * 2.5 * 1.2 * 1.2 * 1.3), "稀有金笛＋抓準時機＋兩口花蜜＝0.936（還沒到 cap）");
+  ok(near(E.catchProbability(W, { tier: "rare", item: "gold", timing: true, nectar: 5 }), 0.936), "花蜜超過 nectarMax 只算兩口");
+  ok(near(E.catchProbability(W, { tier: "uncommon", item: "gold", timing: true, nectar: 2 }), 0.95), "少見金笛＋時機＋兩口＝1.87，依 cap 0.95 封頂");
+  ok(near(E.catchProbability(W, { tier: "legendary", item: "bronze", meetIdx: 0 }), 0.05), "傳說初遇銅鈴 0.05");
+  ok(near(E.catchProbability(W, { tier: "legendary", item: "silver", meetIdx: 1 }), 0.24), "傳說第二次銀環 0.15×1.6＝0.24");
+  ok(E.catchProbability(W, { tier: "legendary", item: "gold", meetIdx: 2 }) === 1, "傳說第三次（留 2 個蹤跡）帶金笛＝1");
+  ok(near(E.fleeProbability(W, { party: ["linger"] }, "rare"), 0.48), "linger：稀有逃走 0.6×0.8");
+}
+
+console.log("3 進化 3／5 滴");
+{
+  const s = E.newState(0), d = mkDay("2026-04-10", 1);
+  E.beginDay(W, s, d, E.makeCtx(W, d, 450), fixed(0.5), null);
+  const ctx = E.makeCtx(W, d, 700), fx = [], r = fixed(0.99);
+  const f1 = W.byId.fuenfton1;
+  ok(f1.evolve.drops === 3 && W.byId.fuenfton2.evolve.drops === 5, "fuenfton 線：1→2 要 3 滴、2→3 要 5 滴（species.json）");
+  E.obtain(W, s, f1, "catch", ctx, r, fx, 1);
+  E.obtain(W, s, f1, "catch", ctx, r, fx, 1); E.obtain(W, s, f1, "catch", ctx, r, fx, 1);
+  ok(!s.got.fuenfton2 && s.drops.fuenfton === 2, "重複兩次：2 滴，還沒進化");
+  E.obtain(W, s, f1, "catch", ctx, r, fx, 1);
+  ok(!!s.got.fuenfton2 && s.got.fuenfton2.via === "evolve" && s.drops.fuenfton === 0, "第 3 滴：進化成 fuenfton2，靈露歸零");
+  for (let i = 0; i < 4; i++) E.obtain(W, s, f1, "catch", ctx, r, fx, 1);
+  ok(!s.got.fuenfton3, "再 4 滴：還沒到第三階");
+  E.obtain(W, s, f1, "catch", ctx, r, fx, 1);
+  ok(!!s.got.fuenfton3 && s.drops.fuenfton === 0, "第 5 滴：進化成 fuenfton3");
+  const s2 = E.newState(0); s2.got.fuenfton1 = { n: 0, via: "catch" }; s2.drops.fuenfton = 3;
+  const W2 = E.prepare(D, { autoEvolve: false });
+  ok(E.evolveReady(W2, s2, "fuenfton") === "fuenfton2", "app（長按進化）：evolveReady 回 fuenfton2");
+  ok(E.evolve(W2, s2, "fuenfton", ctx, r, [], 2) === "fuenfton2" && s2.drops.fuenfton === 0, "evolve() 進化一次、扣 3 滴");
+}
+
+console.log("4 傳說：第三次帶金笛必中；之前金笛留著");
+{
+  const s = E.newState(0), d = mkDay("2026-12-21", 1);
+  E.beginDay(W, s, d, E.makeCtx(W, d, 450), fixed(0.5), null);
+  const ctx = E.makeCtx(W, d, 1300);
+  s.items.gold = 1; s.items.silver = 1;
+  const e0 = E.startEncounter(W, s, { id: "alraune" }, ctx, {}, []);
+  ok(E.pickItem(W, s, e0) === "silver", "初遇（0 個蹤跡）：預設拿銀環，金笛留著（legendaryGold: sure）");
+  s.traces.alraune = 2;
+  const e2 = E.startEncounter(W, s, { id: "alraune" }, ctx, {}, []);
+  ok(e2.last && E.pickItem(W, s, e2) === "gold", "留了 2 個蹤跡：預設拿金笛");
+  ok(E.throwOnce(W, s, e2, { item: "gold", timing: false }, fixed(0.9999), []) === "caught" && s.items.gold === 0, "帶金笛那一拋：亂數再差也必中，金笛用掉");
+  const fx = [];
+  E.finishEncounter(W, s, { ...e0, id: "schwan" }, false, ctx, fixed(0.9), fx, 1);
+  ok(s.traces.schwan === 1, "逃走留一次蹤跡");
+  s.party = ["trail"];
+  E.finishEncounter(W, s, { ...e0, id: "schwan" }, false, ctx, fixed(0.9), fx, 1);
+  ok(s.traces.schwan === 3, "隨行有 trail：逃走多記一次");
+}
+
+console.log("5 存檔是普通物件、world.js 不碰瀏覽器與時鐘");
+{
+  const s = E.newState(0), d = mkDay("2026-06-01", 1);
+  E.beginDay(W, s, d, E.makeCtx(W, d, 450), fixed(0.5), null);
+  E.obtain(W, s, W.byId.fuenfton1, "catch", E.makeCtx(W, d, 700), fixed(0.5), [], 1);
+  ok(JSON.stringify(JSON.parse(JSON.stringify(s))) === JSON.stringify(s), "state JSON 來回一樣");
+  const src = readFileSync(here + "../../assets/bailing/world.js", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+  const bad = ["Math.random", "Date.now", "new Date", "localStorage", "document.", "window.", "fetch(", "require(", "process."].filter((x) => src.includes(x));
+  ok(bad.length === 0, "world.js 沒有 " + (bad.join("、") || "Math.random／Date.now／localStorage／document／fetch／require"));
+  ok(!/\d\.\d/.test(src.replace(/DEFAULTS = \{[\s\S]*?\n\};/, "").replace(/1779033703|3432918353|2246822507|3266489909|0x6d2b79f5|4294967296/g, "")), "除了 DEFAULTS（資料缺口），world.js 裡沒有寫死的小數規則值");
+}
+
+console.log("6 推播的偷看：不改真的 state，偷看到的＝真的打開；p＝0 跟不給 --push 逐位相同");
+{
+  const s = E.newState(0), d = mkDay("2026-03-10", 3);
+  E.beginDay(W, s, d, E.makeCtx(W, d, 450), fixed(0.5), null);
+  s.items.gold = 2; s.got.zucker1 = { n: 0, via: "catch" };
+  const rng = E.makeRng(12345); rng.random(); rng.random();
+  const look = (st, rg) => {
+    const out = [];
+    for (const t of [700, 1060, 1300]) {
+      const ctx = E.makeCtx(W, d, t);
+      const o = E.openAt(W, st, d, ctx, "dev-p");
+      for (const x of o.stirs) {
+        const z = E.drawStir(W, st, ctx, E.makeRng(E.slotSeed("dev-p", d.date, x.key)), x);
+        if (!z) continue;
+        out.push(z.id);
+        const enc = E.startEncounter(W, st, z, ctx, { nectar: 2 }, []);
+        let r; do r = E.throwOnce(W, st, enc, { item: E.pickItem(W, st, enc), timing: rg.random() < 0.5 }, rg, []); while (r === "stay");
+        E.finishEncounter(W, st, enc, r === "caught", ctx, rg, [], 3);
+        out.push(r);
+      }
+      out.push(...o.legends);
+    }
+    return out;
+  };
+  const before = JSON.stringify(s), rs = rng.state();
+  const peeked = look(E.cloneState(s), E.makeRng(rng.state()));
+  ok(JSON.stringify(s) === before && rng.state() === rs, "在副本上偷看三個時辰（含收服）之後，真的 state 與玩家亂數一點都沒動");
+  const real = look(s, rng);
+  ok(peeked.length > 0 && JSON.stringify(peeked) === JSON.stringify(real), `偷看到的跟真的打開一模一樣（${peeked.length} 筆：種類與收服結果）`);
+  const a = E.makeRng(99); a.random(); const b = E.makeRng(a.state());
+  ok([1, 2, 3].every(() => a.random() === b.random()), "makeRng(rng.state()) 接著抽出同一串");
+  const wx = here + "../../../../接力單_附件/種類表_1207/評估_1207/data_v2/taichung_hf_v2_2023_2025.json";
+  const run = (extra) => {
+    const p = Bun.spawnSync([process.execPath, here + "sim_player.mjs", "--species", here + "../../assets/bailing/species.json", "--weather", wx, "--runs", "4", "--json-only", ...extra]);
+    const T = JSON.parse(p.stdout.toString());
+    for (const k of ["meta", "push_per_month", "push_opened_per_month"]) delete T[k];
+    return JSON.stringify(T);
+  };
+  ok(run(["--push", "0"]) === run([]), "sim_player --push 0 與不給 --push：輸出逐位相同（4 輪）");
+}
+
+console.log("7 隨行專長（三、12）：安撫同族、找碎片、雨夜現形");
+{
+  const sp = W.sp.find((o) => o.skill === "soothe" && o.rarity !== "legendary");
+  const kin = W.sp.find((o) => o.family === sp.family && o.rarity === "common" && o.id !== sp.id);
+  const other = W.sp.find((o) => o.family !== sp.family && o.rarity === "common");
+  ok(E.partyKey(W, sp.id) === `soothe:${sp.family}`, `partyKey：安撫記成 soothe:${sp.family}`);
+  const s = E.newState(0); s.party = [E.partyKey(W, sp.id)];
+  ok(E.soothed(W, s, kin.id) && !E.soothed(W, s, other.id), "soothed：同族算、別族不算");
+  const p0 = E.catchProbability(W, { tier: "common" }), p1 = E.catchProbability(W, { tier: "common", soothe: true });
+  ok(near(p1, Math.min(W.catch.cap, p0 * 1.2)), `安撫：常見收服 ${p0.toFixed(3)} → ${p1.toFixed(3)}（×1.2，封頂 cap）`);
+  const t = E.newState(0); t.party = ["shard"];
+  let sum = 0;
+  for (let n = 1; n <= 9; n++) { const before = t.items.shards + t.items.silver * W.R.silverRing.shards; E.beginDay(W, t, mkDay("2026-02-" + String(n).padStart(2, "0"), n), null, fixed(0.5), null); sum += t.items.shards + t.items.silver * W.R.silverRing.shards - before; }
+  ok(sum === 3, `找碎片：連開 9 天拿到 ${sum} 片（每 3 天 1 片）`);
+  const u = E.newState(0); u.today = { n: 3 };
+  E.beginDay(W, u, mkDay("2026-02-09", 9), null, fixed(0.5), null);
+  ok(u.items.shards === 0, "沒帶找碎片的：開門不給碎片");
+  const v = E.newState(0); v.today = { n: 0 }; v.party = ["shard"];
+  E.beginDay(W, v, mkDay("2026-02-07", 7), null, fixed(0.5), null);
+  ok(v.items.shards + v.items.silver * W.R.silverRing.shards === 2, "找碎片：隔了 7 天才開，補上中間的 2 片");
+  const T = W.R.tiers, r = T.rare * 1.2; // 落在 rare 與 rare×1.5 之間
+  const rain = { slot: "night", cat: "rain" }, dry = { slot: "night", cat: "clear" }, day = { slot: "day", cat: "rain" };
+  const w = E.newState(0); w.party = ["reveal"];
+  ok(E.drawTier(W, fixed(r), w, rain) === "rare" && E.drawTier(W, fixed(r), w, dry) !== "rare" && E.drawTier(W, fixed(r), w, day) !== "rare" && E.drawTier(W, fixed(r), E.newState(0), rain) !== "rare",
+    "雨夜現形：只有夜裡下雨、有帶牠，稀有的門檻才 ×1.5");
+  ok(E.drawTier(W, fixed(r)) === E.drawTier(W, fixed(r), E.newState(0), rain), "drawTier 不給 state／ctx 照舊");
+}
+
+console.log(`\n${pass} 過、${fail} 沒過`);
+process.exit(fail ? 1 : 0);

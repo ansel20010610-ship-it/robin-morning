@@ -1,0 +1,467 @@
+{
+ "id": "stimmgabel3",
+ "extends": "stimmgabel2",
+ "note": "定音金雀（三、9 器二 stimmgabel 線）：全身亮金、修長直立的雀，像一支站起來的音叉。骨架從 lerche2 的頭接一段直的身體（離垂直 24°，往畫面右下，caps）；兩翼收攏貼身往下（droop 0、初級飛羽 reach 0.9，近側整翅＋遠側只畫 4 根初級飛羽）＝兩根平行叉齒；尾羽 2 根窄長併成柄（spread 1、w 7.5），柄尾一顆金屬小圓頭（專屬 fork 的 only:knob，位置由產生器算在尾羽末端）；頭頂一圈刻度＝眼後一道淺金環帶（zones s 0.152–0.186、tone 1.8）＋兩排墨點（細密一排＋疏大一排，star.lines，fill edge）。全身 wet 0.9。原稿由 接力單_附件/三9_1208/畫師/stimmgabel/定稿/gen_s3.py 產生。",
+ "caps": true,
+ "view": {
+  "elev": 16,
+  "light": [
+   -0.36,
+   -0.22,
+   0.9
+  ],
+  "fit": [
+   110,
+   60,
+   1040,
+   840
+  ]
+ },
+ "zones": [
+  {
+   "fill": "belly",
+   "alpha": "bellyA",
+   "th": [
+    1.6,
+    3.1416
+   ],
+   "soft": 12,
+   "tone": 1.15
+  },
+  {
+   "fill": "throat",
+   "alpha": "bellyA",
+   "th": [
+    1.5,
+    3.1416
+   ],
+   "s": [
+    0.04,
+    0.26
+   ],
+   "soft": 7,
+   "tone": 1.15
+  },
+  {
+   "fill": "toe",
+   "th": [
+    0,
+    3.1416
+   ],
+   "units": [
+    "legNear",
+    "legFar"
+   ],
+   "soft": 2
+  },
+  {
+   "fill": "ring",
+   "alpha": "bellyA",
+   "s": [
+    0.152,
+    0.186
+   ],
+   "th": [
+    -3.1416,
+    3.1416
+   ],
+   "soft": 1.5,
+   "tone": 1.8
+  }
+ ],
+ "parts": [
+  {
+   "use": "beak",
+   "at": 0.04,
+   "len": 54,
+   "width": 13,
+   "depth": 14,
+   "gape": 0,
+   "pitch": -4,
+   "drop": 0.4,
+   "pale": "beakPale",
+   "mouth": "gape",
+   "shape": "cone"
+  },
+  {
+   "use": "feather",
+   "what": "tail",
+   "at": 0.92,
+   "up": 0.0,
+   "n": 2,
+   "len": 170,
+   "w": 7.5,
+   "droop": 0,
+   "spread": 1,
+   "roll": 20,
+   "round": 0.3,
+   "fork": 0,
+   "fill": "tailF",
+   "alpha": "tailFA"
+  },
+  {
+   "use": "wing",
+   "at": 0.33,
+   "th": 0.25,
+   "len": 320,
+   "depth": 70,
+   "droop": 0,
+   "tilt": 14,
+   "wrap": 0.5,
+   "primaries": {
+    "reach": 0.9,
+    "fringe": {
+     "w": 1.6,
+     "fill": "fringe",
+     "side": "left"
+    },
+    "fan": 0,
+    "n": 4
+   },
+   "secondaries": false,
+   "tertials": false,
+   "greater": false,
+   "median": false,
+   "lesser": false,
+   "wet": 0.9,
+   "layer": "body",
+   "before": "body",
+   "pocket": false,
+   "alula": false,
+   "scapulars": false
+  },
+  {
+   "use": "wing",
+   "at": 0.33,
+   "th": -0.9,
+   "len": 320,
+   "depth": 112,
+   "droop": 0,
+   "tilt": 14,
+   "wrap": 0.5,
+   "primaries": {
+    "reach": 0.9,
+    "fringe": {
+     "w": 1.6,
+     "fill": "fringe",
+     "side": "left"
+    },
+    "fan": 0
+   },
+   "secondaries": {
+    "fringe": {
+     "w": 3.2,
+     "fill": "white"
+    }
+   },
+   "tertials": {
+    "fringe": {
+     "w": 3.5,
+     "fill": "fringe"
+    }
+   },
+   "greater": {
+    "fringe": {
+     "w": 2.5,
+     "fill": "fringe"
+    }
+   },
+   "median": {
+    "fringe": {
+     "w": 2,
+     "fill": "fringe"
+    }
+   },
+   "lesser": {
+    "n": 4
+   },
+   "wet": 0.9
+  },
+  {
+   "use": "fork",
+   "only": "knob",
+   "at": [
+    606.7,
+    903.4,
+    -3.5
+   ],
+   "axis": [
+    -0.407,
+    0,
+    0.914
+   ],
+   "knob": {
+    "r": 9,
+    "len": 16
+   },
+   "w": 3,
+   "d": 3,
+   "fill": "fork",
+   "alpha": "forkA",
+   "wet": 0.95,
+   "layer": "wing"
+  },
+  {
+   "use": "star",
+   "lines": [
+    {
+     "pts": [
+      [
+       [
+        0.169,
+        -1.6
+       ],
+       [
+        0.169,
+        -0.8
+       ],
+       [
+        0.169,
+        0
+       ],
+       [
+        0.169,
+        0.8
+       ],
+       [
+        0.169,
+        1.5
+       ],
+       [
+        0.169,
+        2.2
+       ]
+      ]
+     ],
+     "gap": 4.2,
+     "r": 1.25,
+     "ends": 0,
+     "fill": "edge",
+     "op": 1
+    },
+    {
+     "pts": [
+      [
+       [
+        0.162,
+        -1.6
+       ],
+       [
+        0.162,
+        -0.8
+       ],
+       [
+        0.162,
+        0
+       ],
+       [
+        0.162,
+        0.8
+       ],
+       [
+        0.162,
+        1.5
+       ],
+       [
+        0.162,
+        2.2
+       ]
+      ]
+     ],
+     "gap": 12.6,
+     "r": 1.5,
+     "ends": 0,
+     "fill": "edge",
+     "op": 1
+    }
+   ]
+  }
+ ],
+ "wet": 0.9,
+ "palette": {
+  "fork": "#e8bf48",
+  "forkA": 0.95,
+  "belly": "#f2d466",
+  "throat": "#f5de86",
+  "body": "#efc84a",
+  "ring": "#fdf0c0",
+  "flight": "#d29e2e",
+  "vane": "#e6b844",
+  "tertial": "#dcae3c",
+  "covert": "#f0cc5a",
+  "tailF": "#d4a434"
+ },
+ "shinies": {
+  "moon": {
+   "down": "#c9ced6",
+   "streak": "#7c8ba2",
+   "tailF": "#b4c0d0",
+   "fringe": "#f2f5f9",
+   "ring": "#eef2f7",
+   "fork": "#e6ecf4"
+  },
+  "gold": {
+   "down": "#d9cfb0",
+   "streak": "#7a4a06",
+   "ring": "#fff0b8",
+   "fork": "#f3d36a"
+  },
+  "blue": {
+   "down": "#9fb3d2",
+   "streak": "#1d4a9b",
+   "vane": "#2a5aae",
+   "flight": "#1d4a9b",
+   "tertial": "#2f62b6",
+   "covert": "#4a72b8",
+   "fringe": "#ffffff",
+   "tailF": "#2a5aae",
+   "inkLine": "#1d3f86",
+   "ring": "#ffffff",
+   "fork": "#2a5aae"
+  }
+ },
+ "spine": [
+  [
+   360,
+   519.3,
+   396
+  ],
+  [
+   382.0,
+   511.7,
+   404.0
+  ],
+  [
+   410.0,
+   513.6,
+   402.0
+  ],
+  [
+   433.4,
+   529.4,
+   385.6
+  ],
+  [
+   445.0,
+   554.3,
+   359.6
+  ],
+  [
+   458.9,
+   584.2,
+   328.5
+  ],
+  [
+   475.6,
+   620.4,
+   290.9
+  ],
+  [
+   494.4,
+   661.0,
+   248.7
+  ],
+  [
+   513.4,
+   702.0,
+   206.0
+  ],
+  [
+   532.2,
+   742.5,
+   163.8
+  ],
+  [
+   549.2,
+   779.4,
+   125.5
+  ],
+  [
+   564.8,
+   812.9,
+   90.6
+  ],
+  [
+   577.2,
+   839.8,
+   62.6
+  ]
+ ],
+ "radius": [
+  [
+   0,
+   0.0,
+   0.0
+  ],
+  [
+   0.004,
+   19.2,
+   21.3
+  ],
+  [
+   0.015,
+   29.6,
+   33.6
+  ],
+  [
+   0.05,
+   36.8,
+   42.6
+  ],
+  [
+   0.11,
+   40.0,
+   45.9
+  ],
+  [
+   0.2,
+   38.4,
+   45.9
+  ],
+  [
+   0.27,
+   40.0,
+   50.8
+  ],
+  [
+   0.36,
+   49.6,
+   65.6
+  ],
+  [
+   0.47,
+   54.4,
+   72.2
+  ],
+  [
+   0.58,
+   54.4,
+   70.5
+  ],
+  [
+   0.7,
+   48.0,
+   60.7
+  ],
+  [
+   0.8,
+   38.4,
+   45.9
+  ],
+  [
+   0.9,
+   27.2,
+   29.5
+  ],
+  [
+   0.96,
+   16.0,
+   16.4
+  ],
+  [
+   1,
+   0.0,
+   0.0
+  ]
+ ]
+}

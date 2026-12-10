@@ -1,0 +1,1080 @@
+{
+ "id": "eule2",
+ "extends": "eule1",
+ "note": "弦月梟（甲 銅版線刻淡彩，三、9 星二 eule 線）。extends eule1（直立往後仰 18°、正臉、eule_talons 大腳爪）：臉盤一半銀白一半深藍（整圈 round 一塊＋右半 9 段 signed 長條疊成半圓，分界 th 0 筆直）；兩撮短耳羽（feather crest up 3 片×2）；收攏的雙翅（owlwing 兩側）；星點＝star.lines 沿兩翅內緣兩道弧＋胸前一群（上弦聚右、下弦聚左，onlyIn）。形態 waxing／waning 換臉的兩半顏色；下弦整體暗一點、眼瞼半閉（專屬 eule_lid，onlyIn form-waning）。由 接力單_附件/三9_1208/畫師/eule/原稿/gen_eule.py 產生，勿手改。",
+ "view": {
+  "elev": 16,
+  "light": [
+   -0.55,
+   -0.35,
+   0.75
+  ],
+  "fit": [
+   280,
+   130,
+   920,
+   800
+  ]
+ },
+ "spine": [
+  [
+   540,
+   220.5,
+   1126.7
+  ],
+  [
+   540,
+   262.4,
+   1086.8
+  ],
+  [
+   540,
+   304.4,
+   1046.9
+  ],
+  [
+   540,
+   346.4,
+   1006.9
+  ],
+  [
+   540,
+   388.4,
+   967.0
+  ],
+  [
+   540,
+   430.3,
+   927.0
+  ],
+  [
+   540,
+   472.3,
+   887.1
+  ],
+  [
+   540,
+   514.3,
+   847.1
+  ],
+  [
+   540,
+   556.3,
+   807.2
+  ],
+  [
+   540,
+   598.2,
+   767.2
+  ],
+  [
+   540,
+   640.2,
+   727.3
+  ]
+ ],
+ "radius": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0286,
+   48.4,
+   45.3
+  ],
+  [
+   0.0571,
+   65.8,
+   61.6
+  ],
+  [
+   0.0857,
+   77.1,
+   72.2
+  ],
+  [
+   0.1143,
+   84.9,
+   79.5
+  ],
+  [
+   0.1429,
+   90.1,
+   84.3
+  ],
+  [
+   0.1714,
+   93.0,
+   87.1
+  ],
+  [
+   0.2,
+   94.0,
+   88.0
+  ],
+  [
+   0.27,
+   92,
+   86
+  ],
+  [
+   0.33,
+   94,
+   88
+  ],
+  [
+   0.45,
+   104,
+   96
+  ],
+  [
+   0.58,
+   106,
+   98
+  ],
+  [
+   0.7,
+   98,
+   90
+  ],
+  [
+   0.8,
+   82,
+   74
+  ],
+  [
+   0.88,
+   60,
+   52
+  ],
+  [
+   0.94,
+   36,
+   30
+  ],
+  [
+   0.975,
+   18,
+   14
+  ],
+  [
+   1,
+   0,
+   0
+  ]
+ ],
+ "seams": {
+  "neck": 0.3,
+  "tail": 0.9,
+  "under": 34,
+  "over": 20
+ },
+ "layers": [
+  "branch",
+  "tail",
+  "body",
+  "wing",
+  "head",
+  "eyes",
+  "lids"
+ ],
+ "eye": {
+  "s": 0.15,
+  "theta": 0.36,
+  "r": 14,
+  "protrude": -0.4,
+  "up": 0.0,
+  "dome": 0.95,
+  "pupil": "round",
+  "ring": null
+ },
+ "zones": [
+  {
+   "fill": "belly",
+   "alpha": "bellyA",
+   "th": [
+    0,
+    0.8
+   ],
+   "s": [
+    0.34,
+    1
+   ],
+   "soft": 18,
+   "tone": 1.1
+  },
+  {
+   "fill": "down",
+   "th": [
+    0,
+    3.1416
+   ],
+   "units": [
+    "legNear",
+    "legFar"
+   ],
+   "soft": 2
+  },
+  {
+   "fill": "faceL",
+   "round": true,
+   "signed": true,
+   "th": [
+    -0.8276479141035679,
+    0.8276479141035679
+   ],
+   "s": [
+    -0.0112,
+    0.3412
+   ],
+   "soft": 4,
+   "tone": 1.5
+  },
+  {
+   "fill": "faceR",
+   "signed": true,
+   "th": [
+    0,
+    0.0
+   ],
+   "s": [
+    -0.0189,
+    0.0185
+   ],
+   "soft": 4,
+   "tone": 1.5
+  },
+  {
+   "fill": "faceR",
+   "signed": true,
+   "th": [
+    0,
+    0.4007
+   ],
+   "s": [
+    0.0031,
+    0.0406
+   ],
+   "soft": 4,
+   "tone": 1.5
+  },
+  {
+   "fill": "faceR",
+   "signed": true,
+   "th": [
+    0,
+    0.5474
+   ],
+   "s": [
+    0.0251,
+    0.0626
+   ],
+   "soft": 4,
+   "tone": 1.5
+  },
+  {
+   "fill": "faceR",
+   "signed": true,
+   "th": [
+    0,
+    0.6461
+   ],
+   "s": [
+    0.0472,
+    0.0846
+   ],
+   "soft": 4,
+   "tone": 1.5
+  },
+  {
+   "fill": "faceR",
+   "signed": true,
+   "th": [
+    0,
+    0.7168
+   ],
+   "s": [
+    0.0692,
+    0.1066
+   ],
+   "soft": 4,
+   "tone": 1.5
+  },
+  {
+   "fill": "faceR",
+   "signed": true,
+   "th": [
+    0,
+    0.7673
+   ],
+   "s": [
+    0.0912,
+    0.1287
+   ],
+   "soft": 4,
+   "tone": 1.5
+  },
+  {
+   "fill": "faceR",
+   "signed": true,
+   "th": [
+    0,
+    0.8014
+   ],
+   "s": [
+    0.1132,
+    0.1507
+   ],
+   "soft": 4,
+   "tone": 1.5
+  },
+  {
+   "fill": "faceR",
+   "signed": true,
+   "th": [
+    0,
+    0.8276
+   ],
+   "s": [
+    0.1353,
+    0.1727
+   ],
+   "soft": 4,
+   "tone": 1.5
+  },
+  {
+   "fill": "faceR",
+   "signed": true,
+   "th": [
+    0,
+    0.8276
+   ],
+   "s": [
+    0.1573,
+    0.1947
+   ],
+   "soft": 4,
+   "tone": 1.5
+  },
+  {
+   "fill": "faceR",
+   "signed": true,
+   "th": [
+    0,
+    0.8014
+   ],
+   "s": [
+    0.1793,
+    0.2168
+   ],
+   "soft": 4,
+   "tone": 1.5
+  },
+  {
+   "fill": "faceR",
+   "signed": true,
+   "th": [
+    0,
+    0.7673
+   ],
+   "s": [
+    0.2013,
+    0.2388
+   ],
+   "soft": 4,
+   "tone": 1.5
+  },
+  {
+   "fill": "faceR",
+   "signed": true,
+   "th": [
+    0,
+    0.7168
+   ],
+   "s": [
+    0.2234,
+    0.2608
+   ],
+   "soft": 4,
+   "tone": 1.5
+  },
+  {
+   "fill": "faceR",
+   "signed": true,
+   "th": [
+    0,
+    0.6461
+   ],
+   "s": [
+    0.2454,
+    0.2828
+   ],
+   "soft": 4,
+   "tone": 1.5
+  },
+  {
+   "fill": "faceR",
+   "signed": true,
+   "th": [
+    0,
+    0.5474
+   ],
+   "s": [
+    0.2674,
+    0.3049
+   ],
+   "soft": 4,
+   "tone": 1.5
+  },
+  {
+   "fill": "faceR",
+   "signed": true,
+   "th": [
+    0,
+    0.4007
+   ],
+   "s": [
+    0.2894,
+    0.3269
+   ],
+   "soft": 4,
+   "tone": 1.5
+  },
+  {
+   "fill": "faceR",
+   "signed": true,
+   "th": [
+    0,
+    0.0
+   ],
+   "s": [
+    0.3115,
+    0.3489
+   ],
+   "soft": 4,
+   "tone": 1.5
+  }
+ ],
+ "limbs": [
+  {
+   "name": "legFar",
+   "side": "far",
+   "at": 0.86,
+   "root": [
+    0.3,
+    0.5
+   ],
+   "joints": [
+    [
+     0,
+     2,
+     -8
+    ],
+    [
+     0,
+     1,
+     -9
+    ],
+    [
+     0,
+     0,
+     -2
+    ]
+   ],
+   "before": "body",
+   "prof": [
+    [
+     0,
+     18,
+     18
+    ],
+    [
+     0.45,
+     15,
+     15
+    ],
+    [
+     0.8,
+     12,
+     12
+    ],
+    [
+     1,
+     9,
+     9
+    ]
+   ]
+  },
+  {
+   "name": "legNear",
+   "side": "near",
+   "at": 0.86,
+   "root": [
+    0.3,
+    0.5
+   ],
+   "joints": [
+    [
+     0,
+     2,
+     -8
+    ],
+    [
+     0,
+     1,
+     -9
+    ],
+    [
+     0,
+     0,
+     -2
+    ]
+   ],
+   "before": "body",
+   "prof": [
+    [
+     0,
+     18,
+     18
+    ],
+    [
+     0.45,
+     15,
+     15
+    ],
+    [
+     0.8,
+     12,
+     12
+    ],
+    [
+     1,
+     9,
+     9
+    ]
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "use": "eule_talons",
+   "pts": [
+    [
+     200,
+     645,
+     -60
+    ],
+    [
+     400,
+     637,
+     -66
+    ],
+    [
+     600,
+     631,
+     -60
+    ],
+    [
+     780,
+     627,
+     -52
+    ],
+    [
+     900,
+     617,
+     -56
+    ],
+    [
+     1000,
+     601,
+     -60
+    ]
+   ],
+   "r": [
+    [
+     0,
+     12
+    ],
+    [
+     0.45,
+     10.5
+    ],
+    [
+     0.85,
+     7
+    ],
+    [
+     1,
+     4.5
+    ]
+   ],
+   "cut": true,
+   "stub": {
+    "at": 0.8,
+    "dir": [
+     46,
+     -48,
+     10
+    ],
+    "r": 4.5
+   },
+   "talons": {
+    "front": [
+     40,
+     46,
+     40
+    ],
+    "hind": 22,
+    "r": 8,
+    "wrap": 130,
+    "fan": 0.45,
+    "claw": "claw"
+   }
+  },
+  {
+   "use": "beak",
+   "shape": "hook",
+   "at": 0.21,
+   "len": 24,
+   "width": 9,
+   "depth": 12,
+   "gape": 0,
+   "pitch": 150,
+   "drop": -0.9,
+   "pale": "beakPale"
+  },
+  {
+   "use": "pattern",
+   "rings": {
+    "at": [
+     0.165,
+     0
+    ],
+    "r": [
+     74,
+     57.72,
+     41.440000000000005
+    ],
+    "dark": 0.7,
+    "lw": 1.6
+   }
+  },
+  {
+   "use": "feather",
+   "what": "crest",
+   "at": 0.035,
+   "th": -0.55,
+   "n": 3,
+   "len": 34,
+   "w": 6,
+   "pose": "up",
+   "lean": 14,
+   "span": 0.03,
+   "fill": "crest",
+   "alpha": "crestA"
+  },
+  {
+   "use": "feather",
+   "what": "crest",
+   "at": 0.035,
+   "th": 0.55,
+   "n": 3,
+   "len": 34,
+   "w": 6,
+   "pose": "up",
+   "lean": 14,
+   "span": 0.03,
+   "fill": "crest",
+   "alpha": "crestA"
+  },
+  {
+   "use": "pattern",
+   "streaks": {
+    "n": 60,
+    "seed": 3,
+    "s": [
+     0.34,
+     0.86
+    ],
+    "th": [
+     0,
+     1.2
+    ],
+    "len": [
+     0.03,
+     0.06
+    ],
+    "w": 1.6,
+    "dark": 0.8
+   }
+  },
+  {
+   "use": "feather",
+   "what": "tail",
+   "at": 0.93,
+   "up": 0.1,
+   "n": 5,
+   "len": 80,
+   "w": 18,
+   "droop": 4,
+   "spread": 10,
+   "roll": 26,
+   "round": 0.25,
+   "fill": "tailF",
+   "alpha": "tailFA",
+   "coverts": false,
+   "under": false
+  },
+  {
+   "use": "eule_wing",
+   "turn": 90,
+   "at": 0.33,
+   "th": -0.2,
+   "len": 250,
+   "depth": 58,
+   "droop": 0,
+   "tilt": 0,
+   "wrap": 0.3,
+   "out": 4,
+   "primaries": {
+    "n": 5,
+    "fill": "flight"
+   },
+   "secondaries": {
+    "n": 5,
+    "fill": "flight"
+   },
+   "tertials": {
+    "n": 2,
+    "fringe": {
+     "w": 2.4,
+     "fill": "fringe"
+    }
+   },
+   "greater": {
+    "n": 5,
+    "fringe": {
+     "w": 2.0,
+     "fill": "fringe"
+    }
+   },
+   "median": {
+    "n": 4,
+    "fringe": {
+     "w": 1.6,
+     "fill": "fringe"
+    }
+   },
+   "lesser": false,
+   "alula": false,
+   "bendShade": 0
+  },
+  {
+   "use": "eule_wing",
+   "turn": -90,
+   "at": 0.33,
+   "th": 0.2,
+   "len": 250,
+   "depth": 58,
+   "droop": 0,
+   "tilt": 0,
+   "wrap": 0.3,
+   "out": 4,
+   "primaries": {
+    "n": 5,
+    "fill": "flight"
+   },
+   "secondaries": {
+    "n": 5,
+    "fill": "flight"
+   },
+   "tertials": {
+    "n": 2,
+    "fringe": {
+     "w": 2.4,
+     "fill": "fringe"
+    }
+   },
+   "greater": {
+    "n": 5,
+    "fringe": {
+     "w": 2.0,
+     "fill": "fringe"
+    }
+   },
+   "median": {
+    "n": 4,
+    "fringe": {
+     "w": 1.6,
+     "fill": "fringe"
+    }
+   },
+   "lesser": false,
+   "alula": false,
+   "bendShade": 0
+  },
+  {
+   "use": "star",
+   "bright": {
+    "pts": [
+     [
+      0.37,
+      -0.4,
+      2.4
+     ],
+     [
+      0.44,
+      -0.33,
+      3.0
+     ],
+     [
+      0.51,
+      -0.3,
+      2.6
+     ],
+     [
+      0.58,
+      -0.3,
+      3.2
+     ],
+     [
+      0.65,
+      -0.33,
+      2.5
+     ],
+     [
+      0.72,
+      -0.4,
+      2.8
+     ],
+     [
+      0.37,
+      0.4,
+      2.4
+     ],
+     [
+      0.44,
+      0.33,
+      3.0
+     ],
+     [
+      0.51,
+      0.3,
+      2.6
+     ],
+     [
+      0.58,
+      0.3,
+      3.2
+     ],
+     [
+      0.65,
+      0.33,
+      2.5
+     ],
+     [
+      0.72,
+      0.4,
+      2.8
+     ]
+    ],
+    "spark": false,
+    "fill": "star",
+    "op": 1,
+    "ring": {
+     "fill": "edge",
+     "op": 0.45,
+     "w": 0.7
+    }
+   }
+  },
+  {
+   "use": "star",
+   "onlyIn": [
+    "default",
+    "form-waxing",
+    "moon",
+    "gold",
+    "blue"
+   ],
+   "field": {
+    "n": 26,
+    "s": [
+     0.36,
+     0.7
+    ],
+    "th": [
+     0.04,
+     0.26
+    ],
+    "r": [
+     0.9,
+     2.4
+    ],
+    "mix": [
+     0.55,
+     0.3,
+     0.15
+    ],
+    "seed": 5,
+    "fill": "star",
+    "ring": {
+     "fill": "edge",
+     "op": 0.35,
+     "w": 0.5
+    }
+   }
+  },
+  {
+   "use": "star",
+   "onlyIn": [
+    "form-waning"
+   ],
+   "field": {
+    "n": 26,
+    "s": [
+     0.36,
+     0.7
+    ],
+    "th": [
+     -0.26,
+     -0.04
+    ],
+    "r": [
+     0.9,
+     2.4
+    ],
+    "mix": [
+     0.55,
+     0.3,
+     0.15
+    ],
+    "seed": 5,
+    "fill": "star",
+    "ring": {
+     "fill": "edge",
+     "op": 0.35,
+     "w": 0.5
+    }
+   }
+  },
+  {
+   "use": "eule_lid",
+   "cover": 0.55,
+   "fills": [
+    "faceL",
+    "faceR"
+   ],
+   "onlyIn": [
+    "form-waning"
+   ]
+  }
+ ],
+ "palette": {
+  "body": "#5a6984",
+  "bodyA": 0.86,
+  "down": "#7d8ba3",
+  "downA": 0.6,
+  "shade": "#1c2234",
+  "edge": "#161b2a",
+  "sky": "#aeb8cc",
+  "belly": "#8d9ab2",
+  "bellyA": 0.74,
+  "faceL": "#1f3570",
+  "faceLA": 0.88,
+  "faceR": "#e9edf3",
+  "faceRA": 0.85,
+  "crest": "#3f4c68",
+  "crestA": 0.88,
+  "flight": "#3e4a66",
+  "tertial": "#4b5876",
+  "covert": "#56637f",
+  "vane": "#4b5876",
+  "vaneA": 0.86,
+  "fringe": "#d3dae6",
+  "fringeA": 0.8,
+  "tailF": "#46526e",
+  "tailFA": 0.86,
+  "star": "#f4f6fb",
+  "starA": 0.9,
+  "iris": [
+   "#1d1a14",
+   "#0d0b08",
+   "#040403"
+  ]
+ },
+ "forms": {
+  "waxing": {
+   "faceL": "#1f3570",
+   "faceR": "#e9edf3"
+  },
+  "waning": {
+   "faceL": "#e1e6ee",
+   "faceR": "#1a2d60",
+   "body": "#4a5770",
+   "belly": "#76839b",
+   "down": "#68768e",
+   "crest": "#333f58",
+   "flight": "#323d56",
+   "covert": "#47536d",
+   "vane": "#3f4a64",
+   "tailF": "#3a4560",
+   "fringe": "#b9c2d2"
+  }
+ },
+ "shinies": {
+  "moon": {
+   "body": "#c3cad6",
+   "belly": "#e6e9ee",
+   "down": "#d8dde5",
+   "shade": "#545c6c",
+   "faceL": "#9aa6bc",
+   "faceR": "#ffffff",
+   "crest": "#aab3c4",
+   "flight": "#a3adbf",
+   "covert": "#b8c0cf",
+   "vane": "#b0b9c9",
+   "tailF": "#aab3c4",
+   "fringe": "#ffffff",
+   "star": "#ffffff",
+   "tertial": "#b0b9c9"
+  },
+  "gold": {
+   "body": "url(#goldBody)",
+   "bodyA": 1,
+   "belly": "url(#goldBody)",
+   "down": "#e8b84a",
+   "shade": "#5a2a06",
+   "edge": "#4a2205",
+   "faceL": "#7a4a06",
+   "faceR": "#fff0b8",
+   "crest": "#9a6a1c",
+   "flight": "#8a5a14",
+   "covert": "url(#goldBody)",
+   "vane": "url(#goldBody)",
+   "tailF": "#b06a16",
+   "fringe": "#f6d878",
+   "star": "#fff8dc",
+   "tertial": "#9a6a1c"
+  },
+  "blue": {
+   "body": "#f2f5fa",
+   "bodyA": 0.9,
+   "belly": "#f6f8fc",
+   "down": "#e6ecf6",
+   "shade": "#2a3c6a",
+   "faceL": "#143c96",
+   "faceR": "#f8fafd",
+   "crest": "#1a4596",
+   "flight": "#163f8f",
+   "covert": "#1f4fa6",
+   "vane": "#1f4fa6",
+   "tailF": "#1a4596",
+   "fringe": "#f4f7fb",
+   "star": "#1f4fa6",
+   "tertial": "#1f4fa6"
+  }
+ }
+}

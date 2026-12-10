@@ -1,0 +1,423 @@
+{
+ "id": "turn.muenzkabinett.case.22~drape",
+ "variant_of": "turn.muenzkabinett.case.22",
+ "variant": "drape",
+ "when": "empty",
+ "room": "muenzkabinett",
+ "kind": "walk",
+ "route": null,
+ "res": [
+  804,
+  1748
+ ],
+ "f_px": 1003.2,
+ "vp": [
+  402.0,
+  1080.0
+ ],
+ "camera": {
+  "loc": [
+   -0.546,
+   43.972,
+   1.502
+  ],
+  "yaw": 22.5
+ },
+ "alpha": false,
+ "slots": {
+  "sunrise": "turn.muenzkabinett.case.22~drape/sunrise.8b91a9f4.webp",
+  "morning": "turn.muenzkabinett.case.22~drape/morning.8462d72e.webp",
+  "noon": "turn.muenzkabinett.case.22~drape/noon.814efa80.webp",
+  "afternoon": "turn.muenzkabinett.case.22~drape/afternoon.6d1e6eab.webp",
+  "golden": "turn.muenzkabinett.case.22~drape/golden.cd20cf41.webp",
+  "dusk": "turn.muenzkabinett.case.22~drape/dusk.aa8ccb1c.webp",
+  "night": "turn.muenzkabinett.case.22~drape/night.3607406d.webp"
+ },
+ "bytes": {
+  "sunrise": {
+   "bytes": 126914,
+   "quality": 86
+  },
+  "morning": {
+   "bytes": 118428,
+   "quality": 86
+  },
+  "noon": {
+   "bytes": 121540,
+   "quality": 86
+  },
+  "afternoon": {
+   "bytes": 121880,
+   "quality": 86
+  },
+  "golden": {
+   "bytes": 124536,
+   "quality": 86
+  },
+  "dusk": {
+   "bytes": 110364,
+   "quality": 86
+  },
+  "night": {
+   "bytes": 99350,
+   "quality": 86
+  }
+ },
+ "masks": {
+  "d_wall": 3.974,
+  "d_next": 11.974,
+  "d_near": 2.3844,
+  "room": "turn.muenzkabinett.case.22~drape/room.dcdff64f.png",
+  "near": "turn.muenzkabinett.case.22~drape/near.940e3ab0.png"
+ },
+ "anchors": [
+  {
+   "id": "door6.opening",
+   "kind": "opening",
+   "quad": [
+    [
+     740.77,
+     497.16
+    ],
+    [
+     1232.94,
+     393.26
+    ],
+    [
+     1232.94,
+     1492.93
+    ],
+    [
+     740.77,
+     1430.45
+    ]
+   ],
+   "depth_m": 3.974,
+   "visible": 1.0,
+   "on_screen": 0.333,
+   "route": "#/world",
+   "label": "地圖室",
+   "de": "Kartenzimmer",
+   "room": "kartenzimmer",
+   "size_m": [
+    1.7,
+    4.0
+   ]
+  },
+  {
+   "id": "kartenzimmer.tap_world",
+   "kind": "item",
+   "quad": [
+    [
+     387.48,
+     691.22
+    ],
+    [
+     453.04,
+     750.49
+    ],
+    [
+     453.04,
+     1026.38
+    ],
+    [
+     387.48,
+     1016.73
+    ]
+   ],
+   "depth_m": 7.166,
+   "visible": 0.0,
+   "on_screen": 1.0,
+   "route": null,
+   "label": "地圖掛毯",
+   "world": [
+    [
+     -3.1500000000000004,
+     50.010000000000005,
+     4.05
+    ],
+    [
+     -3.1500000000000004,
+     51.290000000000006,
+     4.05
+    ],
+    [
+     -3.1500000000000004,
+     51.290000000000006,
+     1.9166666666666665
+    ],
+    [
+     -3.1500000000000004,
+     50.010000000000005,
+     1.9166666666666665
+    ]
+   ],
+   "size_m": [
+    1.28,
+    2.1333333333333333
+   ],
+   "light": {
+    "sunrise": [
+     90,
+     40,
+     27
+    ],
+    "morning": [
+     77,
+     38,
+     27
+    ],
+    "noon": [
+     77,
+     38,
+     27
+    ],
+    "afternoon": [
+     79,
+     38,
+     27
+    ],
+    "golden": [
+     80,
+     39,
+     27
+    ],
+    "dusk": [
+     57,
+     38,
+     28
+    ],
+    "night": [
+     57,
+     40,
+     29
+    ]
+   }
+  },
+  {
+   "id": "kartenzimmer.tap_asia",
+   "kind": "item",
+   "quad": [
+    [
+     470.41,
+     766.19
+    ],
+    [
+     514.41,
+     805.97
+    ],
+    [
+     514.41,
+     1035.4
+    ],
+    [
+     470.41,
+     1028.93
+    ]
+   ],
+   "depth_m": 8.737,
+   "visible": 0.0,
+   "on_screen": 1.0,
+   "route": null,
+   "label": "地圖掛毯",
+   "world": [
+    [
+     -3.1500000000000004,
+     51.71,
+     4.05
+    ],
+    [
+     -3.1500000000000004,
+     52.99,
+     4.05
+    ],
+    [
+     -3.1500000000000004,
+     52.99,
+     1.9166666666666665
+    ],
+    [
+     -3.1500000000000004,
+     51.71,
+     1.9166666666666665
+    ]
+   ],
+   "size_m": [
+    1.28,
+    2.1333333333333333
+   ],
+   "light": {
+    "sunrise": [
+     133,
+     72,
+     41
+    ],
+    "morning": [
+     118,
+     63,
+     36
+    ],
+    "noon": [
+     118,
+     63,
+     36
+    ],
+    "afternoon": [
+     120,
+     65,
+     36
+    ],
+    "golden": [
+     120,
+     64,
+     36
+    ],
+    "dusk": [
+     85,
+     50,
+     30
+    ],
+    "night": [
+     77,
+     47,
+     29
+    ]
+   }
+  },
+  {
+   "id": "kartenzimmer.globe",
+   "kind": "item",
+   "quad": [
+    [
+     677.43,
+     1067.2
+    ],
+    [
+     743.69,
+     1066.89
+    ],
+    [
+     743.69,
+     1169.11
+    ],
+    [
+     677.43,
+     1166.98
+    ]
+   ],
+   "depth_m": 9.139,
+   "visible": 0.0,
+   "on_screen": 1.0,
+   "route": null,
+   "label": "地球儀",
+   "world": [
+    [
+     -1.7396000047683715,
+     53.49000076293945,
+     1.619999966621399
+    ],
+    [
+     -1.1600000047683716,
+     53.49000076293945,
+     1.619999966621399
+    ],
+    [
+     -1.1600000047683716,
+     53.49000076293945,
+     0.699999966621399
+    ],
+    [
+     -1.7396000047683715,
+     53.49000076293945,
+     0.699999966621399
+    ]
+   ],
+   "size_m": [
+    0.5796,
+    0.92
+   ],
+   "center": [
+    -1.6200000047683716,
+    53.95000076293945,
+    1.159999966621399
+   ],
+   "radius": 0.46,
+   "axis": [
+    0.3258492648601532,
+    0.22816210985183716,
+    0.9174771308898926
+   ],
+   "face_lon": 121.0,
+   "light": {
+    "sunrise": [
+     109,
+     58,
+     37
+    ],
+    "morning": [
+     98,
+     54,
+     35
+    ],
+    "noon": [
+     98,
+     54,
+     35
+    ],
+    "afternoon": [
+     99,
+     55,
+     36
+    ],
+    "golden": [
+     97,
+     52,
+     33
+    ],
+    "dusk": [
+     67,
+     45,
+     29
+    ],
+    "night": [
+     59,
+     41,
+     27
+    ]
+   }
+  }
+ ],
+ "hotspots": [
+  {
+   "id": "door6.opening",
+   "quad": [
+    [
+     740.77,
+     497.16
+    ],
+    [
+     1232.94,
+     393.26
+    ],
+    [
+     1232.94,
+     1492.93
+    ],
+    [
+     740.77,
+     1430.45
+    ]
+   ],
+   "route": "#/world",
+   "label": "地圖室"
+  }
+ ],
+ "depth": {
+  "file": "turn.muenzkabinett.case.22~drape/depth.863059b1.bin",
+  "step": 2,
+  "w": 402,
+  "h": 874,
+  "enc": "u16 q/4",
+  "min_d": 2.2578125
+ }
+}
