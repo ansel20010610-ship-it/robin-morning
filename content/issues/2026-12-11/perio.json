@@ -1,0 +1,279 @@
+{
+  "column": "perio",
+  "date": "2026-12-11",
+  "title": "同樣刮乾淨，抽菸的人囊袋少淺 0.33 毫米",
+  "dek": "抽菸的病人探診不太流血，看起來沒那麼糟；做完齦下清創，囊袋卻淺得比別人少。17 篇研究合起來，差多少？",
+  "brief": "2021 年一篇統合分析收了 17 篇研究，比較抽菸和不抽菸的牙周炎病人做完非手術治療的結果。抽菸的人囊袋平均少淺 0.33 毫米，附著少增 0.20 毫米。歐洲牙周病學會 2020 年的指引也強建議，治療期和維護期都要做戒菸介入。",
+  "takeaway": "17 篇研究合起來看：抽菸的牙周炎病人做完非手術治療，囊袋平均比不抽菸的人少淺 0.33 毫米，附著少增 0.20 毫米。治療一開始就問菸量，同時做戒菸介入。",
+  "chairside": "抽菸會讓牙齦不太流血，看起來好像沒事。可是同樣把牙根清乾淨，抽菸的人牙齦和牙齒之間的縫隙縮得比較少。所以治療牙周的同時，我會建議您開始戒菸，需要的話可以幫您轉介。",
+  "topic_key": "perio:doi:10.1111/jcpe.13384",
+  "form": "timeline",
+  "voice": "colleague",
+  "updated_at": "2026-12-11T00:52:11+08:00",
+  "spoiler": null,
+  "disclaimer": "醫學教學導讀，非個別診療建議。",
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Ashtray_with_cigarette_butts_20181223.jpg/1280px-Ashtray_with_cigarette_butts_20181223.jpg",
+    "width": 1280,
+    "height": 928,
+    "alt": "近拍一個方形石材菸灰缸，上面蓋著金屬網格，網格上散落幾十根抽完的菸蒂和菸灰。",
+    "caption": "吸菸是牙周炎最常見、病人自己改得了的風險因子。這張照片只是示意，與文中任何研究的受試者無關。",
+    "credit": "Santeri Viinamäki（Wikimedia Commons，自攝）",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ashtray_with_cigarette_butts_20181223.jpg",
+    "made": "2018 年"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，今天講吸菸。結論先給你：**抽菸的牙周炎病人做完非手術治療，囊袋平均比不抽菸的人少淺 0.33 毫米，附著少增 0.20 毫米。**這是 **Chang 等人**的統合分析，把 17 篇研究合起來重算，2020 年 11 月刊出。"
+    },
+    {
+      "type": "p",
+      "text": "星期五輪到全身疾病。吸菸是診間最常見、病人自己改得了的風險因子。這個差距也不是新發現，四十年前就有人量到了。"
+    },
+    {
+      "type": "timeline",
+      "title": "吸菸病人的牙周治療：四十年來的研究",
+      "items": [
+        {
+          "when": "1985.10",
+          "label": "吸菸者探診比較不會流血",
+          "note": "Preber 與 Bergström，20 位牙周炎病人：吸菸者菌斑較多，探診出血位點平均 27%，不吸菸者 40%。"
+        },
+        {
+          "when": "1986.4",
+          "label": "斯德哥爾摩 369 位轉診病人",
+          "note": "牙周炎病人裡每天抽菸的比例明顯較高；自覺牙齦出血：吸菸者 25%，不吸菸者 51%。"
+        },
+        {
+          "when": "1986.4",
+          "label": "同樣刮乾淨，囊袋淺得比較少",
+          "note": "75 位病人（40 位重度吸菸）、4–6 毫米囊袋，治療後平均變淺：吸菸者 1.1 毫米，不吸菸者 1.2 毫米。"
+        },
+        {
+          "when": "2005.8",
+          "label": "戒菸的人囊袋變淺較多",
+          "note": "Preshaw 等，49 位想戒菸的病人，12 個月後 10 人持續戒菸；戒菸者 PD 減少顯著較多。"
+        },
+        {
+          "when": "2011.6",
+          "label": "只有戒菸者有附著增加",
+          "note": "Rosa 等，戒菸門診病人，1 年後 52 人留下、17 人戒菸；只有戒菸者有顯著的臨床附著增加。"
+        },
+        {
+          "when": "2018.6",
+          "label": "吸菸寫進分級",
+          "note": "2017 年世界研討會新分類：每天不到 10 支為 B 級，10 支以上為 C 級。"
+        },
+        {
+          "when": "2020.7",
+          "label": "歐洲指引：強建議做戒菸介入",
+          "note": "EFP S3 臨床指引 R1.6、R4.18，治療期與維護期都是 Grade A。"
+        },
+        {
+          "when": "2020.11",
+          "label": "17 篇研究合起來算",
+          "note": "Chang 等統合分析：吸菸者 PD 少減 0.33 毫米、CAL 少增 0.20 毫米。"
+        }
+      ],
+      "caption": "依各篇 PubMed 摘要、AAP 分期分級一覽表與 EFP S3 指引全文整理。日期為期刊刊出年月（Chang 等為線上刊出）。"
+    },
+    {
+      "type": "h",
+      "text": "抽菸的人不太流血"
+    },
+    {
+      "type": "p",
+      "text": "最早露出馬腳的是出血。1985 年，瑞典的 **Preber 和 Bergström** 比了 20 位病人，抽菸那組都抽了 15 年以上，每天 20 支起跳。他們菌斑比較多，探診出血反而比較少，27% 對 40%。隔年看 369 位轉診病人，兩人的結論是：抽菸的人，牙齦發炎的症狀好像被壓住了。所以**抽菸病人 BOP 不高，別以為囊袋沒事**。"
+    },
+    {
+      "type": "p",
+      "text": "1986 年他們做的治療研究更直接。兩組菌斑都刮到很低，抽菸 0.2、不抽菸 0.1，抽菸的人囊袋還是淺得比較少。口內每一區都這樣，差最多的在上顎前牙。"
+    },
+    {
+      "type": "h",
+      "text": "證據有多硬"
+    },
+    {
+      "type": "p",
+      "text": "Chang 這篇只收同時有抽菸、不抽菸兩組牙周炎病人的研究，搜到 2020 年 5 月。兩個差距的 95% 信賴區間，整段都落在 0 的同一邊，意思是差別不太像巧合。"
+    },
+    {
+      "type": "table",
+      "title": "吸菸者與非吸菸者做完非手術治療的差距",
+      "head": [
+        "指標",
+        "吸菸者減非吸菸者（加權平均差）",
+        "95% 信賴區間"
+      ],
+      "rows": [
+        [
+          "探測深度減少量",
+          "−0.33 毫米",
+          "−0.49 到 −0.17 毫米"
+        ],
+        [
+          "臨床附著增加量",
+          "−0.20 毫米",
+          "−0.39 到 −0.02 毫米"
+        ]
+      ],
+      "caption": "Chang 等 2021，17 篇研究的統合分析，依摘要整理，非原表轉載。負數代表吸菸者改善得比較少。後設迴歸顯示，治療前的探測深度會影響兩組探測深度減少量的差距。"
+    },
+    {
+      "type": "p",
+      "text": "有兩點先講清楚。抽不抽菸是病人自己選的，不是抽籤分的，所以這是觀察性比較。我只讀得到摘要，摘要沒寫總人數、追多久，也沒給證據確定性評等，這三樣我不幫它補。"
+    },
+    {
+      "type": "h",
+      "text": "順手複習 PD 和 CAL"
+    },
+    {
+      "type": "p",
+      "text": "CAL 等於牙齦退縮加 PD。囊袋變淺，可能只是牙齦退下去；CAL 增加，才是附著真的長回來。這篇兩樣都比較少，抽菸的人連附著都回來得少。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "illustration",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/6/65/Periodontal_terms_diagram_gingival_recession.png",
+      "width": 363,
+      "height": 310,
+      "alt": "牙齒與牙齦的縱切面示意圖：牙根旁的牙齦往下退，左側三段標尺分別標 1、2、3，1 的長度等於 2 加 3。",
+      "caption": "臨床附著喪失（1）＝牙齦退縮（2）＋探測深度（3）。治療後囊袋變淺，可能是牙齦退下去，也可能是附著長回來；臨床附著水平的改變才看得出是哪一種。",
+      "credit": "Lesion（Wikimedia Commons，自繪）",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Periodontal_terms_diagram_gingival_recession.png",
+      "made": "2014 年"
+    },
+    {
+      "type": "h",
+      "text": "戒了能不能補回來"
+    },
+    {
+      "type": "p",
+      "text": "現在還不能這樣講。2005 年英國的 Preshaw 團隊收 49 人，2011 年巴西的 Rosa 團隊收 93 人，都是小研究，一年後都掉了不少人，戒成的分別只有 10 人和 17 人。"
+    },
+    {
+      "type": "p",
+      "text": "可是指引已經表態。2020 年**歐洲牙周病學會的 S3 臨床指引**強建議，治療期和維護期都要做戒菸介入，兩條都是 Grade A。它依據的回顧收了 6 篇前瞻研究，一到兩年後戒成的比例是 4% 到 30%。做法是簡短諮詢，需要時再轉介去做進一步諮詢和用藥。"
+    },
+    {
+      "type": "quote",
+      "text": "我們建議，對接受牙周炎治療的病人實施戒菸介入。",
+      "original": "We recommend tobacco smoking cessation interventions to be implemented in patients undergoing periodontitis therapy.",
+      "cite": "EFP S3 臨床指引（Sanz 等 2020）建議 R1.6，Grade A；本文自譯"
+    },
+    {
+      "type": "h",
+      "text": "明天怎麼做"
+    },
+    {
+      "type": "p",
+      "text": "開治療計畫前先問菸量，每天 10 支是分級從 B 跳到 C 的那條線。抽菸的人 BOP 低，別被騙，囊袋照量。跟病人講白：同樣刮乾淨，他的囊袋會淺得比別人少。治療一開始就做戒菸諮詢，要更多再轉介。"
+    },
+    {
+      "type": "paper",
+      "citation": "Chang J, Meng HW, Lalla E, Lee CT. The impact of smoking on non-surgical periodontal therapy: A systematic review and meta-analysis. *J Clin Periodontol*. 2021;48(1):60–75.",
+      "doi": "10.1111/jcpe.13384",
+      "pmid": "33022758",
+      "link": "https://doi.org/10.1111/jcpe.13384",
+      "evidence": "系統性回顧與統合分析：17 篇吸菸者對非吸菸者的比較研究",
+      "design": "系統性回顧與統合分析：檢索 2020 年 5 月以前發表、同時有吸菸與非吸菸牙周炎病人兩組的研究，比較非手術治療後 PD 減少與 CAL 增加；另做後設迴歸",
+      "sample": "17 篇研究（摘要未列總人數）",
+      "question": "抽菸的牙周炎病人做非手術治療，囊袋變淺和附著增加會不會比不抽菸的人少？",
+      "access": "依 PubMed 摘要與 EFP S3 指引全文整理；Wiley 全文未讀"
+    }
+  ],
+  "sources": [
+    {
+      "title": "The impact of smoking on non-surgical periodontal therapy: A systematic review and meta-analysis",
+      "publisher": "Journal of Clinical Periodontology（Chang J、Meng HW、Lalla E、Lee CT）",
+      "date": "2020-11-05",
+      "url": "https://doi.org/10.1111/jcpe.13384",
+      "note": "主角文獻。J Clin Periodontol 2021;48(1):60–75（PubMed 33022758 efetch 核對；Crossref 頁碼記為 61–76）。讀 PubMed／Europe PMC 摘要；Wiley 全文未讀。"
+    },
+    {
+      "title": "Occurrence of gingival bleeding in smoker and non-smoker patients",
+      "publisher": "Acta Odontologica Scandinavica（Preber H、Bergström J）",
+      "date": "1985-10",
+      "url": "https://doi.org/10.3109/00016358509046515",
+      "note": "Acta Odontol Scand 1985;43(5):315–320（PMID 3878653）。依摘要：20 位病人，探診出血 27% 對 40%。"
+    },
+    {
+      "title": "Cigarette smoking in patients referred for periodontal treatment",
+      "publisher": "Scandinavian Journal of Dental Research（Preber H、Bergström J）",
+      "date": "1986-04",
+      "url": "https://doi.org/10.1111/j.1600-0722.1986.tb01372.x",
+      "note": "Scand J Dent Res 1986;94(2):102–108（PMID 3458283）。依摘要：369 位病人，勝算高一倍以上，自覺出血 25% 對 51%。"
+    },
+    {
+      "title": "The effect of non-surgical treatment on periodontal pockets in smokers and non-smokers",
+      "publisher": "Journal of Clinical Periodontology（Preber H、Bergström J）",
+      "date": "1986-04",
+      "url": "https://doi.org/10.1111/j.1600-051x.1986.tb02229.x",
+      "note": "J Clin Periodontol 1986;13(4):319–323（PMID 3458727）。依摘要：75 位病人，PD 減少 1.1 對 1.2 毫米。"
+    },
+    {
+      "title": "Effect of non-surgical treatment on gingival bleeding in smokers and non-smokers",
+      "publisher": "Acta Odontologica Scandinavica（Preber H、Bergström J）",
+      "date": "1986-04",
+      "url": "https://doi.org/10.3109/00016358609041312",
+      "note": "Acta Odontol Scand 1986;44(2):85–89（PMID 3487907）。依摘要：治療後吸菸者菌斑減得多，出血減得少。"
+    },
+    {
+      "title": "The effect of quitting smoking on chronic periodontitis",
+      "publisher": "Journal of Clinical Periodontology（Preshaw PM、Heasman L、Stacey F、Steen N、McCracken GI、Heasman PA）",
+      "date": "2005-06-30",
+      "url": "https://doi.org/10.1111/j.1600-051X.2005.00779.x",
+      "note": "J Clin Periodontol 2005;32(8):869–879（PMID 15998271）。依摘要。"
+    },
+    {
+      "title": "A prospective 12-month study of the effect of smoking cessation on periodontal clinical parameters",
+      "publisher": "Journal of Clinical Periodontology（Rosa EF、Corraini P、de Carvalho VF 等）",
+      "date": "2011-04-13",
+      "url": "https://doi.org/10.1111/j.1600-051X.2011.01723.x",
+      "note": "J Clin Periodontol 2011;38(6):562–571（PMID 21488933）。依摘要。"
+    },
+    {
+      "title": "Staging and grading of periodontitis: Framework and proposal of a new classification and case definition",
+      "publisher": "Journal of Clinical Periodontology（Tonetti MS、Greenwell H、Kornman KS）",
+      "date": "2018-06-20",
+      "url": "https://doi.org/10.1111/jcpe.12945",
+      "note": "J Clin Periodontol 2018;45(S20):S149–S161（PMID 29926495）。依摘要：風險因子當分級修正因子。"
+    },
+    {
+      "title": "Staging and Grading Periodontitis",
+      "publisher": "American Academy of Periodontology",
+      "date": "2025-01-13",
+      "url": "https://www.perio.org/wp-content/uploads/2019/08/Staging-and-Grading-Periodontitis.pdf",
+      "note": "分期分級一覽表；日期為伺服器標示的檔案最後修改日。讀分級修正因子：不吸菸、每天不到 10 支、10 支以上。"
+    },
+    {
+      "title": "Treatment of stage I–III periodontitis—The EFP S3 level clinical practice guideline",
+      "publisher": "Journal of Clinical Periodontology（Sanz M、Herrera D、Kebschull M 等）",
+      "date": "2020-07-27",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7891343/",
+      "note": "J Clin Periodontol 2020;47(S22):4–60（PMID 32383274，DOI 10.1111/jcpe.13290）。讀 PMC 全文的 R1.6、R4.18 與第二步治療的定義。"
+    },
+    {
+      "title": "File:Ashtray with cigarette butts 20181223.jpg",
+      "publisher": "Wikimedia Commons（Santeri Viinamäki）",
+      "date": "2018-12-23",
+      "url": "https://commons.wikimedia.org/wiki/File:Ashtray_with_cigarette_butts_20181223.jpg",
+      "note": "頭圖，CC BY-SA 4.0。"
+    },
+    {
+      "title": "File:Periodontal terms diagram gingival recession.png",
+      "publisher": "Wikimedia Commons（Lesion）",
+      "date": "2014-03-29",
+      "url": "https://commons.wikimedia.org/wiki/File:Periodontal_terms_diagram_gingival_recession.png",
+      "note": "正文圖，CC BY-SA 3.0；圖說：1 = 2 + 3（CAL＝退縮＋PD）。"
+    }
+  ]
+}
