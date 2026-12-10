@@ -373,6 +373,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
 
   // 計時器與動畫都登記起來，離開時一次拆光
   let dead = false;
+  let askMod = null; // 三、16：問博士開著時離開圖鑑，teardown 一起關
   const timers = new Set(), anims = new Set(), blobs = [], ios = [];
   const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); if (!dead) fn(); }, ms); timers.add(id); return id; };
   const stopLater = (id) => { clearTimeout(id); timers.delete(id); };
@@ -1059,7 +1060,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     if (held) { held = false; return; } // 長按進化放手的那一下
     const p = pageOf(t);
     if (!p || moving) return;
-    if (t.closest(".bl-bk-ask")) { if (p.sp) import("./ask.js").then((m) => m.openAsk(p.sp, whereText(p.sp, D))).catch(() => {}); return; } // 三、13 問博物學家（出沒照頁面那一行送）
+    if (t.closest(".bl-bk-ask")) { if (p.sp) import("./ask.js").then((m) => { askMod = m; if (!dead) m.openAsk(p.sp, whereText(p.sp, D)); }).catch(() => {}); return; } // 三、13 問博物學家（出沒照頁面那一行送）
     const mb = t.closest(".bl-bk-mate"); // 三、12：帶牠隨行／不帶牠了
     if (mb) { if (!mb.disabled && p.id) toggleMate(p.id); return; }
     const cell = t.closest(".bl-bk-cell");
@@ -1135,6 +1136,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
 
   return function teardown() {
     dead = true; drag = null; press = null;
+    if (askMod) askMod.closeAsk();
     timers.forEach(clearTimeout); timers.clear();
     anims.forEach((a) => { try { a.cancel(); } catch { /* ignore */ } }); anims.clear();
     offs.forEach((off) => off()); offs.length = 0;

@@ -10,6 +10,7 @@ const PICKS = ["牠吃什麼？", "牠為什麼叫這個名字？", "去哪裡�
 const KEEP = 5, KEEP_SP = 40; // 每一種最近 5 則、最多記 40 種
 const url = (p) => new URL(p, import.meta.url).href;
 let apiP = null;
+let opening = null, closeCur = null; // 三、16 複核：等 CSS 那一下也算開著（第一次開連點不疊兩層）；圖鑑退場時 closeAsk() 一起關
 
 function css() {
   let l = document.querySelector("link[data-bl-ask]");
@@ -38,9 +39,14 @@ const errText = (r) => !r ? "沒寄到，問題還留著" : r.status === 429 ? "
 
 const qaHtml = (x) => `<div class="bl-ak-qa"><p class="bl-ak-q">${esc(x.q)}</p><div class="bl-ak-a">${paragraphs(x.a)}<p class="bl-ak-sig">—— A. Amsel</p></div></div>`;
 
+export function closeAsk() { opening = null; if (closeCur) closeCur(); }
+
 export async function openAsk(sp, where = "") {
-  if (!sp || !sp.id || document.querySelector(".bl-ak")) return;
+  if (!sp || !sp.id || opening || document.querySelector(".bl-ak")) return;
+  const me = opening = {};
   await css();
+  if (opening !== me) return; // 等 CSS 的時候圖鑑關掉了
+  opening = null;
   const all = store.get("bl.ask", {}), mine = Array.isArray(all[sp.id]) ? all[sp.id] : [];
   const el = document.createElement("div");
   el.className = "bl-ak";
@@ -59,7 +65,8 @@ export async function openAsk(sp, where = "") {
   document.body.append(el);
   const ta = el.querySelector("textarea"), btn = el.querySelector(".bl-ak-send"), wait = el.querySelector(".bl-ak-wait");
   const list = el.querySelector(".bl-ak-list"), clear = el.querySelector(".bl-ak-clear");
-  const close = () => { el.remove(); document.removeEventListener("keydown", onKey); };
+  const close = () => { el.remove(); document.removeEventListener("keydown", onKey); if (closeCur === close) closeCur = null; };
+  closeCur = close;
   const onKey = (e) => { if (e.key === "Escape") close(); };
   document.addEventListener("keydown", onKey);
   el.querySelector(".bl-ak-x").addEventListener("click", close);
