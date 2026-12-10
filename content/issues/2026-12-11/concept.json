@@ -1,0 +1,270 @@
+{
+  "column": "concept",
+  "date": "2026-12-11",
+  "title": "阿德勒的一千零一次，愛因斯坦的一次賭注",
+  "dek": "一個理論什麼都解釋得通，聽起來很厲害。1919 年的維也納，一個 17 歲的學生卻覺得，毛病就出在這裡。",
+  "brief": "可否證性是哲學家波普提出的一把尺：一個理論要算科學，得先講清楚什麼結果會證明它錯。1919 年，他在維也納看到兩件事：阿德勒的理論怎樣都說得通，愛因斯坦卻押上一個日食查得到的數字。日食量到星光偏了 1.98 角秒，愛因斯坦過關，但波普說，過關也不等於被證明是真的。",
+  "topic_key": "concept:falsifiability",
+  "form": "reverse",
+  "voice": "tutor",
+  "updated_at": "2026-12-11T02:51:55+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "f1",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Highest_resolution_image_of_the_1919_solar_eclipse_%28potw1926a%29.jpg/1280px-Highest_resolution_image_of_the_1919_solar_eclipse_%28potw1926a%29.jpg",
+    "width": 1280,
+    "height": 763,
+    "alt": "黑白天文照片：黑色的圓形月面擋住太陽，周圍是向外散開的白色日冕，右上邊緣有一團突出的亮雲。黑色天空裡有幾顆小星，各用黃色圓圈圈起並標上英文星名，如 HR1403、67 Tauri、65 Tauri、69 Tauri；右下有紅線連起幾顆星，右上方印著淡淡的「Taurus」字樣。",
+    "caption": "1919 年 5 月 29 日的日全食，在巴西索布拉爾拍下的玻璃底片。黑色圓盤四周黃圈裡的小點，是金牛座的星：量它們此刻的位置，再和夜裡的位置比，就知道星光有沒有被太陽的重力拉彎。原版底片已遺失，這張是寄到德國海德堡天文台的複本，2019 年掃描修復；太陽右上方那團亮雲是日珥。",
+    "credit": "ESO／Landessternwarte Heidelberg-Königstuhl／F. W. Dyson、A. S. Eddington、C. Davidson（Wikimedia Commons）",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Highest_resolution_image_of_the_1919_solar_eclipse_(potw1926a).jpg",
+    "made": "1919（底片）；2019（數位修復）"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "1919 到 1920 年的那個冬天，維也納一個 17 歲的學生得出一組結論。其中一條說：每個好的科學理論都是一道禁令，它禁止某些事發生，禁止得越多，理論越好。"
+    },
+    {
+      "type": "p",
+      "text": "這個學生是**卡爾・波普**（Karl Popper），1902 年生在維也納，後來成了哲學家，在倫敦政經學院教邏輯與科學方法。這段往事是他 1953 年夏天在英國劍橋大學彼得學院演講時講的，開頭就丟出問題：一個理論什麼時候該算是科學？"
+    },
+    {
+      "type": "p",
+      "text": "他的答案叫可否證性，也有人譯成可證偽性。討論占星、另類療法算不算科學時，常有人丟一句「那個不可否證」，可是它到底在量什麼，很少人講得清楚。我們倒回 1919 年，看他那年碰上的兩件事。"
+    },
+    {
+      "type": "h",
+      "text": "他想分清楚的是什麼"
+    },
+    {
+      "type": "p",
+      "text": "那時奧匈帝國剛瓦解，奧地利接著鬧革命，空氣裡滿是新的、常常很狂野的理論。波普最感興趣的有四個：愛因斯坦的相對論、馬克思的歷史理論、佛洛伊德的精神分析，還有阿德勒的「個體心理學」。"
+    },
+    {
+      "type": "p",
+      "text": "他煩惱的不是哪個理論對。他要的是一條線，把科學和偽科學分開；偽科學就是裝得像科學、其實不合格的說法。他也清楚，科學常常出錯，偽科學也可能碰巧說對，所以「對不對」當不了這條線。"
+    },
+    {
+      "type": "p",
+      "text": "當時最普遍的答案是：科學從觀察和實驗歸納出來。波普不滿意，因為占星術也有星盤和傳記，觀察證據堆積如山，還是不算科學。那差在哪裡？"
+    },
+    {
+      "type": "h",
+      "text": "第一個場面：一千零一次"
+    },
+    {
+      "type": "p",
+      "text": "**阿德勒**是維也納的醫師，1911 年離開佛洛伊德的圈子自立門戶，「自卑情結」這個詞就是他發明的。波普跟他有私人往來，還參與過他在維也納工人區替孩子做的社會工作。"
+    },
+    {
+      "type": "p",
+      "text": "1919 年，波普向阿德勒報告一個孩子的個案。在波普看來，這個個案不太像阿德勒理論會講的那種。阿德勒卻毫不費力，用他的自卑感理論分析完了，雖然他連那個孩子都沒見過。"
+    },
+    {
+      "type": "quote",
+      "text": "我有點吃驚，問他怎麼能這麼確定。「因為我有上千次的經驗。」他回答。我忍不住說：「那麼加上這個新個案，我想，您的經驗就變成一千零一次了。」",
+      "original": "Slightly shocked, I asked him how he could be so sure. ‘Because of my thousandfold experience,’ he replied; whereupon I could not help saying: ‘And with this new case, I suppose, your experience has become thousand-and-one-fold.’",
+      "cite": "波普〈科學：猜想與反駁〉（1953 年劍橋彼得學院講稿，收入《猜想與反駁》，1962）；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "這句頂嘴算的是一筆帳。前面那一千次，每一次都是先用「過去的經驗」解釋，解釋完又記成一次新的證實。波普問自己：這到底證實了什麼？只證實了這個個案可以用這個理論解釋。"
+    },
+    {
+      "type": "p",
+      "text": "這為什麼不夠？波普舉了兩個相反的人：一個把孩子推下水想淹死他，一個冒著生命危險去救孩子。阿德勒會說兩人都有自卑感，一個要向自己證明敢犯罪，一個要證明敢救人。換成佛洛伊德，也能各給一個說法。波普說，他想不出有哪一種人類行為，是這兩個理論之一解釋不了的。"
+    },
+    {
+      "type": "p",
+      "text": "崇拜者最佩服的正是這點：不管發生什麼，都證實了它。波普卻開始覺得，這個表面上的長處其實是弱點。他說這些理論像占星術，不像天文學。"
+    },
+    {
+      "type": "h",
+      "text": "第二個場面：一個押得上去的數字"
+    },
+    {
+      "type": "p",
+      "text": "同一年，波普和幾個同學為另一件事興奮不已：英國天文學家**愛丁頓**的日食觀測。要檢查的是愛因斯坦重力理論裡的一句話：光經過太陽這種很重的東西，也會被吸過去。"
+    },
+    {
+      "type": "p",
+      "text": "怎麼查？平常白天太陽太亮，看不到旁邊的星；日全食時才拍得到。再在夜裡拍同一片星空，兩張一比，星的位置如果被推離太陽一點點，就是星光被拉彎了。頭圖就是 1919 年 5 月 29 日那次日全食的底片。"
+    },
+    {
+      "type": "p",
+      "text": "觀測隊分兩路，一路到巴西北部的索布拉爾，一路到非洲西岸外海的普林西比島。論文事先列好三種答案，單位是角秒，1 角秒是 1 度的 3600 分之一：光不受重力影響，偏 0；照牛頓式的算法，太陽邊緣的星往外偏 0.87；照愛因斯坦，偏 1.75，剛好兩倍。"
+    },
+    {
+      "type": "p",
+      "text": "愛因斯坦等於事先講好：量到 0 或 0.87，我就錯了。而在他之前，人人預期的正是那樣的結果。波普把這叫**冒險的預測**：不知道這個理論的話，你本來會預期一件跟它衝突的事。"
+    },
+    {
+      "type": "quote",
+      "text": "這個例子令人印象深刻的，是這類預測所冒的風險。如果觀測顯示預測的效應明確不存在，這個理論就直接被駁倒了。這個理論和某些可能的觀測結果互不相容——事實上，正是愛因斯坦之前人人都會預期的那些結果。",
+      "original": "Now the impressive thing about this case is the risk involved in a prediction of this kind. If observation shows that the predicted effect is definitely absent, then the theory is simply refuted. The theory is incompatible with certain possible results of observation—in fact with results which everybody before Einstein would have expected.",
+      "cite": "波普〈科學：猜想與反駁〉；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "結果，索布拉爾那台 4 吋鏡影像最好，量到 1.98 角秒；普林西比多半被雲擋住，量到 1.61。論文說兩者都指向 1.75。波普也承認，當時的儀器還不夠讓人完全確定，但這個理論顯然有可能被駁倒，這就夠了。下圖把兩個場面並排，上半的框外是空的。"
+    },
+    {
+      "type": "svg",
+      "title": "一個什麼都說得通，一個說了什麼不准發生",
+      "svg": "<svg viewBox=\"0 0 640 420\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"上半：阿德勒的理論把推孩子下水和捨身救孩子兩種相反的行為都解釋成自卑感，框外沒有任何行為。下半：一條0到2.4角秒的數線，標出三種預測：不受重力0、牛頓式0.87、愛因斯坦1.75；上方標出1919年的量測：索布拉爾4吋鏡1.98（正負0.12）、普林西比1.61（正負0.30），以及失焦、權重低的索布拉爾另一台0.93。\"><text x=\"320\" y=\"28\" font-size=\"16\" text-anchor=\"middle\" class=\"ink\">阿德勒的理論：兩種相反的行為，都說得通</text><rect x=\"40\" y=\"44\" width=\"560\" height=\"134\" rx=\"12\" class=\"soft\"/><line x1=\"320\" y1=\"60\" x2=\"320\" y2=\"140\" class=\"muted\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><text x=\"180\" y=\"88\" font-size=\"15\" text-anchor=\"middle\" class=\"ink\">把孩子推下水</text><text x=\"180\" y=\"116\" font-size=\"14\" text-anchor=\"middle\" class=\"accent\">自卑感：要證明自己敢犯罪</text><text x=\"460\" y=\"88\" font-size=\"15\" text-anchor=\"middle\" class=\"ink\">捨身救孩子</text><text x=\"460\" y=\"116\" font-size=\"14\" text-anchor=\"middle\" class=\"accent\">自卑感：要證明自己敢救人</text><text x=\"320\" y=\"162\" font-size=\"13\" text-anchor=\"middle\" class=\"muted\">想得到的行為，沒有一種落在框外</text><text x=\"320\" y=\"216\" font-size=\"16\" text-anchor=\"middle\" class=\"ink\">愛因斯坦的理論：星光該偏多少（角秒）</text><line x1=\"70\" y1=\"340\" x2=\"610\" y2=\"340\" class=\"ink\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"336\" x2=\"80.0\" y2=\"344\" class=\"muted\" stroke-width=\"1\"/><text x=\"80.0\" y=\"358\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">0</text><line x1=\"188.3\" y1=\"336\" x2=\"188.3\" y2=\"344\" class=\"muted\" stroke-width=\"1\"/><text x=\"188.3\" y=\"358\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">0.5</text><line x1=\"296.7\" y1=\"336\" x2=\"296.7\" y2=\"344\" class=\"muted\" stroke-width=\"1\"/><text x=\"296.7\" y=\"358\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">1</text><line x1=\"405.0\" y1=\"336\" x2=\"405.0\" y2=\"344\" class=\"muted\" stroke-width=\"1\"/><text x=\"405.0\" y=\"358\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">1.5</text><line x1=\"513.3\" y1=\"336\" x2=\"513.3\" y2=\"344\" class=\"muted\" stroke-width=\"1\"/><text x=\"513.3\" y=\"358\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">2</text><path d=\"M80.0 333 l7 7 l-7 7 l-7 -7 z\" class=\"muted\"/><text x=\"73.0\" y=\"384\" font-size=\"14\" text-anchor=\"start\" class=\"ink\">不受重力：0</text><path d=\"M268.5 333 l7 7 l-7 7 l-7 -7 z\" class=\"muted\"/><text x=\"268.5\" y=\"384\" font-size=\"14\" text-anchor=\"middle\" class=\"ink\">牛頓式：0.87</text><path d=\"M459.2 333 l7 7 l-7 7 l-7 -7 z\" class=\"accent\"/><text x=\"459.2\" y=\"384\" font-size=\"14\" text-anchor=\"middle\" class=\"accent\">愛因斯坦：1.75</text><text x=\"320\" y=\"410\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">◆ 1919 年事先列出的三種答案　● 日食當天量到的</text><line x1=\"363.8\" y1=\"268\" x2=\"493.8\" y2=\"268\" class=\"ink\" stroke-width=\"2\"/><line x1=\"363.8\" y1=\"263\" x2=\"363.8\" y2=\"273\" class=\"ink\" stroke-width=\"2\"/><line x1=\"493.8\" y1=\"263\" x2=\"493.8\" y2=\"273\" class=\"ink\" stroke-width=\"2\"/><circle cx=\"428.8\" cy=\"268\" r=\"5\" class=\"ink\"/><text x=\"428.8\" y=\"254\" font-size=\"13\" text-anchor=\"middle\" class=\"ink\">普林西比 1.61±0.30</text><line x1=\"483.0\" y1=\"308\" x2=\"535.0\" y2=\"308\" class=\"ink\" stroke-width=\"2\"/><line x1=\"483.0\" y1=\"303\" x2=\"483.0\" y2=\"313\" class=\"ink\" stroke-width=\"2\"/><line x1=\"535.0\" y1=\"303\" x2=\"535.0\" y2=\"313\" class=\"ink\" stroke-width=\"2\"/><circle cx=\"509.0\" cy=\"308\" r=\"5\" class=\"ink\"/><text x=\"509.0\" y=\"294\" font-size=\"13\" text-anchor=\"middle\" class=\"ink\">索布拉爾 1.98±0.12</text><circle cx=\"281.5\" cy=\"308\" r=\"5\" class=\"muted\"/><text x=\"281.5\" y=\"278\" font-size=\"13\" text-anchor=\"middle\" class=\"muted\">索布拉爾另一台 0.93</text><text x=\"281.5\" y=\"294\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">（底片失焦，論文幾乎不採信）</text></svg>",
+      "caption": "上半依波普〈科學：猜想與反駁〉轉述的兩個例子；下半的三種預測與三組量測取自 Dyson、Eddington、Davidson 1920 年的日食論文（第 1、39 節），數線按比例，誤差線是論文列的機率誤差（probable error）。1 角秒是 1 度的 3600 分之一。",
+      "credit": "本報原創圖解"
+    },
+    {
+      "type": "p",
+      "text": "拿考卷比：一題寫「答案在負無限大到正無限大之間」，永遠拿分，卻什麼也沒說；一題寫「答案是 1.75」，可能被打叉，沒被打叉時你才真的知道了一點東西。這個比方不準在：考卷有標準答案，大自然沒有，日食只能說「這次沒打叉」。"
+    },
+    {
+      "type": "h",
+      "text": "為什麼只能往一個方向推"
+    },
+    {
+      "type": "p",
+      "text": "波普在《科學發現的邏輯》這本書裡，拿天鵝講背後的邏輯。「所有天鵝都是白的」是講「全部」的話，叫全稱陳述。看過一萬隻白天鵝也推不出它，下一隻可能就不是白的；可是看到一隻不白的，它就錯了，這一步是純粹的演繹。"
+    },
+    {
+      "type": "p",
+      "text": "阿德勒的一千零一次，是在數白天鵝；日食那天，是在找那隻可能不白的天鵝。"
+    },
+    {
+      "type": "table",
+      "title": "看到什麼，推得出什麼",
+      "head": [
+        "看到的",
+        "想下的結論",
+        "推得出來嗎"
+      ],
+      "rows": [
+        [
+          "看過再多隻白天鵝",
+          "所有天鵝都是白的",
+          "推不出：下一隻可能不是白的"
+        ],
+        [
+          "看到一隻不是白的天鵝",
+          "「所有天鵝都是白的」錯了",
+          "推得出"
+        ],
+        [
+          "又一個孩子的行為，用自卑感解釋得通",
+          "阿德勒的理論又被證實一次",
+          "推不出：只證明這個個案可以這樣解釋"
+        ],
+        [
+          "日食量到的偏折接近 1.75 角秒",
+          "愛因斯坦的理論是真的",
+          "推不出：只能說它通過了一次可能失敗的考驗"
+        ],
+        [
+          "日食量到明確沒有偏折",
+          "愛因斯坦的理論錯了",
+          "推得出"
+        ]
+      ],
+      "caption": "第一、二列依波普《科學發現的邏輯》第 1、6 節（「不管觀察過多少隻白天鵝」與全稱陳述可被單一陳述推翻）；第三到五列依波普〈科學：猜想與反駁〉。表格為本文整理。"
+    },
+    {
+      "type": "p",
+      "text": "所以波普說，理論通過嚴格檢驗，只算被「佐證」，也就是過了一次本來可能失敗的考驗，從來不算被證實。"
+    },
+    {
+      "type": "p",
+      "text": "你讀牙周論文天天碰到同一個形狀。12 月 7 日本欄講 P 值，提到費雪說虛無假設只能被推翻、不能被證明，這和白天鵝是同一種不對稱。這條線是我接的，兩人都沒這樣說。",
+      "tag": "推論"
+    },
+    {
+      "type": "h",
+      "text": "三個常見的誤會"
+    },
+    {
+      "type": "list",
+      "items": [
+        "「可否證」不等於「已經錯了」：它只說有可能被駁倒，愛因斯坦的理論可否證，1919 年還過了關。",
+        "「不可否證」不等於「沒價值」：波普明說，被判為不科學的理論不因此就不重要，佛洛伊德和阿德勒也可能看對了某些事。",
+        "科學家也不是見到一個反例就丟掉理論：波普承認總能臨時加一個輔助假設躲開否證，1919 年索布拉爾另一台儀器量到的 0.93 角秒，也被論文以失焦為由打了折扣。"
+      ]
+    },
+    {
+      "type": "h",
+      "text": "最後才給定義"
+    },
+    {
+      "type": "quote",
+      "text": "這一切可以總結成一句話：一個理論算不算科學，標準在它的可否證性，或者說可反駁性、可檢驗性。",
+      "original": "One can sum up all this by saying that the criterion of the scientific status of a theory is its falsifiability, or refutability, or testability.",
+      "cite": "波普〈科學：猜想與反駁〉；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "說成一句話：**可否證性**，是一個說法至少有一種可能的觀察結果，能證明它錯。對回 1919 年，愛因斯坦的那種結果是「偏 0 或 0.87 角秒」；阿德勒的理論，找不到這樣的結果。"
+    },
+    {
+      "type": "callout",
+      "label": "用一句話說",
+      "items": [
+        "愛因斯坦先講好「量到 0 或 0.87 角秒就算我錯」，阿德勒的理論卻連推孩子下水和捨身救孩子都說得通；可否證性，就是一個理論有沒有講出哪種結果會讓它錯。"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Science: Conjectures and Refutations（收入 Conjectures and Refutations: The Growth of Scientific Knowledge）",
+      "publisher": "Karl R. Popper，Basic Books（紐約）；Stephen Hicks 教學網站存的 PDF 本",
+      "date": "1962",
+      "url": "https://www.stephenhicks.org/wp-content/uploads/2024/02/PopperK-Science-as-Falsification-text-full.pdf",
+      "note": "第一、二節全文：1919 年的維也納、阿德勒「thousandfold experience」、推孩子下水與捨身救人、愛因斯坦預測的「risk」、七條結論與總結句、占星術與馬克思主義、精神分析不可檢驗、不科學不等於無意義；註 1（一半效應可由古典理論推出）、註 8（水星近日點與不對稱）；第四節休謨與 1923 年。講稿原是 1953 年夏天在劍橋彼得學院的演講，1957 年以 Philosophy of Science: a Personal Report 刊於 British Philosophy in Mid-Century（C. A. Mace 編）。"
+    },
+    {
+      "title": "The Logic of Scientific Discovery",
+      "publisher": "Karl Popper，Routledge Classics；Internet Archive 全文",
+      "date": "2002",
+      "url": "https://archive.org/details/karl-popper-the-logic-of-scientific-discovery",
+      "note": "版權頁：Logik der Forschung 1935 年初版、英文版 1959 年；第 1 節白天鵝一句；第 6 節「可否證性作為劃界標準」：必須可能被經驗駁倒、可證實與可否證的不對稱、modus tollens、總能用 ad hoc 輔助假設逃避否證。"
+    },
+    {
+      "title": "Karl Popper",
+      "publisher": "Stephen Thornton，Stanford Encyclopedia of Philosophy",
+      "date": "1997-11-13",
+      "url": "https://plato.stanford.edu/entries/popper/",
+      "note": "2026-07-31 實質修訂版。生卒、LSE、封爵與退休年份；接受休謨對歸納的批評；corroborated but never verified；不科學的理論也可能有啟發；拉卡托斯的「protective belt」。"
+    },
+    {
+      "title": "A Determination of the Deflection of Light by the Sun's Gravitational Field, from Observations Made at the Total Eclipse of May 29, 1919",
+      "publisher": "F. W. Dyson、A. S. Eddington、C. Davidson，Philosophical Transactions of the Royal Society A 220:291–333（doi:10.1098/rsta.1920.0009）；Internet Archive 掃描本",
+      "date": "1920-04-27",
+      "url": "https://archive.org/details/philtrans06337895",
+      "note": "1919-10-30 收稿、11-06 宣讀。第 1 節三種可能（0、0.87、1.75 角秒）；第 9 節索布拉爾；天體照相儀底片失焦的當時筆記；第 39 節結論：4 吋鏡 1.98±0.12、普林西比 1.61±0.30、天體照相儀 0.93 不採。1.61 一值在 OCR 文字裡缺漏，對過第 331 頁掃描影像。"
+    },
+    {
+      "title": "Highest resolution image of the 1919 solar eclipse（potw1926a）",
+      "publisher": "European Southern Observatory（ESO）",
+      "date": "2019-07-01",
+      "url": "https://www.eso.org/public/images/potw1926a/",
+      "note": "頭圖說明：索布拉爾底片的複本存於海德堡國王座天文台、HDAP 計畫掃描；原版底片遺失；金牛座的星；右上方的日珥；將近 7 分鐘的日全食。"
+    },
+    {
+      "title": "Alfred Adler",
+      "publisher": "Wikipedia",
+      "date": "2026-12-11",
+      "url": "https://en.wikipedia.org/wiki/Alfred_Adler",
+      "note": "查閱日期。生卒（1870-02-07－1937-05-28）、奧地利醫師與心理治療師、個體心理學創始人、自卑情結一詞、1911 年脫離佛洛伊德圈子、1919 年在維也納開第一家兒童輔導診所。"
+    },
+    {
+      "title": "The International System of Units（SI），9th edition",
+      "publisher": "Bureau International des Poids et Mesures（BIPM）",
+      "date": "2019",
+      "url": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+      "note": "表 8：1″ = (1/60)′，1′ = (1/60)°；角秒即平面角的秒。"
+    }
+  ]
+}
