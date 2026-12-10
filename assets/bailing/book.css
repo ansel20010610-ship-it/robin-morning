@@ -126,7 +126,7 @@ html.bl-bk-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播
 .bl-bk-wx svg { width: 20px; height: 20px; }
 .bl-bk-wx i { font-style: normal; }
 
-/* 目錄：六族各一張紙，每種一個小格（空框／速寫／銅版） */
+/* 目錄：每族兩張紙（進化線／不進化的），每種一個小格（空框／速寫／銅版）；排法在檔尾「目錄重排」 */
 .bl-bk-toc { position: absolute; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
 .bl-bk-tochead { text-align: center; }
 .bl-bk-tochead p { margin: 2px 0 0; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 13px; line-height: 16px; color: var(--bl-bk-ink-b); opacity: .85; }
@@ -258,3 +258,40 @@ html.bl-bk-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播
 .bl-bk-toc .bl-bk-tochead { position: relative; }
 .bl-bk-fseal { position: absolute; right: -6px; top: -6px; width: 42px; height: 42px; transform: rotate(-9deg); pointer-events: none; }
 .bl-bk-fseal svg { display: block; width: 100%; height: 100%; }
+
+/* 目錄重排（編輯部自訂，12-10）：目錄頁、進化線一排一條、不進化的另一張；空框是紙上壓出來的標本格 */
+.bl-bk-ix { position: absolute; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.bl-bk-ixlist { display: flex; flex-direction: column; align-items: stretch; }
+.bl-book .bl-bk-ixrow { display: flex; align-items: baseline; gap: 6px; width: 100%; padding: 6px 2px; text-align: left; }
+.bl-bk-ixrow b { flex: none; font-family: "Shippori Mincho B1", "Noto Serif TC", serif; font-weight: 700; font-size: 15px; line-height: 20px; letter-spacing: .12em; color: var(--bl-bk-ink-t); }
+.bl-bk-ixdot { flex: 1; min-width: 12px; height: 1px; align-self: center; margin-top: 4px;
+  background-image: radial-gradient(circle, rgba(122, 82, 30, .55) .7px, transparent 1.1px); background-size: 5px 2px; background-repeat: repeat-x; }
+.bl-bk-ixrow em { flex: none; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 14px; line-height: 20px; color: var(--bl-bk-ink-b); }
+.bl-bk-ixorn { display: flex; justify-content: center; margin: 5px 0; }
+.bl-bk-ixorn svg { width: 60px; height: 8px; }
+
+.bl-bk-toc.is-lines, .bl-bk-toc.is-solo { gap: 14px; }
+.bl-bk-toc.is-solo .bl-bk-solo { margin-bottom: 30px; }
+.bl-bk-lines { display: flex; flex-direction: column; gap: 9px; }
+.bl-bk-lnrow { display: flex; align-items: flex-start; }
+.bl-bk-chev { flex: none; width: 10px; height: 46px; display: flex; align-items: center; justify-content: center; }
+.bl-bk-chev svg { width: 7px; height: 11px; }
+.bl-bk-lnrow .bl-bk-cell, .bl-bk-solo .bl-bk-cell { width: 74px; height: auto; flex: none; }
+.bl-bk-lnrow .bl-bk-cf { height: 46px; }
+.bl-bk-solo { display: grid; grid-template-columns: repeat(3, 74px); justify-content: space-between; row-gap: 14px; }
+.bl-bk-solo .bl-bk-cf { height: 60px; }
+.bl-bk-lnrow .bl-bk-cn, .bl-bk-solo .bl-bk-cn { min-height: 15px; margin-top: 4px; font-size: 12px; line-height: 15px; letter-spacing: 0; white-space: nowrap; }
+/* 空框：紙壓下去的一格（淡淡的凹、雙線、四角一點） */
+.bl-bk-cell.is-none .bl-bk-cf { border-radius: 2px; background: radial-gradient(120% 90% at 50% 40%, rgba(122, 82, 30, 0), rgba(122, 82, 30, .07));
+  box-shadow: inset 0 0 0 .75px rgba(122, 82, 30, .42), inset 0 0 0 3px rgba(239, 226, 196, .55), inset 0 0 0 3.75px rgba(122, 82, 30, .22), inset 0 1.5px 3px rgba(60, 38, 12, .12); }
+.bl-bk-cell.is-seen .bl-bk-cf { box-shadow: inset 0 0 0 .75px rgba(85, 81, 75, .55), inset 0 0 0 3px rgba(239, 226, 196, .4), inset 0 0 0 3.6px rgba(85, 81, 75, .25); }
+.bl-bk-cell.is-got .bl-bk-cf { background: rgba(255, 248, 230, .35); }
+/* 傳說的格子：描金（沒遇過也是金框） */
+.bl-bk-cell.is-lg .bl-bk-cf { box-shadow: inset 0 0 0 1px #b8862e, inset 0 0 0 3px rgba(239, 226, 196, .6), inset 0 0 0 4px rgba(184, 134, 46, .75), inset 0 1.5px 3px rgba(60, 38, 12, .1); }
+/* 空框四角一小段描金（像標本盒的角片） */
+.bl-bk-cell.is-none .bl-bk-cf::after { content: ""; position: absolute; inset: 5px; pointer-events: none; opacity: .7;
+  background:
+    linear-gradient(#b8862e, #b8862e) left top / 6px 1px no-repeat, linear-gradient(#b8862e, #b8862e) left top / 1px 6px no-repeat,
+    linear-gradient(#b8862e, #b8862e) right top / 6px 1px no-repeat, linear-gradient(#b8862e, #b8862e) right top / 1px 6px no-repeat,
+    linear-gradient(#b8862e, #b8862e) left bottom / 6px 1px no-repeat, linear-gradient(#b8862e, #b8862e) left bottom / 1px 6px no-repeat,
+    linear-gradient(#b8862e, #b8862e) right bottom / 6px 1px no-repeat, linear-gradient(#b8862e, #b8862e) right bottom / 1px 6px no-repeat; }

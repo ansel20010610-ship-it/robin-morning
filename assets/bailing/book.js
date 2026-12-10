@@ -2,19 +2,20 @@
 // 資料只經 game.js（await G.ready() 後 G.dex／G.canEvolve／G.evolveNow／G.setRep／G.rename），字從 species.json 讀，這裡不抄字；
 // 生靈的圖一律經 art.js 讀（沒有自己圖的種借 molch2；替身不借剪影）。
 // 一種一頁，照圖鑑三階（v0 晚加選）：
-//   沒遇過＝空的頁框（什麼都不放，連剪影都不借）；只遇過＝鉛筆速寫頁（速寫、名字、遇見過的天氣）；
+//   沒遇過＝沒有頁（編輯部自訂 12-10：往右只翻認得的種；目錄留空框〔社長 12-09 定沒遇過是空框〕，點了不翻）；只遇過＝鉛筆速寫頁（速寫、名字、遇見過的天氣）；
 //   收到＝銅版畫頁（試玩頁那張圖鑑紙：正面＝四籤、形態、名字／身長／脾氣、郵戳蠟印、名字三行、族、稀有度、出沒、進化；
 //   往下捲是同一張紙的背面＝出處、球探報告、蹤跡、生態）；研究滿＝同一頁預設換成手工上色（典藏籤這時才開）。
 //   異色籤只在收過異色時出（點一次換一色，只輪收過的色）；收過的形態可以切（art.js 只有典藏、異色帶形態）。
 // 代表那一隻：郵戳（日期、時刻、台中天氣）、大小、脾氣、名字。郵戳疊成一疊＝不只一隻，點那一疊換下一隻當代表；點名字原地改。
 // 靈露：水滴圖示，滴滿就在正面長按當場進化（G.evolveNow），翻到新的那一頁。
 // 異色會閃：異色那頁傾斜手機，光從牠身上滑過（照 motion.js tiltGrant 的做法；iPhone 在一次點擊裡問；沒有感測器就不閃）。
-// 翻頁：左右滑或兩邊銅鈕換一種（目錄＝第 0 頁，之後照 species.json 的順序）；左上銅鈕回目錄；目錄六族各一張紙，點小格跳過去。
+// 翻頁：左右滑或兩邊銅鈕換一種（目錄＝第 0 頁，之後只排認得的種、照 species.json 的順序，最後傳說、古生靈）；左上銅鈕回目錄；
+//   目錄第一張是目錄頁（點一行跳到那一部分），每族兩張紙（進化線一排一條／不進化的），點小格跳過去。
 // 頁只畫此刻這一頁與左右各一頁（120 種不一次畫完），遠的從畫面拿下、記幾頁在手邊。
-// 三、11（學會員）：目錄之後兩頁——「傳說」（#/bailing/book/legends：一隻傳說一張紙，金框橢圓裡是牠（沒遇過＝空框、名字？？？），
+// 三、11（學會員）：兩頁（12-10 起排在認得的種之後、最後兩頁）——「傳說」（#/bailing/book/legends：一隻傳說一張紙，金框橢圓裡是牠（沒遇過＝空框、名字？？？），
 //   底下一句出現的時候，再底下牠留下的蹤跡一根一根擺著，不寫數字）與「古生靈」（#/bailing/book/amber：學會寄回來復原的那幾種，
 //   一個玻璃面的標本木盒，一種一格；沒復原的格子空著、標籤空白）。遇過的傳說、復原過的古生靈點了翻到牠那一頁。資料照 G.legends()／G.amber()／G.dex()。
-// 三、12（社長 12-09 23:2x「搬進圖鑑」：本來在棕櫚溫室的蛋、燈、銅章、族印）：目錄「隨行」紙後面一張「溫室」紙——上面一道穹頂肋拱垂著八盞燈
+// 三、12（社長 12-09 23:2x「搬進圖鑑」：本來在棕櫚溫室的蛋、燈、銅章、族印）：目錄最後一張「溫室」紙——上面一道穹頂肋拱垂著八盞燈
 //   （一套一盞，收齊才亮；燈的樣子照 species.json sets[].lamp），中間苔巢裡的蛋（快孵的殼上一道裂），下面兩排八格銅章（收齊才有，照 sets[].medal）；
 //   族印蓋在那一族目錄紙抬頭的右端（一族收齊才蓋，照 families[].seal.look）。資料照 G.house()。都不能點、不寫數字。
 // 不放計數、百分比、提示小字（v0 第 12 節）。只有這個檔、book.css 屬於這頁；class 前綴 bl-bk-。動畫只動 transform 與 opacity；
@@ -399,8 +400,9 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   let D = null, SPD = {}, PM = {}, DX = {}; // 種類表、id → 那一筆、page manifest、id → G.dex(id)
   let HS = { eggs: [], sets: [], seals: [] }; // 三、12：G.house() 的蛋、套組、族印
   const papers = { front: "", plain: "", noOval: "" };
-  let slots = []; // 第 0 頁目錄，之後一種一頁（species.json 的順序）
+  let slots = []; // 第 0 頁目錄，之後認得的種一種一頁（species.json 的順序），最後傳說、古生靈；沒遇過的不排（編輯部自訂，12-10）
   const idxOf = (id) => slots.findIndex((s) => s.id === id);
+  const makeSlots = () => [{ kind: "toc" }, ...D.species.filter((sp) => known(DX[sp.id])).map((sp) => ({ kind: "sp", id: sp.id, sp })), { kind: "legends", id: "legends" }, { kind: "amber", id: "amber" }];
   const INFO = new Map(); // id → Promise<art.js 的圖資訊>
   const info = (id) => { let p = INFO.get(id); if (!p) { p = artInfo(id).catch(() => null); INFO.set(id, p); } return p; };
   const known = (d) => !!(d && (d.seen || d.got)); // 進化、孵出來的那一種 dex 的 seen 是 false（沒「遇見」過），但收到了就算認得
@@ -420,7 +422,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   const leafStyle = (j) => `width:${f1(SW * k)}px;height:${f1(SH * k)}px${j ? `;margin-top:${GAP}px` : ""}`;
   const sheetStyle = () => `width:${SW}px;height:${SH}px${k < 1 ? `;transform:scale(${k})` : ""}`;
   // 紙的尺寸一開始就寫進 HTML：紙是絕對定位，沒寫的那一刻停點都擠在 0，WebKit 會記成「停在背面」，量好後就捲到背面去
-  const leaf = (j, paper, inner, cls = "") => `<div class="bl-bk-leaf${cls}" style="${leafStyle(j)}"><div class="bl-bk-sheet" style="${sheetStyle()}"><img class="bl-bk-paper" alt="" src="${papers[paper]}">${inner}</div></div>`;
+  const leaf = (j, paper, inner, cls = "", attrs = "") => `<div class="bl-bk-leaf${cls}"${attrs} style="${leafStyle(j)}"><div class="bl-bk-sheet" style="${sheetStyle()}"><img class="bl-bk-paper" alt="" src="${papers[paper]}">${inner}</div></div>`;
   const tailHtml = () => `<div class="bl-bk-tail" style="height:${Math.max(0, f1(vh - SH * k))}px"></div>`;
   // 背面與目錄的內框：往內讓開四角的角花與沿邊的小枝（約 50 單位）
   const bodyBox = () => { const fi = Array.isArray(PM.frame?.inner) ? PM.frame.inner : [160, 172, 1040, 1628]; return { x: (fi[0] + 50) * ps, y: (fi[1] + 44) * ps, w: (fi[2] - fi[0] - 100) * ps, h: (fi[3] - fi[1] - 88) * ps }; };
@@ -509,18 +511,35 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   <div class="bl-bk-txt is-wide" style="${box(rx)}">${wx.length ? `<p class="bl-bk-row bl-bk-wxrow"><b>遇見</b><span>${wx.map((c) => `<span class="bl-bk-wx">${wxGlyph(c)}<i>${WX1[c]}</i></span>`).join("")}</span></p>` : ""}</div>
 </div>`;
   }
-  // 目錄：六族各一張紙，每種一個小格（沒遇過＝空框，遇過＝速寫小圖，收到＝銅版小圖）
-  const cellName = (zh) => { const a = [...zh]; if (a.length <= 4) return esc(zh); const h = Math.ceil(a.length / 2); return `${esc(a.slice(0, h).join(""))}<br>${esc(a.slice(h).join(""))}`; };
+  // 目錄（編輯部自訂，12-10）：第一張紙是目錄頁（點一行跳到那一部分）；之後隨行、六族、溫室。
+  // 每一族兩張紙：前一張一條進化線一排（幼→成→終，中間一個金色箭頭），後一張是不進化的；傳說的格子描金。
+  // 小格：沒遇過＝空框（社長 12-09 定的），遇過＝速寫小圖，收到＝銅版小圖。不寫數字。
   function cellHtml(id) {
-    const d = DX[id], st = d.got ? "got" : d.seen ? "seen" : "none";
-    return `<button type="button" class="bl-bk-cell is-${st}" data-go="${esc(id)}" aria-label="${known(d) ? esc(d.zh) : "還沒遇見"}"><span class="bl-bk-cf"><span class="bl-bk-ca"></span></span><span class="bl-bk-cn">${known(d) ? cellName(d.zh) : ""}</span></button>`;
+    const d = DX[id], st = d.got ? "got" : d.seen ? "seen" : "none", lg = SPD[id]?.rarity === "legendary" ? " is-lg" : "";
+    return `<button type="button" class="bl-bk-cell is-${st}${lg}" data-go="${esc(id)}" aria-label="${known(d) ? esc(d.zh) : "還沒遇見"}"><span class="bl-bk-cf"><span class="bl-bk-ca"></span></span><span class="bl-bk-cn">${known(d) ? esc(d.zh) : ""}</span></button>`;
   }
-  function tocHtml() {
-    const b = bodyBox();
-    return Object.keys(D.families || {}).map((f, j) => {
-      const fam = D.families[f], ids = D.species.filter((s) => s.family === f).map((s) => s.id);
-      return leaf(j + 1, "plain", `<div class="bl-bk-toc" style="${box(b)}"><div class="bl-bk-tochead"><h3>${esc(fam.zh)}</h3><p>${esc(fam.de)}</p>${famSealHtml(f)}</div><div class="bl-bk-grid">${ids.map(cellHtml).join("")}</div></div>`, " bl-bk-tocleaf");
-    }).join("");
+  const cellName = (zh) => { const a = [...zh]; if (a.length <= 4) return esc(zh); const h = Math.ceil(a.length / 2); return `${esc(a.slice(0, h).join(""))}<br>${esc(a.slice(h).join(""))}`; }; // 溫室紙的銅章名
+  const famHead = (f, seal) => { const fam = D.families[f]; return `<div class="bl-bk-tochead"><h3>${esc(fam.zh)}</h3><p>${esc(fam.de)}</p>${seal ? famSealHtml(f) : ""}</div>`; };
+  const CHEV = `<span class="bl-bk-chev" aria-hidden="true"><svg viewBox="0 0 8 12" width="8" height="12"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="#b8862e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+  function famLeaves(f) {
+    const b = bodyBox(), sp = D.species.filter((s) => s.family === f), lines = [], solo = [];
+    for (const s of sp) { if (s.line) { const L = lines.find((x) => x.line === s.line); if (L) L.ids.push(s.id); else lines.push({ line: s.line, ids: [s.id] }); } else solo.push(s.id); }
+    const rows = lines.map((L) => `<div class="bl-bk-lnrow">${L.ids.map(cellHtml).join(CHEV)}</div>`).join("");
+    const a = leaf(1, "plain", `<div class="bl-bk-toc is-lines" style="${box(b)}">${famHead(f, true)}<div class="bl-bk-lines">${rows}</div></div>`, " bl-bk-tocleaf", ` data-fam="${esc(f)}" data-ix="fam:${esc(f)}"`);
+    const c = solo.length ? leaf(1, "plain", `<div class="bl-bk-toc is-solo" style="${box(b)}">${famHead(f, false)}<div class="bl-bk-solo">${solo.map(cellHtml).join("")}</div></div>`, " bl-bk-tocleaf") : "";
+    return a + c;
+  }
+  function tocHtml() { return Object.keys(D.families || {}).map(famLeaves).join(""); }
+  // 目錄頁：一行一部分，點了跳過去（隨行、六族、溫室在同一欄往下捲；傳說、古生靈翻到那一頁）
+  function indexHtml() {
+    const b = bodyBox(), fams = Object.keys(D.families || {});
+    const row = (ix, zh, de) => `<button type="button" class="bl-bk-ixrow" data-ix="${esc(ix)}"><b>${esc(zh)}</b><i class="bl-bk-ixdot" aria-hidden="true"></i><em>${esc(de)}</em></button>`;
+    const orn = `<span class="bl-bk-ixorn" aria-hidden="true"><svg viewBox="0 0 60 8" width="60" height="8"><path d="M0 4h24M36 4h24" stroke="#b8862e" stroke-width=".8"/><path d="M30 .8 33.2 4 30 7.2 26.8 4Z" fill="#b8862e"/></svg></span>`;
+    return leaf(0, "plain", `<div class="bl-bk-ix" style="${box(b)}"><div class="bl-bk-tochead"><h3>目錄</h3><p>Inhalt</p></div><nav class="bl-bk-ixlist">`
+      + row("pt", "隨行", "Begleiter") + orn
+      + fams.map((f) => row(`fam:${f}`, D.families[f].zh, D.families[f].de)).join("") + orn
+      + row("legends", "傳說", "Legenden") + row("amber", "古生靈", "Urwesen") + row("hs", "溫室", "Palmenhaus")
+      + `</nav></div>`, " bl-bk-ixleaf");
   }
 
   // 傳說：一隻一張紙（G.legends() 的順序）
@@ -555,7 +574,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
       return `<div class="bl-bk-ptone"><button type="button" class="${cls} bl-bk-golink" data-go="${esc(id)}" aria-label="${esc(nm)}">${medalSvg()}<span class="bl-bk-lgart" data-art="${esc(id)}"></span></button>`
         + `<p class="bl-bk-ptnm">${esc(nm)}</p>${k.zh ? `<p class="bl-bk-ptsk">${esc(k.zh)}</p>` : ""}</div>`;
     };
-    return leaf(0, "plain", `<div class="bl-bk-pt" style="${box(b)}"><div class="bl-bk-tochead"><h3>隨行</h3><p>Begleiter</p></div>`
+    return leaf(1, "plain", `<div class="bl-bk-pt" style="${box(b)}"><div class="bl-bk-tochead"><h3>隨行</h3><p>Begleiter</p></div>`
       + `<div class="bl-bk-ptrow">${one(pt[0], true)}</div><div class="bl-bk-ptrow">${one(pt[1])}${one(pt[2])}</div></div>`, " bl-bk-ptleaf");
   }
   // 三、12 溫室紙（社長 12-09 23:2x 蛋、燈、銅章、族印「搬進圖鑑」）：穹頂下八盞燈、苔巢裡的蛋、兩排銅章；都不能點、不寫數字
@@ -579,11 +598,10 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
       const p0 = built.get(0); if (!p0) return;
       const lf = p0.el.querySelector(".bl-bk-hsleaf");
       if (lf) { const t = document.createElement("div"); t.innerHTML = hothouseHtml(); lf.replaceWith(t.firstElementChild); }
-      const fams = Object.keys(D.families || {});
-      p0.el.querySelectorAll(".bl-bk-tocleaf").forEach((tl, j) => {
+      p0.el.querySelectorAll(".bl-bk-tocleaf[data-fam]").forEach((tl) => {
         const hd = tl.querySelector(".bl-bk-tochead"); if (!hd) return;
         hd.querySelector(".bl-bk-fseal")?.remove();
-        const h = famSealHtml(fams[j]); if (h) hd.insertAdjacentHTML("beforeend", h);
+        const h = famSealHtml(tl.dataset.fam); if (h) hd.insertAdjacentHTML("beforeend", h);
       });
     } catch { /* 下次開圖鑑照存檔重畫 */ }
   }
@@ -632,7 +650,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     el.className = "bl-bk-panel"; el.dataset.i = String(i); el.setAttribute("role", "group");
     el.style.left = `${i * W}px`; el.style.width = `${W}px`;
     p.el = el;
-    if (s.kind === "toc") { el.setAttribute("aria-label", "目錄"); el.innerHTML = partyHtml() + hothouseHtml() + tocHtml() + tailHtml(); }
+    if (s.kind === "toc") { el.setAttribute("aria-label", "目錄"); el.innerHTML = indexHtml() + partyHtml() + tocHtml() + hothouseHtml() + tailHtml(); }
     else if (s.kind === "legends") { el.setAttribute("aria-label", "傳說"); el.innerHTML = legendsHtml() + tailHtml(); }
     else if (s.kind === "amber") { el.setAttribute("aria-label", "古生靈"); el.innerHTML = amberHtml() + tailHtml(); }
     else {
@@ -877,6 +895,10 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     if (!r) { pr.glow.style.opacity = "0"; return; }
     await play(pr.glow, [{ opacity: 0.85 }, { opacity: 1 }], { duration: 140 });
     refresh(D.species.filter((s) => s.line && s.line === p.sp.line).map((s) => s.id).concat(r.to), true);
+    // 進化出來的那一種可能是第一次認得：頁序重排（新的一種排在後面，這一頁的位置照理不變；變了就整排重放）
+    slots = makeSlots();
+    const ci = idxOf(from);
+    if (ci !== cur && ci >= 0) { drop(cur); cur = ci; track.style.transform = `translateX(${-cur * W}px)`; attach(cur); arrows(); }
     const j = idxOf(r.to);
     if (j >= 0) await jump(j);
     drop(p.i); // 進化前那一頁（靈露用掉了）重畫
@@ -930,6 +952,14 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     cur = n;
     track.classList.remove("is-moving"); moving = false;
     around(); syncGleam();
+  }
+  // 目錄頁的一行：同一欄裡的紙捲過去；傳說、古生靈翻到那一頁
+  function goIx(p, ix) {
+    if (ix === "legends" || ix === "amber") { const j = idxOf(ix); if (j > 0) jump(j); return; }
+    const sel = ix === "pt" ? ".bl-bk-ptleaf" : ix === "hs" ? ".bl-bk-hsleaf" : `.bl-bk-tocleaf[data-ix="${CSS.escape(ix)}"]`;
+    const lf = p.el.querySelector(sel); if (!lf) return;
+    if (ix.startsWith("fam:")) loadCells(lf, p);
+    p.el.scrollTop = lf.offsetTop; // 直接到（跟「回目錄」同一做法；平滑捲會一路載過十幾張紙的小圖）
   }
   function pageOf(t) { const el = t?.closest?.(".bl-bk-panel"); return el ? built.get(Number(el.dataset.i)) || null : null; }
 
@@ -1063,6 +1093,8 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     if (t.closest(".bl-bk-ask")) { if (p.sp) import("./ask.js").then((m) => { askMod = m; if (!dead) m.openAsk(p.sp, whereText(p.sp, D)); }).catch(() => {}); return; } // 三、13 問博物學家（出沒照頁面那一行送）
     const mb = t.closest(".bl-bk-mate"); // 三、12：帶牠隨行／不帶牠了
     if (mb) { if (!mb.disabled && p.id) toggleMate(p.id); return; }
+    const ix = t.closest(".bl-bk-ixrow"); // 目錄頁：跳到那一部分
+    if (ix) { goIx(p, ix.dataset.ix); return; }
     const cell = t.closest(".bl-bk-cell");
     if (cell) { const j = idxOf(cell.dataset.go); if (j > 0) jump(j); return; }
     const gl = t.closest(".bl-bk-golink"); // 傳說、古生靈：翻到牠那一頁
@@ -1117,8 +1149,9 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
       const blob = (o) => { if (!paperText) return papers.front; const u = URL.createObjectURL(new Blob([stripPaper(paperText, PM, o)], { type: "image/svg+xml" })); blobs.push(u); return u; };
       papers.noOval = blob({ oval: true, rules: false });
       papers.plain = blob({ oval: true, rules: true });
-      slots = [{ kind: "toc" }, { kind: "legends", id: "legends" }, { kind: "amber", id: "amber" }, ...D.species.map((sp) => ({ kind: "sp", id: sp.id, sp }))];
+      slots = makeSlots();
       cur = Math.max(0, startId ? idxOf(startId) : 0);
+      if (startId && idxOf(startId) < 0) setHash(0); // 還沒認得的種沒有頁：開目錄，網址也跟著回目錄
       await Promise.all([capped(decodeUrls(Object.values(papers)), 4000), capped(fonts(), 2500)]);
       if (dead) return;
       dims();
