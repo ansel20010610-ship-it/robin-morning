@@ -1,0 +1,176 @@
+{
+  "column": "architecture",
+  "date": "2026-12-11",
+  "title": "圖紙燒了，聖家堂怎麼蓋完",
+  "dek": "1936 年高第的圖紙和模型被燒，後人手上只剩一組規則。最高的塔，今年蓋完了。",
+  "brief": "1936 年內戰，高第在聖家堂的圖紙被部分燒毀，模型和工作坊也毀了。後人靠他留下的規則接著蓋，今年 2 月最高的耶穌塔裝上十字架。這篇從中殿的柱子講起：柱高就是星角數乘以二。",
+  "topic_key": "architecture:sagrada-familia",
+  "name_zh": "聖家堂",
+  "updated_at": "2026-12-11T01:45:40+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "form": "flow",
+  "voice": "walker",
+  "hero": {
+    "type": "figure",
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/SF_Cruz_Jes%C3%BAs.jpg/1280px-SF_Cruz_Jes%C3%BAs.jpg",
+    "width": 1280,
+    "height": 859,
+    "alt": "多雲的藍天下，一座尖塔的頂端：最上面是一個白色的十字架，四隻手臂都是多面體，面上有深色的窗；十字架下方是塔身的上段，深色的石面上排著白色的大寫字母，由下往上直排。十字架兩側各垂著幾條細線。",
+    "caption": "聖家堂最高的塔「耶穌塔」的頂端，十字架已經裝上去（2026 年 2 月 20 日裝完最後一件）。Canaan 於 2026 年 5 月 1 日拍攝，Commons 標示的日期。塔身上排成直行的字，是塔上那句拉丁文銘文的一部分。",
+    "credit": "Canaan／Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:SF_Cruz_Jes%C3%BAs.jpg",
+    "made": "2026"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "1936 年 7 月，西班牙內戰剛開打，一群無政府主義者放火燒了巴塞隆納**聖家堂**的地下聖堂，還闖進高第的工作坊。高第的原始圖紙被部分燒毀，教堂還沒蓋的部分，他做的模型和工作坊也在內戰裡毀了。後來的人要蓋完這座教堂，手上沒有一份完整的設計圖。"
+    },
+    {
+      "type": "p",
+      "text": "聖家堂在西班牙東北部的港口大城巴塞隆納，1882 年 3 月 19 日動工，靠私人捐款，沒有政府或教會的官方撥款，後來靠遊客的門票。今年 2 月 20 日，最高的那座**耶穌塔**裝上十字架的上臂，塔高 172.5 公尺，超過德國的烏爾姆大教堂（它自 1890 年起是最高的），成為世界最高的教堂。今天講它，就是為了這件事。"
+    },
+    {
+      "type": "p",
+      "text": "高第是 19 世紀末到 20 世紀初的加泰隆尼亞建築師，巴塞隆納一大批怪形狀的建築出自他手。聖家堂最初的建築師是維拉，高第 1883 年接手，維拉的新哥德式方案，他幾乎全部放棄。他替這座教堂工作了 44 年，晚年搬進教堂的工作坊住。**1926 年 6 月 7 日**他在街上被電車撞到，路人以為他是乞丐，沒有立刻救他，隔天才被教堂的神父認出來，6 月 10 日過世。那時教堂只完成約 15% 到 25%，蓋好的只有後殿牆和誕生立面。"
+    },
+    {
+      "type": "p",
+      "text": "所以高第留下來的，更像一組規則。工程 1939 年由昆塔納接手，用保存下來的材料，加上公開的圖紙和照片重建。1979 到 2016 年參與工程的紐西蘭建築師 Mark Burry，從大火後殘存的模型和圖紙碎片重建高第的幾何，當時沒有現成軟體，用的是也拿來設計波音 777 的程式。1990 年代的工程師，據報導發現高第原本那張畫力怎麼傳的圖不用改。"
+    },
+    {
+      "type": "p",
+      "text": "規則最看得見的地方，就在中殿的柱子。看中殿那張照片，從下往上看：粗的深色圓柱，到柱頂分出細枝，一路撐著拱頂，也就是天花板那層往上拱的石頭。這些柱子只有四種，名字取自柱底星形的角數：12、10、8、6 角。12 角的柱子站在十字交叉處的四個角，扛的重量最大，6 角的最小。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "photo",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Nave_of_Sagrada_Fam%C3%ADlia%2C_Barcelona%2C_2023.jpg/1280px-Nave_of_Sagrada_Fam%C3%ADlia%2C_Barcelona%2C_2023.jpg",
+      "width": 1280,
+      "height": 869,
+      "alt": "從地面仰望中殿：左右兩側各有深灰色的粗圓柱，柱頂分出許多較細的淺色斜柱，往中間和上方展開；天花板是一片片星形、放射狀的橙黃色拱頂，中間有幾處圓形的亮點，兩側的彩色玻璃窗透進光。",
+      "caption": "中殿往上看。粗的深色圓柱到柱頂分出細枝，一路撐到拱頂。Julian Lupyan 於 2023 年 8 月 4 日拍攝。",
+      "credit": "Julian Lupyan／Wikimedia Commons",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nave_of_Sagrada_Fam%C3%ADlia,_Barcelona,_2023.jpg",
+      "made": "2023"
+    },
+    {
+      "type": "p",
+      "text": "規則是這樣：**柱子的總高，公尺數永遠是星角數的兩倍**。12 角約 24 公尺，10 角 20 公尺，8 角 16 公尺，6 角 12 公尺。柱身高度則永遠是內徑的十倍。柱子往上，每一段高度減半、轉半格、角數加倍，多邊形一路變成圓。這叫雙重旋轉。官方部落格說，螺旋的形狀據說來自高第在工作坊旁看著長大的一棵桉樹。"
+    },
+    {
+      "type": "p",
+      "text": "石材也照這個邏輯排：扛最重的 12 角用紅色花崗斑岩，10 角用黑色玄武岩，8 角用灰色花崗岩，扛最輕的 6 角用淡黃色砂岩。承重大的用最硬的石頭。不過石頭只是**外皮**。高第起初想過用鐵做四根主柱，最後用的是鋼筋混凝土，官方的說法是，石頭裹在混凝土內芯的外面。高第自己的比喻是樹林：柱身像樹幹，柱頭像樹節，拱頂像樹葉。據 Joan Bergós 的記錄，他說殿內要有「樹林那種寬敞又親近的感覺」。"
+    },
+    {
+      "type": "svg",
+      "title": "中殿柱子的規則（示意）",
+      "svg": "<svg viewBox=\"0 0 640 372\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"聖家堂中殿四種柱子的規則示意：柱底星形的角數是 6、8、10、12，柱高的公尺數是角數的兩倍，分別是 12、16、20、24 公尺，石材由淡黃砂岩、灰色花崗岩、黑色玄武岩到紅色斑岩\">\n<text class=\"ink\" x=\"320\" y=\"26\" text-anchor=\"middle\" font-size=\"16\">柱高（公尺）＝ 柱底星形的角數 × 2</text>\n<rect class=\"soft\" x=\"82\" y=\"154\" width=\"56\" height=\"96\"/>\n<rect class=\"ink\" x=\"82\" y=\"154\" width=\"56\" height=\"96\" fill=\"none\" stroke-width=\"2\"/>\n<text class=\"ink\" x=\"110\" y=\"146\" text-anchor=\"middle\" font-size=\"15\">12 公尺</text>\n<polygon class=\"accent\" points=\"110.0,266.0 116.5,280.7 132.5,279.0 123.0,292.0 132.5,305.0 116.5,303.3 110.0,318.0 103.5,303.3 87.5,305.0 97.0,292.0 87.5,279.0 103.5,280.7\" fill-opacity=\"0.35\" stroke-width=\"1.5\"/>\n<text class=\"ink\" x=\"110\" y=\"342\" text-anchor=\"middle\" font-size=\"14\">6 角星</text>\n<text class=\"muted\" x=\"110\" y=\"362\" text-anchor=\"middle\" font-size=\"13\">淡黃色砂岩</text>\n<rect class=\"soft\" x=\"219\" y=\"122\" width=\"56\" height=\"128\"/>\n<rect class=\"ink\" x=\"219\" y=\"122\" width=\"56\" height=\"128\" fill=\"none\" stroke-width=\"2\"/>\n<text class=\"ink\" x=\"247\" y=\"114\" text-anchor=\"middle\" font-size=\"15\">16 公尺</text>\n<polygon class=\"accent\" points=\"247.0,266.0 252.0,280.0 265.4,273.6 259.0,287.0 273.0,292.0 259.0,297.0 265.4,310.4 252.0,304.0 247.0,318.0 242.0,304.0 228.6,310.4 235.0,297.0 221.0,292.0 235.0,287.0 228.6,273.6 242.0,280.0\" fill-opacity=\"0.35\" stroke-width=\"1.5\"/>\n<text class=\"ink\" x=\"247\" y=\"342\" text-anchor=\"middle\" font-size=\"14\">8 角星</text>\n<text class=\"muted\" x=\"247\" y=\"362\" text-anchor=\"middle\" font-size=\"13\">灰色花崗岩</text>\n<rect class=\"soft\" x=\"356\" y=\"90\" width=\"56\" height=\"160\"/>\n<rect class=\"ink\" x=\"356\" y=\"90\" width=\"56\" height=\"160\" fill=\"none\" stroke-width=\"2\"/>\n<text class=\"ink\" x=\"384\" y=\"82\" text-anchor=\"middle\" font-size=\"15\">20 公尺</text>\n<polygon class=\"accent\" points=\"384.0,266.0 388.0,279.6 399.3,271.0 394.5,284.4 408.7,284.0 397.0,292.0 408.7,300.0 394.5,299.6 399.3,313.0 388.0,304.4 384.0,318.0 380.0,304.4 368.7,313.0 373.5,299.6 359.3,300.0 371.0,292.0 359.3,284.0 373.5,284.4 368.7,271.0 380.0,279.6\" fill-opacity=\"0.35\" stroke-width=\"1.5\"/>\n<text class=\"ink\" x=\"384\" y=\"342\" text-anchor=\"middle\" font-size=\"14\">10 角星</text>\n<text class=\"muted\" x=\"384\" y=\"362\" text-anchor=\"middle\" font-size=\"13\">黑色玄武岩</text>\n<rect class=\"soft\" x=\"493\" y=\"58\" width=\"56\" height=\"192\"/>\n<rect class=\"ink\" x=\"493\" y=\"58\" width=\"56\" height=\"192\" fill=\"none\" stroke-width=\"2\"/>\n<text class=\"ink\" x=\"521\" y=\"50\" text-anchor=\"middle\" font-size=\"15\">24 公尺</text>\n<polygon class=\"accent\" points=\"521.0,266.0 524.4,279.4 534.0,269.5 530.2,282.8 543.5,279.0 533.6,288.6 547.0,292.0 533.6,295.4 543.5,305.0 530.2,301.2 534.0,314.5 524.4,304.6 521.0,318.0 517.6,304.6 508.0,314.5 511.8,301.2 498.5,305.0 508.4,295.4 495.0,292.0 508.4,288.6 498.5,279.0 511.8,282.8 508.0,269.5 517.6,279.4\" fill-opacity=\"0.35\" stroke-width=\"1.5\"/>\n<text class=\"ink\" x=\"521\" y=\"342\" text-anchor=\"middle\" font-size=\"14\">12 角星</text>\n<text class=\"muted\" x=\"521\" y=\"362\" text-anchor=\"middle\" font-size=\"13\">紅色斑岩</text>\n<line class=\"muted\" x1=\"60\" y1=\"250\" x2=\"580\" y2=\"250\" stroke-width=\"1.5\"/>\n</svg>",
+      "caption": "示意，不按比例；星形是簡化畫法，不是實際柱底的幾何。依據聖家堂官方部落格〈柱子：幾何、力學、材料〉。石材名稱為官方英文的譯法：紅色花崗斑岩（red granite porphyry）、黑色玄武岩、灰色花崗岩、淡黃色沉積砂岩。"
+    },
+    {
+      "type": "p",
+      "text": "高第做設計，是先用模型想立體，再畫圖，教堂的設計改過三版，第三版建立在拋物面與雙曲面上。後來的算法就換了。1985 年主持建築師邦內，請兩位教授算中殿的拱頂，要求耐得住每小時 200 公里的風，和地震的位移。蒙特惠奇的石場 1957 年停採，教堂改用預鑄構件，2008 年在 Galera 設了佔地 11 公頃的預鑄廠。"
+    },
+    {
+      "type": "p",
+      "text": "耶穌塔是一層一層吊上去的。2018 年 10 月 16 日從 85 公尺處開始裝面板，2024 年 12 月 4 日最後一層面板裝到 142.5 公尺。塔有 12 個面，十字架高 17 公尺，在德國製作，分 7 件運到工地組裝，外覆玻璃與白色琺瑯陶瓷，內部是石頭。塔身上排成直行的字，是一句拉丁文銘文，開頭是「Tu solus Sanctus」。動工是 1882 年，建照要到 2019 年才由巴塞隆納市政府發出，規費 460 萬歐元，據轉述，另議定了 3,600 萬歐元。副市長 Janet Sanz 說：「我們是不容許特權的勇敢政府。」"
+    },
+    {
+      "type": "p",
+      "text": "塔蓋完了，工程還沒完。18 座計畫中的塔，已完成 14 座。榮耀立面是三個立面裡最大的，2002 年動工，預計 2035 年前後以前都完成不了，而且要蓋完，可能得拆掉馬略卡街對面的一整排房子。"
+    },
+    {
+      "type": "facts",
+      "title": "聖家堂（Sagrada Família）",
+      "items": [
+        [
+          "位置",
+          "西班牙加泰隆尼亞，巴塞隆納（Barcelona）"
+        ],
+        [
+          "建造年代",
+          "1882 年 3 月 19 日動工；2026 年 2 月 20 日中央塔（耶穌塔）的結構完工，內部工程預定 2027–2028 年繼續"
+        ],
+        [
+          "設計者",
+          "高第（Antoni Gaudí）。1882 年由維拉（Francisco de Paula del Villar）動工，1883 年高第接手；高第 1926 年過世時完成度約 15–25%"
+        ],
+        [
+          "規模",
+          "中殿拱頂高 45 公尺、側殿 30 公尺；耶穌塔高 172.5 公尺，是世界最高的教堂"
+        ],
+        [
+          "世界遺產",
+          "高第作品群（Works of Antoni Gaudí）於 2005 年擴大登錄，納入聖家堂的地下聖堂與誕生立面；1984 年首次登錄的是其他三件高第作品"
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sagrada Família",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia",
+      "note": "2026-12-10 讀前半（約 10 萬字元，之後為參考文獻）。用到：1882 動工、維拉與高第、1926 時完成度、1936 縱火、中殿高度與柱網、2026-02-20 耶穌塔結構完工與 172.5 公尺、2010 祝聖、2019 建照。"
+    },
+    {
+      "title": "Columns: geometry, mechanics, materials, the stone forest",
+      "publisher": "Sagrada Família 官方部落格",
+      "date": "",
+      "url": "https://blog.sagradafamilia.org/en/columnes-sagrada-familia-geometria-mecanica-materials-bosc-pedra/",
+      "note": "2026-12-10 讀全文。用到：四種柱子的星角數與高度規則、石材、鋼筋混凝土內芯與石材外皮、雙重旋轉、樹林的比喻與高第（Bergós 記錄）的話。"
+    },
+    {
+      "title": "A cross that reaches the sky above Barcelona",
+      "publisher": "Sagrada Família 官方網站",
+      "date": "2026-02-20",
+      "url": "https://sagradafamilia.org/en/-/una-creu-que-arriba-al-cel-de-barcelona",
+      "note": "2026-12-10 讀。用到：塔高 172.5 公尺、十字架 17 公尺、2018-10-16 起裝面板、2026-02-20 裝完上臂、2027–2028 內部工程、銘文。"
+    },
+    {
+      "title": "Sagrada Familia (Dezeen)",
+      "publisher": "Dezeen",
+      "date": "2026-06-09",
+      "url": "https://www.dezeen.com/2026/06/09/the-sagrada-familia-antoni-gaudi/",
+      "note": "2026-12-10 讀。用到：高第 1926 年遭電車撞擊、模型與圖紙毀於內戰、Burry 以航太參數化工具重建幾何、1990 年代工程師未改高第的力線圖、正面大階梯預計 2035 年前後。"
+    },
+    {
+      "title": "Antoni Gaudí's Sagrada Familia gets building permit after 137 years",
+      "publisher": "Dezeen",
+      "date": "2019-06-10",
+      "url": "https://www.dezeen.com/2019/06/10/sagrada-familia-antoni-gaudi-building-permit-barcelona/",
+      "note": "2026-12-10 讀。用到：建照 2019 年發出、有效至 2026、規費 460 萬歐元與另議定的 3,600 萬歐元、副市長 Sanz 的話。"
+    },
+    {
+      "title": "From sandbags to NASA's 'software': innovations at the Sagrada Família",
+      "publisher": "Ara",
+      "date": "",
+      "url": "https://en.ara.cat/culture/from-sandbags-to-nasa-software-innovations-at-the-sagrada-familia_1_5761232.html",
+      "note": "2026-12-10 讀。用到：1985 年起算中殿拱頂、Burry 1979–2016 參與、預鑄石材與蒙特惠奇石場 1957 年停採。頁面未標日期。"
+    },
+    {
+      "title": "Antoni Gaudí",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Antoni_Gaud%C3%AD",
+      "note": "2026-12-10 讀前 10 萬字元。用到：生卒、1926 年 6 月 7 日被電車撞、被當成乞丐、隔天由教堂神父認出、葬於聖家堂地下聖堂、晚年住進工作坊。"
+    },
+    {
+      "title": "Decision 29 COM 8B.47: Works of Antoni Gaudí (extension)",
+      "publisher": "UNESCO 世界遺產中心",
+      "date": "2005",
+      "url": "https://whc.unesco.org/en/decisions/512",
+      "note": "2026-12-10 以搜尋摘要核對（頁面本身 403，未讀全文）：2005 年擴大登錄含聖家堂的誕生立面與地下聖堂。"
+    }
+  ]
+}
