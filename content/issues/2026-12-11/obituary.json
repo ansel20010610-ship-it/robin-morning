@@ -1,0 +1,236 @@
+{
+ "column": "obituary",
+ "date": "2026-12-11",
+ "status": "update",
+ "form": "walk",
+ "voice": "eulogist",
+ "title": "Kolinka：19 歲進奧許維茨，後半生走進學校作證",
+ "dek": "她 12 月 9 日在巴黎過世，101 歲。父親和弟弟一下火車就被殺，她沉默了約 50 年，之後講了二十多年。",
+ "brief": "法國大屠殺倖存者 Ginette Kolinka 於 2026 年 12 月 9 日過世，享年 101 歲，來源沒說死因。她 19 歲被送進奧許維茨，活著回來，沉默多年，之後走遍學校作證，也留下兩本書和一部漫畫，今天都能讀到。",
+ "topic_key": "obituary:kolinka-2026",
+ "updated_at": "2026-12-11T05:33:35+08:00",
+ "spoiler": null,
+ "disclaimer": null,
+ "hero": {
+  "id": "f0",
+  "kind": "photo",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Gate_of_Auschwitz_II%2C_28_November_2007.jpg/1280px-Gate_of_Auschwitz_II%2C_28_November_2007.jpg",
+  "width": 1280,
+  "height": 664,
+  "alt": "雪地裡兩條鐵軌向遠處的紅磚建築筆直延伸，建築中央有一座帶小屋頂的塔樓和拱門，兩旁是鐵絲網圍籬和哨塔，天空灰濛濛。",
+  "caption": "奧許維茨—比克瑙（Auschwitz II-Birkenau）的入口與鐵軌，從營區裡面往大門拍。2007 年 11 月 28 日拍攝，不是 Ginette Kolinka 本人，也不是她 1944 年抵達時的季節。",
+  "credit": "Logaritmo（Wikimedia Commons）",
+  "license": "Public domain",
+  "license_url": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Gate_of_Auschwitz_II,_28_November_2007.jpg",
+  "made": "2007-11-28（攝影）"
+ },
+ "body": [
+  {
+   "type": "p",
+   "text": "法國人 **Ginette Kolinka** 12 月 9 日過世，101 歲。她是納粹大屠殺的倖存者，19 歲被送進**奧許維茨**，活著回來，後半輩子都在學校裡講她在那裡看到的事。France 3 報導她在巴黎第七區的榮軍院國家機構過世；所有來源都沒說死因。死訊由家人告訴法國電視台，總統馬克宏當晚也在 X 上宣布。"
+  },
+  {
+   "type": "p",
+   "text": "社長，這個名字你可能沒聽過，我先交代背景。**奧許維茨—比克瑙**是納粹在今天波蘭南部蓋的最大滅絕營，約 110 萬人在那裡被殺，其中 96 萬是猶太人。**Shoah** 是希伯來語，指納粹殺害歐洲猶太人這件事，法文最常用這個詞。"
+  },
+  {
+   "type": "p",
+   "text": "今天要記她，是因為親身走過那裡的人愈來愈少，各報都稱她是「最後的倖存者之一」。巴黎大屠殺紀念館館長 Jacques Fredj 說，她的聲音無可取代，以後只能靠歷史和檔案來教。"
+  },
+  {
+   "type": "timeline",
+   "title": "Ginette Kolinka 的路",
+   "caption": "年份與地點依 franceinfo、France 3、RTS、L'Express 報導整理。",
+   "items": [
+    {
+     "when": "1925.2.4",
+     "label": "生於巴黎",
+     "note": "猶太家庭"
+    },
+    {
+     "when": "1944.3",
+     "label": "在亞維農被捕",
+     "note": "19 歲；先關進德朗西"
+    },
+    {
+     "when": "1944 年春",
+     "label": "送到奧許維茨—比克瑙",
+     "note": "父親與弟弟一下車就被殺；她被選去做工"
+    },
+    {
+     "when": "1944.11",
+     "label": "轉到貝爾根—貝爾森，再到特雷津",
+     "note": "1945 年 5 月被蘇聯軍隊解放，體重 26 公斤"
+    },
+    {
+     "when": "2003",
+     "label": "第一次陪學生團回比克瑙",
+     "note": "此後二十多年走遍法國的學校作證"
+    },
+    {
+     "when": "2019",
+     "label": "《Retour à Birkenau》出版",
+     "note": "Grasset；2023 年再出《Une vie heureuse》與漫畫《Adieu Birkenau》"
+    },
+    {
+     "when": "2026.12.9",
+     "label": "在巴黎過世",
+     "note": "101 歲"
+    }
+   ]
+  },
+  {
+   "type": "h",
+   "text": "1944 年，一輛卡車"
+  },
+  {
+   "type": "p",
+   "text": "她 1925 年 2 月 4 日生在巴黎，是猶太家庭。德軍占領法國後，全家逃到南部的亞維農。1944 年 3 月，她在那裡被蓋世太保逮捕，19 歲。France 3 寫同時被捕的有父親和弟弟，franceinfo 與 Public Sénat 還提到外甥。她先被關進巴黎郊區的**德朗西**集中營，再搭火車到奧許維茨，時間是 1944 年春天。"
+  },
+  {
+   "type": "p",
+   "text": "火車一到站，父親和弟弟就被送進毒氣室，她被選去做工，活了下來。她在 2005 年大屠殺紀念館的錄影證詞裡說，下車時德軍喊，累的人可以坐卡車去營區。她勸年老的父親和年幼的弟弟上了卡車。到了營區，她問什麼時候能見到家人，對方冷冷地回答：「你看見那煙了嗎？那就是他們。」"
+  },
+  {
+   "type": "p",
+   "text": "她後來對 Public Sénat 說：「我以為是在幫弟弟、爸爸和外甥的忙，才叫他們上卡車。其實我是把他們直接送去死。」"
+  },
+  {
+   "type": "h",
+   "text": "活下來的方法"
+  },
+  {
+   "type": "p",
+   "text": "她的手臂上被刺了號碼 **78599**。她說自己在營裡「像個機器人」，睡在三層的木板鋪上，同一個鋪上有 18 個女人，六、七個月後，她一個也想不起來。漫畫《Adieu Birkenau》引了她另一句話：「不再思考，也許就是這讓我活了下來。」"
+  },
+  {
+   "type": "p",
+   "text": "她在營裡認識了**西蒙・薇依**（後來當上法國衛生部長和歐洲議會議長）和導演 **Marceline Loridan-Ivens**。三個人從此一直是朋友，直到先後過世。"
+  },
+  {
+   "type": "p",
+   "text": "1944 年 11 月，她被轉到德國的貝爾根—貝爾森，接著到捷克的特雷津。1945 年 5 月，蘇聯軍隊解放了她。她得了斑疹傷寒，體重只剩 **26 公斤**，回到巴黎。"
+  },
+  {
+   "type": "h",
+   "text": "不說，然後開口"
+  },
+  {
+   "type": "p",
+   "text": "回來之後，她選擇什麼都不講，說是不想讓人煩。franceinfo 寫她沉默了約 50 年。"
+  },
+  {
+   "type": "p",
+   "text": "2003 年，Raphaël Esrail 請她陪一個學生團回比克瑙。他自己也是被送去奧許維茨的人，後來當了被驅逐者聯盟的會長。她答應了，事後說：「我從來沒有後悔過。」"
+  },
+  {
+   "type": "p",
+   "text": "從那時起二十多年，她跑遍國中和高中，講挨打、天冷、狗叫、挨餓和毒氣室。她常問學生：「我和你們的奶奶，真的有那麼不一樣嗎？」她最有名的一句是這個："
+  },
+  {
+   "type": "quote",
+   "text": "恨，已經是一隻腳踏進奧許維茨。",
+   "cite": "Ginette Kolinka，franceinfo 引述（本文自譯）",
+   "original": "La haine, c'est déjà un pied à Auschwitz."
+  },
+  {
+   "type": "p",
+   "text": "Fredj 說，她講得很簡單，臉上有光，帶著微笑，又保持一點距離。她很怕讓人覺得無聊，也怕被當成只是受害者。他說她很幽默，有時說話嗆辣。"
+  },
+  {
+   "type": "h",
+   "text": "今天可以從哪裡遇見她"
+  },
+  {
+   "type": "p",
+   "text": "她一共有三樣作品。**《Retour à Birkenau》**（回到比克瑙）2019 年 5 月 9 日由 Grasset 出版，是記者 Marion Ruggieri 整理她的談話寫成。**《Une vie heureuse》**（幸福的一生）2023 年出版，寫她在巴黎第十一區住了一輩子的公寓和日常。"
+  },
+  {
+   "type": "p",
+   "text": "第三樣是漫畫**《Adieu Birkenau》**（再見比克瑙），2023 年由 Albin Michel 出版。2020 年 10 月，95 歲的她趁疫情空檔最後一次陪團回比克瑙，帶了編劇 Jean-David Morvan 和 franceinfo 記者 Victor Matet 同行，漫畫就從這趟路來。英文版由 SelfMadeHero 出版。目前沒看到中文譯本。"
+  },
+  {
+   "type": "p",
+   "text": "要看她本人說話，有兩處。一是 2026 年 4 月她接受 Public Sénat 節目《Un monde, un regard》的訪談，網站上看得到。二是大屠殺紀念館的證詞檔案，前面引的就是 2005 年那一支。"
+  },
+  {
+   "type": "p",
+   "text": "紀念館設了弔唁簿，12 月 10 日下午起辦展覽，12 月 12 日週六特別開放，地址在巴黎 17 rue Geoffroy-l'Asnier。館裡庭院有一面姓名牆，刻著從法國被送走的猶太人。"
+  },
+  {
+   "type": "figure",
+   "id": "f1",
+   "kind": "photo",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Wall_of_names%2C_Memorial_of_the_Shoah%2C_Paris_%28cropped%29.jpg/1280px-Wall_of_names%2C_Memorial_of_the_Shoah%2C_Paris_%28cropped%29.jpg",
+   "width": 1280,
+   "height": 1168,
+   "alt": "米色石牆上密密麻麻刻滿小字的姓名，牆頂標著年份「1943」「1944」，牆腳地上擺著幾支小蠟燭；背景是巴黎的石造公寓。",
+   "caption": "巴黎大屠殺紀念館（Mémorial de la Shoah）庭院裡的「姓名牆」，刻著從法國被送走的猶太人的姓名，依被送走的年份分牆。2014 年 9 月 28 日拍攝。Kolinka 生前常在這座紀念館作證；她過世後館方設了弔唁簿。",
+   "credit": "Ninaraas（Wikimedia Commons）",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Wall_of_names,_Memorial_of_the_Shoah,_Paris_(cropped).jpg",
+   "made": "2014-09-28（攝影）"
+  },
+  {
+   "type": "p",
+   "text": "她和先生在市集擺攤賣針織品，賣了將近四十年。兒子 Richard Kolinka 是法國搖滾樂團 Téléphone 的鼓手。2025 年 12 月 31 日，她被升為榮譽軍團司令官級。馬克宏的悼文說她是「一個世紀的良心」，結尾是：「謝謝您，女士。」"
+  },
+  {
+   "type": "p",
+   "text": "她的口頭禪是：「寬容一點。別再說『猶太人』『穆斯林』『中國人』了。我們都只是人，互相接受就好。」"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Ginette Kolinka, rescapée des camps et infatigable passeuse de mémoire, est morte à 101 ans",
+   "publisher": "franceinfo（Histoire du jour）",
+   "date": "2026-12-10",
+   "url": "https://www.franceinfo.fr/replay-radio/histoire-du-jour/la-haine-c-est-deja-un-pied-a-auschwitz-ginette-kolinka-rescapee-des-camps-et-infatigable-passeuse-de-memoire-est-morte-a-101-ans_8319909.html",
+   "note": "全文讀過；被捕經過、2005 年證詞、刺青號碼、沈默與 2003 年回比克瑙、口頭禪"
+  },
+  {
+   "title": "Mort de Ginette Kolinka, rescapée du camp d'Auschwitz : \"La voix de Ginette est irremplaçable\"",
+   "publisher": "France 3 Paris Île-de-France",
+   "date": "2026-12-10",
+   "url": "https://france3-regions.franceinfo.fr/paris-ile-de-france/paris/mort-de-ginette-kolinka-rescapee-du-camp-d-auschwitz-la-voix-de-ginette-est-irremplacable-3464171.html",
+   "note": "全文讀過；過世日期與地點、生平路線、大屠殺紀念館館長 Jacques Fredj 的話"
+  },
+  {
+   "title": "Ginette Kolinka, une des dernières survivantes d'Auschwitz, est morte à 101 ans",
+   "publisher": "RTS（ATS、AP 稿）",
+   "date": "2026-12-10",
+   "url": "https://www.rts.ch/info/monde/2026/article/ginette-kolinka-survivante-d-auschwitz-est-morte-a-101-ans-29443444.html",
+   "note": "全文讀過；馬克宏的話、薇依與 Loridan-Ivens、斑疹傷寒與 26 公斤、2023 年漫畫"
+  },
+  {
+   "title": "Ginette Kolinka, rescapée de la Shoah, est morte à 101 ans",
+   "publisher": "Orange Actualités（6Médias 與 L'Express）",
+   "date": "2026-12-09",
+   "url": "https://actu.orange.fr/france/ginette-kolinka-rescapee-de-la-shoah-est-morte-a-101-ans-l-express-via-6medias-CNT000002ufBS4.html",
+   "note": "全文讀過；家人告知法國電視台、兩本書、榮譽軍團司令官級、家庭。此稿把丈夫寫成與兒子同名，疑為筆誤，未採"
+  },
+  {
+   "title": "Disparition de Ginette Kolinka, son témoignage dans « Un monde, un regard »",
+   "publisher": "Public Sénat",
+   "date": "2026-12-10",
+   "url": "https://publicsenat.fr/actualites/societe/disparition-de-ginette-kolinka-son-temoignage-dans-un-monde-un-regard",
+   "note": "全文讀過；她 2026 年 4 月受訪的話。此稿寫她「五十歲才開始說」，與 franceinfo 不一致，未採"
+  },
+  {
+   "title": "Ginette Kolinka : « Il ne faut pas retourner à Birkenau au printemps »",
+   "publisher": "Le Temps",
+   "date": "2019",
+   "url": "https://www.letemps.ch/societe/ginette-kolinka-ne-faut-retourner-birkenau-printemps",
+   "note": "2019 年訪談，12-09 重刊；《Retour à Birkenau》2019 年 5 月 9 日由 Grasset 出版、Marion Ruggieri 整理"
+  },
+  {
+   "title": "Adieu Birkenau: Ginette Kolinka's Story of Survival",
+   "publisher": "SelfMadeHero（出版社書介）",
+   "date": "",
+   "url": "https://selfmadehero.com/books/adieu-birkenau-ginette-kolinka-s-story-of-survival",
+   "note": "漫畫的由來（2020 年 10 月陪團回比克瑙）與英文版"
+  }
+ ]
+}
