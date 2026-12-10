@@ -1,0 +1,327 @@
+{
+  "column": "geography",
+  "date": "2026-12-11",
+  "title": "海上冒出一座島，海又慢慢把它吃回去",
+  "dek": "冰島外海的敘爾特塞島 1963 年才出生，從冒煙那天早上就有人看著。",
+  "brief": "1963 年 11 月，冰島南方的海面冒煙，隔天長出一座新島，叫**敘爾特塞島**。它靠熔岩和變硬的火山灰擋住海浪，同時冒出的兩座小島卻被沖掉。一般人到今天都不准上島，科學家在上面看生物一種一種搬進來。",
+  "topic_key": "geography:island-europe-surtsey",
+  "form": "scene",
+  "voice": "cartographer",
+  "spot": {
+    "name": "敘爾特塞島",
+    "lat": 63.3031,
+    "lon": -20.6022,
+    "country": "IS"
+  },
+  "updated_at": "2026-12-11T01:54:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Surtsey_eruption_1963.jpg",
+    "width": 982,
+    "height": 652,
+    "alt": "從飛機上斜斜往下看的海面。畫面中間一座深黑色、像兩片新月合起來的小島，中央開口處冒出一大團往上翻滾的白色蒸氣雲，比島高出好幾倍；右邊還有一股較淡的灰色煙柱。小島四周圍著一圈白色的浪花。左下角露出一段紅白相間的飛機機翼。",
+    "caption": "1963 年 11 月 30 日，敘爾特塞島冒出海面後第 16 天，從飛機上拍。黑色的是剛堆起來的火山灰錐，白色的是岩漿碰到海水炸出的蒸氣，四周那圈白浪正在拍打這座鬆鬆的新島。左下角紅色的是飛機機翼。",
+    "credit": "Howell Williams／NOAA（美國國家海洋暨大氣總署）國家地球物理資料中心，Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Surtsey_eruption_1963.jpg",
+    "made": "1963"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "1963 年 11 月 14 日早上 7 點 15 分，一艘冰島漁船上的廚師 **Ólafur Vestmann** 往南看，發現海面在冒煙。船叫伊斯萊弗二號，從韋斯特曼納群島出海。據一篇多年後的回顧，幾個船員在放釣繩時就聞到硫磺味，也覺得船晃得不對勁。他們先想到的是：遠處有船出事了。可是群島的海岸電台沒收到任何求救訊號。"
+    },
+    {
+      "type": "p",
+      "text": "船長 Guðmar Tómasson 把船開過去看。不是船，是海底一道裂縫在噴發。到 10 點半，煙柱已經 3.5 公里高，裂縫上有三個地方同時在噴。隔天早上 9 點半，海上多了一座島，長四五百公尺，高 8 到 10 公尺。"
+    },
+    {
+      "type": "p",
+      "text": "這座島後來叫**敘爾特塞島**。它在歐洲的冰島南岸外，北大西洋上，離岸約 32 公里。台北車站到基隆車站直線約 24 公里，這裡再遠一點。群島裡唯一有人住的赫馬島離它 18 公里，首都雷克雅維克在西北邊約 115 公里。"
+    },
+    {
+      "type": "facts",
+      "title": "敘爾特塞島",
+      "items": [
+        [
+          "位置",
+          "冰島南岸外約 32 公里的北大西洋，屬韋斯特曼納群島（歐洲）"
+        ],
+        [
+          "誕生",
+          "1963 年 11 月 14 日早上海面出現噴發，15 日露出成島；1967 年 6 月 5 日停止"
+        ],
+        [
+          "最大時",
+          "1967 年約 2.66 平方公里，最高約 175 公尺"
+        ],
+        [
+          "現在",
+          "2019 年實測約 1.25 平方公里；最高點 155 公尺（2004 年測）"
+        ],
+        [
+          "保護",
+          "1965 年劃為自然保留區，未經許可不得上島；2008 年列為世界遺產"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "冰島會冒出新島，是因為它就坐在大西洋中洋脊上。北美板塊和歐亞板塊在這裡往兩邊拉開，一年各不到 1 公分，裂開的地方就冒岩漿。韋斯特曼納群島有 17 座露出水面的火山，原本都是這樣從海底長上來的。不過這一帶有史以來沒有確定的噴發紀錄，那天早上誰都沒料到。"
+    },
+    {
+      "type": "h",
+      "text": "事後才拼起來的徵兆"
+    },
+    {
+      "type": "p",
+      "text": "回頭翻紀錄，徵兆其實有。11 月 13 日夜裡，一艘做海洋調查的拖網船在噴發點西南約 2 海里，量到海面水溫突然從 7°C 跳到 9.4°C，往東開一點又一下子掉回 7°C。地質學家 Sigurður Þórarinsson 後來推斷，噴發大概在海面看得到的一週前，就已經在約 130 公尺深的海底開始了。"
+    },
+    {
+      "type": "h",
+      "text": "為什麼偏偏這一座留下來"
+    },
+    {
+      "type": "p",
+      "text": "最怪的不是它冒出來，是它留下來。同一場噴發，旁邊還冒出過兩座島。1965 年在它東北東 0.6 公里冒出的敘爾特林古爾島，同年 10 月一個風暴週就被浪完全沖掉。那年年底在它西南約 1 公里冒出的約爾尼爾島，撐到 1966 年 10 月底也不見了。"
+    },
+    {
+      "type": "p",
+      "text": "差別在噴出來的是什麼。一開始，1,155 到 1,180°C 的岩漿碰到約 10°C 的海水，被急速冷卻、炸成火山灰。火山灰像粗砂和小石子，鬆鬆的，浪一打就散。1963 到 64 年冬天的風暴浪，就把剛堆好的灰錐削出寬寬的平台。"
+    },
+    {
+      "type": "p",
+      "text": "轉折在 **1964 年 4 月 4 日**。前幾天風平浪靜，噴口四周堆起一圈火山灰牆，海水灌不進去了。從這天起，噴出來的不再是灰，改成整片流動的熔岩。熔岩一直流到 1965 年 5 月，在島的南半邊鋪出一面緩坡。1966 年 8 月又流了一輪，到 1967 年 6 月 5 日最後一次看到熔岩流動，整場噴發才結束，前後三年半多。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "photo",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Surtsey_in_1966.jpg",
+      "width": 640,
+      "height": 427,
+      "alt": "暮色中的火山地面。前景是一片暗色、凹凸不平的熔岩，中間幾個小小的錐形火山口，其中一個噴出橘紅色的火焰，附近有幾道發亮的熔岩細流。一陣淡藍灰色的煙往左飄過畫面。遠方海面上浮著一座灰色的小島，一頭高起、一頭拉得長長的。",
+      "caption": "1966 年 8 月 27 日，熔岩從島上三個小火山渣錐流出來。正是這種一層層蓋上去的熔岩，把鬆散的火山灰包住，島才沒被浪沖走。背景的小島，史密森尼學會全球火山計畫的圖說說是約爾尼爾，它沒流出熔岩，兩個月後就消失了。",
+      "credit": "Richie Williams／美國地質調查所（USGS），經史密森尼學會全球火山計畫，Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Surtsey_in_1966.jpg",
+      "made": "1966"
+    },
+    {
+      "type": "p",
+      "text": "研究這座島的學會說，救了它的有兩樣東西。第一樣是熔岩，它蓋住南邊和東邊的鬆火山灰。第二樣是火山灰自己變硬：灰裡的玄武岩玻璃碰到熱水會變質，把顆粒黏成硬石頭，叫**凝灰岩**。這件事快得出乎意料，10 年內約 64% 的火山灰已經黏成石頭。西邊沒有熔岩護著，浪一路往裡吃，吃到凝灰岩的核心才停，現在那裡是一道 120 公尺高的崖。"
+    },
+    {
+      "type": "h",
+      "text": "一年比一年小"
+    },
+    {
+      "type": "p",
+      "text": "留下來，不代表保得住。1967 年噴發剛停時，島約 2.66 平方公里，和龜山島差不多大，龜山島是 2.84 平方公里。2019 年實測只剩 1.25 平方公里，不到龜山島的一半，大約是 175 個標準足球場。"
+    },
+    {
+      "type": "table",
+      "title": "敘爾特塞島一年年變小",
+      "head": [
+        "年份",
+        "面積（平方公里）",
+        "剩下（以 1967 年為 100）"
+      ],
+      "rows": [
+        [
+          "1967（噴發剛停）",
+          "2.66",
+          "100"
+        ],
+        [
+          "1974",
+          "2.12",
+          "80"
+        ],
+        [
+          "2002",
+          "1.4",
+          "53"
+        ],
+        [
+          "2019",
+          "1.25",
+          "47"
+        ]
+      ],
+      "caption": "1967、1974、2019 年是冰島自然史研究所與國家測繪局用航照與 2019 年實地拍攝做成的地形模型算出的面積（Óskarsson 等，2020）；2002 年取自敘爾特塞研究學會。「剩下」一欄是本文依 1967 年面積自算、四捨五入。對照：龜山島 2.84 平方公里（行政院國情簡介）。"
+    },
+    {
+      "type": "p",
+      "text": "剛停的那幾年，海每年吃掉 3 到 20 公頃；近年平均每年約 1 公頃。冰島研究人員 2020 年用新的地形模型算過：照現在的速度，大約 100 年後，島會只剩那塊凝灰岩核心，之後可能還能撐上好幾百年。"
+    },
+    {
+      "type": "h",
+      "text": "搶著上去的人，和不准上去的島"
+    },
+    {
+      "type": "p",
+      "text": "剛冒出來的那幾週，倒是有人搶著上去。第一批是 12 月 6 日，法國週刊《巴黎競賽》派來的三個法國人，從赫馬島坐快艇登岸。12 月 9 日，冰島地名委員會把它命名為 Surtsey，取自北歐神話的火巨人蘇爾特，「ey」是冰島文的「島」。很多群島居民不服，他們想叫它 Vesturey，意思是西島。12 月 13 日，七個赫馬島的年輕人登島，立了一塊寫著 Vesturey 的牌子。火山一發作，他們就困在島上，靠本島來的人幫忙才獲救。"
+    },
+    {
+      "type": "p",
+      "text": "1965 年起，這裡劃成自然保留區。沒有書面許可不准上島，不准帶活的動物、植物和種子，垃圾一律帶走。1980 年代初起，每年上去的只有 6 到 10 位科學家、自然記者和攝影師，住在一間叫 Pálsbær 的研究小屋。島上從來沒有人定居，一般人只能從船上或飛機上看。"
+    },
+    {
+      "type": "figure",
+      "id": "f2",
+      "kind": "photo",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Surtsey_by_Brian_Gratwicke.jpg/1280px-Surtsey_by_Brian_Gratwicke.jpg",
+      "width": 1280,
+      "height": 842,
+      "alt": "陰天下灰藍色的海面上，一座低矮的深色島嶼橫在畫面中間。島的邊緣是一圈黑色的平直崖壁，浪在崖腳打出白色浪花；崖壁上方是褐色的緩坡，往右升成一座圓圓的山丘，山頂有一個很小的方形突起。山丘左邊的低處有一片淡淡的黃綠色。",
+      "caption": "2014 年 7 月 20 日從船上看敘爾特塞島。一般人不准上島，只能這樣從海上或空中看。島邊那圈黑色直崖是被浪切開的岸，後面隆起的是火山錐。",
+      "credit": "Brian Gratwicke，Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Surtsey_by_Brian_Gratwicke.jpg",
+      "made": "2014"
+    },
+    {
+      "type": "h",
+      "text": "上面活著什麼"
+    },
+    {
+      "type": "p",
+      "text": "不讓人上去，是為了看一件事：一塊全新、沒有生命的地，生物怎麼一種一種搬進來。這叫初級演替。把它列為世界遺產的 UNESCO，說它是一座「原始的天然實驗室」。第一隻昆蟲 1964 年 5 月就出現了。第一種高等植物是 1965 年在海岸線長出來的一種海邊小草。早年的植物都撐不過冬天，不是被沙埋，就是被冬浪沖走。第一株過冬成功的，是另一種長在海邊沙地、貼著地面爬的小草，在 1968 到 69 年那個冬天。現在它是島上最多的高等植物，大概有好幾百萬株。"
+    },
+    {
+      "type": "p",
+      "text": "真正讓島變綠的是**海鷗**。1980 年代中期，海鷗在南邊的熔岩上聚成一大群。海鳥從海裡把養分帶上岸，那一帶就長出了完整的植被。到 2004 年，島上記錄到 60 種維管束植物、89 種鳥、335 種無脊椎動物。"
+    },
+    {
+      "type": "p",
+      "text": "研究學會預估，植物種類還會增加，但不太可能到 100 種。島再縮下去，棲地少了，它會越來越像附近那些只有不到 10 種植物的小島。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Surtsey",
+      "publisher": "UNESCO World Heritage Centre",
+      "date": "",
+      "url": "https://whc.unesco.org/en/list/1267/",
+      "note": "[S1] 2026-12-11 讀全頁（頁面未標日期；2008 年列入）。32 km、1963–67、1964 年開始研究、1965 年第一種維管束植物、2004 年物種數、89 種鳥、335 種無脊椎動物、141 ha、標準 (ix)、禁止上島與潛水、侵蝕已讓面積減半、座標 N63 18 11 W20 36 8、保護區 3,370 ha 與緩衝區 3,190 ha。"
+    },
+    {
+      "title": "Nomination of Surtsey for the UNESCO World Heritage List",
+      "publisher": "Icelandic Institute of Natural History（Snorri Baldursson、Álfheiður Ingadóttir 編）",
+      "date": "2007",
+      "url": "https://whc.unesco.org/uploads/nominations/1267.pdf",
+      "note": "[S2] 讀第 1、2 章與 5 章相關段落。面積與高度（1967、2004）、水深 130 m、岩漿與海水溫度、1964-04-04 轉為熔岩、各次噴發日期、噴發總量、名字由來與《女先知的預言》第 52 節、科學家 1963-12-16 首次登島、每年 6–10 人、小屋 Pálsbær、跑道到 1976 年、赫馬島 18 km 與 4,200 人、大西洋中洋脊。"
+    },
+    {
+      "title": "Sitt af hverju um Surtseyjargosið（Some Facts about the Surtsey Eruption）",
+      "publisher": "Náttúrufræðingurinn 35:153–181（Sigurður Þórarinsson）",
+      "date": "1965",
+      "url": "https://archive.org/details/sittafhverjuumsu00thor",
+      "note": "[S3] 讀 Internet Archive 掃描本（冰島自然史博物館 Miscellaneous Papers 46 抽印本）的 OCR 全文：噴發前兆、1963-11-14 漁船伊斯萊弗二號廚師 7:15 看到煙與船長開近查看、10:30 煙柱 3.5 km、11-15 成島、12 月登島與命名、英文摘要。冰島文引文由本報自譯。"
+    },
+    {
+      "title": "The Surtsey Eruption 1963–1967",
+      "publisher": "Surtsey Research Society",
+      "date": "",
+      "url": "https://english.surtsey.is/surtseyjareldar-2/",
+      "note": "[S4] 2026-12-11 讀全頁（頁面未標日期）。距赫馬島約 18 km、海底 130 m、11-15 成島、1964 年 1 月底高 174 m、敘爾特林古爾與約爾尼爾的大小與消失日期、1967 年 2.7 km²、1.1 km³。"
+    },
+    {
+      "title": "Erosion of the Island",
+      "publisher": "Surtsey Research Society",
+      "date": "",
+      "url": "https://english.surtsey.is/rof/",
+      "note": "[S5] 2026-12-11 讀全頁（頁面未標日期）。1990 年風暴浪高、每年失去 3–20 ha 到約 1 ha、熔岩與凝灰岩救了島、西岸 120 m 凝灰岩崖、1975 年 2.0 km²、2002 年 1.4 km²（52%）、海底小丘深度、160 年模型、將來像 Bjarnarey。"
+    },
+    {
+      "title": "Higher Plants",
+      "publisher": "Surtsey Research Society",
+      "date": "",
+      "url": "https://english.surtsey.is/haplontur/",
+      "note": "[S6] 2026-12-11 讀全頁（頁面未標日期）。1965 年 sea rocket、1968–69 年第一株過冬的 sea sandwort、2002 年樣區、1995 年矮柳、不太可能到 100 種、赫馬島 150 種。"
+    },
+    {
+      "title": "Bird Life on Surtsey",
+      "publisher": "Surtsey Research Society",
+      "date": "",
+      "url": "https://english.surtsey.is/fuglar/",
+      "note": "[S7] 2026-12-11 讀全頁（頁面未標日期）。約 90 種鳥、1970 年第一批巢、到 2004 年 13 種繁殖鳥、海鸚 2004 年、海鷗聚落 1984 年開始形成、海鳥把養分帶上岸。"
+    },
+    {
+      "title": "The Arrival of Organisms",
+      "publisher": "Surtsey Research Society",
+      "date": "",
+      "url": "https://english.surtsey.is/adflutningur-lifvera/",
+      "note": "[S8] 2026-12-11 讀全頁（頁面未標日期）。種子靠海、風、鳥三條路；距赫馬島 18 km、距南岸 Landeyjasandur 32 km；1986 年海鷗族群後新植物增加。"
+    },
+    {
+      "title": "The Preservation of Surtsey",
+      "publisher": "Surtsey Research Society",
+      "date": "",
+      "url": "https://english.surtsey.is/fridun-surtseyjar/",
+      "note": "[S9] 2026-12-11 讀全頁（頁面未標日期）。1965 年劃為自然保留區、1974 與 2006 年更新、五條規定。"
+    },
+    {
+      "title": "Invertebrate Fauna on Surtsey",
+      "publisher": "Surtsey Research Society",
+      "date": "",
+      "url": "https://english.surtsey.is/skordyr/",
+      "note": "[S10] 2026-12-11 讀全頁（頁面未標日期）。1964 年 5 月第一隻昆蟲、1985 年海鷗聚落成形。"
+    },
+    {
+      "title": "Erosion and sedimentation in Surtsey island quantified from new DEMs",
+      "publisher": "Surtsey Research 14:63–77（Birgir V. Óskarsson、Kristján Jónasson、Guðmundur Valsson、Joaquín M. C. Belart）",
+      "date": "2020-06",
+      "url": "https://doi.org/10.33112/surtsey.14.5",
+      "note": "[S11] 讀全文 PDF（surtsey.is）。表 2 的 1967、1974、2019 年面積；10 年內約 64% 火山灰固結；海岸最多退 720 m、失去 1.8 km²；約 100 年後只剩凝灰岩核心。"
+    },
+    {
+      "title": "The land of ice and fire",
+      "publisher": "University of Waterloo, Wat On Earth（Alan V. Morgan）",
+      "date": "1997-05-24",
+      "url": "https://uwaterloo.ca/wat-on-earth/news/land-ice-and-fire",
+      "note": "[S12] 讀全文。只用於漁船船員聞到硫磺、船身晃動、以為有船出事、7:30 與 8:00 的情形（作者回顧，未註出處）。"
+    },
+    {
+      "title": "國情簡介：土地",
+      "publisher": "行政院（資料來源：內政部）",
+      "date": "2025-05-28",
+      "url": "https://www.ey.gov.tw/state/4447F4A951A1EC45/094b1d53-de8d-4393-bde6-ab092969cce4",
+      "note": "[S13] 龜山島 2.84 平方公里、台灣有效管轄面積 36,197 平方公里、澎湖群島由海底火山熔岩形成（比較用）。頁面內容日期 114/05/28。"
+    },
+    {
+      "title": "Stadium Infrastructure Regulations, Article 5: Field of play",
+      "publisher": "UEFA",
+      "date": "",
+      "url": "https://documents.uefa.com/r/PxVtjcYr9Ntgwd0wYgq2xw/snbCQQ1y5eRWxnjVf4WgnQ",
+      "note": "[S14] 第 3、4 級球場 105 m × 68 m（足球場換算用）。"
+    },
+    {
+      "title": "TAIPEI 101",
+      "publisher": "CTBUH The Skyscraper Center",
+      "date": "",
+      "url": "https://www.skyscrapercenter.com/taipei/taipei-101/117",
+      "note": "[S15] 建築高度 508 公尺（比較用）。"
+    },
+    {
+      "title": "Surtsey（place=island, way 25722129）",
+      "publisher": "OpenStreetMap／Nominatim",
+      "date": "",
+      "url": "https://www.openstreetmap.org/way/25722129",
+      "note": "[S16] spot 座標取 UNESCO 所列 N63°18′11″ W20°36′08″（63.3031, −20.6022）；2026-12-11 以 Nominatim 反查為冰島 Vestmannaeyjabær（is）。雷克雅維克（relation 2580605）、臺北車站與基隆車站座標也取自 Nominatim，只用於自算直線距離。"
+    },
+    {
+      "title": "Surtsey Research Society（English home）",
+      "publisher": "Surtsey Research Society",
+      "date": "",
+      "url": "https://english.surtsey.is/",
+      "note": "[S17] 2026-12-11 讀首頁各主題摘要；凝灰岩（palagonite tuff）形成一段。"
+    }
+  ]
+}
