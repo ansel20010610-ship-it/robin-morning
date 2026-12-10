@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "events": [
     {
       "id": "van-zweden-goerne-eso-2026",
@@ -674,41 +674,6 @@
         {
           "title": "巴哈靈感音樂文化協會節目頁",
           "url": "https://bachinspiration.org/events"
-        }
-      ]
-    },
-    {
-      "id": "venzago-gugnin-nso-2026",
-      "title": "凡薩戈、古寧與國家交響樂團",
-      "kind": "協奏曲",
-      "rating": 4,
-      "why": "舒曼《萊茵》配拉威爾G大調鋼琴協奏曲，兩首都是主流名作，由瑞士老將凡薩戈指揮NSO。開場另有兩首台灣作曲家的新作首演。",
-      "who": "馬利歐．凡薩戈（指揮）、安德烈．古寧（鋼琴）、國家交響樂團",
-      "program": "林智文《吓嘟・嗨咪呢》、顏名秀《山線尋客》（皆世界首演）；拉威爾《G大調鋼琴協奏曲》；舒曼《第三號交響曲「萊茵」》",
-      "price": "NT$500–3,600",
-      "note": "羅傑因健康因素退出，改由古寧；原票有效",
-      "shows": [
-        {
-          "date": "2026-12-10",
-          "time": "19:30",
-          "city": "台北",
-          "venue": "國家音樂廳",
-          "tickets": "https://www.opentix.life/event/2071788709521534976"
-        }
-      ],
-      "added": "2026-11-09",
-      "uids": [
-        "6a5125ec26b32427d0604183",
-        "ntch:31156"
-      ],
-      "sources": [
-        {
-          "title": "國家交響樂團節目頁",
-          "url": "https://npac-nso.org/concert-info/1113"
-        },
-        {
-          "title": "OPENTIX 節目頁",
-          "url": "https://www.opentix.life/event/2071788709521534976"
         }
       ]
     },

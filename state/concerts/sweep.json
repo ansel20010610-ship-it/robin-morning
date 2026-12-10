@@ -1,12 +1,10 @@
 {
-  "last": "2026-12-09",
-  "date": "2026-12-09",
+  "last": "2026-12-11",
+  "date": "2026-12-11",
   "sources": {
     "mna": {
       "urls": [
-        "https://www.mna.com.tw/concerts.html",
-        "https://www.mna.com.tw/concerts.html?page=2",
-        "https://www.mna.com.tw/concerts_detail.html?id=777"
+        "https://www.mna.com.tw/concerts.html"
       ],
       "seen": [
         {
@@ -15,45 +13,28 @@
           "id": "philharmonix-2026"
         },
         {
-          "title": "Lang Lang Piano Recital",
+          "title": "郎朗鋼琴獨奏會",
           "verdict": "已列入",
           "id": "lang-lang-recital-2026"
         },
         {
-          "title": "Currentzis and Utopia Orchestra",
-          "verdict": "不收",
-          "why": "頁面日期 11/25 已過"
-        },
-        {
-          "title": "Yuja Wang and Mahler Chamber Orchestra",
-          "verdict": "不收",
-          "why": "頁面日期 11/21 已過"
-        },
-        {
-          "title": "Thielemann and Staatskapelle Berlin",
-          "verdict": "不收",
-          "why": "頁面日期 11/21 已過"
-        },
-        {
-          "title": "DIANA KRALL",
-          "verdict": "不收",
-          "why": "爵士演唱，不在範圍"
-        },
-        {
           "title": "INTERSTELLAR LIVE",
           "verdict": "不收",
-          "why": "電影配樂"
+          "why": "1 電影配樂"
         },
         {
-          "title": "進擊的巨人世界巡演",
+          "title": "進擊的巨人世界巡迴",
           "verdict": "不收",
-          "why": "動漫配樂"
+          "why": "1 動漫配樂"
         }
       ]
     },
     "newaspect": {
       "urls": [
-        "https://www.newaspect.org.tw"
+        "https://www.newaspect.org.tw",
+        "https://www.newaspect.org.tw/argerichmartha2026",
+        "https://www.newaspect.org.tw/quintetolegrandtango",
+        "https://www.newaspect.org.tw/pianochopinproject"
       ],
       "seen": [
         {
@@ -62,117 +43,77 @@
           "id": "giltburg-beethoven-tso-2027"
         },
         {
+          "title": "阿格麗希音樂節",
+          "verdict": "不收",
+          "why": "已演完（11 月）"
+        },
+        {
+          "title": "皮亞佐拉五重奏",
+          "verdict": "不收",
+          "why": "已演完（10/3）"
+        },
+        {
           "title": "2026蕭邦計畫",
           "verdict": "不收",
-          "why": "已演完"
+          "why": "已演完（8 月）"
         },
         {
-          "title": "2026阿格麗希音樂節在台灣",
+          "title": "窩噗瘋一下",
           "verdict": "不收",
-          "why": "已演完"
-        },
-        {
-          "title": "2026皮亞佐拉五重奏",
-          "verdict": "不收",
-          "why": "下次再看：查不到場次與日期"
-        },
-        {
-          "title": "博赫丹盧茨小提琴",
-          "verdict": "不收",
-          "why": "下次再看：尚未啟售，缺日期與曲目"
+          "why": "1 非古典"
         }
       ]
     },
-    "ntt": {
-      "urls": [
-        "https://npac-ntt.org"
-      ],
-      "error": "網站維護中，沒有節目資訊"
-    },
     "news": {
       "queries": [
-        "交響樂團 來台 2027 音樂會",
+        "交響樂團 來台",
         "訪台 音樂會 國家音樂廳",
         "歌劇院 來台",
         "鋼琴家 來台 獨奏會",
         "音樂劇 原版 來台",
-        "跨年 音樂會 衛武營 新年音樂會 台中 貝九 12月",
-        "聖誕 音樂會 國家音樂廳 2026"
+        "貝九 12月",
+        "聖誕 音樂會 國家音樂廳",
+        "跨年 音樂會 衛武營",
+        "新年音樂會 台中"
       ],
       "urls": [
         "https://news.tvbs.com.tw/life/4031649"
       ],
       "seen": [
         {
-          "title": "MJ 麥可・傑克森（百老匯音樂劇）2027/4 台北流行音樂中心",
-          "verdict": "不收",
-          "why": "下次再看：缺演出日期與票價"
-        },
-        {
-          "title": "烏克蘭國家歌劇院管弦樂團貝九",
-          "verdict": "已列入",
-          "id": "ukraine-opera-beethoven9-2026"
-        },
-        {
-          "title": "萊比錫布商大廈管弦樂團",
-          "verdict": "已列入",
-          "id": "bach-st-matthew-leipzig-2027"
-        },
-        {
-          "title": "FFXIV 交響音樂會 2027/4",
-          "verdict": "不收",
-          "why": "電玩配樂"
-        },
-        {
-          "title": "郎朗鋼琴獨奏會",
+          "title": "郎朗聖誕雙場",
           "verdict": "已列入",
           "id": "lang-lang-recital-2026"
         },
         {
-          "title": "2026 台北愛樂聖誕《彌賽亞》",
+          "title": "維也納愛樂 10 月",
           "verdict": "不收",
-          "why": "2025 年場次，已過"
+          "why": "已演完"
+        },
+        {
+          "title": "MJ 麥可傑克森音樂劇 2027/4 台北流行音樂中心",
+          "verdict": "不收",
+          "why": "下次再看：原版百老匯完整製作，約 5 分，但場次與票價尚未公布"
         }
       ]
     },
-    "ntch": {
-      "auto": true,
-      "n": 136
-    },
-    "wwy": {
-      "auto": true,
-      "n": 122
-    },
     "udn": {
       "urls": [
-        "https://www.udnfunlife.com"
+        "https://udn.com/news/story/7266/9318331"
       ],
       "seen": [
         {
-          "title": "史瑞克音樂劇",
+          "title": "紐約之聲告別巡演",
           "verdict": "不收",
-          "why": "11/20–29 已演完"
+          "why": "2 爵士"
         }
-      ],
-      "error": "HTTP 429 讀不到；另以 WebSearch 只看到已演完的《史瑞克》，沒有 2027 節目"
+      ]
     },
     "tanart": {
       "urls": [
         "https://www.arsformosa.com.tw/h/News?key=895669656116"
       ],
-      "error": "30 秒沒有回應，讀不到"
-    },
-    "kham": {
-      "urls": [
-        "https://kham.com.tw"
-      ],
-      "seen": [
-        {
-          "title": "西貢小姐全本巡演周邊",
-          "verdict": "不收",
-          "why": "下次再看：只有周邊商品，缺演出日期"
-        }
-      ]
+      "error": "30 秒無回應"
     },
     "pbc": {
       "urls": [
@@ -205,47 +146,59 @@
           "id": "bavouzet-recital-2027"
         },
         {
-          "title": "馬丁．賈西亞．賈西亞鋼琴獨奏會 5/15 台北",
+          "title": "賈西亞",
           "verdict": "不收",
-          "why": "下次再看：查不到曲目與場次頁"
+          "why": "先前已判"
         },
         {
-          "title": "周善祥鋼琴獨奏會 6/7 台北",
+          "title": "周善祥",
           "verdict": "不收",
-          "why": "下次再看：查不到曲目與演出者資料"
+          "why": "先前已判"
         }
       ]
+    },
+    "kham": {
+      "urls": [
+        "https://www.kham.com.tw"
+      ],
+      "error": "HTTP 503"
+    },
+    "ntch": {
+      "auto": true,
+      "n": 134
+    },
+    "wwy": {
+      "auto": true,
+      "n": 122
+    },
+    "ntt": {
+      "auto": true,
+      "n": 39
     }
   },
   "looked": {
-    "mna": "2026-12-09",
-    "pbc": "2026-12-09",
-    "newaspect": "2026-12-09",
+    "mna": "2026-12-11",
+    "pbc": "2026-12-11",
+    "newaspect": "2026-12-11",
     "tanart": "2026-12-07",
     "kham": "2026-12-09",
-    "udn": "2026-12-01",
-    "ntch": "2026-12-09",
-    "ntt": "2026-12-07",
-    "wwy": "2026-12-09",
-    "news": "2026-12-09"
+    "udn": "2026-12-11",
+    "ntch": "2026-12-11",
+    "ntt": "2026-12-11",
+    "wwy": "2026-12-11",
+    "news": "2026-12-11"
   },
   "order": [
     "mna",
     "newaspect",
-    "ntt",
     "news",
     "udn",
     "tanart",
-    "kham",
-    "pbc"
+    "pbc",
+    "kham"
   ],
-  "asked": {
-    "news": 1,
-    "udn": 1
-  },
+  "asked": {},
   "calls": [
-    "05:36",
-    "05:37",
-    "05:37"
+    "05:36"
   ]
 }

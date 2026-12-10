@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "complete": false,
-  "note": "讀不到臺中國家歌劇院節目表（沒有節目卡）",
+  "note": "讀不到文化部開放資料（category 1：HTTP Error 404: ）",
   "incomplete_since": "2026-12-09",
   "dropped": {
     "ntch:30383": {
@@ -148,10 +148,31 @@
         "2027-05-08 高雄"
       ],
       "why": "標題含「親子」"
+    },
+    "ntt:c-IuYLfpR2sD9": {
+      "title": "《這一頁，寫下我們》2026 台中少年兒童合唱團音樂會",
+      "shows": [
+        "2026-12-11 台中"
+      ],
+      "why": "標題含「兒童」"
+    },
+    "ntt:c-cqzTyN0EFrW": {
+      "title": "親子公益音樂劇《部落英雄 大冒險2.0》",
+      "shows": [
+        "2027-01-02 台中",
+        "2027-01-03 台中"
+      ],
+      "why": "標題含「親子」"
+    },
+    "ntt:c-z5PUCALWGBK": {
+      "title": "2027聽孩子在唱歌 米可吉他親子音樂會",
+      "shows": [
+        "2027-02-13 台中"
+      ],
+      "why": "標題含「親子」"
     }
   },
   "program_asked": {
-    "gilbert-ndr-elbphil-2027": "2026-12-08",
     "zimerman-recital-2027": "2026-12-08"
   },
   "recheck": {
@@ -232,35 +253,35 @@
   },
   "sources": {
     "feed": {
-      "ok": true,
-      "note": ""
+      "ok": false,
+      "note": "category 1：HTTP Error 404: "
     },
     "opentix": {
       "ok": true,
       "note": "",
-      "new": 5,
-      "pages": 72,
+      "new": 8,
+      "pages": 75,
       "left": 0,
-      "newest": "2026-12-07"
+      "newest": "2026-12-08"
     },
     "venues": {
-      "ok": false,
-      "note": "臺中國家歌劇院節目表（沒有節目卡）",
+      "ok": true,
+      "note": "",
       "read": {
         "ntch": {
           "ok": true,
-          "n": 136,
+          "n": 134,
           "note": ""
         },
         "wwy": {
           "ok": true,
-          "n": 121,
+          "n": 122,
           "note": ""
         },
         "ntt": {
-          "ok": false,
-          "n": 0,
-          "note": "沒有節目卡"
+          "ok": true,
+          "n": 39,
+          "note": ""
         },
         "bach": {
           "ok": true,
@@ -271,12 +292,6 @@
     }
   },
   "log": [
-    {
-      "date": "2026-11-27",
-      "feed": true,
-      "opentix": true,
-      "venues": true
-    },
     {
       "date": "2026-11-28",
       "feed": true,
@@ -354,6 +369,12 @@
       "feed": true,
       "opentix": true,
       "venues": false
+    },
+    {
+      "date": "2026-12-11",
+      "feed": false,
+      "opentix": true,
+      "venues": true
     }
   ]
 }
