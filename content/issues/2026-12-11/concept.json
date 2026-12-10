@@ -2,12 +2,12 @@
   "column": "concept",
   "date": "2026-12-11",
   "title": "阿德勒的一千零一次，愛因斯坦的一次賭注",
-  "dek": "一個理論什麼都解釋得通，聽起來很厲害。1919 年的維也納，一個 17 歲的學生卻覺得，毛病就出在這裡。",
-  "brief": "可否證性是哲學家波普提出的一把尺：一個理論要算科學，得先講清楚什麼結果會證明它錯。1919 年，他在維也納看到兩件事：阿德勒的理論怎樣都說得通，愛因斯坦卻押上一個日食查得到的數字。日食量到星光偏了 1.98 角秒，愛因斯坦過關，但波普說，過關也不等於被證明是真的。",
+  "dek": "一個理論什麼都解釋得通，聽起來很厲害。1919 年的維也納，一個十幾歲的學生卻覺得，毛病就出在這裡。",
+  "brief": "可否證性是哲學家波普提出的一把尺：一個理論要算科學，得先講清楚什麼結果會證明它錯。1919 年，他在維也納看到兩件事：阿德勒的理論怎樣都說得通，愛因斯坦卻押上一個日食查得到的數字。索布拉爾最好的一台量到 1.98 角秒、普林西比 1.61，論文說都指向愛因斯坦的 1.75，但波普說，過關也不等於被證明是真的。",
   "topic_key": "concept:falsifiability",
   "form": "reverse",
   "voice": "tutor",
-  "updated_at": "2026-12-11T02:51:55+08:00",
+  "updated_at": "2026-12-11T02:58:32+08:00",
   "spoiler": null,
   "disclaimer": null,
   "hero": {
@@ -17,17 +17,17 @@
     "width": 1280,
     "height": 763,
     "alt": "黑白天文照片：黑色的圓形月面擋住太陽，周圍是向外散開的白色日冕，右上邊緣有一團突出的亮雲。黑色天空裡有幾顆小星，各用黃色圓圈圈起並標上英文星名，如 HR1403、67 Tauri、65 Tauri、69 Tauri；右下有紅線連起幾顆星，右上方印著淡淡的「Taurus」字樣。",
-    "caption": "1919 年 5 月 29 日的日全食，在巴西索布拉爾拍下的玻璃底片。黑色圓盤四周黃圈裡的小點，是金牛座的星：量它們此刻的位置，再和夜裡的位置比，就知道星光有沒有被太陽的重力拉彎。原版底片已遺失，這張是寄到德國海德堡天文台的複本，2019 年掃描修復；太陽右上方那團亮雲是日珥。",
+    "caption": "1919 年 5 月 29 日的日全食，在巴西索布拉爾拍下的玻璃底片。黑色圓盤四周黃圈裡的小點，是金牛座的星：量它們此刻的位置，再和夜裡的位置比，就知道星光有沒有被太陽的重力拉彎。原版底片已遺失，這張是寄到德國海德堡天文台的複本，經掃描、由 ESO 在 2019 年發布的修復影像；太陽右上方那團亮雲是日珥。",
     "credit": "ESO／Landessternwarte Heidelberg-Königstuhl／F. W. Dyson、A. S. Eddington、C. Davidson（Wikimedia Commons）",
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0",
     "source_url": "https://commons.wikimedia.org/wiki/File:Highest_resolution_image_of_the_1919_solar_eclipse_(potw1926a).jpg",
-    "made": "1919（底片）；2019（數位修復）"
+    "made": "1919（底片）；2019（ESO 發布修復影像）"
   },
   "body": [
     {
       "type": "p",
-      "text": "1919 到 1920 年的那個冬天，維也納一個 17 歲的學生得出一組結論。其中一條說：每個好的科學理論都是一道禁令，它禁止某些事發生，禁止得越多，理論越好。"
+      "text": "1919 到 1920 年的那個冬天，維也納一個 17 歲的學生得出一組結論。其中一條說：每個好的科學理論都是一道禁令。意思是：好理論要講明哪些事不准發生，真發生了，它就錯了。"
     },
     {
       "type": "p",
@@ -77,7 +77,7 @@
     },
     {
       "type": "p",
-      "text": "這為什麼不夠？波普舉了兩個相反的人：一個把孩子推下水想淹死他，一個冒著生命危險去救孩子。阿德勒會說兩人都有自卑感，一個要向自己證明敢犯罪，一個要證明敢救人。換成佛洛伊德，也能各給一個說法。波普說，他想不出有哪一種人類行為，是這兩個理論之一解釋不了的。"
+      "text": "這為什麼不夠？波普舉了兩個相反的人：一個把孩子推下水想淹死他，一個捨命去救孩子。阿德勒會說兩人都有自卑感，一個要向自己證明敢犯罪，一個要證明敢救人。換成佛洛伊德，也能各給一個說法。波普說，他想不出有哪一種人類行為，是這兩個理論之一解釋不了的。"
     },
     {
       "type": "p",
@@ -93,11 +93,11 @@
     },
     {
       "type": "p",
-      "text": "怎麼查？平常白天太陽太亮，看不到旁邊的星；日全食時才拍得到。再在夜裡拍同一片星空，兩張一比，星的位置如果被推離太陽一點點，就是星光被拉彎了。頭圖就是 1919 年 5 月 29 日那次日全食的底片。"
+      "text": "怎麼查？平常白天太陽太亮，看不到旁邊的星；日全食時才拍得到。再在夜裡拍同一片星空，兩張一比，星的位置如果被推離太陽一點點，就是星光被拉彎了。頭圖是 1919 年 5 月 29 日日全食底片複本的修復影像。"
     },
     {
       "type": "p",
-      "text": "觀測隊分兩路，一路到巴西北部的索布拉爾，一路到非洲西岸外海的普林西比島。論文事先列好三種答案，單位是角秒，1 角秒是 1 度的 3600 分之一：光不受重力影響，偏 0；照牛頓式的算法，太陽邊緣的星往外偏 0.87；照愛因斯坦，偏 1.75，剛好兩倍。"
+      "text": "觀測隊分兩路，一路到巴西北部的索布拉爾，一路到非洲西岸外海的普林西比島。論文開頭列出三種可能，單位是角秒，1 角秒是 1 度的 3600 分之一：光不受重力影響，偏 0；照牛頓式的算法，太陽邊緣的星往外偏 0.87；照愛因斯坦，偏 1.75，剛好兩倍。"
     },
     {
       "type": "p",
@@ -111,12 +111,12 @@
     },
     {
       "type": "p",
-      "text": "結果，索布拉爾那台 4 吋鏡影像最好，量到 1.98 角秒；普林西比多半被雲擋住，量到 1.61。論文說兩者都指向 1.75。波普也承認，當時的儀器還不夠讓人完全確定，但這個理論顯然有可能被駁倒，這就夠了。下圖把兩個場面並排，上半的框外是空的。"
+      "text": "結果，索布拉爾那台 4 吋鏡影像最好，量到 1.98 角秒；普林西比多半被雲擋住，量到 1.61。論文說兩者都指向 1.75。波普也承認，當時的儀器還不夠讓人完全確定，但這個理論顯然有可能被駁倒，這就夠了。"
     },
     {
       "type": "svg",
       "title": "一個什麼都說得通，一個說了什麼不准發生",
-      "svg": "<svg viewBox=\"0 0 640 420\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"上半：阿德勒的理論把推孩子下水和捨身救孩子兩種相反的行為都解釋成自卑感，框外沒有任何行為。下半：一條0到2.4角秒的數線，標出三種預測：不受重力0、牛頓式0.87、愛因斯坦1.75；上方標出1919年的量測：索布拉爾4吋鏡1.98（正負0.12）、普林西比1.61（正負0.30），以及失焦、權重低的索布拉爾另一台0.93。\"><text x=\"320\" y=\"28\" font-size=\"16\" text-anchor=\"middle\" class=\"ink\">阿德勒的理論：兩種相反的行為，都說得通</text><rect x=\"40\" y=\"44\" width=\"560\" height=\"134\" rx=\"12\" class=\"soft\"/><line x1=\"320\" y1=\"60\" x2=\"320\" y2=\"140\" class=\"muted\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><text x=\"180\" y=\"88\" font-size=\"15\" text-anchor=\"middle\" class=\"ink\">把孩子推下水</text><text x=\"180\" y=\"116\" font-size=\"14\" text-anchor=\"middle\" class=\"accent\">自卑感：要證明自己敢犯罪</text><text x=\"460\" y=\"88\" font-size=\"15\" text-anchor=\"middle\" class=\"ink\">捨身救孩子</text><text x=\"460\" y=\"116\" font-size=\"14\" text-anchor=\"middle\" class=\"accent\">自卑感：要證明自己敢救人</text><text x=\"320\" y=\"162\" font-size=\"13\" text-anchor=\"middle\" class=\"muted\">想得到的行為，沒有一種落在框外</text><text x=\"320\" y=\"216\" font-size=\"16\" text-anchor=\"middle\" class=\"ink\">愛因斯坦的理論：星光該偏多少（角秒）</text><line x1=\"70\" y1=\"340\" x2=\"610\" y2=\"340\" class=\"ink\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"336\" x2=\"80.0\" y2=\"344\" class=\"muted\" stroke-width=\"1\"/><text x=\"80.0\" y=\"358\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">0</text><line x1=\"188.3\" y1=\"336\" x2=\"188.3\" y2=\"344\" class=\"muted\" stroke-width=\"1\"/><text x=\"188.3\" y=\"358\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">0.5</text><line x1=\"296.7\" y1=\"336\" x2=\"296.7\" y2=\"344\" class=\"muted\" stroke-width=\"1\"/><text x=\"296.7\" y=\"358\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">1</text><line x1=\"405.0\" y1=\"336\" x2=\"405.0\" y2=\"344\" class=\"muted\" stroke-width=\"1\"/><text x=\"405.0\" y=\"358\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">1.5</text><line x1=\"513.3\" y1=\"336\" x2=\"513.3\" y2=\"344\" class=\"muted\" stroke-width=\"1\"/><text x=\"513.3\" y=\"358\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">2</text><path d=\"M80.0 333 l7 7 l-7 7 l-7 -7 z\" class=\"muted\"/><text x=\"73.0\" y=\"384\" font-size=\"14\" text-anchor=\"start\" class=\"ink\">不受重力：0</text><path d=\"M268.5 333 l7 7 l-7 7 l-7 -7 z\" class=\"muted\"/><text x=\"268.5\" y=\"384\" font-size=\"14\" text-anchor=\"middle\" class=\"ink\">牛頓式：0.87</text><path d=\"M459.2 333 l7 7 l-7 7 l-7 -7 z\" class=\"accent\"/><text x=\"459.2\" y=\"384\" font-size=\"14\" text-anchor=\"middle\" class=\"accent\">愛因斯坦：1.75</text><text x=\"320\" y=\"410\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">◆ 1919 年事先列出的三種答案　● 日食當天量到的</text><line x1=\"363.8\" y1=\"268\" x2=\"493.8\" y2=\"268\" class=\"ink\" stroke-width=\"2\"/><line x1=\"363.8\" y1=\"263\" x2=\"363.8\" y2=\"273\" class=\"ink\" stroke-width=\"2\"/><line x1=\"493.8\" y1=\"263\" x2=\"493.8\" y2=\"273\" class=\"ink\" stroke-width=\"2\"/><circle cx=\"428.8\" cy=\"268\" r=\"5\" class=\"ink\"/><text x=\"428.8\" y=\"254\" font-size=\"13\" text-anchor=\"middle\" class=\"ink\">普林西比 1.61±0.30</text><line x1=\"483.0\" y1=\"308\" x2=\"535.0\" y2=\"308\" class=\"ink\" stroke-width=\"2\"/><line x1=\"483.0\" y1=\"303\" x2=\"483.0\" y2=\"313\" class=\"ink\" stroke-width=\"2\"/><line x1=\"535.0\" y1=\"303\" x2=\"535.0\" y2=\"313\" class=\"ink\" stroke-width=\"2\"/><circle cx=\"509.0\" cy=\"308\" r=\"5\" class=\"ink\"/><text x=\"509.0\" y=\"294\" font-size=\"13\" text-anchor=\"middle\" class=\"ink\">索布拉爾 1.98±0.12</text><circle cx=\"281.5\" cy=\"308\" r=\"5\" class=\"muted\"/><text x=\"281.5\" y=\"278\" font-size=\"13\" text-anchor=\"middle\" class=\"muted\">索布拉爾另一台 0.93</text><text x=\"281.5\" y=\"294\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">（底片失焦，論文幾乎不採信）</text></svg>",
+      "svg": "<svg viewBox=\"0 0 640 420\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"上半：阿德勒的理論把推孩子下水和捨身救孩子兩種相反的行為都解釋成自卑感，框外沒有任何行為。下半：一條0到2.4角秒的數線，標出三種預測：不受重力0、牛頓式0.87、愛因斯坦1.75；上方標出1919年的量測：索布拉爾4吋鏡1.98（正負0.12）、普林西比1.61（正負0.30），以及失焦、權重低的索布拉爾另一台0.93。\"><text x=\"320\" y=\"28\" font-size=\"16\" text-anchor=\"middle\" class=\"ink\">阿德勒的理論：兩種相反的行為，都說得通</text><rect x=\"40\" y=\"44\" width=\"560\" height=\"134\" rx=\"12\" class=\"soft\"/><line x1=\"320\" y1=\"60\" x2=\"320\" y2=\"140\" class=\"muted\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><text x=\"180\" y=\"88\" font-size=\"15\" text-anchor=\"middle\" class=\"ink\">把孩子推下水</text><text x=\"180\" y=\"116\" font-size=\"14\" text-anchor=\"middle\" class=\"accent\">自卑感：要證明自己敢犯罪</text><text x=\"460\" y=\"88\" font-size=\"15\" text-anchor=\"middle\" class=\"ink\">捨身救孩子</text><text x=\"460\" y=\"116\" font-size=\"14\" text-anchor=\"middle\" class=\"accent\">自卑感：要證明自己敢救人</text><text x=\"320\" y=\"162\" font-size=\"13\" text-anchor=\"middle\" class=\"muted\">想得到的行為，沒有一種落在框外</text><text x=\"320\" y=\"216\" font-size=\"16\" text-anchor=\"middle\" class=\"ink\">愛因斯坦的理論：星光該偏多少（角秒）</text><line x1=\"70\" y1=\"340\" x2=\"610\" y2=\"340\" class=\"ink\" stroke-width=\"1.5\"/><line x1=\"80.0\" y1=\"336\" x2=\"80.0\" y2=\"344\" class=\"muted\" stroke-width=\"1\"/><text x=\"80.0\" y=\"358\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">0</text><line x1=\"188.3\" y1=\"336\" x2=\"188.3\" y2=\"344\" class=\"muted\" stroke-width=\"1\"/><text x=\"188.3\" y=\"358\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">0.5</text><line x1=\"296.7\" y1=\"336\" x2=\"296.7\" y2=\"344\" class=\"muted\" stroke-width=\"1\"/><text x=\"296.7\" y=\"358\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">1</text><line x1=\"405.0\" y1=\"336\" x2=\"405.0\" y2=\"344\" class=\"muted\" stroke-width=\"1\"/><text x=\"405.0\" y=\"358\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">1.5</text><line x1=\"513.3\" y1=\"336\" x2=\"513.3\" y2=\"344\" class=\"muted\" stroke-width=\"1\"/><text x=\"513.3\" y=\"358\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">2</text><path d=\"M80.0 333 l7 7 l-7 7 l-7 -7 z\" class=\"muted\"/><text x=\"73.0\" y=\"384\" font-size=\"14\" text-anchor=\"start\" class=\"ink\">不受重力：0</text><path d=\"M268.5 333 l7 7 l-7 7 l-7 -7 z\" class=\"muted\"/><text x=\"268.5\" y=\"384\" font-size=\"14\" text-anchor=\"middle\" class=\"ink\">牛頓式：0.87</text><path d=\"M459.2 333 l7 7 l-7 7 l-7 -7 z\" class=\"accent\"/><text x=\"459.2\" y=\"384\" font-size=\"14\" text-anchor=\"middle\" class=\"accent\">愛因斯坦：1.75</text><text x=\"320\" y=\"410\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">◆ 1919 年事先列出的三種答案　● 日食當天量到的</text><line x1=\"363.8\" y1=\"268\" x2=\"493.8\" y2=\"268\" class=\"ink\" stroke-width=\"2\"/><line x1=\"363.8\" y1=\"263\" x2=\"363.8\" y2=\"273\" class=\"ink\" stroke-width=\"2\"/><line x1=\"493.8\" y1=\"263\" x2=\"493.8\" y2=\"273\" class=\"ink\" stroke-width=\"2\"/><circle cx=\"428.8\" cy=\"268\" r=\"5\" class=\"ink\"/><text x=\"428.8\" y=\"254\" font-size=\"13\" text-anchor=\"middle\" class=\"ink\">普林西比 1.61±0.30</text><line x1=\"483.0\" y1=\"308\" x2=\"535.0\" y2=\"308\" class=\"ink\" stroke-width=\"2\"/><line x1=\"483.0\" y1=\"303\" x2=\"483.0\" y2=\"313\" class=\"ink\" stroke-width=\"2\"/><line x1=\"535.0\" y1=\"303\" x2=\"535.0\" y2=\"313\" class=\"ink\" stroke-width=\"2\"/><circle cx=\"509.0\" cy=\"308\" r=\"5\" class=\"ink\"/><text x=\"509.0\" y=\"294\" font-size=\"13\" text-anchor=\"middle\" class=\"ink\">索布拉爾 1.98±0.12</text><circle cx=\"281.5\" cy=\"308\" r=\"5\" class=\"muted\"/><text x=\"281.5\" y=\"278\" font-size=\"13\" text-anchor=\"middle\" class=\"muted\">索布拉爾另一台 0.93</text><text x=\"281.5\" y=\"294\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">（底片失焦，權重很低）</text></svg>",
       "caption": "上半依波普〈科學：猜想與反駁〉轉述的兩個例子；下半的三種預測與三組量測取自 Dyson、Eddington、Davidson 1920 年的日食論文（第 1、39 節），數線按比例，誤差線是論文列的機率誤差（probable error）。1 角秒是 1 度的 3600 分之一。",
       "credit": "本報原創圖解"
     },
@@ -130,7 +130,7 @@
     },
     {
       "type": "p",
-      "text": "波普在《科學發現的邏輯》這本書裡，拿天鵝講背後的邏輯。「所有天鵝都是白的」是講「全部」的話，叫全稱陳述。看過一萬隻白天鵝也推不出它，下一隻可能就不是白的；可是看到一隻不白的，它就錯了，這一步是純粹的演繹。"
+      "text": "波普在《科學發現的邏輯》裡，拿天鵝講背後的邏輯。「所有天鵝都是白的」是講「全部」的話，叫全稱陳述。白天鵝看得再多也推不出它，下一隻可能就不是白的；可是看到一隻不白的，它就錯了，這一步是純粹的演繹。"
     },
     {
       "type": "p",
@@ -179,7 +179,7 @@
     },
     {
       "type": "p",
-      "text": "你讀牙周論文天天碰到同一個形狀。12 月 7 日本欄講 P 值，提到費雪說虛無假設只能被推翻、不能被證明，這和白天鵝是同一種不對稱。這條線是我接的，兩人都沒這樣說。",
+      "text": "你讀牙周論文天天碰到同一個形狀。12 月 7 日本欄講 P 值時提過費雪的話：虛無假設只能被推翻、不能被證明。這和白天鵝是同一種不對稱；把波普和費雪連起來，是本報自己的看法。",
       "tag": "推論"
     },
     {
@@ -222,7 +222,14 @@
       "publisher": "Karl R. Popper，Basic Books（紐約）；Stephen Hicks 教學網站存的 PDF 本",
       "date": "1962",
       "url": "https://www.stephenhicks.org/wp-content/uploads/2024/02/PopperK-Science-as-Falsification-text-full.pdf",
-      "note": "第一、二節全文：1919 年的維也納、阿德勒「thousandfold experience」、推孩子下水與捨身救人、愛因斯坦預測的「risk」、七條結論與總結句、占星術與馬克思主義、精神分析不可檢驗、不科學不等於無意義；註 1（一半效應可由古典理論推出）、註 8（水星近日點與不對稱）；第四節休謨與 1923 年。講稿原是 1953 年夏天在劍橋彼得學院的演講，1957 年以 Philosophy of Science: a Personal Report 刊於 British Philosophy in Mid-Century（C. A. Mace 編）。"
+      "note": "第一、二節全文：1919 年的維也納、阿德勒「thousandfold experience」、推孩子下水與捨身救人、愛因斯坦預測的「risk」、七條結論與總結句、占星術與馬克思主義、精神分析不可檢驗、不科學不等於無意義；註 1（一半效應可由古典理論推出）、註 8（水星近日點與不對稱）；第四節休謨與 1923 年。此本沒有首頁出處註，講稿來歷見下一條。"
+    },
+    {
+      "title": "Science: Conjectures and Refutations（Conjectures and Refutations 第一章）",
+      "publisher": "Karl R. Popper；Error Statistics Philosophy 網站存的 1962 年版第一章 PDF 本",
+      "date": "1962",
+      "url": "https://errorstatistics.com/wp-content/uploads/2023/01/popper_cr_1962_chapter1.pdf",
+      "note": "首頁出處註：講稿原是 1953 年夏天在劍橋彼得學院的演講，屬英國文化協會辦的當代英國哲學課程；1957 年以 Philosophy of Science: a Personal Report 刊於 British Philosophy in Mid-Century（C. A. Mace 編）。"
     },
     {
       "title": "The Logic of Scientific Discovery",
