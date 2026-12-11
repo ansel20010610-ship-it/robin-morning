@@ -108,13 +108,13 @@
 .bl-meet .bl-ring.is-sure .bl-ring-glow { animation: bl-mt-sure 1.5s ease-in-out infinite; }
 @keyframes bl-mt-sure { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 @keyframes bl-mt-destined { 0%, 100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.28); } }
-/* 曲目牌：跟異色、形態的小金牌同一排（三樣都有時排第二行）；音叉一線是素色紙牌、墨色字 */
+/* 曲目牌：跟異色、形態的小金牌同一排（三樣都有時排第二行）；音叉一線是深色漆牌、描金字（跟紙籤同一套，不用白底） */
 .bl-meet .bl-mt-tags { flex-wrap: wrap; row-gap: 5px; }
 .bl-mt-tag-tune { max-width: 100%; letter-spacing: .1em; padding: 0 9px 0 8px; gap: 5px; color: #5a1a10; }
 .bl-mt-tag-tune > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bl-mt-tg { flex: none; width: 9px; height: 13px; display: block; }
-.bl-mt-tag-tune.is-fork { color: #2b2440; background: linear-gradient(180deg, #faf5e8, #e9dfc8); box-shadow: inset 0 0 0 .6px rgba(43, 36, 64, .55), 0 1px 1.5px rgba(40, 24, 6, .3); text-shadow: none; }
-.bl-mt-tag-tune.is-fork::after { border-color: rgba(43, 36, 64, .3); }
+.bl-mt-tag-tune.is-fork { color: #f1d68e; background: linear-gradient(180deg, #3b2513, #1f1208); box-shadow: inset 0 0 0 .6px rgba(232, 196, 120, .7), inset 0 1px 0 rgba(255, 230, 170, .18), 0 1px 2px rgba(0, 0, 0, .55); text-shadow: 0 1px 0 rgba(0, 0, 0, .6); }
+.bl-mt-tag-tune.is-fork::after { border-color: rgba(232, 196, 120, .3); }
 
 /* ——— 社長 12-11 勾選：遭遇畫面寫字（名牌、每一拋的結果、道具與三格的名字）。字最小 12 px；名牌與紙籤的字體跟百靈誌其他名字一樣用 Shippori Mincho B1（缺字落到 Noto Serif TC）；緞帶是整句話、有「，」又有 Shippori 缺的「拋」，留在 Noto Serif TC（標點置中、不混字）；都不吃點擊 ——— */
 /* 名牌：鏡框上方一塊黃銅牌（牌面照 try.js plaqueSvg：斜角、黃銅、斜光、內框、兩顆螺絲）；牠現身才落下來（meet.js showPlate） */
