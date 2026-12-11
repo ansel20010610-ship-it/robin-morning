@@ -5,7 +5,7 @@
  "dek": "同一個樂章，1926 年的錄音約 7 分鐘，後來有人拉到 15 分鐘。到底該多慢？",
  "brief": "馬勒《第五號交響曲》的慢樂章 Adagietto，1926 年的錄音約 7 分鐘，後來有人拉到 15 分鐘。傳說它是馬勒寫給妻子阿爾瑪的情書，但這說法來自指揮 Mengelberg 的轉述。它在 1968 年甘迺迪的葬禮和電影《魂斷威尼斯》裡都響過。",
  "topic_key": "music:mahler-5",
- "updated_at": "2026-12-12T00:51:26+08:00",
+ "updated_at": "2026-12-12T00:57:25+08:00",
  "spoiler": null,
  "disclaimer": null,
  "form": "number",
@@ -28,7 +28,7 @@
  "body": [
   {
    "type": "p",
-   "text": "**7 分鐘**。1926 年，荷蘭指揮 **Mengelberg** 錄下馬勒《第五號交響曲》裡的一個慢樂章，唱片上的長度約 7 分鐘。幾十年後，卡拉揚（Herbert von Karajan）帶柏林愛樂錄同一個樂章，用了 11 分 53 秒。Haitink 1988 年錄的是 13 分 55 秒，Scherchen 1964 年在費城的現場是 15 分 15 秒。同一首曲子，同樣的音符，時間差了一倍多。"
+   "text": "**7 分鐘**。1926 年，荷蘭指揮 **Mengelberg**（馬勒的好友）錄下馬勒《第五號交響曲》裡的一個慢樂章，唱片上的長度約 7 分鐘。幾十年後，指揮卡拉揚（Herbert von Karajan）帶柏林愛樂錄同一個樂章，用了 11 分 53 秒。另外兩位指揮更慢：Haitink 1988 年錄的是 13 分 55 秒，Scherchen 1964 年在費城的現場是 15 分 15 秒。同一首曲子，同樣的音符，時間差了一倍多。"
   },
   {
    "type": "p",
@@ -42,7 +42,7 @@
    "type": "svg",
    "title": "同一個樂章，從 7 分鐘到 15 分鐘",
    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 290\" role=\"img\" aria-label=\"橫條圖，比較馬勒《第五號交響曲》Adagietto 樂章的演奏長度：Mengelberg 1926 年 7 分 15 秒，Rattle 9 分 32 秒，Karajan 1973 年 11 分 53 秒，Haitink 1988 年 13 分 55 秒，Scherchen 1964 年現場 15 分 15 秒。最短的 Mengelberg 一條畫成酒紅色，約為最長那條的一半。\"><text class=\"ink\" x=\"16\" y=\"24\" font-size=\"14\" font-weight=\"bold\">同一個慢板樂章，演奏要花多久</text><text class=\"muted\" x=\"16\" y=\"44\" font-size=\"11\">《第五號交響曲》第四樂章 Adagietto，單位：分：秒</text><line class=\"muted\" x1=\"214.0\" y1=\"58\" x2=\"214.0\" y2=\"262\" stroke-width=\"1\"/><text class=\"muted\" x=\"214.0\" y=\"278\" font-size=\"10\" text-anchor=\"middle\">0 分</text><line class=\"muted\" x1=\"334.0\" y1=\"58\" x2=\"334.0\" y2=\"262\" stroke-width=\"1\"/><text class=\"muted\" x=\"334.0\" y=\"278\" font-size=\"10\" text-anchor=\"middle\">5 分</text><line class=\"muted\" x1=\"454.0\" y1=\"58\" x2=\"454.0\" y2=\"262\" stroke-width=\"1\"/><text class=\"muted\" x=\"454.0\" y=\"278\" font-size=\"10\" text-anchor=\"middle\">10 分</text><line class=\"muted\" x1=\"574.0\" y1=\"58\" x2=\"574.0\" y2=\"262\" stroke-width=\"1\"/><text class=\"muted\" x=\"574.0\" y=\"278\" font-size=\"10\" text-anchor=\"middle\">15 分</text><text class=\"ink\" x=\"16\" y=\"79\" font-size=\"12\">Mengelberg 1926</text><text class=\"muted\" x=\"16\" y=\"93\" font-size=\"10\">阿姆斯特丹 Concertgebouw 管弦樂團</text><rect class=\"accent\" x=\"214\" y=\"64\" width=\"174.0\" height=\"30\"/><text class=\"ink\" x=\"394.0\" y=\"84\" font-size=\"13\" font-weight=\"bold\">7:15</text><text class=\"ink\" x=\"16\" y=\"119\" font-size=\"12\">Rattle</text><text class=\"muted\" x=\"16\" y=\"133\" font-size=\"10\">柏林愛樂</text><rect class=\"soft\" x=\"214\" y=\"104\" width=\"228.8\" height=\"30\"/><text class=\"ink\" x=\"448.8\" y=\"124\" font-size=\"13\" font-weight=\"bold\">9:32</text><text class=\"ink\" x=\"16\" y=\"159\" font-size=\"12\">Karajan 1973</text><text class=\"muted\" x=\"16\" y=\"173\" font-size=\"10\">柏林愛樂</text><rect class=\"soft\" x=\"214\" y=\"144\" width=\"285.2\" height=\"30\"/><text class=\"ink\" x=\"505.2\" y=\"164\" font-size=\"13\" font-weight=\"bold\">11:53</text><text class=\"ink\" x=\"16\" y=\"199\" font-size=\"12\">Haitink 1988</text><text class=\"muted\" x=\"16\" y=\"213\" font-size=\"10\">柏林愛樂</text><rect class=\"soft\" x=\"214\" y=\"184\" width=\"334.0\" height=\"30\"/><text class=\"ink\" x=\"554.0\" y=\"204\" font-size=\"13\" font-weight=\"bold\">13:55</text><text class=\"ink\" x=\"16\" y=\"239\" font-size=\"12\">Scherchen 1964 現場</text><text class=\"muted\" x=\"16\" y=\"253\" font-size=\"10\">費城管弦樂團</text><rect class=\"soft\" x=\"214\" y=\"224\" width=\"366.0\" height=\"30\"/><text class=\"ink\" x=\"586.0\" y=\"244\" font-size=\"13\" font-weight=\"bold\">15:15</text></svg>",
-   "caption": "原創示意：長度取自唱片曲目表與維基百科，同一曲目各處寫法略有出入（Mengelberg 1926 年一面，Pristine 曲目表 7:15、維基百科 7:04，圖用 7:15）。Rattle 9:32 見 Apple Music Classical；Karajan 11:53 見 Deutsche Grammophon STAGE+；Haitink 13:55（柏林愛樂，1988）與 Scherchen 15:15（費城管弦樂團現場，1964）見英文維基百科，未另核對。",
+   "caption": "原創示意：長度取自唱片曲目表與維基百科。Mengelberg 1926 年這一個樂章，Pristine 唱片冊子寫 7:15，維基百科寫 7:04，差 11 秒，原因不詳；圖用唱片冊子的 7:15。Rattle 9:32 見 Apple Music Classical；Karajan 11:53 見 Deutsche Grammophon STAGE+；Haitink 13:55（柏林愛樂，1988）與 Scherchen 15:15（費城管弦樂團現場，1964）見英文維基百科，其他資料寫在 15 到 16 分之間。",
    "credit": "原創圖解；數據來源 Pristine Classical、Apple Music Classical、Deutsche Grammophon、英文維基百科"
   },
   {
@@ -51,7 +51,7 @@
   },
   {
    "type": "p",
-   "text": "因為馬勒在譜上只寫了一個德文詞：**Sehr langsam**，「很慢」。沒有寫幾分鐘，所以每個指揮自己決定。後來的錄音多半往慢的方向走，像 Rattle 是 9 分 32 秒，卡拉揚是 11 分 53 秒。"
+   "text": "因為馬勒在譜上只寫了一個德文詞：**Sehr langsam**，「很慢」。沒有寫幾分鐘，所以每個指揮自己決定。後來的錄音有不少拉得更長：卡拉揚 11 分 53 秒，Haitink 13 分 55 秒。"
   },
   {
    "type": "p",
@@ -65,7 +65,7 @@
    "width": 1280,
    "height": 1221,
    "alt": "一頁褐色相簿，中間貼著一張泛黃的老照片：三個穿深色長大衣、戴帽子的男人並肩走在一條空曠的沙土路上，路旁是灌木和樹叢，天空空白；照片下緣有手寫的地名和「1906」。",
-   "caption": "1906 年 3 月，Mengelberg、馬勒與 Alphons Diepenbrock 三人在荷蘭的 Valkeveen（Commons 說明如此寫，三人的站位未註明）。Mengelberg 是阿姆斯特丹 Concertgebouw 管弦樂團的指揮，1902 年與馬勒結識，後來在 Concertgebouw 立下演馬勒作品的傳統；Adagietto 的「情書」說法，就是他留下的。",
+   "caption": "1906 年 3 月，Mengelberg、馬勒與 Alphons Diepenbrock 三人在荷蘭的 Valkeveen（Commons 說明如此寫，三人的站位未註明）。Mengelberg 是阿姆斯特丹 Concertgebouw 管弦樂團的指揮，1902 年與馬勒結識；Adagietto 的「情書」說法，就是他留下的。",
    "credit": "不詳攝影者；荷蘭國家博物館（Rijksmuseum）館藏 RP-F-2015-4-11-2，經 Wikimedia Commons 上傳",
    "license": "Public domain",
    "license_url": "",
@@ -82,11 +82,11 @@
   },
   {
    "type": "p",
-   "text": "說法的來源是 Mengelberg。他在自己的樂譜上留了筆記，說這個樂章是馬勒向阿爾瑪示愛。Mahler Foundation 的導聽頁寫得很小心：是 Mengelberg「聲稱」阿爾瑪告訴他，馬勒在兩人交往時，把寫好的手稿當情書寄給她。拉格朗日（Henry-Louis de La Grange）就問過：如果是真的，阿爾瑪為什麼在她談馬勒的文字裡，一次都沒提過？"
+   "text": "說法的來源是 Mengelberg。他在自己的樂譜上留了筆記，說這個樂章是馬勒向阿爾瑪示愛。Mahler Foundation 的導聽頁寫得很小心：是 Mengelberg「聲稱」阿爾瑪告訴他，馬勒在兩人交往時，把寫好的手稿當情書寄給她。導聽頁還引了一個質疑：如果是真的，阿爾瑪為什麼在她談馬勒的文字裡，一次都沒提過？"
   },
   {
    "type": "p",
-   "text": "另一條線索是一首小詩。維基百科說，依阿爾瑪寫給 Mengelberg 的一封信，馬勒留下了這首詩，被手抄在 Mengelberg 的指揮譜上，現在收在荷蘭音樂研究所。"
+   "text": "另外有一首小詩，據說是馬勒留給阿爾瑪的，手抄在 Mengelberg 的指揮譜上，現在收在荷蘭音樂研究所。它的來歷，靠的也是阿爾瑪寫給 Mengelberg 的一封信。所以「情書」這件事，到目前為止都是 Mengelberg 那一邊的說法。"
   },
   {
    "type": "quote",
@@ -104,7 +104,7 @@
   },
   {
    "type": "p",
-   "text": "《第五號》1904 年 10 月 18 日在德國科隆首演，馬勒親自指揮，排練兩天也都是他帶。聽眾被不尋常的形式和情緒的強度弄糊塗了，樂評也不買帳。事後馬勒說：「Nobody understood the work. I would like to be able to conduct it for the first time again but fifty years after my death!」意思是：沒有人懂這首曲子，我真希望能在死後五十年，再首演一次。"
+   "text": "《第五號》1904 年 10 月 18 日在德國科隆首演，馬勒親自指揮，排練兩天也都是他帶。聽眾被不尋常的形式和情緒的強度弄糊塗了，評價也不好。事後馬勒說：「Nobody understood the work. I would like to be able to conduct it for the first time again but fifty years after my death!」意思是：沒有人懂這首曲子，我真希望能在死後五十年，再首演一次。"
   },
   {
    "type": "p",
@@ -116,7 +116,7 @@
   },
   {
    "type": "p",
-   "text": "最多人聽過的是電影。1971 年，義大利導演維斯康提（Luchino Visconti）拍了《魂斷威尼斯》（Death in Venice），片中男主角從原著的作家改成作曲家，配樂用馬勒第三號和第五號。Adagietto 在片頭，也在片尾：最後一幕，男主角走進海裡的時候，它響起來。維基百科說，這部片讓它走到了不聽古典樂的人面前。"
+   "text": "最多人聽過的是電影。1971 年，義大利導演維斯康提（Luchino Visconti）拍了《魂斷威尼斯》（Death in Venice），片中男主角從原著的作家改成作曲家，配樂用馬勒第三號和第五號。Adagietto 在片頭，也在片尾：最後一幕，少年走進海裡、男主角在躺椅上死去的時候，它響起來。維基百科說，這部片讓它走到了不聽古典樂的人面前。"
   },
   {
    "type": "p",
@@ -133,7 +133,7 @@
    "work_original": "Symphony No. 5 in C-sharp minor, IV. Adagietto. Sehr langsam",
    "composed": "1901–1902",
    "performers": "赫伯特・馮・卡拉揚（Herbert von Karajan）指揮 柏林愛樂",
-   "recording": "Deutsche Grammophon，1973 年（錄音日期待核對）",
+   "recording": "Deutsche Grammophon，1973 年 2 月，柏林 Jesus-Christus-Kirche",
    "duration": "Adagietto 約 12 分鐘（11:53）；全曲約 74 分鐘",
    "movements": [
     "I. Trauermarsch. In gemessenem Schritt",
@@ -244,6 +244,27 @@
    "date": "未註明",
    "url": "https://www.stage-plus.com/audio/album_85M64TBDBSOJGC1J6O",
    "note": "曲目表：Adagietto 11:53、全曲 1 小時 14 分；頁面未寫錄音日期；2026-12-11 查閱"
+  },
+  {
+   "title": "Adagietto. Facsimile, Documentation, Recording（Gilbert Kaplan 編）",
+   "publisher": "OMI (Old Manuscripts & Incunabula)",
+   "date": "未註明",
+   "url": "https://www.omifacsimiles.com/brochures/mahler_ad.html",
+   "note": "傳真版簡介：根據 Mengelberg 留下的筆記，這個樂章是馬勒向阿爾瑪示愛的宣告；2026-12-12 查閱"
+  },
+  {
+   "title": "Gustav Mahler, Symphony No. 5 (1901-1902)",
+   "publisher": "German History in Documents and Images（GHDI）",
+   "date": "未註明",
+   "url": "https://germanhistorydocs.org/en/wilhelmine-germany-and-the-first-world-war-1890-1918/gustav-mahler-symphony-no5-1901-1902",
+   "note": "首演時聽眾被不尋常的結構與情緒強度弄糊塗，這部作品在評價上不算成功；2026-12-12 查閱"
+  },
+  {
+   "title": "DG Mahler 5 Karajan 2707 081（錄音資料）",
+   "publisher": "Heinrich von Trotta（唱片目錄網站）",
+   "date": "未註明",
+   "url": "https://www.heinrichvontrotta.eu/Series/Compositori/DG-Mahler-05-Karajan.html",
+   "note": "柏林 Jesus-Christus-Kirche，1973 年 2 月 13–16 日錄音；2026-12-12 查閱"
   }
  ]
 }
