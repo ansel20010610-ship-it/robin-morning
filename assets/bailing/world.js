@@ -127,6 +127,7 @@ export function prepare(data, opts = {}) {
   W.wcHold = R.stirs.weatherChangeHoldHours ?? 1;
   W.wcMax = R.stirs.weatherChangeMaxPerSlot ?? null;
   W.wcAdd = R.stirs.weatherChange ?? 1;
+  W.wcP = R.stirs.weatherChangeChance ?? 1; // 天氣一變多一處是抽的（2026-12-11 起，不再一定多）
   // 月相
   W.moon = R.moon;
   W.jdEpoch = A.jdOfIso(R.moon.epochNewMoon);
@@ -453,8 +454,8 @@ export function stirCount(W, rng, mig) {
   return drawN(rng, mig ? W.migStirs : W.stirs);
 }
 
-/** 打開的這一刻（就地改 state.today）：這個時辰第一次開就給它抽到的幾處；之前天氣一變、在這個時辰裡的多一處
- *  （不在這個時辰的就過了）；再看哪隻傳說這一段抽中現身（不占原本的動靜）。
+/** 打開的這一刻（就地改 state.today）：這個時辰第一次開就給它抽到的幾處；之前天氣一變、在這個時辰裡的，各抽一次
+ *  （rules.stirs.weatherChangeChance，種子 `${時辰}:wc:${分鐘}`），中了多一處（不在這個時辰的就過了；抽過就記進 evDone、重開不重抽）；再看哪隻傳說這一段抽中現身（不占原本的動靜）。
  *  回 { slot, stirs: [{ slot, i, key, music }], weather: 天氣一變多的處數, base: 這個時辰抽到的處數或 null, legends: [id] }。
  *  每一處用 makeRng(slotSeed(deviceId, date, key)) 交給 drawStir。 */
 export function openAt(W, state, d, ctx, deviceId) {
@@ -469,7 +470,7 @@ export function openAt(W, state, d, ctx, deviceId) {
   for (const te of d.events) {
     if (te <= ctx.t && !td.evDone.includes(te)) {
       td.evDone.push(te);
-      if (slotOf(d.b, te) === sl) { todo += W.wcAdd; wcn += W.wcAdd; }
+      if (slotOf(d.b, te) === sl && makeRng(slotSeed(deviceId, d.date, `${sl}:wc:${te}`)).random() < W.wcP) { todo += W.wcAdd; wcn += W.wcAdd; }
     }
   }
   const stirs = [];

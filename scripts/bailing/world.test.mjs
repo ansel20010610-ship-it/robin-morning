@@ -227,6 +227,21 @@ console.log("機率化（2026-12-11）：收服機率每一種情形都在 0 和
   E.throwOnce(W, s, e, { item: "gold", timing: true }, spy, []);
   ok(calls >= 1, "傳說第三次以後帶金笛、抓準時機：也要抽亂數才定收不收得到");
 }
+{
+  // 天氣一變：那個時辰抽一次（weatherChangeChance），不是一定多一處；重開不重抽
+  const t = 900, N = 400; let add = 0, same = true;
+  for (let k = 0; k < N; k++) {
+    const s = E.newState(0), d = mkDay("2026-12-21", 1);
+    d.events = [t - 30];
+    E.beginDay(W, s, d, E.makeCtx(W, d, 450), fixed(0.5), null);
+    const ctx = E.makeCtx(W, d, t), o = E.openAt(W, s, d, ctx, "dev-" + k);
+    add += o.weather;
+    if (E.openAt(W, s, d, ctx, "dev-" + k).weather !== 0) same = false;
+  }
+  const f = add / N;
+  ok(W.wcP > 0 && W.wcP < 1 && Math.abs(f - W.wcP) < 0.07 && add > 0 && add < N, `天氣一變多一處：${N} 支手機裡 ${add} 支多了（${(100 * f).toFixed(0)}%，設定 ${100 * W.wcP}%）——有多有不多`);
+  ok(same, "同一個天氣一變，重開不再抽第二次");
+}
 
 console.log(`\n${pass} 過、${fail} 沒過`);
 process.exit(fail ? 1 : 0);
