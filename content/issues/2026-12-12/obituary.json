@@ -1,0 +1,241 @@
+{
+  "column": "obituary",
+  "date": "2026-12-12",
+  "status": "update",
+  "form": "timeline",
+  "voice": "eulogist",
+  "title": "送報少年寫了八分半的歌，Don McLean 走了",
+  "dek": "他 13 歲送報時得知偶像墜機身亡，12 年後錄下〈American Pie〉。晚年有一件案子，他認罪協商後否認施暴。",
+  "brief": "美國創作歌手 Don McLean 在美國時間 12 月 10 日過世，81 歲，他的代表人說死因是心臟病併發症引起的心臟停止。他寫的〈American Pie〉約八分半鐘，登上過美國單曲榜第一。他晚年有爭議：被控家暴，認罪協商後否認施暴。",
+  "topic_key": "obituary:mclean-2026",
+  "updated_at": "2026-12-12T05:28:28+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "f0",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Don_McLean_at_the_Grand_Ole_Opry.tif/lossy-page1-1280px-Don_McLean_at_the_Grand_Ole_Opry.tif.jpg",
+    "width": 1280,
+    "height": 1920,
+    "alt": "一位長髮、戴茶色墨鏡、穿黑色緞面襯衫的男人，雙臂向兩側張開，胸前掛著一把原木色民謠吉他，背後是紅色燈光的舞台和一塊寫著「OPRY」字樣的木牌。",
+    "caption": "McLean 2020 年 2 月 5 日在納許維爾 Opry House 的「C'Ya On the Flipside II」義演舞台上。不是近年照片。",
+    "credit": "JeremyWestby（Wikimedia Commons）",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Don_McLean_at_the_Grand_Ole_Opry.tif",
+    "made": "2020-02-05（攝影）"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "**Don McLean** 是美國的創作歌手，寫了〈American Pie〉和〈Vincent〉這兩首歌。他在美國時間 **2026 年 12 月 10 日（週四）** 過世，81 歲。他的代表人對媒體說，死因是心臟病的併發症引起心臟停止。這是代表人的聲明，不是家屬說的。地點是加州棕櫚泉一帶的醫院，各報寫的院名不一樣，這裡不選。"
+    },
+    {
+      "type": "p",
+      "text": "他唱到最後。10 月剛結束七場的澳洲巡演，9 月才宣布 2027 年 5 月要去英國和愛爾蘭，辦八場告別巡演。他的歌唱了五十年，錄了二十多張專輯。留下長期伴侶 Paris Dylan、子女 Jackie 與 Wyatt，還有孫子女。"
+    },
+    {
+      "type": "p",
+      "text": "他這一生最有名的那件事，是從送報開始的。1959 年，13 歲的 McLean 在送報時，得知 **Buddy Holly** 墜機身亡。Holly 是 1950 年代的搖滾歌手，同機的還有 Ritchie Valens 和 the Big Bopper。12 年後，McLean 錄了一首約八分半鐘的歌，裡頭有一句「the day the music died」，後來成了這場空難的代名詞。"
+    },
+    {
+      "type": "timeline",
+      "title": "Don McLean 的一生",
+      "caption": "年份與事件依 NPR、Variety、The Hollywood Reporter、Rolling Stone、ABC 報導。",
+      "items": [
+        {
+          "when": "1945.10.2",
+          "label": "生在紐約州 New Rochelle",
+          "note": "本名 Donald McLean III。"
+        },
+        {
+          "when": "1959 年",
+          "label": "13 歲，送報時聽到 Buddy Holly 墜機的消息",
+          "note": "同機的還有 Ritchie Valens 和 the Big Bopper。"
+        },
+        {
+          "when": "1961 年",
+          "label": "父親過世，15 歲",
+          "note": "他說這份失落後來一再出現在歌裡。"
+        },
+        {
+          "when": "1970 年",
+          "label": "第一張專輯《Tapestry》",
+          "note": "收有〈And I Love You So〉〈Castles in the Air〉。"
+        },
+        {
+          "when": "1971 年",
+          "label": "《American Pie》專輯與同名單曲",
+          "note": "單曲約八分半鐘，同一張專輯裡有〈Vincent〉。"
+        },
+        {
+          "when": "1972 年",
+          "label": "〈American Pie〉登上 Billboard Hot 100 第一名",
+          "note": "四週；專輯在 Billboard 200 排第一七週。"
+        },
+        {
+          "when": "2016 年",
+          "label": "被控輕罪家暴",
+          "note": "對象是第二任太太；他認罪協商，後來否認施暴。"
+        },
+        {
+          "when": "2026.10",
+          "label": "結束七場澳洲巡演",
+          "note": "另已宣布 2027 年 5 月的英國與愛爾蘭告別巡演。"
+        },
+        {
+          "when": "2026.12.10",
+          "label": "在加州過世，81 歲",
+          "note": "代表人說死因是心臟病併發症引起的心臟停止。"
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "氣喘的男孩，和一把吉他"
+    },
+    {
+      "type": "p",
+      "text": "McLean 1945 年 10 月 2 日生在紐約州 New Rochelle，本名 Donald McLean III。他小時候有氣喘，常常缺課，反而迷上了音樂。ABC 報導說，他少年時常到 Main Street 上一家叫 **House of Music** 的店買唱片和第一把吉他，歌裡那間「sacred store」指的就是那裡。他愛 Elvis、Gene Vincent、Bo Diddley，最愛的是 Holly。"
+    },
+    {
+      "type": "p",
+      "text": "墜機那天，他後來在 2022 年的紀錄片裡說：「我整個人嚇呆了，我可能真的哭了。」兩年後，1961 年，他的父親過世，他 15 歲。他說，這份失落後來一再出現在他的歌裡。"
+    },
+    {
+      "type": "h",
+      "text": "夜店、帆船、第一張專輯"
+    },
+    {
+      "type": "p",
+      "text": "1963 年他進 Villanova 大學，只讀了約四個月，在那裡認識同樣想寫歌的 Jim Croce。之後他在紐約的 Bitter End、洛杉磯的 Troubadour 這些民謠咖啡館唱。"
+    },
+    {
+      "type": "p",
+      "text": "他也在 Skidmore 學院附近的夜店 **Caffè Lena** 固定駐唱。一晚三場，台下是同一批人，所以他得準備好幾個鐘頭的曲目。2011 年他對 NPR 說：「那是個適合失敗的好地方。」"
+    },
+    {
+      "type": "p",
+      "text": "1968 年，他在 Iona 學院念完夜間部。紐約州藝術委員會請他當「Hudson River Troubadour」，邊唱邊向社區宣講環保。之後他加入民謠歌手 Pete Seeger 的 **Clearwater 號**單桅帆船，是第一批船員，為整治被污染的哈德遜河到處宣傳。1970 年，他的第一張專輯《Tapestry》發行。裡面的〈And I Love You So〉，後來被 Perry Como 翻唱成了名曲。"
+    },
+    {
+      "type": "h",
+      "text": "八分半的歌"
+    },
+    {
+      "type": "p",
+      "text": "〈American Pie〉是 1971 年 5 月 26 日錄的音。紐約的電台 6 月開始放這首長歌，專輯先在 FM 電台大量播出，單曲才跟著爆紅。**Billboard Hot 100** 是美國的單曲週榜，1972 年這首歌在上面排第一，一共四週；專輯在另一張專輯榜 Billboard 200 排第一，一共七週。它是 Hot 100 上排過第一、歌最長的一首，這個紀錄保持了 50 年，直到 2021 年被 Taylor Swift 十分鐘的〈All Too Well〉超過。"
+    },
+    {
+      "type": "p",
+      "text": "歌裡有他送報的影子：「With every paper I'd deliver / Bad news on the doorstep」，每送一份報紙，就是一份壞消息放在門口。歌詞一路寫到 1960 年代的混亂：越戰、政治暗殺、社會分裂。NPR 說，這是他看美國的純真怎麼瓦解。歌裡誰是誰，外界爭了幾十年，例如小丑是不是歌手 Bob Dylan、國王是不是歌手 Elvis Presley，他始終不明說。"
+    },
+    {
+      "type": "p",
+      "text": "他自己怎麼說，各場合不太一樣。2022 年的紀錄片裡，他說：「我想寫一首關於美國的歌，但不想寫成以前任何人寫過的那種。」Rolling Stone 引述他的話：他先寫了「long long time ago」那一段，因為他非常愛 Buddy Holly；幾個月後在費城，他「大約一個小時」寫完整首。Variety 引的是另一種說法：他說這首歌花了 10 年才寫成，從父親和 Buddy Holly 死去算起。所以裡面有些東西同時有好幾層意思，有些根本沒有意思，是別人硬要解讀，還有些只是他隨手丟進去的好笑廢話。"
+    },
+    {
+      "type": "p",
+      "text": "1991 年有人問他這首歌是什麼意思，他說：意思就是，只要我不想，我就不用再工作了。"
+    },
+    {
+      "type": "h",
+      "text": "〈Vincent〉和〈Crying〉"
+    },
+    {
+      "type": "p",
+      "text": "〈Vincent〉寫的是荷蘭畫家梵谷，歌詞第一句是「Starry, starry night」。Variety 寫它在美國榜上排第 12、英國排第一。McLean 說：「我只是個簡單的人，這些東西在我腦子裡出現，就從嘴巴出來。〈Vincent〉也一樣，我看著那幅畫，就把歌寫出來了。」報導沒說他看的是哪一幅。NPR 的記者 Stephen Thompson 說，這首歌也寫到縮短梵谷生命的精神疾病，他從小就覺得它有很深的同理心，該跟〈American Pie〉一樣有名。這是他個人的看法。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "artwork",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/VanGogh-starry_night.jpg/1280px-VanGogh-starry_night.jpg",
+      "width": 1280,
+      "height": 1022,
+      "alt": "深藍色的夜空裡，大片漩渦狀的雲氣和十一顆被光圈包住的星星，右上角有一彎黃橘色的月亮；左側有一棵深色的高大柏樹，底下是亮著幾扇窗的小村子和教堂尖塔。",
+      "caption": "梵谷（Vincent van Gogh）《星夜》（The Starry Night），1889 年，油彩畫布，紐約現代美術館收藏。McLean 的〈Vincent〉就是寫梵谷，歌詞第一句是 “Starry, starry night”。報導沒說他寫歌時看的是哪一幅畫。",
+      "credit": "Vincent van Gogh；影像：Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:VanGogh-starry_night.jpg",
+      "made": "1889"
+    },
+    {
+      "type": "p",
+      "text": "1980 年代初，McLean 翻唱了 Roy Orbison 的〈Crying〉，年份各報寫得不同。Variety 寫它在英國排第一、美國第五，Rolling Stone 只寫進了前十名。NPR 轉述，Orbison 在訪談裡說他比較喜歡 McLean 的版本，也說 McLean 是音樂界最好的嗓音之一。"
+    },
+    {
+      "type": "h",
+      "text": "2016 年的案子"
+    },
+    {
+      "type": "p",
+      "text": "2016 年，他被控輕罪家暴，對象是第二任太太 Patrisha McLean。他認罪協商，之後否認有施暴。認罪的項數各報寫法不同，這裡不挑。他的律師說，他「沒有被判傷害或使用任何武力」，認罪「不是因為真的有罪，而是為了讓家人有個了結、盡量讓整個過程私下進行」。Patrisha 後來成立並主持一個反家暴組織，也訴請離婚。"
+    },
+    {
+      "type": "p",
+      "text": "2019 年，UCLA 學生校友會宣布要頒給他 George and Ira Gershwin 終身成就獎，得知這件案子後取消。他回應：「我跟攻擊這件事完全無關，我沒有罪。我們活在一個只有指控、沒有法律的黑暗時代。」"
+    },
+    {
+      "type": "p",
+      "text": "2021 年，女兒 Jackie 發新專輯，說裡面的歌寫的是她成長時經歷的「心理戰」。McLean 對 Rolling Stone 說：「我不懂什麼是精神和情緒上的虐待。」也說：「我有時候會發作，我確實有脾氣。」"
+    },
+    {
+      "type": "h",
+      "text": "今天從哪裡聽到他"
+    },
+    {
+      "type": "p",
+      "text": "社長要聽，專輯《American Pie》（1971）最直接：〈American Pie〉全曲約八分半，〈Vincent〉在同一張。他的第一張《Tapestry》（1970）有〈And I Love You So〉和〈Castles in the Air〉。〈Crying〉是 1980 年代初的翻唱版。想看他怎麼講這首歌，2022 年 Paramount+ 播過紀錄片《The Day the Music Died: The Story of Don McLean's American Pie》。"
+    },
+    {
+      "type": "p",
+      "text": "他也談過現場。2022 年的訪談裡，他說：「我在房間另一頭，聽過整間酒吧突然一起唱起這首歌。他們唱得好開心，我才明白，你不用再擔心這首歌唱得好不好了，就算唱得難聽，大家還是很開心。」"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Don McLean, singer-songwriter behind 'American Pie,' dies at 81",
+      "publisher": "NPR",
+      "date": "2026-12-11",
+      "url": "https://www.npr.org/2026/12/11/nx-s1-6073012/don-mclean-dies-at-81",
+      "note": "全文讀過；死因與日期、生平、Caffè Lena 與 Folklore Center、2016 年家暴案"
+    },
+    {
+      "title": "Remembering singer-songwriter Don McLean, 'American Pie' and other beloved songs",
+      "publisher": "NPR（晨間新聞逐字稿）",
+      "date": "2026-12-10",
+      "url": "https://www.npr.org/2026/12/10/nx-s1-6072192/remembering-singer-songwriter-don-mclean-american-pie-and-other-beloved-songs",
+      "note": "全文讀過；〈Vincent〉〈Crying〉與《Tapestry》"
+    },
+    {
+      "title": "Don McLean, Singer and Writer of 'American Pie' and 'Vincent,' Dies at 81",
+      "publisher": "Variety",
+      "date": "2026-12-10",
+      "url": "https://variety.com/2026/music/news/don-mclean-dead-american-pie-1236971742/",
+      "note": "全文讀過；品牌經理聲明、他談〈American Pie〉的話、榜單與榮譽、爭議與律師說法"
+    },
+    {
+      "title": "Don McLean, \"American Pie\" Singer-Songwriter, Dies at 81",
+      "publisher": "The Hollywood Reporter",
+      "date": "2026-12-10",
+      "url": "https://www.hollywoodreporter.com/music/music-news/don-mclean-dead-american-pie-singer-1236774294/",
+      "note": "全文讀過；早年經歷、〈American Pie〉錄音與播出經過、遺族"
+    },
+    {
+      "title": "Don McLean, 'American Pie' Singer-Songwriter, Dead at 81",
+      "publisher": "Rolling Stone",
+      "date": "2026-12-10",
+      "url": "https://www.rollingstone.com/music/music-news/don-mclean-american-pie-singer-songwriter-dead-obituary-1235673836/",
+      "note": "讀到內文；代表人聲明與院名、他談寫作過程、2015 年手稿拍賣"
+    },
+    {
+      "title": "American Pie singer Don McLean dies aged 81",
+      "publisher": "ABC News（澳洲）",
+      "date": "2026-12-11",
+      "url": "https://www.abc.net.au/news/2026-12-11/don-mclean-american-pie-singer-dead-at-81/107487700",
+      "note": "全文讀過；少年時期、House of Music、他對 AP 說的話"
+    }
+  ]
+}
