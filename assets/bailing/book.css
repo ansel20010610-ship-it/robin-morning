@@ -196,7 +196,7 @@ html.bl-bk-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播
 .bl-bk-lgtrs { display: flex; align-items: flex-end; height: 20px; padding-left: 2px; }
 .bl-bk-lgtrs .bl-bk-tr { width: 8px; height: 20px; margin-left: -2px; }
 .bl-bk-lgw { margin-top: 1px; font-size: 12px; line-height: 17px; letter-spacing: .02em; color: var(--bl-bk-ink-b); }
-.bl-bk-lgd { margin-top: 2px; font-weight: 600; font-size: 12.5px; line-height: 18px; letter-spacing: .02em; color: var(--bl-bk-ink-t); }
+.bl-bk-lgd { margin-top: 2px; font-weight: 600; font-size: 12.5px; line-height: 18px; letter-spacing: .02em; color: var(--bl-bk-ink-t); text-wrap: balance; }
 .bl-bk-lgst { display: block; padding: 0 2px 0 4px; border: 1px solid #8a1e26; color: #8a1e26; font-style: normal; font-weight: 600; letter-spacing: .2em; font-size: 12px; line-height: 1.35; transform: rotate(-3deg); }
 .bl-bk-lgsec { margin-top: 12px; }
 .bl-bk-lgsec h3 { margin: 0; }

@@ -1234,6 +1234,24 @@ export const LEGEND_TAG = {
   fullMoon: "滿月", newMoon: "新月", summerStorm: "雷雨", coldWave: "寒流", downpour: "豪雨", plumRain: "梅雨",
   meteor: "流星雨", equinox: "春分", solstice: "冬至", christmasEve: "平安夜", easterDawn: "復活節", newYear: "除夕",
 };
+// legendWhen(days, today)：一片 [{ date, slots }] 怎麼寫（便條與傳說星曆共用）。時辰一樣的連著幾天併成一段：
+//   「12/13（日）、12/14（一）夜裡」「3/19（五）～3/22（一）清晨和黃昏」（三天以上「～」）；
+//   一夜跨到隔天清晨：「12/24（四）黃昏到12/25（五）清晨」；其他照段落用「，」接。給 today 就把今天、明天寫成「今天」「明天」。
+const WHEN_SAY = { dawn: "清晨", day: "白天", dusk: "黃昏", night: "夜裡" }, WD7 = "日一二三四五六";
+export function legendWhen(days, today = null) {
+  const dz = (date) => {
+    if (today && date === today) return "今天";
+    if (today && date === A.addDays(today, 1)) return "明天";
+    return `${+date.slice(5, 7)}/${+date.slice(8, 10)}（${WD7[new Date(Date.UTC(+date.slice(0, 4), +date.slice(5, 7) - 1, +date.slice(8, 10))).getUTCDay()]}）`;
+  };
+  const gs = [];
+  for (const x of days || []) { const g = gs[gs.length - 1], key = x.slots.join(); if (g && g.key === key) g.d.push(x.date); else gs.push({ key, sl: x.slots, d: [x.date] }); }
+  const run = (sl) => sl.every((x, i) => i === 0 || E.SLOTS.indexOf(x) === E.SLOTS.indexOf(sl[i - 1]) + 1);
+  const [a, b] = gs;
+  if (gs.length === 2 && a.d.length === 1 && b.d.length === 1 && b.d[0] === A.addDays(a.d[0], 1) && run(a.sl) && run(b.sl) && a.sl[a.sl.length - 1] === "night" && b.sl[0] === "dawn")
+    return `${dz(a.d[0])}${WHEN_SAY[a.sl[0]]}到${dz(b.d[0])}${WHEN_SAY[b.sl[b.sl.length - 1]]}`;
+  return gs.map((g) => `${g.d.length >= 3 ? `${dz(g.d[0])}～${dz(g.d[g.d.length - 1])}` : g.d.map(dz).join("、")}${g.sl.map((x) => WHEN_SAY[x]).join("和")}`).join("，");
+}
 // 一隻傳說從今天起還有機會出沒的日子（便條 legendWeek 與傳說星曆 legends().run 共用這一套規矩，見上面「不列」）。
 // cx＝legendCx()；slotsAt(k)＝第 k 天（0＝今天）這隻的 { date, slots }；看到第 maxK 天為止；firstRun＝只要最近的一片（連著的日子）就停。
 function legendCx() {

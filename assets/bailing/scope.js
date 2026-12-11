@@ -39,7 +39,7 @@
 import * as G from "./game.js";
 import { defsSvg, closeSvg, WOOD, SCOPE as TRY_SCOPE } from "./try.js";
 import { decodeUrls } from "./art.js";
-import { jdLocalMidnight, addDays } from "./astro.js";
+import { jdLocalMidnight } from "./astro.js";
 
 const HABS = ["eaves", "edge", "terrace"];
 const HAB_ZH = { eaves: "窗簷", edge: "溫室林緣", terrace: "露台" }; // 只給讀屏（aria-label），畫面上不寫
@@ -809,32 +809,14 @@ export function mountScope(zoom) {
   }
 
   // ——— 傳說便條（社長 12-11 勾選）：今天起七天裡傳說還有機會出沒的時候；沒有就不出現 ———
-  const WD = "日一二三四五六", SLOT_SAY = { dawn: "清晨", day: "白天", dusk: "黃昏", night: "夜裡" };
-  function dayZh(date, today) {
-    if (date === today) return "今天";
-    if (date === addDays(today, 1)) return "明天";
-    const wd = WD[new Date(Date.UTC(+date.slice(0, 4), +date.slice(5, 7) - 1, +date.slice(8, 10))).getUTCDay()];
-    return `${+date.slice(5, 7)}/${+date.slice(8, 10)}（${wd}）`;
-  }
-  // 一段的說法：每天同一個時辰＝「12/13（日）、12/14（一）夜裡」（三天以上「～」）；跨時辰＝「12/24（四）黃昏到 12/25（五）清晨」
-  function whenZh(days, today) {
-    const one = days.every((d) => d.slots.length === 1 && d.slots[0] === days[0].slots[0]);
-    if (one) {
-      const ds = days.length >= 3 ? `${dayZh(days[0].date, today)}～${dayZh(days[days.length - 1].date, today)}` : days.map((d) => dayZh(d.date, today)).join("、");
-      return ds + SLOT_SAY[days[0].slots[0]];
-    }
-    const a = days[0], b = days[days.length - 1];
-    if (days.length === 1) return dayZh(a.date, today) + a.slots.map((x) => SLOT_SAY[x]).join("和");
-    return `${dayZh(a.date, today)}${SLOT_SAY[a.slots[0]]}到${dayZh(b.date, today)}${SLOT_SAY[b.slots[b.slots.length - 1]]}`;
-  }
   function drawNote() {
     let L = [], today = null;
     try { L = G.legendWeek(7); today = G.clock().date; } catch { L = []; }
     if (!L.length) { note.hidden = true; note.innerHTML = ""; return; }
-    const rows = L.map((x) => `<li><span class="bl-sc-note-when">${esc(whenZh(x.days, today))}</span><span class="bl-sc-note-tag">${esc(x.tag)}</span></li>`).join("");
+    const rows = L.map((x) => `<li><span class="bl-sc-note-when">${esc(G.legendWhen(x.days, today))}</span><span class="bl-sc-note-tag">${esc(x.tag)}</span></li>`).join("");
     const html = `<span class="bl-sc-note-head">${noteStar}<b>這幾天，傳說可能出沒</b></span><ul>${rows}</ul>`;
     if (note.innerHTML !== html) note.innerHTML = html;
-    note.setAttribute("aria-label", `這幾天，傳說可能出沒：${L.map((x) => whenZh(x.days, today) + x.tag).join("；")}`);
+    note.setAttribute("aria-label", `這幾天，傳說可能出沒：${L.map((x) => G.legendWhen(x.days, today) + x.tag).join("；")}`);
     note.hidden = false;
   }
   let seq = 0, at = null; // at＝畫面上這份是哪個遊戲日期與時辰

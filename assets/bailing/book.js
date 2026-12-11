@@ -613,25 +613,18 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
 
   // 傳說星曆（社長 12-11 勾選）：照下一次出現由近到遠排，一隻一列——小金框、名字與蹤跡、出現的時候、下一次的日子與時辰。
   // 日子照 G.legends() 的 run（最近還有機會的一片，跟觀測鏡便條同一套規矩：今天過了的時辰、已經看過的這個時辰、這一片已經現身過的都不算），
-  // 時辰一樣的連續幾天併成一段「12/13（日）、12/14（一）夜」（三天以上寫「～」），時辰不一樣的分段（平安夜：當天暮與夜，隔天晨）。
+  // 怎麼寫照 G.legendWhen（跟便條同一套）：「12/13（日）、12/14（一）夜裡」「12/24（四）黃昏到 12/25（五）清晨」。
   // 看天氣的窗口（雷雨、寒流、豪雨、梅雨）排最後「看天氣」一段：預報三天裡有就寫日子，不然寫月份。
   // 紅章（蓋在小金框底下）：最近的一片從今天起蓋「今天」，七天內（第 1～6 天，跟便條同一個範圍）蓋「這週」。沒遇過的列：空框、？？？，名字與 id 都不放（文字、aria、data 都沒有）；
   // 遇過的整列點了翻到牠那一頁。每張紙放 LG_ROWS 列，從資料切；看天氣另起一張。
-  const LG_ROWS = 4, WD = "日一二三四五六";
-  const mdw = (date) => { const [y, m, d] = date.split("-").map(Number); return `${m}/${d}（${WD[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}）`; };
+  const LG_ROWS = 4;
   const dayDiff = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
-  const slotsSay = (sl) => { const a = sl.map((x) => SLOT[x] || ""); return a.length > 1 ? `${a.slice(0, -1).join("、")}與${a[a.length - 1]}` : a[0] || ""; };
   const monthsSay = (ms) => (!ms?.length ? "" : ms.length === 1 ? `${ms[0]} 月` : `${ms[0]} 月到 ${ms[ms.length - 1]} 月`); // 照陣列順序（寒流是 12、1、2 月）
-  function runSay(days) {
-    const gs = [];
-    for (const x of days) { const g = gs[gs.length - 1], key = x.slots.join(); if (g && g.key === key) g.d.push(x.date); else gs.push({ key, sl: x.slots, d: [x.date] }); }
-    return gs.map((g) => `${g.d.length > 2 ? `${mdw(g.d[0])}～${mdw(g.d[g.d.length - 1])}` : g.d.map(mdw).join("、")}${slotsSay(g.sl)}`).join("，");
-  }
   function lgRow(x) {
     const { lg, d, k, run, diff } = x, tk = (SPD[lg.id] || {}).trace?.kind || "";
     let tr = ""; if (k) for (let t = 0; t < Math.min(lg.traces, 12); t++) tr += `<span class="bl-bk-tr" style="transform:rotate(${TR_ROT[t]}deg)">${traceGlyph(tk)}</span>`;
     const stamp = diff === 0 ? "今天" : diff != null && diff < 7 ? "這週" : ""; // 跟便條同一個範圍：今天起七天（第 0～6 天）
-    const when = run ? runSay(run) : monthsSay(lg.months);
+    const when = run ? G.legendWhen(run) : monthsSay(lg.months); // 跟觀測鏡便條同一套寫法
     const inner = `<span class="bl-bk-lgcol"><span class="bl-bk-lgsm" aria-hidden="true">${medalSvg()}${k ? `<span class="bl-bk-lgart" data-art="${esc(lg.id)}"></span>` : ""}</span>${stamp ? `<i class="bl-bk-lgst">${stamp}</i>` : ""}</span>`
       + `<span class="bl-bk-lgtx"><span class="bl-bk-lgl1"><b class="bl-bk-lgnm${k ? "" : " is-unknown"}">${k ? esc(d.zh) : "？？？"}</b>`
       + (tr ? `<span class="bl-bk-lgtrs" role="img" aria-label="牠留下的${esc(tk)}">${tr}</span>` : "") + `</span>`

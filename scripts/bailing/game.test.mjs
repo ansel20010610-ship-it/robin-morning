@@ -712,6 +712,18 @@ console.log("21 傳說便條（G.legendWeek，社長 12-11 勾選觀測鏡便條
     at(d, t); await G.look(); allBad.push(...agree().map((x) => `${d}：${x}`));
   }
   ok(allBad.length === 0, `五個時刻，便條與星曆說的下一次都一樣${allBad.length ? "；不合：" + allBad.slice(0, 3).join("；") : ""}`);
+
+  // 寫法（G.legendWhen，便條與星曆共用）
+  const W1 = (d) => G.legendWhen(d), W2 = (d, t) => G.legendWhen(d, t);
+  const cases = [
+    [W1([{ date: "2026-12-13", slots: ["night"] }, { date: "2026-12-14", slots: ["night"] }]), "12/13（日）、12/14（一）夜裡"],
+    [W2([{ date: "2026-12-13", slots: ["night"] }, { date: "2026-12-14", slots: ["night"] }], "2026-12-13"), "今天、明天夜裡"],
+    [W1([{ date: "2026-12-24", slots: ["dusk", "night"] }, { date: "2026-12-25", slots: ["dawn"] }]), "12/24（四）黃昏到12/25（五）清晨"],
+    [W1(["2027-03-19", "2027-03-20", "2027-03-21", "2027-03-22"].map((date) => ({ date, slots: ["dawn", "dusk"] }))), "3/19（五）～3/22（一）清晨和黃昏"],
+    [W1([{ date: "2026-12-23", slots: ["night"] }, { date: "2026-12-24", slots: ["night"] }, { date: "2026-12-25", slots: ["night"] }]), "12/23（三）～12/25（五）夜裡"],
+  ];
+  const wrong = cases.filter(([got, want]) => got !== want).map(([got, want]) => `「${got}」應為「${want}」`);
+  ok(wrong.length === 0, `寫法五種都對（流星雨、今天明天、平安夜跨夜、春分四天兩個時辰、滿月三夜）${wrong.length ? "；" + wrong.join("；") : ""}`);
 }
 
 console.log(`\n${pass} 過、${fail} 沒過`);
