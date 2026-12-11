@@ -293,6 +293,7 @@ function chapters(D) {
         p: ["觀測鏡書桌左下角的信封，是學會這週寄來的委託。", "每週一封。照信上說的做到，就得一枚金笛秘印。"] },
       { key: "sets", h: "套組與族印", fig: lampSvg(),
         p: [`有${zhNum(sets.length)}套名單，例如「${esc(sets[0]?.zh || "")}」「${esc(sets[1]?.zh || "")}」。收齊一套，圖鑑「溫室」紙上多亮一盞燈、多一枚銅章。`,
+          "在溫室紙上點套名，看得到名單上有哪幾隻、典故是什麼；名單裡的那幾種，自己那一頁有一行「名單」，點了也到這裡。",
           `一族${zhNum(sealN)}種全收齊（傳說不算），那一族目錄紙的抬頭蓋上族印：${fams.map((f) => esc(f.seal?.zh || "")).filter(Boolean).join("、")}。`] },
       ...(askable() ? [{ key: "ask", h: "問博士",
         fig: `<div class="bl-gd-row"><span class="bl-gd-chip">帶牠隨行</span><span class="bl-gd-chip is-ask">問博士</span></div>`,

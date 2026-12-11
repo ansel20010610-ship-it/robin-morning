@@ -24,6 +24,7 @@
 //   （一套一盞，收齊才亮；燈的樣子照 species.json sets[].lamp），中間苔巢裡的蛋（快孵的殼上一道裂），下面兩排八格銅章（收齊才有，照 sets[].medal）；
 //   族印蓋在那一族目錄紙抬頭的右端（一族收齊才蓋，照 families[].seal.look）。資料照 G.house()。都不能點。
 //   社長 12-11 勾選「溫室紙寫字」起溫室是兩張紙：燈與銅章一套一行（收了幾種／幾種）；蛋「再遇到 N 次就孵」與六族族印收齊了沒。
+//   社長 12-12「都做」：套名那幾行可以點，打開名單小卡（名單上有哪幾隻、典故）；名單裡的那幾種，正面（速寫頁也是）多一行「名單」，點了到同一處。
 // 社長 12-11 勾選七項（圖鑑要看得懂）：畫面上可以寫字與數字——目錄進度「已收 7／18」、還差幾滴、研究打勾、隨行幾隻與專長、
 //   傳說星曆的日子、溫室各套收了幾種（取代 v0 第 12 節「不放計數、提示小字」的舊做法）；字要白話、短，最小 12 px，不放百分比。
 // 只有這個檔、book.css 屬於這頁；class 前綴 bl-bk-。動畫只動 transform 與 opacity；
@@ -483,6 +484,17 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   ${evo ? `<div class="bl-bk-evo" style="${box(rn)}"></div>${known(nd) ? nextLink(evo.to, nf, rn, q) : `<span class="bl-bk-q" style="left:${f1(q.x)}px;top:${f1(q.y)}px">${esc(nameOf(evo.to))}</span>`}` : ""}
 </div>`;
   }
+  // 「名單」（社長 12-12「都做」）：這一種在哪幾份主題名單，一份一顆，點了回目錄、打開溫室紙上那一份（jump 的 sid）。
+  //   收到的那一頁放在紙頂「研究 ☑☑☐」的右邊（正面的出沒格放不下：有進化那一行的 7 種會擠出格子，12-12 量過）；速寫頁放在「遇見」下面一行
+  const setBtns = (ss) => ss.map((s) => `<button type="button" class="bl-bk-setgo" data-set="${esc(s.id)}">${esc(s.zh)}${CHEV}</button>`).join("");
+  function setRowHtml(id) {
+    const ss = setsOf(id); if (!ss.length) return "";
+    return `<p class="bl-bk-row bl-bk-setline"><b>名單</b><span>${setBtns(ss)}</span></p>`;
+  }
+  function setTopHtml(id) {
+    const ss = setsOf(id); if (!ss.length) return "";
+    return `<i class="bl-bk-rsep" aria-hidden="true"></i><span class="bl-bk-rset"><b>名單</b>${setBtns(ss)}</span>`;
+  }
   // 水滴旁（社長 12-11 勾選「進化銅鈕」）：滴滿＝一顆「進化」黃銅鈕（點了跟長按同一個 fire）；還沒滿＝「再收 2 隻」。
   // 一滴＝這條進化線裡已經收過的那幾種（任一階）再收到一隻（world.js obtain）；差幾滴就是再收幾隻
   function evoTail(d, evo, ready) {
@@ -518,7 +530,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   function rsumHtml(p) {
     const it = researchItems(p), n = it.filter((x) => x.ok).length, full = !!p.d.research?.full;
     return `<div class="bl-bk-rwrap" style="top:9px;height:24px"><button type="button" class="bl-bk-rsum${full ? " is-full" : ""}" aria-label="研究做到 ${n} 件，共 ${it.length} 件：看清單"><b>${full ? "研究滿" : "研究"}</b>`
-      + `<span class="bl-bk-boxes">${it.map((x) => (x.ok ? BOX_ON : BOX_OFF)).join("")}</span><span class="bl-bk-rdown" aria-hidden="true"><svg viewBox="0 0 10 7" width="10" height="7"><path d="M1.2 1.4 5 5.2l3.8-3.8" fill="none" stroke="#8a5a1c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>`;
+      + `<span class="bl-bk-boxes">${it.map((x) => (x.ok ? BOX_ON : BOX_OFF)).join("")}</span><span class="bl-bk-rdown" aria-hidden="true"><svg viewBox="0 0 10 7" width="10" height="7"><path d="M1.2 1.4 5 5.2l3.8-3.8" fill="none" stroke="#8a5a1c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>${setTopHtml(p.id)}</div>`;
   }
   // 研究小卡：夾在正面與背面之間的一張短卡（背面已經滿了）——研究打勾清單、這一種的隨行專長（社長 12-11 勾選「隨行寫清楚」：
   // 隨行鈕在正面最下面，往下捲緊接著就是這裡）。高度照列數先算好、寫死，不等字
@@ -555,7 +567,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     return `<div class="bl-bk-pg bl-bk-sk">
   <div class="bl-bk-plate" style="${box(rc)}"></div>
   <div class="bl-bk-ttl" style="${box(rt)}"><h2 class="bl-bk-zh">${esc(p.sp.zh)}</h2></div>
-  <div class="bl-bk-txt is-wide" style="${box(rx)}">${wx.length ? `<p class="bl-bk-row bl-bk-wxrow"><b>遇見</b><span>${wx.map((c) => `<span class="bl-bk-wx">${wxGlyph(c)}<i>${WX1[c]}</i></span>`).join("")}</span></p>` : ""}</div>
+  <div class="bl-bk-txt is-wide" style="${box(rx)}">${wx.length ? `<p class="bl-bk-row bl-bk-wxrow"><b>遇見</b><span>${wx.map((c) => `<span class="bl-bk-wx">${wxGlyph(c)}<i>${WX1[c]}</i></span>`).join("")}</span></p>` : ""}${setRowHtml(p.sp.id)}</div>
 </div>`;
   }
   // 目錄（編輯部自訂，12-10）：第一張紙是目錄頁（點一行跳到那一部分）；之後隨行、六族、溫室。
@@ -674,13 +686,14 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   }
   // 三、12 溫室紙（社長 12-09 23:2x 蛋、燈、銅章、族印「搬進圖鑑」）。社長 12-11 勾選「溫室紙寫字」起兩張：
   //   第一張＝穹頂下八盞燈，底下一套一行（那一盞燈、那一枚銅章、套名、收了幾種／幾種；順序跟穹頂上的燈一樣）；
-  //   第二張＝苔巢裡的蛋（一顆一行「再遇到 N 次就孵」）、六族族印收齊了沒。都不能點。資料照 G.house()
+  //   第二張＝苔巢裡的蛋（一顆一行「再遇到 N 次就孵」）、六族族印收齊了沒。資料照 G.house()
+  //   社長 12-12「都做」起第一張的套名那幾行可以點：點了在第一張下面夾一張名單小卡（setSlipHtml），再點收起；其他都不能點
   function hothouseHtml() {
     const b = bodyBox(), sets = HS.sets || [], eggs = HS.eggs || [], seals = HS.seals || [];
     const lit = sets.filter((x) => x.done).map((x) => x.zh);
     const lampIco = (x) => `<svg class="bl-bk-hslico" viewBox="0 -1 24 46" aria-hidden="true">${(LAMP[x.id] || LAMP.kaffeehaus)(!!x.done)}</svg>`;
-    const rows = sets.map((x) => `<li class="bl-bk-hsrow${x.done ? " is-done" : ""}">${lampIco(x)}${medalSvgOf(x)}<b>${esc(x.zh)}</b><i class="bl-bk-ixdot" aria-hidden="true"></i>`
-      + `<span>${x.done ? `收齊 ${x.have}／${x.total}` : `收了 ${x.have}／${x.total} 種`}</span></li>`).join("");
+    const rows = sets.map((x) => `<li><button type="button" class="bl-bk-hsrow bl-bk-setrow${x.done ? " is-done" : ""}" data-set="${esc(x.id)}" aria-expanded="false">${lampIco(x)}${medalSvgOf(x)}<b>${esc(x.zh)}</b><i class="bl-bk-ixdot" aria-hidden="true"></i>`
+      + `<span>${x.done ? `收齊 ${x.have}／${x.total}` : `收了 ${x.have}／${x.total} 種`}</span>${CHEV}</button></li>`).join("");
     const a = leaf(1, "plain", `<div class="bl-bk-hs" style="${box(b)}"><div class="bl-bk-tochead"><h3>溫室</h3><p>Palmenhaus</p></div>`
       + `<div class="bl-bk-hslamps"${lit.length ? ` role="img" aria-label="${esc(lit.join("、"))}的燈亮著"` : ' aria-hidden="true"'}>${lampsSvg(sets)}</div>`
       + `<ul class="bl-bk-hslist">${rows}</ul></div>`, " bl-bk-hsleaf");
@@ -691,6 +704,65 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
       + `<div class="bl-bk-hsnest">${nestSvg(eggs)}</div><div class="bl-bk-hsegg">${eggLine}</div>`
       + `<section class="bl-bk-ssec bl-bk-hsseals"><h3>族印</h3><ul class="bl-bk-hslist">${sealRows}</ul></section></div>`, " bl-bk-hsleaf");
     return a + c;
+  }
+  // 主題名單（社長 12-12「都做」）：溫室紙點套名 → 第一張下面夾一張名單小卡（跟研究小卡同一種紙）：套名、德文、典故（species.json sets[].line）、
+  //   名單上的幾隻一隻一格（金框＋圖＋名字＋收了沒）、收了幾種。收到或遇過的點了翻到牠那一頁；
+  //   沒遇過的畫剪影、名字寫？？？（替身沒有剪影就是空框）；沒遇過的傳說照星曆的規矩：空框、？？？。沒遇過的 id 不進畫面（文字、aria、data 都沒有），圖照位置補。
+  //   「收了」跟 G.house() 同一個來源（state.got＝dex 的 got）。高度放進畫面量過才定（典故長短不一），寫進 data-h 給 relayout。
+  let openSet = null; // 溫室紙上打開的那一份名單
+  const setsOf = (id) => (D.sets || []).filter((s) => (s.members || []).includes(id)); // kuckuck2、frosch3 各在兩份
+  function setSlipHtml(sid) {
+    const s = (D.sets || []).find((x) => x.id === sid), pg = (HS.sets || []).find((x) => x.id === sid);
+    if (!s) return "";
+    const one = (id) => {
+      const d = DX[id] || {}, k2 = known(d), lg = SPD[id]?.rarity === "legendary";
+      const fr = `<span class="bl-bk-setmed" aria-hidden="true">${medalSvg()}<span class="bl-bk-lgart${k2 ? "" : " is-sil"}"${k2 ? ` data-art="${esc(id)}"` : ""}></span></span>`;
+      if (!k2) return `<div class="bl-bk-setone is-none${lg ? " is-lg" : ""}">${fr}<b>？？？</b><i>還沒遇見</i></div>`;
+      return `<button type="button" class="bl-bk-setone bl-bk-golink${d.got ? " is-got" : ""}" data-go="${esc(id)}">${fr}<b>${esc(d.zh)}</b><i>${d.got ? "收了" : "遇過"}</i></button>`;
+    };
+    const prog = pg ? (pg.done ? `收齊 ${pg.have}／${pg.total}` : `收了 ${pg.have}／${pg.total} 種`) : "";
+    return `<div class="bl-bk-leaf bl-bk-slipleaf bl-bk-setslip" data-set="${esc(sid)}" style="width:${f1(SW * k)}px;height:0;margin-top:${GAP}px">`
+      + `<div class="bl-bk-slip" style="width:${SW}px${k < 1 ? `;transform:scale(${k})` : ""}"><div class="bl-bk-slipin">`
+      + `<section class="bl-bk-ssec"><h3>${esc(s.zh)}</h3>${s.de ? `<p class="bl-bk-setde">${esc(s.de)}</p>` : ""}</section>`
+      + (s.line ? `<p class="bl-bk-setln">${esc(s.line)}</p>` : "")
+      + `<div class="bl-bk-setmem">${(s.members || []).map(one).join("")}</div>`
+      + (prog ? `<p class="bl-bk-setprog${pg.done ? " is-done" : ""}">${prog}</p>` : "")
+      + `</div></div></div>`;
+  }
+  // 沒遇過的剪影：照名單的位置補（不把 id 寫進畫面）；傳說、替身不補（空框）
+  function fillSil(lf, sid, p) {
+    const s = (D.sets || []).find((x) => x.id === sid); if (!s) return;
+    const cells = lf.querySelectorAll(".bl-bk-setone");
+    (s.members || []).forEach(async (id, j) => {
+      const c = cells[j], box2 = c?.querySelector(".bl-bk-lgart.is-sil");
+      if (!box2 || c.classList.contains("is-lg")) return;
+      const A = await info(id);
+      if (!A || dead || p.gone || !box2.isConnected) return;
+      const el = artEl(A, { view: "silhouette", alt: "" });
+      if (el.dataset.blEmpty !== undefined) return; // 替身沒有剪影：空框
+      await decodeEl(el, { timeout: 4000 });
+      if (dead || !box2.isConnected) return;
+      box2.replaceChildren(el);
+    });
+  }
+  // 捲到名單小卡：每張紙（小卡也是）都是停點（book.css scroll-snap，mandatory），只能停在小卡的頂（跟研究小卡同一做法）
+  const slipTop = (p, lf) => lf.offsetTop;
+  // 點套名：開那一份（別份收起）；再點同一份收起。force＝從生靈頁「名單」那一行來，一定開著
+  function toggleSet(p, sid, force) {
+    const old = p.el.querySelector(".bl-bk-setslip"), was = old ? old.dataset.set : null;
+    old?.remove();
+    const on = force || was !== sid;
+    openSet = on ? sid : null;
+    p.el.querySelectorAll(".bl-bk-setrow").forEach((b) => { const o = on && b.dataset.set === sid; b.classList.toggle("is-open", o); b.setAttribute("aria-expanded", String(o)); });
+    const at = p.el.querySelector(".bl-bk-hsleaf");
+    if (!on || !at) return null;
+    const t = document.createElement("div"); t.innerHTML = setSlipHtml(sid);
+    const lf = t.firstElementChild; if (!lf) return null;
+    at.after(lf);
+    const h = Math.ceil(lf.querySelector(".bl-bk-slip").offsetHeight);
+    lf.dataset.h = String(h); lf.style.height = `${f1(h * k)}px`;
+    loadArts(p); fillSil(lf, sid, p);
+    return lf;
   }
   // 族印還沒蓋：同一個印形的淡淡壓痕
   function sealBlank(fam) {
@@ -708,7 +780,9 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
       HS = G.house();
       const p0 = built.get(0); if (!p0) return;
       const lfs = p0.el.querySelectorAll(".bl-bk-hsleaf"); // 溫室兩張紙一起換
+      const os = openSet; p0.el.querySelector(".bl-bk-setslip")?.remove(); // 夾在兩張中間的名單小卡：換完照原樣再夾回去
       if (lfs.length) { const t = document.createElement("div"); t.innerHTML = hothouseHtml(); lfs[0].replaceWith(...t.children); for (let i = 1; i < lfs.length; i++) lfs[i].remove(); }
+      if (os) toggleSet(p0, os, true);
       p0.el.querySelectorAll(".bl-bk-tocleaf[data-fam]").forEach((tl) => {
         const hd = tl.querySelector(".bl-bk-tochead"); if (!hd) return;
         hd.querySelector(".bl-bk-fseal")?.remove();
@@ -1039,14 +1113,17 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   let moving = false;
   let tocAt = null; // 從目錄打開一頁時記下目錄捲到哪、開的是哪一種：按回目錄就回到原處
   // 打開一頁（目錄的小格、目錄頁的傳說／古生靈、進化）或回目錄：新的一頁在原處淡入、往上浮一點，舊的直接收走
-  async function jump(n) {
+  // sid：生靈頁「名單」那一行來的——回目錄、打開溫室紙上那一份名單，淡入前就停在名單小卡那裡
+  async function jump(n, sid) {
     if (moving || n === cur || n < 0 || n >= slots.length) return;
     const from = slots[cur]?.id;
     moving = true;
     if (cur === 0) tocAt = { top: built.get(0)?.el.scrollTop || 0, id: slots[n].id };
     const p = attach(n);
     if (n === 0) {
-      if (tocAt && tocAt.id === from) p.el.scrollTop = tocAt.top; // 從目錄開的那一頁回來：回到剛才捲到的地方
+      const sl = sid ? toggleSet(p, sid, true) : null;
+      if (sl) p.el.scrollTop = slipTop(p, sl);
+      else if (tocAt && tocAt.id === from) p.el.scrollTop = tocAt.top; // 從目錄開的那一頁回來：回到剛才捲到的地方
       else if (from) { const c = p.el.querySelector(`.bl-bk-cell[data-go="${CSS.escape(from)}"]`), lf = c?.closest(".bl-bk-tocleaf"); if (lf) p.el.scrollTop = lf.offsetTop; } // 不是從目錄開的（網址直開、進化）：到那一種所在的那一族
       tocAt = null;
     }
@@ -1177,6 +1254,10 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     if (mb) { if (!mb.disabled && p.id) toggleMate(p.id); return; }
     const ix = t.closest(".bl-bk-ixrow"); // 目錄頁：跳到那一部分
     if (ix) { goIx(p, ix.dataset.ix); return; }
+    const sr = t.closest(".bl-bk-setrow"); // 溫室紙的套名：打開／收起那一份名單（社長 12-12）
+    if (sr) { const lf = toggleSet(p, sr.dataset.set); if (lf) p.el.scrollTo({ top: slipTop(p, lf), behavior: RM ? "auto" : "smooth" }); return; }
+    const sg = t.closest(".bl-bk-setgo"); // 生靈頁「名單」那一行：回目錄、打開那一份
+    if (sg) { jump(0, sg.dataset.set); return; }
     const cell = t.closest(".bl-bk-cell");
     if (cell) { const j = idxOf(cell.dataset.go); if (j > 0) jump(j); return; }
     const gl = t.closest(".bl-bk-golink"); // 傳說、古生靈：翻到牠那一頁

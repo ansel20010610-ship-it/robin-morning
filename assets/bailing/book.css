@@ -285,6 +285,37 @@ html.bl-bk-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播
 .bl-bk-hsegg { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .bl-bk-hsegg p { margin: 0; font-size: 13px; line-height: 20px; letter-spacing: .04em; color: var(--bl-bk-ink-b); }
 .bl-bk-hsseals { align-self: stretch; margin-top: 6px; }
+/* 主題名單（社長 12-12「都做」）：溫室紙的套名那幾行可以點（尾巴一個小箭頭，打開時轉朝下）；點開在第一張下面夾一張名單小卡（研究小卡同一種紙，高度量過才定） */
+.bl-book .bl-bk-setrow { display: flex; gap: 4px; width: 100%; text-align: left; -webkit-tap-highlight-color: transparent; } /* 間距比族印那幾行窄 2px：多了尾巴的箭頭，「獵人與七姊妹」那一行才放得下 */
+.bl-book .bl-bk-setrow:active { opacity: .6; }
+.bl-bk-setrow .bl-bk-chev { display: inline-flex; transition: transform .2s ease; }
+.bl-bk-setrow .bl-bk-ixdot { min-width: 6px; }
+.bl-bk-setrow.is-open .bl-bk-chev { transform: rotate(90deg); }
+.bl-bk-setslip .bl-bk-slip { height: auto; }
+.bl-bk-setslip .bl-bk-slipin { position: relative; inset: auto; margin: 0 14px; padding: 24px 24px 18px; justify-content: flex-start; }
+.bl-bk-setde { margin: -4px 0 0; text-align: center; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 14px; line-height: 18px; color: var(--bl-bk-ink-b); }
+.bl-bk-setln { margin: 0; font-size: 13px; line-height: 1.7; letter-spacing: .02em; color: var(--bl-bk-ink-b); text-align: justify; }
+.bl-bk-setmem { display: flex; justify-content: center; gap: 4px; }
+.bl-book .bl-bk-setone { flex: 0 0 70px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; -webkit-tap-highlight-color: transparent; }
+.bl-book .bl-bk-setone.bl-bk-golink:active { opacity: .6; }
+.bl-bk-setmed { position: relative; display: block; width: 54px; height: 63px; }
+.bl-bk-setmed .bl-bk-medal { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bl-bk-lgart.is-sil > * { opacity: .82; }
+.bl-bk-setone b { font-family: "Shippori Mincho B1", "Noto Serif TC", serif; font-weight: 700; font-size: 13px; line-height: 17px; letter-spacing: .04em; color: var(--bl-bk-ink-t); }
+.bl-bk-setone.is-none b { color: #8a7558; }
+.bl-bk-setone i { font-style: normal; font-size: 12px; line-height: 16px; letter-spacing: .04em; color: #6a5236; }
+.bl-bk-setone.is-got i { color: var(--bl-bk-lab); font-weight: 600; }
+.bl-bk-setprog { margin: 0; text-align: center; font-size: 13px; line-height: 20px; letter-spacing: .06em; color: var(--bl-bk-ink-b); }
+.bl-bk-setprog.is-done { color: var(--bl-bk-lab); font-weight: 600; }
+/* 生靈頁的「名單」：收到的那一頁在紙頂研究那一條的右邊（中間一顆小菱形隔開），速寫頁在「遇見」下面一行；一份一顆，金色字加小箭頭 */
+.bl-book .bl-bk-setgo { display: inline-flex; align-items: center; gap: 2px; margin-right: 10px; font-weight: 600; color: var(--bl-bk-lab); -webkit-tap-highlight-color: transparent; }
+.bl-book .bl-bk-setgo:active { opacity: .6; }
+.bl-bk-rsep { flex: none; width: 4px; height: 4px; margin: 0 10px; transform: rotate(45deg); background: #b8862e; }
+.bl-bk-rset { display: inline-flex; align-items: center; gap: 6px; height: 24px; pointer-events: auto; }
+.bl-bk-rset b { font-weight: 600; font-size: 12px; line-height: 24px; letter-spacing: .2em; color: var(--bl-bk-lab); }
+.bl-book .bl-bk-rset .bl-bk-setgo { position: relative; margin-right: 0; font-size: 12px; line-height: 24px; letter-spacing: .08em; }
+.bl-book .bl-bk-rset .bl-bk-setgo + .bl-bk-setgo { margin-left: 6px; }
+.bl-book .bl-bk-rset .bl-bk-setgo::before { content: ""; position: absolute; inset: -6px -6px; } /* 按得到：上下多 6px（紙頂這條只有 24px 高） */
 .bl-bk-toc .bl-bk-tochead { position: relative; }
 .bl-bk-fseal { position: absolute; right: -6px; top: -6px; width: 42px; height: 42px; transform: rotate(-9deg); pointer-events: none; }
 .bl-bk-fseal svg { display: block; width: 100%; height: 100%; }
