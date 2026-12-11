@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-11",
-  "complete": false,
-  "note": "讀不到文化部開放資料（category 1：HTTP Error 404: ）",
-  "incomplete_since": "2026-12-09",
+  "date": "2026-12-12",
+  "complete": true,
+  "note": "",
+  "incomplete_since": null,
   "dropped": {
     "ntch:30383": {
       "title": "《神隱少女》舞台劇",
@@ -149,13 +149,6 @@
       ],
       "why": "標題含「親子」"
     },
-    "ntt:c-IuYLfpR2sD9": {
-      "title": "《這一頁，寫下我們》2026 台中少年兒童合唱團音樂會",
-      "shows": [
-        "2026-12-11 台中"
-      ],
-      "why": "標題含「兒童」"
-    },
     "ntt:c-cqzTyN0EFrW": {
       "title": "親子公益音樂劇《部落英雄 大冒險2.0》",
       "shows": [
@@ -186,32 +179,12 @@
       "seen": "2026-12-09",
       "asked": "2026-12-10"
     },
-    "sweep:newaspect:博赫丹盧茨小提琴": {
-      "title": "博赫丹盧茨小提琴",
-      "why": "下次再看：尚未啟售，缺日期與曲目",
-      "from": "補查 newaspect",
-      "urls": [
-        "https://www.newaspect.org.tw"
-      ],
-      "seen": "2026-12-09",
-      "asked": "2026-12-08"
-    },
-    "sweep:newaspect:皮亞佐拉五重奏": {
-      "title": "2026皮亞佐拉五重奏",
-      "why": "下次再看：查不到場次與日期",
-      "from": "補查 newaspect",
-      "urls": [
-        "https://www.newaspect.org.tw"
-      ],
-      "seen": "2026-12-09",
-      "asked": "2026-12-08"
-    },
-    "sweep:news:MJ麥可傑克森百老匯音樂劇4台北流行音樂中心": {
-      "title": "MJ 麥可・傑克森（百老匯音樂劇）2027/4 台北流行音樂中心",
-      "why": "下次再看：缺演出日期與票價",
+    "sweep:news:MJ麥可傑克森音樂劇4台北流行音樂中心": {
+      "title": "MJ 麥可傑克森音樂劇 2027/4 台北流行音樂中心",
+      "why": "下次再看：原版百老匯完整製作，約 5 分，但場次與票價尚未公布",
       "from": "補查 news",
       "urls": [],
-      "seen": "2026-12-09",
+      "seen": "2026-12-11",
       "asked": "2026-12-08"
     },
     "sweep:news:或有幸福結局來台": {
@@ -229,40 +202,20 @@
       "urls": [],
       "seen": "2026-12-05",
       "asked": "2026-12-08"
-    },
-    "sweep:pbc:周善祥鋼琴獨奏會67台北": {
-      "title": "周善祥鋼琴獨奏會 6/7 台北",
-      "why": "下次再看：查不到曲目與演出者資料",
-      "from": "補查 pbc",
-      "urls": [
-        "https://www.opentix.life/ticketpackage/2114997862611017729"
-      ],
-      "seen": "2026-12-09",
-      "asked": "2026-12-10"
-    },
-    "sweep:pbc:馬丁賈西亞賈西亞鋼琴獨奏會515台北": {
-      "title": "馬丁．賈西亞．賈西亞鋼琴獨奏會 5/15 台北",
-      "why": "下次再看：查不到曲目與場次頁",
-      "from": "補查 pbc",
-      "urls": [
-        "https://www.opentix.life/ticketpackage/2114997862611017729"
-      ],
-      "seen": "2026-12-09",
-      "asked": "2026-12-08"
     }
   },
   "sources": {
     "feed": {
-      "ok": false,
-      "note": "category 1：HTTP Error 404: "
+      "ok": true,
+      "note": ""
     },
     "opentix": {
       "ok": true,
       "note": "",
-      "new": 8,
-      "pages": 75,
+      "new": 6,
+      "pages": 72,
       "left": 0,
-      "newest": "2026-12-08"
+      "newest": "2026-12-09"
     },
     "venues": {
       "ok": true,
@@ -270,7 +223,7 @@
       "read": {
         "ntch": {
           "ok": true,
-          "n": 134,
+          "n": 137,
           "note": ""
         },
         "wwy": {
@@ -292,12 +245,6 @@
     }
   },
   "log": [
-    {
-      "date": "2026-11-28",
-      "feed": true,
-      "opentix": true,
-      "venues": true
-    },
     {
       "date": "2026-11-29",
       "feed": true,
@@ -373,6 +320,12 @@
     {
       "date": "2026-12-11",
       "feed": false,
+      "opentix": true,
+      "venues": true
+    },
+    {
+      "date": "2026-12-12",
+      "feed": true,
       "opentix": true,
       "venues": true
     }
