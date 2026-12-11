@@ -255,10 +255,9 @@ function chapters(D) {
         fig: `<div class="bl-gd-frames is-line">${frame(DEMO[0], "sketch", "第一階")}${frame(DEMO[1], "sketch", "第二階")}${frame(DEMO[2], "sketch", "第三階")}</div>`,
         p: ["已經收過的再收到一次，會變成那條線的一滴靈露；偶爾還附一口花蜜或一片碎片。",
           `第一階滴滿${zhNum(ev["1to2"] ?? 3)}滴、第二階滴滿${zhNum(ev["2to3"] ?? 5)}滴，在圖鑑牠那一頁長按，當場進化。`, "進化後的樣子，野外偶爾也遇得到。"] },
-      { key: "forms", h: "形態、代表與名字",
-        fig: `<div class="bl-gd-namefig"><span class="bl-gd-pm is-small">${postmarkSvg(twToday())}</span><span class="bl-gd-pm is-small is-under">${postmarkSvg(twToday())}</span><span class="bl-gd-name">小紅</span></div>`,
-        p: ["有些種會隨季節或天氣換樣子；收過的形態，在圖鑑可以切換。", "同一種收了不只一隻，郵戳會疊成一疊；點那一疊，換一隻當代表。",
-          `點名字就能替牠取名，最多${zhNum(G.NAME_MAX || 12)}個字。`] },
+      { key: "forms", h: "形態與代表", // 社長 12-12 刪掉圖鑑的「名字」那一行：這裡不再講取名
+        fig: `<div class="bl-gd-namefig"><span class="bl-gd-pm is-small">${postmarkSvg(twToday())}</span><span class="bl-gd-pm is-small is-under">${postmarkSvg(twToday())}</span></div>`,
+        p: ["有些種會隨季節或天氣換樣子；收過的形態，在圖鑑可以切換。", "同一種收了不只一隻，郵戳會疊成一疊；點那一疊，換一隻當代表。"] },
       { key: "shiny", h: "異色",
         fig: `<div class="bl-gd-shinies">${["moon", "gold", "blue"].map((k) => `<span class="bl-gd-shiny"><span class="bl-gd-plate"><span class="bl-gd-sil" data-mask="${esc(ART("molch2/silhouette.svg"))}" style="background-color:${SHINY[k] || "#ccc"}"></span></span><b>${esc(R.shiny?.kinds?.[{ moon: "moonwhite", gold: "goldleaf", blue: "blueware" }[k]] || "")}</b></span>`).join("")}</div>`,
         p: [`大約${oneIn(R.shiny?.rate ?? 1 / 120)}隻裡有一隻是異色：${Object.values(R.shiny?.kinds || {}).join("、")}。`, "異色那一頁傾斜手機，光會從牠身上滑過。", "第一次收到異色，學會送你一枚金笛秘印。"] },

@@ -9,7 +9,7 @@
 //   研究與隨行（社長 12-11 勾選）：正面紙邊最上面一行「研究 ☑☑☐」，點了捲到正面與背面之間夾的一張小卡（研究打勾清單附現況、
 //   這一種的隨行專長與白話效果；背面已經滿了）。
 //   異色籤只在收過異色時出（點一次換一色，只輪收過的色）；收過的形態可以切（art.js 只有典藏、異色帶形態）。
-// 代表那一隻：郵戳（日期、時刻、台中天氣）、大小、脾氣、名字。郵戳疊成一疊＝不只一隻，點那一疊換下一隻當代表；點名字原地改。
+// 代表那一隻：郵戳（日期、時刻、台中天氣）、大小、脾氣。郵戳疊成一疊＝不只一隻，點那一疊換下一隻當代表。（「名字」那一行社長 12-12 要刪掉）
 // 靈露：水滴圖示，滴滿就在正面長按、或點水滴旁的「進化」銅鈕，當場進化（G.evolveNow），翻到新的那一頁；還沒滿寫「再收 2 隻」。
 // 異色會閃：異色那頁傾斜手機，光從牠身上滑過（照 motion.js tiltGrant 的做法；iPhone 在一次點擊裡問；沒有感測器就不閃）。
 // 沒有左右翻（社長 12-11 要拿掉：往下捲就都有了）：圖鑑只有往下捲的目錄——第一張是目錄頁（點一行跳到那一部分），
@@ -438,9 +438,8 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   }
   const pmStackHtml = (p) => p.inds.slice(0, 3).map((x, j) => `<span class="bl-bk-pmi" style="z-index:${3 - j};transform:translate(${j * 6}px,${-j * 5}px) rotate(${j * 10}deg)${j ? ";opacity:.5" : ""}">${postmarkFor(x)}</span>`).join("");
   function capHtml(p) {
-    const rep = p.d.rep || {}, nm = rep.name || "";
-    return `<p class="bl-bk-nmrow"><b>名字</b><button type="button" class="bl-bk-name${nm ? "" : " is-empty"}" aria-label="${nm ? `名字：${esc(nm)}` : "取名字"}">${nm ? esc(nm) : "&#8203;"}</button></p>
-<p><b>身長</b><span>${esc(p.sp.length_cm)} cm${rep.size && SIZE[rep.size] ? `<i class="bl-bk-size">${SIZE[rep.size]}</i>` : ""}</span></p>
+    const rep = p.d.rep || {}; // 社長 12-12「直接那行刪掉」：不放「名字」那一行（也不能在這裡取名；取過的名字留在存檔，隨行紙照樣用）
+    return `<p><b>身長</b><span>${esc(p.sp.length_cm)} cm${rep.size && SIZE[rep.size] ? `<i class="bl-bk-size">${SIZE[rep.size]}</i>` : ""}</span></p>
 <p><b>脾氣</b><span>${esc(rep.temper || "")}</span></p>`;
   }
   function formsHtml(p) {
@@ -474,7 +473,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   <div class="bl-bk-plate" style="${box(rc)}"><img class="bl-bk-pv" data-k="a" alt="${esc(sp.zh)}"><img class="bl-bk-pv" data-k="b" alt=""><div class="bl-bk-gleam" aria-hidden="true"><i></i></div><div class="bl-bk-glow" aria-hidden="true"></div></div>
   <div class="bl-bk-tabs" role="tablist" style="left:${f1(rc.x)}px;width:${f1(rc.w)}px;top:${f1(rc.y + 8)}px">${VIEWS.map(([v, label]) => `<button type="button" role="tab" class="bl-bk-tab" data-view="${v}" hidden>${label}${v === "shiny" ? '<i class="bl-bk-swatch"></i>' : ""}</button>`).join("")}</div>
   ${d.forms.got.length ? `<div class="bl-bk-forms" role="tablist" style="left:${f1(rc.x)}px;width:${f1(rc.w)}px;top:${f1(rc.y + 37)}px">${formsHtml(p)}</div>` : ""}
-  <div class="bl-bk-cap" style="left:${f1(rc.x + U.cap)}px;top:${f1(rc.y + rc.h - 47)}px">${capHtml(p)}</div>
+  <div class="bl-bk-cap" style="left:${f1(rc.x + U.cap)}px;top:${f1(rc.y + rc.h - 30)}px">${capHtml(p)}</div>
   <button type="button" class="bl-bk-pm${p.inds.length > 1 ? " is-many" : ""}" style="left:${f1(rc.x + rc.w + U.pm[0])}px;top:${f1(rc.y + rc.h + U.pm[1])}px" aria-label="${p.inds.length > 1 ? "換一隻當代表" : "郵戳"}"${p.inds.length > 1 ? "" : " tabindex=\"-1\""}>${pmStackHtml(p)}</button>
   <div class="bl-bk-seal" style="left:${f1(rc.x + U.seal - 25)}px;top:${f1(rc.y + rc.h - 16 - 25)}px"><div class="bl-bk-laurel">${laurelSvg()}</div>${sealSvg()}</div>
   <div class="bl-bk-ttl" style="${box(rt)}"><h2 class="bl-bk-zh">${esc(sp.zh)}</h2><p class="bl-bk-de">${esc(sp.de)}</p><p class="bl-bk-la">${esc(sp.latin)}</p><p class="bl-bk-fam"><span>${esc(fam.zh)}</span><span class="bl-bk-dot">·</span><span class="bl-bk-famde">${esc(fam.de)}</span><span class="bl-bk-rar">${esc(RAR[sp.rarity] || "")}</span></p></div>
@@ -1018,29 +1017,6 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     if (rep?.shiny && p.shinies?.includes(rep.shiny)) { p.shinyAt = p.shinies.indexOf(rep.shiny); showView(p, "shiny", false); }
     else if (p.view === "shiny") showView(p, defaultView(p), false);
   }
-  function editName(p) {
-    const btn = p.el.querySelector(".bl-bk-name");
-    if (!btn || p.editing) return;
-    p.editing = true;
-    const inp = document.createElement("input");
-    inp.className = "bl-bk-in"; inp.type = "text"; inp.maxLength = G.NAME_MAX; inp.value = p.d.rep?.name || "";
-    inp.autocomplete = "off"; inp.spellcheck = false; inp.enterKeyHint = "done"; inp.setAttribute("aria-label", "名字");
-    inp.style.left = `${f1(btn.offsetLeft - 3)}px`; inp.style.top = `${f1(btn.offsetTop + btn.offsetHeight / 2 - 11)}px`;
-    btn.style.visibility = "hidden";
-    btn.parentElement.append(inp);
-    let done = false;
-    const finish = (save) => {
-      if (done) return; done = true; p.editing = false;
-      if (save && !dead) { G.rename(p.id, inp.value); DX[p.id] = p.d = G.dex(p.id); p.inds = p.inds.map((x) => (x.uid === p.d.rep?.uid ? p.d.rep : x)); }
-      inp.remove();
-      if (!dead) refreshCap(p);
-    };
-    // 注音、拼音選字時的 Enter 是選字，不是送出
-    inp.addEventListener("keydown", (e) => { if (e.isComposing || e.keyCode === 229) return; if (e.key === "Enter") { e.preventDefault(); inp.blur(); } else if (e.key === "Escape") { e.preventDefault(); finish(false); } });
-    inp.addEventListener("blur", () => finish(true));
-    inp.focus({ preventScroll: true });
-    try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch { /* ignore */ }
-  }
 
   // ——— 資料變了（進化、換代表）：重抓 dex、手邊的頁作廢重畫、目錄小格跟著換 ———
   function refresh(ids, keepCur) {
@@ -1270,7 +1246,6 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     }
     const fm = t.closest(".bl-bk-form"); if (fm) { setForm(p, fm.dataset.form); return; }
     if (t.closest(".bl-bk-rsum")) { const sl = p.el.querySelector(".bl-bk-slipleaf"); if (sl) p.el.scrollTo({ top: sl.offsetTop, behavior: RM ? "auto" : "smooth" }); return; } // 研究那一行：捲到研究小卡
-    if (t.closest(".bl-bk-name")) { editName(p); return; }
     if (t.closest(".bl-bk-pm")) { nextRep(p); return; }
     if (p.view === "shiny" && !sensing) tiltGrant().then(sense);
   });
