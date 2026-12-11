@@ -5,7 +5,7 @@
   "dek": "馬拉加西甲 15 場一場沒贏，巴薩客場 7 戰全勝。紙面上沒有懸念，Flick 為什麼還在講心態？",
   "brief": "巴薩今晚（台灣時間週日凌晨 1 點半）作客西甲榜尾的馬拉加，45 分對 5 分。Flick 說要守住 8 分領先，馬拉加臨時主帥 Bravo 說要邊游邊拚。Yamal、Pedri 等六人因傷缺陣，Flick 傾向一月不買人。",
   "topic_key": "football:2026-12-12",
-  "updated_at": "2026-12-12T02:52:40+08:00",
+  "updated_at": "2026-12-12T02:59:14+08:00",
   "form": "compare",
   "voice": "fan",
   "spoiler": null,
@@ -38,11 +38,11 @@
     },
     {
       "type": "p",
-      "text": "今晚，也就是台灣時間 12 月 13 日（週日）凌晨 1 點半，巴薩要去他們家作客。馬拉加是西班牙南部海岸城市的球隊，這季剛回到西甲。球場叫 **La Rosaleda**，巴薩上一次去，是八年前的事。"
+      "text": "今晚，也就是台灣時間 12 月 13 日（週日）凌晨 1 點半，巴薩要去他們家作客。馬拉加是西班牙南部海岸城市的球隊，這季剛回到西甲。球場叫 **La Rosaleda**，巴薩上一次去，是八年前的事。榜上是 **45 分對 5 分**，而且馬拉加週四才換了教練，臨時新帥的首秀就是對巴薩。"
     },
     {
       "type": "p",
-      "text": "昨天巴薩沒有比賽。週五的新聞全在賽前：兩邊教練各開了記者會，巴薩公布了 22 人名單，球隊預定西班牙時間傍晚六點出發飛馬拉加。"
+      "text": "昨天巴薩沒有比賽。週五的新聞全在賽前：兩邊教練各開了記者會，巴薩公布了 22 人名單，球隊原定西班牙時間週五傍晚六點出發飛馬拉加。"
     },
     {
       "type": "table",
@@ -159,11 +159,11 @@
     },
     {
       "type": "p",
-      "text": "官網稿的說法是，馬拉加臨時換了教練，巴薩得準備好，對手的打法可能不一樣。換上來的是 **Francis Bravo**：原本的教練 Juanfran Funes 週四（12 月 10 日）被解僱，Bravo 臨時頂上。臨時的意思是，正式人選還沒定，先有人掛帥。Goal 說他這季沒有參與一線隊的日常工作。"
+      "text": "官網稿的說法是，馬拉加臨時換了教練，巴薩得準備好，對手的打法可能不一樣。換上來的是 **Francis Bravo**：原本的教練 Juanfran Funes 週四（12 月 10 日）被解僱，Bravo 臨時頂上。臨時的意思是，正式人選還沒定，先有人掛帥。Goal 說 Bravo 這季沒有參與一線隊的日常工作。"
     },
     {
       "type": "p",
-      "text": "Bravo 在 La Rosaleda 開了賽前記者會，第一件事是替前任說話：「我會來到這裡，情況並不愉快，因為我跟 Funes 是朋友，也因為他做得夠好，本來就該留在位子上。」接著他說：「正常情況下，這是我夢想中的首秀：在自己的球場，對上世界上最好的球隊之一。你想想我有多興奮。」"
+      "text": "Bravo 在 La Rosaleda 開了賽前記者會（以下引文是 Goal 引 Marca 的英譯），第一件事是替前任說話：「我會來到這裡，情況並不愉快，因為我跟 Funes 是朋友，也因為他做得夠好，本來就該留在位子上。」接著他說：「正常情況下，這是我夢想中的首秀：在自己的球場，對上世界上最好的球隊之一。你想想我有多興奮。」"
     },
     {
       "type": "p",
@@ -175,7 +175,7 @@
     },
     {
       "type": "p",
-      "text": "馬拉加正式的下一任主帥是誰，目前只有傳聞。Goal 引一份沒點名的報紙說，人選裡 Diego Martínez 領先。沒有任何證實。",
+      "text": "馬拉加正式的下一任主帥是誰，目前只有傳聞。Goal 引西班牙《Sport》報說，人選裡 Diego Martínez 領先。沒有任何證實。",
       "tag": "傳聞"
     },
     {
@@ -192,7 +192,7 @@
     },
     {
       "type": "p",
-      "text": "**Yamal** 比較久。ESPN 寫他是大腿後側肌肉受傷，要到 2027 年才能回來，最快有望趕上 1 月 2 日對 Espanyol，馬拉加、Zaragoza、Real Sociedad 三場都不會出賽。俱樂部先前的聲明說的是聖誕假期後回到訓練。Goal 另外說，De Jong 和 Christensen 也是 2027 年前回不來。"
+      "text": "**Yamal** 比較久。ESPN 寫他是大腿後側肌肉受傷，要到 2027 年才能回來，最快有望趕上 1 月 2 日對 Espanyol，馬拉加、Zaragoza、Real Sociedad 三場都不會出賽。上一期引過的俱樂部聲明，說的是聖誕假期後回到訓練。Goal 另外說，De Jong 和 Christensen 也是 2027 年前回不來。"
     },
     {
       "type": "p",
@@ -216,7 +216,7 @@
     },
     {
       "type": "p",
-      "text": "Laporta 週四在俱樂部的年度媒體午餐會上，也說冬窗沒有簽新後衛的計畫。他點名了 Gerard Martín、Cubarsí，還有 De Jong（本季踢過中衛）、Koundé、Christensen、Eric García，以及「已經在跟一線隊練、表現很好」的 Alex Campos。Goal 提到，Cubarsí 對曼城時把 Haaland 盯得很好。"
+      "text": "Laporta 週四在俱樂部的年度媒體午餐會上（以下引文是 Goal 的英譯），也說冬窗沒有簽新後衛的計畫。他點名了 Gerard Martín、Cubarsí，還有 De Jong（本季踢過中衛）、Koundé、Christensen、Eric García，以及「已經在跟一線隊練、表現很好」的 Alex Campos。Goal 提到，Cubarsí 對曼城時把 Haaland 盯得很好。"
     },
     {
       "type": "p",
@@ -262,7 +262,7 @@
         },
         {
           "headline": "歐霸：Real Sociedad 落後兩球，最後 3–2 逆轉",
-          "summary": "Real Sociedad（巴薩 12 月 19 日的西甲對手）對葡萄牙的 Torreense，上半場 43 分鐘和 67 分鐘各被進一球，一度 0–2。73 分鐘 Torreense 的 Lucas Paes 擺了烏龍，75 分鐘日本前鋒 Takefusa Kubo 頭球追平，86 分鐘 Orri Óskarsson 進球逆轉，Kubo 助攻。",
+          "summary": "Real Sociedad（巴薩 12 月 19 日的西甲對手）對葡萄牙的 Torreense，43 分鐘和 67 分鐘各被進一球，一度 0–2。73 分鐘 Torreense 的 Lucas Paes 擺了烏龍，75 分鐘日本球員 Takefusa Kubo 頭球追平，86 分鐘 Orri Óskarsson 進球逆轉，Kubo 助攻。",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/match/_/gameId/401915490",
           "when": "12 月 10 日",
@@ -272,7 +272,7 @@
           ]
         },
         {
-          "headline": "2027 女足世界盃抽籤：衛冕的西班牙對澳洲開幕",
+          "headline": "2027 女足世界盃抽籤：衛冕的西班牙與澳洲同組",
           "summary": "2027 年女足世界盃分組抽籤 12 月 11 日在里約舉行。衛冕冠軍西班牙分在 C 組，同組有澳洲、阿根廷和馬拉威，6 月 26 日先打澳洲；馬拉威是第一次打世界盃。賽事在巴西，6 月 24 日由 Brazil 對 New Zealand 在 Maracanã 開幕。",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/story/_/id/50753541/matildas-spain-malawi-argentina-women-world-cup-group-c",
@@ -284,7 +284,7 @@
           ]
         },
         {
-          "headline": "FIFA：今年的 The Best 不辦頒獎典禮",
+          "headline": "FIFA：今年的 The Best 不辦現場頒獎典禮",
           "summary": "FIFA 週五宣布，2026 年的 The Best 年度大獎不辦現場頒獎典禮，得獎者改在 2027 年初用 FIFA 的數位與社群平台陸續公布，入圍名單還沒公布。FIFA 的聲明說：「考慮到這個計畫的重要性與規模，新的 FIFA Awards 活動 2026 年不會舉辦。」新的活動與杜拜合作，預計 2027 年舉辦。",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/story/_/id/50752626/fifa-cancels-best-gala-online-relaunch-dubai-2027",
@@ -369,25 +369,32 @@
       "note": "Flick 記者會：冬窗、後防四人、合約（到 2028，可延 2029）；Laporta 想留他到 2031；傷兵"
     },
     {
+      "title": "Eric Cantona on Lamine Yamal: best player in history",
+      "publisher": "ESPN",
+      "date": "2026-12-11",
+      "url": "https://www.espn.com/soccer/story/_/id/50751018/eric-cantona-lamine-yamal-best-player-history",
+      "note": "轉引：Yamal 大腿後側肌肉傷、2027 年才回來、最快趕上 1 月 2 日對 Espanyol，是這篇談 Cantona 的稿子順帶寫到的傷情，不是傷情專稿"
+    },
+    {
       "title": "Malaga coach defiant: we won't drown against Barcelona without swimming and fighting",
       "publisher": "Goal",
       "date": "2026-12-11",
       "url": "https://www.goal.com/en/news/malaga-coach-defiant-we-won-t-drown-against-barcelona-without-swimming-and-fighting/blt3a0830422d32a7c0",
-      "note": "臨時主帥 Francis Bravo 12-11 在 La Rosaleda 的賽前記者會；Murillo 缺陣（頁面 datePublished 2026-12-11T14:57Z）"
+      "note": "臨時主帥 Francis Bravo 12-11 在 La Rosaleda 的賽前記者會（Goal 引 Marca，引文為 Goal 英譯）；Murillo 缺陣（頁面 datePublished 2026-12-11T14:57Z）"
     },
     {
       "title": "No room for complacency: Flick rallies his Barcelona options for Malaga clash",
       "publisher": "Goal",
       "date": "2026-12-11",
       "url": "https://www.goal.com/en/news/no-room-for-complacency-flick-rallies-his-barcelona-options-for-malaga-clash/bltef5b95f51724a654",
-      "note": "三場八天；Yamal、De Jong、Christensen 2027 年前不會回來；Diego Martínez 為報導中的馬拉加新帥人選（引未點名報紙，未證實）（datePublished 2026-12-11T17:06Z）"
+      "note": "三場八天；Yamal、De Jong、Christensen 2027 年前不會回來；Diego Martínez 為報導中的馬拉加新帥人選（Goal 引西班牙《Sport》報，未證實）（datePublished 2026-12-11T17:06Z）"
     },
     {
       "title": "Laporta justifies rejecting Alves' request: \"We don't want to harm Barcelona\"",
       "publisher": "Goal",
       "date": "2026-12-10",
       "url": "https://www.goal.com/en-in/news/laporta-justifies-rejecting-alves-request-we-don-t-want-to-harm-barcelona/bltcb50f0b9cb358346",
-      "note": "Laporta 年度媒體午餐會談 Alves 與冬窗不補後衛（datePublished 2026-12-10T21:27Z，台灣 12-11 05:27）"
+      "note": "Laporta 年度媒體午餐會談 Alves 與冬窗不補後衛（引文為 Goal 英譯）（datePublished 2026-12-10T21:27Z，台灣 12-11 05:27）"
     },
     {
       "title": "ESPN 西甲積分榜（API）",
