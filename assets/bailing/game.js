@@ -99,6 +99,7 @@
 //                                sure: 下次帶金笛必收（第三次起）, gold: 手上有金笛,
 //                                open: [今天窗口開的時辰], openNow: 此刻這個時辰窗口開而且此刻天氣也對, spent: 這一片已經現身過（oncePerRun，這一片不再抽）,
 //                                next: { date, slots }|null＝今天以後第一個窗口開的日子（日期與月相的窗口才算得出；看天氣的寒流、雷雨、豪雨、梅雨＝null） }]
+// G.legendWeek(n)              觀測鏡的傳說便條：今天起 n 天（預設 7）傳說還有機會出沒的時候 [{ id, window, line, tag, days: [{ date, slots }] }]（規則見那一段的註解）。
 //
 // ── 覆寫點（驗收台用；三、10 的 __blNow／__blWx／__blMoon／__blForce 照舊；設了以後發 bl:clock）──
 //   window.__blMusic = "music:xxx"     當今天（遊戲日期）的 topic_key，不抓報紙；只影響之後新抽的動靜（已存的不換）。對不上的鍵＝看音叉一線。
@@ -1210,6 +1211,54 @@ export function legends() {
       next: nextWindow(o, gc.date),
     };
   });
+}
+
+// ══════════════ 傳說便條（2026-12-11，社長 12-11 勾選「觀測鏡便條」；畫面在 scope.js） ══════════════
+// G.legendWeek(n = 7)   從今天（遊戲日期：過午夜還算前一天的夜）起 n 天裡，傳說還有機會出沒的時候。
+//   回 [{ id, window, line: 出沒那一句（不寫名字）, tag: 短稱, days: [{ date, slots }] }]：同一隻連著的日子併成一段，照第一個時候排；沒有就 []。
+//   日期、月相的窗口照算；看天氣的（寒流、雷雨…）照預報算——預報只有今天起三天，沒有預報的時數 dayInputOf 補成 20°C、陰，所以那幾天不會列。
+//   不列：今天已經過去的時辰；此刻這個時辰（打開觀測鏡、首頁小鏡時 look() 已經抽過：中了，窗外就有牠；沒中，這一刻就沒有了）；
+//   這一片已經現身過的（oncePerRun：連成一片的窗口中過一次，這一片剩下的日子不再抽；隔了 runBreakDays 整天才算下一片）。
+//   列出來的是「有機會」不是「一定」：每一個時候另外照各隻的 chance 抽（world.js）。
+// LEGEND_LINE：出沒那一句。圖鑑 book.js 的 WIN_LINE 是同一套字（流星雨那句多寫月份）；兩處要一起改。
+export const LEGEND_LINE = {
+  fullMoon: "月亮最圓的那幾夜", newMoon: "看不見月亮的那幾夜", summerStorm: "盛夏，雷雨的黃昏與夜裡",
+  coldWave: "寒流南下、冷到十度以下的夜與清晨", downpour: "颱風或豪雨，雨下了一整夜", plumRain: "梅雨季，一連三天都是雨的夜",
+  meteor: "流星雨最盛的那一夜", equinox: "春分前後的清晨與黃昏", solstice: "冬至，一年最長的那一夜",
+  christmasEve: "平安夜的黃昏，到聖誕節的清晨", easterDawn: "復活節的清晨", newYear: "除夕的黃昏，到元旦的清晨",
+};
+// LEGEND_TAG：便條上一行放得下的短稱（日期後面那兩三個字）。
+export const LEGEND_TAG = {
+  fullMoon: "滿月", newMoon: "新月", summerStorm: "雷雨", coldWave: "寒流", downpour: "豪雨", plumRain: "梅雨",
+  meteor: "流星雨", equinox: "春分", solstice: "冬至", christmasEve: "平安夜", easterDawn: "復活節", newYear: "除夕",
+};
+export function legendWeek(n = 7) {
+  need();
+  const { gc, day: today } = nowMoment();
+  const st = S.state, slotNow = slotSpan(gc.date, gc.t).slot, at = E.SLOTS.indexOf(slotNow);
+  const rolled = (st.today && st.today.date === gc.date && st.today.rolled) || {};
+  const days = [today];
+  for (let k = 1; k < n; k++) days.push(buildDay(A.addDays(gc.date, k)).day);
+  const out = [];
+  for (const o of W.legends) {
+    let lastN = st.legend.lastQ[o.id], spent = !!(W.oncePerRun && st.legend.hit[o.id]), seg = null, prev = null;
+    days.forEach((d, k) => {
+      let sl = d.legendSlots[o.id] || [];
+      if (!sl.length) return;
+      const dn = dayN(d.date);
+      const same = lastN != null && dn - lastN < 1 + W.runBreak; // 跟上一個有窗口的日子連著＝同一片
+      lastN = dn;
+      if (spent && same) return;
+      spent = false;
+      if (k === 0) sl = sl.filter((x) => E.SLOTS.indexOf(x) > at || (x === slotNow && !rolled[`${o.id}|${x}`]));
+      if (!sl.length) return;
+      if (!seg || prev == null || dn - prev > 1) out.push(seg = { id: o.id, window: o.window, line: LEGEND_LINE[o.window] || "", tag: LEGEND_TAG[o.window] || "", days: [] });
+      seg.days.push({ date: d.date, slots: [...sl] });
+      prev = dn;
+    });
+  }
+  const first = (x) => x.days[0].date + E.SLOTS.indexOf(x.days[0].slots[0]);
+  return out.sort((a, b) => (first(a) < first(b) ? -1 : first(a) > first(b) ? 1 : 0));
 }
 
 // ══════════════ 三、12：水池圖鑑與夥伴（2026-12-09，編輯部自訂；溫室的畫面在 assets/rooms/ballsaal.js） ══════════════

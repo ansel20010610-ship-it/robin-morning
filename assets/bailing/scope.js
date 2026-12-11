@@ -4,6 +4,8 @@
 // 這個時辰還沒處理的動靜（game.js look() 的 stirs 裡 status==="wait"）先只見蹤跡：牠那處棲地上一個記號；點一下，鏡子下面
 // 掛出一張紙條寫那句蹤跡（trace.text；trace.known 時連名字一起寫）；再點記號或紙條，牠現身 → 遭遇（meet.js 的 openMeet）。
 // 收到或逃走的那處就空了；這個時辰什麼都沒有，就是一扇靜止的窗。不放提示小字、計數、百分比、倒數（v0 第 12 節）。
+// 例外：傳說便條（2026-12-11，社長 12-11 勾選「觀測鏡便條」）：今天起七天裡傳說還有機會出沒的時候（G.legendWeek），
+//   寫日期、時辰與短稱，不寫名字；七天裡沒有就不出現。不能點（pointer-events: none），蹤跡紙條掛出來時讓開。見 drawNote()。
 // 左上角線刻書本到圖鑑（#/bailing/book），右上角關閉回首頁（跟試玩頁、圖鑑頁同一個位置）。右下角是問號，到說明頁（#/bailing/guide，三、15）。
 //
 // 只有這個檔與 scope.css 屬於這頁；路由在 app.js（#/bailing → mountScope()，回收拾函式）。全螢幕掛在 body 上
@@ -37,7 +39,7 @@
 import * as G from "./game.js";
 import { defsSvg, closeSvg, WOOD, SCOPE as TRY_SCOPE } from "./try.js";
 import { decodeUrls } from "./art.js";
-import { jdLocalMidnight } from "./astro.js";
+import { jdLocalMidnight, addDays } from "./astro.js";
 
 const HABS = ["eaves", "edge", "terrace"];
 const HAB_ZH = { eaves: "窗簷", edge: "溫室林緣", terrace: "露台" }; // 只給讀屏（aria-label），畫面上不寫
@@ -60,6 +62,7 @@ const MIG_AT = { eaves: [[250, 9, 0.95, 23, -6, false], [360, 7, 0.62, 33, -21, 
   edge: [[150, 7, 0.8, 27, -4, true], [250, 9, 0.6, 35, -19, false], [95, 5, 1.3, 16, -9, true]],
   terrace: [[300, 11, 1, 24, -9, false], [175, 7, 0.66, 34, -2, true], [120, 5, 1.35, 15, -13, false]] };
 const HELP = { x: 340, y: 582, w: 50, h: 50 }; // 三、15 問號：右下角（x ≥ 330、y 556～640；熱區 50，避開底下播放列與 home 條）
+const NOTE = { x: 56, y: 438, w: 290 }; // 傳說便條：鏡下（蹤跡紙條那一處，紙條掛出來時讓開；社長 12-11 挑「鏡下便條」）
 const LETTER = { x: 10, y: 560, w: 66, h: 60 }; // 學會的信：書桌左下、方位盤左邊（右下角 x ≥ 330、y ≥ 556 是三、15 的問號）
 
 const RM = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -153,6 +156,7 @@ const flowSvg = (() => {
 })();
 
 // 三、15：右下角的問號（說明頁 #/bailing/guide）。黃銅圓鈕，跟右上關閉同一套（try.js closeSvg 的銅與斜面），中間刻一個問號
+const noteStar = `<svg class="bl-sc-note-star" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.6L12.1 7.6L18.4 7.9L13.4 11.8L15.2 17.9L10 14.3L4.8 17.9L6.6 11.8L1.6 7.9L7.9 7.6Z" fill="#c9952f" stroke="#6f420c" stroke-width=".7" stroke-linejoin="round"/><path d="M10 4.4L11.3 8.5L7.8 9.2Z" fill="#fff3cf" opacity=".7"/></svg>`;
 const helpSvg = `<svg class="bl-sc-help-svg" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><circle cx="17.6" cy="18.6" r="15" fill="#120804" opacity=".5"/><circle cx="17" cy="17" r="15" fill="url(#bl-brassA)"/><circle cx="17" cy="17" r="15" fill="none" stroke="url(#bl-bevel)" stroke-width="1.1"/><circle cx="17" cy="17" r="11.2" fill="url(#bl-brassD)" opacity=".55"/><circle cx="17" cy="17" r="11.2" fill="none" stroke="#fff3c8" stroke-opacity=".4" stroke-width=".5"/>
 <g transform="translate(.4 .6)" stroke="#fff3c8" stroke-opacity=".55"><path d="M13.3 13.6C13.3 11.3 15 9.9 17.1 9.9C19.3 9.9 20.9 11.3 20.9 13.3C20.9 15.9 17.4 16.4 17.4 19.3V20.1" fill="none" stroke-width="1.9" stroke-linecap="round"/></g><circle cx="17.8" cy="24.6" r="1.35" fill="#fff3c8" opacity=".55"/>
 <path d="M13.3 13.6C13.3 11.3 15 9.9 17.1 9.9C19.3 9.9 20.9 11.3 20.9 13.3C20.9 15.9 17.4 16.4 17.4 19.3V20.1" fill="none" stroke="#2a1704" stroke-width="1.9" stroke-linecap="round"/><circle cx="17.4" cy="24" r="1.35" fill="#2a1704"/></svg>`;
@@ -390,6 +394,7 @@ export function mountScope(zoom) {
   </div>
   <div class="bl-sc-postw" style="left:${POST.x}px;top:${POST.y}px;width:${POST.w}px;height:${POST.h}px">${postSvg}</div>
   <button type="button" class="bl-sc-slip" style="left:${SLIP.x}px;top:${SLIP.y}px;width:${SLIP.w}px;height:${SLIP.h}px" tabindex="-1" aria-hidden="true"><span class="bl-sc-slip-in"></span></button>
+  <div class="bl-sc-note" role="note" style="left:${NOTE.x}px;top:${NOTE.y}px;width:${NOTE.w}px" hidden></div>
   <div class="bl-sc-dial" style="left:${DIAL.x}px;top:${DIAL.y}px;width:${DIAL.w}px;height:${DIAL.h}px">
     ${dialSvg()}
     <div class="bl-sc-needle" style="left:${cx - 7}px;top:${cy - 50}px">${needleSvg}</div>
@@ -407,7 +412,7 @@ export function mountScope(zoom) {
 
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   const stage = $(".bl-sc-stage"), lens = $(".bl-sc-lens"), strip = $(".bl-sc-strip"), needle = $(".bl-sc-needle");
-  const slip = $(".bl-sc-slip"), slipIn = $(".bl-sc-slip-in"), fogw = $(".bl-sc-fogw");
+  const slip = $(".bl-sc-slip"), slipIn = $(".bl-sc-slip-in"), fogw = $(".bl-sc-fogw"), note = $(".bl-sc-note");
   const panes = Object.fromEntries($$(".bl-sc-pane").map((p) => [p.dataset.h, p]));
   const habBtns = Object.fromEntries($$(".bl-sc-hab").map((b) => [b.dataset.h, b]));
 
@@ -800,6 +805,37 @@ export function mountScope(zoom) {
     else if (open) slipText(stirs.get(open)); // 認不認得可能變了
     sparks();
     drawWorld(); // 三、11：星圖、月色、星夜獸的星光、遷徙日、學會的信
+    drawNote();
+  }
+
+  // ——— 傳說便條（社長 12-11 勾選）：今天起七天裡傳說還有機會出沒的時候；沒有就不出現 ———
+  const WD = "日一二三四五六", SLOT_SAY = { dawn: "清晨", day: "白天", dusk: "黃昏", night: "夜裡" };
+  function dayZh(date, today) {
+    if (date === today) return "今天";
+    if (date === addDays(today, 1)) return "明天";
+    const wd = WD[new Date(Date.UTC(+date.slice(0, 4), +date.slice(5, 7) - 1, +date.slice(8, 10))).getUTCDay()];
+    return `${+date.slice(5, 7)}/${+date.slice(8, 10)}（${wd}）`;
+  }
+  // 一段的說法：每天同一個時辰＝「12/13（日）、12/14（一）夜裡」（三天以上「～」）；跨時辰＝「12/24（四）黃昏到 12/25（五）清晨」
+  function whenZh(days, today) {
+    const one = days.every((d) => d.slots.length === 1 && d.slots[0] === days[0].slots[0]);
+    if (one) {
+      const ds = days.length >= 3 ? `${dayZh(days[0].date, today)}～${dayZh(days[days.length - 1].date, today)}` : days.map((d) => dayZh(d.date, today)).join("、");
+      return ds + SLOT_SAY[days[0].slots[0]];
+    }
+    const a = days[0], b = days[days.length - 1];
+    if (days.length === 1) return dayZh(a.date, today) + a.slots.map((x) => SLOT_SAY[x]).join("和");
+    return `${dayZh(a.date, today)}${SLOT_SAY[a.slots[0]]}到${dayZh(b.date, today)}${SLOT_SAY[b.slots[b.slots.length - 1]]}`;
+  }
+  function drawNote() {
+    let L = [], today = null;
+    try { L = G.legendWeek(7); today = G.clock().date; } catch { L = []; }
+    if (!L.length) { note.hidden = true; note.innerHTML = ""; return; }
+    const rows = L.map((x) => `<li><span class="bl-sc-note-when">${esc(whenZh(x.days, today))}</span><span class="bl-sc-note-tag">${esc(x.tag)}</span></li>`).join("");
+    const html = `<span class="bl-sc-note-head">${noteStar}<b>這幾天，傳說可能出沒</b></span><ul>${rows}</ul>`;
+    if (note.innerHTML !== html) note.innerHTML = html;
+    note.setAttribute("aria-label", `這幾天，傳說可能出沒：${L.map((x) => whenZh(x.days, today) + x.tag).join("；")}`);
+    note.hidden = false;
   }
   let seq = 0, at = null; // at＝畫面上這份是哪個遊戲日期與時辰
   async function refresh() {
@@ -1032,7 +1068,7 @@ export function mountScope(zoom) {
     const s0 = ((2 * PH.r) / PH.w) * Z.w / (LENS * kk); // 小鏡鏡片直徑÷大鏡片直徑（畫面上）
     const dx = (Z.x + (PH.cx / PH.w) * Z.w - (b.left + b.width / 2)) / kk, dy = (Z.y + (PH.cy / PH.h) * Z.h - (b.top + b.height / 2)) / kk;
     const from = `translate(${f1(dx)}px,${f1(dy)}px) scale(${s0.toFixed(4)})`;
-    const fades = [$(".bl-sc-postw"), $(".bl-sc-dial"), $(".bl-sc-top"), $(".bl-sc-help")];
+    const fades = [$(".bl-sc-postw"), $(".bl-sc-dial"), $(".bl-sc-top"), $(".bl-sc-help"), note];
     sc.style.transform = from; back.style.opacity = "0"; fades.forEach((el) => { el.style.opacity = "0"; });
     root.style.opacity = "1";
     const grow = play(sc, [{ transform: from }, { transform: "none" }], { duration: ZOOM_MS, easing: ZOOM_EASE });

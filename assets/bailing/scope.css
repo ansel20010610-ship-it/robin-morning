@@ -151,6 +151,24 @@ html.bl-sc-zoom .dock { z-index: 32; }
 .bl-sc-book svg { position: absolute; left: 1px; top: 1px; width: 44px; height: 40px; }
 .bl-sc-x { position: absolute; right: 10px; top: 0; width: 42px; height: 42px; pointer-events: auto; }
 .bl-sc-x svg { position: absolute; left: 4px; top: 4px; width: 34px; height: 34px; }
+/* 傳說便條（社長 12-11 勾選、挑鏡下）：用一枚銅釘釘在鏡下；不能點；蹤跡紙條掛出來時讓開（紙條在它前面一個兄弟）；三段時疊在方位盤上緣（盤上的鈕在更下面） */
+.bl-sc-note { position: absolute; z-index: 3; pointer-events: none; box-sizing: border-box; color: #3d2c1c; padding: 8px 16px 6px; transform: rotate(-1.2deg);
+  font-family: "Noto Serif TC", serif;
+  background: linear-gradient(180deg, #f7eed6, #ebdab3); border-radius: 2px;
+  box-shadow: 0 10px 18px -10px rgba(0, 0, 0, .75), 0 2px 5px rgba(0, 0, 0, .4), inset 0 0 0 1px rgba(255, 252, 240, .5); }
+.bl-sc-note[hidden] { display: none; }
+.bl-sc-note::after { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(110, 74, 28, .45); pointer-events: none; }
+.bl-sc-slip.is-on ~ .bl-sc-note { visibility: hidden; } /* 用 visibility 不用 opacity：放大進場的 play() 收尾會把 opacity:1 寫在元素上 */
+.bl-sc-note-head { display: flex; align-items: center; justify-content: center; gap: 5px; }
+.bl-sc-note-head b { font-size: 13px; line-height: 1.3; font-weight: 700; letter-spacing: .1em; color: #7d2a32; }
+.bl-sc-note-star { width: 15px; height: 15px; flex: none; }
+.bl-sc-note ul { list-style: none; margin: 3px 0 0; padding: 0; }
+.bl-sc-note li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 12.5px; line-height: 1.34;
+  border-top: 1px dotted rgba(110, 74, 28, .4); padding-top: 1px; }
+.bl-sc-note-when { color: #24170b; font-weight: 600; letter-spacing: .02em; }
+.bl-sc-note-tag { color: #7d2a32; font-size: 12.5px; letter-spacing: .08em; white-space: nowrap; }
+.bl-sc-note::before { content: ""; position: absolute; left: 50%; top: -5px; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff0c2, #d3a240 45%, #6f420c 100%); box-shadow: 0 1.5px 2px rgba(0, 0, 0, .55); }
 /* 三、15 右下角問號（說明頁）：50 的熱區、34 的鈕，跟關閉同大 */
 .bl-sc .bl-sc-help { position: absolute; z-index: 2; pointer-events: auto; }
 .bl-sc-help svg { position: absolute; left: 8px; top: 8px; width: 34px; height: 34px; }

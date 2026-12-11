@@ -670,5 +670,30 @@ console.log("20 水池圖鑑與夥伴（三、12）：隨行、蛋、套組族�
   ok(Array.isArray(G.eggs()) && G.eggs().every((e) => e.need === G.speciesData().rules.eggs.hatchAfterEncounters), "eggs()：每顆蛋經歷幾次、要幾次");
 }
 
+console.log("21 傳說便條（G.legendWeek，社長 12-11 勾選觀測鏡便條）：今天起七天、只列還有機會的、中過的那一片不列");
+{
+  await fresh("test-dev-0032");
+  const fmt = () => G.legendWeek().map((x) => `${x.window}:${x.days.map((d) => d.date.slice(5) + "/" + d.slots.join("+")).join(",")}`).join(" ");
+  at("2026-12-11", 13 * 60); await G.look();
+  const w0 = G.legendWeek();
+  ok(fmt().includes("meteor:12-13/night,12-14/night") && w0.every((x) => x.line && !/[a-z]/i.test(x.line)), `12-11 白天：流星雨 12/13、12/14 夜兩夜併成一段；出沒句是中文、不寫名字 → ${fmt()}`);
+  ok(!fmt().includes("solstice") && !fmt().includes("fullMoon"), "七天以外（冬至 12/21、滿月 12/23）不列");
+  at("2026-12-13", 21 * 60); await G.look();
+  ok(fmt().includes("meteor:12-14/night") && !fmt().includes("12-13/night"), `12-13 夜裡打開過：這一刻已經抽過，只剩 12/14 → ${fmt()}`);
+  at("2026-12-14", 60); await G.look();
+  ok(G.clock().date === "2026-12-13" && fmt().includes("meteor:12-14/night"), "12-14 凌晨一點還算 12-13 的夜（遊戲日期）");
+  at("2026-12-18", 10 * 60); await G.look();
+  ok(/solstice:12-21\/night,12-22\/night/.test(fmt()) && /christmasEve:12-24\/dusk\+night/.test(fmt()), `12-18：冬至兩夜、平安夜（第七天為止） → ${fmt()}`);
+  const ws = G.legendWeek().map((x) => x.days[0].date + x.days[0].slots[0]);
+  ok(ws.every((v, i) => i === 0 || ws[i - 1].slice(0, 10) <= v.slice(0, 10)), "照第一個時候排");
+  // 中過的那一片不列：把平安夜當成這一片已經現身過
+  const sv = JSON.parse(LS().getItem(K.save));
+  const xmas = G.legends().find((l) => l.window === "christmasEve").id;
+  sv.state.legend.hit[xmas] = true; sv.state.legend.lastQ[xmas] = Math.round(Date.UTC(2026, 11, 24) / 864e5);
+  LS().setItem(K.save, JSON.stringify(sv)); await reopen();
+  at("2026-12-24", 21 * 60); await G.look();
+  ok(!fmt().includes("christmasEve"), `平安夜黃昏已經現身過：同一片（當夜、隔天清晨）不再列 → ${fmt()}`);
+}
+
 console.log(`\n${pass} 過、${fail} 沒過`);
 process.exit(fail ? 1 : 0);
