@@ -1,0 +1,448 @@
+{
+  "column": "canon",
+  "date": "2026-12-12",
+  "title": "兩個「鼻涕小鬼」，讓死了快八十年的巴哈賣光票",
+  "dek": "一部被嫌「沒旋律、乾巴巴」的老曲子，憑什麼成了經典？答案一半在巴哈寫了什麼，一半在 1829 年柏林那一晚。",
+  "brief": "巴哈把耶穌受難的故事寫成有旁白、有角色、有群眾的大型音樂，兩組合唱團和兩組樂團互相對答。它在巴哈死後被擱著，1829 年 3 月 11 日由二十歲的孟德爾頌在柏林重演，票很快賣光。這一晚被公認是「巴哈復興」的起點，巴哈從此被看成史上最偉大的作曲家之一。",
+  "topic_key": "canon:st-matthew-passion",
+  "updated_at": "2026-12-12T02:11:00+08:00",
+  "form": "document",
+  "voice": "critic",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "type": "figure",
+    "id": "hero",
+    "kind": "document",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Meine_Erinnerungen_an_Felix_Mendelssohn_-_Bartholdy_und_Seine_Briefe_am_mich-_Von_Eduard_Devrient_%28IA_10310110bsb%29.pdf/page72-1280px-Meine_Erinnerungen_an_Felix_Mendelssohn_-_Bartholdy_und_Seine_Briefe_am_mich-_Von_Eduard_Devrient_%28IA_10310110bsb%29.pdf.jpg",
+    "width": 1280,
+    "height": 1984,
+    "alt": "一頁泛黃的德文書頁，用德文尖角體（Fraktur）印刷。頁首中央印著頁碼 62，下面是四段文字，每段開頭內縮。",
+    "caption": "Devrient 回憶錄 1869 年初版第 62 頁。開頭五行是孟德爾頌在柏林歌劇院廣場上停下來說的那句：「居然要靠一個戲子和一個猶太小子，把最偉大的基督教音樂還給大家！」本頁下半還有一句：「這些，沒有人想過老巴哈做得到。」",
+    "credit": "Eduard Devrient 著，萊比錫 J. J. Weber 出版；巴伐利亞邦立圖書館（Bayerische Staatsbibliothek）藏本，Internet Archive 數位化，經 Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Meine_Erinnerungen_an_Felix_Mendelssohn_-_Bartholdy_und_Seine_Briefe_am_mich-_Von_Eduard_Devrient_(IA_10310110bsb).pdf?page=72",
+    "made": "1869"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "先說答案，兩句話。**《馬太受難曲》**是巴哈把耶穌受難的故事寫成的大型音樂：有旁白、有角色、有群眾，兩組合唱團加兩組樂團互相對答。它在巴哈死後被擱著，**1829 年 3 月 11 日**，二十歲的**孟德爾頌**在柏林把它重新搬上台，這一晚被公認是「巴哈復興」的起點，巴哈從此被當成史上最偉大的作曲家之一。"
+    },
+    {
+      "type": "p",
+      "text": "受難曲，就是把耶穌被捕、受審、釘十字架的經過配成音樂，在復活節前那個星期五的教堂裡演。巴哈在萊比錫一間教堂當了 27 年音樂總管，這部很可能在 1727 年首演，演一次要兩個半到三小時，是他最長的作品。孟德爾頌則是〈結婚進行曲〉的作者。"
+    },
+    {
+      "type": "p",
+      "text": "這篇我跟著一本書走。作者 **Devrient** 是孟德爾頌的好朋友，柏林歌劇院的男中音，1829 年那晚台上唱耶穌的就是他。書在 1869 年出版，離那場演出四十年，孟德爾頌早就過世，當事人只剩他一個。所以這本書很好看，但也只是他一個人的說法。"
+    },
+    {
+      "type": "facts",
+      "title": "作品與文件",
+      "items": [
+        [
+          "作品",
+          "《馬太受難曲》（Matthäus-Passion），BWV 244"
+        ],
+        [
+          "作曲",
+          "約翰．塞巴斯蒂安．巴哈（Johann Sebastian Bach，1685–1750），1723 年起任萊比錫聖多馬教堂樂長"
+        ],
+        [
+          "歌詞",
+          "《馬太福音》第 26–27 章經文；Picander（本名 Christian Friedrich Henrici）寫的詩句；路德會聖詠"
+        ],
+        [
+          "編制",
+          "獨唱、兩組合唱團、兩組管弦樂團"
+        ],
+        [
+          "首演",
+          "很可能是 1727 年 4 月 11 日（受難節），萊比錫聖多馬教堂"
+        ],
+        [
+          "長度",
+          "巴哈篇幅最長的作品，演出通常 2.5 到 3 小時"
+        ],
+        [
+          "復演",
+          "1829 年 3 月 11 日，柏林歌唱學院；孟德爾頌指揮，Devrient 唱耶穌"
+        ],
+        [
+          "本文跟著讀的文件",
+          "Eduard Devrient《我對孟德爾頌的回憶與他給我的信》，萊比錫 J. J. Weber，1869 年；同年有 Natalia Macfarren 的英譯本"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "它到底在演什麼"
+    },
+    {
+      "type": "p",
+      "text": "歌詞是《馬太福音》第 26、27 章。一位男高音扮福音書作者，照著經文像說話一樣把故事唱下去，這叫宣敘調。耶穌由男低音唱，彼得、彼拉多各有人唱，群眾交給合唱團。故事走一段，巴哈就停下來，插一首詠嘆調讓人抒發心情，或插一首聖詠，也就是信徒禮拜時人人會唱的讚美詩。Devrient 說，他們當年最被打動的，就是不同的人物由不同的聲音來扮。一個唱戲的人這樣看，我覺得很準。"
+    },
+    {
+      "type": "p",
+      "text": "我最想讓你注意一個小地方。耶穌每次開口，第一樂團的弦樂都在底下撐著一層和聲，大家叫它耶穌的「**光環**」。全曲只有一句沒有：耶穌在十字架上喊「Eli, Eli, lama asabthani?」，我的神，我的神，為什麼離棄我？弦樂撐了他一整晚，偏偏這一句不撐。"
+    },
+    {
+      "type": "figure",
+      "id": "f2",
+      "kind": "document",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/3/37/BWV_244_Nr._71.jpg",
+      "width": 1273,
+      "height": 1997,
+      "alt": "泛黃的手寫樂譜頁，上半頁是密密的黑色音符，紙面有大片褐色污漬；下半頁幾行五線譜底下寫著紅色的德文字，其中一行是「Eli lama lama asabthani」。",
+      "caption": "巴哈親筆總譜裡的一頁（約 1736 年）。下半頁的紅字是福音經文：先是福音書作者唱「從第六個時辰起，遍地都黑暗了」，接著是耶穌在十字架上喊的「Eli, Eli, lama asabthani?」（我的神，我的神，為什麼離棄我？）。全曲耶穌每次開口，都有一層弦樂撐在底下，常被形容成「光環」；只有這一句沒有。",
+      "credit": "約翰．塞巴斯蒂安．巴哈手稿；影像翻拍自 Hans Conrad Fischer《Johann Sebastian Bach. Sein Leben in Bildern und Dokumenten》（Hänssler，2000），經 Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:BWV_244_Nr._71.jpg",
+      "made": "約 1736"
+    },
+    {
+      "type": "h",
+      "text": "「沒旋律、乾巴巴」的老巴哈"
+    },
+    {
+      "type": "p",
+      "text": "第二個理由要從 1829 年講起。那時音樂會大多演活著的作曲家的新作，不像今天天天演貝多芬、莫札特。巴哈死了快八十年，大家記得的只是管風琴家巴哈、老師巴哈。"
+    },
+    {
+      "type": "quote",
+      "text": "可是現在要大家整晚只聽塞巴斯蒂安．巴哈？在聽眾心目中，他只是個沒有旋律、精於計算、乾巴巴、聽不懂的人。這會被當成一個厚臉皮的無理要求。",
+      "original": "jetzt aber sollte man einen ganzen Abend Nichts als Sebastian Bach hören, der nur als unmelodisch, berechnend, trocken und unverständlich im Publicum bekannt war? Das würde als eine unverschämte Zumuthung erscheinen.",
+      "cite": "Eduard Devrient《我對孟德爾頌的回憶》（Meine Erinnerungen an Felix Mendelssohn-Bartholdy），萊比錫 1869 年初版，第 48 頁；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "怕的不只是聽眾。要借的場地是柏林歌唱學院，一個業餘合唱團體。院長 Zelter 是孟德爾頌的老師，泥水匠出身，脾氣很大，巴哈的樂譜就收在他手上，「像一件神祕的神聖寶物一樣，藏著不給世人看」。孟德爾頌自己最不看好，還開玩笑說演出時乾脆拿聖誕節製造噪音的兒童玩具來伴奏。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "artwork",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Gaertner2.jpg",
+      "width": 1183,
+      "height": 1047,
+      "alt": "油畫：一棟淺黃色的古典式建築，正面有四根壁柱和三角形山牆，三扇高大的門；左邊是一棵大樹和一條小運河上的石橋，門前有鐵欄杆，幾個穿深色衣服的人站在門口。",
+      "caption": "柏林歌唱學院的音樂廳，1827 年落成。1829 年 3 月 11 日，《馬太受難曲》在巴哈死後第一次在萊比錫以外演出，就在這棟樓裡；Zelter 的辦公室在一樓。這幅畫畫於那場演出之後幾年。",
+      "credit": "愛德華．蓋特納（Eduard Gaertner，1801–1877），油畫；經 Wikimedia Commons（未註明收藏地）",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gaertner2.jpg",
+      "made": "1834 或 1843（Commons 檔案頁兩說並存）"
+    },
+    {
+      "type": "h",
+      "text": "把指揮從床上挖起來"
+    },
+    {
+      "type": "p",
+      "text": "1829 年 1 月某晚，他們唱完了整個第一部。Devrient 一夜沒睡，隔天一早跑去找他，孟德爾頌還在睡，弟弟把他從床上架起來搖醒。他迷迷糊糊地說：「啊，別鬧——我一直都說——全是胡扯！」等他醒了，Devrient 說要在歌唱學院演這部受難曲。孟德爾頌笑著問誰指揮，Devrient 說：你。他的理由是：「眼下除了你，沒有人能演得讓人信服，所以你非做不可。」"
+    },
+    {
+      "type": "p",
+      "text": "接著去見 Zelter。門口孟德爾頌說：「他要是罵人，我就走，我不能跟他吵。」Devrient 說：「他一定會罵，吵架交給我。」Zelter 說現在的小提琴手根本不會拉這種音樂，真那麼容易，巴哈的四部受難曲早就全演過了。然後他罵：多少比你們厲害的人都只能放棄，現在來了「兩個鼻涕小鬼」，把這當兒戲。"
+    },
+    {
+      "type": "p",
+      "text": "這時孟德爾頌已經退到門邊，手握門把，臉色發白。Devrient 留下來繼續講。Zelter 最後一句抱怨是：「今天來十個排練，明天就有二十個不來！」兩人一聽就笑了，知道贏了。"
+    },
+    {
+      "type": "p",
+      "text": "去邀獨唱歌手的路上，走到歌劇院廣場正中間，孟德爾頌停下來，說了頭圖那一頁開頭的那句：居然要靠一個戲子和一個猶太小子，把最偉大的基督教音樂還給大家！他的祖父是猶太哲學家，他自己七歲就受洗。Devrient 說他平常刻意不提出身，那天是心情太好。"
+    },
+    {
+      "type": "h",
+      "text": "那一晚"
+    },
+    {
+      "type": "p",
+      "text": "排練一次比一次擠，抄譜的人來不及抄分譜，第五次就得搬進大廳。歌劇院最好的四位歌手都答應上台，音樂家和內行人擠進來聽。"
+    },
+    {
+      "type": "quote",
+      "text": "大家驚訝的，與其說是結構的宏偉，不如說是旋律那麼多，感情和激情那麼豐富，唸唱的方式那麼獨特，戲劇效果那麼有力。這些，沒有人想過老巴哈做得到。",
+      "original": "Man staunte, nicht sowohl über die Großartigkeit des Baues, sondern mehr über die Fülle der Melodien, über den reichen Ausdruck der Empfindung, der Leidenschaft, über die eigenthümliche Declamation und über die Wucht der dramatischen Wirkungen. Von Alledem hatte man ja dem alten Bach Nichts zugetraut.",
+      "cite": "Eduard Devrient《我對孟德爾頌的回憶》（Meine Erinnerungen an Felix Mendelssohn-Bartholdy），萊比錫 1869 年初版，第 62 頁；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "我認為這是全書最重要的一句。大家以為巴哈只會算，一聽才知道滿滿是旋律、滿滿是戲。巴哈還是那個巴哈，變的是終於有人把他的音樂唱出來了。"
+    },
+    {
+      "type": "svg",
+      "title": "1829 年 3 月 11 日的台上",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 460\">\n<rect class=\"paper\" x=\"0\" y=\"0\" width=\"640\" height=\"460\"/>\n<rect class=\"soft\" x=\"150\" y=\"14\" width=\"340\" height=\"44\" rx=\"4\"/>\n<text class=\"muted\" x=\"320\" y=\"41\" font-size=\"14\" text-anchor=\"middle\">隔壁小廳</text>\n<path class=\"ink line\" d=\"M40 70 H190 M230 70 H300 M340 70 H410 M450 70 H600\" stroke-width=\"3\"/>\n<text class=\"muted\" x=\"320\" y=\"88\" font-size=\"12\" text-anchor=\"middle\">三扇打開的門</text>\n<rect class=\"gold\" x=\"180\" y=\"44\" width=\"280\" height=\"22\" rx=\"3\" opacity=\"0.55\"/>\n<text class=\"ink\" x=\"320\" y=\"60\" font-size=\"13\" text-anchor=\"middle\">管樂手（宮廷樂團），排到門外</text>\n<rect class=\"soft\" x=\"200\" y=\"104\" width=\"240\" height=\"96\" rx=\"6\"/>\n<text class=\"ink\" x=\"320\" y=\"138\" font-size=\"14\" text-anchor=\"middle\">管弦樂團</text>\n<text class=\"muted\" x=\"320\" y=\"158\" font-size=\"12\" text-anchor=\"middle\">多是業餘樂手；弦樂首席來自宮廷樂團</text>\n<text class=\"muted\" x=\"320\" y=\"178\" font-size=\"12\" text-anchor=\"middle\">Eduard Rietz 帶領</text>\n<rect class=\"soft\" x=\"40\" y=\"104\" width=\"140\" height=\"210\" rx=\"6\"/>\n<text class=\"ink\" x=\"110\" y=\"200\" font-size=\"15\" text-anchor=\"middle\">第一合唱團</text>\n<text class=\"muted\" x=\"110\" y=\"222\" font-size=\"12\" text-anchor=\"middle\">在指揮背後</text>\n<rect class=\"soft\" x=\"460\" y=\"104\" width=\"140\" height=\"210\" rx=\"6\"/>\n<text class=\"ink\" x=\"530\" y=\"200\" font-size=\"15\" text-anchor=\"middle\">第二合唱團</text>\n<text class=\"muted\" x=\"530\" y=\"222\" font-size=\"12\" text-anchor=\"middle\">指揮看得到</text>\n<rect class=\"ink line\" x=\"222\" y=\"246\" width=\"196\" height=\"30\" rx=\"4\" stroke-width=\"2\"/>\n<text class=\"ink\" x=\"320\" y=\"266\" font-size=\"13\" text-anchor=\"middle\">鋼琴（橫放在兩團之間）</text>\n<circle class=\"accent\" cx=\"206\" cy=\"261\" r=\"10\"/>\n<text class=\"accent\" x=\"206\" y=\"300\" font-size=\"13\" text-anchor=\"middle\">孟德爾頌</text>\n<path class=\"accent line\" d=\"M222 236 C 300 206, 380 196, 452 196\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/>\n<path class=\"accent\" d=\"M452 196 l-12 -6 l2 12 z\"/>\n<text class=\"accent\" x=\"330\" y=\"228\" font-size=\"12\" text-anchor=\"middle\">視線：第二合唱團與樂團</text>\n<path class=\"muted line\" d=\"M40 350 H600\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/>\n<rect class=\"soft\" x=\"40\" y=\"368\" width=\"560\" height=\"56\" rx=\"6\"/>\n<text class=\"ink\" x=\"320\" y=\"394\" font-size=\"15\" text-anchor=\"middle\">聽眾席</text>\n<text class=\"muted\" x=\"320\" y=\"413\" font-size=\"12\" text-anchor=\"middle\">當時音樂會的規矩：指揮不能背對聽眾</text>\n<text class=\"muted\" x=\"620\" y=\"450\" font-size=\"11\" text-anchor=\"end\">示意，不按比例</text>\n</svg>",
+      "caption": "示意，不按比例。依 Devrient 回憶錄（1869）第 63–64 頁的文字畫成：當時音樂會不准指揮背對聽眾，孟德爾頌把鋼琴橫放在兩組合唱團中間，背後是第一合唱團，眼前是第二合唱團和樂團；管樂手排在最高處，一路排過三扇打開的門，伸進隔壁小廳。各組的確切位置為示意。",
+      "credit": "原創示意圖"
+    },
+    {
+      "type": "p",
+      "text": "3 月 11 日首演，票很快賣光，據說還有一千多人沒買到。3 月 21 日剛好是巴哈生日，第二場一樣爆滿。受難節那天又演一次。收入拿去辦了兩所給窮人家女孩的縫紉學校。"
+    },
+    {
+      "type": "h",
+      "text": "它改變了什麼"
+    },
+    {
+      "type": "p",
+      "text": "接下來很快。別的城市跟著演，《約翰受難曲》1833 年有了十九世紀的首演，《B 小調彌撒》1844 年第一次演出。1850 年巴哈協會成立，到 1899 年出齊 61 冊巴哈全集。"
+    },
+    {
+      "type": "p",
+      "text": "這一晚以前，音樂會主要演活人的新作；這一晚以後，一位死了快八十年的作曲家可以連演兩場都爆滿。今天進音樂廳，聽的多半是過去的經典，這個習慣總有個開頭，《馬太受難曲》是其中之一。來源只說它開啟了巴哈復興，這層連結是我自己的看法。",
+      "tag": "推論"
+    },
+    {
+      "type": "quote",
+      "text": "（今天的音樂界）絕不該忘記，這股新的巴哈崇拜是從 1829 年 3 月 11 日開始的，是孟德爾頌讓這位最偉大、最深刻的作曲家重新活過來。我一生最珍貴的回憶之一，就是我在背後死命推了這一把。",
+      "original": "sie sollte aber nie vergessen, daß dieser neue Bachcultus vom 11. März 1829 datirt und daß Felix Mendelssohn es war, welcher den größten und tiefsinnigsten Componisten wieder in lebendige Wirkung gesetzt hat. Mir ist es eine der theuersten Erinnerungen meines Lebens, daß ich dazu den hartnäckigen Antrieb gegeben.",
+      "cite": "Eduard Devrient《我對孟德爾頌的回憶》（Meine Erinnerungen an Felix Mendelssohn-Bartholdy），萊比錫 1869 年初版，第 68 頁；本文自譯"
+    },
+    {
+      "type": "h",
+      "text": "反對的人怎麼說"
+    },
+    {
+      "type": "p",
+      "text": "最有力的反對是：1829 年柏林人聽到的，不是巴哈寫的那一部。孟德爾頌刪了十首詠嘆調，長度大約砍掉一半，留下故事的戲，丟掉停下來沉思的獨唱。Devrient 也承認刪節是兩人商量的，「多數詠嘆調得刪」。"
+    },
+    {
+      "type": "p",
+      "text": "這本書也不能全信。他說作品「埋了一百年」，可是巴哈死後，萊比錫到 1800 年前後還演過幾次。他記得合唱有三、四百人，一篇 2022 年的文章寫 158 人。書末他還把自己寫成那個「在背後死命推了一把」的人。"
+    },
+    {
+      "type": "p",
+      "text": "這些我都同意，但我還是站在原來那一邊。刪掉一半，還能讓滿場的人驚訝「老巴哈做得到」，可見撐起它的東西本來就在曲子裡。孟德爾頌自己 1841 年回到巴哈當年的教堂再演，也補回了一部分。Devrient 吹不吹牛，都改不了日期：3 月 11 日之後，各地開始演巴哈。"
+    },
+    {
+      "type": "h",
+      "text": "你可能早就聽過"
+    },
+    {
+      "type": "p",
+      "text": "它到今天還在演：荷蘭有個團體 1921 年成立，就是為了每年受難節演它。保羅．賽門 1973 年的〈American Tune〉，旋律來自一首聖詠，巴哈在受難曲裡用了它五段歌詞、四種編法。塔可夫斯基的電影《犧牲》，開場和結尾都是受難曲裡的詠嘆調〈Erbarme dich〉，意思是「求祢垂憐，我的神」。1829 年那晚，這首詠嘆調裡的小提琴獨奏，是當年替孟德爾頌抄那份總譜的 Rietz 拉的。"
+    },
+    {
+      "type": "timeline",
+      "title": "從萊比錫的教堂到每年的受難節",
+      "items": [
+        {
+          "when": "1727.4.11",
+          "label": "很可能的首演",
+          "note": "萊比錫聖多馬教堂，受難節禮拜；1729、1736、1742 年再演"
+        },
+        {
+          "when": "約 1736",
+          "label": "巴哈謄好清稿總譜",
+          "note": "聖經經文用紅墨水寫；1743–1746 年再修訂"
+        },
+        {
+          "when": "1750.7.28",
+          "label": "巴哈在萊比錫去世",
+          "note": "繼任樂長到 1800 年前後還演過幾次"
+        },
+        {
+          "when": "1823 聖誕",
+          "label": "孟德爾頌拿到抄本",
+          "note": "外婆送的；抄自 Zelter 的收藏"
+        },
+        {
+          "when": "1829.1",
+          "label": "說服 Zelter",
+          "note": "Devrient 一早叫醒孟德爾頌，兩人去歌唱學院找院長"
+        },
+        {
+          "when": "1829.3.11",
+          "label": "柏林復演",
+          "note": "歌唱學院音樂廳，票很快賣光；孟德爾頌 20 歲"
+        },
+        {
+          "when": "1829.3.21",
+          "label": "第二場",
+          "note": "巴哈生日，同樣爆滿"
+        },
+        {
+          "when": "1829.4.17",
+          "label": "第三場",
+          "note": "受難節，Zelter 指揮"
+        },
+        {
+          "when": "1841",
+          "label": "回到聖多馬教堂",
+          "note": "孟德爾頌在萊比錫再演，恢復部分刪節"
+        },
+        {
+          "when": "1850",
+          "label": "巴哈協會成立",
+          "note": "1851–1899 年出版巴哈全集"
+        },
+        {
+          "when": "1854.4.6",
+          "label": "英國首演",
+          "note": "倫敦，Sterndale Bennett 指揮"
+        },
+        {
+          "when": "1869",
+          "label": "Devrient 出版回憶錄",
+          "note": "距那場演出四十年；同年出英譯本"
+        },
+        {
+          "when": "1921",
+          "label": "荷蘭巴哈協會成立",
+          "note": "為了在受難節演《馬太受難曲》，此後每年在納爾登演出"
+        },
+        {
+          "when": "1973",
+          "label": "保羅．賽門〈American Tune〉",
+          "note": "旋律取自受難曲裡反覆出現的那首聖詠"
+        },
+        {
+          "when": "1986",
+          "label": "塔可夫斯基《犧牲》",
+          "note": "以詠嘆調〈Erbarme dich〉開場，也以它收尾"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Meine Erinnerungen an Felix Mendelssohn-Bartholdy und seine Briefe an mich",
+      "publisher": "Eduard Devrient 著，Leipzig: J. J. Weber（巴伐利亞邦立圖書館藏本，Internet Archive 數位化）",
+      "date": "1869",
+      "url": "https://archive.org/details/10310110bsb",
+      "note": "主文件。讀第 20、48–68 頁：Zelter 藏譜、外婆 1823 年聖誕送抄本、聽眾對巴哈的印象、「埋了一百年」、叫醒孟德爾頌、說服 Zelter（Rotznasen）、刪節、受難曲制服、「Komödiant und Judenjunge」、排練盛況、台上安排、3 月 11 日首演（三、四百位業餘歌手）、3 月 21 日與 4 月 17 日兩場、收入捐縫紉學校、「Bachcultus vom 11. März 1829」。掃描第 N 頁＝印刷頁 N−10；引文照此版抄錄，ſ 轉寫為 s"
+    },
+    {
+      "title": "My Recollections of Felix Mendelssohn-Bartholdy and His Letters to Me",
+      "publisher": "Eduard Devrient 著，Natalia Macfarren 譯，London: Richard Bentley",
+      "date": "1869",
+      "url": "https://archive.org/details/bwb_P9-BTS-586",
+      "note": "英譯本第 15、38–63 頁，用來對照自譯；Rotznasen 譯作 young donkeys、Judenjunge 譯作 a Jew；1827 年冬起週六小合唱團練受難曲"
+    },
+    {
+      "title": "St Matthew Passion",
+      "publisher": "維基百科（英文版）",
+      "date": "2026-12-12（讀取日）",
+      "url": "https://en.wikipedia.org/wiki/St_Matthew_Passion",
+      "note": "首演 1727-04-11 與後續演出年份、Picander、雙合唱雙樂團、耶穌的弦樂「halo」與 Eli Eli 例外、手稿頁紅字說明、到 1800 年前後仍在萊比錫演出（引 Spitta）、1829 年刪節（引 Applegate 2005 第 39 頁）、三場演出與他城跟進（引 Applegate）、1854 年倫敦首演"
+    },
+    {
+      "title": "Felix Mendelssohn",
+      "publisher": "維基百科（英文版）",
+      "date": "2026-12-12（讀取日）",
+      "url": "https://en.wikipedia.org/wiki/Felix_Mendelssohn",
+      "note": "生年、祖父 Moses Mendelssohn、1816 年受洗；1829 年演出是巴哈復興的核心事件；英文版「an actor and a Jew's son」引文（引 Devrient 1869 第 57 頁）"
+    },
+    {
+      "title": "Sing-Akademie zu Berlin",
+      "publisher": "維基百科（英文版）",
+      "date": "2026-12-12（讀取日）",
+      "url": "https://en.wikipedia.org/wiki/Sing-Akademie_zu_Berlin",
+      "note": "1791 年成立；十九世紀初以前音樂會多演在世作曲家；1827 年新音樂廳；1829-03-11 復演在此"
+    },
+    {
+      "title": "Reception of Johann Sebastian Bach's music",
+      "publisher": "維基百科（英文版）",
+      "date": "2026-12-12（讀取日）",
+      "url": "https://en.wikipedia.org/wiki/Reception_of_Johann_Sebastian_Bach%27s_music",
+      "note": "巴哈復興從 1829 年開始；《約翰受難曲》1833、《B 小調彌撒》1844；1850 年巴哈協會成立；十九世紀末公認為最偉大的作曲家之一"
+    },
+    {
+      "title": "Johann Sebastian Bach",
+      "publisher": "維基百科（英文版）",
+      "date": "2026-12-12（讀取日）",
+      "url": "https://en.wikipedia.org/wiki/Johann_Sebastian_Bach",
+      "note": "1685 年生於艾森納赫、1723 年任萊比錫聖多馬教堂樂長、1750 年去世；十八世紀主要被記得是管風琴家"
+    },
+    {
+      "title": "How Mendelssohn helped bring Bach's St Matthew Passion back to life",
+      "publisher": "Classical Music（Terry Blain 撰）",
+      "date": "2022-04-06",
+      "url": "https://www.classical-music.com/features/composers/how-mendelssohn-helped-bring-bachs-st-matthew-passion-back-to-life",
+      "note": "首場一千多人買不到票、第二場在巴哈生日、合唱團 158 人、刪十首詠嘆調與六首聖詠、長度約砍半、1841 年萊比錫再演"
+    },
+    {
+      "title": "Bach St Matthew Passion: a guide to this superb oratorio and its best recordings",
+      "publisher": "Classical Music",
+      "date": "2022-05-26",
+      "url": "https://www.classical-music.com/features/articles/guide-js-bach-st-matthew-passion-best-recordings/",
+      "note": "巴哈最長的作品、演出 2.5–3 小時、男高音福音書作者、男低音耶穌、弦樂常被稱為耶穌的光環、12 首聖詠"
+    },
+    {
+      "title": "Johann Sebastian Bach: Matthäus-Passion BWV 244, Autograph（複製本說明）",
+      "publisher": "OMI – Old Manuscripts & Incunabula",
+      "date": "",
+      "url": "https://omifacsimiles.com/brochures/bach_matt.html",
+      "note": "親筆清稿總譜 1736 年、1743/46 年補寫；經文原用紅墨水；巴哈在世時前 13 張受損、他自己修補"
+    },
+    {
+      "title": "Eduard Devrient",
+      "publisher": "維基百科（英文版）",
+      "date": "2026-12-12（讀取日）",
+      "url": "https://en.wikipedia.org/wiki/Eduard_Devrient",
+      "note": "1801–1877，男中音、演員、劇院導演；1829 年復演唱耶穌"
+    },
+    {
+      "title": "Carl Friedrich Zelter",
+      "publisher": "維基百科（英文版）",
+      "date": "2026-12-12（讀取日）",
+      "url": "https://en.wikipedia.org/wiki/Carl_Friedrich_Zelter",
+      "note": "1758–1832，泥水匠師傅出身、音樂自學，歌德的朋友，孟德爾頌的老師"
+    },
+    {
+      "title": "Netherlands Bach Society",
+      "publisher": "維基百科（英文版）",
+      "date": "2026-12-12（讀取日）",
+      "url": "https://en.wikipedia.org/wiki/Netherlands_Bach_Society",
+      "note": "1921 年在納爾登成立，為了在受難節演《馬太受難曲》，此後每年演出"
+    },
+    {
+      "title": "O Sacred Head, Now Wounded",
+      "publisher": "維基百科（英文版）",
+      "date": "2026-12-12（讀取日）",
+      "url": "https://en.wikipedia.org/wiki/O_Sacred_Head,_Now_Wounded",
+      "note": "Hassler 約 1600 年的情歌旋律、1656 年改配 Gerhardt 聖詩；巴哈在《馬太受難曲》用了五段歌詞、四種編法；Paul Simon〈American Tune〉"
+    },
+    {
+      "title": "American Tune",
+      "publisher": "維基百科（英文版）",
+      "date": "2026-12-12（讀取日）",
+      "url": "https://en.wikipedia.org/wiki/American_Tune",
+      "note": "Paul Simon 1973 年專輯《There Goes Rhymin' Simon》；旋律取自〈O Sacred Head, Now Wounded〉"
+    },
+    {
+      "title": "The Sacrifice (1986 film)",
+      "publisher": "維基百科（英文版）",
+      "date": "2026-12-12（讀取日）",
+      "url": "https://en.wikipedia.org/wiki/The_Sacrifice_(1986_film)",
+      "note": "電影以〈Erbarme dich, mein Gott〉開場與收尾"
+    },
+    {
+      "title": "Bach-Gesellschaft Ausgabe",
+      "publisher": "維基百科（英文版）",
+      "date": "2026-12-12（讀取日）",
+      "url": "https://en.wikipedia.org/wiki/Bach-Gesellschaft_Ausgabe",
+      "note": "巴哈全集 61 冊，1851–1899 年出版"
+    },
+    {
+      "title": "File:BWV 244 Nr. 71.jpg",
+      "publisher": "Wikimedia Commons",
+      "date": "",
+      "url": "https://commons.wikimedia.org/wiki/File:BWV_244_Nr._71.jpg",
+      "note": "手稿頁影像、出處（Fischer 2000 第 128 號圖）與授權"
+    },
+    {
+      "title": "File:Gaertner2.jpg",
+      "publisher": "Wikimedia Commons",
+      "date": "",
+      "url": "https://commons.wikimedia.org/wiki/File:Gaertner2.jpg",
+      "note": "Gaertner 油畫《Berlin Sing-Akademie》；資訊框寫 1843、上傳紀錄寫 1834；分類 Sing-Akademie zu Berlin"
+    }
+  ]
+}
