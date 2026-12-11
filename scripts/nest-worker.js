@@ -458,6 +458,61 @@ async function market(req) {
   }
   return json(marketMemo.body);
 }
+// 許願清單 (the owner, 2026-12-12): the works and musicians the owner's yard wants to hear live, kept here so that the
+// 演出班 (scripts/concerts.py, editorial/columns/concerts.md) can look for Taiwan shows of them. The yard's phones
+// GET /{code}/wishes?member=<id> and POST {member, add, del}: what that phone added and took off since it last synced;
+// taken off first, then added, so the same change sent twice (its answer lost on the way) does no harm and two phones
+// do not undo each other. Nothing to add or take off reads the list. The answer is the yard's list. The shift reads GET /wishes with no
+// code at all — the names only, never who wished them or from which yard: a show found for a wish goes into the public
+// concerts.json anyway. Owner's yards only (OWNER_YARDS; /wishes reads them all, in order). A wish is 1–30 letters of
+// any script, digits, spaces and a few marks: no links, no line breaks, since a model reads them. At most 30; written
+// only when the list changed.
+const WISH = /^[\p{L}\p{N}\p{M} 《》〈〉「」（）().,，、・．·'’&：-]{1,30}$/u, MAX_WISHES = 30;
+const ownerYards = (env) => String(env.OWNER_YARDS || "").toUpperCase().match(/NEST-[A-Z2-9]{4}-[A-Z2-9]{4}/g) || [];
+function wishClean(a, max = MAX_WISHES) { // a list of wishes as sent, cleaned; null if not one
+  if (a === undefined) return [];
+  if (!Array.isArray(a) || a.length > max) return null;
+  const list = [];
+  for (const x of a) {
+    const t = typeof x === "string" ? x.normalize("NFC").replace(/\s+/g, " ").trim() : "";
+    if (!WISH.test(t)) return null;
+    if (!list.includes(t)) list.push(t);
+  }
+  return list;
+}
+async function wishes(req, env, code) {
+  if (!code) { // GET /wishes: the 演出班's read
+    if (req.method !== "GET") return json({ error: "GET only" }, 405);
+    const yards = ownerYards(env);
+    if (!yards.length) return json({ error: "not set up" }, 503);
+    const all = [], ats = [];
+    for (const o of yards) {
+      const w = await env.NEST.get(`wishes:${o}`, "json");
+      for (const x of w?.wishes || []) if (!all.includes(x)) all.push(x);
+      if (w?.at) ats.push(w.at);
+    }
+    return json({ wishes: all, at: ats.sort().pop() || null });
+  }
+  const no = notOwner(env, code, "wishes"); if (no) return no;
+  const key = `wishes:${code}`;
+  if (req.method === "GET") {
+    if (!(await reader(req, env, code))) return json({ error: "not in this yard" }, 403);
+    const w = (await env.NEST.get(key, "json")) || { wishes: [], at: null };
+    return json({ wishes: w.wishes, at: w.at });
+  }
+  if (req.method !== "POST") return json({ error: "GET or POST only" }, 405);
+  let body;
+  try { body = await req.json(); } catch { return json({ error: "bad json" }, 400); }
+  if (!(await member(env, code, body?.member))) return json({ error: "not in this yard" }, 403);
+  const add = wishClean(body.add), del = wishClean(body.del, 60);
+  if (!add || !del) return json({ error: "add and del: lists of wishes, each 1 to 30 letters, digits or marks" }, 400);
+  const had = await env.NEST.get(key, "json"), kept = (had?.wishes || []).filter((x) => !del.includes(x));
+  const list = [...kept, ...add.filter((x) => !kept.includes(x))].slice(0, MAX_WISHES);
+  if (JSON.stringify(had?.wishes || []) === JSON.stringify(list)) return json({ wishes: list, at: had?.at || null });
+  const at = new Date().toISOString();
+  await env.NEST.put(key, JSON.stringify({ wishes: list, at }));
+  return json({ wishes: list, at });
+}
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
 // Anything that throws (a KV hiccup, Anthropic's API unreachable, a malformed %-escape in the address) answers as JSON
@@ -474,6 +529,7 @@ async function route(req, env) {
     if (parts[0] === "gnh") return gnh(req, env); // a push device too: which yard member it is, for the 23:00 goodnight reminder
     if (parts[0] === "blp") return blp(req, env); // a push device too: when its 百靈誌 rare-creature notice is due (三、13)
     if (parts[0] === "market") return market(req); // the quote board's live figures: no code, nothing kept
+    if (parts[0] === "wishes" && parts.length === 1) return wishes(req, env, ""); // 許願清單, read by the 演出班: names only, no code
     let code = "";
     try { code = decodeURIComponent(parts[0] || "").toUpperCase(); } catch { /* a malformed escape: bad code below */ }
     if (!CODE.test(code)) return json({ error: "bad code" }, 400);
@@ -483,6 +539,7 @@ async function route(req, env) {
     if (parts[1] === "goodnight") return goodnight(req, env, code);
     if (parts[1] === "diary") return diary(req, env, code);
     if (parts[1] === "credits") return credits(req, env, code);
+    if (parts[1] === "wishes") return wishes(req, env, code);
     // GET: the yard read-only, for the 地圖班 (scripts/postcards.py demand) — the feeds and the bird, no names, nothing written
     if (req.method === "GET") { const n = await env.NEST.get(code, "json"); return n ? json({ feeds: n.feeds, pet: n.pet || null }) : json({ error: "no such nest" }, 404); }
     if (req.method !== "POST") return json({ error: "GET or POST only" }, 405);

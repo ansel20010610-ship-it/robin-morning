@@ -2254,8 +2254,13 @@ function dayBox(date) {
 const addDays = (iso, n) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 const GIG_NEAR = 45; // days ahead the front page looks; anything added in the last 3 days shows however far off
 const GIG_CITIES = [["all", "全部"], ["台中", "台中"], ["north", "台北・新北"], ["高雄", "高雄"]];
-const loadGigs = () => getJSON("content/concerts.json", { fresh: true }).then((g) => { S.gigs = g; }).catch(() => {});
+const loadGigs = () => Promise.all([getJSON("content/concerts.json", { fresh: true }).then((g) => { S.gigs = g; }).catch(() => {}), loadWishPresets()])
+  .then(() => { if (wishPending()) syncWishes(); }); // wish changes that could not go: again, at the next start
 const gigDay = (iso) => { const [, m, d] = iso.split("-").map(Number); return `${m}/${d}`; };
+// A show half a year off or more (a wish is followed past the list's 150 days, 2026-12-12) carries its year: its month
+// heading, its dates on its own page and in the wish list.
+const gigFar = (iso) => { const [y, m] = iso.split("-").map(Number), [ty, tm] = twNow().date.split("-").map(Number); return (y - ty) * 12 + m - tm >= 6; };
+const gigDate = (iso) => (gigFar(iso) ? `${iso.slice(0, 4)}/${gigDay(iso)}` : gigDay(iso));
 const gigWd = (iso) => "日一二三四五六"[new Date(`${iso}T00:00:00Z`).getUTCDay()];
 // 這週六, 後天 (the owner, 2026-11-06): a show within the week gets a word for its day beside the date. The week runs
 // Monday to Sunday, so Friday's "這週日" is in two days and "下週一" in three.
@@ -2266,7 +2271,7 @@ function soonLabel(iso) {
   const wd = (d) => (new Date(`${d}T00:00:00Z`).getUTCDay() + 6) % 7;
   return `${wd(iso) >= wd(today) ? "這週" : "下週"}${gigWd(iso)}`;
 }
-const gigShow = (s) => `${gigDay(s.date)}（${gigWd(s.date)}）${s.time ? ` ${esc(s.time)}` : ""}`;
+const gigShow = (s) => `${gigDate(s.date)}（${gigWd(s.date)}）${s.time ? ` ${esc(s.time)}` : ""}`;
 const webUrl = (u) => (/^https?:\/\//.test(u || "") ? u : "");
 const inCity = (s, c) => c === "north" ? s.city === "台北" || s.city === "新北" : s.city === c;
 // Events with shows still to come, soonest first. `here` is where an event is listed: its shows in city `c`, or
@@ -2280,7 +2285,7 @@ function upcomingGigs(c = "all") {
   // It also marks what this reader has not seen yet — the shows the front page's count stands for — so the count and
   // the marks never disagree (the owner, 2026-11-09: 近期演出有跳新的，但點進去裡面的沒有標示新的). Opening the full
   // list takes the count off but keeps those marks for the rest of the day (gigsFresh).
-  const seen = store.get("gigs.seen"), mine = gigsFresh();
+  const seen = store.get("gigs.seen"), mine = gigsFresh(), wished = wishList();
   const unseen = (e) => { const id = gigId(e); return Boolean(id) && (mine.includes(id) || (Array.isArray(seen) && !seen.includes(id))); };
   return events.flatMap((e) => {
     const shows = (Array.isArray(e?.shows) ? e.shows : []).filter((s) => typeof s?.date === "string" && s.date >= today)
@@ -2290,7 +2295,7 @@ function upcomingGigs(c = "all") {
     const here = c !== "all" ? shows.filter((s) => inCity(s, c)) : tc.length ? tc : shows.filter((s) => s.city === shows[0].city);
     if (!here.length) return [];
     const rating = Math.max(0, Math.min(5, Math.round(Number(e.rating) || 0)));
-    return [{ ...e, shows, here, rating, isNew: (Boolean(fresh) && e.added === fresh) || unseen(e) }];
+    return [{ ...e, shows, here, rating, isNew: (Boolean(fresh) && e.added === fresh) || unseen(e), wishes: wished.filter((w) => wishMatch(w, e)) }];
   }).sort((a, b) => at(a.here[0]).localeCompare(at(b.here[0])));
 }
 const stars = (n) => `<span class="stars" role="img" aria-label="值得聽 ${n} 分，滿分 5 分">${"★".repeat(n)}<i>${"★".repeat(5 - n)}</i></span>`;
@@ -2299,9 +2304,9 @@ const gigId = (e) => (typeof e.id === "string" && /^[\w-]+$/.test(e.id) ? e.id :
 function gigRow(e) {
   const s = e.here[0], id = gigId(e);
   const soon = soonLabel(s.date);
-  const inner = `<div class="when"><b>${gigDay(s.date)}</b><span>週${gigWd(s.date)}${s.time ? ` ${esc(s.time)}` : ""}</span>${soon ? `<span class="soon">${soon}</span>` : ""}${e.here.length > 1 ? `<span>共 ${e.here.length} 場</span>` : ""}</div>
+  const inner = `<div class="when"><b>${gigDay(s.date)}</b><span>${gigFar(s.date) ? `${s.date.slice(0, 4)}・` : ""}週${gigWd(s.date)}${s.time ? ` ${esc(s.time)}` : ""}</span>${soon ? `<span class="soon">${soon}</span>` : ""}${e.here.length > 1 ? `<span>共 ${e.here.length} 場</span>` : ""}</div>
     <div class="what">
-      <h3>${esc(e.title)}${e.isNew ? '<span class="new">新</span>' : ""}</h3>
+      <h3>${esc(e.title)}${e.isNew ? '<span class="new">新</span>' : ""}${wishMark(e)}</h3>
       <p class="where">${esc(s.city)}・${esc(s.venue)}${e.kind ? `<span class="kind">${esc(e.kind)}</span>` : ""}</p>
       ${e.why ? `<p class="why">${esc(e.why)}</p>` : ""}
       <p class="score">${stars(e.rating)}<span>值得聽 ${e.rating}</span>${e.note ? `<span class="tag">${esc(e.note)}</span>` : ""}<i class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></i></p>
@@ -2408,6 +2413,7 @@ async function viewConcerts(my) {
   const grades = (list, r) => [0, 5, 4, 3].map((g) => { const n = g ? list.filter((e) => e.rating === g).length : list.length; return `<button type="button" class="chip" data-r="${g}" aria-pressed="${g === r}"${!n ? " disabled" : ""}>${g ? `<span class="stars" aria-hidden="true">${"★".repeat(g)}</span><span class="sr">${g} 星</span>` : "不限"}<small>${n}</small></button>`; }).join("");
   main.innerHTML = `<div class="wrap"><header class="page-title"><h1>近期演出</h1><span class="de">Spielplan</span></header>
     <p class="gig-intro">交響樂、歌劇、音樂劇與室內樂。台中優先；台北、新北、高雄只收值得專程跑一趟的。每天早上和當期一起更新，演出過了就下架。</p>
+    ${wishEntry()}
     <nav class="chips" aria-label="城市"></nav><nav class="chips grade" aria-label="星級"></nav><ul class="gig-list full"></ul>
     <section class="gig-key"><h2>值得聽怎麼評</h2>${RUBRIC}
       <p class="small">資料：文化部藝文活動開放資料、各場館與售票網站${checked ? `。最後查核：${esc(checked)}` : ""}。</p></section></div>`;
@@ -2416,7 +2422,7 @@ async function viewConcerts(my) {
     const list = upcomingGigs(c);
     const rows = list.filter((e) => !r || e.rating === r).map((e) => {
       const m = e.here[0].date.slice(0, 7);
-      const head = m !== last ? `<li class="gig-month">${Number(m.slice(5))} 月</li>` : "";
+      const head = m !== last ? `<li class="gig-month">${gigFar(`${m}-01`) ? `${m.slice(0, 4)} 年 ` : ""}${Number(m.slice(5))} 月</li>` : "";
       last = m;
       return head + gigRow(e);
     }).join("");
@@ -2442,6 +2448,133 @@ async function viewConcerts(my) {
     draw(city(), r);
     main.querySelector(`.chips.grade [data-r="${r}"]`)?.focus();
   });
+}
+
+// ——— 許願清單 (the owner, 2026-12-12): works or musicians the reader wants to hear live, typed in or picked from
+// content/wish-presets.json. The list lives on the phone (rm.gigs.wishes) and, in the owner's yard, in the yard's store
+// too (nest-worker.js /wishes), where the 演出班 reads it each morning and looks for Taiwan shows of a few of them
+// (editorial/columns/concerts.md). A show the shift found for a wish carries `wish: [names]` in concerts.json; the
+// phone also matches the list it has against the names on it (wishPats), so a new wish shows what is listed already.
+const WISH_MAX = 30;
+// one wish: letters of any script, digits, spaces and a few marks — no links, no line breaks (the shift reads them)
+const WISH_OK = /^[\p{L}\p{N}\p{M} 《》〈〉「」（）().,，、・．·'’&：-]{1,30}$/u;
+const wishClean = (s) => String(s || "").replace(/\s+/g, " ").trim();
+let wishPre = null;
+const WISH_GROUPS = [["works", "作品"], ["composers", "作曲家"], ["artists", "演奏家・樂團"]]; // the presets' three groups, in this order
+const wishGroups = (p) => Object.fromEntries(WISH_GROUPS.map(([k]) => [k, Array.isArray(p?.[k]) ? p[k].filter((x) => typeof x?.t === "string") : []]));
+const loadWishPresets = () => (wishPre ? Promise.resolve(wishPre) : getJSON("content/wish-presets.json").then((p) => (wishPre = wishGroups(p))).catch(() => wishGroups(null)));
+const wishList = () => { const w = store.get("gigs.wishes"); return Array.isArray(w) ? w.filter((x) => typeof x === "string" && WISH_OK.test(x)).slice(0, WISH_MAX) : []; };
+const wishPreset = (name) => { for (const [k, label] of WISH_GROUPS) { const p = wishPre?.[k]?.find((x) => x.t === name); if (p) return { ...p, k: label }; } return null; };
+// What a wish matches: the preset's spellings, else the words typed (brackets dropped); every word of one spelling
+// has to be in one piece of the show's title, cast or programme (split at 、，；), so that 貝多芬 in one work and 第九 in
+// another (蕭士塔高維契《第九號交響曲》) are not taken for 貝九. A composer's name alone (貝多芬) finds every show that
+// plays him. Dots and spaces go on both sides first: 理查．史特勞斯 is 理查史特勞斯.
+const wishNorm = (s) => String(s).toLowerCase().replace(/[．・·•.\s]/g, "");
+const wishPats = (name) => { const p = wishPreset(name); return (Array.isArray(p?.m) && p.m.length ? p.m : [name.replace(/[《》〈〉「」（）()]/g, " ")]).map((x) => String(x).split(/\s+/).map(wishNorm).filter(Boolean)).filter((t) => t.length); };
+const wishBitsOf = new WeakMap(); // a show's pieces, cut once (upcomingGigs asks for every show, every wish, every draw)
+const wishBits = (e) => { let b = wishBitsOf.get(e); if (!b) wishBitsOf.set(e, (b = `${e.title}、${e.who || ""}、${e.program || ""}`.split(/[、，,；;\n]/).map(wishNorm))); return b; };
+const wishMatch = (name, e) => (Array.isArray(e.wish) && e.wish.includes(name)) || wishPats(name).some((ts) => wishBits(e).some((b) => ts.every((t) => b.includes(t))));
+const wishHits = (name, list) => list.filter((e) => e.wishes?.includes(name)); // list: upcomingGigs()'s
+// a wished show wears 許願 after its title (樣張甲, the owner's pick of 2026-12-12)
+const wishMark = (e) => (e.wishes?.length ? `<span class="wish-tag" title="許願清單：${esc(e.wishes.join("、"))}">許願</span>` : "");
+// the line that leads to the list: how many wishes, how many of them have a show
+function wishSummary() {
+  const w = wishList(), all = upcomingGigs(), hit = w.filter((x) => wishHits(x, all).length).length;
+  return !w.length ? "還沒許願，點進來挑幾個" : `追蹤 ${w.length} 項${hit ? `・<b>${hit} 項有演出</b>` : "・還沒有消息"}`;
+}
+const wishEntry = () => `<a class="wish-entry" href="#/concerts/wishes"><span class="wh">許願清單</span><span class="ws">${wishSummary()}</span><i class="go" aria-hidden="true">${ICON_GO}</i></a>`;
+const ICON_GO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
+// The yard's copy: the owner's yard only (like the letters), so that the 演出班 can read it. The list is the yard's, on
+// every phone of it. A phone keeps what it added and took off since its last sync (rm.gigs.wishes.ops; an adding
+// undoes a taking-off and the other way round, kept even outside the yard) and sends just that: the Worker takes off,
+// then adds, so a change sent twice (an answer lost on the way) does no harm, and two phones do not undo each other.
+// The answer is the yard's list; this phone's list is that with the changes not yet sent. One sync at a time; changes
+// that could not go wait for the next change, the next visit or the next start.
+const wishYard = () => (sonder() && nest() && S.cfg?.nest?.api ? nest() : null);
+const wishOnly = (a, max = WISH_MAX) => (Array.isArray(a) ? a.filter((x) => typeof x === "string" && WISH_OK.test(x)).slice(-max) : []);
+const wishOpsOf = (o) => ({ add: wishOnly(o?.add), del: wishOnly(o?.del, 60) });
+const wishStep = (ops, before, after) => { // the changes not yet sent, once the list goes from before to after
+  const add = ops.add.filter((x) => after.includes(x)), del = ops.del.filter((x) => !after.includes(x));
+  for (const x of after) if (!before.includes(x) && !add.includes(x)) add.push(x);
+  for (const x of before) if (!after.includes(x) && !del.includes(x)) del.push(x);
+  return { add, del: del.slice(-60) };
+};
+const wishSettle = (yard, ops, sent) => { // the changes left once sent is in, and this phone's list: the yard's with them
+  const left = { add: ops.add.filter((x) => !sent.add.includes(x)), del: ops.del.filter((x) => !sent.del.includes(x)) };
+  return { ops: left, list: [...yard.filter((x) => !left.del.includes(x)), ...left.add.filter((x) => !yard.includes(x))].slice(0, WISH_MAX) };
+};
+let wishSyncing = Promise.resolve(false);
+const wishPending = () => { const o = wishOpsOf(store.get("gigs.wishes.ops")); return o.add.length + o.del.length > 0; };
+function wishSet(list) {
+  const before = wishList();
+  store.set("gigs.wishes", list);
+  store.set("gigs.wishes.ops", wishStep(wishOpsOf(store.get("gigs.wishes.ops")), before, wishList()));
+}
+function syncWishes() {
+  const go = async () => {
+    const n = wishYard();
+    if (!n) return false;
+    const sent = wishOpsOf(store.get("gigs.wishes.ops"));
+    try {
+      const r = await fetch(`${S.cfg.nest.api}/${encodeURIComponent(n.code)}/wishes`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ member: n.me, ...sent }), ...within(10000) });
+      const d = r.ok ? await r.json() : null;
+      if (!Array.isArray(d?.wishes)) throw new Error(String(r.status));
+      const now = wishList(), got = wishSettle(wishOnly(d.wishes), wishOpsOf(store.get("gigs.wishes.ops")), sent);
+      store.set("gigs.wishes.ops", got.ops);
+      if (JSON.stringify(got.list) === JSON.stringify(now)) return false;
+      store.set("gigs.wishes", got.list);
+      return true;
+    } catch { return false; }
+  };
+  return (wishSyncing = wishSyncing.then(go, go));
+}
+async function viewWishes(my) {
+  if (!S.gigs) {
+    main.innerHTML = `<div class="wrap"><p class="empty">讀取演出資訊中……</p></div>`;
+    await loadGigs();
+    if (my !== undefined && my !== routeSeq) return;
+  }
+  const pre = await loadWishPresets();
+  if (my !== undefined && my !== routeSeq) return;
+  const top = `<div class="topbar"><div class="in"><a class="icon-btn" data-back href="#/concerts" aria-label="返回">${ICON.back}</a><div class="title">近期演出</div></div></div>`;
+  main.innerHTML = `${top}<div class="wrap wish-page"><header class="page-title"><h1>許願清單</h1><span class="de">Wunschliste</span></header>
+    <p class="gig-intro">想現場聽的曲子或音樂家記在這裡。演出班每天早上會找找台灣有沒有演出，找到就列進近期演出。</p>
+    <form class="wish-add" autocomplete="off"><input class="search" type="text" name="w" maxlength="30" placeholder="輸入曲名或音樂家" enterkeyhint="done" aria-label="輸入曲名或音樂家"><button class="btn gold" type="submit">加入</button></form>
+    <p class="wish-err" role="status"></p>
+    <section class="wish-mine"></section>
+    <section class="wish-pre"><h2>可以直接點的</h2>
+      ${WISH_GROUPS.map(([k, label]) => `<h3>${label}</h3><div class="chips" data-k="${k}"></div>`).join("")}</section></div>`;
+  wireBack();
+  document.title = `許願清單｜${S.cfg.title}`;
+  const draw = () => {
+    const w = wishList(), all = upcomingGigs();
+    main.querySelector(".wish-mine").innerHTML = `<h2>我的清單<small>${w.length ? `${w.length} 項` : ""}</small></h2>` + (w.length ? `<ul class="wish-list">${w.map((x) => {
+      const hits = wishHits(x, all), k = wishPreset(x)?.k;
+      return `<li><div class="wn"><b>${esc(x)}</b>${k ? `<span class="wk">${k}</span>` : ""}</div>
+        ${hits.length ? `<ul class="wish-hits">${hits.map((e) => `<li><a href="#/concert/${gigId(e)}"><span class="d">${gigDate(e.here[0].date)}</span>${esc(e.title)}<i>${esc(e.here[0].city)}</i></a></li>`).join("")}</ul>` : `<p class="wish-none">還沒有台灣的演出消息</p>`}
+        <button type="button" class="wish-x" data-x="${esc(x)}" aria-label="從清單拿掉 ${esc(x)}">×</button></li>`;
+    }).join("")}</ul>` : `<p class="wish-none">還沒許願。上面輸入，或點下面的。</p>`);
+    for (const [k] of WISH_GROUPS) main.querySelector(`.wish-pre [data-k="${k}"]`).innerHTML = pre[k].map((p) => `<button type="button" class="chip" data-p="${esc(p.t)}" aria-pressed="${w.includes(p.t)}">${esc(p.t)}</button>`).join("");
+  };
+  const set = (list) => { wishSet(list); draw(); syncWishes().then((changed) => changed && my === routeSeq && draw()); };
+  const say = (t) => { main.querySelector(".wish-err").textContent = t; };
+  draw();
+  main.querySelector(".wish-add").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const box = ev.currentTarget.elements.w, x = wishClean(box.value), w = wishList();
+    if (!x) return;
+    if (!WISH_OK.test(x)) return say("只能寫文字、數字和書名號，30 字以內。");
+    if (w.includes(x)) return say("清單裡已經有了。");
+    if (w.length >= WISH_MAX) return say(`清單最多 ${WISH_MAX} 項，先拿掉一些。`);
+    say(""); box.value = "";
+    set([...w, x]);
+  });
+  main.querySelector(".wish-page").addEventListener("click", (ev) => {
+    const p = ev.target.closest("button[data-p]"), x = ev.target.closest("button[data-x]");
+    if (p) { const w = wishList(), t = p.dataset.p; set(w.includes(t) ? w.filter((y) => y !== t) : w.length < WISH_MAX ? [...w, t] : w); main.querySelector(`.wish-pre [data-p="${CSS.escape(t)}"]`)?.focus(); }
+    else if (x) set(wishList().filter((y) => y !== x.dataset.x));
+  });
+  if (await syncWishes() && my === routeSeq) draw();
 }
 
 function viewArchive() {
@@ -3349,6 +3482,7 @@ async function drawRoute(h, art, my) {
   else if (h.startsWith("#/music")) viewMusic(); // the old tab's address still opens the column
   else if (h.startsWith("#/settings")) viewSettings();
   else if ((m = h.match(/^#\/concert\/([\w-]+)/))) await viewConcert(m[1], my);
+  else if (h.startsWith("#/concerts/wishes")) await viewWishes(my);
   else if (h.startsWith("#/concerts")) await viewConcerts(my);
   else if (/^#\/bailing\/?$/.test(h) || h.startsWith("#/bailing/scope")) { const mod = await import("./bailing/scope.js"); if (my === routeSeq) { const z = lensZ; if (!z) main.innerHTML = ""; cleanup = mod.mountScope(z && { ...z, behind: () => { if (my === routeSeq) { main.innerHTML = ""; window.scrollTo(0, 0); } } }); document.title = `百靈誌｜${S.cfg.title}`; } } // 百靈誌觀測鏡（三、10：首頁小觀測鏡點進來；全螢幕，掛在 body 上；遭遇在這頁裡開）
   else if (h.startsWith("#/bailing/try")) { const mod = await import("./bailing/try.js"); if (my === routeSeq) { main.innerHTML = ""; cleanup = mod.mountTry(); document.title = `百靈誌｜${S.cfg.title}`; } } // 百靈誌樣張：30 秒遭遇頁（全螢幕，掛在 body 上；#main 有 translate，fixed 會跟著它走）

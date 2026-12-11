@@ -4179,3 +4179,33 @@ html .pl .pl-name.pl-fly { opacity: 1 !important; visibility: visible !important
 .bl-lens-new > svg, .bl-lens-in .bl-lens-bird { animation: bl-lens-fade .6s ease-out both; }
 @keyframes bl-lens-fade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .bl-lens-sway, .bl-lens-peek, .bl-lens-glint, .bl-lens-new > svg, .bl-lens-in .bl-lens-bird { animation: none; } }
+
+/* ——— 許願清單 (2026-12-12): the way in on 近期演出's page, the 許願 mark on a wished show, and the list's own page ——— */
+.wish-entry { display: flex; align-items: center; gap: 10px; margin: 16px 0 4px; padding: 11px 12px 11px 14px; border: 1px solid var(--rule); border-left: 3px solid var(--wine); background: var(--paper-2); color: inherit; text-decoration: none; font-family: var(--sans); }
+.wish-entry .wh { font-family: var(--serif, inherit); font-size: 16px; font-weight: 600; letter-spacing: .12em; color: var(--ink); white-space: nowrap; }
+.wish-entry .ws { font-size: 12.5px; letter-spacing: .03em; color: var(--muted); }
+.wish-entry .ws b { font-weight: 600; color: var(--wine); }
+.wish-entry .go { margin-left: auto; color: var(--gold); display: inline-flex; }
+.wish-entry .go svg { width: 14px; height: 14px; }
+.gig .wish-tag { margin-left: 8px; padding: 0 5px 1px; vertical-align: 2px; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: .1em; color: var(--wine); border: 1px solid var(--wine); white-space: nowrap; }
+.wish-page h2 { display: flex; align-items: baseline; gap: 8px; margin: 26px 0 6px; padding-bottom: 5px; border-bottom: 1px solid var(--ink); font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .16em; }
+.wish-page h2 small { font-weight: 400; letter-spacing: .04em; color: var(--muted); }
+.wish-page h3 { margin: 14px 0 0; font-family: var(--sans); font-size: 12.5px; font-weight: 400; letter-spacing: .1em; color: var(--muted); }
+.wish-page .wish-pre .chips { margin-top: 6px; }
+.wish-page .wish-pre .chip[aria-pressed="true"] { color: var(--paper); background: var(--wine); border-color: var(--wine); }
+.wish-page .wish-pre .chip[aria-pressed="true"]::before { content: "✓ "; }
+.wish-add { display: flex; gap: 8px; align-items: stretch; margin: 14px 0 0; }
+.wish-add .search { flex: 1; min-width: 0; margin: 0; }
+.wish-add .btn { flex: none; }
+.wish-err { min-height: 1.2em; margin: 4px 0 0; font-family: var(--sans); font-size: 12.5px; color: var(--wine); }
+.wish-err:empty { display: none; }
+.wish-list { list-style: none; margin: 0; padding: 0; }
+.wish-list > li { position: relative; padding: 10px 36px 10px 0; border-bottom: 1px solid var(--rule); }
+.wish-list .wn b { font-size: 16.5px; font-weight: 600; }
+.wish-list .wk { margin-left: 8px; font-family: var(--sans); font-size: 11.5px; letter-spacing: .08em; color: var(--muted); }
+.wish-none { margin: 4px 0 0; font-family: var(--sans); font-size: 12.5px; color: var(--muted); }
+.wish-hits { list-style: none; margin: 4px 0 0; padding: 0; }
+.wish-hits a { display: flex; align-items: baseline; gap: 8px; padding: 3px 0; font-size: 14.5px; color: var(--ink-2); text-decoration: none; }
+.wish-hits .d { font-family: var(--latin); font-weight: 600; font-variant-numeric: lining-nums; color: var(--wine); white-space: nowrap; }
+.wish-hits i { margin-left: auto; font-style: normal; font-family: var(--sans); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.wish-x { position: absolute; top: 6px; right: 0; width: 32px; height: 32px; border: 0; background: none; font-size: 20px; line-height: 1; color: var(--muted); cursor: pointer; }
