@@ -1,0 +1,284 @@
+{
+  "column": "philosophy",
+  "date": "2026-12-12",
+  "title": "抽屜裡的兩張紙條：死了還會被辜負嗎",
+  "dek": "卡夫卡留了兩張紙條，要好友把稿子全燒掉。好友沒燒，我們才讀得到《審判》。可是卡夫卡已經死了，這樣算不算辜負他？",
+  "brief": "1924 年卡夫卡過世，好友布羅德在他書桌的抽屜裡找到兩張紙條，要他把稿子全部燒掉。布羅德沒燒，隔年印出了《審判》。卡夫卡永遠不會知道這件事，那他算不算被朋友辜負了？",
+  "topic_key": "philosophy:posthumous-harm-kafka-brod",
+  "form": "scene",
+  "voice": "socratic",
+  "updated_at": "2026-12-12T02:53:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "hero",
+    "kind": "document",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Kafka_process.png/1280px-Kafka_process.png",
+    "width": 1280,
+    "height": 1612,
+    "alt": "一張直式的手寫稿紙，黑白翻拍。整頁是潦草的德文草寫，字大、行距寬，有好幾處用橫線劃掉或在行間補字。左邊空白處也寫了字，右上角有一個數字 2。第一行可以認出 Josef K. 這個名字。",
+    "caption": "卡夫卡長篇小說《審判》（Der Process）手稿的開頭一頁，第一行就是小說的第一句：「一定有人誣告了約瑟夫・K。」卡夫卡要布羅德「不讀就燒掉」的，也包括這一疊。",
+    "credit": "Franz Kafka 手稿；原件藏德國馬爾巴赫文學檔案館（Deutsches Literaturarchiv Marbach）。影像翻拍自 Louis Begley《Die ungeheure Welt, die ich im Kopf habe》（Pantheon，2009）第 268 頁，經 Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kafka_process.png",
+    "made": "1914–1915"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，先講一個抽屜。1924 年 6 月，布拉格，一位作家剛下葬。他的父母請他的好朋友到家裡，幫忙整理兒子的書桌。那間公寓在奧佩爾特大樓的頂樓。抽屜裡有幾支斷了芯的鉛筆、幾顆領扣，還有一個卡爾斯巴德來的紙鎮。雜物底下，是一大疊沒發表過的筆記本、寫到一半的草稿和日記。朋友還翻出兩張紙條，都沒寫日期，一張用鋼筆，一張用鉛筆。兩張說的是同一件事：把這些稿子燒掉。"
+    },
+    {
+      "type": "p",
+      "text": "這位作家是**卡夫卡**。你也許聽過「卡夫卡式」這個詞，就是從他的名字來的，用來形容那種冷冰冰、規則誰也搞不懂的官僚世界。他用德文寫小說，1883 年生在布拉格，那時候布拉格還歸奧匈帝國管。1924 年 6 月 3 日，他死在維也納郊外一家只有 12 個房間的療養院，差一點就滿 41 歲。一個多星期後，他葬回布拉格。"
+    },
+    {
+      "type": "p",
+      "text": "拉開抽屜的人是**布羅德**，卡夫卡在布拉格的好朋友，自己也是作家。他很早就認定卡夫卡是天才，一直催他出書，可是卡夫卡活著的時候只出了少數幾本。那兩張紙條都是寫給布羅德的，卻一直沒寄出去。布羅德要選的事很簡單：燒，還是不燒。他沒燒。1925 年他印出其中一部長篇，就是《審判》，隔年又出了《城堡》。卡夫卡已經死了，這些事他永遠不會知道。所以我想問你：**一個人死了以後，還會被辜負嗎？**"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "document",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/8/87/Kafka_Der_Prozess_1925.jpg",
+      "width": 1132,
+      "height": 1577,
+      "alt": "一本直立的舊精裝書，封面是草綠色的布面，邊角有些磨損。封面正中貼著一張淺灰藍色的小標籤，四周畫著幾圈紅色手繪線框，框內用紅色粗體手寫字寫著 Franz Kafka，下面是 Der Prozess。書背上方也貼著一條紅色的書名標籤。",
+      "caption": "《審判》初版，1925 年由柏林 Die Schmiede 出版社印行，411 頁。卡夫卡死後隔年，布羅德把那堆沒燒的稿子印成了書。",
+      "credit": "攝影：H.-P. Haack（Antiquariat Dr. Haack, Leipzig），私人收藏本，經 Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kafka_Der_Prozess_1925.jpg",
+      "made": "1925（書）；2008 年拍攝"
+    },
+    {
+      "type": "h",
+      "text": "紙條上寫了什麼"
+    },
+    {
+      "type": "p",
+      "text": "先看布羅德手上拿的是什麼。第一張折起來放在抽屜裡，開頭是：「最親愛的馬克斯，我最後的請求：我留下的一切……日記、手稿、信（我自己的和別人的）、素描等等，**不要讀，全部燒掉**；你或別人手上我寫的東西和素描，也一樣。」他還要布羅德用他的名義，去跟別人把稿子要回來。你注意後半句。已經在布羅德自己手上的稿子，也在要燒的範圍裡。"
+    },
+    {
+      "type": "p",
+      "text": "第二張是用鉛筆寫在一張泛黃的紙上，布羅德認為它寫得比較早。開頭是：「親愛的馬克斯，這次我也許終究好不了了。」接著他點名可以留下來的書，一共六本：《判決》《司爐》《變形記》《在流放地》《鄉村醫生》，還有短篇《飢餓藝術家》。其他的，「全部，沒有例外，都要燒掉，我求你盡快去做。」"
+    },
+    {
+      "type": "h",
+      "text": "先替「不會」講到最強"
+    },
+    {
+      "type": "p",
+      "text": "先聽一個最乾脆的答案。伊比鳩魯是公元前 4 到 3 世紀的希臘哲學家，他認為人活著是為了快樂，也勸人不要怕死。他在一封信裡說，要習慣這樣想：死亡跟我們無關。因為好和壞都要靠感覺，而死亡就是什麼都感覺不到了。他還有一句更有名的：「我們在的時候，死亡還沒來；死亡來了，我們就不在了。」"
+    },
+    {
+      "type": "p",
+      "text": "照他的說法，答案是不會。1924 年 6 月 3 日以後，已經沒有一個卡夫卡會失望、會覺得被出賣。布羅德燒了，燒不到他；印了，也印不到他。這個說法最強的地方是它很老實：辜負總得有個被辜負的人，那個人在哪裡？"
+    },
+    {
+      "type": "p",
+      "text": "不過我注意到一件事，這是我自己的觀察，不是他說的。伊比鳩魯留了一份遺囑，交代用他留下的收入，替他的父母兄弟辦祭奠，每年加美利昂月初十照慣例替他過生日，每個月二十號全學派聚會一次紀念他。英譯者在注裡說，這個聚會在學派裡延續了好幾百年。說死亡跟我們無關的人，自己寫了要人每年替他慶生。他為什麼這樣寫，我不替他猜。我只問你：如果死人什麼都碰不到，他的學派照不照辦，對他有差嗎？"
+    },
+    {
+      "type": "h",
+      "text": "改一個條件：他還活著"
+    },
+    {
+      "type": "p",
+      "text": "現在只改一件事。卡夫卡沒死，他搬到別的城市去住。布羅德還是拿到那些稿子，還是印了出來，卡夫卡一輩子都不知道。其他全部照舊：一樣的紙條，一樣的請求，一樣印成書。這時候，你會不會說布羅德辜負了他？",
+      "tag": "原創假設"
+    },
+    {
+      "type": "p",
+      "text": "我猜你會說會。可是你看，這兩個版本裡，卡夫卡知道的一樣多，都是什麼也不知道。兩邊只差一件事：他還活不活著。活著、不知道，算被辜負；那死了、不知道，為什麼就不算？"
+    },
+    {
+      "type": "p",
+      "text": "1984 年，一位叫皮徹（George Pitcher）的哲學家寫了一篇〈死者的不幸〉，想的就是這件事。他說：「要受到傷害，受害的人就一定得知道，這根本是錯的。」在他看來，一件事只要違背了一個人比較重要的心願和利益，就算傷害了他。"
+    },
+    {
+      "type": "p",
+      "text": "他還有一個說法，叫「**生前的那個人**」。他說：「所有對死者做的錯事，都是對他們生前的那個人做的。」舉個日常的例子，這是我自己舉的：有個朋友背著你說你壞話，你一輩子不知道，你還是被出賣了。照這個講法，被辜負的不是 1925 年那個已經不在的人，而是 1924 年以前那個寫下紙條、有這個心願的卡夫卡。"
+    },
+    {
+      "type": "p",
+      "text": "反對的一方也有很好的理由。有人說，人死了以後，再也沒有任何事能改變他這一生的任何一刻。卡夫卡活過的每一天都已經過完了，1925 年印出一本書，要怎麼傷到 1923 年的他？那等於要因果倒著走，後來的事回頭去改從前。還有人直接問：這難道需要時光旅行嗎？問這話的人，結論很乾脆：死人已經沒有利益可言，「沒有了利益，義務也就取消了」。"
+    },
+    {
+      "type": "h",
+      "text": "再改一個條件：他早就說過不會照做"
+    },
+    {
+      "type": "p",
+      "text": "回到真實的布羅德。他在《審判》的後記裡，花了很長的篇幅解釋自己為什麼不燒：「儘管有這些斬釘截鐵的指示，我還是拒絕替朋友把稿子燒個精光，我有充分的理由。」"
+    },
+    {
+      "type": "p",
+      "text": "他最主要的理由是：卡夫卡有一次跟他聊天時說過，自己的遺囑會要他把作品燒掉；布羅德當場就回他，我不會照做。布羅德還說，卡夫卡要是真心這麼想，就該另外找一個人來執行遺囑。"
+    },
+    {
+      "type": "p",
+      "text": "一位研究這件事的法學者也指出，兩張紙條上都沒有「遺囑」兩個字，也沒有日期。她認為，卡夫卡加在朋友身上的是道德上的責任，不是法律上的。"
+    },
+    {
+      "type": "p",
+      "text": "所以這次換掉的是「有沒有說好」。你託一個人辦事，他當面說不會辦，你還是把紙條留給他，這還算一個承諾嗎？布羅德從頭到尾沒答應過。那他違背的就不是承諾，只是一個心願。心願被違背，算不算辜負？照皮徹的說法，算，因為傷害本來就落在心願上。照伊比鳩魯的說法，還是不算，因為那個有心願的人已經不在了。"
+    },
+    {
+      "type": "h",
+      "text": "第三個條件：如果寫得不好"
+    },
+    {
+      "type": "p",
+      "text": "最後，布羅德又說，他其實不靠這些理由：「我的決定其實不靠上面任何一條，只靠一件事：卡夫卡沒發表的作品裡，有最了不起的寶藏，拿他自己的作品來比，也是他寫得最好的東西。」"
+    },
+    {
+      "type": "p",
+      "text": "那就把這個條件換掉。假設抽屜裡的稿子寫得很普通，印出來也沒幾個人想讀。卡夫卡一樣要他燒，布羅德一樣說過不燒，兩人一樣是好朋友。這時候布羅德不燒，你還站在他那邊嗎？如果你的答案在這裡變了，那讓你點頭的，是卡夫卡的心願，還是我們這些讀者想讀？",
+      "tag": "原創假設"
+    },
+    {
+      "type": "h",
+      "text": "最後一個條件：一百年"
+    },
+    {
+      "type": "p",
+      "text": "亞里斯多德也是古希臘的哲學家。他在《尼各馬可倫理學》第一卷談一個老問題：一個人是不是要等到死了，才能說他這一生過得幸福。他說，一般人都覺得死人也有好事和壞事，就像活人也會碰上自己不知道的好壞，例如榮譽和恥辱，還有子女、後代的好運和壞運。"
+    },
+    {
+      "type": "p",
+      "text": "他兩邊都覺得怪。死人跟著子孫起起落落，一下幸福一下悲慘，這很怪；可是子孫的遭遇「有一段時間」對祖先一點影響都沒有，也很怪。他最後的看法是：朋友的好運壞運對死者好像有一些影響，但輕到不會讓一個幸福的人變得不幸。你留意他用的那幾個字，「有一段時間」，不是永遠。"
+    },
+    {
+      "type": "p",
+      "text": "那就改時間。假設布羅德沒燒也沒印，只是把稿子收進箱子；一百年後，是他的曾孫打開箱子，把《審判》印了出來。你的直覺會不會跟著變？一百年後，還有誰會被辜負？",
+      "tag": "原創假設"
+    },
+    {
+      "type": "p",
+      "text": "真實的情況已經走過一百年了。1988 年，《審判》的手稿原件被送上蘇富比拍賣，一共 171 頁，德國的馬爾巴赫文學檔案館買了下來。最上面那張圖，就是這疊手稿開頭的一頁。紙條上要的是「不要讀，全部燒掉」，現在它攤在你眼前。"
+    },
+    {
+      "type": "table",
+      "title": "布羅德沒有燒稿，卡夫卡被辜負了嗎",
+      "head": [
+        "看法",
+        "怎麼回答",
+        "要接受的代價"
+      ],
+      "rows": [
+        [
+          "伊比鳩魯：死了就碰不到你",
+          "沒有。好壞都要有感覺才算，死亡就是感覺沒了；我們在，死亡就還沒來，死亡來了，我們就不在了。1924 年 6 月以後，已經沒有一個卡夫卡可以被辜負。",
+          "臨終託付的事，都可以不必照辦。可是伊比鳩魯自己的遺囑交代繼承人，每年加美利昂月初十照慣例替他慶生。"
+        ],
+        [
+          "亞里斯多德：會碰到一點，只有一陣子",
+          "一般人相信，死者也有榮辱，也會受子女、後代的好運壞運牽動；但這種影響很輕，不會讓一個幸福的人變得不幸。",
+          "得說清楚一個已經不在的人，是怎麼「受到」影響的。"
+        ],
+        [
+          "生前利益說：受害的是生前那個人",
+          "會。被辜負的是 1924 年以前那個寫下紙條、有心願的卡夫卡；人不一定要知道，才算受到傷害，就像有人背著你說你壞話。",
+          "像是要倒過來算：事情發生在他死後，傷害卻落在他活著的時候。有人批評這樣講好像需要時光旅行。"
+        ]
+      ],
+      "caption": "伊比鳩魯一列依〈致美諾寇書〉第 124–125 節與他的遺囑（第歐根尼・拉爾修《名哲言行錄》第十卷第 18 節，R. D. Hicks 英譯）；亞里斯多德一列依《尼各馬可倫理學》第一卷第 10–11 章（W. D. Ross 英譯）；生前利益說依 George Pitcher〈The Misfortunes of the Dead〉（1984）與 Joel Feinberg《Harm to Others》（1984），經《史丹佛哲學百科》〈Death〉第 6 節整理，「時光旅行」的批評出自 Walter Ott（Philosophy Now，2012）。背後說壞話的例子是本文自設。"
+    },
+    {
+      "type": "h",
+      "text": "回到那個抽屜"
+    },
+    {
+      "type": "p",
+      "text": "我自己偏哪一邊，到現在還沒想定。所以我們回到 1924 年 6 月，奧佩爾特大樓頂樓那張書桌。你是布羅德。鋼筆那張要你全部燒掉，鉛筆那張開頭寫著「這次我也許終究好不了了」，還點名了六本可以留下的書。你也當面跟他說過不會照做。抽屜裡還有那幾支斷了芯的鉛筆。你不燒，辜負的是一個已經不在的人，還是寫下這行鉛筆字的那個人？"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Kafka's Last Wish, Brod's First Betrayal",
+      "publisher": "Benjamin Balint；Literary Hub（改寫自 Kafka's Last Trial: The Case of a Literary Legacy，W. W. Norton，2018）",
+      "date": "2018-09-18",
+      "url": "https://lithub.com/kafkas-last-wish-brods-first-betrayal/",
+      "note": "現場細節的出處：葬禮時間地點（1924-06-11 下午 4 點，布拉格新猶太墓園）、卡夫卡父母請布羅德到奧佩爾特大樓頂樓的公寓整理書桌、抽屜裡的斷芯鉛筆、領扣、卡爾斯巴德紙鎮、兩張沒寫日期的紙條（一張鋼筆、一張鉛筆）、朵拉・迪亞曼特在病床前替他燒稿的說法。2026-12-12 查閱。"
+    },
+    {
+      "title": "The Betrayed(?) Wills of Kafka and Brod",
+      "publisher": "Nili Cohen；Law & Literature（Cardozo School of Law），DOI 10.1080/1535685X.2014.989701",
+      "date": "2015",
+      "url": "https://en-law.tau.ac.il/sites/law-english.tau.ac.il/files/media_server/Law/faculty%20members/Nili%20Cohen/64%20betrayedwills.pdf",
+      "note": "台拉維夫大學法學院網站上的作者 PDF。讀第 1–13 頁與注 1–25：兩張紙條英文全文與布羅德後記的四個理由，Cohen 注明轉引自 Willa 與 Edwin Muir 英譯《The Trial》所附布羅德〈初版後記〉（Schocken，1995，第 265–267 頁）；後記原文未讀，紙條與後記英文皆依此轉引。Cohen 第 3 頁寫卡夫卡「死於布拉格」有誤（實為維也納郊外基爾林），此處不採。2026-12-12 查閱。"
+    },
+    {
+      "title": "Franz Kafka",
+      "publisher": "Wikipedia",
+      "date": "2026-12",
+      "url": "https://en.wikipedia.org/wiki/Franz_Kafka",
+      "note": "生日、出生地；1924 年 6 月 3 日死於維也納郊外基爾林的霍夫曼療養院；《審判》1925、《城堡》1926 年在他死後出版；生前出版的是少數。2026-12-12 查閱。"
+    },
+    {
+      "title": "Max Brod",
+      "publisher": "Wikipedia",
+      "date": "2026-12",
+      "url": "https://en.wikipedia.org/wiki/Max_Brod",
+      "note": "生卒（1884-05-27—1968-12-20，特拉維夫）；1939 年帶著一手提箱卡夫卡文件逃往巴勒斯坦；2016 年 8 月以色列最高法院判歸以色列國家圖書館。2026-12-12 查閱。"
+    },
+    {
+      "title": "Seite um Seite",
+      "publisher": "Maria Ossowski；Jüdische Allgemeine",
+      "date": "2017-06-26",
+      "url": "https://www.juedische-allgemeine.de/kultur/seite-um-seite",
+      "note": "《審判》手稿 171 頁；1988 年埃絲特・霍夫決定出售原件，馬爾巴赫文學檔案館在蘇富比拍得，此後藏於馬爾巴赫。文中「史上最貴拍賣手稿」一說未查反例，不採。2026-12-12 查閱。"
+    },
+    {
+      "title": "Nicomachean Ethics, Book I（W. D. Ross 英譯）",
+      "publisher": "Aristotle；The Internet Classics Archive（MIT）",
+      "date": "1994",
+      "url": "https://classics.mit.edu/Aristotle/nicomachaen.1.i.html",
+      "note": "讀第 10–11 章：死者也有榮辱、受後代好壞運影響（for both evil and good are thought to exist for a dead man…）；後代的遭遇 for some time 對祖先有些影響；第 11 章末的結論（effects of such a kind and degree as neither to make the happy unhappy…）。2026-12-12 查閱。"
+    },
+    {
+      "title": "Lives of the Eminent Philosophers, Book X（R. D. Hicks 英譯，1925）",
+      "publisher": "Diogenes Laërtius；Wikisource",
+      "date": "1925",
+      "url": "https://en.wikisource.org/wiki/Lives_of_the_Eminent_Philosophers/Book_X",
+      "note": "讀伊比鳩魯遺囑第 16–21 節（第 18 節：父母兄弟的祭奠、每年加美利昂月初十慶生、每月二十日學派聚會；第 21 節：書都給赫馬庫斯；Hicks 注：此俗在學派延續數百年）與〈致美諾寇書〉第 124–125 節（death is nothing to us）。2026-12-12 查閱。"
+    },
+    {
+      "title": "Death",
+      "publisher": "Steven Luper；Stanford Encyclopedia of Philosophy",
+      "date": "2026-07-28",
+      "url": "https://plato.stanford.edu/entries/death/",
+      "note": "初版 2002-05-22，2026-07-28 實質修訂。讀第 6 節〈Posthumous Harm〉與 6.1、6.2：亞里斯多德記錄的一般看法；Partridge（1981）認為死後傷害需要倒因為果、死者可被冤枉而不受傷害；Pitcher（1984）、Feinberg（1984）以心願被違背解釋死後傷害，Pitcher 舉死後誹謗與孩子生病為例。Pitcher 與 Feinberg 原著未讀，論點依此條目。2026-12-12 查閱。"
+    },
+    {
+      "title": "George Pitcher on the Misfortunes of the Dead",
+      "publisher": "Michael Hauskeller；Philosophical Reflections（部落格）",
+      "date": "2017-04-01",
+      "url": "https://hauskeller.blogspot.com/2017/04/george-pitcher-on-misfortunes-of-dead.html",
+      "note": "Pitcher〈The Misfortunes of the Dead〉（American Philosophical Quarterly 21/2，1984）的引句由此轉引：All wrongs committed against the dead are committed against their ante-mortem selves；it is just false that in order to be harmed, the victim must be aware of the harm。頁碼與 SEP 書目不一，正文不寫頁碼。2026-12-12 查閱。"
+    },
+    {
+      "title": "Are There Duties To The Dead?",
+      "publisher": "Walter Ott；Philosophy Now 第 89 期",
+      "date": "2012",
+      "url": "https://philosophynow.org/issues/89/Are_There_Duties_To_The_Dead",
+      "note": "反對 Pitcher 與 Feinberg：質疑「生前的自己」受害是否需要時光旅行；結論 The absence of an interest cancels the obligation；葬禮讀詩的承諾與照顧孩子的承諾之分。網頁未標刊期日期，依版權年 2012。2026-12-12 查閱。"
+    },
+    {
+      "title": "File:Kafka process.png",
+      "publisher": "Wikimedia Commons",
+      "date": "1914/15",
+      "url": "https://commons.wikimedia.org/wiki/File:Kafka_process.png",
+      "note": "頭圖：《審判》手稿開頭一頁；Commons 標 Public domain，來源註 Literaturarchiv Marbach，翻拍自 Begley 2009 第 268 頁。"
+    },
+    {
+      "title": "File:Kafka Der Prozess 1925.jpg",
+      "publisher": "Wikimedia Commons",
+      "date": "2008-05-27",
+      "url": "https://commons.wikimedia.org/wiki/File:Kafka_Der_Prozess_1925.jpg",
+      "note": "正文圖 f1：《審判》1925 年 Die Schmiede 初版，411 頁；攝影 H.-P. Haack，Commons 標 Public domain。"
+    }
+  ]
+}
