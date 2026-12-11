@@ -599,7 +599,7 @@ console.log("18 傳說與追蹤");
   await G.look();
   const Ls = G.legends();
   const by = Object.fromEntries(Ls.map((x) => [x.id, x]));
-  ok(Ls.length === 12 && Ls.every((x) => x.meets === 0 && x.traces === 0 && x.nextIdx === 0 && x.nextP === 0.05 && !x.sure), "12 隻，都還沒遇過：下次 5%");
+  ok(Ls.length === 12 && Ls.every((x) => x.meets === 0 && x.traces === 0 && x.nextIdx === 0 && x.nextP === 0.05 && !("sure" in x)), "12 隻，都還沒遇過：下次 5%；沒有「必收」欄");
   ok(by.einhorn.kind === "date" && by.einhorn.next.date === "2026-12-24" && by.einhorn.open.length === 0, `平安夜獨角獸：今天不開，下一次 ${by.einhorn.next.date}（${by.einhorn.next.slots}）`);
   ok(by.sternschnuppe.next.date === "2026-12-13" && by.alraune.next.date === "2026-12-21" && by.pummerin.next.date === "2026-12-31" && by.goldhahn.next.date === "2027-03-28",
     `流星螢 ${by.sternschnuppe.next.date}、曼德拉草王 ${by.alraune.next.date}、普默林 ${by.pummerin.next.date}、金雞（復活節）${by.goldhahn.next.date}`);
@@ -617,8 +617,8 @@ console.log("18 傳說與追蹤");
     else if (r.caught) break;
   }
   const fw = G.legends().find((x) => x.id === "frostwolf");
-  ok(fw.meets >= fled && fw.meets >= 1 && fw.traces === fled && fw.nextIdx === Math.min(fled, 2) && fw.nextP === [0.05, 0.15, 0.35][Math.min(fled, 2)] && fw.sure === (fled >= 2),
-    `北風霜狼：遇過 ${fw.meets} 次、蹤跡 ${fw.traces}、下次第 ${fw.nextIdx} 格 ${fw.nextP}、帶金笛必收 ${fw.sure}`);
+  ok(fw.meets >= fled && fw.meets >= 1 && fw.traces === fled && fw.nextIdx === Math.min(fled, 2) && fw.nextP === [0.05, 0.15, 0.35][Math.min(fled, 2)] && !("sure" in fw),
+    `北風霜狼：遇過 ${fw.meets} 次、蹤跡 ${fw.traces}、下次第 ${fw.nextIdx} 格 ${fw.nextP}`);
   await reopen();
   ok(G.legends().find((x) => x.id === "frostwolf").meets === fw.meets, "遇過幾次存在存檔裡（重開還在）");
 }

@@ -73,7 +73,7 @@ console.log("2 catchProbability 手算值");
   ok(near(E.catchProbability(W, { tier: "uncommon", item: "gold", timing: true, nectar: 2 }), 0.95), "少見金笛＋時機＋兩口＝1.87，依 cap 0.95 封頂");
   ok(near(E.catchProbability(W, { tier: "legendary", item: "bronze", meetIdx: 0 }), 0.05), "傳說初遇銅鈴 0.05");
   ok(near(E.catchProbability(W, { tier: "legendary", item: "silver", meetIdx: 1 }), 0.24), "傳說第二次銀環 0.15×1.6＝0.24");
-  ok(E.catchProbability(W, { tier: "legendary", item: "gold", meetIdx: 2 }) === 1, "傳說第三次（留 2 個蹤跡）帶金笛＝1");
+  ok(near(E.catchProbability(W, { tier: "legendary", item: "gold", meetIdx: 2 }), 0.875), "傳說第三次（留 2 個蹤跡）帶金笛＝0.35×2.5＝0.875（沒有必中）");
   ok(near(E.fleeProbability(W, { party: ["linger"] }, "rare"), 0.48), "linger：稀有逃走 0.6×0.8");
 }
 
@@ -99,18 +99,22 @@ console.log("3 進化 3／5 滴");
   ok(E.evolve(W2, s2, "fuenfton", ctx, r, [], 2) === "fuenfton2" && s2.drops.fuenfton === 0, "evolve() 進化一次、扣 3 滴");
 }
 
-console.log("4 傳說：第三次帶金笛必中；之前金笛留著");
+console.log("4 傳說：第三次起帶金笛最有把握但不是必中；之前金笛留著");
 {
   const s = E.newState(0), d = mkDay("2026-12-21", 1);
   E.beginDay(W, s, d, E.makeCtx(W, d, 450), fixed(0.5), null);
   const ctx = E.makeCtx(W, d, 1300);
   s.items.gold = 1; s.items.silver = 1;
   const e0 = E.startEncounter(W, s, { id: "alraune" }, ctx, {}, []);
-  ok(E.pickItem(W, s, e0) === "silver", "初遇（0 個蹤跡）：預設拿銀環，金笛留著（legendaryGold: sure）");
+  ok(E.pickItem(W, s, e0) === "silver", "初遇（0 個蹤跡）：預設拿銀環，金笛留著（legendaryGold: last）");
   s.traces.alraune = 2;
   const e2 = E.startEncounter(W, s, { id: "alraune" }, ctx, {}, []);
   ok(e2.last && E.pickItem(W, s, e2) === "gold", "留了 2 個蹤跡：預設拿金笛");
-  ok(E.throwOnce(W, s, e2, { item: "gold", timing: false }, fixed(0.9999), []) === "caught" && s.items.gold === 0, "帶金笛那一拋：亂數再差也必中，金笛用掉");
+  const pg = E.catchProbability(W, { tier: "legendary", item: "gold", meetIdx: 2 });
+  ok(Math.abs(pg - 0.875) < 1e-9 && E.catchProbability(W, { tier: "legendary", item: "gold", meetIdx: 2, timing: true }) === W.catch.cap, `第三次帶金笛：0.35×2.5＝${pg}，抓準時機到上限 ${W.catch.cap}（沒有必中）`);
+  ok(E.throwOnce(W, s, e2, { item: "gold", timing: false }, fixed(0.9999), []) !== "caught" && s.items.gold === 0, "帶金笛那一拋：亂數差就收不到（不保底），金笛照樣用掉");
+  s.items.gold = 1;
+  ok(E.throwOnce(W, s, e2, { item: "gold", timing: false }, fixed(0.5), []) === "caught", "帶金笛那一拋：亂數在 87.5% 以內就收到");
   const fx = [];
   E.finishEncounter(W, s, { ...e0, id: "schwan" }, false, ctx, fixed(0.9), fx, 1);
   ok(s.traces.schwan === 1, "逃走留一次蹤跡");
@@ -198,6 +202,30 @@ console.log("7 隨行專長（三、12）：安撫同族、找碎片、雨夜現
   ok(E.drawTier(W, fixed(r), w, rain) === "rare" && E.drawTier(W, fixed(r), w, dry) !== "rare" && E.drawTier(W, fixed(r), w, day) !== "rare" && E.drawTier(W, fixed(r), E.newState(0), rain) !== "rare",
     "雨夜現形：只有夜裡下雨、有帶牠，稀有的門檻才 ×1.5");
   ok(E.drawTier(W, fixed(r)) === E.drawTier(W, fixed(r), E.newState(0), rain), "drawTier 不給 state／ctx 照舊");
+}
+
+console.log("機率化（2026-12-11）：收服機率每一種情形都在 0 和 1 之間；拋一次一定要抽亂數");
+{
+  let n = 0, bad = [];
+  for (const tier of ["common", "uncommon", "rare", "legendary"]) for (const item of ["bronze", "silver", "gold"]) for (const nectar of [0, 1, 2, 3])
+    for (const timing of [false, true]) for (const meetIdx of [null, 0, 1, 2, 5]) for (const soothe of [false, true]) {
+      const p = E.catchProbability(W, { tier, item, nectar, timing, meetIdx, soothe }); n++;
+      if (!(p > 0 && p < 1)) bad.push(`${tier}/${item}/${nectar}/${timing}/${meetIdx}/${soothe}=${p}`);
+    }
+  ok(bad.length === 0, `${n} 種組合都 0＜p＜1${bad.length ? "；不合：" + bad.slice(0, 5).join("、") : ""}`);
+  const fb = [];
+  for (const tier of ["common", "uncommon", "rare", "legendary"]) for (const party of [[], ["linger"]]) {
+    const sf = E.newState(0); sf.party = party; const q = E.fleeProbability(W, sf, tier);
+    if (!(q > 0 && q < 1)) fb.push(`${tier}/${party.join("") || "—"}=${q}`);
+  }
+  ok(fb.length === 0, `逃走機率每一級、有沒有 linger 都 0＜p＜1${fb.length ? "；不合：" + fb.join("、") : ""}`);
+  const s = E.newState(0), d = mkDay("2026-12-21", 1), ctx = E.makeCtx(W, d, 1300);
+  E.beginDay(W, s, d, E.makeCtx(W, d, 450), fixed(0.5), null);
+  let calls = 0; const spy = { random: () => { calls++; return 0.99999; } };
+  s.traces.alraune = 5; s.items.gold = 1;
+  const e = E.startEncounter(W, s, { id: "alraune" }, ctx, {}, []);
+  E.throwOnce(W, s, e, { item: "gold", timing: true }, spy, []);
+  ok(calls >= 1, "傳說第三次以後帶金笛、抓準時機：也要抽亂數才定收不收得到");
 }
 
 console.log(`\n${pass} 過、${fail} 沒過`);

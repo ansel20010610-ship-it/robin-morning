@@ -162,7 +162,7 @@ export function prepare(data, opts = {}) {
   W.musicByKey = new Map();
   // 收服
   W.catch = R.catch; W.flee = R.flee; W.itemUse = R.itemUse || null;
-  W.meet = R.legendary.meetingCatch; W.thirdWithGold = R.legendary.thirdWithGold ?? 1;
+  W.meet = R.legendary.meetingCatch; // 傳說每一次見面的底（沒有保底：第三次帶金笛也照一般算法，封頂 catch.cap；2026-12-11）
   W.runBreak = R.legendary.runBreakDays ?? 1; W.oncePerRun = R.legendary.oncePerRun !== false;
   W.dupe = { ...DEFAULTS.dupe, ...(R.dupe || {}) };
   W.skillNum = { ...DEFAULTS.skills };
@@ -592,14 +592,12 @@ export function legendStir(W, id, rng) {
 
 // ───────────── 收服 ─────────────
 /** 一次拋出的收服機率。tier 是稀有度；item：bronze／silver／gold；nectar：撒了幾口（≤ nectarMax）；timing：抓準時機；
- *  meetIdx：傳說第幾次見面（0 起算＝已留的蹤跡數，封頂在 meetingCatch 最後一格）。傳說最後一格帶金笛＝thirdWithGold（必中）。 */
+ *  meetIdx：傳說第幾次見面（0 起算＝已留的蹤跡數，封頂在 meetingCatch 最後一格）。沒有必中：什麼情形都照乘法算、封頂 catch.cap（2026-12-11）。 */
 export function catchProbability(W, { tier, item = "bronze", nectar = 0, timing = false, meetIdx = null, soothe = false }) {
   const C = W.catch;
   let base;
   if (tier === "legendary") {
-    const idx = Math.min(meetIdx ?? 0, W.meet.length - 1);
-    if (item === "gold" && idx >= W.meet.length - 1) return W.thirdWithGold;
-    base = W.meet[idx];
+    base = W.meet[Math.min(meetIdx ?? 0, W.meet.length - 1)];
   } else base = C.base[tier];
   const nn = Math.min(C.nectarMax, nectar);
   const p = base * C.item[item] * C.nectar ** nn * (timing ? C.timing : 1) * (soothe ? W.skillNum.soothe : 1); // soothe：隨行有同族的安撫（三、12）
@@ -633,7 +631,7 @@ export function startEncounter(W, state, stir, ctx, opts = {}, fx) {
   if (use) {
     const wants = (tb) => { const v = (tb || {})[o.rarity]; return v === "any" || (v === "new" && isNew); };
     let wb = wants(use.bestInHand), ws = wants(use.silver);
-    if (legend && use.legendaryGold === "sure" && !enc.last) { ws = wb || ws; wb = false; } // 金笛留給「帶金笛必中」那一次
+    if (legend && use.legendaryGold === "last" && !enc.last) { ws = wb || ws; wb = false; } // 金笛留到第三次見面（最後一格，金笛最有用的那一次）
     enc.wantBest = wb; enc.wantSilver = ws;
   }
   return enc;
@@ -662,7 +660,6 @@ export function throwOnce(W, state, enc, { item = "bronze", timing = false }, rn
     state.items[item] -= 1;
     fx?.push({ t: item + "_used", id: enc.id, tier: enc.tier, legend: enc.legend, isNew: enc.isNew });
   }
-  if (enc.legend && item === "gold" && enc.last && W.thirdWithGold >= 1) return "caught";
   const p = catchProbability(W, { tier: enc.tier, item, nectar: enc.nectar, timing, meetIdx: enc.meetIdx, soothe: soothed(W, state, enc.id) });
   if (rng.random() < p) return "caught";
   if (rng.random() < fleeProbability(W, state, enc.tier)) return "fled";

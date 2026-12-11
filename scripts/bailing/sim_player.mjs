@@ -306,6 +306,6 @@ if (!args.jsonOnly) {
   console.error(`1 一天收到 ${T.catch_day.toFixed(2)} 隻（遇見 ${T.enc_day.toFixed(2)}）；級別 ${pc(ts.common)}／${pc(ts.uncommon)}／${pc(ts.rare)}%；時辰 0 處 ${(100 * T.slot_zero).toFixed(0)}%；天氣一變一天 ${T.ev_seen_day.toFixed(2)} 處`);
   console.error(`2 最難的種類 ${worst}`);
   console.error(`3 收齊中位數 ${td}；單階稀有平均 ${(100 * T.single_rare_avg).toFixed(0)}%`);
-  console.error(`4 保底那次有金笛 ${(100 * T.third_gold_new).toFixed(0)}%（${T.third_meet_new} 次）；金笛一年得 ${T.gold_got_year.toFixed(1)}、用 ${T.gold_used_year.toFixed(1)}`);
+  console.error(`4 第三次見面有金笛 ${(100 * T.third_gold_new).toFixed(0)}%（${T.third_meet_new} 次）；金笛一年得 ${T.gold_got_year.toFixed(1)}、用 ${T.gold_used_year.toFixed(1)}`);
   console.error(`5 新格第 1／2／3 年 ${T.new_per_year.map((x) => x.toFixed(1)).join("／")}；最長沒新格中位數 ${T.dry_med.join("／")} 天；傳說每月 ${T.leg_per_month.toFixed(2)} 次；稀有每月遇見 ${T.rare_enc_month.toFixed(2)}、收到 ${T.rare_catch_month.toFixed(2)}`);
 }

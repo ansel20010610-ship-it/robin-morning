@@ -49,7 +49,7 @@
 //     legend_meet、trace、amber_found、letter_done 是三、11 的畫面；egg、hatch 是三、12。
 //     三、11 在 world.js 的事件上補欄位（不是新事件）：letter_done 加 week（第幾週）、text（信文，species.json letters[].text）、
 //     reward（"gold"）；緊接著的 gold_got{src:"letter"}＝那枚金笛。amber_found 加 date（"YYYY-MM-DD"，學會說哪一天復原）。
-//     legend_meet 的 idx＝這次是第幾格（0 初遇 5%、1、2＝最後一格）、last＝這次帶金笛必收、gold＝手上有沒有金笛。
+//     legend_meet 的 idx＝這次是第幾格（0 初遇 5%、1、2＝最後一格）、last＝第三次見面起（最後一格，金笛最有用；沒有必收）、gold＝手上有沒有金笛。
 //   這裡補：drop{line,id,n,need,ready}（重複收到變一滴靈露；n＝現在幾滴，need＝下一次進化要幾滴，ready＝可以進化成的 id）、
 //     nectar_got{n}、shard_got{n}（碎片；湊滿換銀環時另有 silver_made）。
 //
@@ -96,7 +96,7 @@
 // G.legends()                  傳說與追蹤 [{ id, zh, family, window, windowZh: 窗口說法（windows[].zh）, kind: date|moon|weather, months,
 //                                got, count, meets: 遇過幾次（三、11 起算；同一處走開再回來不重算）, traces: 留過幾次蹤跡（畫成一根根羽毛／鱗片）,
 //                                nextIdx: 下次見面是第幾格, nextP: 那一格不帶金笛的收服機會（rules.legendary.meetingCatch）,
-//                                sure: 下次帶金笛必收（第三次起）, gold: 手上有金笛,
+//                                gold: 手上有金笛（沒有必收：2026-12-11 拿掉 sure）,
 //                                open: [今天窗口開的時辰], openNow: 此刻這個時辰窗口開而且此刻天氣也對, spent: 這一片已經現身過（oncePerRun，這一片不再抽）,
 //                                next: { date, slots }|null＝今天以後第一個窗口開的日子（日期與月相的窗口才算得出；看天氣的寒流、雷雨、豪雨、梅雨＝null） }]
 // G.legendWeek(n)              觀測鏡的傳說便條：今天起 n 天（預設 7）傳說還有機會出沒的時候 [{ id, window, line, tag, days: [{ date, slots }] }]（規則見那一段的註解）。
@@ -934,8 +934,7 @@ export function throwBell(uid, { item, timing = false } = {}) {
   if (!["bronze", "silver", "gold"].includes(used)) used = "bronze";
   if (used !== "bronze" && !(st.items[used] > 0)) used = "bronze";
   const tm = !!timing;
-  const sure = enc.legend && used === "gold" && enc.last && W.thirdWithGold >= 1;
-  const p = sure ? 1 : E.catchProbability(W, { tier: enc.tier, item: used, nectar: enc.nectar, timing: tm, meetIdx: enc.meetIdx });
+  const p = E.catchProbability(W, { tier: enc.tier, item: used, nectar: enc.nectar, timing: tm, meetIdx: enc.meetIdx });
   const roll = E.makeRng(rng.state()).random(); // throwOnce 判收服用的下一個亂數（只為了算掙脫在第幾下）
   const before = snap();
   const fx = [];
@@ -1193,7 +1192,7 @@ function nextWindow(o, from) {
   return hit && copy(hit);
 }
 
-/** 傳說與追蹤：每一隻遇過幾次、留過幾次蹤跡、下次的收服機會、第三次帶金笛必收、窗口今天開不開、下一次（日期與月相的窗口才有）。 */
+/** 傳說與追蹤：每一隻遇過幾次、留過幾次蹤跡、下次的收服機會、窗口今天開不開、下一次（日期與月相的窗口才有）。 */
 export function legends() {
   need();
   const { gc, day, ctx } = nowMoment();
@@ -1206,7 +1205,7 @@ export function legends() {
     return {
       id: o.id, zh: (SPD[o.id] && SPD[o.id].zh) || o.id, family: o.family, window: o.window, windowZh: w.zh || null, kind, months: w.months ? [...w.months] : null,
       got: st.got[o.id] !== undefined, count: st.count[o.id] || 0, meets: S.lg[o.id] || 0, traces,
-      nextIdx: idx, nextP: W.meet[idx], sure: idx >= last && W.thirdWithGold >= 1, gold: (st.items.gold || 0) > 0,
+      nextIdx: idx, nextP: W.meet[idx], gold: (st.items.gold || 0) > 0,
       open, openNow: open.includes(ctx.slot) && E.legendMomentOk(W, o, ctx), spent: !!(W.oncePerRun && st.legend.hit[o.id]),
       next: nextWindow(o, gc.date),
     };

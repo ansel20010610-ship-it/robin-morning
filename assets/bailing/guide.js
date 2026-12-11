@@ -188,6 +188,7 @@ function chapters(D) {
   const pal = R.individual || {};
   const sizeP = ((pal.giant || 0) + (pal.palm || 0)) / 2;
   const meet0 = R.legendary?.meetingCatch?.[0] ?? 0.05, meets = R.legendary?.meetingCatch?.length || 3;
+  const goldLast = Math.min(R.catch?.cap ?? 0.95, (R.legendary?.meetingCatch?.[meets - 1] ?? 0.35) * (R.catch?.item?.gold ?? 2.5)); // 第三次起帶金笛（沒有必收，2026-12-11）
   const egg = R.eggs || {}, amber = R.amber || {};
   const demo = (D.species || []).find((s) => s.id === "molch2") || {};
   const spById = Object.fromEntries((D.species || []).map((s) => [s.id, s]));
@@ -280,7 +281,7 @@ function chapters(D) {
         p: [`傳說一共${zhNum(legends)}隻，各有出現的時候，例如月亮最圓的那幾夜、寒流的清晨、平安夜。圖鑑的「傳說」頁寫著每一隻的那一句。`,
           "只有那段時候才遇得到牠，也不是每次都會來；來的時候是多出來的一處動靜，不占原本的。",
           "接下來七天裡有這種時候，觀測鏡下面會釘一張便條，寫哪幾天、什麼時辰；只說可能，不說是哪一隻。那個時辰過了、或已經看過窗外（首頁小鏡也算），便條上就拿掉。",
-          `第一次見面很難收到，${chanceWord(meet0)}。每逃走一次，留下一根蹤跡，下次就容易一點；第${zhNum(meets)}次見面帶著金笛秘印，一定收得到。`] },
+          `第一次見面很難收到，${chanceWord(meet0)}。每逃走一次，留下一根蹤跡，下次就容易一點；第${zhNum(meets)}次見面起帶著金笛秘印最有把握，${chanceWord(goldLast)}收得到。`] },
     ] },
     { key: "keep", title: "夥伴與收藏", secs: [
       { key: "party", h: "帶牠隨行", fig: partySvg(),
