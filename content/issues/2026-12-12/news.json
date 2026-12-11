@@ -1,0 +1,207 @@
+{
+  "column": "news",
+  "date": "2026-12-12",
+  "title": "川普說普丁同意假期停火，同一天札波羅熱公車遇襲",
+  "dek": "川普說俄烏同意換俘 3,404 人，克里姆林宮說停火是普丁自己提的；同一天，烏克蘭有至少 32 人死於俄軍攻擊。",
+  "brief": "川普說普丁同意兩段各三天的假期停火，俄烏並交換戰俘各 1,702 人；克里姆林宮則說停火是普丁提議的。烏克蘭札波羅熱兩輛公車遭俄軍攻擊，至少 25 人死亡，基輔市中心另有汽車爆炸，4 人死亡。美國政府經費台灣時間今天下午 1 點到期，參議院已過程序表決，最終表決還沒有報導。",
+  "topic_key": "news:2026-12-12",
+  "form": "list",
+  "voice": "wire",
+  "updated_at": "2026-12-12T05:25:50+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "body": [
+    {
+      "type": "p",
+      "text": "川普說，普丁同意在新年和東正教聖誕節期間停火；克里姆林宮說，停火是普丁自己提的。同一天，烏克蘭有至少 32 人死於俄軍攻擊。美國政府經費今天下午 1 點到期。"
+    },
+    {
+      "type": "news",
+      "title": "世界",
+      "items": [
+        {
+          "headline": "川普稱普丁同意假期停火",
+          "summary": "**川普**12 月 11 日（美國）說，他和俄羅斯總統**普丁**通電話，普丁同意兩段停火：12 月 31 日至 1 月 2 日、1 月 6 日至 8 日，正好是新年和東正教聖誕節期間。克里姆林宮助理烏沙科夫的說法是，停火由普丁提出，川普表示支持。川普還說俄烏同意各換回 **1,702 名**戰俘。接下來看 12 月 31 日的第一段停火是否生效。",
+          "source": "中央社、半島電視台、法國 24 電視台",
+          "url": "https://www.cna.com.tw/news/aopl/202612120005.aspx",
+          "when": "12 月 11 日，美國",
+          "place": [
+            "US",
+            "RU",
+            "UA"
+          ]
+        },
+        {
+          "headline": "札波羅熱公車遇襲至少 25 死",
+          "summary": "12 月 11 日（烏克蘭），南部城市**札波羅熱**有兩輛公車遭俄軍攻擊，至少 25 人死亡。烏克蘭總統澤倫斯基說攻擊是蓄意的。同一天，首都**基輔**市中心一輛車爆炸，4 人死亡，含軍官；烏克蘭指控俄羅斯主使，報導裡沒有俄方回應。接下來看烏克蘭的調查結果。",
+          "source": "半島電視台、法國 24 電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/11/russian-strikes-kill-six-target-key-infrastructure-across-ukraine",
+          "when": "12 月 11 日，烏克蘭",
+          "place": "UA"
+        },
+        {
+          "headline": "美國政府經費今天到期",
+          "summary": "美國聯邦政府的經費在美東週五（12 月 11 日）午夜到期，也就是**台灣時間今天下午 1 點**。眾議院已通過臨時撥款，大部分經費延到 3 月 19 日；參議院這份案子已過程序表決，最終表決還沒有報導。民主黨提議停止對伊朗攻擊行動的經費，共和黨反對，修正案沒過。接下來看參院最終表決。",
+          "source": "半島電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/11/us-dems-make-last-minute-push-to-stop-iran-war-funding-in-shutdown-standoff",
+          "when": "12 月 11 日，美國",
+          "place": "US"
+        }
+      ]
+    },
+    {
+      "type": "news",
+      "title": "台灣",
+      "items": [
+        {
+          "headline": "賴清德公布智慧國家方案",
+          "summary": "總統**賴清德** 12 月 11 日在台南沙崙公布「台灣智慧國家行動方案」。目標是 10 年內帶動 **1,000 億美元**投資，蓋至少 **2 吉瓦**（電力單位）的先進運算設施；這是政府的目標，不是已確定的承諾。細部預算和時程，報導沒有提。",
+          "source": "中央社、焦點台灣",
+          "url": "https://www.cna.com.tw/news/aipl/202612110107.aspx",
+          "when": "12 月 11 日，台灣時間",
+          "place": "TW"
+        },
+        {
+          "headline": "花蓮、雲林縣長驗票進度",
+          "summary": "11 月 28 日九合一選舉的兩個縣長，還在等法院驗票。**花蓮**開票結果國民黨游淑貞多無黨籍張峻 357 票；重新計票沒有翻盤，張峻方面說會提選舉無效之訴。**雲林**開票結果民進黨劉建國多國民黨張嘉郡 173 票，預計今天下午驗完。",
+          "source": "中央社",
+          "url": "https://www.cna.com.tw/news/aipl/202612110234.aspx",
+          "when": "12 月 11 日，台灣時間",
+          "place": "TW"
+        }
+      ]
+    },
+    {
+      "type": "timeline",
+      "title": "接下來的日子",
+      "items": [
+        {
+          "when": "12.12",
+          "label": "美國政府經費到期",
+          "note": "台灣時間今天下午 1 點（美東週五午夜）"
+        },
+        {
+          "when": "12.12",
+          "label": "雲林縣長選舉驗票預計完成",
+          "note": "法院報導預計今天下午完成"
+        },
+        {
+          "when": "12.24–26",
+          "label": "美方請求的耶誕停火",
+          "note": "川普說雙方正在考慮，尚未同意"
+        },
+        {
+          "when": "12.31–1.2",
+          "label": "俄烏第一段節日停火",
+          "note": "川普說普丁同意；莫斯科說是普丁提議"
+        },
+        {
+          "when": "1.6–1.8",
+          "label": "俄烏第二段節日停火",
+          "note": "東正教聖誕節期間"
+        }
+      ],
+      "caption": "日期以來源標示為準；外國事件為當地日期"
+    }
+  ],
+  "sources": [
+    {
+      "title": "川普稱普丁同意新年假期俄烏停火　敲定新一波換俘3404人",
+      "publisher": "中央社",
+      "date": "2026-12-12",
+      "url": "https://www.cna.com.tw/news/aopl/202612120005.aspx",
+      "note": "W1：停火日期、換俘 1,702 對 1,702、川普原話"
+    },
+    {
+      "title": "Kushner says 'considerable' work left to end Ukraine war",
+      "publisher": "半島電視台",
+      "date": "2026-12-11",
+      "url": "https://www.aljazeera.com/news/2026/12/11/kushner-says-considerable-work-left-to-end-ukraine-war",
+      "note": "W1：莫斯科確認提議、澤倫斯基支持、庫許納說法"
+    },
+    {
+      "title": "Trump says Putin agreed to Ukraine holiday ceasefires, prisoner swap",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-11",
+      "url": "https://france24.com/en/live-news/20261211-trump-says-putin-agreed-to-ukraine-holiday-ceasefires-prisoner-swap",
+      "note": "W1：烏沙科夫說停火是普丁提議、12 月 24–26 日請求"
+    },
+    {
+      "title": "Car bomb kills 4 in Kyiv as Russian strikes leave dozens dead in Ukraine",
+      "publisher": "半島電視台",
+      "date": "2026-12-11",
+      "url": "https://www.aljazeera.com/news/2026/12/11/russian-strikes-kill-six-target-key-infrastructure-across-ukraine",
+      "note": "W2：公車 20 死、小巴 5 死、基輔 4 死、全國至少 32 死"
+    },
+    {
+      "title": "War in Ukraine: Russian 'insane, savage' strikes on Zaporizhzhia buses kill at least 25",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-11",
+      "url": "https://www.france24.com/en/video/20261211-war-in-ukraine-russian-insane-savage-strikes-on-zaporizhzhia-buses-kill-at-least-25",
+      "note": "W2：至少 25 死、澤倫斯基說法"
+    },
+    {
+      "title": "Ukraine says Russia behind car blast that killed military officials in Kyiv",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-11",
+      "url": "https://www.france24.com/en/live-news/20261211-ukraine-says-russia-behind-car-blast-that-killed-military-officials-in-kyiv",
+      "note": "W2：SBU 說法、檢察機關立案、州長數字"
+    },
+    {
+      "title": "基輔汽車爆炸案釀4死含軍官　烏克蘭指控俄羅斯主使",
+      "publisher": "中央社",
+      "date": "2026-12-11",
+      "url": "https://www.cna.com.tw/news/aopl/202612110288.aspx",
+      "note": "W2：地點、上午接近中午、4 死"
+    },
+    {
+      "title": "US Dems make last-minute push to stop Iran war funding in shutdown standoff",
+      "publisher": "半島電視台",
+      "date": "2026-12-11",
+      "url": "https://www.aljazeera.com/news/2026/12/11/us-dems-make-last-minute-push-to-stop-iran-war-funding-in-shutdown-standoff",
+      "note": "W3：參院程序表決、達克沃絲修正案失敗、舒默說法"
+    },
+    {
+      "title": "Will the US government shut down? Here's what to know",
+      "publisher": "半島電視台",
+      "date": "2026-12-11",
+      "url": "https://www.aljazeera.com/news/2026/12/11/will-the-us-government-shut-down-heres-what-to-know",
+      "note": "W3：眾院 344 比 74、延到 3 月 19 日、停擺影響"
+    },
+    {
+      "title": "總統宣布台灣智慧國家行動方案　延伸科技製造優勢",
+      "publisher": "中央社",
+      "date": "2026-12-11",
+      "url": "https://www.cna.com.tw/news/aipl/202612110107.aspx",
+      "note": "T2：三大主軸、1,000 億美元、2 GW"
+    },
+    {
+      "title": "President Lai announces Taiwan Smart Nation Action Plan",
+      "publisher": "中央社焦點台灣",
+      "date": "2026-12-11",
+      "url": "https://focustaiwan.tw/business/202612110015",
+      "note": "T2：第二來源"
+    },
+    {
+      "title": "KMT's Yu wins Hualien magistrate race but rival Chang vows to seek recount",
+      "publisher": "中央社焦點台灣",
+      "date": "2026-11-28",
+      "url": "https://focustaiwan.tw/politics/202611280034",
+      "note": "T3：花蓮得票 63,013 對 62,656"
+    },
+    {
+      "title": "花蓮縣長選舉重新計票作業完成　張峻陣營將提選舉無效訴訟",
+      "publisher": "中央社",
+      "date": "2026-12-11",
+      "url": "https://www.cna.com.tw/news/aipl/202612110234.aspx",
+      "note": "T3：344 所、約 17 萬張、差距縮小近 100 票、將提無效之訴"
+    },
+    {
+      "title": "雲林縣長選舉遺失用餘票尋獲　預計12日完成驗票",
+      "publisher": "中央社",
+      "date": "2026-12-11",
+      "url": "https://www.cna.com.tw/news/aloc/202612110229.aspx",
+      "note": "T3：雲林差 173 票、564 箱已驗、剩 74 箱、12 日完成"
+    }
+  ]
+}
