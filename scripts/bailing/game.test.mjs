@@ -693,6 +693,25 @@ console.log("21 傳說便條（G.legendWeek，社長 12-11 勾選觀測鏡便條
   LS().setItem(K.save, JSON.stringify(sv)); await reopen();
   at("2026-12-24", 21 * 60); await G.look();
   ok(!fmt().includes("christmasEve"), `平安夜黃昏已經現身過：同一片（當夜、隔天清晨）不再列 → ${fmt()}`);
+  // 圖鑑傳說星曆用 legends().run：跟便條同一套規矩，便條上有的那一段＝run；中過的平安夜，run 跳到明年
+  const agree = () => {
+    const wk = G.legendWeek(), bad = [];
+    for (const lg of G.legends()) {
+      const seg = wk.find((x) => x.id === lg.id), end = addD(G.clock().date, 7);
+      const inWk = (lg.run || []).filter((x) => x.date < end); // 便條只看七天；星曆那一片可能跨出第七天
+      if (seg && JSON.stringify(seg.days) !== JSON.stringify(inWk)) bad.push(`${lg.window}:便條${JSON.stringify(seg.days)}≠星曆${JSON.stringify(inWk)}`);
+      if (!seg && inWk.length) bad.push(`${lg.window}:便條沒有、星曆在七天內 ${inWk[0].date}`);
+    }
+    return bad;
+  };
+  const addD = (d, k) => new Date(Date.parse(d + "T00:00:00Z") + k * 864e5).toISOString().slice(0, 10);
+  const xr = G.legends().find((l) => l.id === xmas).run;
+  ok(xr && xr[0].date === "2027-12-24", `星曆：平安夜這一片已經現身過，下一次跳到明年 → ${JSON.stringify(xr && xr[0])}`);
+  const allBad = [];
+  for (const [d, t] of [["2026-12-24", 21 * 60], ["2026-12-11", 13 * 60], ["2026-12-13", 21 * 60], ["2026-12-18", 10 * 60], ["2026-12-31", 7 * 60]]) {
+    at(d, t); await G.look(); allBad.push(...agree().map((x) => `${d}：${x}`));
+  }
+  ok(allBad.length === 0, `五個時刻，便條與星曆說的下一次都一樣${allBad.length ? "；不合：" + allBad.slice(0, 3).join("；") : ""}`);
 }
 
 console.log(`\n${pass} 過、${fail} 沒過`);

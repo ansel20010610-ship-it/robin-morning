@@ -1,29 +1,37 @@
 // 百靈誌圖鑑（#/bailing/book 開目錄，#/bailing/book/<id> 直接開那一種；三、4 的三隻示範頁 → 三、10 照存檔走；編輯部自訂，2026-12-08）。
-// 資料只經 game.js（await G.ready() 後 G.dex／G.canEvolve／G.evolveNow／G.setRep／G.rename），字從 species.json 讀，這裡不抄字；
+// 資料只經 game.js（await G.ready() 後 G.dex／G.canEvolve／G.evolveNow／G.setRep／G.rename），字從 species.json 讀，這裡不抄字
+//   （專長的白話 G.SKILL_SAY、傳說出現那一句 G.LEGEND_LINE 也在 game.js，跟說明頁、觀測鏡便條同一份）；
 // 生靈的圖一律經 art.js 讀（沒有自己圖的種借 molch2；替身不借剪影）。
 // 一種一頁，照圖鑑三階（v0 晚加選）：
 //   沒遇過＝沒有頁（目錄留空框〔社長 12-09 定沒遇過是空框〕，點了不開）；只遇過＝鉛筆速寫頁（速寫、名字、遇見過的天氣）；
 //   收到＝銅版畫頁（試玩頁那張圖鑑紙：正面＝四籤、形態、名字／身長／脾氣、郵戳蠟印、名字三行、族、稀有度、出沒、進化；
 //   往下捲是同一張紙的背面＝出處、球探報告、蹤跡、生態）；研究滿＝同一頁預設換成手工上色（典藏籤這時才開）。
+//   研究與隨行（社長 12-11 勾選）：正面紙邊最上面一行「研究 ☑☑☐」，點了捲到正面與背面之間夾的一張小卡（研究打勾清單附現況、
+//   這一種的隨行專長與白話效果；背面已經滿了）。
 //   異色籤只在收過異色時出（點一次換一色，只輪收過的色）；收過的形態可以切（art.js 只有典藏、異色帶形態）。
 // 代表那一隻：郵戳（日期、時刻、台中天氣）、大小、脾氣、名字。郵戳疊成一疊＝不只一隻，點那一疊換下一隻當代表；點名字原地改。
-// 靈露：水滴圖示，滴滿就在正面長按當場進化（G.evolveNow），翻到新的那一頁。
+// 靈露：水滴圖示，滴滿就在正面長按、或點水滴旁的「進化」銅鈕，當場進化（G.evolveNow），翻到新的那一頁；還沒滿寫「再收 2 隻」。
 // 異色會閃：異色那頁傾斜手機，光從牠身上滑過（照 motion.js tiltGrant 的做法；iPhone 在一次點擊裡問；沒有感測器就不閃）。
 // 沒有左右翻（社長 12-11 要拿掉：往下捲就都有了）：圖鑑只有往下捲的目錄——第一張是目錄頁（點一行跳到那一部分），
 //   接著隨行、每族兩張紙（進化線一排一條／不進化的）、溫室；點小格打開那一種的頁，傳說、古生靈在目錄頁點那一行打開；左上銅鈕回目錄
 //   （回到剛才捲到的地方）。頁的排法（slots）只當登記表用：目錄＝第 0 頁，之後認得的種、最後傳說、古生靈，不照順序翻。
 // 畫面上只放此刻這一頁（120 種不一次畫完），其他從畫面拿下、記幾頁在手邊。
-// 三、11（學會員）：兩頁（12-10 起排在認得的種之後、最後兩頁）——「傳說」（#/bailing/book/legends：一隻傳說一張紙，金框橢圓裡是牠（沒遇過＝空框、名字？？？），
-//   底下一句出現的時候，再底下牠留下的蹤跡一根一根擺著，不寫數字）與「古生靈」（#/bailing/book/amber：學會寄回來復原的那幾種，
+// 三、11（學會員）：兩頁（12-10 起排在認得的種之後、最後兩頁）——「傳說」（#/bailing/book/legends；社長 12-11 勾選起是「傳說星曆」：
+//   照下一次出現由近到遠一隻一列——小金框（沒遇過＝空框、名字？？？）、出現的時候、下一次的日子與時辰、這週／今天的紅章、留下的蹤跡；
+//   看天氣的那幾隻排最後「看天氣」一段，寫月份）與「古生靈」（#/bailing/book/amber：學會寄回來復原的那幾種，
 //   一個玻璃面的標本木盒，一種一格；沒復原的格子空著、標籤空白）。遇過的傳說、復原過的古生靈點了翻到牠那一頁。資料照 G.legends()／G.amber()／G.dex()。
 // 三、12（社長 12-09 23:2x「搬進圖鑑」：本來在棕櫚溫室的蛋、燈、銅章、族印）：目錄最後一張「溫室」紙——上面一道穹頂肋拱垂著八盞燈
 //   （一套一盞，收齊才亮；燈的樣子照 species.json sets[].lamp），中間苔巢裡的蛋（快孵的殼上一道裂），下面兩排八格銅章（收齊才有，照 sets[].medal）；
-//   族印蓋在那一族目錄紙抬頭的右端（一族收齊才蓋，照 families[].seal.look）。資料照 G.house()。都不能點、不寫數字。
-// 不放計數、百分比、提示小字（v0 第 12 節）。只有這個檔、book.css 屬於這頁；class 前綴 bl-bk-。動畫只動 transform 與 opacity；
+//   族印蓋在那一族目錄紙抬頭的右端（一族收齊才蓋，照 families[].seal.look）。資料照 G.house()。都不能點。
+//   社長 12-11 勾選「溫室紙寫字」起溫室是兩張紙：燈與銅章一套一行（收了幾種／幾種）；蛋「再遇到 N 次就孵」與六族族印收齊了沒。
+// 社長 12-11 勾選七項（圖鑑要看得懂）：畫面上可以寫字與數字——目錄進度「已收 7／18」、還差幾滴、研究打勾、隨行幾隻與專長、
+//   傳說星曆的日子、溫室各套收了幾種（取代 v0 第 12 節「不放計數、提示小字」的舊做法）；字要白話、短，最小 12 px，不放百分比。
+// 只有這個檔、book.css 屬於這頁；class 前綴 bl-bk-。動畫只動 transform 與 opacity；
 // prefers-reduced-motion 時直接切換、不閃。離開這頁（app.js 的 cleanup）時拆掉所有監聽、計時器、動畫與 blob 網址。
 import { defsSvg, sealSvg, laurelSvg, postmarkSvg, closeSvg, plaqueSvg, WOOD, VIEWS, UNDER } from "./try.js";
 import { artInfo, artEl, artSrcs, decodeUrls, decodeEl, SHINY } from "./art.js";
 import * as G from "./game.js";
+import { partyKey } from "./world.js"; // 隨行專長的鍵（安撫記成 soothe:<族>）；G.world() 就是給 world.js 純函式用的
 
 const SIL = { molch3: "kupfer/molch3/silhouette.svg" }; // 畫好剪影、還沒有 manifest 的（art.js 讀不到，下一階的橢圓框照舊直接指檔）
 // 中文：棲地與時辰照《百靈誌_系統設計_v0》第 3 節；天氣、季節、月相、郵戳天氣、大小是編輯部自訂（species.json 沒寫中文）
@@ -39,14 +47,7 @@ const SIZE = { giant: "巨型", palm: "掌心" };
 const SHINY_KEYS = ["moon", "gold", "blue"]; // 異色籤點一次換一色的順序（art.js 的順序）
 const PM_INK = { moon: "#66708a", gold: "#94661a", blue: "#2F5597" }; // 異色那隻的郵戳墨色
 
-// 傳說出現的時候：給社長看的一句（編輯部自訂；規則的寫法在 species.json windows[].zh，這裡沒有的就用那一句去掉括號）
-const WIN_LINE = {
-  fullMoon: "月亮最圓的那幾夜", newMoon: "看不見月亮的那幾夜", summerStorm: "盛夏，雷雨的黃昏與夜裡",
-  coldWave: "寒流南下、冷到十度以下的夜與清晨", downpour: "颱風或豪雨，雨下了一整夜", plumRain: "梅雨季，一連三天都是雨的夜",
-  meteor: "流星雨最盛的那一夜：一月初、八月中、十二月中", equinox: "春分前後的清晨與黃昏", solstice: "冬至，一年最長的那一夜",
-  christmasEve: "平安夜的黃昏，到聖誕節的清晨", easterDawn: "復活節的清晨", newYear: "除夕的黃昏，到元旦的清晨",
-};
-const winLine = (lg) => WIN_LINE[lg.window] || String(lg.windowZh || "").replace(/（[^）]*）/g, "").trim();
+const winLine = (lg) => G.LEGEND_LINE[lg.window] || String(lg.windowZh || "").replace(/（[^）]*）/g, "").trim();
 // 蹤跡：照 species.json trace.kind 畫（24×60，描金）；不在表上的畫成羽毛
 const TRACE_SHAPE = { 月羽: "feather", 火羽: "feather", 金羽: "feather", 星鱗: "scale", 鱗片: "scale", 落鞘: "sheath", 鬚: "whisker", 鹿角: "antler", 根鬚: "root", 鬃毛: "mane", 霜毛: "mane", 鐘銅: "shard" };
 const TR_ROT = [-14, 9, -5, 15, -10, 4, -16, 11, -3, 13, -8, 6];
@@ -173,9 +174,9 @@ const tocSvg = (() => { // 目錄：九個小方格
   return `${brass}<g fill="#fff3c8" fill-opacity=".55" transform="translate(.4 .6)">${sq}</g><g fill="#2a1704">${sq}</g></svg>`;
 })();
 
-// 靈露：need 顆水滴，前 n 顆是滿的（不寫「2／3」）
+// 靈露：need 顆水滴，前 n 顆是滿的；水滴旁另寫「再收 2 隻」或進化鈕（evoTail）。五滴的排密一點，旁邊的字才放得下
 function dropsHtml(n, need, ready) {
-  const w = 11, h = 15, g = 5, full = Math.min(n, need);
+  const w = 11, h = 15, g = need > 3 ? 3 : 5, full = Math.min(n, need);
   let s = "";
   for (let j = 0; j < need; j++) {
     const x = j * (w + g), c = x + w / 2;
@@ -476,10 +477,61 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   <button type="button" class="bl-bk-pm${p.inds.length > 1 ? " is-many" : ""}" style="left:${f1(rc.x + rc.w + U.pm[0])}px;top:${f1(rc.y + rc.h + U.pm[1])}px" aria-label="${p.inds.length > 1 ? "換一隻當代表" : "郵戳"}"${p.inds.length > 1 ? "" : " tabindex=\"-1\""}>${pmStackHtml(p)}</button>
   <div class="bl-bk-seal" style="left:${f1(rc.x + U.seal - 25)}px;top:${f1(rc.y + rc.h - 16 - 25)}px"><div class="bl-bk-laurel">${laurelSvg()}</div>${sealSvg()}</div>
   <div class="bl-bk-ttl" style="${box(rt)}"><h2 class="bl-bk-zh">${esc(sp.zh)}</h2><p class="bl-bk-de">${esc(sp.de)}</p><p class="bl-bk-la">${esc(sp.latin)}</p><p class="bl-bk-fam"><span>${esc(fam.zh)}</span><span class="bl-bk-dot">·</span><span class="bl-bk-famde">${esc(fam.de)}</span><span class="bl-bk-rar">${esc(RAR[sp.rarity] || "")}</span></p></div>
-  <div class="bl-bk-txt${evo ? "" : " is-wide"}" style="${box(rx)}">${where ? `<p class="bl-bk-row"><b>出沒</b><span>${esc(where)}</span></p>` : ""}${evoRow ? `<p class="bl-bk-row bl-bk-evorow"><b>進化</b><span>${dropsHtml(d.drops, evo.drops, ready)}</span></p>` : ""}</div>
+  <div class="bl-bk-txt${evo ? "" : " is-wide"}" style="${box(rx)}">${where ? `<p class="bl-bk-row"><b>出沒</b><span>${esc(where)}</span></p>` : ""}${evoRow ? `<p class="bl-bk-row bl-bk-evorow"><b>進化</b><span>${dropsHtml(d.drops, evo.drops, ready)}${evoTail(d, evo, ready)}</span></p>` : ""}</div>
+  ${rsumHtml(p)}
   <div class="bl-bk-matewrap" style="top:${f1(SH - MATE_H - 9)}px;height:${MATE_H}px">${mateInner(sp.id)}${askable() ? ASK_BTN : ""}</div>
-  ${evo ? `<div class="bl-bk-evo" style="${box(rn)}"></div><span class="bl-bk-q${known(nd) ? " is-name" : ""}" style="left:${f1(q.x)}px;top:${f1(q.y)}px">${esc(nameOf(evo.to))}</span>` : ""}
+  ${evo ? `<div class="bl-bk-evo" style="${box(rn)}"></div>${known(nd) ? nextLink(evo.to, nf, rn, q) : `<span class="bl-bk-q" style="left:${f1(q.x)}px;top:${f1(q.y)}px">${esc(nameOf(evo.to))}</span>`}` : ""}
 </div>`;
+  }
+  // 水滴旁（社長 12-11 勾選「進化銅鈕」）：滴滿＝一顆「進化」黃銅鈕（點了跟長按同一個 fire）；還沒滿＝「再收 2 隻」。
+  // 一滴＝這條進化線裡已經收過的那幾種（任一階）再收到一隻（world.js obtain）；差幾滴就是再收幾隻
+  function evoTail(d, evo, ready) {
+    if (ready) return `<button type="button" class="bl-bk-evob">進化</button>`;
+    const left = Math.max(0, (evo.drops || 0) - (d.drops || 0));
+    return left ? `<i class="bl-bk-left">再收 ${left} 隻</i>` : "";
+  }
+  // 下一階已經認得（遇過或收到）：橢圓框描一圈金、底下寫名字加一個小箭頭，點了打開牠那一頁（社長 12-11 勾選「下一階可點」）；
+  // 還不認得照舊：剪影＋？？？，不能點。兩顆都是 button：長按進化不會從這裡開始
+  function nextLink(to, nf, rn, q) {
+    const pad = 7, o = nf && [nf.cx, nf.cy, nf.rx, nf.ry].every(Number.isFinite) ? { cx: nf.cx * ps, cy: nf.cy * ps, rx: nf.rx * ps, ry: nf.ry * ps } : { cx: rn.x + rn.w / 2, cy: rn.y + rn.h / 2, rx: rn.w / 2 + 6, ry: rn.h / 2 + 6 };
+    const w = 2 * (o.rx + pad), h = 2 * (o.ry + pad), nm = nameOf(to);
+    const ring = `<svg viewBox="0 0 ${f1(w)} ${f1(h)}" aria-hidden="true"><ellipse cx="${f1(w / 2)}" cy="${f1(h / 2)}" rx="${f1(o.rx)}" ry="${f1(o.ry)}" fill="none" stroke="#3b2306" stroke-opacity=".45" stroke-width="3.4"/>`
+      + `<ellipse cx="${f1(w / 2)}" cy="${f1(h / 2)}" rx="${f1(o.rx)}" ry="${f1(o.ry)}" fill="none" stroke="url(#bl-giltLine)" stroke-width="2.2"/>`
+      + `<ellipse cx="${f1(w / 2)}" cy="${f1(h / 2)}" rx="${f1(o.rx - 2.6)}" ry="${f1(o.ry - 2.6)}" fill="none" stroke="#fff3c8" stroke-opacity=".55" stroke-width=".6"/></svg>`;
+    return `<button type="button" class="bl-bk-nxring bl-bk-golink" data-go="${esc(to)}" aria-label="打開${esc(nm)}那一頁" style="left:${f1(o.cx - w / 2)}px;top:${f1(o.cy - h / 2)}px;width:${f1(w)}px;height:${f1(h)}px">${ring}</button>`
+      + `<button type="button" class="bl-bk-q is-name is-link bl-bk-golink" data-go="${esc(to)}" tabindex="-1" style="left:${f1(q.x)}px;top:${f1(q.y)}px">${esc(nm)}${CHEV}</button>`;
+  }
+  // 研究（社長 12-11 勾選「研究打勾清單」）：條件照 world.js researchFull——收到 ≥3、在兩種天氣類別遇過、傳說要留過蹤跡、
+  // 有形態的收齊形態（沒有形態的、不是傳說的不列那一項）。字寫在下面（意思同 species.json rules.research.items，只是這裡已經是那一種的頁，不用寫「傳說要」「有形態的」），後面附現況
+  function researchItems(p) {
+    const d = p.d, r = d.research || {}, out = [];
+    out.push({ ok: !!r.count, t: "收到 3 隻（含重複）", now: `現在 ${d.count} 隻` });
+    const wx = CATS.filter((c) => d.weathers.includes(c)).map((c) => WX1[c]);
+    out.push({ ok: !!r.weathers, t: "在兩種不同的天氣遇過", now: wx.length ? `遇過：${wx.join("、")}` : "還沒遇過" });
+    if (r.trace !== null && r.trace !== undefined) out.push({ ok: !!r.trace, t: "看過牠的蹤跡", now: d.legendTraces ? `留過 ${d.legendTraces} 次` : "還沒有" });
+    if (r.forms !== null && r.forms !== undefined) out.push({ ok: !!r.forms, t: "收齊形態", now: `收了 ${d.forms.got.length}／${d.forms.all.length} 種` });
+    return out;
+  }
+  const BOX_ON = `<svg class="bl-bk-box" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1.6" width="11.4" height="11.4" rx="1" fill="rgba(255,250,236,.6)" stroke="#5a4022" stroke-width=".9"/><path d="M3.4 7.4l2.6 2.8L13 1.8" fill="none" stroke="#8a1e26" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const BOX_OFF = `<svg class="bl-bk-box" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1.6" width="11.4" height="11.4" rx="1" fill="rgba(255,250,236,.6)" stroke="#5a4022" stroke-width=".9"/></svg>`;
+  // 正面最上面一行（紙邊與外框之間）：「研究 ☑☑☐」，點了捲到下面那張研究小卡
+  function rsumHtml(p) {
+    const it = researchItems(p), n = it.filter((x) => x.ok).length, full = !!p.d.research?.full;
+    return `<div class="bl-bk-rwrap" style="top:9px;height:24px"><button type="button" class="bl-bk-rsum${full ? " is-full" : ""}" aria-label="研究做到 ${n} 件，共 ${it.length} 件：看清單"><b>${full ? "研究滿" : "研究"}</b>`
+      + `<span class="bl-bk-boxes">${it.map((x) => (x.ok ? BOX_ON : BOX_OFF)).join("")}</span><span class="bl-bk-rdown" aria-hidden="true"><svg viewBox="0 0 10 7" width="10" height="7"><path d="M1.2 1.4 5 5.2l3.8-3.8" fill="none" stroke="#8a5a1c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>`;
+  }
+  // 研究小卡：夾在正面與背面之間的一張短卡（背面已經滿了）——研究打勾清單、這一種的隨行專長（社長 12-11 勾選「隨行寫清楚」：
+  // 隨行鈕在正面最下面，往下捲緊接著就是這裡）。高度照列數先算好、寫死，不等字
+  const SLIP_PAD = 18, SLIP_ROW = 24, SLIP_HEAD = 30, SLIP_SK = 12 + SLIP_HEAD + 2 * 20;
+  const slipH = (p) => SLIP_PAD * 2 + SLIP_HEAD + researchItems(p).length * SLIP_ROW + 4 + (skillOf(p.id) ? SLIP_SK : 0);
+  function slipHtml(p) {
+    const it = researchItems(p), h = slipH(p), s = skillOf(p.id);
+    const rows = it.map((x) => `<li class="bl-bk-chk${x.ok ? " is-ok" : ""}">${x.ok ? BOX_ON : BOX_OFF}<span class="bl-bk-chkt">${esc(x.t)}</span><span class="bl-bk-chkn">${esc(x.now)}</span></li>`).join("");
+    return `<div class="bl-bk-leaf bl-bk-slipleaf" data-h="${h}" style="width:${f1(SW * k)}px;height:${f1(h * k)}px;margin-top:${GAP}px">`
+      + `<div class="bl-bk-slip" style="width:${SW}px;height:${h}px${k < 1 ? `;transform:scale(${k})` : ""}"><div class="bl-bk-slipin">`
+      + `<section class="bl-bk-ssec"><h3>${p.d.research?.full ? "研究滿" : "研究"}</h3><ul class="bl-bk-chks">${rows}</ul></section>`
+      + (s ? `<section class="bl-bk-ssec"><h3>隨行專長</h3><p class="bl-bk-skn">${esc(s.name)}</p><p class="bl-bk-sks">${esc(s.say)}</p></section>` : "")
+      + `</div></div></div>`;
   }
   // 收到的那一頁：背面
   function backHtml(p) {
@@ -508,27 +560,38 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   }
   // 目錄（編輯部自訂，12-10）：第一張紙是目錄頁（點一行跳到那一部分）；之後隨行、六族、溫室。
   // 每一族兩張紙：前一張一條進化線一排（幼→成→終，中間一個金色箭頭），後一張是不進化的；傳說的格子描金。
-  // 小格：沒遇過＝空框（社長 12-09 定的），遇過＝速寫小圖，收到＝銅版小圖。不寫數字。
+  // 小格：沒遇過＝空框（社長 12-09 定的），遇過＝速寫小圖，收到＝銅版小圖。小格不寫數字；進度寫在紙頭（「已收 7／18」）。
   function cellHtml(id) {
     const d = DX[id], st = d.got ? "got" : d.seen ? "seen" : "none", lg = SPD[id]?.rarity === "legendary" ? " is-lg" : "";
     return `<button type="button" class="bl-bk-cell is-${st}${lg}" data-go="${esc(id)}" aria-label="${known(d) ? esc(d.zh) : "還沒遇見"}"><span class="bl-bk-cf"><span class="bl-bk-ca"></span></span><span class="bl-bk-cn">${known(d) ? esc(d.zh) : ""}</span></button>`;
   }
-  const cellName = (zh) => { const a = [...zh]; if (a.length <= 4) return esc(zh); const h = Math.ceil(a.length / 2); return `${esc(a.slice(0, h).join(""))}<br>${esc(a.slice(h).join(""))}`; }; // 溫室紙的銅章名
-  const famHead = (f, seal) => { const fam = D.families[f]; return `<div class="bl-bk-tochead"><h3>${esc(fam.zh)}</h3><p>${esc(fam.de)}</p>${seal ? famSealHtml(f) : ""}</div>`; };
+  // 進度（社長 12-11 勾選「目錄寫進度」）：一族＝不含傳說的種數（G.house() 的 seals＝world.js sealProgress）；傳說幾隻／12；古生靈幾種／總數
+  const famProg = (f) => (HS.seals || []).find((z) => z.family === f) || null;
+  const progText = (x) => (x ? `已收 ${x.have}／${x.total}` : "");
+  const famProgHtml = (f) => { const x = famProg(f); return x ? `<span class="bl-bk-hprog">${x.done ? "已收齊" : esc(progText(x))}</span>` : ""; }; // 收齊時族印蓋在右端：字短一點，不壓到印
+  const famHead = (f, seal) => { const fam = D.families[f]; return `<div class="bl-bk-tochead"><h3>${esc(fam.zh)}</h3><p>${esc(fam.de)}${famProgHtml(f)}</p>${seal ? famSealHtml(f) : ""}</div>`; };
   const CHEV = `<span class="bl-bk-chev" aria-hidden="true"><svg viewBox="0 0 8 12" width="8" height="12"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="#b8862e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
   function famLeaves(f) {
     const b = bodyBox(), sp = D.species.filter((s) => s.family === f), lines = [], solo = [];
     for (const s of sp) { if (s.line) { const L = lines.find((x) => x.line === s.line); if (L) L.ids.push(s.id); else lines.push({ line: s.line, ids: [s.id] }); } else solo.push(s.id); }
     const rows = lines.map((L) => `<div class="bl-bk-lnrow">${L.ids.map(cellHtml).join(CHEV)}</div>`).join("");
-    const a = leaf(1, "plain", `<div class="bl-bk-toc is-lines" style="${box(b)}">${famHead(f, true)}<div class="bl-bk-lines">${rows}</div></div>`, " bl-bk-tocleaf", ` data-fam="${esc(f)}" data-ix="fam:${esc(f)}"`);
-    const c = solo.length ? leaf(1, "plain", `<div class="bl-bk-toc is-solo" style="${box(b)}">${famHead(f, false)}<div class="bl-bk-solo">${solo.map(cellHtml).join("")}</div></div>`, " bl-bk-tocleaf") : "";
+    const a = leaf(1, "plain", `<div class="bl-bk-toc is-lines" style="${box(b)}">${famHead(f, true)}<div class="bl-bk-lines">${rows}</div></div>`, " bl-bk-tocleaf", ` data-fam="${esc(f)}" data-pf="${esc(f)}" data-ix="fam:${esc(f)}"`);
+    const c = solo.length ? leaf(1, "plain", `<div class="bl-bk-toc is-solo" style="${box(b)}">${famHead(f, false)}<div class="bl-bk-solo">${solo.map(cellHtml).join("")}</div></div>`, " bl-bk-tocleaf", ` data-pf="${esc(f)}"`) : "";
     return a + c;
   }
   function tocHtml() { return Object.keys(D.families || {}).map(famLeaves).join(""); }
-  // 目錄頁：一行一部分，點了跳過去（隨行、六族、溫室在同一欄往下捲；傳說、古生靈翻到那一頁）
+  // 目錄頁：一行一部分，點了跳過去（隨行、六族、溫室在同一欄往下捲；傳說、古生靈翻到那一頁）。
+  // 有進度的那幾行（六族、傳說、古生靈），右端寫「已收 7／18」代替德文名（一行放不下兩樣；德文名照舊在那一族的紙頭）
+  const ixProg = () => {
+    const lg = G.legends(), am = G.amber().kinds, o = {};
+    for (const f of Object.keys(D.families || {})) o[`fam:${f}`] = progText(famProg(f));
+    o.legends = progText({ have: lg.filter((x) => x.got).length, total: lg.length });
+    o.amber = progText({ have: am.filter((x) => x.got).length, total: am.length });
+    return o;
+  };
   function indexHtml() {
-    const b = bodyBox(), fams = Object.keys(D.families || {});
-    const row = (ix, zh, de) => `<button type="button" class="bl-bk-ixrow" data-ix="${esc(ix)}"><b>${esc(zh)}</b><i class="bl-bk-ixdot" aria-hidden="true"></i><em>${esc(de)}</em></button>`;
+    const b = bodyBox(), fams = Object.keys(D.families || {}), pg = ixProg();
+    const row = (ix, zh, de) => `<button type="button" class="bl-bk-ixrow" data-ix="${esc(ix)}"><b>${esc(zh)}</b><i class="bl-bk-ixdot" aria-hidden="true"></i>${pg[ix] ? `<span class="bl-bk-ixn">${esc(pg[ix])}</span>` : `<em>${esc(de)}</em>`}</button>`;
     const orn = `<span class="bl-bk-ixorn" aria-hidden="true"><svg viewBox="0 0 60 8" width="60" height="8"><path d="M0 4h24M36 4h24" stroke="#b8862e" stroke-width=".8"/><path d="M30 .8 33.2 4 30 7.2 26.8 4Z" fill="#b8862e"/></svg></span>`;
     return leaf(0, "plain", `<div class="bl-bk-ix" style="${box(b)}"><div class="bl-bk-tochead"><h3>目錄</h3><p>Inhalt</p></div><nav class="bl-bk-ixlist">`
       + row("pt", "隨行", "Begleiter") + orn
@@ -536,50 +599,110 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
       + row("legends", "傳說", "Legenden") + row("amber", "古生靈", "Urwesen") + row("hs", "溫室", "Palmenhaus")
       + `</nav></div>`, " bl-bk-ixleaf");
   }
+  // 進化後（可能多收一種）：目錄頁那幾行、每族紙頭的進度跟著換
+  function updateProg() {
+    const p0 = built.get(0); if (!p0) return;
+    const pg = ixProg();
+    p0.el.querySelectorAll(".bl-bk-ixrow .bl-bk-ixn").forEach((n) => { const ix = n.closest(".bl-bk-ixrow")?.dataset.ix; if (ix && pg[ix]) n.textContent = pg[ix]; });
+    p0.el.querySelectorAll(".bl-bk-tocleaf").forEach((tl) => {
+      const f = tl.dataset.pf; // 同一族兩張紙都有 data-pf（data-fam 只在蓋族印的那一張）
+      const old = tl.querySelector(".bl-bk-hprog"); if (!f || !old) return;
+      const t = document.createElement("span"); t.innerHTML = famProgHtml(f); if (t.firstElementChild) old.replaceWith(t.firstElementChild);
+    });
+  }
 
-  // 傳說：一隻一張紙（G.legends() 的順序）
+  // 傳說星曆（社長 12-11 勾選）：照下一次出現由近到遠排，一隻一列——小金框、名字與蹤跡、出現的時候、下一次的日子與時辰。
+  // 日子照 G.legends() 的 run（最近還有機會的一片，跟觀測鏡便條同一套規矩：今天過了的時辰、已經看過的這個時辰、這一片已經現身過的都不算），
+  // 時辰一樣的連續幾天併成一段「12/13（日）、12/14（一）夜」（三天以上寫「～」），時辰不一樣的分段（平安夜：當天暮與夜，隔天晨）。
+  // 看天氣的窗口（雷雨、寒流、豪雨、梅雨）排最後「看天氣」一段：預報三天裡有就寫日子，不然寫月份。
+  // 紅章（蓋在小金框底下）：最近的一片從今天起蓋「今天」，七天內（第 1～6 天，跟便條同一個範圍）蓋「這週」。沒遇過的列：空框、？？？，名字與 id 都不放（文字、aria、data 都沒有）；
+  // 遇過的整列點了翻到牠那一頁。每張紙放 LG_ROWS 列，從資料切；看天氣另起一張。
+  const LG_ROWS = 4, WD = "日一二三四五六";
+  const mdw = (date) => { const [y, m, d] = date.split("-").map(Number); return `${m}/${d}（${WD[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}）`; };
+  const dayDiff = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+  const slotsSay = (sl) => { const a = sl.map((x) => SLOT[x] || ""); return a.length > 1 ? `${a.slice(0, -1).join("、")}與${a[a.length - 1]}` : a[0] || ""; };
+  const monthsSay = (ms) => (!ms?.length ? "" : ms.length === 1 ? `${ms[0]} 月` : `${ms[0]} 月到 ${ms[ms.length - 1]} 月`); // 照陣列順序（寒流是 12、1、2 月）
+  function runSay(days) {
+    const gs = [];
+    for (const x of days) { const g = gs[gs.length - 1], key = x.slots.join(); if (g && g.key === key) g.d.push(x.date); else gs.push({ key, sl: x.slots, d: [x.date] }); }
+    return gs.map((g) => `${g.d.length > 2 ? `${mdw(g.d[0])}～${mdw(g.d[g.d.length - 1])}` : g.d.map(mdw).join("、")}${slotsSay(g.sl)}`).join("，");
+  }
+  function lgRow(x) {
+    const { lg, d, k, run, diff } = x, tk = (SPD[lg.id] || {}).trace?.kind || "";
+    let tr = ""; if (k) for (let t = 0; t < Math.min(lg.traces, 12); t++) tr += `<span class="bl-bk-tr" style="transform:rotate(${TR_ROT[t]}deg)">${traceGlyph(tk)}</span>`;
+    const stamp = diff === 0 ? "今天" : diff != null && diff < 7 ? "這週" : ""; // 跟便條同一個範圍：今天起七天（第 0～6 天）
+    const when = run ? runSay(run) : monthsSay(lg.months);
+    const inner = `<span class="bl-bk-lgcol"><span class="bl-bk-lgsm" aria-hidden="true">${medalSvg()}${k ? `<span class="bl-bk-lgart" data-art="${esc(lg.id)}"></span>` : ""}</span>${stamp ? `<i class="bl-bk-lgst">${stamp}</i>` : ""}</span>`
+      + `<span class="bl-bk-lgtx"><span class="bl-bk-lgl1"><b class="bl-bk-lgnm${k ? "" : " is-unknown"}">${k ? esc(d.zh) : "？？？"}</b>`
+      + (tr ? `<span class="bl-bk-lgtrs" role="img" aria-label="牠留下的${esc(tk)}">${tr}</span>` : "") + `</span>`
+      + `<span class="bl-bk-lgw">${esc(winLine(lg))}</span>`
+      + `<span class="bl-bk-lgd">${esc(when)}</span></span>`;
+    return k ? `<button type="button" class="bl-bk-lgrow bl-bk-golink" data-go="${esc(lg.id)}">${inner}</button>` : `<div class="bl-bk-lgrow">${inner}</div>`;
+  }
   function legendsHtml() {
-    const b = bodyBox();
-    return G.legends().map((lg, j) => {
-      const d = DX[lg.id] || {}, k = known(d), sp = SPD[lg.id] || {}, tk = sp.trace?.kind || "";
-      let tr = ""; for (let t = 0; t < Math.min(lg.traces, 12); t++) tr += `<span class="bl-bk-tr" style="transform:rotate(${TR_ROT[t]}deg)">${traceGlyph(tk)}</span>`;
-      const med = k
-        ? `<button type="button" class="bl-bk-lgmed bl-bk-golink" data-go="${esc(lg.id)}" aria-label="${esc(d.zh)}">${medalSvg()}<span class="bl-bk-lgart" data-art="${esc(lg.id)}"></span></button>`
-        : `<div class="bl-bk-lgmed" aria-hidden="true">${medalSvg()}</div>`;
-      return leaf(j, "plain", `<div class="bl-bk-lg" style="${box(b)}"><div class="bl-bk-tochead"><h3>傳說</h3><p>Legenden</p></div>${med}
-<h2 class="bl-bk-lgzh${k ? "" : " is-unknown"}">${k ? esc(d.zh) : "？？？"}</h2>${k && sp.de ? `<p class="bl-bk-lgde">${esc(sp.de)}</p>` : ""}
-<p class="bl-bk-lgwin">${esc(winLine(lg))}</p>
-<div class="bl-bk-lgtr"${tr ? ` role="img" aria-label="牠留下的${esc(tk)}"` : ' aria-hidden="true"'}>${tr}</div></div>`, " bl-bk-lgleaf");
-    }).join("");
+    const b = bodyBox(), today = G.clock().date;
+    const all = G.legends().map((lg, j) => {
+      const d = DX[lg.id] || {}, run = lg.run;
+      return { lg, j, d, k: known(d), run, diff: run ? dayDiff(today, run[0].date) : null };
+    });
+    const dated = all.filter((x) => x.lg.kind !== "weather").sort((a, c) => (a.diff ?? 1e9) - (c.diff ?? 1e9) || a.j - c.j);
+    const wx = all.filter((x) => x.lg.kind === "weather").sort((a, c) => (a.diff ?? 1e9) - (c.diff ?? 1e9) || a.j - c.j); // 預報裡有的排前面
+    const head = '<div class="bl-bk-tochead"><h3>傳說星曆</h3><p>Legenden</p></div>', pages = [];
+    for (let i = 0; i < dated.length; i += LG_ROWS) pages.push(`${head}<div class="bl-bk-lglist">${dated.slice(i, i + LG_ROWS).map(lgRow).join("")}</div>`);
+    for (let i = 0; i < wx.length; i += LG_ROWS) pages.push(`${head}<div class="bl-bk-ssec bl-bk-lgsec"><h3>看天氣</h3></div><div class="bl-bk-lglist">${wx.slice(i, i + LG_ROWS).map(lgRow).join("")}</div>`);
+    return pages.map((h, j) => leaf(j, "plain", `<div class="bl-bk-lg" style="${box(b)}">${h}</div>`, " bl-bk-lgleaf")).join("");
   }
   // 隨行（三、12；社長 12-09「要可以在單隻按 也要有總隨行可以看」）：每一種收到的那一頁正面有一顆銅鈕；
-  // 目錄最前面一張紙看三隻（第一隻大框在上、兩隻在下；空的就是空金框；點牠翻到牠那一頁）。框裡的圖照圖鑑四階（d.view）。
+  // 目錄最前面一張紙看三隻（社長 12-11 勾選「隨行寫清楚」起一隻一列：金框、名字、專長與白話效果；空的就是空金框；點牠翻到牠那一頁）。
+  // 框裡的圖照圖鑑四階（d.view）。
   const MATE_H = 26; // 銅鈕夾在內框下緣與紙邊之間、置中（出沒那一格不讓位：有進化那一行的種會擠）
+  // 隨行鈕寫清楚（社長 12-11 勾選）：「帶牠隨行（已帶 2／3）」「不帶牠了（已帶 3／3）」「隨行已滿（3／3）」
   function mateInner(id) {
-    const pt = G.party(), on = pt.includes(id), full = !on && pt.length >= G.PARTY_MAX;
-    const dots = Array.from({ length: G.PARTY_MAX }, (_, i) => `<i${i < pt.length ? ' class="is-on"' : ""}></i>`).join("");
-    return `<button type="button" class="bl-bk-mate${on ? " is-on" : ""}"${full ? " disabled" : ""} aria-pressed="${on}">${on ? "不帶牠了" : full ? "已帶三隻" : "帶牠隨行"}<span class="bl-bk-matedots" aria-hidden="true">${dots}</span></button>`;
+    const pt = G.party(), on = pt.includes(id), full = !on && pt.length >= G.PARTY_MAX, n = `${pt.length}／${G.PARTY_MAX}`;
+    return `<button type="button" class="bl-bk-mate${on ? " is-on" : ""}"${full ? " disabled" : ""} aria-pressed="${on}">${on ? `不帶牠了（已帶 ${n}）` : full ? `隨行已滿（${n}）` : `帶牠隨行（已帶 ${n}）`}</button>`;
+  }
+  // 專長：鍵照 world.js partyKey（安撫只對同族，記成 soothe:<族>）；名字照 species.json rules.skills；白話照 G.SKILL_SAY
+  function skillOf(id) {
+    const key = partyKey(G.world(), id); if (!key) return null;
+    const [base, fam] = key.split(":"), sk = D.rules?.skills?.[base];
+    if (!sk?.zh) return null;
+    return { name: `${sk.zh}${fam && D.families?.[fam] ? `（${D.families[fam].zh}）` : ""}`, say: G.SKILL_SAY[base] || "" };
   }
   function partyHtml() {
-    const b = bodyBox(), pt = G.party(), sk = D.rules?.skills || {};
-    const one = (id, big) => {
-      const cls = `bl-bk-ptmed${big ? " is-big" : ""}`;
-      if (!id) return `<div class="bl-bk-ptone"><div class="${cls}" aria-hidden="true">${medalSvg()}</div></div>`;
-      const d = DX[id] || {}, sp = SPD[id] || {}, k = sk[sp.skill] || {}, nm = d.rep?.name || d.zh || sp.zh;
-      return `<div class="bl-bk-ptone"><button type="button" class="${cls} bl-bk-golink" data-go="${esc(id)}" aria-label="${esc(nm)}">${medalSvg()}<span class="bl-bk-lgart" data-art="${esc(id)}"></span></button>`
-        + `<p class="bl-bk-ptnm">${esc(nm)}</p>${k.zh ? `<p class="bl-bk-ptsk">${esc(k.zh)}</p>` : ""}</div>`;
+    const b = bodyBox(), pt = G.party();
+    const one = (id) => {
+      if (!id) return `<div class="bl-bk-ptone is-empty"><div class="bl-bk-ptmed" aria-hidden="true">${medalSvg()}</div><div class="bl-bk-pttx"><p class="bl-bk-ptnone">空位</p></div></div>`;
+      const d = DX[id] || {}, sp = SPD[id] || {}, s = skillOf(id), nm = d.rep?.name || d.zh || sp.zh;
+      return `<div class="bl-bk-ptone"><button type="button" class="bl-bk-ptmed bl-bk-golink" data-go="${esc(id)}" aria-label="${esc(nm)}">${medalSvg()}<span class="bl-bk-lgart" data-art="${esc(id)}"></span></button>`
+        + `<div class="bl-bk-pttx"><p class="bl-bk-ptnm">${esc(nm)}</p>${s ? `<p class="bl-bk-ptsk">${esc(s.name)}</p><p class="bl-bk-ptsay">${esc(s.say)}</p>` : ""}</div></div>`;
     };
     return leaf(1, "plain", `<div class="bl-bk-pt" style="${box(b)}"><div class="bl-bk-tochead"><h3>隨行</h3><p>Begleiter</p></div>`
-      + `<div class="bl-bk-ptrow">${one(pt[0], true)}</div><div class="bl-bk-ptrow">${one(pt[1])}${one(pt[2])}</div></div>`, " bl-bk-ptleaf");
+      + `<div class="bl-bk-ptlist">${Array.from({ length: G.PARTY_MAX }, (_, i) => one(pt[i])).join("")}</div></div>`, " bl-bk-ptleaf");
   }
-  // 三、12 溫室紙（社長 12-09 23:2x 蛋、燈、銅章、族印「搬進圖鑑」）：穹頂下八盞燈、苔巢裡的蛋、兩排銅章；都不能點、不寫數字
+  // 三、12 溫室紙（社長 12-09 23:2x 蛋、燈、銅章、族印「搬進圖鑑」）。社長 12-11 勾選「溫室紙寫字」起兩張：
+  //   第一張＝穹頂下八盞燈，底下一套一行（那一盞燈、那一枚銅章、套名、收了幾種／幾種；順序跟穹頂上的燈一樣）；
+  //   第二張＝苔巢裡的蛋（一顆一行「再遇到 N 次就孵」）、六族族印收齊了沒。都不能點。資料照 G.house()
   function hothouseHtml() {
-    const b = bodyBox(), sets = HS.sets || [];
-    const meds = sets.map((x) => `<div class="bl-bk-hsone${x.done ? " is-done" : ""}"${x.done ? ` role="img" aria-label="${esc(x.zh)}銅章"` : ' aria-hidden="true"'}>${medalSvgOf(x)}<span class="bl-bk-hsmn">${x.done ? cellName(x.zh) : ""}</span></div>`).join("");
+    const b = bodyBox(), sets = HS.sets || [], eggs = HS.eggs || [], seals = HS.seals || [];
     const lit = sets.filter((x) => x.done).map((x) => x.zh);
-    return leaf(1, "plain", `<div class="bl-bk-hs" style="${box(b)}"><div class="bl-bk-tochead"><h3>溫室</h3><p>Palmenhaus</p></div>`
-      + `<div class="bl-bk-hslamps"${lit.length ? ` role="img" aria-label="${esc(lit.join("、"))}的燈亮著"` : ""}>${lampsSvg(sets)}</div>`
-      + `<div class="bl-bk-hsnest">${nestSvg(HS.eggs || [])}</div><div class="bl-bk-hsmeds">${meds}</div></div>`, " bl-bk-hsleaf");
+    const lampIco = (x) => `<svg class="bl-bk-hslico" viewBox="0 -1 24 46" aria-hidden="true">${(LAMP[x.id] || LAMP.kaffeehaus)(!!x.done)}</svg>`;
+    const rows = sets.map((x) => `<li class="bl-bk-hsrow${x.done ? " is-done" : ""}">${lampIco(x)}${medalSvgOf(x)}<b>${esc(x.zh)}</b><i class="bl-bk-ixdot" aria-hidden="true"></i>`
+      + `<span>${x.done ? `收齊 ${x.have}／${x.total}` : `收了 ${x.have}／${x.total} 種`}</span></li>`).join("");
+    const a = leaf(1, "plain", `<div class="bl-bk-hs" style="${box(b)}"><div class="bl-bk-tochead"><h3>溫室</h3><p>Palmenhaus</p></div>`
+      + `<div class="bl-bk-hslamps"${lit.length ? ` role="img" aria-label="${esc(lit.join("、"))}的燈亮著"` : ' aria-hidden="true"'}>${lampsSvg(sets)}</div>`
+      + `<ul class="bl-bk-hslist">${rows}</ul></div>`, " bl-bk-hsleaf");
+    const eggLine = eggs.length ? eggs.slice(0, 3).map((e) => `<p>蛋：再遇到 ${Math.max(1, e.need - e.n)} 次就孵</p>`).join("") : "<p>還沒有蛋</p>";
+    const sealRows = seals.map((x) => `<li class="bl-bk-hsrow bl-bk-sealrow${x.done ? " is-done" : ""}"><span class="bl-bk-hsseal">${x.done ? sealSvgOf(x.family) : sealBlank(x.family)}</span><b>${esc(x.zh)}</b><i class="bl-bk-ixdot" aria-hidden="true"></i>`
+      + `<span>${esc(D.families?.[x.family]?.zh || "")}　${x.done ? "收齊" : `已收 ${x.have}／${x.total}`}</span></li>`).join("");
+    const c = leaf(1, "plain", `<div class="bl-bk-hs is-two" style="${box(b)}"><div class="bl-bk-tochead"><h3>溫室</h3><p>Palmenhaus</p></div>`
+      + `<div class="bl-bk-hsnest">${nestSvg(eggs)}</div><div class="bl-bk-hsegg">${eggLine}</div>`
+      + `<section class="bl-bk-ssec bl-bk-hsseals"><h3>族印</h3><ul class="bl-bk-hslist">${sealRows}</ul></section></div>`, " bl-bk-hsleaf");
+    return a + c;
+  }
+  // 族印還沒蓋：同一個印形的淡淡壓痕
+  function sealBlank(fam) {
+    const s = SEAL[fam]; if (!s) return "";
+    return `<svg viewBox="0 0 48 48" aria-hidden="true">${s.shape.replace(/^<(\w+) /, '<$1 fill="rgba(120,86,40,.06)" stroke="rgba(122,82,30,.42)" stroke-width="1.2" stroke-dasharray="2.4 2" ')}</svg>`;
   }
   // 族印：一族收齊，那一族的目錄紙抬頭右端蓋一枚
   function famSealHtml(f) {
@@ -591,8 +714,8 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     try {
       HS = G.house();
       const p0 = built.get(0); if (!p0) return;
-      const lf = p0.el.querySelector(".bl-bk-hsleaf");
-      if (lf) { const t = document.createElement("div"); t.innerHTML = hothouseHtml(); lf.replaceWith(t.firstElementChild); }
+      const lfs = p0.el.querySelectorAll(".bl-bk-hsleaf"); // 溫室兩張紙一起換
+      if (lfs.length) { const t = document.createElement("div"); t.innerHTML = hothouseHtml(); lfs[0].replaceWith(...t.children); for (let i = 1; i < lfs.length; i++) lfs[i].remove(); }
       p0.el.querySelectorAll(".bl-bk-tocleaf[data-fam]").forEach((tl) => {
         const hd = tl.querySelector(".bl-bk-tochead"); if (!hd) return;
         hd.querySelector(".bl-bk-fseal")?.remove();
@@ -656,7 +779,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
         p.evo = s.sp.evolve && SPD[s.sp.evolve.to] ? s.sp.evolve : null;
         p.inds = individuals(d);
         p.form = d.rep?.form && d.forms.got.includes(d.rep.form) ? d.rep.form : d.forms.got[0] || null;
-        el.innerHTML = leaf(0, p.evo ? "front" : "noOval", frontHtml(p), " is-front") + leaf(1, "plain", backHtml(p)) + tailHtml();
+        el.innerHTML = leaf(0, p.evo ? "front" : "noOval", frontHtml(p), " is-front") + slipHtml(p) + leaf(1, "plain", backHtml(p)) + tailHtml();
       } else if (p.stage === "sketch") el.innerHTML = leaf(0, "noOval", sketchHtml(p), " is-front") + tailHtml();
       else el.innerHTML = leaf(0, "plain", "", " is-front is-blank") + tailHtml(); // 沒遇過：空的頁框
     }
@@ -858,6 +981,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     for (const [j] of built) if (j !== 0 && !(keepCur && j === cur)) drop(j);
     ids.forEach(updateCell);
     updateHothouse();
+    try { updateProg(); } catch { /* 下次開圖鑑照存檔重畫 */ }
   }
 
   // ——— 長按進化 ———
@@ -881,9 +1005,10 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     a.cancel(); anims.delete(a);
     if (o > 0.01) play(glow, [{ opacity: o }, { opacity: 0 }], { duration: 180 });
   }
-  async function fire() {
-    const pr = press; if (!pr) return;
-    press = null; held = true;
+  // 長按到時（press）或點進化銅鈕（btn＝{ p, glow, a: null }）都走這裡。held 只給長按：放手那一下的 click 不算
+  async function fire(btn) {
+    const pr = btn || press; if (!pr) return;
+    if (!btn) { press = null; held = true; }
     const p = pr.p, from = p.id;
     const r = G.evolveNow(from);
     if (pr.a) { pr.a.cancel(); anims.delete(pr.a); }
@@ -900,6 +1025,17 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     around();
     const ng = built.get(j)?.el.querySelector(".bl-bk-glow");
     if (ng) { ng.style.opacity = "0.9"; play(ng, [{ opacity: 0.9 }, { opacity: 0 }], { duration: 1100, easing: "ease-out" }); }
+  }
+  // 進化銅鈕：金光亮起來（跟長按同一層 .bl-bk-glow），再走 fire
+  let evolving = false;
+  async function evolveBtn(p) {
+    if (evolving || press || p.i !== cur || !G.canEvolve(p.id)) return;
+    const glow = p.el.querySelector(".bl-bk-glow"); if (!glow) return;
+    evolving = true;
+    try {
+      await play(glow, [{ opacity: 0 }, { opacity: 0.85 }], { duration: 420, easing: "ease-in" });
+      if (!dead) await fire({ p, glow, a: null });
+    } finally { evolving = false; }
   }
 
   // ——— 換頁（只有「打開一頁」與「回目錄」，沒有左右翻） ———
@@ -994,8 +1130,8 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   function relayout(p) {
     p.W = W;
     p.el.style.width = `${W}px`; p.el.style.left = `${p.i * W}px`;
-    p.el.querySelectorAll(".bl-bk-leaf").forEach((el, j) => { el.style.width = `${f1(SW * k)}px`; el.style.height = `${f1(SH * k)}px`; if (j) el.style.marginTop = `${GAP}px`; });
-    p.el.querySelectorAll(".bl-bk-sheet").forEach((el) => { el.style.transform = k < 1 ? `scale(${k})` : ""; });
+    p.el.querySelectorAll(".bl-bk-leaf").forEach((el, j) => { el.style.width = `${f1(SW * k)}px`; el.style.height = `${f1((Number(el.dataset.h) || SH) * k)}px`; if (j) el.style.marginTop = `${GAP}px`; }); // 研究小卡比一張紙矮（data-h）
+    p.el.querySelectorAll(".bl-bk-sheet, .bl-bk-slip").forEach((el) => { el.style.transform = k < 1 ? `scale(${k})` : ""; });
     p.el.querySelectorAll(".bl-bk-tail").forEach((el) => { el.style.height = `${Math.max(0, f1(vh - SH * k))}px`; });
   }
   function fit() {
@@ -1043,6 +1179,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     const p = pageOf(t);
     if (!p || moving) return;
     if (t.closest(".bl-bk-ask")) { if (p.sp) import("./ask.js").then((m) => { askMod = m; if (!dead) m.openAsk(p.sp, whereText(p.sp, D)); }).catch(() => {}); return; } // 三、13 問博物學家（出沒照頁面那一行送）
+    if (t.closest(".bl-bk-evob")) { evolveBtn(p); return; } // 進化銅鈕（社長 12-11 勾選）
     const mb = t.closest(".bl-bk-mate"); // 三、12：帶牠隨行／不帶牠了
     if (mb) { if (!mb.disabled && p.id) toggleMate(p.id); return; }
     const ix = t.closest(".bl-bk-ixrow"); // 目錄頁：跳到那一部分
@@ -1058,6 +1195,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
       return;
     }
     const fm = t.closest(".bl-bk-form"); if (fm) { setForm(p, fm.dataset.form); return; }
+    if (t.closest(".bl-bk-rsum")) { const sl = p.el.querySelector(".bl-bk-slipleaf"); if (sl) p.el.scrollTo({ top: sl.offsetTop, behavior: RM ? "auto" : "smooth" }); return; } // 研究那一行：捲到研究小卡
     if (t.closest(".bl-bk-name")) { editName(p); return; }
     if (t.closest(".bl-bk-pm")) { nextRep(p); return; }
     if (p.view === "shiny" && !sensing) tiltGrant().then(sense);

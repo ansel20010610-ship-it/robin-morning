@@ -1192,11 +1192,13 @@ function nextWindow(o, from) {
   return hit && copy(hit);
 }
 
-/** 傳說與追蹤：每一隻遇過幾次、留過幾次蹤跡、下次的收服機會、窗口今天開不開、下一次（日期與月相的窗口才有）。 */
+/** 傳說與追蹤：每一隻遇過幾次、留過幾次蹤跡、下次的收服機會、窗口今天開不開、下一次（日期與月相的窗口才有）、
+ *  run：最近還有機會出沒的那一片（同便條的規矩；看天氣的只看預報那三天，沒有就 null）。 */
 export function legends() {
   need();
   const { gc, day, ctx } = nowMoment();
-  const st = S.state, last = W.meet.length - 1;
+  const st = S.state, last = W.meet.length - 1, cx = legendCx();
+  const nearD = [day]; const near = (k) => nearD[k] || (nearD[k] = buildDay(A.addDays(gc.date, k)).day);
   return W.legends.map((o) => {
     const w = W.WIN[o.window] || {};
     const traces = st.traces[o.id] || 0, idx = Math.min(traces, last);
@@ -1207,7 +1209,7 @@ export function legends() {
       got: st.got[o.id] !== undefined, count: st.count[o.id] || 0, meets: S.lg[o.id] || 0, traces,
       nextIdx: idx, nextP: W.meet[idx], gold: (st.items.gold || 0) > 0,
       open, openNow: open.includes(ctx.slot) && E.legendMomentOk(W, o, ctx), spent: !!(W.oncePerRun && st.legend.hit[o.id]),
-      next: nextWindow(o, gc.date),
+      next: nextWindow(o, gc.date), run: legendRun(o, cx, kind, near),
     };
   });
 }
@@ -1219,7 +1221,8 @@ export function legends() {
 //   不列：今天已經過去的時辰；此刻這個時辰（打開觀測鏡、首頁小鏡時 look() 已經抽過：中了，窗外就有牠；沒中，這一刻就沒有了）；
 //   這一片已經現身過的（oncePerRun：連成一片的窗口中過一次，這一片剩下的日子不再抽；隔了 runBreakDays 整天才算下一片）。
 //   列出來的是「有機會」不是「一定」：每一個時候另外照各隻的 chance 抽（world.js）。
-// LEGEND_LINE：出沒那一句。圖鑑 book.js 的 WIN_LINE 是同一套字（流星雨那句多寫月份）；兩處要一起改。
+//   圖鑑的傳說星曆用 legends() 的 run（同一套規矩，legendDays），所以便條上有的，星曆也蓋「這週」。
+// LEGEND_LINE：出沒那一句（便條與圖鑑傳說星曆共用）。
 export const LEGEND_LINE = {
   fullMoon: "月亮最圓的那幾夜", newMoon: "看不見月亮的那幾夜", summerStorm: "盛夏，雷雨的黃昏與夜裡",
   coldWave: "寒流南下、冷到十度以下的夜與清晨", downpour: "颱風或豪雨，雨下了一整夜", plumRain: "梅雨季，一連三天都是雨的夜",
@@ -1231,33 +1234,67 @@ export const LEGEND_TAG = {
   fullMoon: "滿月", newMoon: "新月", summerStorm: "雷雨", coldWave: "寒流", downpour: "豪雨", plumRain: "梅雨",
   meteor: "流星雨", equinox: "春分", solstice: "冬至", christmasEve: "平安夜", easterDawn: "復活節", newYear: "除夕",
 };
+// 一隻傳說從今天起還有機會出沒的日子（便條 legendWeek 與傳說星曆 legends().run 共用這一套規矩，見上面「不列」）。
+// cx＝legendCx()；slotsAt(k)＝第 k 天（0＝今天）這隻的 { date, slots }；看到第 maxK 天為止；firstRun＝只要最近的一片（連著的日子）就停。
+function legendCx() {
+  const { gc, day } = nowMoment(), st = S.state, slotNow = slotSpan(gc.date, gc.t).slot;
+  return { gc, day, slotNow, at: E.SLOTS.indexOf(slotNow), rolled: (st.today && st.today.date === gc.date && st.today.rolled) || {} };
+}
+function legendDays(o, cx, slotsAt, maxK, firstRun) {
+  const st = S.state, out = [];
+  let lastN = st.legend.lastQ[o.id], spent = !!(W.oncePerRun && st.legend.hit[o.id]), prev = null;
+  for (let k = 0; k < maxK; k++) {
+    const { date, slots } = slotsAt(k);
+    let sl = slots || [];
+    if (!sl.length) continue;
+    const dn = dayN(date);
+    const same = lastN != null && dn - lastN < 1 + W.runBreak; // 跟上一個有窗口的日子連著＝同一片
+    lastN = dn;
+    if (spent && same) continue;
+    spent = false;
+    if (k === 0) sl = sl.filter((x) => E.SLOTS.indexOf(x) > cx.at || (x === cx.slotNow && !cx.rolled[`${o.id}|${x}`]));
+    if (!sl.length) continue;
+    if (firstRun && prev != null && dn - prev > 1) break;
+    out.push({ date, dn, slots: [...sl] });
+    prev = dn;
+  }
+  return out;
+}
+
 export function legendWeek(n = 7) {
   need();
-  const { gc, day: today } = nowMoment();
-  const st = S.state, slotNow = slotSpan(gc.date, gc.t).slot, at = E.SLOTS.indexOf(slotNow);
-  const rolled = (st.today && st.today.date === gc.date && st.today.rolled) || {};
-  const days = [today];
-  for (let k = 1; k < n; k++) days.push(buildDay(A.addDays(gc.date, k)).day);
+  const cx = legendCx(), days = [cx.day];
+  for (let k = 1; k < n; k++) days.push(buildDay(A.addDays(cx.gc.date, k)).day);
   const out = [];
   for (const o of W.legends) {
-    let lastN = st.legend.lastQ[o.id], spent = !!(W.oncePerRun && st.legend.hit[o.id]), seg = null, prev = null;
-    days.forEach((d, k) => {
-      let sl = d.legendSlots[o.id] || [];
-      if (!sl.length) return;
-      const dn = dayN(d.date);
-      const same = lastN != null && dn - lastN < 1 + W.runBreak; // 跟上一個有窗口的日子連著＝同一片
-      lastN = dn;
-      if (spent && same) return;
-      spent = false;
-      if (k === 0) sl = sl.filter((x) => E.SLOTS.indexOf(x) > at || (x === slotNow && !rolled[`${o.id}|${x}`]));
-      if (!sl.length) return;
-      if (!seg || prev == null || dn - prev > 1) out.push(seg = { id: o.id, window: o.window, line: LEGEND_LINE[o.window] || "", tag: LEGEND_TAG[o.window] || "", days: [] });
-      seg.days.push({ date: d.date, slots: [...sl] });
-      prev = dn;
-    });
+    let seg = null, prev = null;
+    for (const x of legendDays(o, cx, (k) => ({ date: days[k].date, slots: days[k].legendSlots[o.id] }), n, false)) {
+      if (!seg || x.dn - prev > 1) out.push(seg = { id: o.id, window: o.window, line: LEGEND_LINE[o.window] || "", tag: LEGEND_TAG[o.window] || "", days: [] });
+      seg.days.push({ date: x.date, slots: x.slots });
+      prev = x.dn;
+    }
   }
   const first = (x) => x.days[0].date + E.SLOTS.indexOf(x.days[0].slots[0]);
   return out.sort((a, b) => (first(a) < first(b) ? -1 : first(a) > first(b) ? 1 : 0));
+}
+
+// legends() 的 run：這隻最近的一片 [{ date, slots }]（規矩同便條）或 null。今天起七天跟便條一樣用 buildDay（看天氣的窗口只看這七天，
+// 實際上只有預報那三天會有）；之後日期與月相的窗口一天一天看到第 400 天（跟 nextWindow 同一做法）。
+const runCache = new Map();
+function legendRun(o, cx, kind, near) {
+  const st = S.state;
+  const ck = [o.id, cx.gc.date, Math.floor(cx.gc.t / 60), cx.slotNow, !!st.legend.hit[o.id], st.legend.lastQ[o.id], !!cx.rolled[`${o.id}|${cx.slotNow}`]].join("|");
+  if (runCache.has(ck)) return copy(runCache.get(ck));
+  const slotsAt = (k) => {
+    if (k < 7) { const d = near(k); return { date: d.date, slots: d.legendSlots[o.id] }; }
+    const date = A.addDays(cx.gc.date, k);
+    return { date, slots: E.legendSlotsOfDay(W, o, { date, month: +date.slice(5, 7), mmdd: date.slice(5), year: +date.slice(0, 4), jd0: A.jdLocalMidnight(date) }) };
+  };
+  const ds = legendDays(o, cx, slotsAt, kind === "weather" ? 7 : 400, true);
+  const run = ds.length ? ds.map(({ date, slots }) => ({ date, slots })) : null;
+  if (runCache.size > 200) runCache.clear();
+  runCache.set(ck, run);
+  return copy(run);
 }
 
 // ══════════════ 三、12：水池圖鑑與夥伴（2026-12-09，編輯部自訂；溫室的畫面在 assets/rooms/ballsaal.js） ══════════════
@@ -1273,6 +1310,11 @@ export function legendWeek(n = 7) {
 //   window.__blGrant = { ids: [...], eggs: [經歷次數…] }   下一次 house() 先把這幾種當作收到（照收到的路走：圖鑑多一隻、靈露、進化不自動），
 //                                     eggs 有給就多放這幾顆蛋；同一個物件只用一次。
 export const PARTY_MAX = 3;
+// 專長的白話（說明頁 guide.js 與圖鑑 book.js 共用；數字在 world.js，這裡只講會怎樣）
+export const SKILL_SAY = {
+  soothe: "同一族的生靈一現身就比較不緊張，也比較好收", nectar: "每天帶回一滴雨露花蜜", shard: "每三天帶回一片碎片",
+  reveal: "下雨的夜裡，比較容易遇到少見和稀有的", linger: "沒收到時，牠比較不會逃走", sense: "比較容易遇到還沒收過的種", trail: "傳說逃走時，多留一根蹤跡",
+};
 function houseRec() {
   const h = S.house;
   if (!h || typeof h !== "object" || Array.isArray(h)) S.house = { party: [] };

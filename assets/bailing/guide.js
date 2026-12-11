@@ -176,10 +176,7 @@ function chapters(D) {
   const fams = Object.values(D.families || {});
   const sealN = (() => { const m = String(R.seal?.members || "").match(/(\d+)/); return m ? Number(m[1]) : 18; })();
   const sk = R.skills || {};
-  const SK_SAY = { // 專長的話（數字在 world.js，這裡只講會怎樣）
-    soothe: "同一族的生靈一現身就比較不緊張，也比較好收", nectar: "每天帶回一滴雨露花蜜", shard: "每三天帶回一片碎片",
-    reveal: "下雨的夜裡，比較容易遇到少見和稀有的", linger: "沒收到時，牠比較不會逃走", sense: "比較容易遇到還沒收過的種", trail: "傳說逃走時，多留一根蹤跡",
-  };
+  const SK_SAY = G.SKILL_SAY; // 專長的話（game.js，圖鑑也用同一份）
   const skills = Object.keys(SK_SAY).filter((k) => sk[k]?.zh).map((k) => `<li><b>${esc(sk[k].zh)}</b>：${SK_SAY[k]}</li>`).join("");
   const ev = R.evolve || {};
   const research = (R.research?.items || []).map((t) => `<li>${esc(t)}</li>`).join("");
