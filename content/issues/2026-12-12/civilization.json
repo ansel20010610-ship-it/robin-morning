@@ -1,0 +1,371 @@
+{
+  "column": "civilization",
+  "date": "2026-12-12",
+  "title": "京都原本是原子彈第一目標，老部長硬把它劃掉",
+  "dek": "1945 年 5 月，美軍的原子彈名單上，京都排第一。它最後躲過原子彈，長崎卻補上了它的位子。中間發生了什麼事？",
+  "brief": "1945 年春天，美軍挑原子彈目標，京都一度排在第一名。77 歲的戰爭部長史汀生從五月擋到七月，還把杜魯門總統拉來背書，京都才從名單上消失。空出來的位子補上了長崎，8 月 9 日原定目標小倉被煙霧遮住，炸彈就落在長崎。",
+  "form": "argument",
+  "voice": "lecturer",
+  "topic_key": "civilization:japan-kyoto-stimson-target-1945",
+  "updated_at": "2026-12-12T01:47:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Secretary_of_War_Henry_Stimson_shakes_hands_with_Assistant_Secretary_of_War_John_J._McCloy_at_Gatow_Airport_in..._-_NARA_-_198873.jpg/1280px-Secretary_of_War_Henry_Stimson_shakes_hands_with_Assistant_Secretary_of_War_John_J._McCloy_at_Gatow_Airport_in..._-_NARA_-_198873.jpg",
+    "width": 1280,
+    "height": 1004,
+    "alt": "黑白照片，機場跑道上。畫面中央一名白髮、留短鬍子的老人戴深色紳士帽、穿淺色條紋西裝，伸手和右邊一名背對鏡頭、戴淺色寬邊帽的男子握手；右邊男子背在身後的手拿著一卷紙。老人身後站著一名戴墨鏡的軍官，左邊有幾名穿制服的軍人，背景是一架飛機的機翼和多雲的天空。左下角有美國陸軍通信兵團的圓形標誌，右下角印著編號 260221。",
+    "caption": "1945 年 7 月 15 日，77 歲的戰爭部長**史汀生**飛抵柏林加托機場，準備出席波茨坦會議，和助理戰爭部長麥克洛伊握手（中間戴深色帽者是史汀生）。接下來十天，他在波茨坦一面擋住華府要把京都放回名單的電報，一面讓杜魯門總統點頭。美國陸軍通信兵團攝，杜魯門總統圖書館藏。",
+    "credit": "美國陸軍通信兵團攝；美國國家檔案館（NARA 198873），杜魯門總統圖書館藏",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Secretary_of_War_Henry_Stimson_shakes_hands_with_Assistant_Secretary_of_War_John_J._McCloy_at_Gatow_Airport_in..._-_NARA_-_198873.jpg",
+    "made": "1945"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，先講一句 1945 年 5 月美軍文件裡的話。一群軍官和科學家替第一顆原子彈挑城市，把**京都**排第一名，理由之一是那裡的人「比較能體會這種武器的意義」。京都人懂得多，反倒成了被選上的理由。"
+    },
+    {
+      "type": "p",
+      "text": "結果原子彈落在廣島和長崎，京都沒挨。中間有一個人：**史汀生**，美國的戰爭部長，就是管陸軍的部長，造原子彈的計畫歸他管。那年他 77 歲。從 5 月底到 7 月底，軍方一再想把京都放回名單，他一再劃掉，最後把**杜魯門**總統也拉進來背書。"
+    },
+    {
+      "type": "p",
+      "text": "我的看法先擺前面：京都躲過原子彈，是這個老人一次次說「不」換來的。可是空出來的位子補上了**長崎**，8 月 9 日原定的**小倉**又被煙霧遮住，炸彈就落在長崎。所以要問的是：美軍最想炸的京都為什麼躲過了，挨炸的反而是本來不在前幾名的長崎？"
+    },
+    {
+      "type": "facts",
+      "title": "主角：亨利・史汀生",
+      "items": [
+        [
+          "全名",
+          "亨利・劉易斯・史汀生（Henry Lewis Stimson）"
+        ],
+        [
+          "生卒",
+          "1867 年 9 月 21 日 – 1950 年 10 月 20 日"
+        ],
+        [
+          "1945 年的職位",
+          "美國戰爭部長（1940–1945，第二次擔任；第一次是 1911–1913）"
+        ],
+        [
+          "早年經歷",
+          "菲律賓總督（1927–1929）、國務卿（1929–1933）"
+        ],
+        [
+          "和原子彈的關係",
+          "親自掌管曼哈頓計畫，計畫負責人格羅夫斯將軍歸他管"
+        ],
+        [
+          "和京都的關係",
+          "1926 年 10 月初與妻子遊京都；1929 年 3 月再住一晚"
+        ],
+        [
+          "這篇的時刻",
+          "1945 年 5 月 30 日到 7 月 25 日，一再把京都劃出原子彈目標名單"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "京都怎麼排到第一"
+    },
+    {
+      "type": "table",
+      "title": "京都在原子彈目標名單上的位置",
+      "head": [
+        "日期",
+        "哪份文件",
+        "名單",
+        "京都"
+      ],
+      "rows": [
+        [
+          "1945.4.28",
+          "目標委員會第一次會議後轉出的名單",
+          "廣島、京都、橫濱……",
+          "第二"
+        ],
+        [
+          "1945.5.10–11",
+          "目標委員會第二次會議（洛斯阿拉莫斯）",
+          "京都、廣島（AA 級）；橫濱、小倉兵工廠（A 級）；新潟（B 級）",
+          "第一"
+        ],
+        [
+          "1945.5.28–29",
+          "第三次會議（華府）與空軍給轟炸機司令部的命令",
+          "廣島、京都、新潟",
+          "仍在名單上"
+        ],
+        [
+          "1945.7.25",
+          "漢迪將軍給史帕茲將軍的投彈命令",
+          "廣島、小倉、新潟、長崎",
+          "不在；長崎這時才加入"
+        ],
+        [
+          "1945.8.9",
+          "第二次原子彈任務",
+          "主目標小倉，備用目標長崎",
+          "—"
+        ]
+      ],
+      "caption": "依 Wellerstein（2014、2013）、目標委員會 1945 年 5 月 12 日備忘錄與美國國家安全檔案館文件說明整理。4 月 28 日的排序 Wellerstein 認為可能是格羅夫斯標的。"
+    },
+    {
+      "type": "p",
+      "text": "挑城市的委員會 4 月底第一次開會，先定規矩：轟炸員要親眼看到地面的瞄準點才准投，雲或煙遮住就不行。5 月中第二次開會，京都升到第一。委員會的備忘錄裡，京都那一條是這樣寫的："
+    },
+    {
+      "type": "quote",
+      "text": "它是日本的舊都，其他地方被炸毀以後，很多人和工業正往那裡搬。從心理層面看有一個好處：京都是日本的知識中心，那裡的人比較能體會這種武器——這個「裝置」——有什麼意義。",
+      "original": "It is the former capital of Japan and many people and industries are now being moved there as other areas are being destroyed. From the psychological point of view there is the advantage that Kyoto is an intellectual center for Japan and the people there are more apt to appreciate the significance of such a weapon as the gadget.",
+      "cite": "目標委員會 1945 年 5 月 10–11 日會議摘要（Derry 與 Ramsey 致格羅夫斯，5 月 12 日），京都條；本文自譯"
+    },
+    {
+      "type": "h",
+      "text": "老部長一再說不"
+    },
+    {
+      "type": "p",
+      "text": "5 月 30 日，原子彈計畫的負責人格羅夫斯將軍來報告目標。照格羅夫斯日後的回憶，史汀生說這件事他說了算：「我不要京都被炸。」兩天後他又交代空軍司令，沒有他的許可，京都不准炸。"
+    },
+    {
+      "type": "p",
+      "text": "6 月 6 日他對杜魯門說，不想讓美國背上「在暴行上超過希特勒」的名聲。杜魯門笑了，說他懂。"
+    },
+    {
+      "type": "p",
+      "text": "可是格羅夫斯沒放棄，一再試探史汀生會不會鬆口。7 月 21 日，史汀生人在柏林郊外開三國領袖會議，華府發來急電：軍方全都屬意「您的寶貝城市」，想把它當第一選擇。他當天回電：看不到理由改變決定，這邊的新情況反而讓我更確定。"
+    },
+    {
+      "type": "p",
+      "text": "隔天他把電報拿給杜魯門看，杜魯門「強烈確認」他的看法。7 月 23 日他再發電報回華府：報地點時，永遠排除我決定的那個地方，「我的決定已經得到最高當局確認」。最高當局就是總統。7 月 24 日兩人又談一次，他在日記裡寫下理由："
+    },
+    {
+      "type": "quote",
+      "text": "他再一次以最強烈的語氣重申他也這樣認為，而且特別強調同意我的看法：如果不把它剔除，這種肆意的舉動所引起的怨恨，可能讓我們在漫長的戰後時期，沒辦法讓那一帶的日本人跟我們和解，而不是跟俄國人。",
+      "original": "He again reiterated with the utmost emphasis his own concurring belief on that subject, and he was particularly emphatic in agreeing with my suggestion that if elimination was not done, the bitterness which would be caused by such a wanton act might make it impossible during the long post-war period to reconcile the Japanese to us in that area rather than to the Russians.",
+      "cite": "史汀生日記，波茨坦，1945 年 7 月 24 日（「他」是杜魯門），據 Wellerstein（2014）轉錄；本文自譯"
+    },
+    {
+      "type": "timeline",
+      "title": "京都從第一名到被劃掉，長崎從候補到挨炸",
+      "items": [
+        {
+          "when": "1926.10",
+          "label": "史汀生夫婦遊京都",
+          "note": "從菲律賓回美國途中，住都飯店；1929 年 3 月又住一晚"
+        },
+        {
+          "when": "1945.4.27",
+          "label": "目標委員會第一次開會",
+          "note": "規定要目視投彈；候選城市十七處，京都、廣島、長崎都在內"
+        },
+        {
+          "when": "1945.5.10–11",
+          "label": "京都升為第一目標",
+          "note": "洛斯阿拉莫斯會議，京都與廣島列 AA 級"
+        },
+        {
+          "when": "1945.5.15",
+          "label": "京都、廣島、新潟列入「保留區」",
+          "note": "一般轟炸不准碰，留給原子彈"
+        },
+        {
+          "when": "1945.5.30",
+          "label": "史汀生對格羅夫斯說不要炸京都",
+          "note": "據格羅夫斯日後回憶"
+        },
+        {
+          "when": "1945.6.1",
+          "label": "史汀生交代空軍司令阿諾德",
+          "note": "沒有他的許可，不准炸京都（史汀生日記）"
+        },
+        {
+          "when": "1945.7.21",
+          "label": "華府電報：軍方仍想把「寶貝城市」當第一選擇",
+          "note": "史汀生當天回電：沒有理由改變決定"
+        },
+        {
+          "when": "1945.7.22",
+          "label": "杜魯門支持史汀生",
+          "note": "史汀生日記；7 月 24 日兩人又談一次"
+        },
+        {
+          "when": "1945.7.25",
+          "label": "投彈命令發出",
+          "note": "目標：廣島、小倉、新潟、長崎；長崎這時才加入"
+        },
+        {
+          "when": "1945.8.6",
+          "label": "廣島",
+          "note": "第一顆原子彈"
+        },
+        {
+          "when": "1945.8.9",
+          "label": "小倉被煙霧遮住，轉炸長崎",
+          "note": "到 1945 年底，長崎估計死亡 73,884 人"
+        },
+        {
+          "when": "2023 年",
+          "label": "電影《奧本海默》上映",
+          "note": "片中史汀生說京都是他度蜜月的地方；Wellerstein 查證認為這多半是迷思"
+        }
+      ],
+      "caption": "依 Wellerstein 的四篇文章、《美國對外關係文件》1945 年柏林會議卷二、目標委員會備忘錄與長崎市資料整理。"
+    },
+    {
+      "type": "h",
+      "text": "誰付了代價"
+    },
+    {
+      "type": "p",
+      "text": "7 月 25 日投彈命令發出，名單是廣島、小倉、新潟、長崎。京都不見了，長崎是這時才補進來的。"
+    },
+    {
+      "type": "p",
+      "text": "8 月 9 日第二顆原子彈的主目標是小倉。轟炸機到了，地面被霧和煙蓋住，繞三趟都看不到瞄準點，油又有限，只好轉去備用的長崎。長崎也被雲遮著，最後一刻雲裂開，炸彈丟了下去。長崎當時約 24 萬人，到那年年底估計死了七萬三千多人。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "photo",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Nagasakibomb.jpg/1280px-Nagasakibomb.jpg",
+      "width": 1280,
+      "height": 1529,
+      "alt": "黑白空拍照片。一團巨大的蕈狀雲從雲海中升起，頂端是翻滾的白色雲團，下方是一根粗大、顏色較深的煙柱，煙柱底部被一層層白雲包圍，遠處可以看到海面與陸地的輪廓。",
+      "caption": "1945 年 8 月 9 日長崎上空的蕈狀雲，Charles Levy 從西北方拍攝。這一天的主目標本來是小倉，飛機在小倉試了三趟都看不到瞄準點，才轉往備用目標長崎。長崎是京都被劃掉以後，到 7 月 25 日的投彈命令才加進名單的城市。",
+      "credit": "Charles Levy；美國國家檔案館",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nagasakibomb.jpg",
+      "made": "1945"
+    },
+    {
+      "type": "p",
+      "text": "杜魯門在命令發出那天的日記裡這樣寫："
+    },
+    {
+      "type": "quote",
+      "text": "我已經告訴戰爭部長史汀生先生，要這樣使用它：目標是軍事設施和士兵、水兵，不是婦女和兒童。就算日本佬野蠻、殘忍、無情又狂熱，我們身為為了共同福祉的世界領袖，也不能把這顆可怕的炸彈丟在舊都或新都。",
+      "original": "I have told the Sec. of War Mr. Stimson to use it so that military objectives and soldiers and sailors are the target and not women and children. Even if the Japs are savages, ruthless, merciless and fanatic, we as the leader of the world for the common welfare cannot drop this terrible bomb on the old Capitol or the new.",
+      "cite": "杜魯門波茨坦日記，1945 年 7 月 25 日（美國國家檔案館 DocsTeach 轉錄，NAID 183568382；Capitol 為原拼法）；同一則日記下一段寫「目標將是純軍事的」；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "下一段他寫，目標會是「純軍事」的。研究核武史的學者 Wellerstein 認為，京都這一仗讓杜魯門以為剩下的都是軍事目標，其實每座城市住的主要是平民。長崎之後，杜魯門下令暫停再投，說他不喜歡殺「那麼多孩子」。",
+      "tag": "詮釋"
+    },
+    {
+      "type": "h",
+      "text": "哪些確定，哪些是後人說的"
+    },
+    {
+      "type": "p",
+      "text": "名單、電報、日記都是當年的文件，比較靠得住。「我不要京都被炸」出自格羅夫斯 1962 年的回憶錄，而這位將軍向來會把記憶修得對自己有利。"
+    },
+    {
+      "type": "p",
+      "text": "電影《奧本海默》裡，史汀生說京都是他度蜜月的地方。Wellerstein 查過，他 1893 年結婚，看不出蜜月去過亞洲；真正去京都是 1926 年和 1929 年，都不是蜜月。至於史汀生為什麼這麼堅持，Wellerstein 的讀法是：他救不了日本，但救得了京都。京都怎麼被拿掉的，到今天還有爭議。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Summary of Target Committee Meetings on 10 and 11 May 1945（Derry 與 Ramsey 致 Groves 備忘錄，1945-05-12）",
+      "publisher": "Atomic Heritage Foundation／National Museum of Nuclear Science & History（Key Documents: Target Committee Recommendations）",
+      "date": "未註明",
+      "url": "https://ahf.nuclearmuseum.org/ahf/key-documents/target-committee-recommendations/",
+      "note": "讀了全文轉錄：三項選址條件、五個目標與等級（京都、廣島 AA；橫濱、小倉兵工廠 A；新潟 B）、京都條全文（舊都、人口一百萬、知識中心）、討論過炸皇宮但不建議、前四選擇依序京都廣島橫濱小倉；網頁未標發布日期，原件日期 1945-05-12；2026-12-11 查閱"
+    },
+    {
+      "title": "Telegram: The Acting Chairman of the Interim Committee (Harrison) to the Secretary of War (Stimson), 21 July 1945（Document 1307）",
+      "publisher": "U.S. Department of State, Office of the Historian, Foreign Relations of the United States: The Conference of Berlin (Potsdam), 1945, Vol. II（Richardson Dougall 編，GPO）",
+      "date": "1960",
+      "url": "https://history.state.gov/historicaldocuments/frus1945Berlinv02/d1307",
+      "note": "「your pet city」電報全文；編者註指京都，引 Stimson 與 Bundy《On Active Service》頁 625"
+    },
+    {
+      "title": "Telegram: The Secretary of War (Stimson) to the Acting Chairman of the Interim Committee (Harrison), 21 July 1945（Document 1308）",
+      "publisher": "U.S. Department of State, Office of the Historian, FRUS: The Conference of Berlin (Potsdam), 1945, Vol. II",
+      "date": "1960",
+      "url": "https://history.state.gov/historicaldocuments/frus1945Berlinv02/d1308",
+      "note": "回電全文「Aware of no factors to change my decision. On the contrary new factors here tend to confirm it.」"
+    },
+    {
+      "title": "Telegram: The Secretary of War (Stimson) to the Acting Chairman of the Interim Committee (Harrison), 23 July 1945（Document 1310）",
+      "publisher": "U.S. Department of State, Office of the Historian, FRUS: The Conference of Berlin (Potsdam), 1945, Vol. II",
+      "date": "1960",
+      "url": "https://history.state.gov/historicaldocuments/frus1945Berlinv02/d1310",
+      "note": "電文「always excluding the particular place against which I have decided. My decision has been confirmed by highest authority.」；編者註：指京都、最高當局即杜魯門，並引史汀生 7 月 22 日日記（杜魯門 strongly confirmed、阿諾德同意）"
+    },
+    {
+      "title": "Diary Note of President Harry S. Truman, 7/25/1945",
+      "publisher": "U.S. National Archives, DocsTeach（Harry S. Truman Library, HST-PSF, NAID 183568382）",
+      "date": "2022-08-04",
+      "url": "https://docsteach.org/document/diary-note-truman-7-25-1945/",
+      "note": "讀了全文轉錄：告訴史汀生目標是軍事目標與士兵水兵、不是婦女兒童；不能把炸彈丟在 old Capitol or the new；He & I are in accord；目標將是 purely military"
+    },
+    {
+      "title": "The Kyoto misconception",
+      "publisher": "Alex Wellerstein, Restricted Data: A Nuclear History Blog",
+      "date": "2014-08-08",
+      "url": "https://blog.nuclearsecrecy.com/2014/08/08/kyoto-misconception/",
+      "note": "讀了全文：4 月 27 日第一次會議與候選城市、4 月 28 日排序、5 月 10–11 日京都升第一、7 月 2 日京都目標資料、瞄準點與今梅小路、5 月 15 日保留區、小倉 6 月 27 日加入、格羅夫斯回憶（轉引 Rhodes 頁 640–641）、史汀生 6 月 1 日與 6 月 6 日、7 月 24 日日記、7 月 25 日命令加入長崎、杜魯門誤解的論點、Walker 與 Kelly、Malloy 書目；2026 年作者附記新書《The Most Awful Responsibility》（2025）"
+    },
+    {
+      "title": "Henry Stimson didn't go to Kyoto on his honeymoon",
+      "publisher": "Alex Wellerstein, Restricted Data: A Nuclear History Blog",
+      "date": "2023-07-24",
+      "url": "https://blog.nuclearsecrecy.com/2023/07/24/henry-stimson-didnt-go-to-kyoto-on-his-honeymoon/",
+      "note": "讀了全文：電影《奧本海默》的蜜月橋段（作者轉述，非逐字台詞）、1893 年婚禮與《紐約時報》報導、1926 年與 1929 年兩次造訪（文中 1926 年抵達日期寫 10 月 6 日又寫隔天 10 月 3 日，互相矛盾，本文只寫 10 月初）、七本傳記都沒提蜜月、報紙資料庫 2002 年起才出現、杜魯門原未邀史汀生去波茨坦、京都是杜魯門唯一參與的目標決定、作者的愧疚象徵解讀"
+    },
+    {
+      "title": "Why Nagasaki?",
+      "publisher": "Alex Wellerstein, Restricted Data: A Nuclear History Blog",
+      "date": "2013-08-09",
+      "url": "https://blog.nuclearsecrecy.com/2013/08/09/why-nagasaki/",
+      "note": "長崎在京都被劃掉後才進名單、8 月 9 日主目標小倉；1945-07-25 漢迪致史帕茲命令第 1、2 條原文"
+    },
+    {
+      "title": "The luck of Kokura",
+      "publisher": "Alex Wellerstein, Restricted Data: A Nuclear History Blog",
+      "date": "2014-08-22",
+      "url": "https://blog.nuclearsecrecy.com/2014/08/22/luck-kokura/",
+      "note": "8 月 9 日任務經過：10:44 到小倉、飛行日誌「obscured by heavy ground haze and smoke」、三次投彈航線看不到瞄準點、11:50 到長崎；小倉被遮的三種說法（天氣、8 月 8 日八幡燒夷彈轟炸的煙、煙幕）"
+    },
+    {
+      "title": "The Atomic Bomb and the End of World War II（Briefing Book #716）",
+      "publisher": "National Security Archive（William Burr 編）",
+      "date": "2020-08-04",
+      "url": "https://nsarchive.gwu.edu/briefing-book/nuclear-vault/2020-08-04/atomic-bomb-end-world-war-ii",
+      "note": "經 WebFetch 摘要讀文件 11、15、16、60A 的編者說明：保留區讓京都等城市免於一般轟炸、5 月 28–29 日名單仍為廣島京都新潟、7 月 25 日命令四個目標；未逐字核對，正文不引其原句"
+    },
+    {
+      "title": "Damage Caused by the Atomic Bombing",
+      "publisher": "長崎市（Kids Heiwa Nagasaki）",
+      "date": "未註明",
+      "url": "https://nagasakipeace.jp/en/reference/materials/kids/higai.html",
+      "note": "當時人口約 24 萬；到 1945 年 12 月底估計死亡 73,884 人、受傷 74,909 人，依 1950 年 7 月原爆資料保存委員會報告"
+    },
+    {
+      "title": "Henry L. Stimson",
+      "publisher": "維基百科（英文版，二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Henry_L._Stimson",
+      "note": "只取生卒、兩任戰爭部長、菲律賓總督、國務卿年份與掌管原子彈計畫；2026-12-11 查閱"
+    },
+    {
+      "title": "Langdon Warner",
+      "publisher": "維基百科（英文版，二手）",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Langdon_Warner",
+      "note": "只取華納被認為救了京都奈良、法隆寺與鎌倉站外等地的紀念碑、Otis Cary 1975 年的反駁；2026-12-11 查閱"
+    }
+  ]
+}
