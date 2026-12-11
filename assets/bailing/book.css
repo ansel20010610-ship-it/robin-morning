@@ -156,13 +156,6 @@ html.bl-bk-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播
 /* 字多放不進背面的框：整頁換 12 px、行距收一點（三隻用不到，給之後字多的種類） */
 .bl-bk-body.is-dense .bl-bk-p, .bl-bk-body.is-dense .bl-bk-row { font-size: 12px; line-height: 1.5; }
 
-/* 兩邊換頁的銅鈕（圓心對紙邊；book.js fit() 擺高度與圓心） */
-.bl-bk-arrow { position: absolute; z-index: 6; width: 44px; height: 88px; transition: opacity .25s; }
-.bl-bk-prev { left: 0; }
-.bl-bk-next { right: 0; }
-.bl-bk-arrow-svg { position: absolute; top: 29px; width: 30px; height: 30px; }
-.bl-bk-arrow.is-off { opacity: 0; pointer-events: none; }
-
 /* 頁頂：關閉 */
 .bl-bk-top { position: absolute; left: 0; right: 0; top: calc(var(--bl-bk-st) + 6px); height: 40px; z-index: 7; pointer-events: none; }
 .bl-bk-x { position: absolute; right: 10px; top: 0; width: 42px; height: 42px; pointer-events: auto; }

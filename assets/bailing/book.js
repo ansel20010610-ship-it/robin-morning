@@ -2,16 +2,17 @@
 // 資料只經 game.js（await G.ready() 後 G.dex／G.canEvolve／G.evolveNow／G.setRep／G.rename），字從 species.json 讀，這裡不抄字；
 // 生靈的圖一律經 art.js 讀（沒有自己圖的種借 molch2；替身不借剪影）。
 // 一種一頁，照圖鑑三階（v0 晚加選）：
-//   沒遇過＝沒有頁（編輯部自訂 12-10：往右只翻認得的種；目錄留空框〔社長 12-09 定沒遇過是空框〕，點了不翻）；只遇過＝鉛筆速寫頁（速寫、名字、遇見過的天氣）；
+//   沒遇過＝沒有頁（目錄留空框〔社長 12-09 定沒遇過是空框〕，點了不開）；只遇過＝鉛筆速寫頁（速寫、名字、遇見過的天氣）；
 //   收到＝銅版畫頁（試玩頁那張圖鑑紙：正面＝四籤、形態、名字／身長／脾氣、郵戳蠟印、名字三行、族、稀有度、出沒、進化；
 //   往下捲是同一張紙的背面＝出處、球探報告、蹤跡、生態）；研究滿＝同一頁預設換成手工上色（典藏籤這時才開）。
 //   異色籤只在收過異色時出（點一次換一色，只輪收過的色）；收過的形態可以切（art.js 只有典藏、異色帶形態）。
 // 代表那一隻：郵戳（日期、時刻、台中天氣）、大小、脾氣、名字。郵戳疊成一疊＝不只一隻，點那一疊換下一隻當代表；點名字原地改。
 // 靈露：水滴圖示，滴滿就在正面長按當場進化（G.evolveNow），翻到新的那一頁。
 // 異色會閃：異色那頁傾斜手機，光從牠身上滑過（照 motion.js tiltGrant 的做法；iPhone 在一次點擊裡問；沒有感測器就不閃）。
-// 翻頁：左右滑或兩邊銅鈕換一種（目錄＝第 0 頁，之後只排認得的種、照 species.json 的順序，最後傳說、古生靈）；左上銅鈕回目錄；
-//   目錄第一張是目錄頁（點一行跳到那一部分），每族兩張紙（進化線一排一條／不進化的），點小格跳過去。
-// 頁只畫此刻這一頁與左右各一頁（120 種不一次畫完），遠的從畫面拿下、記幾頁在手邊。
+// 沒有左右翻（社長 12-11 要拿掉：往下捲就都有了）：圖鑑只有往下捲的目錄——第一張是目錄頁（點一行跳到那一部分），
+//   接著隨行、每族兩張紙（進化線一排一條／不進化的）、溫室；點小格打開那一種的頁，傳說、古生靈在目錄頁點那一行打開；左上銅鈕回目錄
+//   （回到剛才捲到的地方）。頁的排法（slots）只當登記表用：目錄＝第 0 頁，之後認得的種、最後傳說、古生靈，不照順序翻。
+// 畫面上只放此刻這一頁（120 種不一次畫完），其他從畫面拿下、記幾頁在手邊。
 // 三、11（學會員）：兩頁（12-10 起排在認得的種之後、最後兩頁）——「傳說」（#/bailing/book/legends：一隻傳說一張紙，金框橢圓裡是牠（沒遇過＝空框、名字？？？），
 //   底下一句出現的時候，再底下牠留下的蹤跡一根一根擺著，不寫數字）與「古生靈」（#/bailing/book/amber：學會寄回來復原的那幾種，
 //   一個玻璃面的標本木盒，一種一格；沒復原的格子空著、標籤空白）。遇過的傳說、復原過的古生靈點了翻到牠那一頁。資料照 G.legends()／G.amber()／G.dex()。
@@ -167,10 +168,6 @@ function starsSvg(p, id) {
 
 // 圓銅鈕（試玩頁關閉鈕的那一圈）刻上不同的記號
 const brass = closeSvg.split("\n")[0]; // 關閉鈕的第一行＝銅圈本身
-const arrowSvg = (dir) => {
-  const d = dir < 0 ? "M19.4 11L13.4 17L19.4 23" : "M14.6 11L20.6 17L14.6 23";
-  return `${brass.replace('class="bl-x-svg"', 'class="bl-bk-arrow-svg"')}<path d="${d}" fill="none" stroke="#fff3c8" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(.4 .6)"/><path d="${d}" fill="none" stroke="#2a1704" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-};
 const tocSvg = (() => { // 目錄：九個小方格
   let sq = ""; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) sq += `<rect x="${f1(11.6 + c * 4)}" y="${f1(11.6 + r * 4)}" width="2.8" height="2.8" rx=".4"/>`;
   return `${brass}<g fill="#fff3c8" fill-opacity=".55" transform="translate(.4 .6)">${sq}</g><g fill="#2a1704">${sq}</g></svg>`;
@@ -366,11 +363,9 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   root.innerHTML = `${defsSvg()}<svg class="bl-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="bl-bk-night" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#2c4478"/><stop offset=".5" stop-color="#18284e"/><stop offset="1" stop-color="#0c1430"/></linearGradient><radialGradient id="bl-bk-parch" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#fbf3df"/><stop offset=".7" stop-color="#efe0bd"/><stop offset="1" stop-color="#dcc595"/></radialGradient><linearGradient id="bl-bk-dew" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#e4f0fb"/><stop offset=".45" stop-color="#8fb3d8"/><stop offset="1" stop-color="#3f6894"/></linearGradient><radialGradient id="bl-bk-medalg" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#f6dc9e"/><stop offset=".38" stop-color="#cf9f52"/><stop offset=".78" stop-color="#8d6526"/><stop offset="1" stop-color="#553a12"/></radialGradient><radialGradient id="bl-bk-lglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset=".5" stop-color="#ffc260" stop-opacity=".28"/><stop offset="1" stop-color="#ffb050" stop-opacity="0"/></radialGradient><radialGradient id="bl-bk-milk" cx=".4" cy=".36" r=".7"><stop offset="0" stop-color="#fffdf4"/><stop offset=".6" stop-color="#fbeccb"/><stop offset="1" stop-color="#e2c896"/></radialGradient><radialGradient id="bl-bk-milkd" cx=".4" cy=".36" r=".7"><stop offset="0" stop-color="#bfb8a8"/><stop offset=".7" stop-color="#8d8676"/><stop offset="1" stop-color="#6a6456"/></radialGradient><radialGradient id="bl-bk-egg" cx=".38" cy=".3" r=".78"><stop offset="0" stop-color="#fbf4e2"/><stop offset=".6" stop-color="#e7d6b2"/><stop offset="1" stop-color="#b59a6c"/></radialGradient><radialGradient id="bl-bk-moss" cx=".5" cy=".4" r=".55"><stop offset="0" stop-color="#5a6a36"/><stop offset=".7" stop-color="#3e4c26"/><stop offset="1" stop-color="#3e4c26" stop-opacity="0"/></radialGradient></defs></svg>
 <div class="bl-bk-desk" style="background-image:url('${WOOD}')"></div><div class="bl-bk-lamp"></div>
 <div class="bl-bk-view"><div class="bl-bk-track"></div></div>
-<button type="button" class="bl-bk-arrow bl-bk-prev" aria-label="上一頁">${arrowSvg(-1)}</button>
-<button type="button" class="bl-bk-arrow bl-bk-next" aria-label="下一頁">${arrowSvg(1)}</button>
 <div class="bl-bk-top"><button type="button" class="bl-bk-tocb" aria-label="目錄" hidden>${tocSvg}</button><button type="button" class="bl-bk-x" aria-label="關閉">${closeSvg}</button></div>`;
   const $ = (s) => root.querySelector(s);
-  const view = $(".bl-bk-view"), track = $(".bl-bk-track"), prev = $(".bl-bk-prev"), next = $(".bl-bk-next"), tocb = $(".bl-bk-tocb");
+  const view = $(".bl-bk-view"), track = $(".bl-bk-track"), tocb = $(".bl-bk-tocb");
 
   // 計時器與動畫都登記起來，離開時一次拆光
   let dead = false;
@@ -683,12 +678,12 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     return p;
   }
   function drop(i) { const p = built.get(i); if (!p) return; p.el.remove(); p.gone = true; if (p.io) { p.io.disconnect(); } built.delete(i); }
-  // 此刻這一頁與左右各一頁在畫面上；其他拿下，手邊最多留 KEEP 頁（目錄一直留著）
+  // 只有此刻這一頁在畫面上（沒有左右翻，不先備隔壁）；其他拿下，手邊最多留 KEEP 頁（目錄一直留著）
   function around() {
-    for (const j of [cur, cur + 1, cur - 1]) if (j >= 0 && j < slots.length) attach(j);
-    for (const [j, p] of built) if (Math.abs(j - cur) > 1 && p.el.isConnected && !p.transit) p.el.remove();
+    attach(cur);
+    for (const [j, p] of built) if (j !== cur && p.el.isConnected && !p.transit) p.el.remove();
     if (built.size > KEEP) {
-      const far = [...built.keys()].filter((j) => j !== 0 && Math.abs(j - cur) > 1).sort((a, b) => Math.abs(b - cur) - Math.abs(a - cur));
+      const far = [...built.keys()].filter((j) => j !== 0 && j !== cur).sort((a, b) => Math.abs(b - cur) - Math.abs(a - cur));
       far.slice(0, built.size - KEEP).forEach(drop);
     }
   }
@@ -898,7 +893,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     // 進化出來的那一種可能是第一次認得：頁序重排（新的一種排在後面，這一頁的位置照理不變；變了就整排重放）
     slots = makeSlots();
     const ci = idxOf(from);
-    if (ci !== cur && ci >= 0) { drop(cur); cur = ci; track.style.transform = `translateX(${-cur * W}px)`; attach(cur); arrows(); }
+    if (ci !== cur && ci >= 0) { drop(cur); cur = ci; track.style.transform = `translateX(${-cur * W}px)`; attach(cur); topBar(); }
     const j = idxOf(r.to);
     if (j >= 0) await jump(j);
     drop(p.i); // 進化前那一頁（靈露用掉了）重畫
@@ -907,51 +902,37 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     if (ng) { ng.style.opacity = "0.9"; play(ng, [{ opacity: 0.9 }, { opacity: 0 }], { duration: 1100, easing: "ease-out" }); }
   }
 
-  // ——— 換頁 ———
-  function arrows(n = cur) {
-    prev.classList.toggle("is-off", n <= 0); next.classList.toggle("is-off", n >= slots.length - 1);
-    prev.tabIndex = n <= 0 ? -1 : 0; next.tabIndex = n >= slots.length - 1 ? -1 : 0;
-    tocb.hidden = n === 0;
-  }
+  // ——— 換頁（只有「打開一頁」與「回目錄」，沒有左右翻） ———
+  function topBar(n = cur) { tocb.hidden = n === 0; }
   function setHash(n) {
     try { history.replaceState(history.state, "", n === 0 ? "#/bailing/book" : `#/bailing/book/${slots[n].id}`); } catch { /* ignore */ }
   }
   let moving = false;
-  // 隔壁一頁（左右滑、銅鈕）
-  async function go(n, from) {
-    n = clamp(n, 0, slots.length - 1);
-    attach(n);
-    const to = `translateX(${-n * W}px)`, start = from ?? `translateX(${-cur * W}px)`;
-    if (n !== cur) setHash(n);
-    cur = n; arrows(); syncGleam();
-    moving = true; track.classList.add("is-moving");
-    await play(track, [{ transform: start }, { transform: to }], { duration: 320, easing: "cubic-bezier(.25,.8,.3,1)" });
-    if (dead) return;
-    track.style.transform = to;
-    track.classList.remove("is-moving"); moving = false;
-    around();
-  }
-  // 跳到遠的一頁（目錄的小格、進化）：先把那一頁擺在隔壁滑過去，到了再在同一格換回牠真正的位置（不會飛過中間幾十頁）
+  let tocAt = null; // 從目錄打開一頁時記下目錄捲到哪、開的是哪一種：按回目錄就回到原處
+  // 打開一頁（目錄的小格、目錄頁的傳說／古生靈、進化）或回目錄：新的一頁在原處淡入、往上浮一點，舊的直接收走
   async function jump(n) {
     if (moving || n === cur || n < 0 || n >= slots.length) return;
     const from = slots[cur]?.id;
-    const dir = n > cur ? 1 : -1, via = cur + dir;
     moving = true;
-    if (via !== n) { const nb = built.get(via); if (nb?.el.isConnected) nb.el.remove(); }
+    if (cur === 0) tocAt = { top: built.get(0)?.el.scrollTop || 0, id: slots[n].id };
     const p = attach(n);
-    if (n === 0 && from) { const c = p.el.querySelector(`.bl-bk-cell[data-go="${CSS.escape(from)}"]`), lf = c?.closest(".bl-bk-tocleaf"); if (lf) p.el.scrollTop = lf.offsetTop; } // 回目錄：翻到剛才那一種所在的那一族
-    p.transit = true; p.el.style.left = `${via * W}px`;
-    arrows(n); setHash(n);
+    if (n === 0) {
+      if (tocAt && tocAt.id === from) p.el.scrollTop = tocAt.top; // 從目錄開的那一頁回來：回到剛才捲到的地方
+      else if (from) { const c = p.el.querySelector(`.bl-bk-cell[data-go="${CSS.escape(from)}"]`), lf = c?.closest(".bl-bk-tocleaf"); if (lf) p.el.scrollTop = lf.offsetTop; } // 不是從目錄開的（網址直開、進化）：到那一種所在的那一族
+      tocAt = null;
+    }
+    p.transit = true;
+    topBar(n); setHash(n);
     await capped(p.ready || Promise.resolve(), 1200);
     if (dead) return;
-    track.classList.add("is-moving");
-    await play(track, [{ transform: `translateX(${-cur * W}px)` }, { transform: `translateX(${-via * W}px)` }], { duration: 380, easing: "cubic-bezier(.25,.8,.3,1)" });
-    if (dead) return;
-    p.el.style.left = `${n * W}px`; track.style.transform = `translateX(${-n * W}px)`; // 同一格換回去，畫面不動
-    p.transit = false;
+    p.el.style.opacity = "0";
+    track.style.transform = `translateX(${-n * W}px)`;
     cur = n;
-    track.classList.remove("is-moving"); moving = false;
     around(); syncGleam();
+    await play(p.el, [{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 300, easing: "cubic-bezier(.25,.8,.3,1)" });
+    if (dead) return;
+    p.el.style.opacity = ""; p.el.style.transform = "";
+    p.transit = false; moving = false;
   }
   // 目錄頁的一行：同一欄裡的紙捲過去；傳說、古生靈翻到那一頁
   function goIx(p, ix) {
@@ -963,39 +944,18 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   }
   function pageOf(t) { const el = t?.closest?.(".bl-bk-panel"); return el ? built.get(Number(el.dataset.i)) || null : null; }
 
-  // 左右滑：只接橫向的拖（直向交給紙的捲動，panel 是 touch-action: pan-y）；按住不動＝長按
-  let drag = null, dragged = false;
+  // 按住不動＝長按（進化）；手指一動就算捲動，放掉長按。沒有左右滑（社長 12-11）
   function down(e) {
     held = false;
     if (moving || (e.pointerType === "mouse" && e.button !== 0)) return;
     if (e.target instanceof Element && e.target.closest(".bl-bk-in")) return;
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), on: false, dx: 0 };
-    dragged = false;
     startPress(e);
   }
   function move(e) {
     if (press && e.pointerId === press.id && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 10) endPress();
-    if (!drag || e.pointerId !== drag.id) return;
-    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (!drag.on) {
-      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.2) { drag.on = true; dragged = true; endPress(); track.classList.add("is-moving"); attach(cur - 1 >= 0 ? cur - 1 : cur); attach(Math.min(slots.length - 1, cur + 1)); try { view.setPointerCapture(e.pointerId); } catch { /* ignore */ } }
-      else if (Math.abs(dy) > 10) { drag = null; return; }
-      else return;
-    }
-    const edge = (dx > 0 && cur === 0) || (dx < 0 && cur === slots.length - 1);
-    drag.dx = edge ? dx / 3 : dx;
-    track.style.transform = `translateX(${f1(-cur * W + drag.dx)}px)`;
   }
-  function up(e, cancel) {
+  function up(e) {
     if (press && e.pointerId === press.id) endPress();
-    if (!drag || e.pointerId !== drag.id) return;
-    const d = drag; drag = null;
-    if (!d.on) return;
-    const v = d.dx / Math.max(1, performance.now() - d.t);
-    let n = cur;
-    if (!cancel && (d.dx < -W * 0.18 || v < -0.45)) n = cur + 1;
-    else if (!cancel && (d.dx > W * 0.18 || v > 0.45)) n = cur - 1;
-    go(n, `translateX(${f1(-cur * W + d.dx)}px)`);
   }
 
   // ——— 目錄：看到哪一張紙才讀那一張的小圖 ———
@@ -1041,11 +1001,6 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   function fit() {
     dims();
     for (const [, p] of built) relayout(p);
-    // 兩邊的銅鈕：圓心對紙的左右邊緣，高度在紙的正中
-    const top = view.offsetTop + (SH * k) / 2 - 44, lx = (W - SW * k) / 2;
-    prev.style.top = next.style.top = `${f1(top)}px`;
-    prev.querySelector("svg").style.left = `${f1(lx - 15)}px`;
-    next.querySelector("svg").style.right = `${f1(lx - 15)}px`;
     track.style.transform = `translateX(${-cur * W}px)`;
   }
   // 背面：段落之間的空依字數分（最多 22 px），整塊在框裡上下置中；放不下才換成 12 px 的密排
@@ -1084,9 +1039,6 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     if (!(t instanceof Element) || t.closest(".bl-bk-in")) return;
     if (t.closest(".bl-bk-x")) { location.hash = opts.back || "#/bailing"; return; }
     if (t.closest(".bl-bk-tocb")) { if (!moving) jump(0); return; }
-    if (t.closest(".bl-bk-prev")) { if (!moving) go(cur - 1); return; }
-    if (t.closest(".bl-bk-next")) { if (!moving) go(cur + 1); return; }
-    if (dragged) { dragged = false; return; }
     if (held) { held = false; return; } // 長按進化放手的那一下
     const p = pageOf(t);
     if (!p || moving) return;
@@ -1156,7 +1108,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
       if (dead) return;
       dims();
       fit();
-      arrows();
+      topBar();
       const p = attach(cur);
       await capped(p.ready, 4500);
       if (dead) return;
@@ -1168,7 +1120,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   })();
 
   return function teardown() {
-    dead = true; drag = null; press = null;
+    dead = true; press = null;
     if (askMod) askMod.closeAsk();
     timers.forEach(clearTimeout); timers.clear();
     anims.forEach((a) => { try { a.cancel(); } catch { /* ignore */ } }); anims.clear();
