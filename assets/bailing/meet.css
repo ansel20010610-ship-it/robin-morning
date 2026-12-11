@@ -168,9 +168,10 @@
 .bl-mt-il { left: 0; z-index: 2; will-change: transform; }
 .bl-mt-cn { z-index: 3; }
 .bl-mt-il-t, .bl-mt-cn-in { position: absolute; left: 0; top: 0; transform: translateX(-50%); }
-.bl-mt-il-t, .bl-mt-cn-t, .bl-mt-dl { display: block; height: 15px; padding: 0 3px; font-family: "Shippori Mincho B1", "Noto Serif TC", serif; font-weight: 700; font-size: 12px; line-height: 15px;
-  letter-spacing: 0; white-space: nowrap; color: #24170b; background: linear-gradient(180deg, #faf5e8, #e9dfc8); border-radius: 1px;
-  box-shadow: inset 0 0 0 .6px rgba(36, 23, 11, .5), 0 1px 1.5px rgba(30, 16, 4, .45); pointer-events: none; }
+/* 紙籤：深色漆底、描金字、一道細金邊（像托盤與鏡框上的小銅牌；12-11 起不用白底） */
+.bl-mt-il-t, .bl-mt-cn-t, .bl-mt-dl { display: block; height: 15px; padding: 0 3px; font-family: "Shippori Mincho B1", "Noto Serif TC", serif; font-weight: 600; font-size: 12px; line-height: 15px;
+  letter-spacing: 0; white-space: nowrap; color: #f1d68e; text-shadow: 0 1px 0 rgba(0, 0, 0, .6); background: linear-gradient(180deg, #3b2513, #1f1208); border-radius: 2px;
+  box-shadow: inset 0 0 0 .6px rgba(232, 196, 120, .7), inset 0 1px 0 rgba(255, 230, 170, .18), 0 1px 2px rgba(0, 0, 0, .55); pointer-events: none; }
 .bl-mt-dl { position: absolute; left: 50%; transform: translateX(-50%); font-style: normal; }
 .bl-mt-rt { position: absolute; right: calc(100% + 7px); top: 28px; font-family: "Shippori Mincho B1", "Noto Serif TC", serif; font-weight: 700; font-size: 12px; line-height: 16px;
   letter-spacing: .12em; white-space: nowrap; color: #f2d48a; text-shadow: 0 1px 1px rgba(20, 10, 2, .9), 0 0 3px rgba(20, 10, 2, .5); pointer-events: none; }
