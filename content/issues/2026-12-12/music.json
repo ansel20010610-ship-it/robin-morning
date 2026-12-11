@@ -1,0 +1,249 @@
+{
+ "column": "music",
+ "date": "2026-12-12",
+ "title": "馬勒《第五號》的慢板：7 分鐘，還是 15 分鐘",
+ "dek": "同一個樂章，1926 年的錄音約 7 分鐘，後來有人拉到 15 分鐘。到底該多慢？",
+ "brief": "馬勒《第五號交響曲》的慢樂章 Adagietto，1926 年的錄音約 7 分鐘，後來有人拉到 15 分鐘。傳說它是馬勒寫給妻子阿爾瑪的情書，但這說法來自指揮 Mengelberg 的轉述。它在 1968 年甘迺迪的葬禮和電影《魂斷威尼斯》裡都響過。",
+ "topic_key": "music:mahler-5",
+ "updated_at": "2026-12-12T00:51:26+08:00",
+ "spoiler": null,
+ "disclaimer": null,
+ "form": "number",
+ "voice": "listener",
+ "hero": {
+  "type": "figure",
+  "id": "hero",
+  "kind": "portrait",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Photo_of_Gustav_Mahler_by_Moritz_N%C3%A4hr_07.jpg/1280px-Photo_of_Gustav_Mahler_by_Moritz_N%C3%A4hr_07.jpg",
+  "width": 1280,
+  "height": 1805,
+  "alt": "一張黑白照片：一個男人站在有石製飾帶的牆前，臉轉向右邊望向畫面外；他戴著圓框細邊眼鏡，頭髮濃密蓬亂，穿著三件式深色西裝，繫著蝴蝶結領結，兩手各插在褲袋裡。",
+  "caption": "莫里茨・內爾（Moritz Nähr）拍攝的馬勒（Gustav Mahler），1907 年，攝於維也納歌劇院（Hofoper）的前廳。《第五號交響曲》是馬勒 1901 至 1902 年夏天寫的，這張照片是幾年之後，他離開這家歌劇院那一年。",
+  "credit": "Moritz Nähr；影像見 Mahler Foundation 年表頁，經 Wikimedia Commons 上傳",
+  "license": "Public domain",
+  "license_url": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Photo_of_Gustav_Mahler_by_Moritz_N%C3%A4hr_07.jpg",
+  "made": "1907"
+ },
+ "body": [
+  {
+   "type": "p",
+   "text": "**7 分鐘**。1926 年，荷蘭指揮 **Mengelberg** 錄下馬勒《第五號交響曲》裡的一個慢樂章，唱片上的長度約 7 分鐘。幾十年後，卡拉揚（Herbert von Karajan）帶柏林愛樂錄同一個樂章，用了 11 分 53 秒。Haitink 1988 年錄的是 13 分 55 秒，Scherchen 1964 年在費城的現場是 15 分 15 秒。同一首曲子，同樣的音符，時間差了一倍多。"
+  },
+  {
+   "type": "p",
+   "text": "這個樂章叫 **Adagietto**，義大利文「小小的慢板」。作曲的是 馬勒（Gustav Mahler，1860–1911），奧地利人，在世時更出名的是指揮。《第五號交響曲》是他 1901、1902 兩個夏天寫的，大部分在奧地利湖邊的度假小屋。交響曲是給整個樂團的大曲子，分成幾個「樂章」，像一本書的幾章；這首有五個樂章，Adagietto 排第四。"
+  },
+  {
+   "type": "p",
+   "text": "它特別的地方，耳朵一下就聽得出來。別的樂章編制龐大，這一章只留弦樂和一把豎琴，其他樂器全部退場，聽起來特別單薄，也特別貼近。全曲最後的終曲，還會把它的主題拿來再用一次。維基百科說，它可能是馬勒最有名、也最常被演出的作品。"
+  },
+  {
+   "type": "svg",
+   "title": "同一個樂章，從 7 分鐘到 15 分鐘",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 290\" role=\"img\" aria-label=\"橫條圖，比較馬勒《第五號交響曲》Adagietto 樂章的演奏長度：Mengelberg 1926 年 7 分 15 秒，Rattle 9 分 32 秒，Karajan 1973 年 11 分 53 秒，Haitink 1988 年 13 分 55 秒，Scherchen 1964 年現場 15 分 15 秒。最短的 Mengelberg 一條畫成酒紅色，約為最長那條的一半。\"><text class=\"ink\" x=\"16\" y=\"24\" font-size=\"14\" font-weight=\"bold\">同一個慢板樂章，演奏要花多久</text><text class=\"muted\" x=\"16\" y=\"44\" font-size=\"11\">《第五號交響曲》第四樂章 Adagietto，單位：分：秒</text><line class=\"muted\" x1=\"214.0\" y1=\"58\" x2=\"214.0\" y2=\"262\" stroke-width=\"1\"/><text class=\"muted\" x=\"214.0\" y=\"278\" font-size=\"10\" text-anchor=\"middle\">0 分</text><line class=\"muted\" x1=\"334.0\" y1=\"58\" x2=\"334.0\" y2=\"262\" stroke-width=\"1\"/><text class=\"muted\" x=\"334.0\" y=\"278\" font-size=\"10\" text-anchor=\"middle\">5 分</text><line class=\"muted\" x1=\"454.0\" y1=\"58\" x2=\"454.0\" y2=\"262\" stroke-width=\"1\"/><text class=\"muted\" x=\"454.0\" y=\"278\" font-size=\"10\" text-anchor=\"middle\">10 分</text><line class=\"muted\" x1=\"574.0\" y1=\"58\" x2=\"574.0\" y2=\"262\" stroke-width=\"1\"/><text class=\"muted\" x=\"574.0\" y=\"278\" font-size=\"10\" text-anchor=\"middle\">15 分</text><text class=\"ink\" x=\"16\" y=\"79\" font-size=\"12\">Mengelberg 1926</text><text class=\"muted\" x=\"16\" y=\"93\" font-size=\"10\">阿姆斯特丹 Concertgebouw 管弦樂團</text><rect class=\"accent\" x=\"214\" y=\"64\" width=\"174.0\" height=\"30\"/><text class=\"ink\" x=\"394.0\" y=\"84\" font-size=\"13\" font-weight=\"bold\">7:15</text><text class=\"ink\" x=\"16\" y=\"119\" font-size=\"12\">Rattle</text><text class=\"muted\" x=\"16\" y=\"133\" font-size=\"10\">柏林愛樂</text><rect class=\"soft\" x=\"214\" y=\"104\" width=\"228.8\" height=\"30\"/><text class=\"ink\" x=\"448.8\" y=\"124\" font-size=\"13\" font-weight=\"bold\">9:32</text><text class=\"ink\" x=\"16\" y=\"159\" font-size=\"12\">Karajan 1973</text><text class=\"muted\" x=\"16\" y=\"173\" font-size=\"10\">柏林愛樂</text><rect class=\"soft\" x=\"214\" y=\"144\" width=\"285.2\" height=\"30\"/><text class=\"ink\" x=\"505.2\" y=\"164\" font-size=\"13\" font-weight=\"bold\">11:53</text><text class=\"ink\" x=\"16\" y=\"199\" font-size=\"12\">Haitink 1988</text><text class=\"muted\" x=\"16\" y=\"213\" font-size=\"10\">柏林愛樂</text><rect class=\"soft\" x=\"214\" y=\"184\" width=\"334.0\" height=\"30\"/><text class=\"ink\" x=\"554.0\" y=\"204\" font-size=\"13\" font-weight=\"bold\">13:55</text><text class=\"ink\" x=\"16\" y=\"239\" font-size=\"12\">Scherchen 1964 現場</text><text class=\"muted\" x=\"16\" y=\"253\" font-size=\"10\">費城管弦樂團</text><rect class=\"soft\" x=\"214\" y=\"224\" width=\"366.0\" height=\"30\"/><text class=\"ink\" x=\"586.0\" y=\"244\" font-size=\"13\" font-weight=\"bold\">15:15</text></svg>",
+   "caption": "原創示意：長度取自唱片曲目表與維基百科，同一曲目各處寫法略有出入（Mengelberg 1926 年一面，Pristine 曲目表 7:15、維基百科 7:04，圖用 7:15）。Rattle 9:32 見 Apple Music Classical；Karajan 11:53 見 Deutsche Grammophon STAGE+；Haitink 13:55（柏林愛樂，1988）與 Scherchen 15:15（費城管弦樂團現場，1964）見英文維基百科，未另核對。",
+   "credit": "原創圖解；數據來源 Pristine Classical、Apple Music Classical、Deutsche Grammophon、英文維基百科"
+  },
+  {
+   "type": "h",
+   "text": "為什麼差一倍"
+  },
+  {
+   "type": "p",
+   "text": "因為馬勒在譜上只寫了一個德文詞：**Sehr langsam**，「很慢」。沒有寫幾分鐘，所以每個指揮自己決定。後來的錄音多半往慢的方向走，像 Rattle 是 9 分 32 秒，卡拉揚是 11 分 53 秒。"
+  },
+  {
+   "type": "p",
+   "text": "那 7 分鐘從哪來？維基百科和 Mahler Foundation（介紹馬勒的基金會）都寫：馬勒本人和 Mengelberg 演這一章，大約 7 分鐘。但找得到的都是二手說法，沒有馬勒自己的計時紀錄。Mengelberg 是馬勒的好友，1902 年認識他；1895 到 1945 年管阿姆斯特丹的 Concertgebouw 管弦樂團，1920 年還辦過九場音樂會的馬勒音樂節。Pristine 公司重製他 1926 年的唱片，在冊子裡說，這個明顯更快的速度，讓樂章呈現出和後來詮釋者很不一樣的面貌。"
+  },
+  {
+   "type": "figure",
+   "id": "f1",
+   "kind": "photo",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/MengelbergMahlerDiepenbrock1906.jpg/1280px-MengelbergMahlerDiepenbrock1906.jpg",
+   "width": 1280,
+   "height": 1221,
+   "alt": "一頁褐色相簿，中間貼著一張泛黃的老照片：三個穿深色長大衣、戴帽子的男人並肩走在一條空曠的沙土路上，路旁是灌木和樹叢，天空空白；照片下緣有手寫的地名和「1906」。",
+   "caption": "1906 年 3 月，Mengelberg、馬勒與 Alphons Diepenbrock 三人在荷蘭的 Valkeveen（Commons 說明如此寫，三人的站位未註明）。Mengelberg 是阿姆斯特丹 Concertgebouw 管弦樂團的指揮，1902 年與馬勒結識，後來在 Concertgebouw 立下演馬勒作品的傳統；Adagietto 的「情書」說法，就是他留下的。",
+   "credit": "不詳攝影者；荷蘭國家博物館（Rijksmuseum）館藏 RP-F-2015-4-11-2，經 Wikimedia Commons 上傳",
+   "license": "Public domain",
+   "license_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:MengelbergMahlerDiepenbrock1906.jpg",
+   "made": "1906-03"
+  },
+  {
+   "type": "h",
+   "text": "「情書」的說法"
+  },
+  {
+   "type": "p",
+   "text": "這個樂章還有個更出名的說法：它是馬勒寫給妻子的情書。**阿爾瑪**（Alma Schindler）小馬勒將近 20 歲，兩人 1901 年 11 月 7 日在一個沙龍裡認識，1902 年 3 月 9 日結婚。婚後那個夏天，阿爾瑪懷著他們的第一個孩子。"
+  },
+  {
+   "type": "p",
+   "text": "說法的來源是 Mengelberg。他在自己的樂譜上留了筆記，說這個樂章是馬勒向阿爾瑪示愛。Mahler Foundation 的導聽頁寫得很小心：是 Mengelberg「聲稱」阿爾瑪告訴他，馬勒在兩人交往時，把寫好的手稿當情書寄給她。拉格朗日（Henry-Louis de La Grange）就問過：如果是真的，阿爾瑪為什麼在她談馬勒的文字裡，一次都沒提過？"
+  },
+  {
+   "type": "p",
+   "text": "另一條線索是一首小詩。維基百科說，依阿爾瑪寫給 Mengelberg 的一封信，馬勒留下了這首詩，被手抄在 Mengelberg 的指揮譜上，現在收在荷蘭音樂研究所。"
+  },
+  {
+   "type": "quote",
+   "text": "我多麼愛你，你是我的太陽，\n我沒辦法用言語告訴你。\n我只能向你訴說我的思念，\n還有我的愛，我的狂喜！",
+   "cite": "傳為馬勒留給阿爾瑪的詩。依英文維基百科，詩句出自阿爾瑪寫給 Mengelberg 的信，並由 Mengelberg 手抄在他的指揮譜裡（荷蘭音樂研究所藏）；未能核對原件。本文自譯",
+   "original": "Wie ich Dich liebe, Du meine Sonne, / ich kann mit Worten Dir's nicht sagen. / Nur meine Sehnsucht kann ich Dir klagen / und meine Liebe, meine Wonne!"
+  },
+  {
+   "type": "p",
+   "text": "Mahler Foundation 也寫到，拉得慢到讓人難受，這章聽起來會像輓歌；另一種聽法，則把它當成愛的痛苦的傾訴，要很慢才說得出來。"
+  },
+  {
+   "type": "h",
+   "text": "首演：沒有人聽懂"
+  },
+  {
+   "type": "p",
+   "text": "《第五號》1904 年 10 月 18 日在德國科隆首演，馬勒親自指揮，排練兩天也都是他帶。聽眾被不尋常的形式和情緒的強度弄糊塗了，樂評也不買帳。事後馬勒說：「Nobody understood the work. I would like to be able to conduct it for the first time again but fifty years after my death!」意思是：沒有人懂這首曲子，我真希望能在死後五十年，再首演一次。"
+  },
+  {
+   "type": "p",
+   "text": "慢樂章比全曲先紅。1909 年 8 月 31 日，倫敦 Proms 音樂節演了單獨一章 Adagietto，是這章的英國首演；整首《第五號》的英國首演，要等到 1945 年，差了 36 年。"
+  },
+  {
+   "type": "h",
+   "text": "你可能在哪裡聽過"
+  },
+  {
+   "type": "p",
+   "text": "最多人聽過的是電影。1971 年，義大利導演維斯康提（Luchino Visconti）拍了《魂斷威尼斯》（Death in Venice），片中男主角從原著的作家改成作曲家，配樂用馬勒第三號和第五號。Adagietto 在片頭，也在片尾：最後一幕，男主角走進海裡的時候，它響起來。維基百科說，這部片讓它走到了不聽古典樂的人面前。"
+  },
+  {
+   "type": "p",
+   "text": "另一個場合是葬禮。1968 年 6 月 8 日，美國參議員羅伯特・甘迺迪（Robert F. Kennedy）遇刺三天後，紐約聖派翠克大教堂舉行他的葬禮彌撒，伯恩斯坦（Leonard Bernstein）指揮紐約愛樂的成員演奏了這一章。音樂學者 Jeremy Barham 說，九一一之後的追悼場合也常用它，這章在大眾心裡，慢慢累積出「輓歌」的意思。"
+  },
+  {
+   "type": "p",
+   "text": "下面放的是卡拉揚指揮柏林愛樂的版本，Deutsche Grammophon 發行，這章 11 分 53 秒。DG 說這是他和柏林愛樂「傳奇」合作之一，引《企鵝指南》的評語：「one of the most beautiful and intense versions」，最美、最強烈的版本之一。"
+  },
+  {
+   "type": "music",
+   "composer": "馬勒（Gustav Mahler）",
+   "work": "升 C 小調第五號交響曲（第四樂章 Adagietto）",
+   "work_original": "Symphony No. 5 in C-sharp minor, IV. Adagietto. Sehr langsam",
+   "composed": "1901–1902",
+   "performers": "赫伯特・馮・卡拉揚（Herbert von Karajan）指揮 柏林愛樂",
+   "recording": "Deutsche Grammophon，1973 年（錄音日期待核對）",
+   "duration": "Adagietto 約 12 分鐘（11:53）；全曲約 74 分鐘",
+   "movements": [
+    "I. Trauermarsch. In gemessenem Schritt",
+    "II. Stürmisch bewegt, mit größter Vehemenz",
+    "III. Scherzo. Kräftig, nicht zu schnell",
+    "IV. Adagietto. Sehr langsam",
+    "V. Rondo-Finale. Allegro"
+   ],
+   "spotify": {
+    "album": "",
+    "tracks": [],
+    "query": "Mahler Symphony No. 5 Adagietto Karajan Berliner Philharmoniker",
+    "artist_hint": "Karajan",
+    "track_filter": [
+     "Adagietto"
+    ]
+   }
+  }
+ ],
+ "sources": [
+  {
+   "title": "Symphony No. 5 (Mahler)",
+   "publisher": "英文維基百科",
+   "date": "未註明",
+   "url": "https://en.wikipedia.org/wiki/Symphony_No._5_(Mahler)",
+   "note": "1901–1902 年寫作、1904 年科隆首演、Adagietto 只用弦樂與豎琴、Sehr langsam、各版本長度（Mengelberg 1926 年 7:04、Rattle 9½ 分、Haitink 13:55、Scherchen 15:15）、「馬勒與 Mengelberg 約 7 分鐘」（頁面轉引 Daan Admiraal 2007 的個人網頁，未能打開）、阿爾瑪寫給 Mengelberg 的信與詩、1968 年甘迺迪葬禮、1971 年《魂斷威尼斯》；2026-12-11 查閱"
+  },
+  {
+   "title": "Movement 4: Adagietto. Sehr langsam",
+   "publisher": "Mahler Foundation",
+   "date": "未註明",
+   "url": "https://www.mahlerfoundation.org/?p=410",
+   "note": "Sehr langsam、「馬勒與 Mengelberg 約 7 分鐘」「近 12 分鐘」（與維基百科幾乎同文）、阿爾瑪致 Mengelberg 的信、Mengelberg 在指揮譜上寫的批註；2026-12-11 查閱"
+  },
+  {
+   "title": "Listening Guide – Movement 4: Adagietto. Sehr langsam",
+   "publisher": "Mahler Foundation",
+   "date": "未註明",
+   "url": "https://www.mahlerfoundation.org/?p=24722",
+   "note": "Mengelberg「聲稱」阿爾瑪告訴過他；拉格朗日（La Grange）質疑阿爾瑪為何從沒在回憶文字裡提過；太慢會像輓歌；2026-12-11 查閱"
+  },
+  {
+   "title": "1904 Concert Cologne 18-10-1904 – Symphony No. 5 (Premiere)",
+   "publisher": "Mahler Foundation",
+   "date": "未註明",
+   "url": "https://mahlerfoundation.org/?p=5243",
+   "note": "1904 年 10 月 18 日科隆 Gürzenich 首演、馬勒指揮、排練兩天、馬勒事後的話「Nobody understood the work…」；2026-12-11 查閱"
+  },
+  {
+   "title": "Listen to Beethoven, Franck and Mahler",
+   "publisher": "荷蘭皇家音樂廳管弦樂團（Royal Concertgebouw Orchestra）",
+   "date": "2026-03-03",
+   "url": "https://www.concertgebouworkest.nl/en/audio-video/audio/listen-to-beethoven-franck-and-mahler/",
+   "note": "sehr langsam、《魂斷威尼斯》、「Mengelberg 據說聽阿爾瑪說 Adagietto 是馬勒向她示愛」；2026-12-11 查閱"
+  },
+  {
+   "title": "Mengelberg Columbia Concertgebouw Recordings, Volume 2 (1926–32)（PASC616 冊子）",
+   "publisher": "Pristine Classical",
+   "date": "未註明",
+   "url": "https://s3-eu-west-1.amazonaws.com/pristine-classical-storage-new/covers/PASC616.pdf",
+   "note": "Adagietto 1926 年 5 月錄音、曲目表列 7:15、Columbia L 1768、「conductor's only commercial recording of a Mahler work」「notably faster pacing」；2026-12-11 查閱"
+  },
+  {
+   "title": "Willem Mengelberg",
+   "publisher": "英文維基百科",
+   "date": "未註明",
+   "url": "https://en.wikipedia.org/wiki/Willem_Mengelberg",
+   "note": "生卒年、1895–1945 任 Concertgebouw 首席指揮、1902 年與馬勒結識、1920 年馬勒音樂節、留下 Adagietto 唱片；2026-12-11 查閱"
+  },
+  {
+   "title": "Alma Mahler",
+   "publisher": "英文維基百科",
+   "date": "未註明",
+   "url": "https://en.wikipedia.org/wiki/Alma_Mahler",
+   "note": "阿爾瑪 1879 年生、1901 年 11 月初識馬勒、1902 年 3 月 9 日結婚；2026-12-11 查閱"
+  },
+  {
+   "title": "Gustav Mahler",
+   "publisher": "英文維基百科",
+   "date": "未註明",
+   "url": "https://en.wikipedia.org/wiki/Gustav_Mahler",
+   "note": "馬勒 1860–1911、1897 年任維也納宮廷歌劇院（Hofoper）總監、1907 年離任、Maiernigg 夏季作曲、親自指揮《第五號》與《第六號》首演；2026-12-11 查閱"
+  },
+  {
+   "title": "Death in Venice (film)",
+   "publisher": "英文維基百科",
+   "date": "未註明",
+   "url": "https://en.wikipedia.org/wiki/Death_in_Venice_(film)",
+   "note": "1971 年義大利導演維斯康提（Luchino Visconti）電影、男主角阿申巴赫改成作曲家、配樂用馬勒第三與第五號、Adagietto 在片頭與片尾；2026-12-11 查閱"
+  },
+  {
+   "title": "Mahler at St. Patrick's",
+   "publisher": "Persuasion（社群文章）",
+   "date": "未註明",
+   "url": "https://www.persuasion.community/p/mahler-at-st-patricks",
+   "note": "1968 年 6 月 8 日羅伯特・甘迺迪葬禮上伯恩斯坦指揮紐約愛樂成員演奏 Adagietto（只讀到這一頁的摘錄，未見演奏長度）；2026-12-11 查閱"
+  },
+  {
+   "title": "Mahler: Symphony No. 5（Rattle／柏林愛樂）",
+   "publisher": "Apple Music Classical",
+   "date": "未註明",
+   "url": "https://classical.music.apple.com/us/album/769122089",
+   "note": "Adagietto 9:32；Warner Classics 2009 年版權、2010 年 2 月 15 日發行；2026-12-11 查閱"
+  },
+  {
+   "title": "Mahler: Symphony No. 5（Karajan／柏林愛樂）",
+   "publisher": "Deutsche Grammophon STAGE+",
+   "date": "未註明",
+   "url": "https://www.stage-plus.com/audio/album_85M64TBDBSOJGC1J6O",
+   "note": "曲目表：Adagietto 11:53、全曲 1 小時 14 分；頁面未寫錄音日期；2026-12-11 查閱"
+  }
+ ]
+}
