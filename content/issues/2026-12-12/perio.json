@@ -1,0 +1,324 @@
+{
+  "column": "perio",
+  "date": "2026-12-12",
+  "title": "你標「差」的牙，5 年後掉得跟「好」一樣少",
+  "dek": "1996 年就有人說，初診預後除了「好」，其他幾級都預測不準。26 年後倫敦拿同一套系統重測 5 年，標「無望」的牙掉了多少？",
+  "brief": "McGuire 和 Nunn 追蹤一批維護期病人，發現初診預後只有「好」那一級準。2022 年倫敦重測 5 年，標「差」的牙掉牙率跟「好」一樣低，多數「無望」的牙也還在。判成差或可疑的牙，先治療、看維護反應，再決定拔不拔。",
+  "takeaway": "初診給的牙周預後，只有「好」那一級靠得住。倫敦 97 人追 5 年，標「差」的牙只掉 0.5%，「可疑」掉 8.4%。判成差、可疑甚至無望的牙，先治療、進維護、看反應，再決定拔不拔。",
+  "chairside": "這顆牙現在看起來不太樂觀，不過研究追蹤病人好幾年發現，一開始被判斷不好的牙，後來很多都留下來了。我們先把牙周治療做好，您按時回來保養，看牙齦的反應，再一起決定要不要拔。",
+  "topic_key": "perio:doi:10.1902/jop.1996.67.7.658",
+  "form": "reverse",
+  "voice": "colleague",
+  "updated_at": "2026-12-12T00:53:55+08:00",
+  "spoiler": null,
+  "disclaimer": "醫學教學導讀，非個別診療建議。",
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Periodontalboneloss.JPG/1280px-Periodontalboneloss.JPG",
+    "width": 1280,
+    "height": 1606,
+    "alt": "一張直式、偏綠灰色調的牙科根尖 X 光片。畫面上方橫著一條白色長條，下方是兩顆單根牙：左邊那顆牙根管內有一道白色充填，右邊那顆向左傾斜，牙冠上有一小塊白亮點。兩顆牙之間和右邊牙根周圍的骨頭顏色較暗、較稀。",
+    "caption": "根尖 X 光片上的牙周骨流失。骨流失多少，是傳統給牙齒預後時常看的因子之一。照片與 McGuire 的研究病人無關。",
+    "credit": "DRosenbach（英文維基百科使用者）／Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Periodontalboneloss.JPG",
+    "made": "2007 年 7 月上傳"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "你在治療計畫上標「差」（poor）的牙，5 年後拔掉的比例是 0.5%，跟標「好」（good）的一樣。這是 2022 年倫敦國王學院牙周科的數字。他們拿一套 1996 年的預後系統，替 97 名規律回診的病人每顆牙分級，再追 5 年。"
+    },
+    {
+      "type": "p",
+      "text": "這套系統的作者，當年就說傳統預後靠不住。**Michael K. McGuire** 是休士頓的牙周專科醫師，**Martha E. Nunn** 是牙醫師也是博士。兩人這一系列的第 II 篇在 1996 年刊出，後來拿了美國牙周病學會的臨床研究獎。結論一點都不客氣："
+    },
+    {
+      "type": "quote",
+      "text": "資料也顯示，對初始預後不到「好」的牙，傳統給預後的方法沒有效。",
+      "original": "The data also demonstrated that the traditional approach for assigning prognoses is ineffective for teeth with an initial prognosis of less than good.",
+      "cite": "McGuire、Nunn，1996 年第 II 篇摘要，本文自譯"
+    },
+    {
+      "type": "h",
+      "text": "休士頓那 100 個病人"
+    },
+    {
+      "type": "p",
+      "text": "1991 年的第 I 篇，資料來自休士頓一家私人診所：從一位醫師的預約簿裡，連續挑出 100 名維護至少 5 年的中重度牙周炎病人。拿初診給的預後去對 5 年後的狀況，**除了「好」，哪一級都預測不準**。至於被判「無望」的牙："
+    },
+    {
+      "type": "quote",
+      "text": "一開始被標為無望的牙，最後的下場差異很大。",
+      "original": "The ultimate fate of teeth initially labeled as hopeless varied substantially",
+      "cite": "McGuire，1991 年第 I 篇摘要，本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "第 II 篇用同一批病人、2,484 顆牙，拿初診資料建了一個迴歸模型，81% 的時候能預測對 5 年和 8 年的預後。這是模型的命中率，不是醫師當年手寫預後的命中率。而且把「好」的牙排掉，準確度掉了大約 50%。"
+    },
+    {
+      "type": "p",
+      "text": "他們怪的是傳統給法：醫師看教科書上的因子，再照自己的經驗加權。沒有統一標準，同一顆牙換個醫師，預後就可能不一樣。第 III 篇改看牙到底有沒有掉，結論還是一樣，初診預後沒辦法準確預測一顆牙留不留得住。"
+    },
+    {
+      "type": "timeline",
+      "title": "牙周預後準不準，從休士頓查到倫敦",
+      "items": [
+        {
+          "when": "1978.5",
+          "label": "Hirschfeld、Wasserman：600 人、平均 22 年",
+          "note": "原本判為可疑的 2,139 顆牙，掉了 666 顆"
+        },
+        {
+          "when": "1991.1",
+          "label": "McGuire 第 I 篇：100 名維護期病人",
+          "note": "追 5 年，39 人到 8 年；除了「好」，其他預後都預測不準"
+        },
+        {
+          "when": "1996.7",
+          "label": "McGuire、Nunn 第 II 篇：2,484 顆牙",
+          "note": "初診因子建的模型 81% 預測對；排除「好」的牙後，準確度掉了大約 50%"
+        },
+        {
+          "when": "1996.7",
+          "label": "第 III 篇：改看牙有沒有掉",
+          "note": "2,509 顆牙；動搖增加、有夜磨牙等習慣卻不戴咬合板、抽菸，掉牙約兩倍"
+        },
+        {
+          "when": "1997 年",
+          "label": "美國牙周病學會臨床研究獎",
+          "note": "第 II、III 篇同時得獎"
+        },
+        {
+          "when": "2007.11",
+          "label": "Kwok、Caton 提出新系統",
+          "note": "以掉牙為準的系統長期預測不準，改以牙周支持組織穩不穩來分"
+        },
+        {
+          "when": "2020.7",
+          "label": "歐洲牙周病學聯盟 S3 指引",
+          "note": "治療任何階段，判為無望的牙「可以考慮」拔"
+        },
+        {
+          "when": "2022.8",
+          "label": "Saydzai 等：倫敦 97 人、5 年",
+          "note": "四套預後系統都分得出高風險牙，但多數「無望」的牙還在"
+        }
+      ],
+      "caption": "依各篇 PubMed 摘要、美國牙周病學會得獎名單、EFP S3 指引全文與 Saydzai 等 2022 年全文整理。"
+    },
+    {
+      "type": "h",
+      "text": "倫敦換一批病人重考"
+    },
+    {
+      "type": "p",
+      "text": "倫敦這批病人全由同一位醫師 Luigi Nibali 治療，而且只收從沒缺席回診的人。5 年下來，2,253 顆牙拔掉 31 顆，因為牙周惡化的只有 9 顆。"
+    },
+    {
+      "type": "table",
+      "title": "McGuire 與 Nunn 的五級預後，放到倫敦病人身上 5 年",
+      "head": [
+        "初始預後",
+        "牙數（占比）",
+        "5 年內拔掉的比例"
+      ],
+      "rows": [
+        [
+          "好（good）",
+          "965 顆（42.1%）",
+          "0.5%"
+        ],
+        [
+          "尚可（fair）",
+          "925 顆（40.4%）",
+          "1.0%"
+        ],
+        [
+          "差（poor）",
+          "214 顆（9%）",
+          "0.5%"
+        ],
+        [
+          "可疑（questionable）",
+          "181 顆（8%）",
+          "8.4%"
+        ],
+        [
+          "無望（hopeless）",
+          "4 顆（0.2%）",
+          "25.0%"
+        ]
+      ],
+      "caption": "依 Saydzai 等 2022 年表 4「McGuire and Nunn (1996)」一欄照抄，共 2,289 顆牙、97 名規律回診的病人。拔牙原因不只牙周：全部 31 顆拔掉的牙裡，因牙周惡化的是 9 顆。"
+    },
+    {
+      "type": "p",
+      "text": "「可疑」的牙 5 年掉了 8.4%。作者算出 McGuire 系統的**敏感度只有 3.23%**，意思是真的掉了的牙裡，事先被判成無望的少之又少。"
+    },
+    {
+      "type": "quote",
+      "text": "不過它們的敏感度低，許多被判為無望的牙都留了下來。",
+      "original": "However, their sensitivity was low, as many teeth identified as hopeless were retained.",
+      "cite": "Saydzai 等，2022 年論文「臨床意義」段，本文自譯"
+    },
+    {
+      "type": "facts",
+      "title": "2022 年倫敦的重測",
+      "items": [
+        [
+          "論文",
+          "Saydzai S 等，*J Clin Periodontol* 2022;49(8):740–748"
+        ],
+        [
+          "團隊",
+          "倫敦國王學院（King's College London）牙周科，通訊作者 Luigi Nibali"
+        ],
+        [
+          "病人",
+          "97 名牙周炎病人（第 III 期 80 人、第 IV 期 17 人），平均 56.2 歲，只收從不缺席回診的人"
+        ],
+        [
+          "設計",
+          "前瞻追蹤 5 年；同一位醫師在倫敦與赫特福德郡三家私人診所治療與維護"
+        ],
+        [
+          "比了什麼",
+          "四套預後系統：McGuire 與 Nunn 1996、Kwok 與 Caton 2007、Graetz 等 2011、Nibali 等 2017"
+        ],
+        [
+          "掉牙",
+          "2,253 顆牙拔掉 31 顆（1.37%），因牙周惡化 9 顆"
+        ],
+        [
+          "McGuire 系統的敏感度",
+          "3.23%（95% CI 0.08%–16.70%）"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "這證據有多硬"
+    },
+    {
+      "type": "p",
+      "text": "McGuire 的資料是一位醫師、一家私人診所、100 名配合很好的病人，Nunn 等人 2012 年自己承認可能有選樣偏差。倫敦那篇是前瞻追蹤，但也只收配合的病人，掉的牙又少，套到不按時回診的人身上要打折。"
+    },
+    {
+      "type": "h",
+      "text": "順手複習五級預後"
+    },
+    {
+      "type": "p",
+      "text": "傳統五級是好、尚可（fair）、差、可疑（questionable）、無望（hopeless），看骨流失、探測深度、根分岔、動搖、冠根比這些因子來給。McGuire 發現這樣給只有「好」準。所以判成差、可疑甚至無望的牙，**先治療、進維護、看反應再決定去留**。歐洲牙周病學聯盟 2020 年的治療指引，也只說無望的牙「可以考慮」拔。"
+    },
+    {
+      "type": "paper",
+      "citation": "McGuire MK, Nunn ME. Prognosis versus actual outcome. II. The effectiveness of clinical parameters in developing an accurate prognosis. *J Periodontol*. 1996;67(7):658–665.",
+      "doi": "10.1902/jop.1996.67.7.658",
+      "pmid": "8832476",
+      "link": "https://doi.org/10.1902/jop.1996.67.7.658",
+      "access": "依 PubMed 摘要（系列第 I–IV 篇），對照 Nunn 等 2012 年回顧全文、Saydzai 等 2022 年全文與 EFP 2020 指引全文整理",
+      "evidence": "公認經典・私人診所長期追蹤：100 名維護期病人、2,484 顆牙，5 至 8 年",
+      "design": "長期追蹤：比對初診時給每顆牙的預後與 5 年、8 年後的狀況，用廣義估計方程與迴歸模型分析各臨床因子",
+      "sample": "100 名治療後在維護期的牙周病人，2,484 顆牙；其中 38 人追到 8 年",
+      "question": "初診時照教科書因子給的牙齒預後，5 年、8 年後準不準？"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Prognosis versus actual outcome. II. The effectiveness of clinical parameters in developing an accurate prognosis（PubMed 8832476）",
+      "publisher": "Journal of Periodontology 1996;67(7):658–665；National Library of Medicine",
+      "date": "1996-07",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8832476/",
+      "note": "McGuire、Nunn；依摘要全文（E-utilities efetch 取得），Crossref 核對卷期頁與作者全名；全文付費未讀"
+    },
+    {
+      "title": "Prognosis versus actual outcome. III. The effectiveness of clinical parameters in accurately predicting tooth survival（PubMed 8832477）",
+      "publisher": "Journal of Periodontology 1996;67(7):666–674；National Library of Medicine",
+      "date": "1996-07",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8832477/",
+      "note": "McGuire、Nunn；依摘要"
+    },
+    {
+      "title": "Prognosis versus actual outcome: a long-term survey of 100 treated periodontal patients under maintenance care（PubMed 2002432）",
+      "publisher": "Journal of Periodontology 1991;62(1):51–58；National Library of Medicine",
+      "date": "1991-01",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2002432/",
+      "note": "McGuire；依摘要"
+    },
+    {
+      "title": "Prognosis versus actual outcome. IV. The effectiveness of clinical parameters and IL-1 genotype in accurately predicting prognoses and tooth survival（PubMed 10052770）",
+      "publisher": "Journal of Periodontology 1999;70(1):49–56；National Library of Medicine",
+      "date": "1999-01",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10052770/",
+      "note": "McGuire、Nunn；依摘要"
+    },
+    {
+      "title": "Development of prognostic indicators using classification and regression trees for survival",
+      "publisher": "Periodontology 2000 2012;58(1):134–142（Nunn、Fan、Su、Levine、Lee、McGuire）",
+      "date": "2012-02",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4305365/",
+      "note": "讀 PMC 作者稿全文：取樣方式、病人特徵、表 1 常用預後因子、表 3 迴歸樹分級與掉牙、限制段"
+    },
+    {
+      "title": "Commentary: prognosis revisited: a system for assigning periodontal prognosis（PubMed 17970671）",
+      "publisher": "Journal of Periodontology 2007;78(11):2063–2071；National Library of Medicine",
+      "date": "2007-11",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17970671/",
+      "note": "Kwok、Caton；依摘要"
+    },
+    {
+      "title": "Comparison of the efficacy of periodontal prognostic systems in predicting tooth loss",
+      "publisher": "Journal of Clinical Periodontology 2022;49(8):740–748（Saydzai、Buontempo、Patel 等，Nibali 通訊）",
+      "date": "2022-06-14",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9543611/",
+      "note": "讀全文（CC BY-NC）：方法、表 3–5、討論與限制段"
+    },
+    {
+      "title": "A long-term survey of tooth loss in 600 treated periodontal patients（PubMed 277674）",
+      "publisher": "Journal of Periodontology 1978;49(5):225–237；National Library of Medicine",
+      "date": "1978-05",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/277674/",
+      "note": "Hirschfeld、Wasserman；依摘要"
+    },
+    {
+      "title": "Treatment of stage I–III periodontitis—The EFP S3 level clinical practice guideline",
+      "publisher": "Journal of Clinical Periodontology 2020;47(Suppl 22):4–60（Sanz、Herrera、Kebschull、Chapple、Jepsen、Berglundh 等）",
+      "date": "2020-07-27",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7891343/",
+      "note": "讀全文：治療四步驟一節「hopeless prognosis」那句、建議 3.10"
+    },
+    {
+      "title": "Periodontal regeneration versus extraction and dental implant or prosthetic replacement of teeth severely compromised by attachment loss to the apex: A randomized controlled clinical trial reporting 10-year outcomes, survival analysis and mean cumulative cost of recurrence",
+      "publisher": "Journal of Clinical Periodontology 2020;47(6):768–776（Cortellini、Stalpers、Mollo、Tonetti）",
+      "date": "2020-04-19",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7384072/",
+      "note": "依摘要"
+    },
+    {
+      "title": "An evidenced-based scoring index to determine the periodontal prognosis on molars",
+      "publisher": "Journal of Periodontology 2014;85(2):214–225（Miller、McEntire、Marlow、Gellin）",
+      "date": "2013-05-31",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4104765/",
+      "note": "讀 PMC 作者稿：傳統五級預後用語、轉述 McGuire 與 Nunn 第 III 篇的相對風險"
+    },
+    {
+      "title": "Award Recipients",
+      "publisher": "American Academy of Periodontology",
+      "date": "",
+      "url": "https://www.perio.org/for-members/aap-organizational-information/academy-awards/award-recipients/",
+      "note": "1997 年 Clinical Research Award（第 II、III 篇）、2009 年 Gold Medal Award；查閱 2026-12-12"
+    },
+    {
+      "title": "File:Periodontalboneloss.JPG",
+      "publisher": "Wikimedia Commons",
+      "date": "2007-07-10",
+      "url": "https://commons.wikimedia.org/wiki/File:Periodontalboneloss.JPG",
+      "note": "頭圖；說明只寫「Periodontal bone loss shown in X-Ray image.」"
+    }
+  ]
+}
