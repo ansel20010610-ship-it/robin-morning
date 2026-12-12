@@ -1,0 +1,183 @@
+{
+  "column": "wildcard",
+  "date": "2026-12-13",
+  "title": "被馬踢死的普魯士兵，算出來剛好是「該有的樣子」",
+  "dek": "1875 到 1894 年，14 個普魯士軍團一年一年數被馬踢死的人，有的年份零個，有的年份四個。一位統計學家說，這樣跳來跳去，正是該有的樣子。",
+  "brief": "1898 年，統計學者 Bortkiewicz 拿普魯士陸軍的「被馬踢死人數」做檢驗：超過一半的軍團年一個人都沒死，有的年份卻死了 4 人。照平均去算，這樣上下跳的幅度跟實際幾乎一樣。數字很小的時候，亂跳本來就是常態。",
+  "topic_key": "wildcard:statistics-bortkiewicz-horsekick-law-of-small-numbers",
+  "form": "number",
+  "voice": "visitor",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "hero",
+    "kind": "illustration",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Prussian_Uhlan%2C_Germany%2C_1886%2C_from_the_Military_Series_%28N224%29_issued_by_Kinney_Tobacco_Company_to_promote_Sweet_Caporal_Cigarettes_MET_DPB874463.jpg",
+    "width": 448,
+    "height": 866,
+    "alt": "彩色石版畫卡片：一名士兵背對畫面、臉轉向右側，戴黑色尖頂頭盔、頂上有紅色羽飾，穿藍色軍服，紅色滾邊、金色肩章，左側腰間佩一把軍刀，右手握著一根直立的長矛，腳穿黑色長靴；卡片底部印著英文「Illust'd. Sweet Caporal. Prussian Uhlan Germany-1886」。",
+    "caption": "普魯士烏蘭騎兵（持長矛的騎兵）的彩色石版畫卡片，美國 Kinney 菸草公司附在 Sweet Caporal 香菸裡的「軍事系列」，卡片上印 1886，館方標年代 1888；紙卡約 7 × 3.8 公分。大都會博物館收藏。畫的是這一類軍人的樣子，不是軍團統計裡的哪一個人。",
+    "credit": "Kinney Brothers Tobacco Company／大都會博物館（Jefferson R. Burdick Collection）",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://www.metmuseum.org/art/collection/search/725235",
+    "made": "1888 年（卡片標 1886）"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "普魯士陸軍有 14 個軍團。從 1875 到 1894 年，官方年報每年都記下一件事：各軍團有幾個軍人被馬踢死。14 個軍團乘 20 年，一共 280 筆資料，我在這裡叫它「軍團年」，意思是一個軍團過一年算一筆。"
+    },
+    {
+      "type": "p",
+      "text": "結果是這樣：**144** 筆是零，也就是超過一半的軍團年，沒有任何人被馬踢死。91 筆死 1 人，32 筆死 2 人，11 筆死 3 人，另外有 **2 筆死了 4 人**。沒有一筆超過 4 人。"
+    },
+    {
+      "type": "p",
+      "text": "把這張表整理出來的人是 **Bortkiewicz**（波蒂凱維奇）。他 1868 年生在聖彼得堡，父母是波蘭人，後來在柏林大學當統計學教授。這張表出現在他 1898 年的小書《小數法則》裡，那時他在斯特拉斯堡大學當講師，29 或 30 歲。"
+    },
+    {
+      "type": "h",
+      "text": "別人嫌它亂，他因為它亂才用"
+    },
+    {
+      "type": "p",
+      "text": "序言把當時的看法寫得很白：由小數字組成的統計數列，統計學界幾乎沒正眼看過，因為數字這麼小，偶然的作用太強。相鄰兩年，一年可以是另一年的好幾倍；另一年如果是零，倍數就是無限大。所以人們覺得這些小數字「本身顯然毫無價值」。"
+    },
+    {
+      "type": "p",
+      "text": "我讀到這裡是同意的。一個軍團今年零個、明年四個，誰會拿這種數字下結論？"
+    },
+    {
+      "type": "p",
+      "text": "他的反駁只有一句：如果要研究的正是偶然的規律，就該拿偶然最起作用的資料來檢驗。別人因為資料太亂而不用，他因為資料亂才用。"
+    },
+    {
+      "type": "h",
+      "text": "先算平均，再問「照這樣會長怎樣」"
+    },
+    {
+      "type": "p",
+      "text": "196 人除以 280 筆，平均是 **0.70**：每個軍團每年被馬踢死不到 1 人。接著問：如果每次死亡都是互不相干的隨機意外，只憑這個平均，280 筆會分成什麼樣子？"
+    },
+    {
+      "type": "p",
+      "text": "照這個平均用 Poisson 公式算（這是我們事後算的，不是他算的），預期是：死 0 人約 139 筆，死 1 人約 97 筆，死 2 人約 34 筆，死 3 人約 8 筆，死 4 人約 1.4 筆。實際是 144、91、32、11、2。兩排幾乎貼在一起。"
+    },
+    {
+      "type": "svg",
+      "title": "280 個軍團年，一年死幾人",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 380\" role=\"img\" aria-label=\"長條圖：14 個普魯士軍團 20 年共 280 個軍團年，依一年死幾人分組。實際的軍團年數：死 0 人 144、死 1 人 91、死 2 人 32、死 3 人 11、死 4 人 2。照平均每個軍團每年 0.70 人、死亡互不相干來算的預期：139.0、97.3、34.1、7.9、1.4。兩排長條高度幾乎一樣。\"><text class=\"ink\" x=\"16\" y=\"26\" font-size=\"15\" font-weight=\"bold\">280 個軍團年，一年死幾人：實際 vs 預期</text><text class=\"muted\" x=\"16\" y=\"46\" font-size=\"11\">14 個軍團 × 1875–1894 年；預期是照平均 0.70 人／軍團年重算的（本文自算）</text><rect class=\"accent\" x=\"16\" y=\"60\" width=\"14\" height=\"14\"/><text class=\"ink\" x=\"36\" y=\"72\" font-size=\"12\">實際（Bortkiewicz 的表）</text><rect class=\"soft\" x=\"220\" y=\"60\" width=\"14\" height=\"14\"/><text class=\"ink\" x=\"240\" y=\"72\" font-size=\"12\">預期（平均 0.70，互不相干）</text><line class=\"muted line\" x1=\"40\" y1=\"300\" x2=\"620\" y2=\"300\" stroke-width=\"1\"/><rect class=\"accent\" x=\"70\" y=\"98.4\" width=\"40\" height=\"201.6\"/><rect class=\"soft\" x=\"114\" y=\"105.4\" width=\"40\" height=\"194.6\"/><text class=\"ink\" x=\"90\" y=\"92.4\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">144</text><text class=\"muted\" x=\"134\" y=\"99.4\" font-size=\"13\" text-anchor=\"middle\">139.0</text><text class=\"ink\" x=\"112\" y=\"322\" font-size=\"13\" text-anchor=\"middle\">死 0 人</text><rect class=\"accent\" x=\"180\" y=\"172.6\" width=\"40\" height=\"127.4\"/><rect class=\"soft\" x=\"224\" y=\"163.8\" width=\"40\" height=\"136.2\"/><text class=\"ink\" x=\"200\" y=\"166.6\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">91</text><text class=\"muted\" x=\"244\" y=\"157.8\" font-size=\"13\" text-anchor=\"middle\">97.3</text><text class=\"ink\" x=\"222\" y=\"322\" font-size=\"13\" text-anchor=\"middle\">死 1 人</text><rect class=\"accent\" x=\"290\" y=\"255.2\" width=\"40\" height=\"44.8\"/><rect class=\"soft\" x=\"334\" y=\"252.3\" width=\"40\" height=\"47.7\"/><text class=\"ink\" x=\"310\" y=\"249.2\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">32</text><text class=\"muted\" x=\"354\" y=\"246.3\" font-size=\"13\" text-anchor=\"middle\">34.1</text><text class=\"ink\" x=\"332\" y=\"322\" font-size=\"13\" text-anchor=\"middle\">死 2 人</text><rect class=\"accent\" x=\"400\" y=\"284.6\" width=\"40\" height=\"15.4\"/><rect class=\"soft\" x=\"444\" y=\"288.9\" width=\"40\" height=\"11.1\"/><text class=\"ink\" x=\"420\" y=\"278.6\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">11</text><text class=\"muted\" x=\"464\" y=\"282.9\" font-size=\"13\" text-anchor=\"middle\">7.9</text><text class=\"ink\" x=\"442\" y=\"322\" font-size=\"13\" text-anchor=\"middle\">死 3 人</text><rect class=\"accent\" x=\"510\" y=\"297.2\" width=\"40\" height=\"2.8\"/><rect class=\"soft\" x=\"554\" y=\"298.0\" width=\"40\" height=\"2.0\"/><text class=\"ink\" x=\"530\" y=\"291.2\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">2</text><text class=\"muted\" x=\"574\" y=\"292.0\" font-size=\"13\" text-anchor=\"middle\">1.4</text><text class=\"ink\" x=\"552\" y=\"322\" font-size=\"13\" text-anchor=\"middle\">死 4 人</text><text class=\"muted\" x=\"320\" y=\"350\" font-size=\"11\" text-anchor=\"middle\">橫軸：一個軍團在一年裡被馬踢死幾人；縱軸：這樣的軍團年有幾個（共 280 個）</text></svg>",
+      "caption": "原創統計圖。實際次數取自 Bortkewitsch《Das Gesetz der kleinen Zahlen》（1898）第 12 節的表，與 Unwin 與 Venables（2025）的表一致；預期次數是本文用 Poisson 公式、平均 196 ÷ 280 = 0.70 重算的，死 5 人以上的預期約 0.2 個，實際 0 個，圖上略。"
+    },
+    {
+      "type": "p",
+      "text": "所以，光看某個軍團某一年死了 4 個人，這個數字本身說明不了什麼。這個平均之下，本來就會有一兩筆這樣的年份，而且實際就是兩筆。"
+    },
+    {
+      "type": "p",
+      "text": "**Poisson 分布**不是他發明的。它出自法國數學家 Poisson 1837 年的一本書，講的是：事件一件一件獨立發生、平均率固定的時候，一段時間裡發生幾件的機率。那本書當時沒受什麼歡迎。有人主張，Bortkiewicz 是第一個指出「大群體裡的罕見事件，即使各處機率不同，也服從這個分布」的人，所以該叫「Bortkiewicz 分布」。這只是別人的主張。"
+    },
+    {
+      "type": "p",
+      "text": "這個分布還有一個記號：平均數等於變異數。變異數是每筆資料離平均有多遠、平方之後再平均。馬踢資料的平均是 0.70，變異數是 0.76，幾乎一樣。"
+    },
+    {
+      "type": "p",
+      "text": "他自己還做了第二組。他拿掉近衛軍團和第 I、VI、XI 軍團，理由是這四個的編制和正常差很多：標準是 20 個騎兵中隊，近衛軍團有 40 個，I 軍團有 30 個，VI 軍團有 26 個。剩下 10 個軍團、200 筆、122 人，平均 0.61。實際 109、65、22、3、1 筆，預期約 108.7、66.3、20.2、4.1、0.6 筆。他的結論是：理論與經驗的吻合，看不出有什麼可挑剔的。"
+    },
+    {
+      "type": "h",
+      "text": "「小」是什麼小"
+    },
+    {
+      "type": "p",
+      "text": "書名叫「小數法則」，我一開始以為小指人少。不是。一個軍團約 2 萬人（這是 2025 年一篇論文的估計，其中約 5,500 人要和馬一起工作），每個人每年被踢死的機會都極小，所以全軍團一年下來的死亡人數，才是個小數字。小指的是事件發生的次數少。"
+    },
+    {
+      "type": "quote",
+      "text": "結果是，所檢驗的各個數列裡的波動，與理論的預測幾乎完全吻合；「小數法則」指的就是這件事。",
+      "original": "Es ergab sich, daſs die bei den untersuchten Reihen gefundenen Schwankungen den Voraussagungen der Theorie fast vollständig entsprechen, worin eben das Gesetz der kleinen Zahlen besteht.",
+      "cite": "Ladislaus von Bortkewitsch，《Das Gesetz der kleinen Zahlen》（Leipzig: Teubner，1898）序言，本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "我對這一點還有一個疑問。書是獻給他的老師 Lexis 的，而 Lexis 之前的研究顯示，一般統計數列的波動，幾乎沒有例外，都比機率理論預期的大得多。馬踢這類資料吻合，乍看就跟這件「已知的事」矛盾。第三章是在解釋兩者怎麼並存，那一章我讀不到能轉述給你聽的程度。"
+    },
+    {
+      "type": "h",
+      "text": "一百多年後再查一次"
+    },
+    {
+      "type": "p",
+      "text": "2025 年，Antony Unwin 與 Bill Venables 重讀了 1861 到 1934 年的整套官方年報，另外找到 1895 到 1907 年的資料，把 20 年的系列延長到 33 年。結論是 Poisson 模型配得很好，可能所有軍團用同一個死亡率就夠了。這份資料到今天還是教 Poisson 分布的常用例子。"
+    },
+    {
+      "type": "p",
+      "text": "同一篇文章裡，溺水死亡的數字就不聽話：各軍團之間、各年份之間差異顯著，簡單的 Poisson 模型說明不了。"
+    },
+    {
+      "type": "p",
+      "text": "他們還挑出原表一個小錯：1880 年那一排，X、XI、XIV、XV 四個軍團的數字，書裡寫成 1、4、3、0，年報原本是 0、1、4、3。照這個對回去，那一年死 4 人的是 XIV 軍團（這是我的推論，來源沒有明說）。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Das Gesetz der kleinen Zahlen",
+      "publisher": "Ladislaus von Bortkewitsch，Leipzig: B. G. Teubner（Internet Archive 掃描）",
+      "date": "1898",
+      "url": "https://archive.org/details/dasgesetzderklei00bortrich",
+      "note": "讀了序言、第二章 §12（馬踢，pp. 23–25）與第三章 §13–§18 的相關段落（以 OCR 全文讀，序言與 §12 數字另對 Harvard 掃描 https://archive.org/details/dasgesetzderkle01bortgoog 確認相同）：序言引文、14 軍團與 10 軍團兩組次數、編制腳注、小數法則的兩句定義。作者名書上拼 Bortkewitsch。"
+    },
+    {
+      "title": "Horses for courses: A fresh look at the horse-kick data",
+      "publisher": "Antony Unwin、Bill Venables，Significance 22(2)，pp. 30–35",
+      "date": "2025-02-04",
+      "url": "https://academic.oup.com/jrssig/article/22/2/30/7998833",
+      "note": "經網頁摘取（未讀到每一頁）：14 軍團 20 年、Table 1 的次數、196 人其中 9 位士官、1880 年的次序錯誤、1895–1907 年延長資料、每軍團約 2 萬人（約 5,500 人與馬共事）、Poisson 擬合良好、溺水例外。"
+    },
+    {
+      "title": "Ladislaus Bortkiewicz",
+      "publisher": "MacTutor History of Mathematics Archive（University of St Andrews）",
+      "date": "",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Bortkiewicz/",
+      "note": "生卒、經歷、《小數法則》、引 Gumbel 的「超過一半的軍團年沒有人被馬踢死」。"
+    },
+    {
+      "title": "Siméon Denis Poisson",
+      "publisher": "MacTutor History of Mathematics Archive（University of St Andrews）",
+      "date": "",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Poisson/",
+      "note": "1837 年《Recherches sur la probabilité des jugements》首次出現 Poisson 分布、當時「little favour」；生卒年。"
+    },
+    {
+      "title": "Poisson distribution",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Poisson_distribution",
+      "note": "2026-12-12 查閱前 100,000 字元：分布的定義、平均數等於變異數、二項分布趨近 Poisson 的極限定理、1837 年出處。公式用來重算預期次數，數字以 Bortkewitsch 的原表為準。"
+    },
+    {
+      "title": "Ladislaus Bortkiewicz",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Ladislaus_Bortkiewicz",
+      "note": "2026-12-12 查閱：生卒、父母為波蘭人、「Bortkiewicz distribution」之說（別人的主張）。"
+    },
+    {
+      "title": "Deaths by Horse-kick and other Hazards in the Prussian Army（Horsekicks 套件說明）",
+      "publisher": "Unwin 與 Venables 整理，CRAN",
+      "date": "",
+      "url": "https://cran.r-project.org/web/packages/Horsekicks/vignettes/hkdeaths.html",
+      "note": "只用來核對資料出處是 Preussische Statistik 與 20 年資料有一處小轉錄錯誤。"
+    },
+    {
+      "title": "Prussian Uhlan, Germany, 1886, from the Military Series (N224) issued by Kinney Tobacco Company to promote Sweet Caporal Cigarettes",
+      "publisher": "The Metropolitan Museum of Art（Burdick 218, N224.455）",
+      "date": "",
+      "url": "https://www.metmuseum.org/art/collection/search/725235",
+      "note": "頭圖：館方資料（1888、商業彩色石版、紙卡 7 × 3.8 公分、公版）；Commons 影像授權 CC0。"
+    }
+  ],
+  "updated_at": "2026-12-13T02:54:08+08:00"
+}
