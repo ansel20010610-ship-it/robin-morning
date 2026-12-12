@@ -1,0 +1,337 @@
+{
+  "column": "music",
+  "date": "2026-12-13",
+  "title": "三年賣兩千張的莫札特，貼了張貼紙",
+  "dek": "K. 467 的慢樂章，1785 年在維也納為一場音樂會寫成，1967 年被一部瑞典電影帶進唱片行。",
+  "brief": "莫札特這首鋼琴協奏曲 1785 年 3 月登記完成，幾乎可以確定隔天就由他自己在維也納彈給觀眾聽。1967 年瑞典電影《Elvira Madigan》用了它的慢樂章，原本三年只賣 2,000 張的唱片，貼上電影貼紙後賣到 15,000 張。",
+  "topic_key": "music:mozart-k467",
+  "updated_at": "2026-12-13T00:50:04+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "form": "timeline",
+  "voice": "listener",
+  "hero": {
+    "type": "figure",
+    "id": "hero",
+    "kind": "document",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Mozart_-_Piano_Concerto_No._21_-_Opening_Page_of_the_Autograph_Manuscript.jpg/1280px-Mozart_-_Piano_Concerto_No._21_-_Opening_Page_of_the_Autograph_Manuscript.jpg",
+    "src_large": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Mozart_-_Piano_Concerto_No._21_-_Opening_Page_of_the_Autograph_Manuscript.jpg",
+    "width": 1280,
+    "height": 913,
+    "alt": "一頁泛黃的手寫總譜，橫放；頁面上方有手寫的標題和「1785」字樣，下面是疊成十幾行的五線譜，每行左邊寫著樂器名稱；上方的小提琴與最下方的低音聲部寫滿音符，中間大部分行只有右半段有音符，頁底有一個紫紅色的蓋章。",
+    "caption": "K. 467 手稿的第一頁，莫札特手寫，1785 年 3 月 9 日（作品目錄登記日）。現藏紐約摩根圖書館暨博物館（The Morgan Library & Museum）；影像由摩根圖書館提供，經 Wikimedia Commons 上傳。",
+    "credit": "Wolfgang Amadeus Mozart（手稿）；The Morgan Library（影像）；StevenOBrien 上傳至 Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mozart_-_Piano_Concerto_No._21_-_Opening_Page_of_the_Autograph_Manuscript.jpg",
+    "made": "1785-03-09"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，先講一個賣不動的唱片。1968 年 2 月，美國《TIME》雜誌報導了一張莫札特的唱片：唱片公司 Deutsche Grammophon（簡稱 DG）1965 年在美國發行，三年只賣出大約 2,000 張。後來唱片公司在封面貼了一張貼紙，寫著「Contains theme from Elvira Madigan」，意思是「裡面有《Elvira Madigan》的主題曲」。貼完之後，這張唱片賣到 15,000 張。"
+    },
+    {
+      "type": "p",
+      "text": "這首曲子是莫札特的《**C 大調第 21 號鋼琴協奏曲**》，編號 K. 467。K. 是後人替莫札特所有作品，按年代編的一份目錄，這首排在第 467 號。鋼琴協奏曲就是一位鋼琴獨奏者和整個樂團合作的曲子，全曲約 30 分鐘，分三個樂章，快、慢、快。你想從主流名曲開始聽古典，這首排得進去。"
+    },
+    {
+      "type": "p",
+      "text": "唱片賣起來靠的是中間那個慢樂章，樂譜上標 Andante，義大利文「行板」，慢，但不拖。那是一部 1967 年的瑞典電影用過的旋律。這段旋律有兩次人生，第一次在 1785 年的維也納。"
+    },
+    {
+      "type": "h",
+      "text": "1785 年 3 月：一個月寫兩首"
+    },
+    {
+      "type": "p",
+      "text": "**莫札特**那年的身分是自由業。他 1781 年和薩爾茲堡的雇主鬧翻，被解雇，決定留在維也納，靠自己開音樂會、接委託過日子。音樂會上他自己彈鋼琴，新的協奏曲就是寫給這種場合的，所以多半在演出前不久才寫完。"
+    },
+    {
+      "type": "p",
+      "text": "1785 年這個春天特別擠。2 月 10 日，他把 D 小調的 K. 466 登進自己的作品目錄，隔天在 Mehlgrube 這個場地首演，他自己獨奏。他父親 Leopold 從薩爾茲堡來聽，信裡寫到抄譜師還在抄譜，莫札特連最後一個樂章都來不及試彈。這是維基百科轉引的，我沒讀到原信，說的也是 K. 466，不是今天這首。"
+    },
+    {
+      "type": "p",
+      "text": "2 月 12 日，莫札特家又辦了一場弦樂四重奏之夜，作曲家海頓（Haydn）也在。海頓對 Leopold 說，令郎是他所知道的、不論見過面或只聽過名字的作曲家裡，最偉大的一位。這是 Leopold 2 月 16 日寫信告訴女兒的。"
+    },
+    {
+      "type": "p",
+      "text": "四週後的 3 月 9 日，莫札特把 K. 467 登進同一份目錄。第二天，3 月 10 日，他在維也納的 Burgtheater（皇室劇院，在 Michaelerplatz 廣場邊）開音樂會。Henle 的前言寫，K. 467「幾乎可以確定」就是他那晚彈的那一首。這也是他已知最後一次在 Burgtheater 開自己的音樂會。"
+    },
+    {
+      "type": "p",
+      "text": "3 月 12 日 Leopold 又寫了一封信，The Listeners' Club 網站有引：掌聲「震耳欲聾」，有人感動到落淚，Leopold 覺得這首曲子難得嚇人。這一段同樣是轉引，我沒讀到信的全文。"
+    },
+    {
+      "type": "figure",
+      "id": "f2",
+      "kind": "photo",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Michaelerplatz_altes_Burgtheater.jpg",
+      "width": 895,
+      "height": 653,
+      "alt": "一張褐色老照片：維也納的一個廣場，中間偏左是一棟有圓頂和雕像的石造宮殿側翼，右邊緊鄰一棟較矮、有高窗的建築；地上是石板路，左邊是一排四到五層的樓房，廣場上有幾輛馬車和幾個人影。",
+      "caption": "維也納 Michaelerplatz，舊 Burgtheater 拆除（1888 年）以前的照片，Michael Frankenstein 拍攝（維也納博物館 Wien Museum 館藏，見該館展覽目錄）。Commons 的說明寫「舊 Burgtheater 與冬季馬術學校（右）」。莫札特 1785 年 3 月 10 日的音樂會在舊 Burgtheater，這張照片比那天晚了一百多年。",
+      "credit": "Michael Frankenstein；Wien Museum 館藏，經 Wikimedia Commons 上傳",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Michaelerplatz_altes_Burgtheater.jpg",
+      "made": "1888 年以前"
+    },
+    {
+      "type": "h",
+      "text": "慢樂章裡有什麼"
+    },
+    {
+      "type": "p",
+      "text": "第一樂章開場像進行曲，是踮著腳尖走的那種。最後一個樂章快而熱鬧，結尾一串音階衝上去。中間這個慢樂章，是整首最安靜的地方。"
+    },
+    {
+      "type": "p",
+      "text": "慢樂章一開始沒有鋼琴。先是樂團的小提琴、中提琴全部裝上**弱音器**，聲音悶悶的、像隔了一層布，低音部用手指撥弦，底下墊著一圈綿綿不斷的三連音，BSO 的曲目解說叫它「三連音做的墊子」。整個樂章的主要旋律，就在這個只有樂團的第一部分講完。鋼琴是後來才進來，接過旋律去唱。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "document",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Mozart_-_Piano_Concerto_No._21_-_Second_Movement_in_the_Autograph_Manuscript.jpg/1280px-Mozart_-_Piano_Concerto_No._21_-_Second_Movement_in_the_Autograph_Manuscript.jpg",
+      "width": 1280,
+      "height": 903,
+      "alt": "一頁手寫總譜，橫放；左上角寫著「Andante」，最上面兩行小提琴與中提琴的音符很密，旁邊都寫著「sordini」；中間大部分五線譜行是空的，只有右邊最後幾小節有管樂的音；最下面一行低音聲部寫著「Pizzicato」，是一連串短短的音符。",
+      "caption": "K. 467 第二樂章 Andante 開頭的手稿頁，莫札特手寫，1785 年 3 月 9 日（作品目錄登記日）。現藏紐約摩根圖書館暨博物館；影像由摩根圖書館提供。頁面上的 sordini 是「弱音器」，pizzicato 是「用手指撥弦」。",
+      "credit": "Wolfgang Amadeus Mozart（手稿）；The Morgan Library（影像）；經 Wikimedia Commons 上傳",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mozart_-_Piano_Concerto_No._21_-_Second_Movement_in_the_Autograph_Manuscript.jpg",
+      "made": "1785-03-09"
+    },
+    {
+      "type": "p",
+      "text": "The Listeners' Club 形容這個主題「夢一般的、安詳的」，中間一度暗下來，出現幾個讓人發疼的音，然後又回到陽光裡。"
+    },
+    {
+      "type": "timeline",
+      "title": "從 1785 年的一個三月，到 1968 年的一張貼紙",
+      "caption": "日期依 Wikipedia、Henle 樂譜前言、BSO 曲目解說與 TIME 1968 年報導整理；首演日期 Henle 的寫法是「幾乎可以確定」。",
+      "items": [
+        {
+          "when": "1785.2.11",
+          "label": "K. 466 在 Mehlgrube 首演",
+          "note": "D 小調鋼琴協奏曲，莫札特自己獨奏；比 K. 467 早四週。"
+        },
+        {
+          "when": "1785.2.12",
+          "label": "弦樂四重奏之夜，Haydn 對 Leopold 說話",
+          "note": "Leopold 是莫札特的父親，從薩爾茲堡來訪；Haydn 說他兒子是他所知「最偉大的作曲家」，Leopold 2 月 16 日寫信告訴女兒。"
+        },
+        {
+          "when": "1785.3.9",
+          "label": "莫札特把 K. 467 登進自己的作品目錄",
+          "note": "手稿現藏紐約摩根圖書館。"
+        },
+        {
+          "when": "1785.3.10",
+          "label": "K. 467 在 Burgtheater 的音樂會上演出",
+          "note": "Henle 前言：「幾乎可以確定」就是他這天彈的那一首；這是他已知最後一次在 Burgtheater 開自己的音樂會。"
+        },
+        {
+          "when": "1889.7",
+          "label": "丹麥 Tåsinge 島，馬戲團藝人 Elvira Madigan 與中尉 Sixten Sparre 死亡",
+          "note": "後來電影的故事來源；兩份維基百科條目對死亡日期的寫法略有出入。"
+        },
+        {
+          "when": "1967.4.24",
+          "label": "電影《Elvira Madigan》在瑞典上映",
+          "note": "Bo Widerberg 導演；配樂用 K. 467 的第二樂章，Géza Anda 演奏。"
+        },
+        {
+          "when": "1967.10",
+          "label": "電影在紐約上映",
+          "note": "TIME 1968 年 2 月的報導寫「last October」。"
+        },
+        {
+          "when": "1968.2.23",
+          "label": "TIME 報導這張唱片的銷量",
+          "note": "1965 年在美國發行，三年只賣約 2,000 張；貼上「Contains theme from Elvira Madigan」的貼紙後賣到 15,000 張，登上 Billboard 古典榜第 21 名。"
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "1967 年：一部瑞典電影"
+    },
+    {
+      "type": "p",
+      "text": "**《Elvira Madigan》**是瑞典導演 Bo Widerberg 拍的電影，他自己編劇、剪輯，1967 年 4 月 24 日在瑞典上映。片中用的就是這首協奏曲的慢樂章，鋼琴是 **Géza Anda**。TIME 的報導說，片中旋律取自 Anda 的 DG 錄音。"
+    },
+    {
+      "type": "p",
+      "text": "電影改編自一件真事。丹麥走索藝人 Hedvig Jensen，藝名 Elvira Madigan，和瑞典中尉 Sixten Sparre 兩人死在 1889 年 7 月、丹麥的 Tåsinge 島。片中的結局是：兩人沒錢，好幾天沒吃東西，約好一起死，槍聲在畫面外響起。"
+    },
+    {
+      "type": "p",
+      "text": "從此這首協奏曲常被叫做「Elvira Madigan」協奏曲。BSO 的解說說，是這部電影讓它廣為人知。"
+    },
+    {
+      "type": "p",
+      "text": "Anda 是 1921 年生在布達佩斯的鋼琴家，1943 年定居瑞士。1961 到 1969 年間，他和薩爾茲堡莫札特音樂院的 Camerata Academica 樂團錄了莫札特全部的鋼琴協奏曲，自己彈、自己指揮，維基百科說他是第一個這樣錄的鋼琴家。電影 1967 年 10 月在紐約上映，之後才有開頭那張貼紙。TIME 說，這張唱片爬到 Billboard 古典榜第 21 名；RCA 五年前出的、Rubinstein 彈同一首的唱片，電影來了以後賣速快了四倍。"
+    },
+    {
+      "type": "p",
+      "text": "要找來聽的話，認準 Camerata Academica 這一版。Anda 另外還跟卡拉揚、柏林愛樂錄過一次 K. 467，那是不同的錄音。"
+    },
+    {
+      "type": "music",
+      "composer": "莫札特（Wolfgang Amadeus Mozart）",
+      "work": "C 大調第 21 號鋼琴協奏曲，K. 467（第二樂章 Andante）",
+      "work_original": "Piano Concerto No. 21 in C major, K. 467",
+      "composed": "1785 年 2–3 月（作品目錄登記日 1785 年 3 月 9 日）",
+      "performers": "蓋扎・安達（Géza Anda）鋼琴兼指揮，薩爾茲堡莫札特音樂院 Camerata Academica 樂團",
+      "recording": "Deutsche Grammophon（Camerata Academica 版，非 Anda 與卡拉揚的另一個錄音）",
+      "duration": "全曲約 30 分鐘",
+      "movements": [
+        "I. Allegro maestoso",
+        "II. Andante",
+        "III. Allegro vivace assai"
+      ],
+      "spotify": {
+        "album": "",
+        "tracks": [],
+        "query": "Mozart Piano Concerto No. 21 K. 467 Geza Anda Camerata Academica Salzburg Mozarteum",
+        "artist_hint": "Anda",
+        "track_filter": [
+          "Piano Concerto No. 21",
+          "K. 467"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Piano Concerto No. 21 (Mozart)",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Piano_Concerto_No._21_(Mozart)",
+      "note": "完成日 1785-03-09、手稿藏摩根圖書館、編制、三個樂章、第一樂章華彩原稿遺失、第二樂章弦樂加弱音器、1967 年電影與 Anda；2026-12-12 查閱"
+    },
+    {
+      "title": "Elvira Madigan (1967 film)",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Elvira_Madigan_(1967_film)",
+      "note": "導演 Bo Widerberg、1967-04-24 瑞典上映、Anda 彈 Andante、故事背景與結局；2026-12-12 查閱"
+    },
+    {
+      "title": "Klavierkonzert KV 482（Henle 樂譜前言 HN 1240）",
+      "publisher": "G. Henle Verlag",
+      "date": "未註明",
+      "url": "https://www.henle.de/media/f6/e6/66/1697725908/1240-1697725908-sync.pdf",
+      "note": "前言順帶講到 K. 467 登記於 1785-03-09、「幾乎可以確定」是 3 月 10 日 Burgtheater 音樂會上彈的那首；莫札特 1784–1786 年的協奏曲多為眼前演出而寫；只讀前兩頁；2026-12-12 查閱"
+    },
+    {
+      "title": "Mozart: Piano Concerto No. 21 in C, K.467（曲目解說，Marc Mandel）",
+      "publisher": "波士頓交響樂團（BSO）",
+      "date": "未註明（頁尾 ©2026）",
+      "url": "https://www.bso.org/works/mozart-piano-concerto-no-21",
+      "note": "登入作品目錄 1785-03-09、首演在 Burgtheater、K. 466 日期、第二樂章弱音器弦樂／撥弦低音／三連音、Haydn 的話、電影帶來的知名度；2026-12-12 查閱"
+    },
+    {
+      "title": "Recordings: Elvira, Meet Wolfgang",
+      "publisher": "TIME",
+      "date": "1968-02-23",
+      "url": "https://time.com/archive/6631835/recordings-elvira-meet-wolfgang",
+      "note": "DG 唱片 1965 年美國發行、三年賣約 2,000 張；電影 1967 年 10 月在紐約上映；貼紙「Contains theme from Elvira Madigan」後賣到 15,000 張；Billboard 古典榜第 21；Rubinstein 的 RCA 版賣速快四倍；網頁作者署名「TIME」；2026-12-12 查閱"
+    },
+    {
+      "title": "Haydn and Mozart",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Haydn_and_Mozart",
+      "note": "1785-02-12 四重奏之夜、Leopold 在場、Haydn 的話與 Leopold 2 月 16 日的信；2026-12-12 查閱"
+    },
+    {
+      "title": "Piano Concerto No. 20 (Mozart)",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Piano_Concerto_No._20_(Mozart)",
+      "note": "K. 466 於 1785-02-11 在 Mehlgrube 首演、Leopold 信裡抄譜師與終樂章來不及試彈的片段（轉引）；2026-12-12 查閱"
+    },
+    {
+      "title": "Elvira Madigan",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Elvira_Madigan",
+      "note": "Hedvig Jensen 生平與 1889 年 Tåsinge 島事件；2026-12-12 查閱；另讀〈Sixten Sparre〉頁（https://en.wikipedia.org/wiki/Sixten_Sparre），兩頁對死亡日期的寫法不同"
+    },
+    {
+      "title": "Géza Anda",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/G%C3%A9za_Anda",
+      "note": "生卒、1961–1969 年 Mozart 協奏曲全集（第一位自彈自指揮）、1963 年 Grand Prix du Disque（該句無註腳）；2026-12-12 查閱"
+    },
+    {
+      "title": "Géza Anda Complete Deutsche Grammophon Recordings 發行報導",
+      "publisher": "uDiscover Music",
+      "date": "未註明",
+      "url": "https://www.udiscovermusic.com/classical-news/geza-anda-complete-deutsche-grammophon-recordings/",
+      "note": "Anda 另有與卡拉揚、柏林愛樂的 K. 467（全集 CD5），與 Camerata Academica 版是不同錄音；2026-12-12 查閱"
+    },
+    {
+      "title": "Geza Anda Camerata Academica Mozart Piano Concertos Nos. 17 & 21（180g LP 商品頁）",
+      "publisher": "Elusive Disc（唱片行）",
+      "date": "未註明",
+      "url": "https://elusivedisc.com/geza-anda-camerata-academica-of-the-mozarteum-salzburg-mozart-piano-concertos-nos-17-21-180g-lp",
+      "note": "商家說明：這是電影裡用的原始演奏；商家頁屬二手說法；2026-12-12 查閱"
+    },
+    {
+      "title": "Mozart's Piano Concerto No. 21 in C Major: Comic, Majestic, and Adventurous（Timothy Judd）",
+      "publisher": "The Listeners' Club",
+      "date": "2025-04-21",
+      "url": "https://thelistenersclub.com/2025/04/21/mozarts-piano-concerto-no-21-in-c-major-comic-majestic-and-adventurous/",
+      "note": "第一樂章「踮腳尖」似的開頭、Einstein 的 La Marseillaise 說法、Leopold 3 月 12 日的信（轉引：掌聲、落淚、「極難」）、第二樂章形容；二手轉引，未讀信件原文"
+    },
+    {
+      "title": "Mozart says: call me Amadé（Composers Datebook）",
+      "publisher": "Classical MPR（Minnesota Public Radio）",
+      "date": "2005-03-10",
+      "url": "https://www.yourclassical.org/episode/2005/03/10/mozart-says-call-me-amad%c3%a9",
+      "note": "1785-03-10 於 Burgtheater 首演、K. 編號來歷、「Elvira Madigan」暱稱；2026-12-12 查閱"
+    },
+    {
+      "title": "7 April 1786（Mozart: New Documents）",
+      "publisher": "Dexter Edge、David Black 主編",
+      "date": "未註明",
+      "url": "https://www.mozartdocuments.org/documents/7-april-1786/",
+      "note": "只用其中一句：莫札特已知最後一場 Burgtheater 音樂會是 1785-03-10（引 Morrow 1989, 260）；2026-12-12 查閱"
+    },
+    {
+      "title": "Wolfgang Amadeus Mozart",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart",
+      "note": "生卒、1781 年定居維也納、自由業與訂閱音樂會、Walter 鋼琴；只讀到前 100,000 字元；2026-12-12 查閱"
+    },
+    {
+      "title": "Burgtheater",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Burgtheater",
+      "note": "舊 Burgtheater 1741 年開幕、1776 年改稱德意志國家劇院、1888 年遷新館、莫札特三部歌劇首演；2026-12-12 查閱"
+    },
+    {
+      "title": "Mozart Piano Concertos Nos. 17 & 21 / Anda",
+      "publisher": "Deutsche Grammophon",
+      "date": "2021-09-17（黑膠再版上架日）",
+      "url": "https://www.deutschegrammophon.com/en/catalogue/products/mozart-piano-concertos-nos-17-21-anda-12469",
+      "note": "演奏者與團體、再版資訊；頁面稱錄音「from 1968」，與 TIME 1965 年美國發行不合，錄音年份未能核對；2026-12-12 查閱"
+    },
+    {
+      "title": "Wikimedia Commons 檔案頁（手稿首頁、第二樂章手稿頁、舊 Burgtheater 照片）",
+      "publisher": "Wikimedia Commons",
+      "date": "2016-03-09（手稿影像上傳日）",
+      "url": "https://commons.wikimedia.org/wiki/File:Mozart_-_Piano_Concerto_No._21_-_Opening_Page_of_the_Autograph_Manuscript.jpg",
+      "note": "影像來源 The Morgan Library；Public domain；另兩張檔案頁見圖片 source_url；2026-12-12 查閱"
+    }
+  ]
+}
