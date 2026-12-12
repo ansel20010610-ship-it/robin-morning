@@ -702,6 +702,12 @@
    "shift": "serial",
    "usd": 1.199,
    "status": "success"
+  },
+  {
+   "at": "2026-12-12T18:35+08:00",
+   "shift": "sweep",
+   "usd": 4.435,
+   "status": "success"
   }
  ]
 }
