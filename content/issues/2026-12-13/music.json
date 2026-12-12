@@ -3,9 +3,9 @@
   "date": "2026-12-13",
   "title": "三年賣兩千張的莫札特，貼了張貼紙",
   "dek": "K. 467 的慢樂章，1785 年在維也納為一場音樂會寫成，1967 年被一部瑞典電影帶進唱片行。",
-  "brief": "莫札特這首鋼琴協奏曲 1785 年 3 月登記完成，幾乎可以確定隔天就由他自己在維也納彈給觀眾聽。1967 年瑞典電影《Elvira Madigan》用了它的慢樂章，原本三年只賣 2,000 張的唱片，貼上電影貼紙後賣到 15,000 張。",
+  "brief": "莫札特這首鋼琴協奏曲 1785 年 3 月登記完成，幾乎可以確定隔天就由他自己在維也納彈給觀眾聽。1967 年瑞典電影《Elvira Madigan》用了它的慢樂章，這張唱片在美國原本三年只賣 2,000 張，電影上映後貼上宣傳貼紙，賣到 15,000 張。",
   "topic_key": "music:mozart-k467",
-  "updated_at": "2026-12-13T00:50:04+08:00",
+  "updated_at": "2026-12-13T00:57:40+08:00",
   "spoiler": null,
   "disclaimer": null,
   "form": "timeline",
@@ -29,7 +29,7 @@
   "body": [
     {
       "type": "p",
-      "text": "社長，先講一個賣不動的唱片。1968 年 2 月，美國《TIME》雜誌報導了一張莫札特的唱片：唱片公司 Deutsche Grammophon（簡稱 DG）1965 年在美國發行，三年只賣出大約 2,000 張。後來唱片公司在封面貼了一張貼紙，寫著「Contains theme from Elvira Madigan」，意思是「裡面有《Elvira Madigan》的主題曲」。貼完之後，這張唱片賣到 15,000 張。"
+      "text": "今天先講一張賣不動的唱片。1968 年 2 月，美國《TIME》雜誌報導了一張莫札特的唱片：唱片公司 Deutsche Grammophon（簡稱 DG）1965 年在美國發行，三年只賣出大約 2,000 張。後來唱片公司貼了一張宣傳貼紙，寫著「Contains theme from Elvira Madigan」，意思是「裡面有《Elvira Madigan》的主題曲」。貼完之後，這張唱片賣到 15,000 張。"
     },
     {
       "type": "p",
@@ -37,7 +37,7 @@
     },
     {
       "type": "p",
-      "text": "唱片賣起來靠的是中間那個慢樂章，樂譜上標 Andante，義大利文「行板」，慢，但不拖。那是一部 1967 年的瑞典電影用過的旋律。這段旋律有兩次人生，第一次在 1785 年的維也納。"
+      "text": "唱片賣起來靠的是中間那個慢樂章，樂譜上標 Andante，義大利文「行板」，慢，但不拖。那是一部 1967 年的瑞典電影用過的旋律。這段旋律有兩次人生，第一次在 1785 年的維也納，第二次就是那部電影。"
     },
     {
       "type": "h",
@@ -45,11 +45,11 @@
     },
     {
       "type": "p",
-      "text": "**莫札特**那年的身分是自由業。他 1781 年和薩爾茲堡的雇主鬧翻，被解雇，決定留在維也納，靠自己開音樂會、接委託過日子。音樂會上他自己彈鋼琴，新的協奏曲就是寫給這種場合的，所以多半在演出前不久才寫完。"
+      "text": "**莫札特**那年的身分是自由業。他 1781 年和薩爾茲堡的雇主鬧翻，被解雇，決定留在維也納，靠自己開音樂會、接委託過日子。音樂會上他自己彈鋼琴，新的協奏曲就是寫給這種場合的，多半是為眼前的演出而寫。"
     },
     {
       "type": "p",
-      "text": "1785 年這個春天特別擠。2 月 10 日，他把 D 小調的 K. 466 登進自己的作品目錄，隔天在 Mehlgrube 這個場地首演，他自己獨奏。他父親 Leopold 從薩爾茲堡來聽，信裡寫到抄譜師還在抄譜，莫札特連最後一個樂章都來不及試彈。這是維基百科轉引的，我沒讀到原信，說的也是 K. 466，不是今天這首。"
+      "text": "1785 年二、三月特別擠。2 月 10 日，他把前一首、D 小調的 K. 466 登進自己的作品目錄，隔天在 Mehlgrube 這個場地首演，他自己獨奏。他父親 Leopold 從薩爾茲堡來聽，信裡寫到抄譜師還在抄譜，莫札特連最後一個樂章都來不及試彈。"
     },
     {
       "type": "p",
@@ -61,7 +61,7 @@
     },
     {
       "type": "p",
-      "text": "3 月 12 日 Leopold 又寫了一封信，The Listeners' Club 網站有引：掌聲「震耳欲聾」，有人感動到落淚，Leopold 覺得這首曲子難得嚇人。這一段同樣是轉引，我沒讀到信的全文。"
+      "text": "3 月 12 日 Leopold 又寫了一封信。The Listeners' Club 網站轉述：演出後掌聲「震耳欲聾」，有人感動到落淚。另外，Richard Rodda 說 Leopold 覺得這首曲子難到讓人吃驚。"
     },
     {
       "type": "figure",
@@ -71,7 +71,7 @@
       "width": 895,
       "height": 653,
       "alt": "一張褐色老照片：維也納的一個廣場，中間偏左是一棟有圓頂和雕像的石造宮殿側翼，右邊緊鄰一棟較矮、有高窗的建築；地上是石板路，左邊是一排四到五層的樓房，廣場上有幾輛馬車和幾個人影。",
-      "caption": "維也納 Michaelerplatz，舊 Burgtheater 拆除（1888 年）以前的照片，Michael Frankenstein 拍攝（維也納博物館 Wien Museum 館藏，見該館展覽目錄）。Commons 的說明寫「舊 Burgtheater 與冬季馬術學校（右）」。莫札特 1785 年 3 月 10 日的音樂會在舊 Burgtheater，這張照片比那天晚了一百多年。",
+      "caption": "維也納 Michaelerplatz，舊 Burgtheater 在 1888 年劇團遷出以前的照片，Michael Frankenstein 拍攝（維也納博物館 Wien Museum 館藏，見該館展覽目錄）。Commons 的說明提到照片裡有舊 Burgtheater 和冬季馬術學校。莫札特 1785 年 3 月 10 日的音樂會在舊 Burgtheater，這張照片比那天晚了一百多年。",
       "credit": "Michael Frankenstein；Wien Museum 館藏，經 Wikimedia Commons 上傳",
       "license": "Public domain",
       "license_url": "",
@@ -97,7 +97,7 @@
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Mozart_-_Piano_Concerto_No._21_-_Second_Movement_in_the_Autograph_Manuscript.jpg/1280px-Mozart_-_Piano_Concerto_No._21_-_Second_Movement_in_the_Autograph_Manuscript.jpg",
       "width": 1280,
       "height": 903,
-      "alt": "一頁手寫總譜，橫放；左上角寫著「Andante」，最上面兩行小提琴與中提琴的音符很密，旁邊都寫著「sordini」；中間大部分五線譜行是空的，只有右邊最後幾小節有管樂的音；最下面一行低音聲部寫著「Pizzicato」，是一連串短短的音符。",
+      "alt": "一頁手寫總譜，橫放；左上角寫著「Andante」，最上面三行是兩部小提琴與中提琴，音符很密，三行旁邊都寫著「sordini」；中間大部分五線譜行是空的，只有右邊最後幾小節有管樂的音；最下面一行低音聲部寫著「Pizzicato」，是一連串短短的音符。",
       "caption": "K. 467 第二樂章 Andante 開頭的手稿頁，莫札特手寫，1785 年 3 月 9 日（作品目錄登記日）。現藏紐約摩根圖書館暨博物館；影像由摩根圖書館提供。頁面上的 sordini 是「弱音器」，pizzicato 是「用手指撥弦」。",
       "credit": "Wolfgang Amadeus Mozart（手稿）；The Morgan Library（影像）；經 Wikimedia Commons 上傳",
       "license": "Public domain",
