@@ -1,0 +1,277 @@
+{
+  "column": "perio",
+  "date": "2026-12-13",
+  "title": "左邊真牙右邊植體，那圈牙肉差在纖維",
+  "dek": "同一隻狗，左邊留真牙，右邊種植體。切片放在一起，封口很像，纖維卻接得不同；植體旁多探到的那一點深度，可能就從這裡來。",
+  "brief": "Berglundh 與 Lindhe 1991 年用 5 隻米格魯犬，把健康植體旁的軟組織和對側真牙的牙齦切片並排比：兩邊都圍成一圈貼住表面的屏障，但植體這邊的纖維和表面平行，沒有插進去。後來的人體切片結果一致；2017 年世界研討會則說定不出植體健康的探測深度範圍。臨床上，植體的探測值要跟假牙完成時記下的基準值比。",
+  "takeaway": "健康的植體周圍黏膜和牙齦一樣封得住，但纖維不插進植體，探針阻力較小。植體的探測深度要跟自己比：假牙完成時記一次基準值，之後看輕探出不出血、有沒有比基準變深。",
+  "chairside": "植牙旁邊的牙肉跟真牙一樣會把縫封起來，但它的纖維不會長進植體固定，探針比較容易探進去。所以假牙裝好時我們先量一次當基準，之後回診看有沒有流血、有沒有比這次深。",
+  "topic_key": "perio:doi:10.1034/j.1600-0501.1991.020206.x",
+  "form": "compare",
+  "voice": "colleague",
+  "updated_at": "2026-12-13T00:58:00+08:00",
+  "spoiler": null,
+  "disclaimer": "醫學教學導讀，非個別診療建議。",
+  "hero": {
+    "type": "svg",
+    "title": "真牙的牙齦與植體周圍黏膜，並排看",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 480\">\n<rect class=\"paper\" x=\"0\" y=\"0\" width=\"720\" height=\"480\"/>\n<text class=\"ink\" x=\"20\" y=\"30\" font-size=\"17\" font-weight=\"bold\">真牙的牙齦與植體周圍黏膜，並排看</text>\n<text class=\"muted\" x=\"20\" y=\"52\" font-size=\"12\">縱切面示意，不按比例；只畫頰側一半；虛線是血管</text>\n<line class=\"muted\" stroke-width=\"1\" stroke-dasharray=\"4 4\" x1=\"360\" y1=\"68\" x2=\"360\" y2=\"470\"/>\n<text class=\"ink\" x=\"180\" y=\"84\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\">真牙：牙齦</text>\n<path class=\"soft\" stroke-width=\"1.5\" d=\"M95 104 Q130 90 165 104 L165 190 L95 190 Z\"/>\n<text class=\"muted\" x=\"130\" y=\"152\" font-size=\"11\" text-anchor=\"middle\">牙冠</text>\n<path class=\"muted\" fill-opacity=\"0.25\" stroke-width=\"1.5\" d=\"M97 190 L163 190 L156 420 L104 420 Z\"/>\n<text class=\"muted\" x=\"130\" y=\"320\" font-size=\"11\" text-anchor=\"middle\">牙根</text>\n<path class=\"accent\" fill-opacity=\"0.15\" stroke-width=\"1.5\" d=\"M165 150 Q215 132 330 150 L330 280 L165 280 Z\"/>\n<rect class=\"accent\" x=\"165\" y=\"165\" width=\"7\" height=\"25\"/>\n<line class=\"ink\" stroke-width=\"1.2\" x1=\"162\" y1=\"200\" x2=\"214\" y2=\"200\"/>\n<line class=\"ink\" stroke-width=\"1.2\" x1=\"162\" y1=\"212\" x2=\"214\" y2=\"212\"/>\n<line class=\"ink\" stroke-width=\"1.2\" x1=\"162\" y1=\"224\" x2=\"214\" y2=\"224\"/>\n<line class=\"ink\" stroke-width=\"1.2\" x1=\"162\" y1=\"236\" x2=\"214\" y2=\"236\"/>\n<line class=\"ink\" stroke-width=\"1.2\" x1=\"162\" y1=\"248\" x2=\"214\" y2=\"248\"/>\n<line class=\"ink\" stroke-width=\"1.2\" x1=\"162\" y1=\"260\" x2=\"214\" y2=\"260\"/>\n<line class=\"ink\" stroke-width=\"1.2\" x1=\"162\" y1=\"272\" x2=\"214\" y2=\"272\"/>\n<path class=\"gold\" fill-opacity=\"0.35\" stroke-width=\"1.2\" d=\"M178 280 L330 280 L330 420 L172 420 Z\"/>\n<line class=\"muted\" stroke-width=\"1\" x1=\"160\" y1=\"295\" x2=\"175\" y2=\"295\"/>\n<line class=\"muted\" stroke-width=\"1\" x1=\"160\" y1=\"310\" x2=\"175\" y2=\"310\"/>\n<line class=\"muted\" stroke-width=\"1\" x1=\"160\" y1=\"325\" x2=\"175\" y2=\"325\"/>\n<line class=\"muted\" stroke-width=\"1\" x1=\"160\" y1=\"340\" x2=\"175\" y2=\"340\"/>\n<line class=\"muted\" stroke-width=\"1\" x1=\"160\" y1=\"355\" x2=\"175\" y2=\"355\"/>\n<line class=\"muted\" stroke-width=\"1\" x1=\"160\" y1=\"370\" x2=\"175\" y2=\"370\"/>\n<line class=\"muted\" stroke-width=\"1\" x1=\"160\" y1=\"385\" x2=\"175\" y2=\"385\"/>\n<line class=\"muted\" stroke-width=\"1\" x1=\"160\" y1=\"400\" x2=\"175\" y2=\"400\"/>\n<line class=\"accent\" stroke-width=\"1.5\" stroke-dasharray=\"5 3\" x1=\"167\" y1=\"415\" x2=\"167\" y2=\"288\"/>\n<line class=\"accent\" stroke-width=\"1.5\" stroke-dasharray=\"5 3\" x1=\"320\" y1=\"415\" x2=\"320\" y2=\"165\"/>\n<line class=\"muted\" stroke-width=\"1\" x1=\"174\" y1=\"178\" x2=\"216\" y2=\"172\"/>\n<text class=\"ink\" x=\"220\" y=\"176\" font-size=\"12\">接合上皮</text>\n<text class=\"ink\" x=\"220\" y=\"240\" font-size=\"12\">纖維插進牙骨質</text>\n<text class=\"ink\" x=\"250\" y=\"360\" font-size=\"12\" text-anchor=\"middle\">齒槽骨</text>\n<text class=\"ink\" x=\"180\" y=\"446\" font-size=\"13\" text-anchor=\"middle\">血管兩路：骨膜上方＋牙周韌帶</text>\n<text class=\"muted\" x=\"180\" y=\"466\" font-size=\"12\" text-anchor=\"middle\">牙根有牙骨質，外面一圈牙周韌帶</text>\n<text class=\"ink\" x=\"540\" y=\"84\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\">植體：植體周圍黏膜</text>\n<path class=\"soft\" stroke-width=\"1.5\" d=\"M455 104 Q490 90 525 104 L525 140 L455 140 Z\"/>\n<text class=\"muted\" x=\"490\" y=\"128\" font-size=\"11\" text-anchor=\"middle\">假牙</text>\n<rect class=\"muted\" fill-opacity=\"0.35\" stroke-width=\"1.5\" x=\"465\" y=\"140\" width=\"50\" height=\"140\"/>\n<text class=\"muted\" x=\"490\" y=\"215\" font-size=\"11\" text-anchor=\"middle\">支台</text>\n<rect class=\"muted\" fill-opacity=\"0.35\" stroke-width=\"1.5\" x=\"462\" y=\"280\" width=\"56\" height=\"140\" rx=\"6\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"462\" y1=\"292\" x2=\"518\" y2=\"296\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"462\" y1=\"306\" x2=\"518\" y2=\"310\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"462\" y1=\"320\" x2=\"518\" y2=\"324\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"462\" y1=\"334\" x2=\"518\" y2=\"338\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"462\" y1=\"348\" x2=\"518\" y2=\"352\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"462\" y1=\"362\" x2=\"518\" y2=\"366\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"462\" y1=\"376\" x2=\"518\" y2=\"380\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"462\" y1=\"390\" x2=\"518\" y2=\"394\"/>\n<line class=\"muted\" stroke-width=\"1.2\" x1=\"462\" y1=\"404\" x2=\"518\" y2=\"408\"/>\n<text class=\"muted\" x=\"490\" y=\"440\" font-size=\"11\" text-anchor=\"middle\">植體</text>\n<path class=\"accent\" fill-opacity=\"0.15\" stroke-width=\"1.5\" d=\"M515 130 Q565 112 690 130 L690 280 L515 280 Z\"/>\n<rect class=\"accent\" x=\"515\" y=\"145\" width=\"7\" height=\"60\"/>\n<line class=\"ink\" stroke-width=\"1.2\" x1=\"530\" y1=\"278\" x2=\"530\" y2=\"214\"/>\n<line class=\"ink\" stroke-width=\"1.2\" x1=\"542\" y1=\"278\" x2=\"542\" y2=\"214\"/>\n<line class=\"ink\" stroke-width=\"1.2\" x1=\"554\" y1=\"278\" x2=\"554\" y2=\"214\"/>\n<line class=\"ink\" stroke-width=\"1.2\" x1=\"566\" y1=\"278\" x2=\"566\" y2=\"214\"/>\n<line class=\"ink\" stroke-width=\"1.2\" x1=\"578\" y1=\"278\" x2=\"578\" y2=\"214\"/>\n<path class=\"gold\" fill-opacity=\"0.35\" stroke-width=\"1.2\" d=\"M518 280 L690 280 L690 420 L518 420 Z\"/>\n<line class=\"accent\" stroke-width=\"1.5\" stroke-dasharray=\"5 3\" x1=\"680\" y1=\"415\" x2=\"680\" y2=\"145\"/>\n<line class=\"muted\" stroke-width=\"1\" x1=\"524\" y1=\"176\" x2=\"552\" y2=\"172\"/>\n<text class=\"ink\" x=\"556\" y=\"170\" font-size=\"12\">接合上皮</text>\n<text class=\"ink\" x=\"556\" y=\"186\" font-size=\"12\">（約 2 毫米）</text>\n<text class=\"ink\" x=\"584\" y=\"250\" font-size=\"12\">纖維與植體平行</text>\n<text class=\"ink\" x=\"604\" y=\"360\" font-size=\"12\" text-anchor=\"middle\">骨頭直接貼住植體</text>\n<text class=\"ink\" x=\"600\" y=\"446\" font-size=\"13\" text-anchor=\"middle\">血管一路：骨膜來的末梢分支</text>\n<text class=\"muted\" x=\"600\" y=\"466\" font-size=\"12\" text-anchor=\"middle\">沒有牙骨質，也沒有牙周韌帶</text>\n</svg>",
+    "caption": "縱切面示意，不按比例，只畫頰側一半。兩邊都有一圈貼住牙面的接合上皮；真牙的牙齦纖維插進牙根的牙骨質，植體周圍黏膜的纖維從骨嵴長出、和植體表面平行。真牙的血管來自骨膜上方與牙周韌帶兩路，植體只有骨膜來的一路。依 Berglundh 等 1991 年與 1994 年的狗實驗摘要、Araujo 與 Lindhe 2018 年綜述繪製；植體上皮約 2 毫米依該綜述。",
+    "credit": "本報原創圖解"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "植牙剛起步那幾年，有人相信鈦表面能擋細菌。這是 **Tord Berglundh** 去年底在回顧裡寫的，他還註明：從沒被證實。"
+    },
+    {
+      "type": "p",
+      "text": "1991 年，他在哥德堡大學牙周科把健康植體旁的軟組織，跟同一隻狗的牙齦切片並排比，主任 Jan Lindhe 掛第二作者。你在植體旁探到比鄰牙深，原因很可能就在這篇看到的差別裡。"
+    },
+    {
+      "type": "p",
+      "text": "規模很小，**5 隻米格魯犬**。右邊下顎種鈦植體，左邊留真牙，菌斑控制 8 週後兩邊取切片來量。摘要沒報任何毫米數，表裡的尺寸是後來別人量的。"
+    },
+    {
+      "type": "table",
+      "title": "牙齦與植體周圍黏膜，逐項對照",
+      "head": [
+        "對照點",
+        "真牙的牙齦",
+        "植體周圍黏膜"
+      ],
+      "rows": [
+        [
+          "表面與封口",
+          "角化良好的口腔上皮，往下接到貼著琺瑯質的接合上皮",
+          "一樣：角化上皮接到貼著鈦支台的接合上皮，圍成一圈袖口似的屏障（Berglundh 1991）"
+        ],
+        [
+          "接合上皮多長",
+          "上皮附著平均 0.97 毫米（Gargiulo 1961，人類解剖標本）",
+          "約 2 毫米（狗的研究；Tomasi 2014 人體切片 8 週時 1.9 毫米）"
+        ],
+        [
+          "下面的結締組織",
+          "結締組織附著平均 1.07 毫米（Gargiulo 1961）",
+          "結締組織貼附區 1 到 2 毫米（狗的研究）；Tomasi 2014 人體 1.7 毫米"
+        ],
+        [
+          "纖維怎麼接",
+          "纖維束插進牙根的牙骨質",
+          "纖維從骨嵴長出、和支台表面平行；沒有插進植體的纖維束"
+        ],
+        [
+          "血從哪裡來",
+          "兩路：齒槽骨外側骨膜上方的血管、牙周韌帶的血管",
+          "一路：植體部位骨膜發出的血管末梢（Berglundh 1994，2 隻狗）"
+        ],
+        [
+          "整圈軟組織多高",
+          "對照基準",
+          "約 3 到 4 毫米；經黏膜探測多半比鄰牙牙齦高 1.0 到 1.5 毫米"
+        ],
+        [
+          "探針探下去",
+          "阻力較大",
+          "探測深度比真牙深，阻力較小；2017 年共識定不出健康的深度範圍"
+        ],
+        [
+          "三週不刷牙",
+          "發炎（實驗性牙齦炎）",
+          "也發炎：Pontoriero 1994（20 人）各指標看不出差別；Zitzmann 2001（12 人）牙齦反應較強但不顯著；Salvi 2012（15 人）植體處牙齦指數升得較多"
+        ],
+        [
+          "菌斑長到底下",
+          "狗綁線實驗：病灶較小，沒有伸進骨髓（Lindhe 1992）",
+          "破壞較明顯、病灶較大、伸進骨髓（Lindhe 1992，5 隻狗）；人體切片的植體周圍炎病灶比牙周炎大兩倍以上（Carcuac 2014，各 40 人）"
+        ]
+      ],
+      "caption": "依各篇摘要與 Araujo、Lindhe 2018 年綜述全文整理。牙齦的毫米數來自 Gargiulo 1961 年的人類解剖標本，植體的來自狗的研究與 Tomasi 2014 年的人體切片，物種與量法不同，只能大略並排。Berglundh 1991 的摘要沒有報告尺寸數字。"
+    },
+    {
+      "type": "h",
+      "text": "封口一樣，纖維不一樣"
+    },
+    {
+      "type": "p",
+      "text": "摘要說兩種組織有許多共同特徵。差別在纖維：植體這邊的膠原纖維**從骨頭邊緣長出、和支台平行**。"
+    },
+    {
+      "type": "quote",
+      "text": "植體周圍黏膜和牙齦一樣，形成一圈袖口似的屏障，貼附在鈦支台的表面。",
+      "original": "like the gingiva, the peri-implant mucosa established a cuff-like barrier which adhered to the surface of the titanium abutment.",
+      "cite": "Berglundh 等，1991 年論文摘要（本文自譯）"
+    },
+    {
+      "type": "quote",
+      "text": "牙齒與齒槽骨、牙齒與牙齦之間的纖維束，把軟組織接到牙齒（牙根的牙骨質）上；植體周圍組織裡看不到這樣的纖維束。",
+      "original": "The dento‐alveolar and the dento‐gingival fiber bundles connect the soft tissues with the tooth (root cementum), while no such fiber bundles are apparent in the peri‐implant tissues.",
+      "cite": "Araujo 與 Lindhe，2018 年世界研討會綜述〈Peri-implant health〉（本文自譯）"
+    },
+    {
+      "type": "p",
+      "text": "2017 年世界研討會的綜述說，植體處探針阻力較小，推測跟沒有牙骨質、纖維方向不同有關。共識也寫明**定不出健康的探測深度範圍**，建議假牙完成時記一次基準值，之後看輕探出不出血。"
+    },
+    {
+      "type": "p",
+      "text": "表裡上皮加結締組織那兩段，就是舊稱的生物寬度，2017 年改叫齒槽嵴上組織附著。"
+    },
+    {
+      "type": "h",
+      "text": "三週不刷牙，三篇三個結果"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Pontoriero 1994**，20 人：兩邊**沒有統計上的顯著差異**，就是差距小到可能只是碰巧。",
+        "**Zitzmann 2001**，12 人：切片裡牙齦的發炎浸潤長得較多，但同樣不顯著。",
+        "**Salvi 2012**，15 人：植體處牙齦指數升得較多，作者認為**植體反應較強**。"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "共識肯定的是這句：菌斑就是黏膜炎的病因。"
+    },
+    {
+      "type": "p",
+      "text": "拉開距離的是發病以後。狗的綁線實驗裡，植體的病灶**伸進骨髓**，真牙沒有。"
+    },
+    {
+      "type": "quote",
+      "text": "植體缺少纖維附著，也使結締組織在植體周圍疾病進展時，擋住發炎往根尖與側面擴散的能力變差。",
+      "original": "The deficiency of fibrous attachment at implants also leads to a diminished ability to wall off an apical and lateral spread of inflammatory reactions in the connective tissue during the progression of peri‐implant disease.",
+      "cite": "Berglundh，2025 年回顧〈Peri-Implant Diseases: The Past, the Present, the Future〉（本文自譯）"
+    },
+    {
+      "type": "p",
+      "text": "這些結構知識大多來自狗，綜述自己也提醒動物未必完全像人。好在 Tomasi 那 21 位病人的切片，結果跟狗一致。"
+    },
+    {
+      "type": "paper",
+      "citation": "Berglundh T, Lindhe J, Ericsson I, Marinello CP, Liljenberg B, Thomsen P. The soft tissue barrier at implants and teeth. *Clin Oral Implants Res*. 1991;2(2):81–90.",
+      "doi": "10.1034/j.1600-0501.1991.020206.x",
+      "pmid": "1809403",
+      "link": "https://doi.org/10.1034/j.1600-0501.1991.020206.x",
+      "access": "依 PubMed 摘要；尺寸與後續證據依 Araujo 與 Lindhe 2018 綜述全文、Berglundh 2025 回顧全文與各篇後續研究摘要整理",
+      "evidence": "公認經典・動物實驗：5 隻米格魯犬，植體與對側真牙並排比較組織切片",
+      "design": "動物實驗：每隻狗右側下顎小臼齒區種鈦植體、左側真牙當對照，菌斑控制 8 週後取組織切片做組織與形態測量（依摘要）",
+      "sample": "5 隻米格魯犬",
+      "question": "臨床健康時，植體旁長出來的軟組織和真牙的牙齦，結構與組成一樣嗎？"
+    }
+  ],
+  "sources": [
+    {
+      "title": "The soft tissue barrier at implants and teeth（PubMed 1809403）",
+      "publisher": "Clinical Oral Implants Research 1991;2(2):81–90；National Library of Medicine",
+      "date": "1991-04",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1809403/",
+      "note": "主角論文；Berglundh、Lindhe、Ericsson、Marinello、Liljenberg、Thomsen；依摘要（E-utilities efetch 核對書目與標題，Crossref 核對卷期頁）"
+    },
+    {
+      "title": "The soft tissue barrier at implants and teeth（期刊 DOI 頁）",
+      "publisher": "Clinical Oral Implants Research（Wiley）",
+      "date": "1991-04",
+      "url": "https://doi.org/10.1034/j.1600-0501.1991.020206.x",
+      "note": "主角論文 DOI；全文未讀到"
+    },
+    {
+      "title": "Peri-implant health（PubMed 29926494）",
+      "publisher": "Journal of Clinical Periodontology 2018;45(Suppl 20):S230–S236；National Library of Medicine",
+      "date": "2018-06",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29926494/",
+      "note": "Araujo、Lindhe；2017 年世界研討會綜述。讀全文（期刊 PDF）：上皮約 2 毫米、結締組織貼附區 1–2 毫米、黏膜 3–4 毫米、85%／3%／5%、纖維與植體平行、植體缺牙骨質與牙周韌帶、探測深度與阻力、經黏膜探測高 1.0–1.5 毫米、Tomasi 人體數據、Lang 與 Etter 的動物研究轉述。DOI 10.1111/jcpe.12952"
+    },
+    {
+      "title": "Peri-Implant Diseases: The Past, the Present, the Future（PMC12779196）",
+      "publisher": "Journal of Periodontal Research 2025;60(11):1059–1066；PubMed Central",
+      "date": "2025-12-22",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779196/",
+      "note": "Berglundh；敘述性回顧，讀全文（Europe PMC）：早年以為鈦表面能防菌、1990 年代初實驗推翻；結締組織介面是最明顯差別；缺纖維附著擋不住發炎擴散；黏膜炎是植體周圍炎前身。日期為線上發表日"
+    },
+    {
+      "title": "Peri-implant diseases and conditions: Consensus report of workgroup 4 of the 2017 World Workshop（PubMed 29926491）",
+      "publisher": "Journal of Clinical Periodontology 2018;45(Suppl 20):S286–S291；National Library of Medicine",
+      "date": "2018-06",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29926491/",
+      "note": "Berglundh 等；依摘要：健康的定義、定不出健康的探測深度範圍、黏膜炎以輕探出血為主、深度增加因腫脹或阻力下降、菌斑是黏膜炎病因、建議假牙完成後記錄基準 X 光與探測值"
+    },
+    {
+      "title": "The topography of the vascular systems in the periodontal and peri-implant tissues in the dog（PubMed 8157772）",
+      "publisher": "Journal of Clinical Periodontology 1994;21(3):189–193；National Library of Medicine",
+      "date": "1994-03",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8157772/",
+      "note": "Berglundh、Lindhe、Jonsson、Ericsson；依摘要（2 隻米格魯犬；牙齦血管兩個來源，植體黏膜血管為骨膜血管末梢）"
+    },
+    {
+      "title": "Experimental breakdown of peri-implant and periodontal tissues. A study in the beagle dog（PubMed 1420727）",
+      "publisher": "Clinical Oral Implants Research 1992;3(1):9–16；National Library of Medicine",
+      "date": "1992-03",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1420727/",
+      "note": "Lindhe、Berglundh、Ericsson、Liljenberg、Marinello；依摘要（5 隻米格魯犬，綁線 6 週、拆線 1 個月後檢查）"
+    },
+    {
+      "title": "Experimentally induced peri-implant mucositis. A clinical study in humans（PubMed 7640340）",
+      "publisher": "Clinical Oral Implants Research 1994;5(4):254–259；National Library of Medicine",
+      "date": "1994-12",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7640340/",
+      "note": "Pontoriero 等；依摘要（20 位部分缺牙、治療過牙周病的病人，3 週不清潔；植體與真牙各指標無顯著差異）"
+    },
+    {
+      "title": "Experimental peri-implant mucositis in man（PubMed 11350518）",
+      "publisher": "Journal of Clinical Periodontology 2001;28(6):517–523；National Library of Medicine",
+      "date": "2001-06",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11350518/",
+      "note": "Zitzmann、Berglundh、Marinello、Lindhe；依摘要（12 人；浸潤面積 0.03 → 牙齦 0.26、黏膜 0.14 平方毫米；牙齦反應較強但不顯著）"
+    },
+    {
+      "title": "Reversibility of experimental peri-implant mucositis compared with experimental gingivitis in humans（PubMed 21806683）",
+      "publisher": "Clinical Oral Implants Research 2012;23(2):182–190；National Library of Medicine",
+      "date": "2012-02",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21806683/",
+      "note": "Salvi 等；依摘要（15 人；植體處牙齦指數升得較多、MMP-8 較高；恢復清潔 3 週仍未回到基準）。線上 2011-08-02"
+    },
+    {
+      "title": "Composition of human peri-implantitis and periodontitis lesions（PubMed 25261052）",
+      "publisher": "Journal of Dental Research 2014;93(11):1083–1088；National Library of Medicine",
+      "date": "2014-11",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25261052/",
+      "note": "Carcuac、Berglundh；依摘要（各 40 位病人；植體周圍炎病灶大兩倍以上，延伸到囊袋上皮的根尖方向）"
+    },
+    {
+      "title": "Morphogenesis of peri-implant mucosa revisited: an experimental study in humans（PubMed 23799997）",
+      "publisher": "Clinical Oral Implants Research 2014;25(9):997–1003；National Library of Medicine",
+      "date": "2014-09",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23799997/",
+      "note": "Tomasi 等；依摘要（21 位單顆植牙病人；8 週時軟組織約 3.6 毫米、屏障上皮 1.9、結締組織 1.7 毫米；與動物實驗一致）"
+    },
+    {
+      "title": "Dimension of the periimplant mucosa. Biological width revisited（PubMed 8915028）",
+      "publisher": "Journal of Clinical Periodontology 1996;23(10):971–973；National Library of Medicine",
+      "date": "1996-10",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8915028/",
+      "note": "Berglundh、Lindhe；依摘要（狗；接合上皮 2.1／2.0 毫米、結締組織 1.3–1.8 毫米；黏膜削薄到 2 毫米以下會骨吸收）"
+    },
+    {
+      "title": "Biologic width and its importance in periodontal and restorative dentistry（PMC3284004）",
+      "publisher": "Journal of Conservative Dentistry 2012;15(1):12–17；PubMed Central",
+      "date": "2012-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3284004/",
+      "note": "Nugala 等；只用其中轉述 Gargiulo 1961 的段落：30 份解剖標本、287 顆牙，齦溝 0.69、上皮附著 0.97、結締組織附著 1.07 毫米，相加稱 2.04 毫米（Gargiulo 原文未讀到）"
+    },
+    {
+      "title": "Consensus report of workgroup 3 of the 2017 World Workshop（Jepsen 等）",
+      "publisher": "Journal of Clinical Periodontology 2018;45(Suppl 20):S219–S229（EFP 網站 PDF）",
+      "date": "2018-06",
+      "url": "https://www.efp.org/fileadmin/uploads/efp/Documents/Campaigns/New_Classification/Reports/Consensus_report__Workgroup_3__Jepsen_et_al-2018-Journal_of_Clinical_Periodontology.pdf",
+      "note": "讀全文 biologic width 一節：改稱齒槽嵴上組織附著（接合上皮＋齒槽嵴上結締組織），冠根向尺寸可變"
+    },
+    {
+      "title": "Jan Lindhe",
+      "publisher": "Osteology Foundation（Honorary Board）",
+      "date": "",
+      "url": "https://osteology.org/en/about/honorary-board/jan-lindhe",
+      "note": "簡歷：1969–2001 哥德堡大學牙周科教授兼主任；查閱 2026-12-12"
+    }
+  ]
+}
