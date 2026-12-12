@@ -1,0 +1,222 @@
+{
+  "column": "mystery",
+  "date": "2026-12-13",
+  "title": "靈長類只有人有下巴，吵了一百年還沒結案",
+  "dek": "黑猩猩沒有，尼安德塔人也沒有，胎兒第五個月就有。這塊骨頭是為了咬東西、為了被挑中，還是順便長出來的？",
+  "brief": "靈長類裡只有現代人有下巴，連尼安德塔人都沒有，古人類學家還拿它來認化石是不是智人。下巴從哪來，有咀嚼補強、挑對象、順帶多出來三種主要說法，各有證據，也各有說不通的地方。2026 年 1 月一篇論文押「順帶多出來」，但它自己也找到三項下巴特徵受到直接選擇，案子還開著。",
+  "topic_key": "mystery:science-human-chin",
+  "form": "flow",
+  "voice": "detective",
+  "updated_at": "2026-12-13T02:02:24+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "f0",
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/8/88/Sapiens_neanderthal_comparison_en_blackbackground.png",
+    "src_large": "https://upload.wikimedia.org/wikipedia/commons/8/88/Sapiens_neanderthal_comparison_en_blackbackground.png",
+    "width": 1025,
+    "height": 533,
+    "alt": "黑底上兩個側面朝內、面對面的頭骨，都帶著下顎和牙齒。左邊的頭骨較小，腦殼圓而高，額頭直，下顎前端最下緣往前凸出一小塊。右邊的頭骨較大，腦殼長而低，眉骨粗厚往前突，臉往前伸，下顎前緣從牙齒往下往後斜，沒有凸出的那一塊。",
+    "caption": "克里夫蘭自然史博物館展出的兩個頭骨：左邊是現代人，右邊是尼安德塔人。看兩副下顎的最前端：左邊在牙根下方往前凸出一塊，那就是下巴；右邊從門牙往下一路往後斜。靈長類裡只有現代人有這一塊，連尼安德塔人也沒有。",
+    "credit": "原照 hairymuseummatt（2008 年 11 月 15 日攝）；DrMikeBaxter 去除標註、改為黑底",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Sapiens_neanderthal_comparison_en_blackbackground.png",
+    "made": "2008"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，這次的證物你天天看得到，就在下排門牙的牙根底下。**靈長類裡只有現代人有下巴**，黑猩猩沒有，大猩猩沒有，連已經滅絕的尼安德塔人也沒有。"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.28,
+        0.62,
+        0.36,
+        0.3
+      ],
+      "position": "畫面下方中央，兩副下顎的前端，約佔寬度三分之一",
+      "caption": "放大兩副下顎的前端。左邊現代人的下顎，門牙牙根下方往前鼓出一塊再收回；右邊尼安德塔人的下顎，前緣從門牙往下往後斜，沒有那一塊。"
+    },
+    {
+      "type": "p",
+      "text": "下巴就是下顎正中央往前凸的那塊骨頭。大腦大、手巧、兩腳走路，滅絕的人類親戚身上都找得到，下巴卻好像只有我們有。所以研究人類化石的學者要認哪一具是智人，常常就看下巴。"
+    },
+    {
+      "type": "p",
+      "text": "這個問題吵了一百年。2016 年有一篇文章把一百年來的說法整理了一遍，結論是沒有共識。2026 年 1 月 29 日，期刊《PLOS ONE》刊出最新一篇，題目直接問：下巴是不是順帶多出來的？"
+    },
+    {
+      "type": "quote",
+      "text": "到現在還沒有共識，部分原因是：凡是想解釋這個構造怎麼會只在現代人身上長出來的假說，都有理論上或實證上的漏洞。",
+      "original": "Consensus has remained elusive, partly because hypotheses purporting to explain how this feature developed uniquely in modern humans are all fraught with theoretical and/or empirical shortcomings.",
+      "cite": "James Pampush、David Daegling，〈The enduring puzzle of the human chin〉摘要，《Evolutionary Anthropology》2016；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "先擺確定的事。智人下巴的基本構造，胎兒第五個月就看得清楚。可是小孩的下巴是平的，跟尼安德塔人很像，要等臉長大才凸出來。連「怎樣才算下巴」，學者都還在吵。"
+    },
+    {
+      "type": "p",
+      "text": "主要說法有三種。"
+    },
+    {
+      "type": "p",
+      "text": "第一種說下巴是補強，撐住咬東西時下顎前段被扳彎的力。最硬的證據是 2011 年的一組電腦模擬：有下巴的下顎前端，整體變形比較小。"
+    },
+    {
+      "type": "p",
+      "text": "說不通的是 **Holton** 等人 2015 年的研究。他在愛荷華大學牙醫學院齒顎矯正科教書，用的是一項頭顱 X 光生長研究，同一批孩子從 3 歲追到 20 多歲，這種片子你比我熟。結果下巴越長越凸，下顎前端抵抗垂直彎曲的能力反而下降，另一種受力則看不出關係。他的話是：「我們找不到任何證據顯示下巴跟力學功能有關。」電腦說有幫助，真人說沒有。"
+    },
+    {
+      "type": "p",
+      "text": "第二種叫性擇，下巴是挑對象時看的條件。這派預測男女下巴形狀不同，多數力學說法預測不會。2010 年有一篇研究量了九個地區的人骨，男女形狀確實有顯著差別。"
+    },
+    {
+      "type": "p",
+      "text": "可是形狀有別，只表示結果對得上預測，不能證明下巴是被挑出來的。對得上，跟抓到人，是兩回事。",
+      "tag": "推論"
+    },
+    {
+      "type": "p",
+      "text": "第三種叫**拱肩**，原本是建築用語：在開了拱門的方形房間上架圓頂，一定會多出幾塊三角形的牆面。1979 年兩位哈佛學者拿它比喻順帶生出來的構造。放到下巴上，就是牙齒變小、臉往後縮，下巴跟著多出來。"
+    },
+    {
+      "type": "p",
+      "text": "2026 年那篇就是這派的新證據。作者 **von Cramon-Taubadel** 等人比了 15 群人猿、532 副頭骨和下顎，在演化樹上一段一段估算形狀變化的速度。九項下巴特徵裡，只有三項受到直接選擇。他們的結論是，下巴主要是前牙變小、加上跟兩腳走路有關的頭臉改變，順帶生出來的。"
+    },
+    {
+      "type": "p",
+      "text": "拱肩派說不通的有兩件。第一件是 2015 年 **Pampush** 的研究：他比了 123 群靈長類，算下巴凸出的程度在每一支裡變得多快。人類這一支特別快，約是靈長類一般速度的 **77 倍**，他的結論是選擇有作用。另一件就在那篇自己的結果裡：九項裡有三項是直接選擇。"
+    },
+    {
+      "type": "table",
+      "title": "下巴從哪來：三種說法",
+      "head": [
+        "說法",
+        "最有力的證據",
+        "解釋不了的事",
+        "卡在哪裡"
+      ],
+      "rows": [
+        [
+          "咀嚼的支撐：下巴是補強，撐住下顎前段咬東西時的彎曲力",
+          "Gröning 等 2011：電腦模擬一副現代人下顎，有下巴時整個下顎前端的應變比較低",
+          "Holton 等 2015：追蹤 3 歲到 20 多歲的同一批人，下巴越長越凸，垂直彎曲的抵抗力反而下降",
+          "證據互相矛盾：電腦模型說有幫助，真人長大的資料說沒有"
+        ],
+        [
+          "性擇：下巴是挑對象時看的訊號",
+          "Thayer 與 Dobson 2010：九個地理區的人骨，男女下巴形狀有統計上顯著的差別",
+          "形狀男女有別，只表示結果符合這派的預測，不能證明下巴是被挑出來的",
+          "證據不足"
+        ],
+        [
+          "拱肩（副產品）：牙齒變小、臉往後縮，下巴是順帶多出來的",
+          "von Cramon-Taubadel 等 2026：15 群人猿、532 副頭骨與下顎，九項下巴特徵只有三項受到直接選擇",
+          "Pampush 2015：123 個靈長類分類群裡，人類這一支下巴的演化速率約是背景的 77 倍，他的結論是選擇有作用",
+          "證據互相矛盾；連 2026 年那篇也找到三項受直接選擇"
+        ]
+      ],
+      "caption": "依各篇論文摘要整理；2026 年那篇另讀全文。第二列「解釋不了的事」是本文推論。還有一派說下巴跟說話有關，2026 年論文認為舌肌的作用不應排除，未列入。"
+    },
+    {
+      "type": "p",
+      "text": "要我押，我押拱肩比較有希望：看孩子長大和看演化樹，兩條路都指向下巴不是為了耐咬才長的。但押注不是結案，那篇自己也說，哪項改變先來還不清楚。"
+    },
+    {
+      "type": "p",
+      "text": "要結案，得把祖先化石放進同一套分析，偏偏有些說法幾乎沒辦法拿化石驗。演化也不能重跑一次。最後一件證物我留在桌上：Qafzeh 遺址的 8、9、11 號化石被當成現代人，卻沒有智人那種下巴。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "The enduring puzzle of the human chin（James D. Pampush、David J. Daegling），Evolutionary Anthropology 25(1):20–35，DOI 10.1002/evan.21471",
+      "publisher": "Wiley",
+      "date": "2016-01-22",
+      "url": "https://doi.org/10.1002/evan.21471",
+      "note": "依摘要（Europe PMC，PMID 26800015）：下巴是現代人獨有、說話／咀嚼／性擇／中臉後縮副產品幾派、沒有共識、回顧一世紀的假說；引文出自摘要"
+    },
+    {
+      "title": "Is the human chin a spandrel? Insights from an evolutionary analysis of ape craniomandibular form（Noreen von Cramon-Taubadel、Jill E. Scott、Chris A. Robinson、Lauren Schroeder），PLOS ONE 21(1):e0340278，DOI 10.1371/journal.pone.0340278",
+      "publisher": "PLOS（全文見 PubMed Central PMC12854472）",
+      "date": "2026-01-29",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12854472/",
+      "note": "全文讀到討論與結論（PMC 頁約前 10 萬字元）：532 副頭骨下顎、15 個人猿分類群；九項下巴特徵三項直接選擇（MEN-GNA、INFR-GNA、INFR-ALV）、三項無選擇、三項間接選擇；牙齒變小與雙足相關顱面改變；限制（布朗運動、P 代 G、遺傳率 0.4）；下一步納入化石；作者所屬機構"
+    },
+    {
+      "title": "The ontogeny of the chin: an analysis of allometric and biomechanical scaling（Nathan E. Holton 等），Journal of Anatomy 226(6):549–559，DOI 10.1111/joa.12307",
+      "publisher": "Wiley／Anatomical Society",
+      "date": "2015-04-11",
+      "url": "https://doi.org/10.1111/joa.12307",
+      "note": "依摘要（PMID 25865897）：縱貫頭顱 X 光生長研究、3 歲到 20 多歲；下巴越凸，垂直彎曲抵抗力下降，wishboning 無關"
+    },
+    {
+      "title": "University of Iowa researchers contend chin comes from evolution, not mechanical forces（Richard C. Lewis）",
+      "publisher": "University of Iowa（Iowa Now 新聞稿）",
+      "date": "2015-04-13",
+      "url": "https://now.uiowa.edu/node/41176",
+      "note": "新聞稿，只用於 Holton 的引語與身分（牙醫學院齒顎矯正科助理教授）、樣本將近 40 人、小孩下巴平坦的描述"
+    },
+    {
+      "title": "Why do humans have chins? Testing the mechanical significance of modern human symphyseal morphology with finite element analysis（Flora Gröning 等），American Journal of Physical Anthropology 144(4):593–606，DOI 10.1002/ajpa.21447",
+      "publisher": "Wiley",
+      "date": "2010-12-16",
+      "url": "https://doi.org/10.1002/ajpa.21447",
+      "note": "依摘要（PMID 21404235）：有限元素分析，有下巴整體應變較低；與尼安德塔人比較；2011 年 4 月期刊出刊"
+    },
+    {
+      "title": "Sexual dimorphism in chin shape: implications for adaptive hypotheses（Zaneta M. Thayer、Seth D. Dobson），American Journal of Physical Anthropology 143(3):417–425，DOI 10.1002/ajpa.21330",
+      "publisher": "Wiley",
+      "date": "2010-05-27",
+      "url": "https://doi.org/10.1002/ajpa.21330",
+      "note": "依摘要（PMID 20949612）：九個地理區近代人骨、橢圓傅立葉分析、男女下巴形狀顯著不同"
+    },
+    {
+      "title": "Selection played a role in the evolution of the human chin（James D. Pampush），Journal of Human Evolution 82:127–136，DOI 10.1016/j.jhevol.2015.02.005",
+      "publisher": "Elsevier",
+      "date": "2015-03-17",
+      "url": "https://doi.org/10.1016/j.jhevol.2015.02.005",
+      "note": "依摘要（PMID 25791778）：123 個靈長類分類群，人屬末端速率約為背景 77 倍；下巴是在化石中定義智人的特徵之一"
+    },
+    {
+      "title": "The human chin revisited: what is it and who has it?（Jeffrey H. Schwartz、Ian Tattersall），Journal of Human Evolution 38(3):367–409，DOI 10.1006/jhev.1999.0339",
+      "publisher": "Elsevier",
+      "date": "2000-03-01",
+      "url": "https://doi.org/10.1006/jhev.1999.0339",
+      "note": "依摘要（PMID 10683306）：胎兒第五個月已有；Qafzeh 8、9、11 號沒有；尼安德塔人沒有。期刊只標 2000 年 3 月號"
+    },
+    {
+      "title": "The spandrels of San Marco and the Panglossian paradigm: a critique of the adaptationist programme（S. J. Gould、R. C. Lewontin），Proceedings of the Royal Society of London B 205(1161):581–598，DOI 10.1098/rspb.1979.0086",
+      "publisher": "The Royal Society",
+      "date": "1979-09-21",
+      "url": "https://doi.org/10.1098/rspb.1979.0086",
+      "note": "依摘要（PMID 42062）：批評把生物拆成一項項特徵、各編適應故事"
+    },
+    {
+      "title": "\"The Spandrels of San Marco and the Panglossian Paradigm: A Critique of the Adaptationist Programme\" (1979), by Stephen J. Gould and Richard C. Lewontin（M. Elizabeth Barnes）",
+      "publisher": "Embryo Project Encyclopedia, Arizona State University",
+      "date": "2014-11-14",
+      "url": "https://embryo.asu.edu/pages/spandrels-san-marco-and-panglossian-paradigm-critique-adaptationist-programme-1979-stephen-j",
+      "note": "全文：拱肩的建築意思（方形房間開拱門、上蓋圓頂）、威尼斯聖馬可大教堂、兩人 1967–2002 在哈佛"
+    },
+    {
+      "title": "Why do we have chins? New research suggests it's an evolutionary accident（Chelsea Haney）",
+      "publisher": "New Atlas",
+      "date": "2026-03-27",
+      "url": "https://newatlas.com/biology/chin-evolution-body-part-function-human/",
+      "note": "新聞報導，只用於 von Cramon-Taubadel 的引語"
+    },
+    {
+      "title": "Neanderthal anatomy",
+      "publisher": "Wikipedia（英文）",
+      "date": "2026-12-12",
+      "url": "https://en.wikipedia.org/wiki/Neanderthal_anatomy",
+      "note": "只用於頭圖：同一張照片在該條目的圖說寫左為現代人、右為尼安德塔人頭骨重建品；date 為查閱日"
+    }
+  ]
+}
